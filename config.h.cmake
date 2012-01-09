@@ -116,6 +116,9 @@
 /* Define if you have OpenEXR */
 #cmakedefine HAVE_EXR 1
 
+/* Defined if you have fvisibility and fvisibility-inlines-hidden support. */
+#cmakedefine __KDE_HAVE_GCC_VISIBILITY 1
+
 /* Define is posix_fadvise is supported */
 #undef HAVE_FADVISE
 
