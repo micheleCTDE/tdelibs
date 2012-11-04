@@ -297,10 +297,10 @@ int main(int argc, char **argv)
     filter( "$QTDIR/doc/html/functions.html#s", TQCString("file://")+qtdir+"/doc/html/functions.html#s", KURIFilterData::LOCAL_FILE );
     filter( "http://www.kde.org/$USER", "http://www.kde.org/$USER", KURIFilterData::NET_PROTOCOL ); // no expansion
 
-    // Assume the default (~/.kde) if
+    // Assume the default (~/.trinity) if
     if (kdehome.isEmpty())
     {
-      kdehome += "$HOME/.kde";
+      kdehome += "$HOME/.trinity";
       setenv("KDEHOME", kdehome.data(), 0);
     }
 
