@@ -707,6 +707,9 @@
 /* The compiled in system configuration prefix */
 #define KDESYSCONFDIR "@CONFIG_INSTALL_DIR@"
 
+/* The default KDE4 home directory */
+#define KDE4_DEFAULT_HOME "@KDE4_DEFAULT_HOME@"
+
 /* what C++ compiler was used for compilation */
 #define KDE_COMPILER_VERSION "@KDE_COMPILER_VERSION@"
 
