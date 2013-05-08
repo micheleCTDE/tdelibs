@@ -81,6 +81,7 @@ OPTION( WITH_PCRE "Enable pcre regex support for kjs" ON )
 OPTION( WITH_INOTIFY "Enable inotify support for kio" ON )
 OPTION( WITH_GAMIN "Enable FAM/GAMIN support" ${WITH_ALL_OPTIONS} )
 OPTION( WITH_SUDO_KDESU_BACKEND "Use sudo as backend for kdesu (default is su)" OFF )
+OPTION( WITH_LZMA "Enable support for LZMA/XZ" ${WITH_ALL_OPTIONS} )
 
 OPTION( WITH_ASPELL "Enable aspell support" ${WITH_ALL_OPTIONS} )
 OPTION( WITH_HSPELL "Enable hspell support" ${WITH_ALL_OPTIONS} )
@@ -484,6 +485,17 @@ set( HAVE_BZIP2_SUPPORT 1 )
 if( BZIP2_NEED_PREFIX )
   set( NEED_BZ2_PREFIX 1 )
 endif( BZIP2_NEED_PREFIX )
+
+
+##### check for lzma/xz #########################
+
+if( WITH_LZMA )
+  pkg_search_module( LZMA liblzma )
+  if( NOT LZMA_FOUND )
+    tde_message_fatal( "LZMA are requested, but not found on your system" )
+  endif( NOT LZMA_FOUND )
+  set( HAVE_XZ_SUPPORT 1 )
+endif( WITH_LZMA )
 
 
 ##### check for jpeg ############################
