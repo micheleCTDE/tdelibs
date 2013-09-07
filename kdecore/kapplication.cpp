@@ -1118,13 +1118,13 @@ KConfig* KApplication::sessionConfig()
 void KApplication::ref()
 {
     d->refCount++;
-    //kdDebug() << "KApplication::ref() : refCount = " << d->refCount << endl;
+    //kdDebug() << "[kdecore-kapplication] KApplication::ref() : refCount = " << d->refCount << endl;
 }
 
 void KApplication::deref()
 {
     d->refCount--;
-    //kdDebug() << "KApplication::deref() : refCount = " << d->refCount << endl;
+    //kdDebug() << "[kdecore-kapplication] KApplication::deref() : refCount = " << d->refCount << endl;
     if ( d->refCount <= 0 )
         quit();
 }
@@ -1957,7 +1957,7 @@ void KApplication::getX11RGBAInformation(Display *dpy) {
 			if ( format->type == PictTypeDirect && format->direct.alphaMask ) {
 				visual = xvi[i].visual;
 				colormap = XCreateColormap( dpy, RootWindow( dpy, screen ), visual, AllocNone );
-				kdDebug() << "found visual with alpha support" << endl;
+				kdDebug() << "[kdecore-kapplication] Found visual with alpha support" << endl;
 				argb_visual = true;
 				break;
 			}
@@ -2240,7 +2240,7 @@ void KApplication::addKipcEventMask(int id)
 {
     if (id >= 32)
     {
-        kdDebug(101) << "Cannot use KIPC event mask for message IDs >= 32\n";
+        kdDebug(101) << "[kdecore-kapplication] Cannot use KIPC event mask for message IDs >= 32\n";
         return;
     }
     kipcEventMask |= (1 << id);
@@ -2250,7 +2250,7 @@ void KApplication::removeKipcEventMask(int id)
 {
     if (id >= 32)
     {
-        kdDebug(101) << "Cannot use KIPC event mask for message IDs >= 32\n";
+        kdDebug(101) << "[kdecore-kapplication] Cannot use KIPC event mask for message IDs >= 32\n";
         return;
     }
     kipcEventMask &= ~(1 << id);
@@ -2745,7 +2745,7 @@ static TQStringList splitEmailAddressList( const TQString & aStr )
         if (commentlevel > 0)
           commentlevel--;
         else {
-          //kdDebug() << "Error in address splitting: Unmatched ')'"
+          //kdDebug() << "[kdecore-kapplication] Error in address splitting: Unmatched ')'"
           //          << endl;
           return list;
         }
@@ -2771,7 +2771,7 @@ static TQStringList splitEmailAddressList( const TQString & aStr )
       list += addr.simplifyWhiteSpace();
   }
   //else
-  //  kdDebug() << "Error in address splitting: "
+  //  kdDebug() << "[kdecore-kapplication] Error in address splitting: "
   //            << "Unexpected end of address list"
   //            << endl;
 
