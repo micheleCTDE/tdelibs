@@ -743,7 +743,7 @@ bool KDirWatchPrivate::useINotify( Entry* e )
 
 bool KDirWatchPrivate::useStat(Entry* e)
 {
-  if ( e->path.startsWith("/media/") || (e->path == "/media")
+  if ( e->path.startsWith("/media/") || e->path.startsWith("/run/") || (e->path == "/media")
        || (KIO::probably_slow_mounted(e->path)) )
     useFreq(e, m_nfsPollInterval);
   else
