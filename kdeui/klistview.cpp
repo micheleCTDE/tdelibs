@@ -1515,6 +1515,20 @@ bool KListView::automaticSelection() const
    return d->selectedBySimpleMove;
 }
 
+void KListView::resetKeyboardSelectionOperation()
+{
+	d->wasShiftEvent = false;
+	d->selectionDirection = 0;
+}
+
+void KListView::setActiveMultiSelectItem(TQListViewItem *item) {
+	TQListViewItem* origItem = currentItem();
+	if (!d->initialFileManagerItem) {
+		d->initialFileManagerItem = origItem;
+	}
+	setCurrentItem(item);
+}
+
 void KListView::fileManagerKeyPressEvent (TQKeyEvent* e)
 {
 	//don't care whether it's on the keypad or not
