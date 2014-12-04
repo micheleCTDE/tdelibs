@@ -772,9 +772,11 @@ void KAction::unplug( TQWidget *w )
 
 void KAction::plugAccel(KAccel *kacc, bool configurable)
 {
+#if 0 //ndef NDEBUG
   kdWarning(129) << "KAction::plugAccel(): call to deprecated action." << endl;
   kdDebug(129) << kdBacktrace() << endl;
   //kdDebug(129) << "KAction::plugAccel( kacc = " << kacc << " ): name \"" << name() << "\"" << endl;
+#endif
   if ( d->m_kaccel )
     unplugAccel();
 
@@ -795,7 +797,11 @@ void KAction::plugAccel(KAccel *kacc, bool configurable)
     //connect(d->m_kaccel, TQT_SIGNAL(keycodeChanged()), this, TQT_SLOT(slotKeycodeChanged()));
   }
   else
+  {
+#if 0 //ndef NDEBUG
     kdWarning(129) << "KAction::plugAccel( kacc = " << kacc << " ): KAccel object already contains an action name \"" << name() << "\"" << endl; // -- ellis
+#endif
+  }
 }
 
 void KAction::unplugAccel()
