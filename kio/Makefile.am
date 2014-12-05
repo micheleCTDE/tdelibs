@@ -34,9 +34,14 @@ libkio_la_LIBADD = kssl/libkssl.la kio/libkiocore.la \
 	../kwallet/client/libkwalletclient.la \
 	$(LIBZ) $(LIBFAM) $(LIBVOLMGT) $(ACL_LIBS) $(LIB_QT) $(LIB_KDECORE) $(top_builddir)/dcop/libDCOP.la $(LIB_X11)
 
+magicdir = $(kde_confdir)/magic
+magic_DATA = kio.magic
+
 kde_servicetypes_DATA = application.desktop kurifilterplugin.desktop \
                         kcomprfilter.desktop kscan.desktop kdatatool.desktop \
                         kfileplugin.desktop kcmodule.desktop
+
+EXTRA_DIST = $(kde_mime_DATA)
 
 update_DATA = kioslave.upd
 update_SCRIPTS = useragent.pl proxytype.pl
