@@ -199,7 +199,7 @@ class KDECORE_EXPORT KAboutData
       License_QPL = 5,
       License_QPL_V1_0 = 5,
       License_GPL_V3 = 6,
-      License_LGPL_V3 = 6
+      License_LGPL_V3 = 7
     };
 
   public:
