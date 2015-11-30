@@ -425,6 +425,6 @@
 
 <!ENTITY tde-team "The &tde; Team">
 
-<!ENTITY tde-release-version "R14.0.2">
-<!ENTITY tde-release-date "October 25, 2015">
+<!ENTITY tde-release-version "R14.0.3 [DEVELOPMENT]">
+<!ENTITY tde-release-date "November 30, 2015">
 <!ENTITY tde-copyright-date "2010-2015">
