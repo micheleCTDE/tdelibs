@@ -35,7 +35,7 @@ libkio_la_LIBADD = kssl/libkssl.la kio/libkiocore.la \
 	$(LIBZ) $(LIBFAM) $(LIBVOLMGT) $(ACL_LIBS) $(LIB_QT) $(LIB_KDECORE) $(top_builddir)/dcop/libDCOP.la $(LIB_X11)
 
 magicdir = $(kde_confdir)/magic
-magic_DATA = kio.magic
+magic_DATA = kio.magic kio.magic.mgc
 
 kde_servicetypes_DATA = application.desktop kurifilterplugin.desktop \
                         kcomprfilter.desktop kscan.desktop kdatatool.desktop \
@@ -63,6 +63,11 @@ messages:
 	$(EXTRACTRC) `find . ../kioslave -name "*.rc" -o -name "*.ui"` > rc.cpp
 	$(XGETTEXT) `find . ../kioslave -name "*.cpp" -o -name "*.cc" -o -name "*.h"` -o $(podir)/kio.pot
 	rm -f rc.cpp
+
+SUFFIXES = .magic .magic.mgc
+
+.magic.magic.mgc:
+	(cd `dirname $@` && file -C -m $<)
 
 DOXYGEN_REFERENCES = kdecore kdefx kjs dcop kdeui kio/kio kio/kfile
 DOXYGEN_EXCLUDE = kssl/kssl

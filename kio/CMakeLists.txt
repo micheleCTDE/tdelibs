@@ -35,7 +35,17 @@ link_directories(
 
 ##### other data ################################
 
-install( FILES kio.magic DESTINATION ${CONFIG_INSTALL_DIR}/magic )
+add_custom_command(
+  OUTPUT kio.magic.mgc
+  COMMAND file -C -m ${CMAKE_CURRENT_SOURCE_DIR}/kio.magic
+)
+
+add_custom_target(
+  kio_magic_mgc
+  ALL DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/kio.magic.mgc
+)
+
+install( FILES kio.magic ${CMAKE_CURRENT_BINARY_DIR}/kio.magic.mgc DESTINATION ${CONFIG_INSTALL_DIR}/magic )
 
 install( FILES
     application.desktop kurifilterplugin.desktop
