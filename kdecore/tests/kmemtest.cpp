@@ -235,7 +235,7 @@ int main(int argc, char *argv[])
   }
 //  showMem("second");
 
-    KApplication app(argc,argv,"kurltest");
+    KApplication app(argc,argv,TQCString("kurltest"));
 
 //  showMem("After KApplication constructor");
 

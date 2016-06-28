@@ -28,7 +28,7 @@
 int
 main(int argc, char *argv[])
 {
-   KApplication a(argc, argv, "ktempfiletest");
+   KApplication a(argc, argv, TQCString("ktempfiletest"));
    printf("Making tempfile after KApplication constructor.\n");
    KTempFile f4;
    printf("Filename = %s\n", f4.name().ascii());

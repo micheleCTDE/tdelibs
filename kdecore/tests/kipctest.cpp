@@ -18,7 +18,7 @@ MyObject::MyObject()
 
 int main(int argc, char **argv)
 {
-    KApplication app(argc, argv, "kipc");
+    KApplication app(argc, argv, TQCString("kipc"));
 
     if (argc == 3) 
     {

@@ -26,7 +26,7 @@
 int
 main(int argc, char *argv[])
 {
-   KApplication a(argc, argv, "krandomsequencetest");
+   KApplication a(argc, argv, TQCString("krandomsequencetest"));
 
    long seed;
    KRandomSequence seq;

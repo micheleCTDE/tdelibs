@@ -100,7 +100,7 @@ void Test::createFields()
 int main( int argc, char ** argv )
 {
   KLocale::setMainCatalogue("kdelibs");
-  KApplication a( argc, argv, "klocaletest" );
+  KApplication a( argc, argv, TQCString("klocaletest") );
 
   KGlobal::locale()->setLanguage(TQString::fromLatin1("en_US"));
   KGlobal::locale()->setCountry(TQString::fromLatin1("C"));
