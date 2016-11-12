@@ -17,7 +17,7 @@ static const KCmdLineOptions options[] =
   KCmdLineLastOption
 };
 
-int main(int /*argc*/,char /* **argv*/)
+int main(int /*argc*/, char** /*argv*/)
 {
 /*  KAboutData aboutData("testaddresseelist","TestAddresseeList","0.1");
   KCmdLineArgs::init(argc, argv, &aboutData);
