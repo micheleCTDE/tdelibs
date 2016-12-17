@@ -52,4 +52,4 @@ tde_add_check_executable( bigwrite AUTOMOC LINK kabc_file-shared )
 # tde_add_check_executable( testdb   AUTOMOC LINK kabc_file-shared )
 tde_add_check_executable( kabcargl AUTOMOC LINK kabc_file-shared )
 
-add_test( testldapclient testldapclient )
+add_test( kabc/testldapclient testldapclient )

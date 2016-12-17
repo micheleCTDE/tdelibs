@@ -52,5 +52,5 @@ tde_add_check_executable( kidlclienttest AUTOMOC SOURCES KIDLTestClient.cpp
   KIDLTest.stub LINK kconfigtest-shared )
 
 foreach( _test ${TESTS})
-  add_test( ${_test} ${_test} )
+  add_test( kdecore/${_test} ${_test} )
 endforeach( )
