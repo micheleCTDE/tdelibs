@@ -37,7 +37,6 @@ link_directories(
 ##### test programs ##############################
 
 tde_add_check_executable( testlock            AUTOMOC LINK kabc-shared )
-tde_add_check_executable( testldapclient      AUTOMOC LINK kabc-shared )
 tde_add_check_executable( testkabc            AUTOMOC LINK kabc-shared )
 tde_add_check_executable( testkabcdlg         AUTOMOC LINK kabc-shared )
 tde_add_check_executable( testdistlist        AUTOMOC LINK kabc-shared )
@@ -52,4 +51,4 @@ tde_add_check_executable( bigwrite AUTOMOC LINK kabc_file-shared )
 # tde_add_check_executable( testdb   AUTOMOC LINK kabc_file-shared )
 tde_add_check_executable( kabcargl AUTOMOC LINK kabc_file-shared )
 
-add_test( kabc/testldapclient testldapclient )
+tde_add_check_executable( testldapclient      AUTOMOC LINK kabc-shared TEST)

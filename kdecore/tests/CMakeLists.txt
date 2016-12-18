@@ -32,25 +32,23 @@ tde_add_library( kconfigtest SHARED AUTOMOC
 
 set( CHECKS
   kconfigtestgui klocaletest kprocesstest ksimpleconfigtest kstddirstest
-  kurltest kuniqueapptest ktempfiletest krandomsequencetest kdebugtest
+  kuniqueapptest ktempfiletest krandomsequencetest kdebugtest
   ksocktest kstringhandlertest kcmdlineargstest kapptest kmemtest
   dcopkonqtest kipctest cplusplustest kiconloadertest kresolvertest
   kmdcodectest knotifytest ksortablevaluelisttest krfcdatetest testqtargs
   kprociotest kcharsetstest kcalendartest kmacroexpandertest kshelltest
-  kxerrorhandlertest startserviceby kstdacceltest kglobaltest ktimezonestest
+  kxerrorhandlertest startserviceby kglobaltest ktimezonestest
 )
 
-set( TESTS kurltest kstdacceltest )
 
 foreach( _check ${CHECKS} )
   tde_add_check_executable( ${_check} AUTOMOC LINK kconfigtest-shared )
 endforeach( )
 
+tde_add_check_executable( kurltest        AUTOMOC LINK kconfigtest-shared TEST )
+tde_add_check_executable( kstdacceltest AUTOMOC LINK kconfigtest-shared TEST )
+
 tde_add_check_executable( kidlservertest AUTOMOC SOURCES KIDLTest.cpp KIDLTest.skel
   LINK kconfigtest-shared )
 tde_add_check_executable( kidlclienttest AUTOMOC SOURCES KIDLTestClient.cpp
   KIDLTest.stub LINK kconfigtest-shared )
-
-foreach( _test ${TESTS})
-  add_test( kdecore/${_test} ${_test} )
-endforeach( )
