@@ -69,7 +69,7 @@ int main(int argc, char *argv[])
 {
     KApplication::disableAutoDcopRegistration();
     KCmdLineArgs::init(argc,argv,"kacltest", 0, 0, 0, 0);
-    KApplication app;
+    KApplication app(/*styles=*/false, /*gui=*/false);
 
     KACLTest test;
     test.setup();

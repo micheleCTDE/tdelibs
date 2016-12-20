@@ -3,11 +3,11 @@
 
 int main( int argc, char **argv )
 {
-    KApplication app( argc, argv, "kscantest" );
+    KApplication app( argc, argv, "kscantest", true, true );
     KScanDialog *dlg = KScanDialog::getScanDialog();
     if ( !dlg ) {
 	qDebug("*** EEK, no Scan-service available, aborting!");
-	return 0;
+	return EXIT_FAILURE;
     }
     
     dlg->show();

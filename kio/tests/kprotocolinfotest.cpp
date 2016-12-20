@@ -30,7 +30,7 @@ int main(int argc, char **argv) {
                         "1.0");
 
     KCmdLineArgs::init(argc, argv, &aboutData);
-    KApplication app;
+    KApplication app(/*styles=*/false, /*gui=*/false);
 
     KURL url;
     url.setPath("/tmp");

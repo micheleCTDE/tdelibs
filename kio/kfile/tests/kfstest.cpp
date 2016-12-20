@@ -44,7 +44,7 @@
 
 int main(int argc, char **argv)
 {
-    KApplication a(argc, argv, "kfstest");
+    KApplication a(argc, argv, "kfstest", true);
     TQString name1;
     TQStringList names;
 

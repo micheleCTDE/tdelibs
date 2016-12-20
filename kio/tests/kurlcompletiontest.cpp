@@ -166,7 +166,7 @@ int main( int argc, char **argv )
 {
     KApplication::disableAutoDcopRegistration();
     KCmdLineArgs::init(argc,argv,"kurlcompletiontest", 0, 0, 0, 0);
-    KApplication app;
+    KApplication app(/*styles=*/false, /*gui=*/false);
 
     {
         KURLCompletionTest test;
