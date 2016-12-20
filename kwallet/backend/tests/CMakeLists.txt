@@ -1,0 +1,33 @@
+#################################################
+#
+#  (C) 2016 Alexander Golubev
+#  fatzer2 (AT) gmail.com
+#
+#  Improvements and feedback are welcome
+#
+#  This file is released under GPL >= 2
+#
+#################################################
+
+include_directories(
+  ${TQT_INCLUDE_DIRS}
+  ${CMAKE_BINARY_DIR}
+  ${CMAKE_SOURCE_DIR}
+  ${CMAKE_CURRENT_BINARY_DIR}
+  ${CMAKE_SOURCE_DIR}/dcop
+  ${CMAKE_SOURCE_DIR}/kwallet/client
+  ${CMAKE_SOURCE_DIR}/kwallet/backend
+  ${CMAKE_BINARY_DIR}/kdecore
+  ${CMAKE_SOURCE_DIR}/kdecore
+)
+
+link_directories(
+  ${TQT_LIBRARY_DIRS}
+)
+
+tde_add_check_executable( backendtest AUTOMOC
+    LINK kwalletbackend-shared kwalletclient-shared TEST )
+tde_add_check_executable( testbf AUTOMOC
+    LINK kwalletbackend-shared kwalletclient-shared TEST )
+tde_add_check_executable( testsha AUTOMOC
+    LINK kwalletbackend-shared kwalletclient-shared TEST )
