@@ -471,7 +471,7 @@ int TCPSlaveBase::startTLS()
     if (hasMetaData("ssl_session_id")) {
         KSSLSession *s = KSSLSession::fromString(metaData("ssl_session_id"));
         if (s) {
-            d->kssl->setSession(s);
+            d->kssl->takeSession(s);
             delete s;
         }
     }
@@ -1301,9 +1301,9 @@ bool TCPSlaveBase::doSSLHandShake( bool sendError )
     if (hasMetaData("ssl_session_id")) {
         KSSLSession *s = KSSLSession::fromString(metaData("ssl_session_id"));
         if (s) {
-            d->kssl->setSession(s);
+            d->kssl->takeSession(s);
             delete s;
-	}    
+        }
     }
     certificatePrompt();
 
