@@ -34,15 +34,6 @@
 
 #include <assert.h>
 
-#ifdef KSSL_HAVE_SSL
-#define sk_new kossl->sk_new
-#define sk_push kossl->sk_push
-#define sk_free kossl->sk_free
-#define sk_value kossl->sk_value
-#define sk_num kossl->sk_num
-#define sk_dup kossl->sk_dup
-#endif
-
 
 KSSLPKCS7::KSSLPKCS7() {
    _pkcs = NULL;
@@ -195,14 +186,4 @@ TQString KSSLPKCS7::name() {
       return _cert->getSubject();
    return TQString();
 }
-
- 
-#ifdef KSSL_HAVE_SSL
-#undef sk_new
-#undef sk_push
-#undef sk_free
-#undef sk_value
-#undef sk_num
-#undef sk_dup
-#endif
 
