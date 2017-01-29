@@ -53,6 +53,7 @@ set( CHECKS
   kmimemagictest kpropsdlgtest kprotocolinfotest kruntest kscantest kshredtest
   ktartest kurifiltertest kurlcompletiontest kziptest metatest netaccesstest
   previewtest speed tdeioslavetest tdesycocatest tdesycocaupdatetest
+  kmimetypetest
 )
 
 foreach( _check ${CHECKS} )
@@ -67,10 +68,18 @@ endforeach( )
 #  - kurifiltertest requires network access and GUI
 #  - tdesycocatest requires installed tdebase and GUI
 
-set( TESTS dataprotocoltest kacltest kmimetypetest )
+set( TESTS dataprotocoltest kacltest )
 
 foreach( _check ${TESTS} )
     tde_add_check_executable( ${_check} AUTOMOC LINK tdeio-shared TEST)
 endforeach( )
+
+
+configure_file( kmimetypetest.sh.cmake kmimetypetest.sh @ONLY )
+
+add_test( NAME "tdeio/kmimetypetest"
+    COMMAND sh -x "${CMAKE_CURRENT_BINARY_DIR}/kmimetypetest.sh"
+    WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}" )
+
 
 # TODO add kdirwatchunittest
