@@ -113,6 +113,7 @@ vcardAsText( const TQString& location )
     TQFile file( location );
     if ( file.open( IO_ReadOnly ) ) {
         TQTextStream stream( &file );
+        stream.setEncoding( TQTextStream::UnicodeUTF8 );
         if ( !stream.eof() ) {
             line = stream.read();
         }
