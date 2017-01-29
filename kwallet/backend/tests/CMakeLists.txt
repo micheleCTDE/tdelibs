@@ -28,6 +28,8 @@ link_directories(
 tde_add_check_executable( backendtest AUTOMOC
     LINK kwalletbackend-shared kwalletclient-shared TEST )
 tde_add_check_executable( testbf AUTOMOC
+    SOURCES testbf.cpp ../blockcipher.cc ../blowfish.cc
     LINK kwalletbackend-shared kwalletclient-shared TEST )
 tde_add_check_executable( testsha AUTOMOC
+    SOURCES testsha.cpp ../sha1.cc
     LINK kwalletbackend-shared kwalletclient-shared TEST )
