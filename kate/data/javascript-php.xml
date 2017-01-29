@@ -9,7 +9,7 @@
 
 
 
-<language name="JavaScript/PHP" hidden="true" version="1.22" kateversion="2.4" section="Other" extensions=""
+<language name="JavaScript/PHP" hidden="true" version="1.22-1" kateversion="2.4" section="Other" extensions=""
           mimetype="" indenter="cstyle"
           author="Anders Lund (anders@alweb.dk), Joseph Wenninger (jowenn@kde.org), Whitehawk Stormchaser (zerokode@gmx.net)" license="">
   <highlighting>
@@ -80,6 +80,7 @@
       <context name="Shebang" lineEndContext="Normal" attribute="Syntax Error" fallthrough="true" fallthroughContext="Normal" >
 <IncludeRules context="FindPHP" />
         <Detect2Chars column="0" char="#" char1="!" context="Comment" attribute="Comment" />
+				<IncludeRules context="Normal" />
       </context>
 
       <context attribute="Normal Text" lineEndContext="#stay" name="Normal">
