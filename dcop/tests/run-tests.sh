@@ -2,9 +2,14 @@
 
 clean_up() {
 	rm -f batch.stdout shell.stdout shell.returns batch.returns
+	rm -fr test-home
 }
 
 clean_up
+
+# create temporary home
+export HOME=$PWD/test-home
+mkdir $HOME
 
 ../dcopserver --nofork &
 DCOP_SERVER_PID=$!
