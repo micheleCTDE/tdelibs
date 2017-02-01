@@ -26,7 +26,9 @@ link_directories(
 )
 
 tde_add_check_executable( backendtest AUTOMOC
-    LINK kwalletbackend-shared kwalletclient-shared TEST )
+    LINK kwalletbackend-shared kwalletclient-shared )
+add_test( NAME "kwallet/backed/backendtest"
+    COMMAND sh -x "${CMAKE_CURRENT_SOURCE_DIR}/backendtest.sh" )
 tde_add_check_executable( testbf AUTOMOC
     SOURCES testbf.cpp ../blockcipher.cc ../blowfish.cc
     LINK kwalletbackend-shared kwalletclient-shared TEST )

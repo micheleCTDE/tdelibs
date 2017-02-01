@@ -1,10 +1,10 @@
 #!/bin/sh
 
-# create profile for test
-KDEHOME=@CMAKE_CURRENT_BINARY_DIR@/profile
-mkdir $KDEHOME $KDEHOME/share
-ln -s @CMAKE_SOURCE_DIR@/mimetypes $KDEHOME/share/mimelnk
-export KDEHOME
+# create temporary home
+HOME=@CMAKE_CURRENT_BINARY_DIR@/test-home
+mkdir $HOME $HOME/.trinity $HOME/.trinity/share
+ln -s @CMAKE_SOURCE_DIR@/mimetypes $HOME/.trinity/share/mimelnk
+export HOME
 
 # run dcop server
 ../../dcop/dcopserver --nofork &
@@ -19,5 +19,5 @@ STATE=$?
 
 # cleanup
 kill $DCOP_SERVER_PID
-rm -fr $KDEHOME
+rm -fr test-home
 exit $STATE
