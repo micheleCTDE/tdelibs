@@ -235,6 +235,9 @@ TDEHardwareDevices::~TDEHardwareDevices() {
 	close(m_procMountsFd);
 
 	// Tear down udev interface
+	if(m_udevMonitorStruct) {
+		udev_monitor_unref(m_udevMonitorStruct);
+	}
 	udev_unref(m_udevStruct);
 
 	// Delete members
