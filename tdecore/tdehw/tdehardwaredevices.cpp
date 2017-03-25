@@ -465,6 +465,7 @@ void TDEHardwareDevices::processHotPluggedHardware() {
 				}
 			}
 		}
+		udev_device_unref(dev);
 	}
 }
 
@@ -2345,6 +2346,7 @@ TDEGenericDevice* TDEHardwareDevices::classifyUnknownDevice(udev_device* dev, TD
 						struct udev_device *parentdev;
 						parentdev = udev_device_new_from_syspath(m_udevStruct, parentsyspathudev.ascii());
 						devicenode = (udev_device_get_devnode(parentdev));
+						udev_device_unref(parentdev);
 					}
 				}
 				else {
