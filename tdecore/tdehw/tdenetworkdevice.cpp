@@ -174,7 +174,7 @@ void TDENetworkDevice::internalSetTxPackets(double tx) {
 TDENetworkConnectionManager* TDENetworkDevice::connectionManager() {
 #ifdef WITH_NETWORK_MANAGER_BACKEND
 	if (!m_connectionManager) {
-		m_connectionManager = new TDENetworkConnectionManager_BackendNM(m_macAddress);
+		m_connectionManager = new TDENetworkConnectionManager_BackendNM(this);
 	}
 #endif // WITH_NETWORK_MANAGER_BACKEND
 

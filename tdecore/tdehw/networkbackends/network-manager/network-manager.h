@@ -213,7 +213,7 @@ class TDECORE_EXPORT TDENetworkConnectionManager_BackendNM : public TDENetworkCo
 	Q_OBJECT
 
 	public:
-		TDENetworkConnectionManager_BackendNM(TQString macAddress);
+		TDENetworkConnectionManager_BackendNM(TDENetworkDevice* networkDevice);
 		~TDENetworkConnectionManager_BackendNM();
 
 		virtual TQString backendName();
@@ -249,7 +249,7 @@ class TDECORE_EXPORT TDENetworkConnectionManager_BackendNM : public TDENetworkCo
 
 	private:
 		TDENetworkDeviceType::TDENetworkDeviceType nmDeviceTypeToTDEDeviceType(TQ_UINT32 nmType);
-		TQString deviceInterfaceString(TQString macAddress);
+		TQString deviceInterfaceString(TQString deviceNode);
 		bool loadConnectionSecretsForGroup(TQString uuid, TQString group);
 		TDENetworkWiFiAPInfo* getAccessPointDetails(TQString dbusPath);
 		TDENetworkConnectionType::TDENetworkConnectionType connectionType(TQString dbusPath);
