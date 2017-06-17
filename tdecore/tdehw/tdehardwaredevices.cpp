@@ -2857,7 +2857,8 @@ void TDEHardwareDevices::updateExistingDeviceInformation(TDEGenericDevice* exist
 				}
 			}
 			// Gather connection information such as IP addresses
-			if (ndevice->state().upper() == "UP") {
+			if ((ndevice->state().upper() == "UP")
+				|| (ndevice->state().upper() == "UNKNOWN")) {
 				struct ifaddrs *ifaddr, *ifa;
 				int family, s;
 				char host[NI_MAXHOST];
