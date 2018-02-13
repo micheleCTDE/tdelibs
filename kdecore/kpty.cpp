@@ -453,7 +453,7 @@ void KPty::login(const char *user, const char *remotehost)
 #ifdef HAVE_UTEMPTER
     KProcess_Utmp utmp;
     utmp.cmdFd = d->masterFd;
-    utmp << "/usr/lib/utempter/utempter" << "add";
+    utmp << UTEMPTER_HELPER << "add";
     if (remotehost)
       utmp << remotehost;
     utmp.start(KProcess::Block);
@@ -498,7 +498,7 @@ void KPty::logout()
 #ifdef HAVE_UTEMPTER
     KProcess_Utmp utmp;
     utmp.cmdFd = d->masterFd;
-    utmp << "/usr/lib/utempter/utempter" << "del";
+    utmp << UTEMPTER_HELPER << "del";
     utmp.start(KProcess::Block);
 #elif defined(USE_LOGIN)
     const char *str_ptr = d->ttyName.data();
