@@ -492,12 +492,6 @@ class TDECORE_EXPORT TDEStorageDevice : public TDEGenericDevice
 		void internalGetLUKSKeySlotStatus();
 
 	private:
-		/**
-		 * @internal
-		 */
-		static int cryptsetup_password_entry_callback(const char*, char *, size_t, void *);
-
-	private:
 		TDEDiskDeviceType::TDEDiskDeviceType m_diskType;
 		TDEDiskDeviceStatus::TDEDiskDeviceStatus m_diskStatus;
 		TQString m_diskName;
