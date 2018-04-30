@@ -129,8 +129,8 @@ public slots:
     * The slot for clearing the edit widget
     */
     void slotClear();
-    void slotSelected( const TQString&_name, const TQString& _exec );
-    void slotHighlighted( const TQString& _name, const TQString& _exec );
+    void slotSelected( const TQString&_name, const TQString& _exec, const TQString& _desktopPath );
+    void slotHighlighted( const TQString& _name, const TQString& _exec, const TQString& _desktopPath );
     void slotTextChanged();
     void slotTerminalToggled(bool);
     void slotDbClick();

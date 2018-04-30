@@ -43,18 +43,20 @@ class KAppTreeListItem : public TQListViewItem
     bool directory;
     TQString path;
     TQString exec;
+    TQString desktopPath;
 
 protected:
 	int compare(TQListViewItem *i, int col, bool ascending ) const;
     TQString key(int column, bool ascending) const;
 
-    void init(const TQPixmap& pixmap, bool parse, bool dir, const TQString &_path, const TQString &exec);
+    void init(const TQPixmap& pixmap, bool parse, bool dir, 
+    					const TQString &_path, const TQString &exec, const TQString &_desktopPath);
 
 public:
     KAppTreeListItem( TDEListView* parent, const TQString & name, const TQPixmap& pixmap,
-                      bool parse, bool dir, const TQString &p, const TQString &c );
+                      bool parse, bool dir, const TQString &p, const TQString &c, const TQString &dp );
     KAppTreeListItem( TQListViewItem* parent, const TQString & name, const TQPixmap& pixmap,
-                      bool parse, bool dir, const TQString &p, const TQString &c );
+                      bool parse, bool dir, const TQString &p, const TQString &c, const TQString &dp );
     bool isDirectory();
 
 protected:
@@ -92,8 +94,8 @@ public slots:
     void slotSelectionChanged(TQListViewItem* i);
 
 signals:
-    void selected( const TQString& _name, const TQString& _exec );
-    void highlighted( const TQString& _name, const  TQString& _exec );
+    void selected( const TQString& _name, const TQString& _exec, const  TQString& _desktopPath );
+    void highlighted( const TQString& _name, const  TQString& _exec, const  TQString& _desktopPath );
 };
 
 /* ------------------------------------------------------------------------- */
