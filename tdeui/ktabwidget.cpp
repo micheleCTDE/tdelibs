@@ -16,11 +16,6 @@
     along with this library; see the file COPYING.LIB.  If not, write to
     the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
     Boston, MA 02110-1301, USA.
-
-    --------------------------------------------------------------
-    Additional changes:
-    - 2013/10/14 Michele Calgaro:
-      add "scroll tabs on mouse wheel event" functionality
 */
 
 #include <tqapplication.h>
