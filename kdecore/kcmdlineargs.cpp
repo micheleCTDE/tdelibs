@@ -625,8 +625,10 @@ KCmdLineArgs::parseAllArgs()
        {
          if (!about->customAuthorTextEnabled ())
          {
-           if (about->bugAddress().isEmpty() || about->bugAddress() == "submit@bugs.kde.org" )
-             printQ( i18n( "Please use http://bugs.kde.org to report bugs.\n" ) );
+           if (about->bugAddress().isEmpty()
+                 || about->bugAddress() == "submit@bugs.trinitydesktop.org"
+                 || about->bugAddress() == "http://bugs.trinitydesktop.org" )
+             printQ( i18n( "Please use http://bugs.trinitydesktop.org to report bugs.\n" ) );
            else {
              if( about->authors().count() == 1 && about->authors().first().emailAddress() == about->bugAddress() )
                printQ( i18n( "Please report bugs to %1.\n" ).arg( about->authors().first().emailAddress() ) );

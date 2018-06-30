@@ -52,7 +52,7 @@ KAboutKDE::KAboutKDE( TQWidget *parent, const char *name, bool modal )
     "do so. However, you - the user - must tell us when "
     "something does not work as expected or could be done better.<br><br>"
     "The Trinity Desktop Environment has a bug tracking system. Visit "
-    "<A HREF=\"http://bugs.pearsoncomputing.net\">http://bugs.pearsoncomputing.net</A> or "
+    "<a href=\"http://bugs.trinitydesktop.org\">http://bugs.trinitydesktop.org</a> or "
     "use the \"Report Bug...\" dialog from the \"Help\" menu to report bugs.<br><br>"
     "If you have a suggestion for improvement then you are welcome to use "
     "the bug tracking system to register your wish. Make sure you use the "
