@@ -71,7 +71,7 @@ protected slots:
    */
   virtual void slotSetFrom();
   /**
-   * The URL-Label "http://bugs.trinitydesktop.org/" was clicked.
+   * The URL-Label "http://bugs.pearsoncomputing.net/" was clicked.
    * @deprecated remove in KDE4.0
    */
   virtual void slotUrlClicked(const TQString &);

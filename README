@@ -236,8 +236,8 @@ So, here are some tips on bug reporting:
   older, deprecated versions usually don't get that much attention :-)
 
 * Also the chance is high that another one experienced your problem. The
-  bug report wizard at http://bugs.trinitydesktop.org will help you to
-  find out if your problem has already been reported.
+  bug report wizard at http://bugs.kde.org will help you to find out if your
+  problem has already been reported.
 
 * The best bug report for a project based on voluntary work is of course one
   that comes with a patch that solves the problem. :-)

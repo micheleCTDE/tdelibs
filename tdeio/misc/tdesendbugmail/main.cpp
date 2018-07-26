@@ -20,7 +20,7 @@
 
 static TDECmdLineOptions options[] = {
     { "subject <argument>", I18N_NOOP("Subject line"), 0 },
-    { "recipient <argument>", I18N_NOOP("Recipient"), "submit@bugs.trinitydesktop.org" },
+    { "recipient <argument>", I18N_NOOP("Recipient"), "submit@bugs.kde.org" },
     TDECmdLineLastOption
 };
 
@@ -60,7 +60,7 @@ int main(int argc, char **argv) {
 
     TDELocale::setMainCatalogue("tdelibs");
     TDEAboutData d("tdesendbugmail", I18N_NOOP("KSendBugMail"), "1.0",
-                 I18N_NOOP("Sends a short bug report to submit@bugs.trinitydesktop.org"),
+                 I18N_NOOP("Sends a short bug report to submit@bugs.kde.org"),
                  TDEAboutData::License_GPL, "(c) 2000 Stephan Kulow");
     d.addAuthor("Stephan Kulow", I18N_NOOP("Author"), "coolo@kde.org");
 
@@ -72,7 +72,7 @@ int main(int argc, char **argv) {
 
     TQCString recipient = args->getOption("recipient");
     if (recipient.isEmpty())
-        recipient = "submit@bugs.trinitydesktop.org";
+        recipient = "submit@bugs.kde.org";
     else {
         if (recipient.at(0) == '\'') {
             recipient = recipient.mid(1).left(recipient.length() - 2);
@@ -117,7 +117,7 @@ int main(int argc, char **argv) {
 
     TQString  server = emailConfig.getSetting(KEMailSettings::OutServer);
     if (server.isEmpty())
-        server=TQString::fromLatin1("bugs.trinitydesktop.org");
+        server=TQString::fromLatin1("bugs.kde.org");
 
     SMTP *sm = new SMTP;
     BugMailer bm(sm);

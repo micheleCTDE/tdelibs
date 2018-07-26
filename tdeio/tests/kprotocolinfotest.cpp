@@ -48,7 +48,7 @@ int main(int argc, char **argv) {
     assert( TDEGlobalSettings::showFilePreview( "audiocd:/" ) == false );
 
     TQString proxy;
-    TQString protocol = KProtocolManager::slaveProtocol( "http://bugs.trinitydesktop.org", proxy );
+    TQString protocol = KProtocolManager::slaveProtocol( "http://bugs.kde.org", proxy );
     assert( protocol == "http" );
 
     TQStringList capabilities = KProtocolInfo::capabilities( "imap" );
