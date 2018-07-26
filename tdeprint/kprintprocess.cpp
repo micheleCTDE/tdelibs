@@ -86,7 +86,7 @@ void KPrintProcess::slotExited( TDEProcess* )
 			break;
 		default:
 			emit printError( this, "Internal error, printing terminated in unexpected state. "
-					"Report bug at <a href=\"http://bugs.kde.org\">http://bugs.kde.org</a>." );
+					"Report bug at <a href=\"http://bugs.trinitydesktop.org\">http://bugs.trinitydesktop.org</a>." );
 			break;
 	}
 }
