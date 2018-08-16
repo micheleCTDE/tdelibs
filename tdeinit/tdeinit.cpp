@@ -1514,7 +1514,7 @@ static void tdeinit_library_path()
    TQCString display = getenv(DISPLAY);
    if (display.isEmpty())
    {
-     fprintf(stderr, "[tdeinit] Aborting. $"DISPLAY" is not set.\n");
+     fprintf(stderr, "[tdeinit] Aborting. $" DISPLAY " is not set.\n");
      exit(255);
    }
    int i;
