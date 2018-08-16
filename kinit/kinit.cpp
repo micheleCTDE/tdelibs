@@ -1514,7 +1514,7 @@ static void kdeinit_library_path()
    TQCString display = getenv(DISPLAY);
    if (display.isEmpty())
    {
-     fprintf(stderr, "[kinit] Aborting. $"DISPLAY" is not set.\n");
+     fprintf(stderr, "[kinit] Aborting. $" DISPLAY " is not set.\n");
      exit(255);
    }
    int i;

@@ -2799,11 +2799,11 @@ bool KeramikStyle::eventFilter( TQObject* object, TQEvent* event )
 		
 				//CHECKME: Not sure the rects are perfect..
 				XRectangle rects[5] = {
-					{0, 0, resize->size().width()-2, resize->size().height()-6},
-					{0, resize->size().height()-6, resize->size().width()-2, 1},
-					{1, resize->size().height()-5, resize->size().width()-3, 1},
-					{2, resize->size().height()-4, resize->size().width()-5, 1},
-					{3, resize->size().height()-3, resize->size().width()-7, 1}
+						{0, 0, (unsigned short)(resize->size().width()-2), (unsigned short)(resize->size().height()-6)},
+						{0, (short)(resize->size().height()-6), (unsigned short)(resize->size().width()-2), 1},
+						{1, (short)(resize->size().height()-5), (unsigned short)(resize->size().width()-3), 1},
+						{2, (short)(resize->size().height()-4), (unsigned short)(resize->size().width()-5), 1},
+						{3, (short)(resize->size().height()-3), (unsigned short)(resize->size().width()-7), 1}
 				};
 		
 				XShapeCombineRectangles(qt_xdisplay(), listbox->handle(), ShapeBounding, 0, 0,
