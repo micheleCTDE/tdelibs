@@ -102,10 +102,7 @@ install( FILES
     vnd.ms-powerpoint.presentation.macroEnabled.12.desktop
     vnd.ms-powerpoint.template.macroEnabled.12.desktop
     vnd.ms-powerpoint.slideshow.macroEnabled.12.desktop
-    x-lzma.desktop
-    x-tlz.desktop
-    x-txz.desktop
-    x-xz.desktop
+    x-lzma.desktop x-tlzma.desktop x-lzip.desktop x-tlz.desktop x-txz.desktop x-xz.desktop
   DESTINATION ${MIME_INSTALL_DIR}/application )
 
 install( FILES uninstall.desktop DESTINATION ${MIME_INSTALL_DIR}/application RENAME x-applix.desktop )
