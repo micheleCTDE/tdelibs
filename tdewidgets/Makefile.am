@@ -25,12 +25,12 @@ INCLUDES = -I$(top_srcdir)/tdefile $(all_includes)
 
 bin_PROGRAMS = maketdewidgets
 maketdewidgets_SOURCES = maketdewidgets.cpp
-maketdewidgets_LDFLAGS = $(all_libraries) $(KDE_RPATH) $(LIB_QT) -lDCOP $(LIB_TDECORE) $(LIB_TDEUI) -ltdefx $(LIB_TDEIO) -ltdetexteditor
-maketdewidgets_LDADD = $(LIB_QT) ../tdecore/libtdecore.la 
+maketdewidgets_LDFLAGS = $(all_libraries) $(KDE_RPATH) $(LIB_TQT) -lDCOP $(LIB_TDECORE) $(LIB_TDEUI) -ltdefx $(LIB_TDEIO) -ltdetexteditor
+maketdewidgets_LDADD = $(LIB_TQT) ../tdecore/libtdecore.la 
 
 kde_widget_LTLIBRARIES = tdewidgets.la
 tdewidgets_la_LDFLAGS = $(KDE_PLUGIN) -module $(all_libraries)
-tdewidgets_la_LIBADD = $(LIB_TDEIO) $(LIB_TDEABC) $(LIB_QT) $(LIB_TDEUI) $(LIB_TDECORE)
+tdewidgets_la_LIBADD = $(LIB_TDEIO) $(LIB_TDEABC) $(LIB_TQT) $(LIB_TDEUI) $(LIB_TDECORE)
 tdewidgets_la_SOURCES = classpreviews.cpp tdewidgets.cpp
 
 tdewidgets.cpp: $(srcdir)/kde.widgets maketdewidgets

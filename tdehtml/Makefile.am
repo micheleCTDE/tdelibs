@@ -57,7 +57,7 @@ libtdehtml_la_LIBADD = ./xml/libtdehtmlxml.la ./html/libtdehtmlhtml.la \
 	$(LIBTHAI) \
 	$(top_builddir)/tdeprint/libtdeprint.la  \
 	$(top_builddir)/tdeutils/libtdeutils.la \
-	$(top_builddir)/tdewallet/client/libtdewalletclient.la $(top_builddir)/kjs/libkjs.la $(LIB_TDEUI) $(LIB_QT) $(LIB_TDECORE) $(LIB_TDEFILE) $(top_builddir)/dcop/libDCOP.la $(LIBJPEG) $(LIB_X11)
+	$(top_builddir)/tdewallet/client/libtdewalletclient.la $(top_builddir)/kjs/libkjs.la $(LIB_TDEUI) $(LIB_TQT) $(LIB_TDECORE) $(LIB_TDEFILE) $(top_builddir)/dcop/libDCOP.la $(LIBJPEG) $(LIB_X11)
 
 # init_libtdehtml is in libtdehtml.so; init_libtdehtmlpart needs to be in the part
 dummy.cpp: $(srcdir)/Makefile.am
@@ -67,7 +67,7 @@ dummy.cpp: $(srcdir)/Makefile.am
 
 libtdehtmlpart_la_SOURCES = dummy.cpp
 libtdehtmlpart_la_LDFLAGS = -no-undefined -module $(KDE_PLUGIN) $(all_libraries)
-libtdehtmlpart_la_LIBADD = libtdehtml.la $(LIB_QT)
+libtdehtmlpart_la_LIBADD = libtdehtml.la $(LIB_TQT)
 
 # init_tdehtmlimagefactory is in libtdehtml.so; init_tdehtmlimagepart needs to be in the part
 imgdummy.cpp: $(srcdir)/Makefile.am
@@ -77,7 +77,7 @@ imgdummy.cpp: $(srcdir)/Makefile.am
 
 tdehtmlimagepart_la_SOURCES = imgdummy.cpp
 tdehtmlimagepart_la_LDFLAGS = -no-undefined -module $(KDE_PLUGIN) $(all_libraries)
-tdehtmlimagepart_la_LIBADD = libtdehtml.la $(LIB_QT)
+tdehtmlimagepart_la_LIBADD = libtdehtml.la $(LIB_TQT)
 
 INCLUDES = -I$(top_srcdir)/kjs -I$(top_builddir)/kjs -I$(top_srcdir)/kimgio \
 	-I$(srcdir)/java -I$(top_srcdir)/dcop -I$(srcdir)/misc \

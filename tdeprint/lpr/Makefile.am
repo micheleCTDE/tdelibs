@@ -14,7 +14,7 @@ tdeprint_lpr_la_SOURCES = printcapreader.cpp lprhandler.cpp \
 			     editentrydialog.cpp
 tdeprint_lpr_la_LDFLAGS = $(all_libraries) -module -avoid-version -no-undefined
 tdeprint_lpr_la_LIBADD = $(top_builddir)/tdeprint/management/libtdeprint_management.la \
-    $(LIB_QT) $(LIB_TDEPRINT) $(LIB_TDEUI) $(LIB_TDECORE)
+    $(LIB_TQT) $(LIB_TDEPRINT) $(LIB_TDEUI) $(LIB_TDECORE)
 tdeprint_lpr_la_METASOURCES = AUTO
 
 noinst_HEADERS = printcapreader.h \

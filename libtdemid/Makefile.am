@@ -18,7 +18,7 @@ libtdemid_la_SOURCES  = midiout.cc player.cc track.cc midimapper.cc \
 	libtdemid.cc
 
 libtdemid_la_LDFLAGS = $(KDE_MT_LDFLAGS) -version-info 0:95  -no-undefined
-libtdemid_la_LIBADD = $(LIBASOUND) ../tdecore/libtdecore.la $(LIB_QT)
+libtdemid_la_LIBADD = $(LIBASOUND) ../tdecore/libtdecore.la $(LIB_TQT)
 
 DOXYGEN_REFERENCES = tdecore
 include ../admin/Doxyfile.am

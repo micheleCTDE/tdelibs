@@ -11,7 +11,7 @@ kde_module_LTLIBRARIES = tdespell_hspell.la
 tdespell_hspell_la_SOURCES = tdespell_hspellclient.cpp tdespell_hspelldict.cpp
 
 tdespell_hspell_la_LDFLAGS = -module -no-undefined $(KDE_PLUGIN)
-tdespell_hspell_la_LIBADD = ../../ui/libtdespell2.la -lhspell -lz $(LIB_QT) $(LIB_TDECORE)
+tdespell_hspell_la_LIBADD = ../../ui/libtdespell2.la -lhspell -lz $(LIB_TQT) $(LIB_TDECORE)
 
 service_DATA = tdespell_hspell.desktop
 servicedir = $(kde_servicesdir)

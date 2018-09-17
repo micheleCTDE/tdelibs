@@ -4,7 +4,7 @@ INCLUDES = -I$(srcdir)/../client $(all_includes)
 lib_LTLIBRARIES = libtdewalletbackend.la
 
 libtdewalletbackend_la_LDFLAGS = $(KDE_RPATH) $(all_libraries) -version-info 1:0 -no-undefined
-libtdewalletbackend_la_LIBADD = $(LIB_QT) ../../tdecore/libtdecore.la
+libtdewalletbackend_la_LIBADD = $(LIB_TQT) ../../tdecore/libtdecore.la
 libtdewalletbackend_la_SOURCES = blockcipher.cc		\
 			       blowfish.cc		\
 			       cbc.cc			\

@@ -23,7 +23,7 @@ lib_LTLIBRARIES =
 tdeinit_LTLIBRARIES = tdeconf_update.la
 
 tdeconf_update_la_SOURCES = tdeconf_update.cpp
-tdeconf_update_la_LIBADD = $(LIB_TDECORE) $(LIB_QT)
+tdeconf_update_la_LIBADD = $(LIB_TDECORE) $(LIB_TQT)
 tdeconf_update_la_LDFLAGS = $(all_libraries) -module -avoid-version
 
 METASOURCES = AUTO

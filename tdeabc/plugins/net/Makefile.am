@@ -11,7 +11,7 @@ libtdeabc_net_la_COMPILE_FIRST = $(top_builddir)/tdeabc/addressee.h
 
 kde_module_LTLIBRARIES = tdeabc_net.la
 tdeabc_net_la_SOURCES = resourcenetplugin.cpp
-tdeabc_net_la_LDFLAGS	= $(all_libraries) -module $(KDE_PLUGIN) $(LIB_QT) -L../../../tdecore/.libs/ -ltdecore
+tdeabc_net_la_LDFLAGS	= $(all_libraries) -module $(KDE_PLUGIN) $(LIB_TQT) -L../../../tdecore/.libs/ -ltdecore
 tdeabc_net_la_LIBADD	= libtdeabc_net.la
 
 METASOURCES = AUTO

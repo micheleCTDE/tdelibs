@@ -13,7 +13,7 @@ libtderandr_la_SOURCES  = randr.cpp lowlevel_randr.c ktimerdialog.cpp libtderand
 METASOURCES = AUTO
 
 libtderandr_la_LDFLAGS = $(KDE_MT_LDFLAGS) -version-info 0:95  -no-undefined
-libtderandr_la_LIBADD = $(LIBASOUND) ../tdecore/libtdecore.la $(LIB_QT) $(LIB_XRANDR)
+libtderandr_la_LIBADD = $(LIBASOUND) ../tdecore/libtdecore.la $(LIB_TQT) $(LIB_XRANDR)
 
 DOXYGEN_REFERENCES = tdecore
 include ../admin/Doxyfile.am

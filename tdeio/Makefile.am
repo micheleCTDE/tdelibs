@@ -32,7 +32,7 @@ libtdeio_la_LIBADD = kssl/libkssl.la tdeio/libtdeiocore.la \
 	tdeio/libtdesycoca.la bookmarks/libkbookmarks.la tdefile/libtdefile.la \
 	../tdeui/libtdeui.la ../tdesu/libtdesu.la \
 	../tdewallet/client/libtdewalletclient.la \
-	$(LIBZ) $(LIBFAM) $(LIBVOLMGT) $(ACL_LIBS) $(LIB_QT) $(LIB_TDECORE) $(top_builddir)/dcop/libDCOP.la $(LIB_X11)
+	$(LIBZ) $(LIBFAM) $(LIBVOLMGT) $(ACL_LIBS) $(LIB_TQT) $(LIB_TDECORE) $(top_builddir)/dcop/libDCOP.la $(LIB_X11)
 
 magicdir = $(kde_confdir)/magic
 magic_DATA = tdeio.magic tdeio.magic.mgc

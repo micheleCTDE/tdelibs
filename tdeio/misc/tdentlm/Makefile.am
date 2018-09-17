@@ -8,5 +8,5 @@ tdentlminclude_HEADERS = tdentlm.h
 
 libtdentlm_la_SOURCES = tdentlm.cpp des.cpp
 libtdentlm_la_LDFLAGS = $(all_libraries) -version-info 0:0:0 -no-undefined
-libtdentlm_la_LIBADD = $(LIB_TDECORE) $(LIB_QT)
+libtdentlm_la_LIBADD = $(LIB_TDECORE) $(LIB_TQT)
 

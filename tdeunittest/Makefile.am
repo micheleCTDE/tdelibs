@@ -4,13 +4,13 @@ METASOURCES = AUTO
 lib_LTLIBRARIES = libtdeunittest.la
 libtdeunittest_la_SOURCES = runner.cpp tester.cpp
 libtdeunittest_la_LDFLAGS = $(all_libraries) $(KDE_RPATH) -version-info 1:0:0
-libtdeunittest_la_LIBADD = $(LIB_TDECORE) $(LIB_QT)
+libtdeunittest_la_LIBADD = $(LIB_TDECORE) $(LIB_TQT)
 
 libtdeunittestinclude_HEADERS = runner.h tester.h module.h
 libtdeunittestincludedir = $(includedir)/tdeunittest
 
 bin_PROGRAMS = tdeunittestmodrunner
-tdeunittestmodrunner_LDFLAGS = $(all_libraries) $(KDE_RPATH) $(LIB_QT) -lDCOP $(LIB_TDECORE) $(LIB_TDEUI) -ltdefx $(LIB_TDEIO) -ltdetexteditor
+tdeunittestmodrunner_LDFLAGS = $(all_libraries) $(KDE_RPATH) $(LIB_TQT) -lDCOP $(LIB_TDECORE) $(LIB_TDEUI) -ltdefx $(LIB_TDEIO) -ltdetexteditor
 tdeunittestmodrunner_LDADD = libtdeunittest.la $(LIB_TDECORE)
 tdeunittestmodrunner_SOURCES = modrunner.cpp
 

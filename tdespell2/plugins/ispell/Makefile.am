@@ -18,7 +18,7 @@ tdespell_ispell_la_SOURCES = tdespell_ispellclient.cpp tdespell_ispelldict.cpp \
 	ispell_checker.cpp
 
 tdespell_ispell_la_LDFLAGS = -module -no-undefined $(KDE_PLUGIN)
-tdespell_ispell_la_LIBADD = ../../ui/libtdespell2.la  $(LIB_QT) $(LIB_TDECORE)
+tdespell_ispell_la_LIBADD = ../../ui/libtdespell2.la  $(LIB_TQT) $(LIB_TDECORE)
 
 service_DATA = tdespell_ispell.desktop
 servicedir = $(kde_servicesdir)
