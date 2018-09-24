@@ -47,7 +47,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <limits.h>
 #endif
 
-#define QT_CLEAN_NAMESPACE 1
 #include <tqfile.h>
 #include <tqtextstream.h>
 #include <tqdatastream.h>
