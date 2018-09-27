@@ -136,7 +136,7 @@ scriptsdir = $(kde_bindir)
 libtdeui_la_METASOURCES = AUTO
 libtdeui_la_NMCHECK = $(srcdir)/libtdeui.nmcheck
 libtdeui_la_NMCHECKWEAK = $(srcdir)/libtdeui_weak.nmcheck $(top_srcdir)/tdecore/libtdecore_weak.nmcheck \
-	$(top_srcdir)/dcop/libDCOP_weak.nmcheck $(top_srcdir)/tdecore/libqt-mt_weak.nmcheck
+	$(top_srcdir)/dcop/libDCOP_weak.nmcheck $(top_srcdir)/tdecore/libtqt-mt_weak.nmcheck
 
 rcdir = $(kde_confdir)/ui
 rc_DATA = ui_standards.rc

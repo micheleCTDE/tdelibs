@@ -1,4 +1,4 @@
-## Makefile.am for libqt-addon
+## Makefile.am for libtqt-addon
 
 # this is the program that gets installed.  it's name is used for all
 # of the other Makefile.am variables

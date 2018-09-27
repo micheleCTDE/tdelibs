@@ -353,7 +353,7 @@
 #undef HAVE_LIBPTHREAD
 
 /* Define to 1 if you have the `qt-mt' library (-lqt-mt). */
-#undef HAVE_LIBQT_MT
+#undef HAVE_LIBTQT_MT
 
 /* Defined if you have libthai and want to have it compiled in */
 #undef HAVE_LIBTHAI
