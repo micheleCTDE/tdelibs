@@ -503,7 +503,7 @@ int main(int argc, char **argv)
 
 Compiled with:
 
-g++ -O2 -o testit testit.cpp -I$QTDIR/include -L$QTDIR/lib -ltdecore
+g++ -O2 -o testit testit.cpp -I$TQTDIR/include -L$TQTDIR/lib -ltdecore
 
 on Linux yields the following memory use statistics:
 

@@ -6,5 +6,5 @@ exists( $(KDELIBS)/win/3rdparty/zlib/zlib.h ) {
 	LIBS += $$KDELIBDESTDIR\zdll.lib
 }
 !exists( $(KDELIBS)/win/3rdparty/zlib/zlib.h ) {
-	INCLUDEPATH += $(QTDIR)/src/3rdparty/zlib
+	INCLUDEPATH += $(TQTDIR)/src/3rdparty/zlib
 }

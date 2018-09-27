@@ -23,7 +23,7 @@ int main( int argc, char ** argv )
     if (argc > 1)
         home = argv[1];
     else
-        home = TQString(getenv("QTDIR")) + "/doc/html/index.html";
+        home = TQString(getenv("TQTDIR")) + "/doc/html/index.html";
 
     
     HelpWindow *help = new HelpWindow(home, ".", 0, "help viewer");

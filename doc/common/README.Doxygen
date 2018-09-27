@@ -85,12 +85,12 @@ Differences with current dox: <TODO>
 # sh /mnt/src/tdepim/doc/api/doxygen.sh /mnt/src/tdepim kpilot/lib
 # 
 # When generating dox for tdelibs, a tag file for Qt is also created.
-# The location of Qt is specified indirectly through $QTDOCDIR or,
-# if that is not set, $QTDIR, or otherwise guessed. You may explicitly
-# set the location of a pre-generated tag file with $QTDOCTAG. One
+# The location of Qt is specified indirectly through $TQTDOCDIR or,
+# if that is not set, $TQTDIR, or otherwise guessed. You may explicitly
+# set the location of a pre-generated tag file with $TQTDOCTAG. One
 # typical approach might be:
 #
-# QTDOCTAG=$QTDIR/doc/qt.tag QTDOCDIR=http://doc.trolltech.com/3.3/
+# TQTDOCTAG=$TQTDIR/doc/qt.tag TQTDOCDIR=http://doc.trolltech.com/3.3/
 #
 # Finally, there is a --no-recurse option for top-level generation
 # that avoids generating all the subdirectories as well. It also

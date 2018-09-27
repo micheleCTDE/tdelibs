@@ -71,7 +71,7 @@ dist-hook:
 	cd $(top_distdir) && perl $(top_srcdir)/admin/am_edit -padmin
 
 # Rule for generating HTML documentation [you need kdoc installed]
-# Don't forget to run qt2kdoc first (qt2kdoc $QTDIR/doc/html)
+# Don't forget to run qt2kdoc first (qt2kdoc $TQTDIR/doc/html)
 # The tdelibs docu will end up in ./srcdoc/
 kdedoc:
 	cd $(top_srcdir) && \
@@ -101,7 +101,7 @@ apidox-am-toplevel-tdelibs: $(top_builddir)/apidocs/qt/qt.tag
 $(top_builddir)/apidocs/qt/qt.tag:
 	@echo "*** Creating a tag file for the Qt library:"; \
 	$(mkinstalldirs) $(top_builddir)/apidocs/qt; \
-	doxytag -t $(top_builddir)/apidocs/qt/qt.tag $(QTDOCDIR)
+	doxytag -t $(top_builddir)/apidocs/qt/qt.tag $(TQTDOCDIR)
 
 install-data-local: install-apidox-tdelibs
 
