@@ -306,7 +306,7 @@
     <item> QT_NO_SPLITTER </item>
     <item> QT_NO_STANDARDITEMMODEL </item>
     <item> QT_NO_STATEMACHINE </item>
-    <item> QT_NO_STL_WCHAR </item>
+    <item> TQT_NO_STL_WCHAR </item>
     <item> QT_NO_STRINGLISTMODEL </item>
     <item> QT_NO_STYLE_CDE </item>
     <item> QT_NO_STYLE_CLEANLOOKS </item>
@@ -339,7 +339,7 @@
     <item> QT_NO_TOOLBAR </item>
     <item> QT_NO_TOOLBOX </item>
     <item> QT_NO_TOOLBUTTON </item>
-    <item> QT_NO_TRANSLATION_UTF8 </item>
+    <item> TQT_NO_TRANSLATION_UTF8 </item>
     <item> QT_NO_TREEVIEW </item>
     <item> QT_NO_TREEWIDGET </item>
     <item> QT_NO_UNDOGROUP </item>

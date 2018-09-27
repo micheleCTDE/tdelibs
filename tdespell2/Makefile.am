@@ -3,7 +3,7 @@ METASOURCES = AUTO
 
 noinst_LTLIBRARIES = libtdespell2base.la
 
-AM_CPPFLAGS = -DKDE_NO_COMPAT -DQT_NO_COMPAT -I$(top_srcdir)/tdeutils $(all_includes)
+AM_CPPFLAGS = -DKDE_NO_COMPAT -DTQT_NO_COMPAT -I$(top_srcdir)/tdeutils $(all_includes)
 
 tdespell2baseincludedir = $(includedir)/tdespell2
 

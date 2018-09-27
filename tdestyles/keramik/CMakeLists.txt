@@ -10,7 +10,7 @@
 #################################################
 
 add_definitions(
-  -UQT_NO_ASCII_CAST
+  -UTQT_NO_ASCII_CAST
   -DQT_PLUGIN
 )
 

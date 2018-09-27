@@ -26,8 +26,8 @@ link_directories(
 
 add_definitions (
     -DKDE_NO_COMPAT
-    -DQT_NO_COMPAT
-    -DQT_NO_ASCII_CAST
+    -DTQT_NO_COMPAT
+    -DTQT_NO_ASCII_CAST
 )
 
 tde_add_check_executable( tdewalletsync  AUTOMOC LINK tdewalletclient-shared )

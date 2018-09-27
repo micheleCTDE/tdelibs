@@ -5,8 +5,8 @@
 // invoke "make test" to generate the binary outside KDE CVS
 
 // fix the symptoms, not the illness ;-)
-#ifdef QT_NO_ASCII_CAST
-#  undef QT_NO_ASCII_CAST
+#ifdef TQT_NO_ASCII_CAST
+#  undef TQT_NO_ASCII_CAST
 #endif
 
 #ifdef DATAKIOSLAVE

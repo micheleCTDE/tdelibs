@@ -136,7 +136,7 @@ typedef int mode_t;
 # endif
 
 //operator (char*) caused errors
-//#define QT_NO_ASCII_CAST
+//#define TQT_NO_ASCII_CAST
 
 /* warning C4150: deletion of pointer to incomplete type 'type'; no destructor called
 

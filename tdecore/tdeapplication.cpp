@@ -32,7 +32,7 @@
 // #error tqtranslator.h was already included
 // #endif // TQTRANSLATOR_H
 
-#undef QT_NO_TRANSLATION
+#undef TQT_NO_TRANSLATION
 #undef TQT_NO_TRANSLATION
 #include <tqtranslator.h>
 
@@ -43,7 +43,7 @@
 #include "tdeapplication.h"
 #undef TDEAPPLICATION_BINARY_COMPAT_HACK
 
-#define QT_NO_TRANSLATION
+#define TQT_NO_TRANSLATION
 #define TQT_NO_TRANSLATION
 #include <tqdir.h>
 #include <tqptrcollection.h>
