@@ -32,7 +32,7 @@ class TQDataStream;
  * the common functionality for servicetypes and services.
  * 
  * @internal
- * @see http://developer.kde.org/documentation/library/kdeqt/trinityarch/tdesycoca.html 
+ * @see http://developer.kde.org/documentation/library/kdetqt/trinityarch/tdesycoca.html 
  */
 class TDECORE_EXPORT KSycocaEntry : public TDEShared
 {

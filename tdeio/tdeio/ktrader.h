@@ -151,7 +151,7 @@ public:
      *                    a number
      *
      * @return A list of services that satisfy the query
-     * @see http://developer.kde.org/documentation/library/kdeqt/tradersyntax.html
+     * @see http://developer.kde.org/documentation/library/kdetqt/tradersyntax.html
      */
     OfferList query( const TQString& servicetype, const TQString& genericServiceType,
                      const TQString& constraint /*= TQString::null*/,
