@@ -22,7 +22,7 @@ DEALINGS IN THE SOFTWARE.
 
 ****************************************************************************/
 
-#undef QT_NO_CAST_ASCII
+#undef TQT_NO_CAST_ASCII
 
 // See description in tdestartupconfig.cpp .
 

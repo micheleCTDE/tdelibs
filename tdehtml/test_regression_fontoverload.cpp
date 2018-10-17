@@ -21,8 +21,8 @@
  */
 
 #include "ecma/kjs_proxy.h"
-#define QT_NO_XRANDR 1
-#define QT_NO_XFTFREETYPE 1
+#define TQT_NO_XRANDR 1
+#define TQT_NO_XFTFREETYPE 1
 #include <private/qfontengine_p.h>
 #include <tqfontdatabase.h>
 #include <tqfont.h>

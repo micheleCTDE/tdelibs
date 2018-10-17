@@ -504,7 +504,7 @@ void TDEIconViewItem::calcRect( const TQString& text_ )
     int pw = 0;
     int ph = 0;
 
-#ifndef QT_NO_PICTURE
+#ifndef TQT_NO_PICTURE
     if ( picture() ) {
         TQRect br = picture()->boundingRect();
         pw = br.width() + 2;
@@ -685,7 +685,7 @@ void TDEIconViewItem::paintPixmap( TQPainter *p, const TQColorGroup &cg )
 {
     TDEIconView *kview = static_cast<TDEIconView *>(iconView());
 
-#ifndef QT_NO_PICTURE
+#ifndef TQT_NO_PICTURE
     if ( picture() ) {
 	TQPicture *pic = picture();
 	if ( isSelected() ) {

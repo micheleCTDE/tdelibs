@@ -25,7 +25,7 @@ link_directories(
 )
 
 add_definitions(
-    -DQT_NO_CAST_ASCII
+    -DTQT_NO_CAST_ASCII
     -DSRCDIR="${CMAKE_CURRENT_SOURCE_DIR}"
 )
 

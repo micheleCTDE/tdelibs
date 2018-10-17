@@ -64,7 +64,7 @@
 #include <tqstylefactory.h>
 #include <tqmetaobject.h>
 #include <tqimage.h>
-#ifndef QT_NO_SQL
+#ifndef TQT_NO_SQL
 #include <tqsqlpropertymap.h>
 #endif
 
@@ -2610,7 +2610,7 @@ void TDEApplication::propagateSettings(SettingsCategory arg)
 
 void TDEApplication::installKDEPropertyMap()
 {
-#ifndef QT_NO_SQL
+#ifndef TQT_NO_SQL
     static bool installed = false;
     if (installed) return;
     installed = true;

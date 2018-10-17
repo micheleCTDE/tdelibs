@@ -69,7 +69,7 @@ signals:
     void receivedDropEvent( int, TQDropEvent * );
     void moveTab( int, int );
     void closeRequest( int );
-#ifndef QT_NO_WHEELEVENT
+#ifndef TQT_NO_WHEELEVENT
     void wheelDelta( int );
 #endif
 
@@ -78,7 +78,7 @@ protected:
     virtual void mousePressEvent( TQMouseEvent *e );
     virtual void mouseMoveEvent( TQMouseEvent *e );
     virtual void mouseReleaseEvent( TQMouseEvent *e );
-#ifndef QT_NO_WHEELEVENT
+#ifndef TQT_NO_WHEELEVENT
     virtual void wheelEvent( TQWheelEvent *e );
 #endif
 

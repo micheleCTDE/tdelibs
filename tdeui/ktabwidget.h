@@ -277,7 +277,7 @@ protected:
     virtual void dragMoveEvent( TQDragMoveEvent * );
     virtual void dropEvent( TQDropEvent * );
     unsigned int tabBarWidthForMaxChars( uint maxLength );
-#ifndef QT_NO_WHEELEVENT
+#ifndef TQT_NO_WHEELEVENT
     virtual void wheelEvent( TQWheelEvent *e );
 #endif
     virtual void resizeEvent( TQResizeEvent * );
@@ -289,7 +289,7 @@ protected slots:
     virtual void mouseDoubleClick( int );
     virtual void mouseMiddleClick( int );
     virtual void closeRequest( int );
-#ifndef QT_NO_WHEELEVENT
+#ifndef TQT_NO_WHEELEVENT
     virtual void wheelDelta( int );
 #endif
 

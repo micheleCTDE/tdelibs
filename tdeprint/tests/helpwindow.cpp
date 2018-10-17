@@ -227,7 +227,7 @@ void HelpWindow::aboutQt()
 
 void HelpWindow::openFile()
 {
-#ifndef QT_NO_FILEDIALOG
+#ifndef TQT_NO_FILEDIALOG
     TQString fn = TQFileDialog::getOpenFileName( TQString::null, TQString::null, this );
     if ( !fn.isEmpty() )
 	browser->setSource( fn );

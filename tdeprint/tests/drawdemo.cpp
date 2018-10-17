@@ -176,7 +176,7 @@ DrawView::DrawView()
 //
 DrawView::~DrawView()
 {
-#ifndef QT_NO_PRINTER
+#ifndef TQT_NO_PRINTER
     delete printer;
 #endif
 }
@@ -208,7 +208,7 @@ void DrawView::drawIt( TQPainter *p )
 
 void DrawView::printIt()
 {
-#ifndef QT_NO_PRINTER
+#ifndef TQT_NO_PRINTER
     if ( printer->setup( this ) ) {
         TQPainter paint( printer );
         drawIt( &paint );

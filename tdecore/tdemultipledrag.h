@@ -20,7 +20,7 @@
 #ifndef TDEMULTIPLEDRAG_H
 #define TDEMULTIPLEDRAG_H
 
-#ifndef QT_NO_DRAGANDDROP
+#ifndef TQT_NO_DRAGANDDROP
 
 #include <tqdragobject.h>
 #include <tqvaluelist.h>
@@ -100,6 +100,6 @@ private:
     KMultipleDragPrivate* d;
 };
 
-#endif // QT_NO_DRAGANDDROP
+#endif // TQT_NO_DRAGANDDROP
 
 #endif // TDEMULTIPLEDRAG_H

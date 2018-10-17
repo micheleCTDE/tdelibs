@@ -533,7 +533,7 @@ TQDataStream & operator>> (TQDataStream & s, KURL & a)
     return s;
 }
 
-#ifndef QT_NO_NETWORKPROTOCOL
+#ifndef TQT_NO_NETWORKPROTOCOL
 KURL::KURL( const TQUrl &u )
 {
   d = new KURLPrivate();
@@ -1065,7 +1065,7 @@ KURL& KURL::operator=( const char * _url )
   return *this;
 }
 
-#ifndef QT_NO_NETWORKPROTOCOL
+#ifndef TQT_NO_NETWORKPROTOCOL
 KURL& KURL::operator=( const TQUrl & u )
 {
   m_strProtocol = u.protocol();

@@ -279,7 +279,7 @@ void KTabBar::dropEvent( TQDropEvent *e )
     TQTabBar::dropEvent( e );
 }
 
-#ifndef QT_NO_WHEELEVENT
+#ifndef TQT_NO_WHEELEVENT
 void KTabBar::wheelEvent( TQWheelEvent *e )
 {
     if ( e->orientation() == Qt::Horizontal )

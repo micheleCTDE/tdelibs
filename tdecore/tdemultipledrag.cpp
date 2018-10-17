@@ -20,7 +20,7 @@
 #include "tdemultipledrag.h"
 #include "kdebug.h"
 
-#ifndef QT_NO_DRAGANDDROP
+#ifndef TQT_NO_DRAGANDDROP
 
 KMultipleDrag::KMultipleDrag( TQWidget *dragSource, const char *name )
     : TQDragObject( dragSource, name )
