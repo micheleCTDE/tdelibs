@@ -1066,7 +1066,7 @@ KLegacyStylePrivate::KLegacyStylePrivate()
 
     if (! imageCache) {
 	imageCache = new TQDict<TQImage>(imageCacheSize);
-	CHECK_PTR(imageCache);
+	TQ_CHECK_PTR(imageCache);
 
 	imageCache->setAutoDelete(true);
     }
@@ -1074,7 +1074,7 @@ KLegacyStylePrivate::KLegacyStylePrivate()
     styleDict.setAutoDelete(true);
 
     gtktree = initialize(gtkDict);
-    CHECK_PTR(gtktree);
+    TQ_CHECK_PTR(gtktree);
 
     if (! gtktree->d) {
 	gtktree->d = new KLegacyStyleData;
