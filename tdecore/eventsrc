@@ -1674,7 +1674,7 @@ Comment[zh_TW]=TDE 正在啟動
 default_presentation=1
 default_sound=KDE_Startup_1.ogg
 
-[exitkde]
+[exittde]
 Name=Logout
 Name[af]=Teken af
 Name[ar]=الخروج
