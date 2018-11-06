@@ -63,16 +63,8 @@ void TDERootSystemDevice::internalSetPowerStates(TDESystemPowerStateList ps) {
 	m_powerStates = ps;
 }
 
-TDESystemHibernationMethodList TDERootSystemDevice::hibernationMethods() {
-	return m_hibernationMethods;
-}
-
 void TDERootSystemDevice::internalSetHibernationMethods(TDESystemHibernationMethodList hm) {
 	m_hibernationMethods = hm;
-}
-
-TDESystemHibernationMethod::TDESystemHibernationMethod TDERootSystemDevice::hibernationMethod() {
-	return m_hibernationMethod;
 }
 
 void TDERootSystemDevice::internalSetHibernationMethod(TDESystemHibernationMethod::TDESystemHibernationMethod hm) {
@@ -115,39 +107,6 @@ bool TDERootSystemDevice::canSetHibernationMethod() {
 	return FALSE;
 }
 
-bool TDERootSystemDevice::canStandby() {
-	TQString statenode = "/sys/power/state";
-	int rval = access (statenode.ascii(), W_OK);
-	if (rval == 0) {
-		if (powerStates().contains(TDESystemPowerState::Standby)) {
-			return TRUE;
-		}
-		else {
-			return FALSE;
-		}
-	}
-
-#ifdef WITH_TDEHWLIB_DAEMONS
-	{
-		TQT_DBusConnection dbusConn = TQT_DBusConnection::addConnection(TQT_DBusConnection::SystemBus);
-		if (dbusConn.isConnected()) {
-			// can standby?
-			TQT_DBusMessage msg = TQT_DBusMessage::methodCall(
-						"org.trinitydesktop.hardwarecontrol",
-						"/org/trinitydesktop/hardwarecontrol",
-						"org.trinitydesktop.hardwarecontrol.Power",
-						"CanStandby");
-			TQT_DBusMessage reply = dbusConn.sendWithReply(msg);
-			if (reply.type() == TQT_DBusMessage::ReplyMessage && reply.count() == 1) {
-				return reply[0].toBool();
-			}
-		}
-	}
-#endif // WITH_TDEHWLIB_DAEMONS
-
-	return FALSE;
-}
-
 bool TDERootSystemDevice::canFreeze() {
 	TQString statenode = "/sys/power/state";
 	int rval = access (statenode.ascii(), W_OK);
@@ -170,6 +129,39 @@ bool TDERootSystemDevice::canFreeze() {
 						"/org/trinitydesktop/hardwarecontrol",
 						"org.trinitydesktop.hardwarecontrol.Power",
 						"CanFreeze");
+			TQT_DBusMessage reply = dbusConn.sendWithReply(msg);
+			if (reply.type() == TQT_DBusMessage::ReplyMessage && reply.count() == 1) {
+				return reply[0].toBool();
+			}
+		}
+	}
+#endif // WITH_TDEHWLIB_DAEMONS
+
+	return FALSE;
+}
+
+bool TDERootSystemDevice::canStandby() {
+	TQString statenode = "/sys/power/state";
+	int rval = access (statenode.ascii(), W_OK);
+	if (rval == 0) {
+		if (powerStates().contains(TDESystemPowerState::Standby)) {
+			return TRUE;
+		}
+		else {
+			return FALSE;
+		}
+	}
+
+#ifdef WITH_TDEHWLIB_DAEMONS
+	{
+		TQT_DBusConnection dbusConn = TQT_DBusConnection::addConnection(TQT_DBusConnection::SystemBus);
+		if (dbusConn.isConnected()) {
+			// can standby?
+			TQT_DBusMessage msg = TQT_DBusMessage::methodCall(
+						"org.trinitydesktop.hardwarecontrol",
+						"/org/trinitydesktop/hardwarecontrol",
+						"org.trinitydesktop.hardwarecontrol.Power",
+						"CanStandby");
 			TQT_DBusMessage reply = dbusConn.sendWithReply(msg);
 			if (reply.type() == TQT_DBusMessage::ReplyMessage && reply.count() == 1) {
 				return reply[0].toBool();
@@ -294,6 +286,82 @@ bool TDERootSystemDevice::canSuspend() {
 	return FALSE;
 }
 
+bool TDERootSystemDevice::canHybridSuspend() {
+	TQString statenode = "/sys/power/state";
+	TQString disknode  = "/sys/power/disk";
+	int state_rval = access (statenode.ascii(), W_OK);
+	int disk_rval  = access (disknode.ascii(), W_OK);
+	if (state_rval == 0 && disk_rval == 0) {
+		if (powerStates().contains(TDESystemPowerState::HybridSuspend)) {
+			return TRUE;
+		}
+		else {
+			return FALSE;
+		}
+	}
+
+#ifdef WITH_LOGINDPOWER
+	{
+		TQT_DBusConnection dbusConn = TQT_DBusConnection::addConnection(TQT_DBusConnection::SystemBus);
+		if (dbusConn.isConnected()) {
+			// can hybrid suspend?
+			TQT_DBusMessage msg = TQT_DBusMessage::methodCall(
+						"org.freedesktop.login1",
+						"/org/freedesktop/login1",
+						"org.freedesktop.login1.Manager",
+						"CanHybridSleep");
+			TQT_DBusMessage reply = dbusConn.sendWithReply(msg);
+			if (reply.type() == TQT_DBusMessage::ReplyMessage && reply.count() == 1) {
+				return (reply[0].toString() == "yes");
+			}
+		}
+	}
+#endif // WITH_LOGINDPOWER
+
+	// No support "hybrid suspend" in org.freedesktop.UPower
+	// No support "hybrid suspend" in org.freedesktop.DeviceKit.Power
+
+#ifdef WITH_HAL
+	{
+		TQT_DBusConnection dbusConn = TQT_DBusConnection::addConnection(TQT_DBusConnection::SystemBus);
+		if (dbusConn.isConnected()) {
+			TQT_DBusProxy halProperties("org.freedesktop.Hal", "/org/freedesktop/Hal/devices/computer", "org.freedesktop.Hal.Device", dbusConn);
+			if (halProperties.canSend()) {
+				// can hybrid suspend?
+				TQValueList<TQT_DBusData> params;
+				TQT_DBusMessage reply;
+				params.clear();
+				params << TQT_DBusData::fromString("power_management.can_suspend_hybrid");
+				reply = halProperties.sendWithReply("GetPropertyBoolean", params);
+				if (reply.type() == TQT_DBusMessage::ReplyMessage && reply.count() == 1) {
+					return reply[0].toBool();
+				}
+			}
+		}
+	}
+#endif // WITH_HAL
+
+#ifdef WITH_TDEHWLIB_DAEMONS
+	{
+		TQT_DBusConnection dbusConn = TQT_DBusConnection::addConnection(TQT_DBusConnection::SystemBus);
+		if (dbusConn.isConnected()) {
+			// can hybrid suspend?
+			TQT_DBusMessage msg = TQT_DBusMessage::methodCall(
+						"org.trinitydesktop.hardwarecontrol",
+						"/org/trinitydesktop/hardwarecontrol",
+						"org.trinitydesktop.hardwarecontrol.Power",
+						"CanHybridSuspend");
+			TQT_DBusMessage reply = dbusConn.sendWithReply(msg);
+			if (reply.type() == TQT_DBusMessage::ReplyMessage && reply.count() == 1) {
+				return reply[0].toBool();
+			}
+		}
+	}
+#endif // WITH_TDEHWLIB_DAEMONS
+
+	return FALSE;
+}
+
 bool TDERootSystemDevice::canHibernate() {
 	TQString statenode = "/sys/power/state";
 	TQString disknode  = "/sys/power/disk";
@@ -398,82 +466,6 @@ bool TDERootSystemDevice::canHibernate() {
 						"/org/trinitydesktop/hardwarecontrol",
 						"org.trinitydesktop.hardwarecontrol.Power",
 						"CanHibernate");
-			TQT_DBusMessage reply = dbusConn.sendWithReply(msg);
-			if (reply.type() == TQT_DBusMessage::ReplyMessage && reply.count() == 1) {
-				return reply[0].toBool();
-			}
-		}
-	}
-#endif // WITH_TDEHWLIB_DAEMONS
-
-	return FALSE;
-}
-
-bool TDERootSystemDevice::canHybridSuspend() {
-	TQString statenode = "/sys/power/state";
-	TQString disknode  = "/sys/power/disk";
-	int state_rval = access (statenode.ascii(), W_OK);
-	int disk_rval  = access (disknode.ascii(), W_OK);
-	if (state_rval == 0 && disk_rval == 0) {
-		if (powerStates().contains(TDESystemPowerState::HybridSuspend)) {
-			return TRUE;
-		}
-		else {
-			return FALSE;
-		}
-	}
-
-#ifdef WITH_LOGINDPOWER
-	{
-		TQT_DBusConnection dbusConn = TQT_DBusConnection::addConnection(TQT_DBusConnection::SystemBus);
-		if (dbusConn.isConnected()) {
-			// can hybrid suspend?
-			TQT_DBusMessage msg = TQT_DBusMessage::methodCall(
-						"org.freedesktop.login1",
-						"/org/freedesktop/login1",
-						"org.freedesktop.login1.Manager",
-						"CanHybridSleep");
-			TQT_DBusMessage reply = dbusConn.sendWithReply(msg);
-			if (reply.type() == TQT_DBusMessage::ReplyMessage && reply.count() == 1) {
-				return (reply[0].toString() == "yes");
-			}
-		}
-	}
-#endif // WITH_LOGINDPOWER
-
-	// No support "hybrid suspend" in org.freedesktop.UPower
-	// No support "hybrid suspend" in org.freedesktop.DeviceKit.Power
-
-#ifdef WITH_HAL
-	{
-		TQT_DBusConnection dbusConn = TQT_DBusConnection::addConnection(TQT_DBusConnection::SystemBus);
-		if (dbusConn.isConnected()) {
-			TQT_DBusProxy halProperties("org.freedesktop.Hal", "/org/freedesktop/Hal/devices/computer", "org.freedesktop.Hal.Device", dbusConn);
-			if (halProperties.canSend()) {
-				// can hybrid suspend?
-				TQValueList<TQT_DBusData> params;
-				TQT_DBusMessage reply;
-				params.clear();
-				params << TQT_DBusData::fromString("power_management.can_suspend_hybrid");
-				reply = halProperties.sendWithReply("GetPropertyBoolean", params);
-				if (reply.type() == TQT_DBusMessage::ReplyMessage && reply.count() == 1) {
-					return reply[0].toBool();
-				}
-			}
-		}
-	}
-#endif // WITH_HAL
-
-#ifdef WITH_TDEHWLIB_DAEMONS
-	{
-		TQT_DBusConnection dbusConn = TQT_DBusConnection::addConnection(TQT_DBusConnection::SystemBus);
-		if (dbusConn.isConnected()) {
-			// can hybrid suspend?
-			TQT_DBusMessage msg = TQT_DBusMessage::methodCall(
-						"org.trinitydesktop.hardwarecontrol",
-						"/org/trinitydesktop/hardwarecontrol",
-						"org.trinitydesktop.hardwarecontrol.Power",
-						"CanHybridSuspend");
 			TQT_DBusMessage reply = dbusConn.sendWithReply(msg);
 			if (reply.type() == TQT_DBusMessage::ReplyMessage && reply.count() == 1) {
 				return reply[0].toBool();
