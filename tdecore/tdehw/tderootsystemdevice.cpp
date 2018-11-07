@@ -63,8 +63,16 @@ void TDERootSystemDevice::internalSetPowerStates(TDESystemPowerStateList ps) {
 	m_powerStates = ps;
 }
 
+TDESystemHibernationMethodList TDERootSystemDevice::hibernationMethods() {
+	return m_hibernationMethods;
+}
+
 void TDERootSystemDevice::internalSetHibernationMethods(TDESystemHibernationMethodList hm) {
 	m_hibernationMethods = hm;
+}
+
+TDESystemHibernationMethod::TDESystemHibernationMethod TDERootSystemDevice::hibernationMethod() {
+	return m_hibernationMethod;
 }
 
 void TDERootSystemDevice::internalSetHibernationMethod(TDESystemHibernationMethod::TDESystemHibernationMethod hm) {

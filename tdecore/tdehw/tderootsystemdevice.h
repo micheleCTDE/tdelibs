@@ -97,6 +97,16 @@ class TDECORE_EXPORT TDERootSystemDevice : public TDEGenericDevice
 		TDESystemPowerStateList powerStates();
 
 		/**
+		* @return a TDESystemHibernationMethodList with all available hibernation methods
+		*/
+		TDESystemHibernationMethodList hibernationMethods();
+
+		/**
+		* @return a TDESystemHibernationMethod::TDESystemHibernationMethod with the current hibernation method
+		*/
+		TDESystemHibernationMethod::TDESystemHibernationMethod hibernationMethod();
+
+		/**
 		* @return an unsigned long with the number of bytes required to hibernate
 		*/
 		unsigned long diskSpaceNeededForHibernation();
