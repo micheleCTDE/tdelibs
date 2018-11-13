@@ -604,12 +604,12 @@ if( WITH_UTEMPTER )
     find_program( UTEMPTER_HELPER utempter
       PATHS
         /usr/lib/${CMAKE_LIBRARY_ARCHITECTURE}/utempter
-        /usr/lib/utempter
+        /usr/lib${LIB_SUFFIX}/utempter
         /usr/libexec/utempter
         /usr/libexec
         /usr/sbin
         /usr/local/lib/${CMAKE_LIBRARY_ARCHITECTURE}/utempter
-        /usr/local/lib/utempter
+        /usr/local/lib${LIB_SUFFIX}/utempter
         /usr/local/libexec/utempter
         /usr/local/libexec
         /usr/local/sbin
