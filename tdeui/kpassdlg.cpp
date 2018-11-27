@@ -138,8 +138,8 @@ KPasswordEdit::~KPasswordEdit()
 {
 }
 
-const char *KPasswordEdit::password() const {
-    return text().ascii();
+TQString KPasswordEdit::password() const {
+    return text();
 }
 
 void KPasswordEdit::erase()
@@ -404,7 +404,7 @@ void KPasswordDialog::erase()
 void KPasswordDialog::slotOk()
 {
     if (m_Type == NewPassword) {
-	if (strcmp(m_pEdit->password(), m_pEdit2->password())) {
+	if (m_pEdit->password() != m_pEdit2->password()) {
 	    KMessageBox::sorry(this, i18n("You entered two different "
 		    "passwords. Please try again."));
 	    erase();
@@ -459,8 +459,7 @@ void KPasswordDialog::slotLayout()
 }
 
 
-// static . antlarr: KDE 4: Make it const TQString & prompt
-int KPasswordDialog::getPassword(TQCString &password, TQString prompt,
+int KPasswordDialog::getPassword(TQString &password, TQString prompt,
 	int *keep)
 {
     const bool enableKeep = (keep && *keep);
@@ -477,7 +476,7 @@ int KPasswordDialog::getPassword(TQCString &password, TQString prompt,
 
 
 // static . antlarr: KDE 4: Make it const TQString & prompt
-int KPasswordDialog::getNewPassword(TQCString &password, TQString prompt)
+int KPasswordDialog::getNewPassword(TQString &password, TQString prompt)
 {
     KPasswordDialog* const dlg = new KPasswordDialog(NewPassword, prompt);
     const int ret = dlg->exec();
@@ -502,8 +501,8 @@ void KPasswordDialog::virtual_hook( int id, void* data )
 void KPasswordDialog::enableOkBtn()
 {
     if (m_Type == NewPassword) {
-      const bool match = strcmp(m_pEdit->password(), m_pEdit2->password()) == 0
-                   && (d->allowEmptyPasswords || m_pEdit->password()[0]);
+      const bool match = (m_pEdit->password() == m_pEdit2->password())
+                   && (d->allowEmptyPasswords || !m_pEdit->password().isEmpty());
 
       const TQString pass(m_pEdit->password());
 
@@ -515,7 +514,7 @@ void KPasswordDialog::enableOkBtn()
           enableButtonOK( match );
       }
 
-      if ( match && d->allowEmptyPasswords && m_pEdit->password()[0] == 0 ) {
+      if ( match && d->allowEmptyPasswords && m_pEdit->password().isEmpty() ) {
           d->m_MatchLabel->setText( i18n("Password is empty") );
       } else {
           if ((int) pass.length() < minPasswordLength) {
