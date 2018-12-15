@@ -399,7 +399,6 @@ void reply_SetSuspend(DBusMessage* msg, DBusConnection* conn, bool result) {
 }
 
 void reply_CanSetHibernationMethod(DBusMessage* msg, DBusConnection* conn) {
-
 	// check if path is writable
 	reply_CanSetGivenPath(msg, conn, "/sys/power/disk");
 }
