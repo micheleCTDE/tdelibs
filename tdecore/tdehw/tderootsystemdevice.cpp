@@ -644,7 +644,7 @@ void TDERootSystemDevice::setHibernationMethod(TDESystemHibernationMethod::TDESy
 	}
 }
 
-bool check_CanSetSuspend(char* state, char* disk, char* mem) {
+bool CanSetSuspend(const char* state, const char* disk, const char* mem) {
 	// check if required files are writable
   bool files_writable = (access("/sys/power/state", W_OK) == 0);
   if (disk)
@@ -723,41 +723,32 @@ bool TDERootSystemDevice::setPowerState(TDESystemPowerState::TDESystemPowerState
 	    (ps == TDESystemPowerState::HybridSuspend)) {
 #ifdef WITH_LOGINDPOWER
 		{
-		  // No support for "freeze" in org.freedesktop.login1
+		  // No support for "freeze" and "standby" in org.freedesktop.login1
 			TQT_DBusConnection dbusConn;
 			dbusConn = TQT_DBusConnection::addConnection(TQT_DBusConnection::SystemBus);
 			if ( dbusConn.isConnected() ) {
-				if (ps == TDESystemPowerState::Suspend) {
-					TQT_DBusMessage msg = TQT_DBusMessage::methodCall(
-								"org.freedesktop.login1",
-								"/org/freedesktop/login1",
-								"org.freedesktop.login1.Manager",
-								"Suspend");
-					TQT_DBusMessage reply = dbusConn.sendWithReply(msg);
-					if (reply.type() == TQT_DBusMessage::ReplyMessage) {
-						return true;
+				TQT_DBusProxy logindProxy("org.freedesktop.login1", "/org/freedesktop/login1",
+				                          "org.freedesktop.login1.Manager", dbusConn);
+				TQValueList<TQT_DBusData> params;
+				params << TQT_DBusData::fromBool(true);
+				if (logindProxy.canSend()) {
+					if (ps == TDESystemPowerState::Suspend) {
+						TQT_DBusMessage reply = logindProxy.sendWithReply("Suspend", params);
+						if (reply.type() == TQT_DBusMessage::ReplyMessage) {
+							return true;
+						}
 					}
-				}
-				else if (ps == TDESystemPowerState::Hibernate) {
-					TQT_DBusMessage msg = TQT_DBusMessage::methodCall(
-								"org.freedesktop.login1",
-								"/org/freedesktop/login1",
-								"org.freedesktop.login1.Manager",
-								"Hibernate");
-					TQT_DBusMessage reply = dbusConn.sendWithReply(msg);
-					if (reply.type() == TQT_DBusMessage::ReplyMessage) {
-						return true;
+					else if (ps == TDESystemPowerState::HybridSuspend) {
+						TQT_DBusMessage reply = logindProxy.sendWithReply("HybridSleep", params);
+						if (reply.type() == TQT_DBusMessage::ReplyMessage) {
+							return true;
+						}
 					}
-				}
-				else if (ps == TDESystemPowerState::HybridSuspend) {
-					TQT_DBusMessage msg = TQT_DBusMessage::methodCall(
-								"org.freedesktop.login1",
-								"/org/freedesktop/login1",
-								"org.freedesktop.login1.Manager",
-								"HybridSleep");
-					TQT_DBusMessage reply = dbusConn.sendWithReply(msg);
-					if (reply.type() == TQT_DBusMessage::ReplyMessage) {
-						return true;
+					else if (ps == TDESystemPowerState::Hibernate) {
+						TQT_DBusMessage reply = logindProxy.sendWithReply("Hibernate", params);
+						if (reply.type() == TQT_DBusMessage::ReplyMessage) {
+							return true;
+						}
 					}
 				}
 			}
@@ -766,7 +757,7 @@ bool TDERootSystemDevice::setPowerState(TDESystemPowerState::TDESystemPowerState
 
 #ifdef WITH_UPOWER
 		{
-		  // No support for "freeze" and "hybrid suspend" in org.freedesktop.UPower
+		  // No support for "freeze", "standby" and "hybrid suspend" in org.freedesktop.UPower
 			TQT_DBusConnection dbusConn;
 			dbusConn = TQT_DBusConnection::addConnection(TQT_DBusConnection::SystemBus);
 			if ( dbusConn.isConnected() ) {
@@ -798,7 +789,7 @@ bool TDERootSystemDevice::setPowerState(TDESystemPowerState::TDESystemPowerState
 
 #ifdef WITH_DEVKITPOWER
 		{
-		  // No support for "freeze" and "hybrid suspend" in org.freedesktop.DeviceKit.Power
+		  // No support for "freeze", "standby" and "hybrid suspend" in org.freedesktop.DeviceKit.Power
 			TQT_DBusConnection dbusConn;
 			dbusConn = TQT_DBusConnection::addConnection(TQT_DBusConnection::SystemBus);
 			if ( dbusConn.isConnected() ) {
@@ -830,7 +821,7 @@ bool TDERootSystemDevice::setPowerState(TDESystemPowerState::TDESystemPowerState
 
 #ifdef WITH_HAL
 		{
-		  // No support for "freeze" in org.freedesktop.Hal
+		  // No support for "freeze" and "standby" in org.freedesktop.Hal
 			TQT_DBusConnection dbusConn;
 			dbusConn = TQT_DBusConnection::addConnection(TQT_DBusConnection::SystemBus);
 			if ( dbusConn.isConnected() ) {
@@ -847,17 +838,6 @@ bool TDERootSystemDevice::setPowerState(TDESystemPowerState::TDESystemPowerState
 						return true;
 					}
 				}
-				else if (ps == TDESystemPowerState::Hibernate) {
-					TQT_DBusMessage msg = TQT_DBusMessage::methodCall(
-								"org.freedesktop.Hal",
-								"/org/freedesktop/Hal/devices/computer",
-								"org.freedesktop.Hal.Device.SystemPowerManagement",
-								"Hibernate");
-					TQT_DBusMessage reply = dbusConn.sendWithReply(msg);
-					if (reply.type() == TQT_DBusMessage::ReplyMessage) {
-						return true;
-					}
-				}
 				else if (ps == TDESystemPowerState::HybridSuspend) {
 					TQT_DBusProxy halPowerManagement(
 							"org.freedesktop.Hal",
@@ -867,6 +847,17 @@ bool TDERootSystemDevice::setPowerState(TDESystemPowerState::TDESystemPowerState
 					TQValueList<TQT_DBusData> params;
 					params << TQT_DBusData::fromInt32(0);
 					TQT_DBusMessage reply = halPowerManagement.sendWithReply("SuspendHybrid", params);
+					if (reply.type() == TQT_DBusMessage::ReplyMessage) {
+						return true;
+					}
+				}
+				else if (ps == TDESystemPowerState::Hibernate) {
+					TQT_DBusMessage msg = TQT_DBusMessage::methodCall(
+								"org.freedesktop.Hal",
+								"/org/freedesktop/Hal/devices/computer",
+								"org.freedesktop.Hal.Device.SystemPowerManagement",
+								"Hibernate");
+					TQT_DBusMessage reply = dbusConn.sendWithReply(msg);
 					if (reply.type() == TQT_DBusMessage::ReplyMessage) {
 						return true;
 					}
@@ -952,7 +943,7 @@ bool TDERootSystemDevice::setPowerState(TDESystemPowerState::TDESystemPowerState
 		bool diskWriteOk = false;
 		bool memWriteOk = false;
 		if (ps == TDESystemPowerState::Freeze) {
-			if (check_CanSetSuspend("freeze", NULL, NULL)) {
+			if (CanSetSuspend("freeze", NULL, NULL)) {
 				stateCommand = "freeze";
 			}
 			else {
@@ -961,7 +952,7 @@ bool TDERootSystemDevice::setPowerState(TDESystemPowerState::TDESystemPowerState
 			}
 		}
 		else if (ps == TDESystemPowerState::Standby) {
-			if (check_CanSetSuspend("standby", NULL, NULL)) {
+			if (CanSetSuspend("standby", NULL, NULL)) {
 				stateCommand = "standby";
 			}
 			else {
@@ -971,7 +962,7 @@ bool TDERootSystemDevice::setPowerState(TDESystemPowerState::TDESystemPowerState
 		}
 		else if (ps == TDESystemPowerState::Suspend) {
 			stateCommand = "mem";
-			if (check_CanSetSuspend("mem", NULL, "deep")) {
+			if (CanSetSuspend("mem", NULL, "deep")) {
 				diskCommand = "deep";
 			}
 		}
@@ -981,7 +972,7 @@ bool TDERootSystemDevice::setPowerState(TDESystemPowerState::TDESystemPowerState
 		}
 		else if (ps == TDESystemPowerState::Hibernate) {
 			stateCommand = "disk";
-			if (check_CanSetSuspend("disk", "shutdown", NULL)) {
+			if (CanSetSuspend("disk", "shutdown", NULL)) {
 				diskCommand = "shutdown";
 			}
 			else {
@@ -1027,14 +1018,15 @@ bool TDERootSystemDevice::setPowerState(TDESystemPowerState::TDESystemPowerState
 			TQT_DBusConnection dbusConn;
 			dbusConn = TQT_DBusConnection::addConnection(TQT_DBusConnection::SystemBus);
 			if ( dbusConn.isConnected() ) {
-				TQT_DBusMessage msg = TQT_DBusMessage::methodCall(
-							"org.trinitydesktop.login1",
-							"/org/freedesktop/login1",
-							"org.freedesktop.login1.Manager",
-							"PowerOff");
-				TQT_DBusMessage reply = dbusConn.sendWithReply(msg);
-				if (reply.type() == TQT_DBusMessage::ReplyMessage) {
-					return true;
+				TQT_DBusProxy logindProxy("org.freedesktop.login1", "/org/freedesktop/login1",
+				                          "org.freedesktop.login1.Manager", dbusConn);
+				TQValueList<TQT_DBusData> params;
+				params << TQT_DBusData::fromBool(true);
+				if (logindProxy.canSend()) {
+					TQT_DBusMessage reply = logindProxy.sendWithReply("PowerOff", params);
+					if (reply.type() == TQT_DBusMessage::ReplyMessage) {
+						return true;
+					}
 				}
 			}
 		}
@@ -1096,14 +1088,15 @@ bool TDERootSystemDevice::setPowerState(TDESystemPowerState::TDESystemPowerState
 			TQT_DBusConnection dbusConn;
 			dbusConn = TQT_DBusConnection::addConnection(TQT_DBusConnection::SystemBus);
 			if ( dbusConn.isConnected() ) {
-				TQT_DBusMessage msg = TQT_DBusMessage::methodCall(
-							"org.trinitydesktop.login1",
-							"/org/freedesktop/login1",
-							"org.freedesktop.login1.Manager",
-							"Reboot");
-				TQT_DBusMessage reply = dbusConn.sendWithReply(msg);
-				if (reply.type() == TQT_DBusMessage::ReplyMessage) {
-					return true;
+				TQT_DBusProxy logindProxy("org.freedesktop.login1", "/org/freedesktop/login1",
+				                          "org.freedesktop.login1.Manager", dbusConn);
+				TQValueList<TQT_DBusData> params;
+				params << TQT_DBusData::fromBool(true);
+				if (logindProxy.canSend()) {
+					TQT_DBusMessage reply = logindProxy.sendWithReply("Reboot", params);
+					if (reply.type() == TQT_DBusMessage::ReplyMessage) {
+						return true;
+					}
 				}
 			}
 		}
