@@ -17,7 +17,7 @@ include_directories(
   ${CMAKE_SOURCE_DIR}/tdecore
 )
 
-list( REMOVE_ITEM CMAKE_SHARED_LINKER_FLAGS "-Wl,--no-undefined" )
+string( REPLACE "-Wl,--no-undefined" "" CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS}" )
 
 link_directories(
   ${TDECORE_LIBRARY_DIRS}
