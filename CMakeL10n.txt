@@ -51,6 +51,14 @@ execute_process(
 ##### create translation templates ##############
 
 tde_l10n_create_template(
+    CATALOG "tde"
+    SOURCES "common_texts.cpp"
+    EXCLUDES "_translatorinfo"
+    X-POT -
+    DESTINATION "."
+)
+
+tde_l10n_create_template(
   CATALOG "tdelibs"
   SOURCES
     "."
@@ -79,6 +87,7 @@ tde_l10n_create_template(
     tr tr:1,2
     translate translate:1,2
     QT_TRANSLATE_NOOP QT_TRANSLATE_NOOP:1,2
+  X-POT "-"
 )
 
 
