@@ -1128,6 +1128,14 @@ tde_setup_dbus( dbus-1-tqt )
 list( APPEND TDECORE_LIBRARY_DIRS ${DBUS_TQT_LIBRARY_DIRS} )
 
 
+##### set POLKIT-1 file locations ##################
+
+if( NOT DEFINED POLKIT_ACTIONS_DIRECTORY )
+  set (POLKIT_ACTIONS_DIRECTORY "/usr/share/polkit-1/actions/" )
+  message( STATUS "Using " ${POLKIT_ACTIONS_DIRECTORY} " for Polkit-1 policy action files" )
+endif( NOT DEFINED POLKIT_ACTIONS_DIRECTORY )
+
+
 ##### Add '[KDE4]' to KDE4 menu items #########
 
 if( WITH_KDE4_MENU_SUFFIX )
