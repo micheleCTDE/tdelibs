@@ -24,7 +24,7 @@
 #undef GETADDRINFO_RETURNS_UNIX
 
 /* getmntinfo() uses struct statvfs */
-#undef GETMNTINFO_USES_STATVFS
+#cmakedefine GETMNTINFO_USES_STATVFS
 
 /* Define if you have the MIT Kerberos libraries */
 #undef GSSAPI_MIT
