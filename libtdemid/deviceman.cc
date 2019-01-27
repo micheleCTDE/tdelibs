@@ -705,9 +705,7 @@ void DeviceManager::seqbuf_dump (void)
 void DeviceManager::seqbuf_clean(void)
 {
 #ifdef HAVE_ALSA_SUPPORT
-  if (alsa)
-    ((AlsaOut *)device[default_dev])->seqbuf_clean();
-  else
+  if (alsa) { ((AlsaOut *)device[default_dev])->seqbuf_clean(); return ; }
 #endif
 #ifdef HAVE_OSS_SUPPORT
     _seqbufptr=0;
