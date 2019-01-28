@@ -9,10 +9,6 @@
 #
 #################################################
 
-add_definitions(
-  -D_LARGEFILE64_SOURCE=1
-)
-
 add_subdirectory( kssl )
 add_subdirectory( tdeio )
 add_subdirectory( bookmarks )

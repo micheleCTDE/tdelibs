@@ -157,6 +157,8 @@ endif( NO_BUILTIN )
 include(TestBigEndian)
 test_big_endian(WORDS_BIGENDIAN)
 
+tde_setup_largefiles( )
+
 tde_save_and_set( CMAKE_REQUIRED_INCLUDES ${CMAKE_SOURCE_DIR}/libltdl )
 check_include_file( "ltdl.h" HAVE_LTDL_H )
 if( NOT HAVE_LTDL_H )
