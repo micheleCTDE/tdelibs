@@ -9,10 +9,6 @@
 #
 #################################################
 
-add_definitions(
-  -D_LARGEFILE64_SOURCE
-)
-
 include_directories(
   ${TQT_INCLUDE_DIRS}
   ${CMAKE_CURRENT_BINARY_DIR}

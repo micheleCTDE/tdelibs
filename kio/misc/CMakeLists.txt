@@ -17,10 +17,6 @@ add_subdirectory( kfile )
 add_subdirectory( kwalletd )
 add_subdirectory( kntlm )
 
-add_definitions(
-  -D_LARGEFILE64_SOURCE
-)
-
 include_directories(
   ${TQT_INCLUDE_DIRS}
   ${CMAKE_CURRENT_BINARY_DIR}
