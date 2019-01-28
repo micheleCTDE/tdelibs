@@ -7,6 +7,26 @@
 	<vendor>The Trinity Desktop Environment Project</vendor>
 	<vendor_url>http://www.trinitydesktop.org</vendor_url>
 
+	<action id="org.trinitydesktop.hardwarecontrol.cpugovernor.setcpugovernor">
+		<description>Set CPU governor.</description>
+		<message>Authentication is required to set the CPU governor.</message>
+		<defaults>
+			<allow_any>no</allow_any>
+			<allow_inactive>no</allow_inactive>
+			<allow_active>yes</allow_active>
+		</defaults>
+	</action>
+
+	<action id="org.trinitydesktop.hardwarecontrol.brightness.setbrightness">
+		<description>Set display brightness.</description>
+		<message>Authentication is required to set the display brightness.</message>
+		<defaults>
+			<allow_any>no</allow_any>
+			<allow_inactive>no</allow_inactive>
+			<allow_active>yes</allow_active>
+		</defaults>
+	</action>
+
 	<action id="org.trinitydesktop.hardwarecontrol.power.freeze">
 		<description>Freeze the system.</description>
 		<message>Authentication is required to freeze the system.</message>
@@ -50,6 +70,16 @@
 	<action id="org.trinitydesktop.hardwarecontrol.power.hibernate">
 		<description>Hibernate the system.</description>
 		<message>Authentication is required to hibernate the system.</message>
+		<defaults>
+			<allow_any>no</allow_any>
+			<allow_inactive>no</allow_inactive>
+			<allow_active>yes</allow_active>
+		</defaults>
+	</action>
+
+	<action id="org.trinitydesktop.hardwarecontrol.power.sethibernationmethod">
+		<description>Set method used to hibernate the system.</description>
+		<message>Authentication is required to set hibernation method.</message>
 		<defaults>
 			<allow_any>no</allow_any>
 			<allow_inactive>no</allow_inactive>
