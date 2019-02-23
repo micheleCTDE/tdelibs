@@ -29,6 +29,8 @@
  * do so, delete this exception statement from your version.
  */
 
+#include <config.h>
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -53,7 +55,9 @@ typedef struct str_ispell_map
 } IspellMap;
 
 static const char *ispell_dirs [] = {
+	"/usr/" SYSTEM_LIBDIR "/ispell",
 	"/usr/lib/ispell",
+	"/usr/local/" SYSTEM_LIBDIR "/ispell",
 	"/usr/local/lib/ispell",
 	"/usr/local/share/ispell",
 	"/usr/share/ispell",
