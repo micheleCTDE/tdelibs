@@ -781,6 +781,7 @@
 
 /* Suffix for lib directories */
 #define KDELIBSUFF "@KDELIBSUFF@"
+#define SYSTEM_LIBDIR "@SYSTEM_LIBDIR@"
 
 /* The compiled in system configuration prefix */
 #define KDESYSCONFDIR "@CONFIG_INSTALL_DIR@"
