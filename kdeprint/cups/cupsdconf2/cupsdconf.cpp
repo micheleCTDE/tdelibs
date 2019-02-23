@@ -71,10 +71,15 @@ CupsdConf::CupsdConf()
 	//fontpath_ << (datadir_+"/fonts");
 	requestdir_ = findDir(TQStringList("/var/spool/cups")
 			<< "/var/cups");
-	serverbin_ = findDir(TQStringList("/usr/lib" KDELIBSUFF "/cups")
-			<< "/usr/local/lib" KDELIBSUFF "/cups"
-			<< "/opt/lib" KDELIBSUFF "/cups"
-			<< "/opt/local/lib" KDELIBSUFF "/cups");
+	serverbin_ = findDir(TQStringList()
+			<< "/usr/" SYSTEM_LIBDIR "/cups"
+			<< "/usr/lib/cups"
+			<< "/usr/local/" SYSTEM_LIBDIR "/cups"
+			<< "/usr/local/lib/cups"
+			<< "/opt/" SYSTEM_LIBDIR "/cups"
+			<< "/opt/lib/cups"
+			<< "/opt/local/" SYSTEM_LIBDIR "/cups"
+			<< "/opt/local/lib/cups");
 	serverfiles_ = findDir(TQStringList("/etc/cups")
 			<< "/usr/local/etc/cups");
 	tmpfiles_ = requestdir_+"/tmp";
