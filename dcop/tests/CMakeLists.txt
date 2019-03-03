@@ -30,10 +30,22 @@ tde_add_check_executable( dcop_test AUTOMOC
   DEPENDENCIES dcop_tests_generated
 )
 
+set_property(
+  SOURCE test.cpp
+  APPEND PROPERTY
+  OBJECT_DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/test_skel.cpp
+)
+
 tde_add_check_executable( driver AUTOMOC
   SOURCES driver.cpp ${CMAKE_CURRENT_BINARY_DIR}/test.stub
   LINK kdecore-shared
   DEPENDENCIES dcop_tests_generated
+)
+
+set_property(
+  SOURCE driver.cpp
+  APPEND PROPERTY
+  OBJECT_DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/test_stub.cpp
 )
 
 add_test( NAME "dcop/dcop-tests"
