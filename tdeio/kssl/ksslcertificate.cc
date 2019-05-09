@@ -1069,7 +1069,7 @@ return qba;
 
 #define NETSCAPE_CERT_HDR     "certificate"
 #ifdef KSSL_HAVE_SSL
-#if OPENSSL_VERSION_NUMBER >= 0x10100000L
+#if OPENSSL_VERSION_NUMBER >= 0x10100000L && !defined(LIBERSSL_VERSION_NUMBER)
 typedef struct NETSCAPE_X509_st
 {
 	ASN1_OCTET_STRING *header;
