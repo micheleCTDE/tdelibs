@@ -119,20 +119,6 @@ unsigned int reverse_bits(register unsigned int x)
 // Helper function implemented in tdestoragedevice.cpp
 TQString decodeHexEncoding(TQString str);
 
-#if defined(WITH_TDEHWLIB_DAEMONS) || defined(WITH_UDISKS) || defined(WITH_UDISKS2) || defined(WITH_NETWORK_MANAGER_BACKEND)
-#include <tqdbusvariant.h>
-#include <tqdbusdata.h>
-// Convenience method for tdehwlib DBUS calls
-// FIXME
-// Should probably be part of dbus-1-tqt
-TQT_DBusData convertDBUSDataToVariantData(TQT_DBusData object) {
-	TQT_DBusVariant variant;
-	variant.value = object;
-	variant.signature = variant.value.buildDBusSignature();
-	return TQT_DBusData::fromVariant(variant);
-}
-#endif // defined(WITH_UDISKS) || defined(WITH_UDISKS2) || defined(WITH_NETWORK_MANAGER_BACKEND)
-
 TDEHardwareDevices::TDEHardwareDevices() {
 	// Initialize members
 	pci_id_map = 0;

@@ -70,11 +70,6 @@
  	#include "tqdbusdatalist.h"
 #endif // ddefined(WITH_UDISKS)
 
-#if defined(WITH_UDISKS) || defined(WITH_UDISKS2)
-	// Defined in tdehardwaredevices.cpp
-	TQT_DBusData convertDBUSDataToVariantData(TQT_DBusData);
-#endif // defined(WITH_UDISKS) || defined(WITH_UDISKS2)
-
 TDEStorageDevice::TDEStorageDevice(TDEGenericDeviceType::TDEGenericDeviceType dt, TQString dn) : TDEGenericDevice(dt, dn), m_mediaInserted(true), m_cryptDevice(NULL) {
 	m_diskType = TDEDiskDeviceType::Null;
 	m_diskStatus = TDEDiskDeviceStatus::Null;
@@ -480,9 +475,9 @@ int mountDriveUDisks2(TQString deviceNode, TQString fileSystemType, TQString mou
 			TQValueList<TQT_DBusData> params;
 			TQMap<TQString, TQT_DBusData> optionsMap;
 			if (fileSystemType != "") {
-				optionsMap["fstype"] = convertDBUSDataToVariantData(TQT_DBusData::fromString(fileSystemType));
+				optionsMap["fstype"] = (TQT_DBusData::fromString(fileSystemType)).getAsVariantData();
 			}
-			optionsMap["options"] = convertDBUSDataToVariantData(TQT_DBusData::fromString(mountOptions));
+			optionsMap["options"] = (TQT_DBusData::fromString(mountOptions)).getAsVariantData();
 			params << TQT_DBusData::fromStringKeyMap(TQT_DBusDataMap<TQString>(optionsMap));
 			TQT_DBusMessage reply = driveControl.sendWithReply("Mount", params, &error);
 			if (error.isValid()) {
@@ -566,7 +561,7 @@ int unMountDriveUDisks2(TQString deviceNode, TQString unMountOptions, TQString* 
 		if (driveControl.canSend()) {
 			TQValueList<TQT_DBusData> params;
 			TQMap<TQString, TQT_DBusData> optionsMap;
-			optionsMap["options"] = convertDBUSDataToVariantData(TQT_DBusData::fromString(unMountOptions));
+			optionsMap["options"] = (TQT_DBusData::fromString(unMountOptions)).getAsVariantData();
 			params << TQT_DBusData::fromStringKeyMap(TQT_DBusDataMap<TQString>(optionsMap));
 			TQT_DBusMessage reply = driveControl.sendWithReply("Unmount", params, &error);
 			if (error.isValid()) {
