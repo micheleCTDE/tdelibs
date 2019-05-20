@@ -206,6 +206,7 @@
 #define NM_DEVICE_STATE_REASON_SECONDARY_CONNECTION_FAILED	54
 //====================================================================================================
 
+class TQT_DBusObjectPath;
 class TDENetworkConnectionManager_BackendNMPrivate;
 
 class TDECORE_EXPORT TDENetworkConnectionManager_BackendNM : public TDENetworkConnectionManager
@@ -253,7 +254,7 @@ class TDECORE_EXPORT TDENetworkConnectionManager_BackendNM : public TDENetworkCo
 		bool loadConnectionSecretsForGroup(TQString uuid, TQString group);
 		TDENetworkWiFiAPInfo* getAccessPointDetails(TQString dbusPath);
 		TDENetworkConnectionType::TDENetworkConnectionType connectionType(TQString dbusPath);
-		TQCString getActiveConnectionPath(TQString uuid);
+		TQT_DBusObjectPath getActiveConnectionPath(TQString uuid);
 
 	private:
 		TDENetworkConnectionManager_BackendNMPrivate* d;
