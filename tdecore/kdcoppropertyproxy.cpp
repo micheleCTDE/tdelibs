@@ -230,7 +230,7 @@ bool KDCOPPropertyProxy::processPropertyRequest( const TQCString &fun, const TQB
       {
         TQ_INT8 v;
         stream >> v;
-        prop = TQVariant( static_cast<bool>( v ), 1 );
+        prop = TQVariant( static_cast<bool>( v ) );
       }
         break;
       DEMARSHAL( Double, double )

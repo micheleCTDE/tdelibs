@@ -339,7 +339,7 @@ void marshall( TQDataStream &arg, QCStringList args, uint &i, TQString type )
 	int tqRectKeywordLength = strlen(TQRECT_OBJECT_NAME_STRING);
 	int tqColorKeywordLength = strlen(TQCOLOR_OBJECT_NAME_STRING);
 	if ( s == "true" || s == "false" ) {
-	    arg << TQVariant( mkBool( s ), 42 );
+	    arg << TQVariant( mkBool( s ) );
 	}
 	else if ( s.left( 4 ) == "int(" ) {
 	    arg << TQVariant( s.mid(4, s.length()-5).toInt() );

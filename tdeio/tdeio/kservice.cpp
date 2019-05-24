@@ -620,7 +620,7 @@ TQVariant KService::property( const TQString& _name, TQVariant::Type t ) const
            }
            if (t == TQVariant::Bool)
            {
-               return TQVariant((bool)val, 1);
+               return TQVariant((bool)val);
            }
            return TQVariant(val);
         }
