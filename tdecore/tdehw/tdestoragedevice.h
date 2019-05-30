@@ -166,7 +166,9 @@ enum TDELUKSResult {
 };
 };
 
-typedef TQMap<TQString,TQString> TDEStorageMountOptions;
+class TQVariant;
+typedef TQMap<TQString, TQString> TDEStorageMountOptions;
+typedef TQMap<TQString, TQVariant> TDEStorageOpResult;
 
 class TDECORE_EXPORT TDEStorageDevice : public TDEGenericDevice
 {
@@ -231,36 +233,31 @@ class TDECORE_EXPORT TDEStorageDevice : public TDEGenericDevice
 		 * Mounts the device if not encrypted
 		 *
 		 * @param a TQString containing a requested mount name under /media, if desired
-		 * @param a TQString containing any mount options for pmount, if desired
-		 * @param a pointer to a TQString which will be populated with any error messages from pmount, if desired
-		 * @param a pointer to an integer which will be populated with the return code from pmount, if desired
+		 * @param a TDEStorageMountOptions containing any mount options for pmount, if desired
 		 *
-		 * @return a TQString with the mount path, if successful
+		 * @return a TDEStorageOpResult object containing information about the operation outcome
 		 */
-		TQString mountDevice(TQString mediaName=TQString::null, TDEStorageMountOptions mountOptions=TDEStorageMountOptions(), TQString* errRet=0, int* retcode=0);
+		TDEStorageOpResult mountDevice(TQString mediaName = TQString::null,
+		    TDEStorageMountOptions mountOptions = TDEStorageMountOptions());
 
 		/**
 		 * Mounts the encrypted device if the correct passphrase is given
 		 *
 		 * @param a TQString containing the passphrase
 		 * @param a TQString containing a requested mount name under /media, if desired
-		 * @param a TQString containing any mount options for pmount, if desired
-		 * @param a pointer to a TQString which will be populated with any error messages from pmount, if desired
-		 * @param a pointer to an integer which will be populated with the return code from pmount, if desired
+		 * @param a TDEStorageMountOptions containing any mount options for pmount, if desired
 		 *
-		 * @return a TQString with the mount path, if successful
+		 * @return a TDEStorageOpResult object containing information about the operation outcome
 		 */
-		TQString mountEncryptedDevice(TQString passphrase, TQString mediaName=TQString::null, TDEStorageMountOptions mountOptions=TDEStorageMountOptions(), TQString* errRet=0, int* retcode=0);
+		TDEStorageOpResult mountEncryptedDevice(TQString passphrase, TQString mediaName = TQString::null,
+				TDEStorageMountOptions mountOptions = TDEStorageMountOptions());
 
 		/**
 		 * Unmounts the device
 		 *
-		 * @param a pointer to a TQString which will be populated with any error messages from pmount, if desired
-		 * @param a pointer to an integer which will be populated with the return code from pmount, if desired
-		 *
-		 * @return true if unmount was successful
+		 * @return a TDEStorageOpResult object containing information about the operation outcome
 		 */
-		bool unmountDevice(TQString* errRet, int* retcode=0);
+		TDEStorageOpResult unmountDevice();
 
 		/**
 		 * @return a TQString with the mount path, if mounted
