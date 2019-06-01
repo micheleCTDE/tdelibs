@@ -37,21 +37,21 @@ public:
 	bool read( TQIODevice *d );
 	bool readFromBuffer( const TQString& buffer );
 	bool readFromFile( const TQString& filename );
-	TQMap<TQString,TQVariant> data() const;
+	TQStringVariantMap data() const;
 	DrMain* buildDriver() const;
 	DrMain* modifyDriver( DrMain* ) const;
 
 	static DrMain* loadDriver( const TQString& filename );
 
 private:
-	TQMap<TQString,TQVariant> m_foodata;
+	TQStringVariantMap m_foodata;
 
 	friend int tdeprint_foomatic2parse( void* );
-	DrBase* createValue( const TQString&, const TQMap<TQString,TQVariant>& ) const;
-	DrBase* createOption( const TQMap<TQString,TQVariant>& ) const;
+	DrBase* createValue( const TQString&, const TQStringVariantMap& ) const;
+	DrBase* createOption( const TQStringVariantMap& ) const;
 };
 
-inline TQMap<TQString,TQVariant> Foomatic2Loader::data() const
+inline TQStringVariantMap Foomatic2Loader::data() const
 { return m_foodata; }
 
 #endif /* FOOMATIC2LOADER_H */

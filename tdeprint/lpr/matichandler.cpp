@@ -110,7 +110,7 @@ bool MaticHandler::completePrinter(KMPrinter *prt, PrintcapEntry *entry, bool sh
 				}
 			}
 
-			TQMap<TQString,TQVariant> m = loader.data()[ "VAR" ].toMap();
+			TQStringVariantMap m = loader.data()[ "VAR" ].toMap();
 			if ( !m.isEmpty() )
 			{
 				prt->setManufacturer(m["make"].toString());

@@ -438,13 +438,13 @@ bool PPDLoader::putFooData( const TQString& data )
 
 bool PPDLoader::putFooProcessedData( const TQVariant& var )
 {
-	TQMap<TQString,TQVariant>::ConstIterator it = var.mapFind( "args_byname" );
+	TQStringVariantMap::ConstIterator it = var.mapFind( "args_byname" );
 	if ( it != var.mapEnd() )
 	{
 		TQVariant opts = it.data();
 		for ( it = opts.mapBegin(); it != opts.mapEnd(); ++it )
 		{
-			TQMap<TQString,TQVariant> opt = it.data().toMap();
+			TQStringVariantMap opt = it.data().toMap();
 			TQString type = opt[ "type" ].toString();
 			if ( type == "float" || type == "int" )
 			{

@@ -194,7 +194,7 @@ bool KDCOPPropertyProxy::processPropertyRequest( const TQCString &fun, const TQB
     break;
 
     typedef TQValueList<TQVariant> ListType;
-    typedef TQMap<TQString,TQVariant> MapType;
+    typedef TQStringVariantMap MapType;
 
     switch ( type )
     {

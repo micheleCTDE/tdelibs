@@ -27,9 +27,6 @@
 #include <kdebug.h>
 #include <kdesktopfile.h>
 
-template TQDataStream& operator>> <TQString, TQVariant>(TQDataStream&, TQMap<TQString, TQVariant>&);
-template TQDataStream& operator<< <TQString, TQVariant>(TQDataStream&, const TQMap<TQString, TQVariant>&);
-
 class KServiceType::KServiceTypePrivate
 {
 public:
@@ -182,7 +179,7 @@ KServiceType::property( const TQString& _name ) const
   else if ( _name == "Comment" )
     v = TQVariant( m_strComment );
   else {
-    TQMap<TQString,TQVariant>::ConstIterator it = m_mapProps.find( _name );
+    TQStringVariantMap::ConstIterator it = m_mapProps.find( _name );
     if ( it != m_mapProps.end() )
       v = it.data();
   }
@@ -195,7 +192,7 @@ KServiceType::propertyNames() const
 {
   TQStringList res;
 
-  TQMap<TQString,TQVariant>::ConstIterator it = m_mapProps.begin();
+  TQStringVariantMap::ConstIterator it = m_mapProps.begin();
   for( ; it != m_mapProps.end(); ++it )
     res.append( it.key() );
 

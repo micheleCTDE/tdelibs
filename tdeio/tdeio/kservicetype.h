@@ -233,7 +233,7 @@ protected:
   TQString m_strName;
   TQString m_strIcon;
   TQString m_strComment;
-  TQMap<TQString,TQVariant> m_mapProps;
+  TQStringVariantMap m_mapProps;
   TQMap<TQString,TQVariant::Type> m_mapPropDefs;
 
   bool m_bValid:1;

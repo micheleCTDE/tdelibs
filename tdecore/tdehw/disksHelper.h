@@ -27,15 +27,15 @@
 //-------------------------------
 //  UDisks
 //-------------------------------
-TDEStorageOpResult UDisksEjectDrive(TDEStorageDevice *sdevice);
-TDEStorageOpResult UDisksMountDrive(TQString deviceNode, TQString fileSystemType, TQStringList mountOptions);
-TDEStorageOpResult UDisksUnmountDrive(TQString deviceNode, TQStringList unmountOptions);
+TQStringVariantMap UDisksEjectDrive(TDEStorageDevice *sdevice);
+TQStringVariantMap UDisksMountDrive(TQString deviceNode, TQString fileSystemType, TQStringList mountOptions);
+TQStringVariantMap UDisksUnmountDrive(TQString deviceNode, TQStringList unmountOptions);
 
 //-------------------------------
 //  UDisks2
 //-------------------------------
-TDEStorageOpResult UDisks2EjectDrive(TDEStorageDevice *sdevice);
-TDEStorageOpResult UDisks2MountDrive(TQString deviceNode, TQString fileSystemType, TQString mountOptions);
-TDEStorageOpResult UDisks2UnmountDrive(TQString deviceNode, TQString unmountOptions);
+TQStringVariantMap UDisks2EjectDrive(TDEStorageDevice *sdevice);
+TQStringVariantMap UDisks2MountDrive(TQString deviceNode, TQString fileSystemType, TQString mountOptions);
+TQStringVariantMap UDisks2UnmountDrive(TQString deviceNode, TQString unmountOptions);
 
 #endif

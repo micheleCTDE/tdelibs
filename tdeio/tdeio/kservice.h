@@ -548,7 +548,7 @@ private:
   //TQString m_docPath;
   //bool m_bHideFromPanel;
   DCOPServiceType_t m_DCOPServiceType;
-  TQMap<TQString,TQVariant> m_mapProps;
+  TQStringVariantMap m_mapProps;
   bool m_bValid;
   TQStringList m_lstKeywords;
   TQString m_strInit;
