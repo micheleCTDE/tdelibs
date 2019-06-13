@@ -135,6 +135,13 @@ public:
      */
     TQString encodingForName( const TQString &descriptiveName );
 
+    /**
+     * Returns the descriptive encoding name for an encoding name.
+     * @param encodingName the name of the encoding
+     * @return the descriptive name for the encoding
+     */
+    TQString descriptiveNameForEncoding( const TQString &encodingName );
+
 private:
     KCharsetsPrivate *d;
 };
