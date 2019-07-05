@@ -305,7 +305,7 @@ class TDECORE_EXPORT TDEHardwareDevices : public TQObject
 		TQSocketNotifier* m_devScanNotifier;
 		TQSocketNotifier* m_mountScanNotifier;
 
-		TQStringList m_mountTable;
+		TQMap<TQString, bool> m_mountTable;
 		TQStringList m_cpuInfo;
 
 		TDEDeviceIDMap* pci_id_map;
