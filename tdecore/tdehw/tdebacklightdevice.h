@@ -53,7 +53,7 @@ class TDECORE_EXPORT TDEBacklightDevice : public TDEGenericDevice
 		double brightnessPercent();
 
 		/**
-		* @return TRUE if permissions allow brightness can be set, FALSE if not
+		* @return true if permissions allow brightness can be set, false if not
 		*/
 		bool canSetBrightness();
 

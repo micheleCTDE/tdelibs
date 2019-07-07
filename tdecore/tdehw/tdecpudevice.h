@@ -82,7 +82,7 @@ class TDECORE_EXPORT TDECPUDevice : public TDEGenericDevice
 		TQStringList availableGovernors();
 
 		/**
-		* @return TRUE if permissions allow the CPU governor to be set, FALSE if not
+		* @return true if permissions allow the CPU governor to be set, false if not
 		*/
 		bool canSetGovernor();
 
@@ -92,7 +92,7 @@ class TDECORE_EXPORT TDECPUDevice : public TDEGenericDevice
 		void setGovernor(TQString gv);
 
 		/**
-		* @return TRUE if permissions allow the CPU maximum frequency to be set, FALSE if not
+		* @return true if permissions allow the CPU maximum frequency to be set, false if not
 		*/
 		bool canSetMaximumScalingFrequency();
 

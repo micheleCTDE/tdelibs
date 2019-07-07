@@ -106,7 +106,7 @@ class TDECORE_EXPORT TDEBatteryDevice : public TDEGenericDevice
 		TDEBatteryStatus::TDEBatteryStatus status();
 
 		/**
-		* @return TRUE if the battery is installed
+		* @return true if the battery is installed
 		*/
 		bool installed();
 
@@ -189,7 +189,7 @@ class TDECORE_EXPORT TDEBatteryDevice : public TDEGenericDevice
 		void internalSetStatus(TQString tc);
 
 		/**
-		* @param TRUE if the battery is installed
+		* @param true if the battery is installed
 		* @internal
 		*/
 		void internalSetInstalled(bool tc);

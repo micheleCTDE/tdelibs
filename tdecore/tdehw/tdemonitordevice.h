@@ -41,12 +41,12 @@ class TDECORE_EXPORT TDEMonitorDevice : public TDEGenericDevice
 		~TDEMonitorDevice();
 
 		/**
-		* @return TRUE if a monitor is connected, FALSE if not
+		* @return true if a monitor is connected, false if not
 		*/
 		bool connected();
 
 		/**
-		* @return TRUE if this port is enabled, FALSE if not
+		* @return true if this port is enabled, false if not
 		*/
 		bool enabled();
 
@@ -72,13 +72,13 @@ class TDECORE_EXPORT TDEMonitorDevice : public TDEGenericDevice
 
 	protected:
 		/**
-		* @param TRUE if a monitor is connected, FALSE if not
+		* @param true if a monitor is connected, false if not
 		* @internal
 		*/
 		void internalSetConnected(bool cn);
 
 		/**
-		* @param TRUE if this port is enabled, FALSE if not
+		* @param true if this port is enabled, false if not
 		* @internal
 		*/
 		void internalSetEnabled(bool en);

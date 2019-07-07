@@ -258,7 +258,7 @@ class TDECORE_EXPORT TDEStorageDevice : public TDEGenericDevice
 		 * @param a pointer to a TQString which will be populated with any error messages from pmount, if desired
 		 * @param a pointer to an integer which will be populated with the return code from pmount, if desired
 		 *
-		 * @return TRUE if unmount was successful
+		 * @return true if unmount was successful
 		 */
 		bool unmountDevice(TQString* errRet, int* retcode=0);
 
@@ -318,22 +318,22 @@ class TDECORE_EXPORT TDEStorageDevice : public TDEGenericDevice
 		bool checkDiskStatus(TDEDiskDeviceStatus::TDEDiskDeviceStatus sf);
 
 		/**
-		 * @param TRUE to engage media lock, FALSE to disable it
-		 * @return TRUE on success, FALSE on failure
+		 * @param true to engage media lock, false to disable it
+		 * @return true on success, false on failure
 		 *
 		 * This method currently works on CD-ROM drives and similar devices
 		 */
 		bool lockDriveMedia(bool lock);
 
 		/**
-		 * @return TRUE on success, FALSE on failure
+		 * @return true on success, false on failure
 		 *
 		 * This method currently works on CD-ROM drives and similar devices
 		 */
 		bool ejectDriveMedia();
 
 		/**
-		 * @return TRUE on success, FALSE on failure
+		 * @return true on success, false on failure
 		 *
 		 * This method currently works on all removable storage devices
 		 */

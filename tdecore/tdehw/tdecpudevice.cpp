@@ -130,7 +130,7 @@ bool TDECPUDevice::canSetGovernor() {
 	TQString governornode = systemPath() + "/cpufreq/scaling_governor";
 	int rval = access (governornode.ascii(), W_OK);
 	if (rval == 0) {
-		return TRUE;
+		return true;
 	}
 
 #ifdef WITH_TDEHWLIB_DAEMONS
@@ -168,11 +168,11 @@ bool TDECPUDevice::canSetGovernor() {
 	}
 #endif // WITH_HAL
 
-	return FALSE;
+	return false;
 }
 
 void TDECPUDevice::setGovernor(TQString gv) {
-	bool setGovernorDone = FALSE;
+	bool setGovernorDone = false;
 
 	TQString governornode = systemPath() + "/cpufreq/scaling_governor";
 	TQFile file( governornode );
@@ -180,7 +180,7 @@ void TDECPUDevice::setGovernor(TQString gv) {
 		TQTextStream stream( &file );
 		stream << gv.lower();
 		file.close();
-		setGovernorDone = TRUE;
+		setGovernorDone = true;
 	}
 
 #ifdef WITH_TDEHWLIB_DAEMONS
@@ -194,7 +194,7 @@ void TDECPUDevice::setGovernor(TQString gv) {
 				params << TQT_DBusData::fromInt32(coreNumber()) << TQT_DBusData::fromString(gv.lower());
 				TQT_DBusMessage reply = hardwareControl.sendWithReply("SetCPUGovernor", params);
 				if (reply.type() == TQT_DBusMessage::ReplyMessage) {
-					setGovernorDone = TRUE;
+					setGovernorDone = true;
 				}
 			}
 		}
@@ -212,7 +212,7 @@ void TDECPUDevice::setGovernor(TQString gv) {
 				params << TQT_DBusData::fromString(gv.lower());
 				TQT_DBusMessage reply = cpuFreqControl.sendWithReply("SetCPUFreqGovernor", params);
 				if (reply.type() == TQT_DBusMessage::ReplyMessage && reply.count() == 1) {
-					setGovernorDone = TRUE;
+					setGovernorDone = true;
 				}
 			}
 		}
@@ -229,10 +229,10 @@ bool TDECPUDevice::canSetMaximumScalingFrequency() {
 	TQString freqnode = systemPath() + "/cpufreq/scaling_max_freq";
 	int rval = access (freqnode.ascii(), W_OK);
 	if (rval == 0) {
-		return TRUE;
+		return true;
 	}
 	else {
-		return FALSE;
+		return false;
 	}
 }
 

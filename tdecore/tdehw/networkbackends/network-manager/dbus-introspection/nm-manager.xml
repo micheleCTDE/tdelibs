@@ -168,7 +168,7 @@
       </tp:docstring>
       <arg name="enable" type="b" direction="in">
         <tp:docstring>
-          If FALSE, indicates that all networking should be disabled.  If TRUE,
+          If false, indicates that all networking should be disabled.  If true,
           indicates that NetworkManager should begin managing network devices.
         </tp:docstring>
       </arg>

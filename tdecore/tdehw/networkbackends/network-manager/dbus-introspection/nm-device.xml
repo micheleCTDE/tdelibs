@@ -103,15 +103,15 @@
     </property>
     <property name="Autoconnect" type="b" access="readwrite">
       <tp:docstring>
-        If TRUE, indicates the device is allowed to autoconnect.  If FALSE,
+        If true, indicates the device is allowed to autoconnect.  If false,
         manual intervention is required before the device will automatically
         connect to a known network, such as activating a connection using the
-        device, or setting this property to TRUE.
+        device, or setting this property to true.
       </tp:docstring>
     </property>
     <property name="FirmwareMissing" type="b" access="read">
       <tp:docstring>
-        If TRUE, indicates the device is likely missing firmware necessary for
+        If true, indicates the device is likely missing firmware necessary for
         its operation.
       </tp:docstring>
     </property>

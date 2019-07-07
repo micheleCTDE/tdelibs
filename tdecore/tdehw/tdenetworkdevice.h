@@ -49,12 +49,12 @@ class TDECORE_EXPORT TDENetworkDevice : public TDEGenericDevice
 		TQString state();
 
 		/**
-		* @return TRUE if carrier is present, FALSE if not
+		* @return true if carrier is present, false if not
 		*/
 		bool carrierPresent();
 
 		/**
-		* @return TRUE if device is dormant, FALSE if not
+		* @return true if device is dormant, false if not
 		*/
 		bool dormant();
 
@@ -137,13 +137,13 @@ class TDECORE_EXPORT TDENetworkDevice : public TDEGenericDevice
 		void internalSetState(TQString st);
 
 		/**
-		* @param TRUE if carrier is present, FALSE if not
+		* @param true if carrier is present, false if not
 		* @internal
 		*/
 		void internalSetCarrierPresent(bool cp);
 
 		/**
-		* @param TRUE if device is dormant, FALSE if not
+		* @param true if device is dormant, false if not
 		* @internal
 		*/
 		void internalSetDormant(bool dm);

@@ -37,13 +37,13 @@ class TDECORE_EXPORT TDEMainsPowerDevice : public TDEGenericDevice
 		~TDEMainsPowerDevice();
 
 		/**
-		* @return TRUE if power supply is online via mains power, FALSE if not
+		* @return true if power supply is online via mains power, false if not
 		*/
 		bool online();
 
 	protected:
 		/**
-		* @param TRUE if power supply is online via mains power, FALSE if not
+		* @param true if power supply is online via mains power, false if not
 		* @internal
 		*/
 		void internalSetOnline(bool vt);

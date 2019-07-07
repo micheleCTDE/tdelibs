@@ -385,7 +385,7 @@ void TDEEventDevice::connectNotify( const char* signal ) {
 	if( !m_monitorActive && qstrcmp( signal, TQT_SIGNAL(switchChanged())) == 0 ) {
 		m_watchTimer = new TQTimer(this);
 		connect( m_watchTimer, TQT_SIGNAL(timeout()), this, TQT_SLOT(processActiveSwitches()) );
-		m_watchTimer->start( 2500, FALSE );
+		m_watchTimer->start( 2500, false );
 		m_monitorActive = true;
 
 		// get initial state of switches
