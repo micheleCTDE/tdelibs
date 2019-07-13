@@ -389,7 +389,7 @@ TDEAboutData::aboutTranslationTeam()
             "of the translation teams all over the world.</p>"
             "<p>For more information on TDE internationalization "
             "visit the <a href=\"https://wiki.trinitydesktop.org/"
-            "TDE_Weblate_Translation_Workspace\">TDE Weblate"
+            "TDE_Weblate_Translation_Workspace\">TDE Weblate "
             "Translation Workspace (TWTW)</a></p>"
             );
 }
