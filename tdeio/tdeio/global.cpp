@@ -688,11 +688,10 @@ TDEIO_EXPORT TQByteArray TDEIO::rawErrorDetail(int errorCode, const TQString &er
       causes << i18n( "The requested protocol may not be supported." )
         << i18n( "The versions of the %1 protocol supported by this computer and "
         "the server may be incompatible." ).arg( protocol );
-      solutions << i18n( "You may perform a search on the Internet for a TDE "
-        "program (called a tdeioslave or ioslave) which supports this protocol. "
-        "Places to search include <a href=\"http://kde-apps.org/\">"
-        "http://kde-apps.org/</a> and <a href=\"http://freshmeat.net/\">"
-        "http://freshmeat.net/</a>." )
+      solutions << i18n( "You may perform a search on the Trinity website for a TDE "
+        "program (called a tdeioslave, ioslave or tdeio) which supports this protocol. "
+        "Places to search include <a href=\"https://mirror.git.trinitydesktop.org/cgit/\">"
+        "https://mirror.git.trinitydesktop.org/cgit/</a> or the repos for your distribution." )
         << sUpdate << sSysadmin;
       break;
 
