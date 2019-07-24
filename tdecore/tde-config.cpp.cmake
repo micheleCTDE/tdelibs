@@ -179,7 +179,7 @@ int main(int argc, char **argv)
             "locale", I18N_NOOP("Translation files for TDELocale"),
             "mime", I18N_NOOP("Mime types"),
             "module", I18N_NOOP("Loadable modules"),
-            "qtplugins", I18N_NOOP("Qt plugins"),
+            "qtplugins", I18N_NOOP("TQt plugins"),
             "services", I18N_NOOP("Services"),
             "servicetypes", I18N_NOOP("Service types"),
             "sound", I18N_NOOP("Application sounds"),
