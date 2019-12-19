@@ -71,5 +71,5 @@ Comment[vi]=Tiểu dụng Java
 Comment[wa]=Aplikete Java
 Comment[zh_CN]=Java 小程序
 MimeType=application/x-java-applet
-Icon=java_jar
+Icon=text-x-java
 X-TDE-AutoEmbed=true

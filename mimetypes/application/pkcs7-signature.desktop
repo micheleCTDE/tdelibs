@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=MimeType
 MimeType=application/pkcs7-signature
-Icon=certificate
+Icon=encrypted
 Patterns=*.p7s;*.P7S
 Comment=Detached S/MIME Signature
 Comment[af]=Ontkoppel S/Mime Handtekening
@@ -16,7 +16,7 @@ Comment[cs]=Samostatný podpis S/MIME
 Comment[csb]=Osóbny pòdpisënk S/MIME
 Comment[cy]=Llofnod S/MIME wedi'i Ddatglymu 
 Comment[da]=Løsreven S/MIME-underskrift
-Comment[de]=Abgetrennte S/MIME-Signatur
+Comment[de]=Abgetrennte S/MIME-Unterschrift
 Comment[el]=Αποσπασμένη υπογραφή S/MIME
 Comment[eo]=Deligita S/MIME-subskribo
 Comment[es]=Firma suelta S/MIME
