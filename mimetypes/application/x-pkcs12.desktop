@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=MimeType
 MimeType=application/x-pkcs12
-Icon=certificate
+Icon=encrypted
 Patterns=*.p12;*.P12;*.pfx
 Comment=PKCS#12 Certificate Bundle
 Comment[af]=Pkcs#12 Sertifikaat Bundel

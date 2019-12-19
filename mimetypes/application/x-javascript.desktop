@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=MimeType
 MimeType=application/x-javascript
-Icon=javascript
+Icon=text-x-jsrc
 Patterns=*.js;
 Comment=JavaScript File
 Comment[af]=JavaScript Lêer
