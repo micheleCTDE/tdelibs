@@ -1096,16 +1096,15 @@ endif( WITH_LUA )
 ##### check for avahi ###########################
 
 if( WITH_AVAHI )
-  if( WITH_QT4 )
-  endif( WITH_QT4 )
-
-  if( WITH_QT3 )
-    pkg_search_module( AVAHI avahi-tqt )
-    if( NOT AVAHI_FOUND )
-        message(FATAL_ERROR "\navahi support are requested, but not found on your system" )
-    endif( NOT AVAHI_FOUND )
-    set( AVAHI_API_0_6 1 )
-  endif( WITH_QT3 )
+    pkg_search_module( AVAHI_TQT avahi-tqt )
+    pkg_search_module( AVAHI_CLIENT avahi-client )
+    if( NOT AVAHI_TQT_FOUND OR NOT AVAHI_CLIENT_FOUND )
+        tde_message_fatal( "avahi support is requested, but not found on your system" )
+    endif( NOT AVAHI_TQT_FOUND OR NOT AVAHI_CLIENT_FOUND )
+    if( NOT AVAHI_CLIENT_VERSION VERSION_LESS "0.6" )
+      set( AVAHI_API_0_6 1 )
+    endif( )
+    set( HAVE_DNSSD 1 )
 endif( )
 
 
