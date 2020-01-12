@@ -4,6 +4,7 @@
 #define ASPELL_DATADIR "@ASPELL_DATADIR@"
 
 /* Avahi API 0.6 */
+#cmakedefine HAVE_DNSSD 1
 #cmakedefine AVAHI_API_0_6 1
 
 /* Define to one of `_getb67', `GETB67', `getb67' for Cray-2 and Cray-YMP
