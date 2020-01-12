@@ -56,7 +56,7 @@ class PublicServicePrivate
 public:
 	PublicServicePrivate() : m_published(false), m_running(false), m_collision(false)
 #ifdef HAVE_DNSSD
-	, m_group(false)
+	, m_group(0)
 #endif
 	{}
 	bool m_published;
