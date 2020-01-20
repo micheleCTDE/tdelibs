@@ -27,7 +27,6 @@
 #include <tqtimer.h>
 
 #include <sys/types.h>
-#include <sys/signal.h>
 #include <sys/time.h>
 
 #include <errno.h>
