@@ -2630,13 +2630,7 @@ KURLPropsPlugin::KURLPropsPlugin( KPropertiesDialog *_props )
 
   KFileItem * item = properties->item();
 
-  if (item && item->mimetype() == "media/builtin-mydocuments") {
-    URLStr = TQString::null;
-    TDEConfig xdguserconfig( TQDir::homeDirPath()+"/.config/user-dirs.dirs" );
-    URLEdit->setMode(KFile::Directory);
-    URLEdit->setURL( xdguserconfig.readPathEntry( "XDG_DOCUMENTS_DIR", TQDir::homeDirPath() + "/Documents").remove(  "\"" ));
-  }
-  else if (item && item->mimetype().startsWith("media/builtin-")) {
+  if (item && item->mimetype().startsWith("media/builtin-")) {
     URLEdit->setEnabled(false);
   }
 
@@ -2679,20 +2673,7 @@ void KURLPropsPlugin::applyChanges()
   TQString path = properties->kurl().path();
   KFileItem * item = properties->item();
 
-  if (item && item->mimetype() == "media/builtin-mydocuments") {
-    TDEConfig xdgconfig(TQDir::homeDirPath()+"/.config/user-dirs.dirs" );
-    if (xdgconfig.isReadOnly()) {
-      KMessageBox::sorry( 0, i18n("<qt>Could not save properties. You do not have "
-				"sufficient access to write to <b>%1</b>.</qt>").arg(path));
-      return;
-    }
-    else {
-      xdgconfig.writePathEntry( "XDG_DOCUMENTS_DIR", '"'+ URLEdit->url() + '"', true, false, false, false );
-      xdgconfig.sync();
-      return;
-    }
-  }
-  else if (item && item->mimetype().startsWith("media/builtin-")) {
+  if (item && item->mimetype().startsWith("media/builtin-")) {
     return;
   }
 

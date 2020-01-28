@@ -57,58 +57,19 @@ KFileSpeedBar::KFileSpeedBar( TQWidget *parent, const char *name )
         }
 
         u.setPath( TQDir::homeDirPath() );
-        insertItem( u, i18n("Home Folder"), false,
-                               "folder_home" );
+        insertItem( u, i18n("Home Folder"), false, "folder_home" );
 
         u = "media:/";
         if ( KProtocolInfo::isKnownProtocol( u ) )
-            insertItem( u, i18n("Storage Media"), false,
-                                   KProtocolInfo::icon( "media" ) );
+            insertItem( u, i18n("Storage Media"), false, KProtocolInfo::icon( "media" ) );
 
-        if (  TQFile::exists(  TQDir::homeDirPath()+"/.config/user-dirs.dirs" ) )
-        {
-			TQString download, music, pictures, videos, templates, publicShares;
-
-            TQFile f(  TQDir::homeDirPath()+"/.config/user-dirs.dirs" );
-			if (!f.open(IO_ReadOnly))
-				return;
-
-			TQTextStream s( &f );
-			s.setCodec( TQTextCodec::codecForLocale() );
-
-			// read the xdg user dirs
-			TQString line = s.readLine();
-			while (!line.isNull())
-			{
-				if (line.startsWith("XDG_DOWNLOAD_DIR="))
-					download = line.remove("XDG_DOWNLOAD_DIR=").remove("\"").replace("$HOME", TQDir::homeDirPath());
-				else if (line.startsWith("XDG_MUSIC_DIR="))
-					music = line.remove("XDG_MUSIC_DIR=").remove("\"").replace("$HOME", TQDir::homeDirPath());
-				else if (line.startsWith("XDG_PICTURES_DIR="))
-					pictures = line.remove("XDG_PICTURES_DIR=").remove("\"").replace("$HOME", TQDir::homeDirPath());
-				else if (line.startsWith("XDG_VIDEOS_DIR="))
-					videos = line.remove("XDG_VIDEOS_DIR=").remove("\"").replace("$HOME", TQDir::homeDirPath());
-				else if (line.startsWith("XDG_TEMPLATES_DIR="))
-					templates = line.remove("XDG_TEMPLATES_DIR=").remove("\"").replace("$HOME", TQDir::homeDirPath());
-				else if (line.startsWith("XDG_PUBLICSHARES_DIR="))
-					publicShares = line.remove("XDG_PUBLICSHARES_DIR=").remove("\"").replace("$HOME", TQDir::homeDirPath());
-
-				line = s.readLine();
-			}
-			// now add in the speedbar
-			if (!download.isEmpty())
-                insertItem( download, i18n( "Downloads" ), false, "folder_html" );
-			if (!music.isEmpty())
-                insertItem( music, i18n( "Music" ), false, "folder_sound" );
-			if (!pictures.isEmpty())
-                insertItem( pictures, i18n( "Pictures" ), false, "folder_image" );
-			if (!videos.isEmpty())
-                insertItem( videos, i18n( "Videos" ), false, "folder_video" );
-			if (!templates.isEmpty())
-                insertItem( templates, i18n( "Templates" ), false, "folder_video" );
-			if (!publicShares.isEmpty())
-                insertItem( publicShares, i18n( "Public" ), false, "folder_video" );
-        }
+		// now add in the speedbar
+		insertItem(TDEGlobalSettings::downloadPath(), i18n( "Downloads" ), false, "folder_html" );
+		insertItem(TDEGlobalSettings::musicPath(), i18n( "Music" ), false, "folder_sound" );
+		insertItem(TDEGlobalSettings::picturesPath(), i18n( "Pictures" ), false, "folder_image" );
+		insertItem(TDEGlobalSettings::publicSharePath(), i18n( "Public" ), false, "folder" );
+		insertItem(TDEGlobalSettings::templatesPath(), i18n( "Templates" ), false, "folder" );
+		insertItem(TDEGlobalSettings::videosPath(), i18n( "Videos" ), false, "folder_video" );
         
         u = "remote:/";
         if ( KProtocolInfo::isKnownProtocol( u ) )
