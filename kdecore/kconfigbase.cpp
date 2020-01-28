@@ -321,6 +321,12 @@ TQString KConfigBase::readEntry( const char *pKey,
             else if (aVarName == "XDG_PICTURES_DIR") {
               result = KGlobalSettings::picturesPath();
             }
+            else if (aVarName == "XDG_PUBLICSHARE_DIR") {
+              result = KGlobalSettings::publicSharePath();
+            }
+            else if (aVarName == "XDG_TEMPLATES_DIR") {
+              result = KGlobalSettings::templatesPath();
+            }
             else if (aVarName == "XDG_VIDEOS_DIR") {
               result = KGlobalSettings::videosPath();
             }
