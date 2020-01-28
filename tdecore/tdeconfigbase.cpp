@@ -321,6 +321,12 @@ TQString TDEConfigBase::readEntry( const char *pKey,
             else if (aVarName == "XDG_PICTURES_DIR") {
               result = TDEGlobalSettings::picturesPath();
             }
+            else if (aVarName == "XDG_PUBLICSHARE_DIR") {
+              result = TDEGlobalSettings::publicSharePath();
+            }
+            else if (aVarName == "XDG_TEMPLATES_DIR") {
+              result = TDEGlobalSettings::templatesPath();
+            }
             else if (aVarName == "XDG_VIDEOS_DIR") {
               result = TDEGlobalSettings::videosPath();
             }
