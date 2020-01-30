@@ -590,6 +590,13 @@ TQFont KGlobalSettings::largeFont(const TQString &text)
     return *_largeFont;
 }
 
+void KGlobalSettings::initStatic()
+{
+    // The method is primarily to ensure backward compatibility of the API.
+    // Don't put anything else here.
+    initPaths();
+}
+
 void KGlobalSettings::initPaths()
 {
     if (s_desktopPath)
