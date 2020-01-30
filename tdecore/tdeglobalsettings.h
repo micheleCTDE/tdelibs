@@ -570,6 +570,12 @@ class TDECORE_EXPORT TDEGlobalSettings
 
 private:
     /**
+     * global initialization - should only include paths initialization
+     *
+     * The method is primarily to ensure backward compatibility of the API.
+     */
+    static void initStatic();
+    /**
      * reads in all paths from kdeglobals
      */
     static void initPaths();
