@@ -174,7 +174,7 @@ int KBufferedIO::unreadBlock(const char *data, uint len)
 unsigned KBufferedIO::consumeReadBuffer(unsigned nbytes, char *destbuffer, bool discard)
 {
   {
-    register unsigned u = readBufferSize();
+    unsigned u = readBufferSize();
     if (nbytes > u)
       nbytes = u;		// we can't consume more than there is
   }

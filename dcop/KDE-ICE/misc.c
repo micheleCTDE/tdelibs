@@ -233,12 +233,12 @@ IceConn iceConn;
 Status
 _IceRead (iceConn, nbytes, ptr)
 
-register IceConn iceConn;
+IceConn iceConn;
 unsigned long	 nbytes;
-register char	 *ptr;
+char	 *ptr;
 
 {
-    register unsigned long nleft;
+    unsigned long nleft;
 
     nleft = nbytes;
     while (nleft > 0)
@@ -335,8 +335,8 @@ register char	 *ptr;
 void
 _IceReadSkip (iceConn, nbytes)
 
-register IceConn	iceConn;
-register unsigned long	nbytes;
+IceConn	iceConn;
+unsigned long	nbytes;
 
 {
     char temp[512];
@@ -359,12 +359,12 @@ register unsigned long	nbytes;
 void
 _IceWrite (iceConn, nbytes, ptr)
 
-register IceConn iceConn;
+IceConn iceConn;
 unsigned long	 nbytes;
-register char	 *ptr;
+char	 *ptr;
 
 {
-    register unsigned long nleft;
+    unsigned long nleft;
 
     nleft = nbytes;
     while (nleft > 0)

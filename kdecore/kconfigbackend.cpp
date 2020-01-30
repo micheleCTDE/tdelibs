@@ -114,8 +114,8 @@ static TQCString printableToString(const char *str, int l)
 
 static TQCString stringToPrintable(const TQCString& str){
   TQCString result(str.length()*2); // Maximum 2x as long as source string
-  register char *r = const_cast<TQCString&>(result).data();
-  register char *s = const_cast<TQCString&>(str).data();
+  char *r = const_cast<TQCString&>(result).data();
+  char *s = const_cast<TQCString&>(str).data();
 
   if (!s) return TQCString("");
 
@@ -166,7 +166,7 @@ static TQCString stringToPrintable(const TQCString& str){
 static TQCString decodeGroup(const char*s, int l)
 {
   TQCString result(l);
-  register char *r = result.data();
+  char *r = result.data();
 
   l--; // Correct for trailing \0
   while(l)
@@ -198,8 +198,8 @@ static TQCString encodeGroup(const TQCString &str)
 {
   int l = str.length();
   TQCString result(l*2+1);
-  register char *r = const_cast<TQCString&>(result).data();
-  register char *s = const_cast<TQCString&>(str).data();
+  char *r = const_cast<TQCString&>(result).data();
+  char *s = const_cast<TQCString&>(str).data();
   while(l)
   {
     if ((*s == '[') || (*s == ']'))

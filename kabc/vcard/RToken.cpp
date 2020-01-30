@@ -40,11 +40,11 @@ RTokenise(const char * str, const char * delim, TQStrList & l)
 	
 	char * len = (char *)(str + strlen(str));	// End of string.
 	
-	register char * rstart = new char[strlen(str) + 1];
-	register char * r = rstart;
+	char * rstart = new char[strlen(str) + 1];
+	char * r = rstart;
 	
 	
-	register const char * i = str;	// Cursor.
+	const char * i = str;	// Cursor.
 	
 	while (i <= len) {
 

@@ -34,7 +34,7 @@
 // Based on Qt's image conversion functions
 static bool kdither_32_to_8( const TQImage *src, TQImage *dst )
 {
-    // register QRgb *p;
+    // TQRgb *p;
     uchar  *b;
     int	    y;
 	

@@ -1261,7 +1261,7 @@ static int TRANS(ReadV) (XtransConnInfo ciptr, struct iovec *iov, int iovcnt)
 	len = iov->iov_len;
 	base = iov->iov_base;
 	while (len > 0) {
-	    register int nbytes;
+	    int nbytes;
 	    nbytes = TRANS(Read) (ciptr, base, len);
 	    if (nbytes < 0 && total == 0)  return -1;
 	    if (nbytes <= 0)  return total;
@@ -1293,7 +1293,7 @@ static int TRANS(WriteV) (XtransConnInfo ciptr, struct iovec *iov, int iovcnt)
 	len = iov->iov_len;
 	base = iov->iov_base;
 	while (len > 0) {
-	    register int nbytes;
+	    int nbytes;
 	    nbytes = TRANS(Write) (ciptr, base, len);
 	    if (nbytes < 0 && total == 0)  return -1;
 	    if (nbytes <= 0)  return total;

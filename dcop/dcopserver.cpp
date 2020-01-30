@@ -118,7 +118,7 @@ static Bool HostBasedAuthProc ( char* /*hostname*/)
 extern "C" {
 extern IceWriteHandler _kde_IceWriteHandler;
 extern IceIOErrorHandler _kde_IceIOErrorHandler;
-void DCOPIceWriteChar(register IceConn iceConn, unsigned long nbytes, char *ptr);
+void DCOPIceWriteChar(IceConn iceConn, unsigned long nbytes, char *ptr);
 }
 
 static TQCString readQCString(TQDataStream &ds)
@@ -237,7 +237,7 @@ static unsigned long writeIceData(IceConn iceConn, unsigned long nbytes, char *p
     return 0;
 }
 
-void DCOPIceWriteChar(register IceConn iceConn, unsigned long nbytes, char *ptr)
+void DCOPIceWriteChar(IceConn iceConn, unsigned long nbytes, char *ptr)
 {
     DCOPConnection* conn = the_server->findConn( iceConn );
 #ifdef DCOP_DEBUG
@@ -384,7 +384,7 @@ qWarning("[dcopserver] slotOutputRead() more data to send.");
    }
 }
 
-static void DCOPIceSendData(register IceConn _iceConn,
+static void DCOPIceSendData(IceConn _iceConn,
                             const TQByteArray &_data)
 {
    if (_iceConn->outbufptr > _iceConn->outbuf)
