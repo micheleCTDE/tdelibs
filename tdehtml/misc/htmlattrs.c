@@ -57,7 +57,7 @@ inline
 #endif
 #endif
 static unsigned int
-hash_attr (register const char *str, register unsigned int len)
+hash_attr (register const char *str, unsigned int len)
 {
   static const unsigned short asso_values[] =
     {
@@ -88,7 +88,7 @@ hash_attr (register const char *str, register unsigned int len)
       577, 577, 577, 577, 577, 577, 577, 577, 577, 577,
       577, 577, 577, 577, 577, 577, 577
     };
-  register int hval = len;
+  int hval = len;
 
   switch (hval)
     {
@@ -831,19 +831,19 @@ inline
 #endif
 #endif
 const struct attrs *
-findAttr (register const char *str, register unsigned int len)
+findAttr (register const char *str, unsigned int len)
 {
   if (len <= MAX_WORD_LENGTH && len >= MIN_WORD_LENGTH)
     {
-      register int key = hash_attr (str, len);
+      int key = hash_attr (str, len);
 
       if (key <= MAX_HASH_VALUE && key >= 0)
         {
-          register int index = lookup[key];
+          int index = lookup[key];
 
           if (index >= 0)
             {
-              register const char *s = wordlist_attr[index].name + spool_attr;
+              const char *s = wordlist_attr[index].name + spool_attr;
 
               if (*str == *s && !strncmp (str + 1, s + 1, len - 1) && s[len] == '\0')
                 return &wordlist_attr[index];

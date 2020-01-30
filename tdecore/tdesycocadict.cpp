@@ -182,7 +182,7 @@ uint
 KSycocaDict::hashKey( const TQString &key)
 {
    int l = key.length();
-   register uint h = 0;
+   uint h = 0;
   
    for(uint i = 0; i < mHashList.count(); i++)
    {
@@ -217,10 +217,10 @@ calcDiversity(KSycocaDictStringList *d, int pos, int sz)
       pos = -pos-1;
       for(string_entry *entry=d->first(); entry; entry = d->next())
       {
-	register int l = entry->length;
+	int l = entry->length;
          if (pos < l && pos != 0)
          {
-           register uint hash = ((entry->hash * 13) + (entry->key[l-pos].cell() % 29)) & 0x3ffffff;
+           uint hash = ((entry->hash * 13) + (entry->key[l-pos].cell() % 29)) & 0x3ffffff;
 	   matrix[ hash % usz ] = true;
          }
       }
@@ -232,7 +232,7 @@ calcDiversity(KSycocaDictStringList *d, int pos, int sz)
       {
          if (pos < entry->length)
          {
-            register uint hash = ((entry->hash * 13) + (entry->key[pos].cell() % 29)) & 0x3ffffff;
+            uint hash = ((entry->hash * 13) + (entry->key[pos].cell() % 29)) & 0x3ffffff;
             matrix[ hash % usz ] = true;
          }
       }
@@ -257,7 +257,7 @@ addDiversity(KSycocaDictStringList *d, int pos)
       pos = -pos-1;
       for(string_entry *entry=d->first(); entry; entry = d->next())
       {
-         register int l = entry->length;
+         int l = entry->length;
          if (pos < l)
             entry->hash = ((entry->hash * 13) + (entry->key[l-pos].cell() % 29)) & 0x3fffffff;
       }
@@ -306,7 +306,7 @@ KSycocaDict::save(TQDataStream &str)
    // use "almost prime" number for sz (to calculate diversity) and later
    // for the table size of big tables
    // int sz = d->count()*5-1;
-   register unsigned int sz = count()*4 + 1;
+   unsigned int sz = count()*4 + 1;
    while(!(((sz % 3) && (sz % 5) && (sz % 7) && (sz % 11) && (sz % 13)))) sz+=2;
 
    int maxDiv = 0;

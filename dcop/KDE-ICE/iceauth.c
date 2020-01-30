@@ -45,7 +45,7 @@ extern Time_t time ();
 #define Time_t time_t
 #endif
 
-static int binaryEqual (register const char *a, register const char *b, register unsigned len);
+static int binaryEqual (register const char *a, const char *b, unsigned len);
 
 static int was_called_state;
 
@@ -264,7 +264,7 @@ char    	**errorStringRet;
  * local routines
  */
 
-static int binaryEqual (register const char *a, register const char *b, register unsigned len)
+static int binaryEqual (register const char *a, const char *b, unsigned len)
 {
     while (len--)
 	if (*a++ != *b++)
