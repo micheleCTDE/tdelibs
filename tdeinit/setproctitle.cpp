@@ -136,7 +136,7 @@ char		*LastArgv = NULL;	/* end of argv */
 void
 tdeinit_initsetproctitle(int argc, char **argv, char **envp)
 {
-	register int i, envpsize = 0;
+	int i, envpsize = 0;
 #if !defined(HAVE_NSGETENVIRON) || !defined(HAVE_CRT_EXTERNS_H)
 	extern char **environ;
 #endif
@@ -199,8 +199,8 @@ static void
 setproctitle(const char *fmt, ...)
 {
 # if SPT_TYPE != SPT_NONE
-	register char *p;
-	register int i;
+	char *p;
+	int i;
 	SETPROC_STATIC char buf[SPT_BUFSIZE];
 	va_list ap;
 #  if SPT_TYPE == SPT_PSTAT
