@@ -332,6 +332,11 @@ void KMJobViewer::initActions()
 		// create status bar
 		KStatusBar	*statusbar = statusBar();
 		m_stickybox = new TQCheckBox( i18n( "Keep window permanent" ), statusbar );
+
+		TDEConfig *conf = KMFactory::self()->printConfig();
+		conf->setGroup("Jobs");
+		m_stickybox->setChecked(conf->readBoolEntry("KeepWindow",true));
+		connect(m_stickybox, TQT_SIGNAL(toggled(bool)), TQT_SLOT(slotKeepWindowChange(bool)));
 		statusbar->addWidget( m_stickybox, 1, false );
 		statusbar->insertItem(" " + i18n("Max.: %1").arg(i18n("Unlimited"))+ " ", 0, 0, true);
 		statusbar->setItemFixed(0);
@@ -363,6 +368,13 @@ void KMJobViewer::buildPrinterMenu(TQPopupMenu *menu, bool use_all, bool use_spe
 			continue;
 		menu->insertItem(SmallIcon(it.current()->pixmap()), it.current()->printerName(), i);
 	}
+}
+
+void KMJobViewer::slotKeepWindowChange( bool val )
+{
+    TDEConfig *conf = KMFactory::self()->printConfig();
+    conf->setGroup("Jobs");
+    conf->writeEntry("KeepWindow",val);
 }
 
 void KMJobViewer::slotShowMoveMenu()
