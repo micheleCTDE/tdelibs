@@ -86,6 +86,7 @@ protected slots:
 	void slotUserChanged();
 	void slotConfigure();
 	void slotDropped( TQDropEvent*, TQListViewItem* );
+	void slotKeepWindowChange(bool);
 
 protected:
 	void init();
