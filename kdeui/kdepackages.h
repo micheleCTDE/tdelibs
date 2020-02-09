@@ -559,7 +559,6 @@ const char * const packages[] = {
 "keep",
 "kenolaba",
 "kepas",
-"kerry",
 "kexi",
 "kexi/Forms Designer",
 "kexi/General",
