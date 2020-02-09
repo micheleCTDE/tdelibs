@@ -611,15 +611,6 @@ void KURLBar::readItem( int i, TDEConfig *config, bool applicationLocal )
 
     TQString description = config->readEntry( TQString("Description_") + number ); 
 
-    if (description.isEmpty() && url.protocol()=="beagle") {
-        TDEIO::UDSEntry uds;
-        const KURL kurl("beagle:?beagled-status");
-        if (!TDEIO::NetAccess::stat(kurl, uds))
-            return;
-
-        description = i18n("Desktop Search");
-    }
-
     insertItem( url,
                 description,
                 applicationLocal,
