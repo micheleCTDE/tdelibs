@@ -20,16 +20,21 @@
 #include "disksHelper.h"
 #include "tdelocale.h"
 #include "tdestoragedevice.h"
-#include <tqdbusdata.h>
-#include <tqdbusmessage.h>
-#include <tqdbusproxy.h>
-#include <tqdbusvariant.h>
-#include <tqdbusconnection.h>
-#include <tqdbuserror.h>
-#include <tqdbusdatamap.h>
-#include <tqdbusobjectpath.h>
-#include "tqdbusdatalist.h"
 
+#if defined(WITH_UDISKS) || defined(WITH_UDISKS2)
+	#include <tqdbusdata.h>
+	#include <tqdbusmessage.h>
+	#include <tqdbusproxy.h>
+	#include <tqdbusvariant.h>
+	#include <tqdbusconnection.h>
+	#include <tqdbuserror.h>
+	#include <tqdbusdatamap.h>
+	#include <tqdbusobjectpath.h>
+	#include "tqdbusdatalist.h"
+#endif
+
+
+#ifdef WITH_UDISKS
 //-------------------------------
 //  UDisks
 //-------------------------------
@@ -148,7 +153,10 @@ TQStringVariantMap UDisksUnmountDrive(TQString deviceNode, TQStringList unmountO
 	}
 	return result;
 }
+#endif
 
+
+#ifdef WITH_UDISKS2
 //-------------------------------
 //  UDisks2
 //-------------------------------
@@ -310,5 +318,4 @@ TQStringVariantMap UDisks2UnmountDrive(TQString deviceNode, TQString unmountOpti
 	}
 	return result;
 }
-
-
+#endif
