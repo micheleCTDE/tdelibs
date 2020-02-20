@@ -57,7 +57,7 @@ inline
 #endif
 #endif
 static unsigned int
-hash_attr (register const char *str, unsigned int len)
+hash_attr (const char *str, unsigned int len)
 {
   static const unsigned short asso_values[] =
     {
@@ -831,7 +831,7 @@ inline
 #endif
 #endif
 const struct attrs *
-findAttr (register const char *str, unsigned int len)
+findAttr (const char *str, unsigned int len)
 {
   if (len <= MAX_WORD_LENGTH && len >= MIN_WORD_LENGTH)
     {

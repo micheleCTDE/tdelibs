@@ -39,7 +39,7 @@ struct css_value {
     int id;
 };
 
-static const css_value* findValue (register const char *str, unsigned int len);
+static const css_value* findValue (const char *str, unsigned int len);
 /* maximum key range = 2876, duplicates = 0 */
 
 #ifdef __GNUC__
@@ -50,7 +50,7 @@ inline
 #endif
 #endif
 static unsigned int
-hash_val (register const char *str, unsigned int len)
+hash_val (const char *str, unsigned int len)
 {
   static const unsigned short asso_values[] =
     {
@@ -177,7 +177,7 @@ hash_val (register const char *str, unsigned int len)
 __inline
 #endif
 const struct css_value *
-findValue (register const char *str, unsigned int len)
+findValue (const char *str, unsigned int len)
 {
   enum
     {
