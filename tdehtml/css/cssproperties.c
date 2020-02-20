@@ -39,7 +39,7 @@ struct props {
     int id;
 };
 
-static const struct props * findProp (register const char *str, unsigned int len);
+static const struct props * findProp (const char *str, unsigned int len);
 /* maximum key range = 469, duplicates = 0 */
 
 #ifdef __GNUC__
@@ -50,7 +50,7 @@ inline
 #endif
 #endif
 static unsigned int
-hash_prop (register const char *str, unsigned int len)
+hash_prop (const char *str, unsigned int len)
 {
   static const unsigned short asso_values[] =
     {
@@ -189,7 +189,7 @@ hash_prop (register const char *str, unsigned int len)
 __inline
 #endif
 const struct props *
-findProp (register const char *str, unsigned int len)
+findProp (const char *str, unsigned int len)
 {
   enum
     {

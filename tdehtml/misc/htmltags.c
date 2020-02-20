@@ -48,7 +48,7 @@ inline
 #endif
 #endif
 static unsigned int
-hash_tag (register const char *str, unsigned int len)
+hash_tag (const char *str, unsigned int len)
 {
   static const unsigned short asso_values[] =
     {
@@ -338,7 +338,7 @@ static const struct spool_Tag_t spool_Tag_contents =
 __inline
 #endif
 const struct tags *
-findTag (register const char *str, unsigned int len)
+findTag (const char *str, unsigned int len)
 {
   enum
     {

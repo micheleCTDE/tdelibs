@@ -51,7 +51,7 @@ inline
 #endif
 #endif
 static unsigned int
-hash (register const char *str, unsigned int len)
+hash (const char *str, unsigned int len)
 {
   static const unsigned short asso_values[] =
     {
@@ -334,7 +334,7 @@ hash (register const char *str, unsigned int len)
 __inline
 #endif
 const struct PubIDInfo *
-findDoctypeEntry (register const char *str, unsigned int len)
+findDoctypeEntry (const char *str, unsigned int len)
 {
   enum
     {
