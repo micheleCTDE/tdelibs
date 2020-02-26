@@ -367,6 +367,7 @@ void TDEEventDevice::eventReceived() {
 			emit keyPressed(ev.code, this);
 		}
 		if (ev.type == EV_SW) {
+			internalReadActiveSwitches();
 			emit switchChanged();
 		}
 	}
