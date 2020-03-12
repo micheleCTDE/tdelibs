@@ -23,8 +23,6 @@
 
 #include <tdelibs_export.h>
 
-/** \internal DO NOT USE! */
-
 class KSVGIconPainter;
 
 class TDECORE_EXPORT KSVGIconEngine
