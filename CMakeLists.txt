@@ -1271,16 +1271,22 @@ configure_file( tdelibs.pc.cmake tdelibs.pc @ONLY )
 install( FILES ${CMAKE_CURRENT_BINARY_DIR}/tdelibs.pc DESTINATION ${PKGCONFIG_INSTALL_DIR} )
 
 
+##### read source metadata ######################
+
+set( TDE_VERSION "${TDE_RELEASE_NUM}" )
+tde_read_src_metadata()
+
+
 ##### subdirectories ############################
 
+if( WITH_ELFICON )
+  add_subdirectory( tdelfeditor )
+endif( WITH_ELFICON )
 add_subdirectory( dcop )
 add_subdirectory( libltdl )
 add_subdirectory( kglib )
 add_subdirectory( tdefx )
 add_subdirectory( tdecore )
-if( WITH_ELFICON )
-  add_subdirectory( tdelfeditor )
-endif( WITH_ELFICON )
 add_subdirectory( tdeunittest )
 add_subdirectory( tdeui )
 add_subdirectory( tdesu )
