@@ -775,8 +775,8 @@ VFolderMenu::locateMenuFile(const TQString &fileName)
    TQString result;
 
    //TQString xdgMenuPrefix = TQString::fromLocal8Bit(getenv("XDG_MENU_PREFIX"));
-   // hardcode xdgMenuPrefix to "kde-" string until proper upstream fix
-   TQString xdgMenuPrefix = "kde-";
+   // hardcode xdgMenuPrefix to "tde-" string until proper upstream fix
+   TQString xdgMenuPrefix = "tde-";
    if (!xdgMenuPrefix.isEmpty())
    {
       TQFileInfo fileInfo(fileName);
@@ -1032,7 +1032,7 @@ VFolderMenu::processKDELegacyDirs()
 kdDebug(7021) << "processKDELegacyDirs()" << endl;
 
    TQDict<KService> items;
-   TQString prefix = "kde-";
+   TQString prefix = "tde-";
 
    TQStringList relFiles;
    TQRegExp files("\\.(desktop|kdelnk)$");
