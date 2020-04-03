@@ -103,8 +103,8 @@ static KService::Ptr locateModule(const TQCString& module)
     }
 
     // avoid finding random non-TDE applications
-    if ( module.left( 4 ) != "kde-" && service->library().isEmpty() )
-        return locateModule( "kde-" + module );
+    if ( module.left( 4 ) != "tde-" && service->library().isEmpty() )
+        return locateModule( "tde-" + module );
 
     if(!TDECModuleLoader::testModule( module ))
     {
