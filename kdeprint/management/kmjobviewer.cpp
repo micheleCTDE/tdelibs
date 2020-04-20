@@ -335,7 +335,7 @@ void KMJobViewer::initActions()
 
 		KConfig *conf = KMFactory::self()->printConfig();
 		conf->setGroup("Jobs");
-		m_stickybox->setChecked(conf->readBoolEntry("KeepWindow",true));
+		m_stickybox->setChecked(conf->readBoolEntry("KeepWindow",false));
 		connect(m_stickybox, TQT_SIGNAL(toggled(bool)), TQT_SLOT(slotKeepWindowChange(bool)));
 		statusbar->addWidget( m_stickybox, 1, false );
 		statusbar->insertItem(" " + i18n("Max.: %1").arg(i18n("Unlimited"))+ " ", 0, 0, true);
