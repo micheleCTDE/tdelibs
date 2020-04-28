@@ -53,7 +53,6 @@ private:
 	bool m_bQtShortcut;
 
 	TDEShortcut m_shortcut;
-	bool m_bGrab;
 	KPushButton* m_ptxtCurrent;
 	uint m_iSeq;
 	uint m_iKey;
