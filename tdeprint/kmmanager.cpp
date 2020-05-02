@@ -272,6 +272,7 @@ TQPtrList<KMPrinter>* KMManager::printerList(bool reload)
 			if (defprinter)
 				setSoftDefault(defprinter);
 		}
+		emit printerListUpdated();
 	}
 
 	return &m_fprinters;

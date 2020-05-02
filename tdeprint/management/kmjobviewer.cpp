@@ -104,6 +104,8 @@ KMJobViewer::KMJobViewer(TQWidget *parent, const char *name)
 		conf->setGroup( "Jobs" );
 		resize( conf->readSizeEntry( "Size", &defSize ) );
 	}
+
+	connect(KMFactory::self()->manager(), TQT_SIGNAL(printerListUpdated()),TQT_SLOT(slotPrinterListUpdated()));
 }
 
 KMJobViewer::~KMJobViewer()
@@ -530,6 +532,11 @@ void KMJobViewer::slotMove(int prID)
 void KMJobViewer::slotRightClicked(TQListViewItem*,const TQPoint& p,int)
 {
 	if (m_pop) m_pop->popup(p);
+}
+
+void KMJobViewer::slotPrinterListUpdated()
+{
+	loadPrinters();
 }
 
 void KMJobViewer::loadPrinters()
