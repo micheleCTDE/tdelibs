@@ -142,7 +142,8 @@ public:
 	void checkUpdatePossible();
 
 signals:
-	void updatePossible( bool );
+	void updatePossible(bool);
+	void printerListUpdated();
 
 protected:
 	// the real printer listing job is done here

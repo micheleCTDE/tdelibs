@@ -87,6 +87,7 @@ protected slots:
 	void slotConfigure();
 	void slotDropped( TQDropEvent*, TQListViewItem* );
 	void slotKeepWindowChange(bool);
+	void slotPrinterListUpdated();
 
 protected:
 	void init();
