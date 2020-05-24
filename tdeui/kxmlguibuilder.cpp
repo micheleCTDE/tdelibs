@@ -425,7 +425,7 @@ void KXMLGUIBuilder::finalizeGUI( KXMLGUIClient * )
         return;
 #if 0
     TDEToolBar *toolbar = 0;
-    QListIterator<TDEToolBar> it( ( (TDEMainWindow*)d->m_widget )->toolBarIterator() );
+    TQPtrListIterator<TDEToolBar> it( ( (TDEMainWindow*)d->m_widget )->toolBarIterator() );
     while ( ( toolbar = it.current() ) ) {
         kdDebug() << "KXMLGUIBuilder::finalizeGUI toolbar=" << (void*)toolbar << endl;
         ++it;

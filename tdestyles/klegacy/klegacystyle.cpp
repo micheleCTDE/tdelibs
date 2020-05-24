@@ -748,7 +748,7 @@ KLegacyImageData *GtkObject::getImageData(KLegacyImageDataKey key, const TQStrin
     KLegacyImageData *imagedata = 0;
 
     if (styleData()) {
-	QListIterator<KLegacyImageData> it(styleData()->imageList);
+	TQPtrListIterator<KLegacyImageData> it(styleData()->imageList);
 
 	while ((imagedata = it.current()) != 0) {
 	    ++it;
