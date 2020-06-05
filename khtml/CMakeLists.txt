@@ -90,7 +90,6 @@ tde_add_library( ${target} SHARED AUTOMOC
     khtmlhtml-static khtmlxml-static khtmlrender-static khtmlmisc-static
     kutils-shared kdeprint-shared kjs-shared ${JPEG_LIBRARIES}
   DESTINATION ${LIB_INSTALL_DIR}
-  DEPENDENCIES dcopidl
 )
 
 

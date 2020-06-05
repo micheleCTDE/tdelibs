@@ -68,7 +68,6 @@ set( ${target}_SRCS
 tde_add_kdeinit_executable( ${target} AUTOMOC
   SOURCES ${${target}_SRCS}
   LINK kio-shared
-  DEPENDENCIES dcopidl
 )
 
 

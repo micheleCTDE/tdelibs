@@ -131,7 +131,6 @@ tde_add_library( ${target} SHARED AUTOMOC
   EMBED kdecorenetwork-static
   LINK ltdlc-static ${KDESVGICONS} DCOP-shared kdefx-shared ${ZLIB_LIBRARIES} ${LIBIDN_LIBRARIES} ${XCOMPOSITE_LIBRARIES} ICE SM
     ${LIBBFD_LIBRARIES} util
-  DEPENDENCIES dcopidl dcopidl2cpp
   DESTINATION ${LIB_INSTALL_DIR}
 )
 

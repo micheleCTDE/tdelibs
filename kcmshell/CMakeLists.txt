@@ -37,5 +37,4 @@ set( ${target}_SRCS
 tde_add_kdeinit_executable( ${target} AUTOMOC
   SOURCES ${${target}_SRCS}
   LINK kutils-shared
-  DEPENDENCIES dcopidl
 )
