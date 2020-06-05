@@ -62,5 +62,4 @@ tde_add_library( ${target} SHARED AUTOMOC
   EMBED ksettings-static
   LINK tdeparts-shared
   DESTINATION ${LIB_INSTALL_DIR}
-  DEPENDENCIES dcopidl
 )

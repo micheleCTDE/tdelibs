@@ -90,7 +90,6 @@ tde_add_library( ${target} SHARED AUTOMOC
     tdehtmlhtml-static tdehtmlxml-static tdehtmlrender-static tdehtmlmisc-static
     tdeutils-shared tdeprint-shared kjs-shared ${JPEG_LIBRARIES}
   DESTINATION ${LIB_INSTALL_DIR}
-  DEPENDENCIES dcopidl
 )
 
 

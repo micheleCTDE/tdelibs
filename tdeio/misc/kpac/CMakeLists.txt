@@ -50,7 +50,6 @@ set( ${target}_SKELS
 tde_add_kpart( ${target} AUTOMOC
   SOURCES ${${target}_SRCS}
   LINK tdeinit_kded-shared kjs-shared ${RESOLV_LIBRARIES}
-  DEPENDENCIES dcopidl
   DESTINATION ${PLUGIN_INSTALL_DIR}
 )
 

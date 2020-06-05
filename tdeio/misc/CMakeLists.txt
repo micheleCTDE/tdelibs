@@ -68,7 +68,6 @@ set( ${target}_SRCS
 tde_add_tdeinit_executable( ${target} AUTOMOC
   SOURCES ${${target}_SRCS}
   LINK tdeio-shared
-  DEPENDENCIES dcopidl
 )
 
 
