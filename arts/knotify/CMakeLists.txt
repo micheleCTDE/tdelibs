@@ -49,6 +49,5 @@ endif( ARTS_FOUND )
 tde_add_kpart( ${target} AUTOMOC
   SOURCES ${${target}_SRCS}
   LINK ${LIBS}
-  DEPENDENCIES dcopidl
   DESTINATION ${PLUGIN_INSTALL_DIR}
 )

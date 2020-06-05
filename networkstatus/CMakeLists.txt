@@ -65,7 +65,6 @@ tde_add_library( ${target} SHARED AUTOMOC
   VERSION 0.0.0
   LINK networkstatus-shared
   DESTINATION ${LIB_INSTALL_DIR}
-  DEPENDENCIES dcopidl
 )
 
 
@@ -82,7 +81,6 @@ tde_add_kpart( ${target} AUTOMOC
   SOURCES ${${target}_SRCS}
   LINK tdeinit_kded-shared networkstatus-shared
   DESTINATION ${PLUGIN_INSTALL_DIR}
-  DEPENDENCIES dcopidl
 )
 
 
@@ -98,5 +96,4 @@ tde_add_executable( ${target} AUTOMOC
   SOURCES ${${target}_SRCS}
   LINK networkstatus-shared
   DESTINATION ${BIN_INSTALL_DIR}
-  DEPENDENCIES dcopidl
 )

@@ -59,7 +59,6 @@ tde_add_library( ${target} SHARED AUTOMOC
   VERSION 1.2.0
   LINK tdeio-shared
   DESTINATION ${LIB_INSTALL_DIR}
-  DEPENDENCIES dcopidl
 )
 
 

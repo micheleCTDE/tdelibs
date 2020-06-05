@@ -41,6 +41,5 @@ tde_add_library( ${target} SHARED AUTOMOC
   SOURCES ${${target}_SRCS}
   VERSION 1.0.1
   LINK tdecore-shared
-  DEPENDENCIES dcopidl
   DESTINATION ${LIB_INSTALL_DIR}
 )

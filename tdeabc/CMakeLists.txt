@@ -111,7 +111,7 @@ tde_add_library( ${target} SHARED AUTOMOC
   SOURCES ${${target}_SRCS}
   VERSION 1.2.0
   LINK vcards-static vcard-shared tdeio-shared tderesources-shared
-  DEPENDENCIES addressee_files dcopidl
+  DEPENDENCIES addressee_files
   DESTINATION ${LIB_INSTALL_DIR}
 )
 
