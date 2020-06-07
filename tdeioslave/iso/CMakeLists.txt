@@ -30,10 +30,29 @@ link_directories(
 
 ##### other data ################################
 
-install( FILES iso.protocol DESTINATION ${SERVICES_INSTALL_DIR} )
-install( FILES isoservice.desktop DESTINATION ${DATA_INSTALL_DIR}/konqueror/servicemenus )
-install( FILES tdeio_isorc DESTINATION ${CONFIG_INSTALL_DIR} )
-install( FILES tdeio_iso.desktop DESTINATION ${APPS_INSTALL_DIR} )
+tde_create_translated_desktop(
+  SOURCE iso.protocol
+  DESTINATION ${SERVICES_INSTALL_DIR}
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeioslave-desktops
+)
+
+tde_create_translated_desktop(
+  SOURCE isoservice.desktop
+  DESTINATION ${DATA_INSTALL_DIR}/konqueror/servicemenus
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeioslave-desktops
+)
+
+tde_create_translated_desktop(
+  SOURCE tdeio_isorc
+  DESTINATION ${CONFIG_INSTALL_DIR}
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeioslave-desktops
+)
+
+tde_create_translated_desktop(
+  SOURCE tdeio_iso.desktop
+  DESTINATION ${APPS_INSTALL_DIR}
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeioslave-desktops
+)
 
 
 ##### tdeio_iso ###################################

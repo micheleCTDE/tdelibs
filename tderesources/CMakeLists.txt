@@ -38,10 +38,18 @@ install( FILES
 
 ##### other data ################################
 
-install( FILES tderesources_plugin.desktop tderesources_manager.desktop DESTINATION ${SERVICETYPES_INSTALL_DIR} )
+foreach( _desktop tderesources_plugin.desktop tderesources_manager.desktop )
+  tde_create_translated_desktop(
+    SOURCE ${_desktop}
+    DESTINATION ${SERVICETYPES_INSTALL_DIR}
+    PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tderesources-desktops
+  )
+endforeach()
 
-# FIXME what is xdg_apps_DATA = tderesources.desktop
-install( FILES tderesources.desktop DESTINATION ${XDG_APPS_INSTALL_DIR} )
+tde_create_translated_desktop(
+  SOURCE tderesources.desktop
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tderesources-desktops
+)
 
 
 ##### tderesources ################################

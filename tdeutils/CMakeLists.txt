@@ -41,7 +41,10 @@ install( FILES
 
 ##### other data ################################
 
-install( FILES kplugininfo.desktop DESTINATION ${SERVICETYPES_INSTALL_DIR} )
+tde_create_translated_desktop(
+  SOURCE kplugininfo.desktop
+  DESTINATION ${SERVICETYPES_INSTALL_DIR}
+)
 
 
 #### tdeutils #####################################

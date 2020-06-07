@@ -44,17 +44,39 @@ add_custom_target(
 
 install( FILES tdeio.magic ${CMAKE_CURRENT_BINARY_DIR}/tdeio.magic.mgc DESTINATION ${CONFIG_INSTALL_DIR}/magic )
 
-install( FILES
+foreach( _service
     application.desktop kurifilterplugin.desktop
     kcomprfilter.desktop kscan.desktop kdatatool.desktop
     tdefileplugin.desktop tdecmodule.desktop
-  DESTINATION ${SERVICETYPES_INSTALL_DIR} )
+)
+  tde_create_translated_desktop(
+    SOURCE ${_service}
+    DESTINATION ${SERVICETYPES_INSTALL_DIR}
+    PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeio-desktops
+  )
+endforeach()
 
 install( FILES tdeioslave.upd DESTINATION ${KCONF_UPDATE_INSTALL_DIR} )
+
 install( PROGRAMS useragent.pl proxytype.pl DESTINATION ${KCONF_UPDATE_INSTALL_DIR} )
-install( FILES renamedlgplugin.desktop DESTINATION ${SERVICETYPES_INSTALL_DIR} )
-install( FILES kpasswdserver.desktop DESTINATION ${SERVICES_INSTALL_DIR}/kded )
-install( FILES data.protocol DESTINATION ${SERVICES_INSTALL_DIR} )
+
+tde_create_translated_desktop(
+  SOURCE renamedlgplugin.desktop
+  DESTINATION ${SERVICETYPES_INSTALL_DIR}
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeio-desktops
+)
+
+tde_create_translated_desktop(
+  SOURCE kpasswdserver.desktop
+  DESTINATION ${SERVICES_INSTALL_DIR}/kded
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeio-desktops
+)
+
+tde_create_translated_desktop(
+  SOURCE data.protocol
+  DESTINATION ${SERVICES_INSTALL_DIR}
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeio-desktops
+)
 
 
 if( HAVE_ELFICON )

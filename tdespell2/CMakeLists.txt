@@ -40,7 +40,11 @@ install( FILES
 
 ##### other data ################################
 
-install( FILES tdespellclient.desktop DESTINATION ${SERVICETYPES_INSTALL_DIR} )
+tde_create_translated_desktop(
+  SOURCE tdespellclient.desktop
+  DESTINATION ${SERVICETYPES_INSTALL_DIR}
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdespell2-desktops
+)
 
 
 #### tdespell2base ################################

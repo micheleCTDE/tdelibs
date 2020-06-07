@@ -32,10 +32,16 @@ link_directories(
 
 ##### other data ################################
 
-install( FILES
+foreach( _desktop
     http_cache_cleaner.desktop http.protocol https.protocol
     webdav.protocol webdavs.protocol
-  DESTINATION ${SERVICES_INSTALL_DIR} )
+)
+  tde_create_translated_desktop(
+    SOURCE ${_desktop}
+    DESTINATION ${SERVICES_INSTALL_DIR}
+    PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeioslave-desktops
+  )
+endforeach()
 
 
 ##### tdeio_http_cache_cleaner ####################

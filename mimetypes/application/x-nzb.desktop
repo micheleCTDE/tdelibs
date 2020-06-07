@@ -8,4 +8,3 @@ Type=MimeType
 Patterns=*.nzb
 X-TDE-AutoEmbed=false
 X-TDE-isAlso=text/xml
-

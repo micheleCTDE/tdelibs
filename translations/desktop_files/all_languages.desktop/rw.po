@@ -1,0 +1,910 @@
+# SOME DESCRIPTIVE TITLE.
+# This file is put in the public domain.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2020-06-03 19:58+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: rw\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Name
+#: all_languages.desktop:2
+msgid "Afar"
+msgstr "Ikinyafari"
+
+#. Name
+#: all_languages.desktop:4
+msgid "Abkhazian"
+msgstr "Abukaziyani"
+
+#. Name
+#: all_languages.desktop:6
+msgid "Avestan"
+msgstr "Ikinyavesitani"
+
+#. Name
+#: all_languages.desktop:8
+msgid "Afrikaans"
+msgstr "Ikinyafurikansi"
+
+#. Name
+#: all_languages.desktop:10
+msgid "Amharic"
+msgstr "Ikinyamarike"
+
+#. Name
+#: all_languages.desktop:12
+msgid "Arabic"
+msgstr "Icyarabu"
+
+#. Name
+#: all_languages.desktop:14
+msgid "Assamese"
+msgstr "Ikinyasamese"
+
+#. Name
+#: all_languages.desktop:16
+msgid "Aymara"
+msgstr "Ikinyayimara"
+
+#. Name
+#: all_languages.desktop:18
+msgid "Azerbaijani"
+msgstr "Ikinyazeribayijani"
+
+#. Name
+#: all_languages.desktop:20
+msgid "Bashkir"
+msgstr "Ikinyabashikiri"
+
+#. Name
+#: all_languages.desktop:22
+msgid "Belarusian"
+msgstr "Ikibelarusiya"
+
+#. Name
+#: all_languages.desktop:24
+msgid "Bulgarian"
+msgstr "Ikinyabulugariya"
+
+#. Name
+#: all_languages.desktop:26
+msgid "Bihari"
+msgstr "Ikibihari"
+
+#. Name
+#: all_languages.desktop:28
+msgid "Bislama"
+msgstr "Ikibisilamu"
+
+#. Name
+#: all_languages.desktop:30
+msgid "Bengali"
+msgstr "Ikibengali"
+
+#. Name
+#: all_languages.desktop:32
+msgid "Tibetan"
+msgstr "Ikinyatibeti"
+
+#. Name
+#: all_languages.desktop:34
+msgid "Breton"
+msgstr "Ikinyabureto"
+
+#. Name
+#: all_languages.desktop:36
+msgid "Bosnian"
+msgstr "Ikinyabosiniya"
+
+#. Name
+#: all_languages.desktop:38
+msgid "Catalan"
+msgstr "Igikatalani"
+
+#. Name
+#: all_languages.desktop:40
+msgid "Chechen"
+msgstr "Igiceceni"
+
+#. Name
+#: all_languages.desktop:42
+msgid "Chamorro"
+msgstr "Igishamoro"
+
+#. Name
+#: all_languages.desktop:44
+msgid "Corsican"
+msgstr "Igikoruse"
+
+#. Name
+#: all_languages.desktop:46
+msgid "Czech"
+msgstr "Ikinyaceke"
+
+#. Name
+#: all_languages.desktop:48
+msgid "Kashubian"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:50
+msgid "Church Slavic"
+msgstr "Igisilavika"
+
+#. Name
+#: all_languages.desktop:52
+msgid "Chuvash"
+msgstr "Igicuvashi"
+
+#. Name
+#: all_languages.desktop:54
+msgid "Welsh"
+msgstr "Ikiwelishi"
+
+#. Name
+#: all_languages.desktop:56
+msgid "Danish"
+msgstr "Ikidanwa"
+
+#. Name
+#: all_languages.desktop:58
+msgid "German"
+msgstr "Ikidage"
+
+#. Name
+#: all_languages.desktop:60
+msgid "Dzongkha"
+msgstr "Ikinyazongika"
+
+#. Name
+#: all_languages.desktop:62
+msgid "Greek"
+msgstr "Ikigereki"
+
+#. Name
+#: all_languages.desktop:64
+msgid "English"
+msgstr "Icyongereza"
+
+#. Name
+#: all_languages.desktop:66
+msgid "British English"
+msgstr "Icyongereza, Nyongereza"
+
+#. Name
+#: all_languages.desktop:68
+msgid "American English"
+msgstr "Icyongereza cy'Amerika"
+
+#. Name
+#: all_languages.desktop:70
+msgid "Esperanto"
+msgstr "Icyesiperanto"
+
+#. Name
+#: all_languages.desktop:72
+msgid "Spanish"
+msgstr "Igisipanyole"
+
+#. Name
+#: all_languages.desktop:74
+msgid "Estonian"
+msgstr "Icyesitoniya"
+
+#. Name
+#: all_languages.desktop:76
+msgid "Basque"
+msgstr "Ikibasike"
+
+#. Name
+#: all_languages.desktop:78
+msgid "Farsi (Persian)"
+msgstr "Igifarisi"
+
+#. Name
+#: all_languages.desktop:80
+msgid "Finnish"
+msgstr "Ikinyafinilande"
+
+#. Name
+#: all_languages.desktop:82
+msgid "Fijian"
+msgstr "Igifijiyani"
+
+#. Name
+#: all_languages.desktop:84
+msgid "Faroese"
+msgstr "Igifero"
+
+#. Name
+#: all_languages.desktop:86
+msgid "French"
+msgstr "Igifaransa"
+
+#. Name
+#: all_languages.desktop:88
+msgid "Frisian"
+msgstr "Igifuriziyani"
+
+#. Name
+#: all_languages.desktop:90
+msgid "Irish Gaelic"
+msgstr "Ikinyirilande Gayerike"
+
+#. Name
+#: all_languages.desktop:92
+msgid "Gaelic"
+msgstr "Ikinyagayeli"
+
+#. Name
+#: all_languages.desktop:94
+msgid "Galician"
+msgstr "Ikinyagalisiya"
+
+#. Name
+#: all_languages.desktop:96
+msgid "Guarani"
+msgstr "Ikigwarani"
+
+#. Name
+#: all_languages.desktop:98
+msgid "Gujarati"
+msgstr "Ikigujarati"
+
+#. Name
+#: all_languages.desktop:100
+msgid "Manx"
+msgstr "Ikimangisi"
+
+#. Name
+#: all_languages.desktop:102
+msgid "Hausa"
+msgstr "Igihawusa"
+
+#. Name
+#: all_languages.desktop:104
+msgid "Hebrew"
+msgstr "Igiheburayo"
+
+#. Name
+#: all_languages.desktop:106
+msgid "Hindi"
+msgstr "Igihindi"
+
+#. Name
+#: all_languages.desktop:108
+msgid "Hiri Motu"
+msgstr "Igihiri-motu"
+
+#. Name
+#: all_languages.desktop:110
+msgid "Croatian"
+msgstr "Ikinyakorowasi"
+
+#. Name
+#: all_languages.desktop:112
+msgid "Upper Sorbian"
+msgstr "Ikinyasorubiya cyo hejuru"
+
+#. Name
+#: all_languages.desktop:114
+msgid "Hungarian"
+msgstr "Ikinyahangariya"
+
+#. Name
+#: all_languages.desktop:116
+msgid "Armenian"
+msgstr "Icyarumeniya"
+
+#. Name
+#: all_languages.desktop:118
+msgid "Herero"
+msgstr "Igiherero"
+
+#. Name
+#: all_languages.desktop:120
+msgid "Interlingua"
+msgstr "Ikinyenterilinga"
+
+#. Name
+#: all_languages.desktop:122
+msgid "Indonesian"
+msgstr "Ikinyendonisiya"
+
+#. Name
+#: all_languages.desktop:124
+msgid "Interlingue"
+msgstr "Ikinyenterilinge"
+
+#. Name
+#: all_languages.desktop:126
+msgid "Inupiaq"
+msgstr "Ikinupiyake"
+
+#. Name
+#: all_languages.desktop:128
+msgid "Ido"
+msgstr "Ikido"
+
+#. Name
+#: all_languages.desktop:130
+msgid "Icelandic"
+msgstr "Ikinyisilande"
+
+#. Name
+#: all_languages.desktop:132
+msgid "Italian"
+msgstr "Igitaliyani"
+
+#. Name
+#: all_languages.desktop:134
+msgid "Inuktitut"
+msgstr "Ikinukititutu"
+
+#. Name
+#: all_languages.desktop:136
+msgid "Japanese"
+msgstr "Ikiyapani"
+
+#. Name
+#: all_languages.desktop:138
+msgid "Javanese"
+msgstr "Ikijavani"
+
+#. Name
+#: all_languages.desktop:140
+msgid "Georgian"
+msgstr "Ikinyageworugiya"
+
+#. Name
+#: all_languages.desktop:142
+msgid "Kikuyu"
+msgstr "Ikikuyu"
+
+#. Name
+#: all_languages.desktop:144
+msgid "Kazakh"
+msgstr "Igikazaki"
+
+#. Name
+#: all_languages.desktop:146
+msgid "Kalaallisut"
+msgstr "Igikalalisuti"
+
+#. Name
+#: all_languages.desktop:148
+msgid "Khmer"
+msgstr "Ikinyakime"
+
+#. Name
+#: all_languages.desktop:150
+msgid "Kannada"
+msgstr "Iginyakanada"
+
+#. Name
+#: all_languages.desktop:152
+msgid "Korean"
+msgstr "Igikoreya"
+
+#. Name
+#: all_languages.desktop:154
+msgid "Kashmiri"
+msgstr "Igikashimiri"
+
+#. Name
+#: all_languages.desktop:156
+msgid "Kurdish"
+msgstr "Igikurudishi"
+
+#. Name
+#: all_languages.desktop:158
+msgid "Komi"
+msgstr "Igikomi"
+
+#. Name
+#: all_languages.desktop:160
+msgid "Cornish"
+msgstr "Igikorunishe"
+
+#. Name
+#: all_languages.desktop:162
+msgid "Kirghiz"
+msgstr "Ikirigizi"
+
+#. Name
+#: all_languages.desktop:164
+msgid "Latin"
+msgstr "Ikilatini"
+
+#. Name
+#: all_languages.desktop:166
+msgid "Luxembourgish"
+msgstr "Ikinyalugizamburu"
+
+#. Name
+#: all_languages.desktop:168
+msgid "Limburgan"
+msgstr "Ikilimburigani"
+
+#. Name
+#: all_languages.desktop:170
+msgid "Lingala"
+msgstr "Ilingala"
+
+#. Name
+#: all_languages.desktop:172
+msgid "Lao"
+msgstr "Ikilawo"
+
+#. Name
+#: all_languages.desktop:174
+msgid "Lithuanian"
+msgstr "Ikinyalitwani"
+
+#. Name
+#: all_languages.desktop:176
+msgid "Latvian"
+msgstr "Ikilativiya"
+
+#. Name
+#: all_languages.desktop:178
+msgid "Malagasy"
+msgstr "Ikimaragasi"
+
+#. Name
+#: all_languages.desktop:180
+msgid "Marshallese"
+msgstr "Ikimarishali"
+
+#. Name
+#: all_languages.desktop:182
+msgid "Maori"
+msgstr "Ikimawori"
+
+#. Name
+#: all_languages.desktop:184
+msgid "Macedonian"
+msgstr "Ikinyamacedoniya"
+
+#. Name
+#: all_languages.desktop:186
+msgid "Malayalam"
+msgstr "Ikimalayalamu"
+
+#. Name
+#: all_languages.desktop:188
+msgid "Mongolian"
+msgstr "Ikinyamongoliya"
+
+#. Name
+#: all_languages.desktop:190
+msgid "Moldavian"
+msgstr "Ikinyamoludavi"
+
+#. Name
+#: all_languages.desktop:192
+msgid "Marathi"
+msgstr "Ikimarati"
+
+#. Name
+#: all_languages.desktop:194
+msgid "Malay"
+msgstr "Ikimalayi"
+
+#. Name
+#: all_languages.desktop:196
+msgid "Maltese"
+msgstr "Ikinyamalite"
+
+#. Name
+#: all_languages.desktop:198
+msgid "Burmese"
+msgstr "Ikibarumi"
+
+#. Name
+#: all_languages.desktop:200
+msgid "Nauru"
+msgstr "Ikinawuru"
+
+#. Name
+#: all_languages.desktop:202
+msgid "Norwegian Bokmål"
+msgstr "Ikibokumali nyanoruveje"
+
+#. Name
+#: all_languages.desktop:204
+msgid "Ndebele, North"
+msgstr "Ikindebele, amajyaruguru"
+
+#. Name
+#: all_languages.desktop:206
+msgid "Low Saxon"
+msgstr "Igisagisoni cyo hasi"
+
+#. Name
+#: all_languages.desktop:208
+msgid "Nepali"
+msgstr "Ikinyanepale"
+
+#. Name
+#: all_languages.desktop:210
+msgid "Ndonga"
+msgstr "Ikindonga"
+
+#. Name
+#: all_languages.desktop:212
+msgid "Dutch"
+msgstr "Ikinyaholande"
+
+#. Name
+#: all_languages.desktop:214
+msgid "Norwegian Nynorsk"
+msgstr "Ikinyanoruveji nayinorusiki"
+
+#. Name
+#: all_languages.desktop:216
+msgid "Ndebele, South"
+msgstr "Ikindebele, Amajyepfo"
+
+#. Name
+#: all_languages.desktop:218
+msgid "Northern Sotho"
+msgstr "Igisoto cy'Amajyaruguru"
+
+#. Name
+#: all_languages.desktop:220
+msgid "Navajo"
+msgstr "Ikinavajo"
+
+#. Name
+#: all_languages.desktop:222
+msgid "Chichewa"
+msgstr "Igicicewa"
+
+#. Name
+#: all_languages.desktop:224
+msgid "Occitan"
+msgstr "Icyogisitani"
+
+#. Name
+#: all_languages.desktop:226
+msgid "Oromo"
+msgstr "Icyoromo"
+
+#. Name
+#: all_languages.desktop:228
+msgid "Oriya"
+msgstr "Icyoriya"
+
+#. Name
+#: all_languages.desktop:230
+msgid "Ossetian"
+msgstr "Icyosetiyani"
+
+#. Name
+#: all_languages.desktop:232
+msgid "Panjabi"
+msgstr "Igipanjabi"
+
+#. Name
+#: all_languages.desktop:234
+msgid "Pali"
+msgstr "Igipali"
+
+#. Name
+#: all_languages.desktop:236
+msgid "Polish"
+msgstr "Ikinyapolonye"
+
+#. Name
+#: all_languages.desktop:238
+msgid "Pushto"
+msgstr "Igipushito"
+
+#. Name
+#: all_languages.desktop:240
+msgid "Portuguese"
+msgstr "Igiporutigali"
+
+#. Name
+#: all_languages.desktop:242
+msgid "Brazilian Portuguese"
+msgstr "Igiporutigali cya Burezile"
+
+#. Name
+#: all_languages.desktop:244
+msgid "Quechua"
+msgstr "Igikwecuwa"
+
+#. Name
+#: all_languages.desktop:246
+msgid "Rundi"
+msgstr "Ikirundi"
+
+#. Name
+#: all_languages.desktop:248
+msgid "Romanian"
+msgstr "Ikinyarumaniya"
+
+#. Name
+#: all_languages.desktop:250
+#, fuzzy
+msgid "Romany"
+msgstr "Ikinyarumaniya"
+
+#. Name
+#: all_languages.desktop:252
+msgid "Russian"
+msgstr "Ikirusiya"
+
+#. Name
+#: all_languages.desktop:254
+msgid "Kinyarwanda"
+msgstr "Ikinyarwanda"
+
+#. Name
+#: all_languages.desktop:256
+msgid "Sanskrit"
+msgstr "Igisansikiriti"
+
+#. Name
+#: all_languages.desktop:258
+msgid "Sardinian"
+msgstr "Ikinyasaridini"
+
+#. Name
+#: all_languages.desktop:260
+msgid "Sindhi"
+msgstr "Igisindi"
+
+#. Name
+#: all_languages.desktop:262
+msgid "Northern Sami"
+msgstr "Igisami amajyaruguru"
+
+#. Name
+#: all_languages.desktop:264
+msgid "Sango"
+msgstr "Igisango"
+
+#. Name
+#: all_languages.desktop:266
+msgid "Sinhalese"
+msgstr "Ikinyasinali"
+
+#. Name
+#: all_languages.desktop:268
+msgid "Slovak"
+msgstr "Igisilovake"
+
+#. Name
+#: all_languages.desktop:270
+msgid "Slovenian"
+msgstr "Ikinyasiloveniya"
+
+#. Name
+#: all_languages.desktop:272
+msgid "Samoan"
+msgstr "Igisamowani"
+
+#. Name
+#: all_languages.desktop:274
+msgid "Shona"
+msgstr "Igishona"
+
+#. Name
+#: all_languages.desktop:276
+msgid "Somali"
+msgstr "Igisomali"
+
+#. Name
+#: all_languages.desktop:278
+msgid "Albanian"
+msgstr "Ikinyalubaniya"
+
+#. Name
+#: all_languages.desktop:280
+msgid "Serbian"
+msgstr "Ikinyaseribiya"
+
+#. Name
+#: all_languages.desktop:282
+#, fuzzy
+msgid "Serbian Latin"
+msgstr "Ikinyaseribiya"
+
+#. Name
+#: all_languages.desktop:284
+msgid "Swati"
+msgstr "Igiswati"
+
+#. Name
+#: all_languages.desktop:286
+msgid "Sotho, Southern"
+msgstr "Igisotho, Amajyepfo"
+
+#. Name
+#: all_languages.desktop:288
+msgid "Sundanese"
+msgstr "Ikinyasundani"
+
+#. Name
+#: all_languages.desktop:290
+msgid "Swedish"
+msgstr "Ikinyasuwede"
+
+#. Name
+#: all_languages.desktop:292
+msgid "Swahili"
+msgstr "Igiswayili"
+
+#. Name
+#: all_languages.desktop:294
+msgid "Tamil"
+msgstr "Igitamili"
+
+#. Name
+#: all_languages.desktop:296
+msgid "Telugu"
+msgstr "Igitelugu"
+
+#. Name
+#: all_languages.desktop:298
+msgid "Tajik"
+msgstr "Igitajika"
+
+#. Name
+#: all_languages.desktop:300
+msgid "Thai"
+msgstr "Igitayi"
+
+#. Name
+#: all_languages.desktop:302
+msgid "Tigrinya"
+msgstr "Igitigirinya"
+
+#. Name
+#: all_languages.desktop:304
+msgid "Turkmen"
+msgstr "Igiturukimeni"
+
+#. Name
+#: all_languages.desktop:306
+msgid "Tswana"
+msgstr "Igitswana"
+
+#. Name
+#: all_languages.desktop:308
+#, fuzzy
+msgid "Tonga"
+msgstr "Igitsonga"
+
+#. Name
+#: all_languages.desktop:310
+msgid "Turkish"
+msgstr "Ikinyaturukiya"
+
+#. Name
+#: all_languages.desktop:312
+msgid "Tsonga"
+msgstr "Igitsonga"
+
+#. Name
+#: all_languages.desktop:314
+msgid "Tatar"
+msgstr "Igitatari"
+
+#. Name
+#: all_languages.desktop:316
+msgid "Twi"
+msgstr "Igitwi"
+
+#. Name
+#: all_languages.desktop:318
+msgid "Tahitian"
+msgstr "Ikinyatahiti"
+
+#. Name
+#: all_languages.desktop:320
+msgid "Uighur"
+msgstr "Icyuyiguru"
+
+#. Name
+#: all_languages.desktop:322
+msgid "Ukrainian"
+msgstr "Ikinya-ikarayini"
+
+#. Name
+#: all_languages.desktop:324
+msgid "Urdu"
+msgstr "Icyuridu"
+
+#. Name
+#: all_languages.desktop:326
+msgid "Uzbek"
+msgstr "Icyuzubeka"
+
+#. Name
+#: all_languages.desktop:328
+msgid "Uzbek (Cyrillic)"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:330
+msgid "Venda"
+msgstr "Ikivenda"
+
+#. Name
+#: all_languages.desktop:332
+msgid "Vietnamese"
+msgstr "Ikinyaviyetinamu"
+
+#. Name
+#: all_languages.desktop:334
+msgid "Volapük"
+msgstr "Ikivolapuke"
+
+#. Name
+#: all_languages.desktop:336
+msgid "Walloon"
+msgstr "Ikiwaluni"
+
+#. Name
+#: all_languages.desktop:338
+msgid "Wolof"
+msgstr "Ikiwolofu"
+
+#. Name
+#: all_languages.desktop:340
+msgid "Xhosa"
+msgstr "Ikigisosa"
+
+#. Name
+#: all_languages.desktop:342
+msgid "Yiddish"
+msgstr "Ikiyidishi"
+
+#. Name
+#: all_languages.desktop:344
+msgid "Yoruba"
+msgstr "Ikiyoruba"
+
+#. Name
+#: all_languages.desktop:346
+msgid "Zhuang"
+msgstr "Ikizwange"
+
+#. Name
+#: all_languages.desktop:348
+msgid "Chinese"
+msgstr "Igishinwa"
+
+#. Name
+#: all_languages.desktop:350
+msgid "Chinese Simplified"
+msgstr "Igishinwa Cyoroheje"
+
+#. Name
+#: all_languages.desktop:352
+msgid "Chinese (Hong Kong)"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:354
+msgid "Chinese Traditional"
+msgstr "Igishinwa Karande"
+
+#. Name
+#: all_languages.desktop:356
+msgid "Zulu"
+msgstr "Ikizulu"

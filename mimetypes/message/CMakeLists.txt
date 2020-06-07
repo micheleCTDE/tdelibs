@@ -11,6 +11,12 @@
 
 ##### other data ################################
 
-install( FILES
+foreach( _mimetype
     rfc822.desktop news.desktop
-  DESTINATION ${MIME_INSTALL_DIR}/message )
+)
+  tde_create_translated_desktop(
+    SOURCE ${_mimetype}
+    DESTINATION ${MIME_INSTALL_DIR}/message
+    PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/mimetypes
+  )
+endforeach()

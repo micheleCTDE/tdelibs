@@ -31,7 +31,11 @@ link_directories(
 
 ##### other data ################################
 
-install( FILES tdecertpart.desktop DESTINATION ${SERVICES_INSTALL_DIR} )
+tde_create_translated_desktop(
+  SOURCE tdecertpart.desktop
+  DESTINATION ${SERVICES_INSTALL_DIR}
+)
+
 install( FILES tdecertpart.rc DESTINATION ${DATA_INSTALL_DIR}/tdecertpart )
 
 

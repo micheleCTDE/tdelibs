@@ -59,8 +59,18 @@ install( FILES
 
 ##### other data ################################
 
-install( FILES tdeab2tdeabc.desktop DESTINATION ${AUTOSTART_INSTALL_DIR} )
-install( FILES tdeabc_manager.desktop DESTINATION ${SERVICES_INSTALL_DIR}/tderesources )
+tde_create_translated_desktop(
+  SOURCE tdeab2tdeabc.desktop
+  DESTINATION ${AUTOSTART_INSTALL_DIR}
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeabc-desktops
+)
+
+tde_create_translated_desktop(
+  SOURCE tdeabc_manager.desktop
+  DESTINATION ${SERVICES_INSTALL_DIR}/tderesources
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeabc-desktops
+)
+
 install( FILES countrytransl.map DESTINATION ${DATA_INSTALL_DIR}/tdeabc )
 
 

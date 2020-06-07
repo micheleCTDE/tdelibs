@@ -29,7 +29,10 @@ link_directories(
 
 ##### other data ################################
 
-install( FILES knotify.desktop DESTINATION ${SERVICES_INSTALL_DIR} )
+tde_create_translated_desktop(
+  SOURCE knotify.desktop
+  DESTINATION ${SERVICES_INSTALL_DIR}
+)
 
 
 ##### knotify ###################################

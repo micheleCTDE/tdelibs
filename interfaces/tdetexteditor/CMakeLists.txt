@@ -51,15 +51,23 @@ install( FILES
 
 ##### other data ################################
 
-install( FILES
-    tdetexteditor.desktop tdetexteditoreditor.desktop
+foreach( _service
+    tdetexteditor.desktop
+    tdetexteditoreditor.desktop
     tdetexteditorplugin.desktop
-  DESTINATION ${SERVICETYPES_INSTALL_DIR} )
+)
+  tde_create_translated_desktop(
+    SOURCE ${_service}
+    DESTINATION ${SERVICETYPES_INSTALL_DIR}
+    PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/interfaces-desktops
+  )
+endforeach()
 
-install( FILES
-    kcm_tdetexteditor.desktop
-  DESTINATION ${DATA_INSTALL_DIR}/kcm_componentchooser )
-
+tde_create_translated_desktop(
+  SOURCE kcm_tdetexteditor.desktop
+  DESTINATION ${DATA_INSTALL_DIR}/kcm_componentchooser
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/interfaces-desktops
+)
 
 
 ##### tdetexteditor ###############################

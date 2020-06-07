@@ -24,7 +24,11 @@ link_directories(
 
 ##### other data ################################
 
-install( FILES kbzip2filter.desktop DESTINATION ${SERVICES_INSTALL_DIR} )
+tde_create_translated_desktop(
+  SOURCE kbzip2filter.desktop
+  DESTINATION ${SERVICES_INSTALL_DIR}
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeioslave-desktops
+)
 
 
 ##### kbzip2filter ##############################

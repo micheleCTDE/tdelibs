@@ -1,0 +1,909 @@
+# SOME DESCRIPTIVE TITLE.
+# This file is put in the public domain.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2020-06-03 19:58+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Name
+#: all_languages.desktop:2
+msgid "Afar"
+msgstr "Afarski"
+
+#. Name
+#: all_languages.desktop:4
+msgid "Abkhazian"
+msgstr "Abchaski"
+
+#. Name
+#: all_languages.desktop:6
+msgid "Avestan"
+msgstr "Awestański (Irański)"
+
+#. Name
+#: all_languages.desktop:8
+msgid "Afrikaans"
+msgstr "Afrykanerski"
+
+#. Name
+#: all_languages.desktop:10
+msgid "Amharic"
+msgstr "Etiopski"
+
+#. Name
+#: all_languages.desktop:12
+msgid "Arabic"
+msgstr "Arabski"
+
+#. Name
+#: all_languages.desktop:14
+msgid "Assamese"
+msgstr "Assamijski"
+
+#. Name
+#: all_languages.desktop:16
+msgid "Aymara"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:18
+msgid "Azerbaijani"
+msgstr "Azerbejdżański"
+
+#. Name
+#: all_languages.desktop:20
+msgid "Bashkir"
+msgstr "Baszkirski"
+
+#. Name
+#: all_languages.desktop:22
+msgid "Belarusian"
+msgstr "Białoruski"
+
+#. Name
+#: all_languages.desktop:24
+msgid "Bulgarian"
+msgstr "Bułgarski"
+
+#. Name
+#: all_languages.desktop:26
+#, fuzzy
+msgid "Bihari"
+msgstr "Etiopski"
+
+#. Name
+#: all_languages.desktop:28
+msgid "Bislama"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:30
+msgid "Bengali"
+msgstr "Bengalski"
+
+#. Name
+#: all_languages.desktop:32
+msgid "Tibetan"
+msgstr "Tybetański"
+
+#. Name
+#: all_languages.desktop:34
+msgid "Breton"
+msgstr "Bretoński"
+
+#. Name
+#: all_languages.desktop:36
+msgid "Bosnian"
+msgstr "Bośniacki"
+
+#. Name
+#: all_languages.desktop:38
+msgid "Catalan"
+msgstr "Kataloński"
+
+#. Name
+#: all_languages.desktop:40
+msgid "Chechen"
+msgstr "Czeczeński"
+
+#. Name
+#: all_languages.desktop:42
+msgid "Chamorro"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:44
+msgid "Corsican"
+msgstr "Korsykański"
+
+#. Name
+#: all_languages.desktop:46
+msgid "Czech"
+msgstr "Czeski"
+
+#. Name
+#: all_languages.desktop:48
+msgid "Kashubian"
+msgstr "Kaszubski"
+
+#. Name
+#: all_languages.desktop:50
+msgid "Church Slavic"
+msgstr "Starocerkiewno-słowiański"
+
+#. Name
+#: all_languages.desktop:52
+msgid "Chuvash"
+msgstr "Czuwaski"
+
+#. Name
+#: all_languages.desktop:54
+msgid "Welsh"
+msgstr "Walijski"
+
+#. Name
+#: all_languages.desktop:56
+msgid "Danish"
+msgstr "Duński"
+
+#. Name
+#: all_languages.desktop:58
+msgid "German"
+msgstr "Niemiecki"
+
+#. Name
+#: all_languages.desktop:60
+msgid "Dzongkha"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:62
+msgid "Greek"
+msgstr "Grecki"
+
+#. Name
+#: all_languages.desktop:64
+msgid "English"
+msgstr "Angielski"
+
+#. Name
+#: all_languages.desktop:66
+msgid "British English"
+msgstr "Angielski brytyjski"
+
+#. Name
+#: all_languages.desktop:68
+msgid "American English"
+msgstr "Angielski amerykański"
+
+#. Name
+#: all_languages.desktop:70
+msgid "Esperanto"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:72
+msgid "Spanish"
+msgstr "Hiszpański"
+
+#. Name
+#: all_languages.desktop:74
+msgid "Estonian"
+msgstr "Estoński"
+
+#. Name
+#: all_languages.desktop:76
+msgid "Basque"
+msgstr "Baskijski"
+
+#. Name
+#: all_languages.desktop:78
+msgid "Farsi (Persian)"
+msgstr "Farsi (Perski)"
+
+#. Name
+#: all_languages.desktop:80
+msgid "Finnish"
+msgstr "Fiński"
+
+#. Name
+#: all_languages.desktop:82
+msgid "Fijian"
+msgstr "z Fiji"
+
+#. Name
+#: all_languages.desktop:84
+msgid "Faroese"
+msgstr "z Wysp Owczych"
+
+#. Name
+#: all_languages.desktop:86
+msgid "French"
+msgstr "Francuski"
+
+#. Name
+#: all_languages.desktop:88
+msgid "Frisian"
+msgstr "Fryzyjski"
+
+#. Name
+#: all_languages.desktop:90
+msgid "Irish Gaelic"
+msgstr "Irlandzki Gaelic"
+
+#. Name
+#: all_languages.desktop:92
+msgid "Gaelic"
+msgstr "celtycki (gaelic)"
+
+#. Name
+#: all_languages.desktop:94
+msgid "Galician"
+msgstr "Galicyjski"
+
+#. Name
+#: all_languages.desktop:96
+msgid "Guarani"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:98
+#, fuzzy
+msgid "Gujarati"
+msgstr "Marathi (Hinduski)"
+
+#. Name
+#: all_languages.desktop:100
+msgid "Manx"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:102
+msgid "Hausa"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:104
+msgid "Hebrew"
+msgstr "Hebrajski"
+
+#. Name
+#: all_languages.desktop:106
+msgid "Hindi"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:108
+msgid "Hiri Motu"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:110
+msgid "Croatian"
+msgstr "Chorwacki"
+
+#. Name
+#: all_languages.desktop:112
+msgid "Upper Sorbian"
+msgstr "Górnołużycki"
+
+#. Name
+#: all_languages.desktop:114
+msgid "Hungarian"
+msgstr "Węgierski"
+
+#. Name
+#: all_languages.desktop:116
+msgid "Armenian"
+msgstr "Ormiański"
+
+#. Name
+#: all_languages.desktop:118
+msgid "Herero"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:120
+msgid "Interlingua"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:122
+msgid "Indonesian"
+msgstr "Indonezyjski"
+
+#. Name
+#: all_languages.desktop:124
+msgid "Interlingue"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:126
+msgid "Inupiaq"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:128
+msgid "Ido"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:130
+msgid "Icelandic"
+msgstr "Islandzki"
+
+#. Name
+#: all_languages.desktop:132
+msgid "Italian"
+msgstr "Włoski"
+
+#. Name
+#: all_languages.desktop:134
+msgid "Inuktitut"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:136
+msgid "Japanese"
+msgstr "Japoński"
+
+#. Name
+#: all_languages.desktop:138
+msgid "Javanese"
+msgstr "Jawański"
+
+#. Name
+#: all_languages.desktop:140
+msgid "Georgian"
+msgstr "Gruziński"
+
+#. Name
+#: all_languages.desktop:142
+msgid "Kikuyu"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:144
+msgid "Kazakh"
+msgstr "Kazachski"
+
+#. Name
+#: all_languages.desktop:146
+msgid "Kalaallisut"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:148
+msgid "Khmer"
+msgstr "Khmerski"
+
+#. Name
+#: all_languages.desktop:150
+msgid "Kannada"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:152
+msgid "Korean"
+msgstr "Koreański"
+
+#. Name
+#: all_languages.desktop:154
+msgid "Kashmiri"
+msgstr "Kaszmirski"
+
+#. Name
+#: all_languages.desktop:156
+msgid "Kurdish"
+msgstr "Kurdyjski"
+
+#. Name
+#: all_languages.desktop:158
+msgid "Komi"
+msgstr "z Komi"
+
+#. Name
+#: all_languages.desktop:160
+msgid "Cornish"
+msgstr "Kornwalijski"
+
+#. Name
+#: all_languages.desktop:162
+msgid "Kirghiz"
+msgstr "Kirgiski"
+
+#. Name
+#: all_languages.desktop:164
+msgid "Latin"
+msgstr "Łaciński"
+
+#. Name
+#: all_languages.desktop:166
+msgid "Luxembourgish"
+msgstr "Luksemburski"
+
+#. Name
+#: all_languages.desktop:168
+msgid "Limburgan"
+msgstr "Limburgiański"
+
+#. Name
+#: all_languages.desktop:170
+msgid "Lingala"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:172
+msgid "Lao"
+msgstr "Laotański"
+
+#. Name
+#: all_languages.desktop:174
+msgid "Lithuanian"
+msgstr "Litewski"
+
+#. Name
+#: all_languages.desktop:176
+msgid "Latvian"
+msgstr "Łotewski"
+
+#. Name
+#: all_languages.desktop:178
+msgid "Malagasy"
+msgstr "Madagaskarski"
+
+#. Name
+#: all_languages.desktop:180
+msgid "Marshallese"
+msgstr "z Wysp Marshalla"
+
+#. Name
+#: all_languages.desktop:182
+msgid "Maori"
+msgstr "Maoryjski"
+
+#. Name
+#: all_languages.desktop:184
+msgid "Macedonian"
+msgstr "Macedoński"
+
+#. Name
+#: all_languages.desktop:186
+msgid "Malayalam"
+msgstr "Drawidiański (Hinduski)"
+
+#. Name
+#: all_languages.desktop:188
+msgid "Mongolian"
+msgstr "Mongolski"
+
+#. Name
+#: all_languages.desktop:190
+msgid "Moldavian"
+msgstr "Mołdawski"
+
+#. Name
+#: all_languages.desktop:192
+msgid "Marathi"
+msgstr "Marathi (Hinduski)"
+
+#. Name
+#: all_languages.desktop:194
+msgid "Malay"
+msgstr "Malajski"
+
+#. Name
+#: all_languages.desktop:196
+msgid "Maltese"
+msgstr "Maltański"
+
+#. Name
+#: all_languages.desktop:198
+msgid "Burmese"
+msgstr "Birmański"
+
+#. Name
+#: all_languages.desktop:200
+msgid "Nauru"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:202
+msgid "Norwegian Bokmål"
+msgstr "Norweski Bokmaal"
+
+#. Name
+#: all_languages.desktop:204
+msgid "Ndebele, North"
+msgstr "Ndebele, Północ"
+
+#. Name
+#: all_languages.desktop:206
+msgid "Low Saxon"
+msgstr "Dolnosaksoński"
+
+#. Name
+#: all_languages.desktop:208
+msgid "Nepali"
+msgstr "Nepalski"
+
+#. Name
+#: all_languages.desktop:210
+msgid "Ndonga"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:212
+msgid "Dutch"
+msgstr "Holenderski"
+
+#. Name
+#: all_languages.desktop:214
+msgid "Norwegian Nynorsk"
+msgstr "Norweski Nynorsk"
+
+#. Name
+#: all_languages.desktop:216
+msgid "Ndebele, South"
+msgstr "Ndebele, Południe"
+
+#. Name
+#: all_languages.desktop:218
+msgid "Northern Sotho"
+msgstr "Północne Sotho"
+
+#. Name
+#: all_languages.desktop:220
+msgid "Navajo"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:222
+msgid "Chichewa"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:224
+msgid "Occitan"
+msgstr "Okcytański"
+
+#. Name
+#: all_languages.desktop:226
+msgid "Oromo"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:228
+msgid "Oriya"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:230
+msgid "Ossetian"
+msgstr "Osetański"
+
+#. Name
+#: all_languages.desktop:232
+msgid "Panjabi"
+msgstr "Pendżabski"
+
+#. Name
+#: all_languages.desktop:234
+msgid "Pali"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:236
+msgid "Polish"
+msgstr "Polski"
+
+#. Name
+#: all_languages.desktop:238
+msgid "Pushto"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:240
+msgid "Portuguese"
+msgstr "Portugalski"
+
+#. Name
+#: all_languages.desktop:242
+msgid "Brazilian Portuguese"
+msgstr "Portugalski (brazylijski)"
+
+#. Name
+#: all_languages.desktop:244
+msgid "Quechua"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:246
+msgid "Rundi"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:248
+msgid "Romanian"
+msgstr "Rumuński"
+
+#. Name
+#: all_languages.desktop:250
+msgid "Romany"
+msgstr "Romski"
+
+#. Name
+#: all_languages.desktop:252
+msgid "Russian"
+msgstr "Rosyjski"
+
+#. Name
+#: all_languages.desktop:254
+msgid "Kinyarwanda"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:256
+msgid "Sanskrit"
+msgstr "Sanskryt"
+
+#. Name
+#: all_languages.desktop:258
+msgid "Sardinian"
+msgstr "Sardyński"
+
+#. Name
+#: all_languages.desktop:260
+msgid "Sindhi"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:262
+msgid "Northern Sami"
+msgstr "Północny Sami"
+
+#. Name
+#: all_languages.desktop:264
+msgid "Sango"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:266
+msgid "Sinhalese"
+msgstr "Syngaleski"
+
+#. Name
+#: all_languages.desktop:268
+msgid "Slovak"
+msgstr "Słowacki"
+
+#. Name
+#: all_languages.desktop:270
+msgid "Slovenian"
+msgstr "Słoweński"
+
+#. Name
+#: all_languages.desktop:272
+msgid "Samoan"
+msgstr "Samoański"
+
+#. Name
+#: all_languages.desktop:274
+msgid "Shona"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:276
+msgid "Somali"
+msgstr "Somalijski"
+
+#. Name
+#: all_languages.desktop:278
+msgid "Albanian"
+msgstr "Albański"
+
+#. Name
+#: all_languages.desktop:280
+msgid "Serbian"
+msgstr "Serbski"
+
+#. Name
+#: all_languages.desktop:282
+msgid "Serbian Latin"
+msgstr "Serbski łaciński"
+
+#. Name
+#: all_languages.desktop:284
+msgid "Swati"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:286
+msgid "Sotho, Southern"
+msgstr "Sotho, Południowy"
+
+#. Name
+#: all_languages.desktop:288
+msgid "Sundanese"
+msgstr "Sudański"
+
+#. Name
+#: all_languages.desktop:290
+msgid "Swedish"
+msgstr "Szwedzki"
+
+#. Name
+#: all_languages.desktop:292
+msgid "Swahili"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:294
+msgid "Tamil"
+msgstr "Tamiljski"
+
+#. Name
+#: all_languages.desktop:296
+msgid "Telugu"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:298
+msgid "Tajik"
+msgstr "Tadżycki"
+
+#. Name
+#: all_languages.desktop:300
+msgid "Thai"
+msgstr "Tajski"
+
+#. Name
+#: all_languages.desktop:302
+msgid "Tigrinya"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:304
+msgid "Turkmen"
+msgstr "Turkmeński"
+
+#. Name
+#: all_languages.desktop:306
+msgid "Tswana"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:308
+msgid "Tonga"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:310
+msgid "Turkish"
+msgstr "Turecki"
+
+#. Name
+#: all_languages.desktop:312
+msgid "Tsonga"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:314
+msgid "Tatar"
+msgstr "Tatarski"
+
+#. Name
+#: all_languages.desktop:316
+msgid "Twi"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:318
+msgid "Tahitian"
+msgstr "Tahitański"
+
+#. Name
+#: all_languages.desktop:320
+msgid "Uighur"
+msgstr "Ujgurski"
+
+#. Name
+#: all_languages.desktop:322
+msgid "Ukrainian"
+msgstr "Ukraiński"
+
+#. Name
+#: all_languages.desktop:324
+msgid "Urdu"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:326
+msgid "Uzbek"
+msgstr "Uzbecki"
+
+#. Name
+#: all_languages.desktop:328
+msgid "Uzbek (Cyrillic)"
+msgstr "Uzbecki (cyrlica)"
+
+#. Name
+#: all_languages.desktop:330
+msgid "Venda"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:332
+msgid "Vietnamese"
+msgstr "Wietnamski"
+
+#. Name
+#: all_languages.desktop:334
+msgid "Volapük"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:336
+msgid "Walloon"
+msgstr "Waloński"
+
+#. Name
+#: all_languages.desktop:338
+msgid "Wolof"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:340
+msgid "Xhosa"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:342
+msgid "Yiddish"
+msgstr "Jidysz"
+
+#. Name
+#: all_languages.desktop:344
+msgid "Yoruba"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:346
+msgid "Zhuang"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:348
+msgid "Chinese"
+msgstr "Chiński"
+
+#. Name
+#: all_languages.desktop:350
+msgid "Chinese Simplified"
+msgstr "Chiński uproszczony"
+
+#. Name
+#: all_languages.desktop:352
+msgid "Chinese (Hong Kong)"
+msgstr "Chiński (Hong Kong)"
+
+#. Name
+#: all_languages.desktop:354
+msgid "Chinese Traditional"
+msgstr "Chiński tradycyjny"
+
+#. Name
+#: all_languages.desktop:356
+msgid "Zulu"
+msgstr "Zuluski"
