@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-06-02 16:07+0200\n"
+"POT-Creation-Date: 2020-06-07 22:54+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -744,11 +744,6 @@ msgid "LyX Document"
 msgstr "লাইক্স (LyX) নথী"
 
 #. Comment
-#: application/x-lzip.desktop:7
-msgid "LZIP File"
-msgstr "জি-জিপ ফাইল"
-
-#. Comment
 #: application/x-lzma.desktop:7
 msgid "LZMA File"
 msgstr "জি-জিপ ফাইল"
@@ -930,11 +925,6 @@ msgstr "জি-জিপকৃত (gzipped) টার আর্কাইভ"
 #. Comment
 #: application/x-tlz.desktop:7
 msgid "LZIP Tar Archive"
-msgstr "জি-জিপকৃত (gzipped) টার আর্কাইভ"
-
-#. Comment
-#: application/x-tlzma.desktop:7
-msgid "LZMA Tar Archive"
 msgstr "জি-জিপকৃত (gzipped) টার আর্কাইভ"
 
 #. Comment
@@ -1663,3 +1653,9 @@ msgstr "অগ/ও-জি-এম ভিডিও"
 #: video/x-theora.desktop:6
 msgid "Theora Video"
 msgstr "থিওরা ভিডিও"
+
+#~ msgid "LZIP File"
+#~ msgstr "জি-জিপ ফাইল"
+
+#~ msgid "LZMA Tar Archive"
+#~ msgstr "জি-জিপকৃত (gzipped) টার আর্কাইভ"

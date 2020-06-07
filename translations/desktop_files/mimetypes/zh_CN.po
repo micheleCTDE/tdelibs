@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-06-02 16:07+0200\n"
+"POT-Creation-Date: 2020-06-07 22:54+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -742,11 +742,6 @@ msgid "LyX Document"
 msgstr "LyX 文档"
 
 #. Comment
-#: application/x-lzip.desktop:7
-msgid "LZIP File"
-msgstr "LZIP 文件"
-
-#. Comment
 #: application/x-lzma.desktop:7
 msgid "LZMA File"
 msgstr "LZMA 文件"
@@ -925,11 +920,6 @@ msgstr "Gzip 压缩的 Tar 归档"
 #: application/x-tlz.desktop:7
 msgid "LZIP Tar Archive"
 msgstr "LZIP 压缩的 Tar 归档"
-
-#. Comment
-#: application/x-tlzma.desktop:7
-msgid "LZMA Tar Archive"
-msgstr "LZMA 压缩的 Tar 归档"
 
 #. Comment
 #: application/x-trash.desktop:6
@@ -1650,3 +1640,9 @@ msgstr "Ogg/Ogm 视频"
 #: video/x-theora.desktop:6
 msgid "Theora Video"
 msgstr "Theora 文件"
+
+#~ msgid "LZIP File"
+#~ msgstr "LZIP 文件"
+
+#~ msgid "LZMA Tar Archive"
+#~ msgstr "LZMA 压缩的 Tar 归档"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-06-02 16:07+0200\n"
+"POT-Creation-Date: 2020-06-07 22:54+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -745,11 +745,6 @@ msgid "LyX Document"
 msgstr "LyX ҳужжати"
 
 #. Comment
-#: application/x-lzip.desktop:7
-msgid "LZIP File"
-msgstr "LZIP-файли"
-
-#. Comment
 #: application/x-lzma.desktop:7
 msgid "LZMA File"
 msgstr "LZMA-файли"
@@ -928,11 +923,6 @@ msgstr "Gzip билан қисилган Tar архиви"
 #: application/x-tlz.desktop:7
 msgid "LZIP Tar Archive"
 msgstr "LZIP билан қисилган Tar архиви"
-
-#. Comment
-#: application/x-tlzma.desktop:7
-msgid "LZMA Tar Archive"
-msgstr "LZMA билан қисилган Tar архиви"
 
 #. Comment
 #: application/x-trash.desktop:6
@@ -1655,3 +1645,9 @@ msgstr "Ogg/Ogm видео"
 #: video/x-theora.desktop:6
 msgid "Theora Video"
 msgstr "Theora видео"
+
+#~ msgid "LZIP File"
+#~ msgstr "LZIP-файли"
+
+#~ msgid "LZMA Tar Archive"
+#~ msgstr "LZMA билан қисилган Tar архиви"

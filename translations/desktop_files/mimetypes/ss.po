@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-06-02 16:07+0200\n"
+"POT-Creation-Date: 2020-06-07 22:54+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -765,11 +765,6 @@ msgid "LyX Document"
 msgstr "Lidokhumente le LyX"
 
 #. Comment
-#: application/x-lzip.desktop:7
-msgid "LZIP File"
-msgstr "Lifayela le LZIP"
-
-#. Comment
 #: application/x-lzma.desktop:7
 msgid "LZMA File"
 msgstr "Lifayela le LZMA "
@@ -959,11 +954,6 @@ msgstr "Silulu se Gzipped Tar"
 #: application/x-tlz.desktop:7
 msgid "LZIP Tar Archive"
 msgstr "Silulu se LZIPped Tar"
-
-#. Comment
-#: application/x-tlzma.desktop:7
-msgid "LZMA Tar Archive"
-msgstr "Silulu se LZMAped Tar"
 
 #. Comment
 #: application/x-trash.desktop:6
@@ -1722,3 +1712,9 @@ msgstr ""
 #: video/x-theora.desktop:6
 msgid "Theora Video"
 msgstr ""
+
+#~ msgid "LZIP File"
+#~ msgstr "Lifayela le LZIP"
+
+#~ msgid "LZMA Tar Archive"
+#~ msgstr "Silulu se LZMAped Tar"
