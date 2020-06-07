@@ -41,7 +41,12 @@ install( FILES
 
 ##### other data ################################
 
-install( FILES lpr.print DESTINATION ${DATA_INSTALL_DIR}/tdeprint/plugins )
+tde_create_translated_desktop(
+  SOURCE lpr.print
+  DESTINATION ${DATA_INSTALL_DIR}/tdeprint/plugins
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeprint-desktops
+)
+
 install( FILES apsdriver1 apsdriver2 lprngtooldriver1 DESTINATION ${DATA_INSTALL_DIR}/tdeprint )
 
 

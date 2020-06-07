@@ -28,7 +28,11 @@ link_directories(
 
 ##### other data ################################
 
-install(FILES kssld.desktop DESTINATION ${SERVICES_INSTALL_DIR}/kded )
+tde_create_translated_desktop(
+  SOURCE kssld.desktop
+  DESTINATION ${SERVICES_INSTALL_DIR}/kded
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeio-desktops
+)
 
 
 ##### kded_kssld ###########################

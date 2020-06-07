@@ -38,9 +38,16 @@ install( FILES
 
 ##### other data ################################
 
-install( FILES
-    tdemediaplayerengine.desktop tdemediaplayer.desktop
-  DESTINATION ${SERVICETYPES_INSTALL_DIR} )
+foreach( _service
+    tdemediaplayerengine.desktop
+    tdemediaplayer.desktop
+)
+  tde_create_translated_desktop(
+    SOURCE ${_service}
+    DESTINATION ${SERVICETYPES_INSTALL_DIR}
+    PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/interfaces-desktops
+  )
+endforeach()
 
 
 ##### tdemediaplayer ##############################

@@ -11,8 +11,14 @@
 
 ##### other data ################################
 
+tde_create_translated_desktop(
+  SOURCE jstest.desktop
+  DESTINATION ${DATA_INSTALL_DIR}/katepart/scripts
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/kate-desktops
+)
+
 install( FILES
-    jstest.desktop jstest.js script-indent-c-newline.js
+    jstest.js script-indent-c-newline.js
     script-indent-c-char.js sort.js
   DESTINATION ${DATA_INSTALL_DIR}/katepart/scripts )
 

@@ -34,7 +34,10 @@ install( FILES kdedmodule.h DESTINATION ${INCLUDE_INSTALL_DIR} )
 
 ##### other data ################################
 
-install( FILES kdedmodule.desktop DESTINATION ${SERVICETYPES_INSTALL_DIR} )
+tde_create_translated_desktop(
+  SOURCE kdedmodule.desktop
+  DESTINATION ${SERVICETYPES_INSTALL_DIR}
+)
 install( FILES tde-applications.menu tde-applications.menu-no-kde DESTINATION ${XDG_MENU_INSTALL_DIR} )
 install( FILES kded.upd DESTINATION ${KCONF_UPDATE_INSTALL_DIR} )
 

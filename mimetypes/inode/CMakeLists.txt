@@ -11,7 +11,13 @@
 
 ##### other data ################################
 
-install( FILES
+foreach( _mimetype
     block.desktop chardevice.desktop directory-locked.desktop
     directory.desktop fifo.desktop socket.desktop
-  DESTINATION ${MIME_INSTALL_DIR}/inode )
+)
+  tde_create_translated_desktop(
+    SOURCE ${_mimetype}
+    DESTINATION ${MIME_INSTALL_DIR}/inode
+    PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/mimetypes
+  )
+endforeach()

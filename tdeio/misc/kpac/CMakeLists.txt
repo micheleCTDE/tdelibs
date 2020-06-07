@@ -30,8 +30,17 @@ link_directories(
 
 ##### other data ################################
 
-install(FILES proxyscout.desktop DESTINATION ${SERVICES_INSTALL_DIR}/kded )
-install(FILES eventsrc DESTINATION ${DATA_INSTALL_DIR}/proxyscout )
+tde_create_translated_desktop(
+  SOURCE proxyscout.desktop
+  DESTINATION ${SERVICES_INSTALL_DIR}/kded
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeio-desktops
+)
+
+tde_create_translated_desktop(
+  SOURCE eventsrc
+  DESTINATION ${DATA_INSTALL_DIR}/proxyscout
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeio-kpac-eventsrc
+)
 
 
 ##### kded_proxyscout ###########################

@@ -11,7 +11,7 @@
 
 ##### other data ################################
 
-install( FILES
+foreach( _mimetype
     jpeg.desktop jpg.desktop tiff.desktop x-xpm.desktop x-xbm.desktop
     svg+xml.desktop svg-xml.desktop png.desktop gif.desktop fax-g3.desktop cgm.desktop
     x-bmp.desktop x-photo-cd.desktop x-eps.desktop x-ico.desktop
@@ -22,6 +22,12 @@ install( FILES
     x-xcursor.desktop pjpeg.desktop x-exr.desktop
     x-rgb.desktop x-dds.desktop x-djvu.desktop x-djvu-2.desktop x-hdr.desktop
     fits.desktop x-raw.desktop
-  DESTINATION ${MIME_INSTALL_DIR}/image )
+)
+  tde_create_translated_desktop(
+    SOURCE ${_mimetype}
+    DESTINATION ${MIME_INSTALL_DIR}/image
+    PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/mimetypes
+  )
+endforeach()
 
 install( FILES uninstall.desktop DESTINATION ${MIME_INSTALL_DIR}/image RENAME wmf.desktop )

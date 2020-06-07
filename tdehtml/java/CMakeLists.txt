@@ -39,8 +39,14 @@ configure_file( kjava.policy.in kjava.policy @ONLY )
 
 ##### install data ##############################
 
-install( FILES kjavaappletviewer.desktop DESTINATION ${SERVICES_INSTALL_DIR} )
+tde_create_translated_desktop(
+  SOURCE kjavaappletviewer.desktop
+  DESTINATION ${SERVICES_INSTALL_DIR}
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdehtml-desktops
+)
+
 install( FILES kjava.jar ${CMAKE_CURRENT_BINARY_DIR}/kjava.policy pluginsinfo DESTINATION ${DATA_INSTALL_DIR}/kjava )
+
 tde_install_icons( DESTINATION ${DATA_INSTALL_DIR}/kjava/icons )
 
 

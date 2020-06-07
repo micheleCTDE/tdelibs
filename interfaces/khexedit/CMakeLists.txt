@@ -19,4 +19,8 @@ install( FILES
 
 ##### other data ################################
 
-install( FILES kbytesedit.desktop DESTINATION ${SERVICETYPES_INSTALL_DIR} )
+tde_create_translated_desktop(
+  SOURCE kbytesedit.desktop
+  DESTINATION ${SERVICETYPES_INSTALL_DIR}
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/interfaces-desktops
+)

@@ -33,7 +33,11 @@ link_directories(
 
 ##### other data ################################
 
-install( FILES lpdunix.print DESTINATION ${DATA_INSTALL_DIR}/tdeprint/plugins )
+tde_create_translated_desktop(
+  SOURCE lpdunix.print
+  DESTINATION ${DATA_INSTALL_DIR}/tdeprint/plugins
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeprint-desktops
+)
 
 
 #### tdeprint_lpdunix ###########################

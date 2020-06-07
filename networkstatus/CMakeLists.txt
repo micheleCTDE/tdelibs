@@ -36,7 +36,10 @@ install( FILES
 
 ##### other data ################################
 
-install( FILES networkstatus.desktop DESTINATION ${SERVICES_INSTALL_DIR}/kded )
+tde_create_translated_desktop(
+  SOURCE networkstatus.desktop
+  DESTINATION ${SERVICES_INSTALL_DIR}/kded
+)
 
 
 ##### networkstatus #############################

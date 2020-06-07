@@ -26,7 +26,11 @@ link_directories(
 
 ##### other data ################################
 
-install( FILES tdespell_aspell.desktop DESTINATION ${SERVICES_INSTALL_DIR} )
+tde_create_translated_desktop(
+  SOURCE tdespell_aspell.desktop
+  DESTINATION ${SERVICES_INSTALL_DIR}
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdespell2-desktops
+)
 
 
 #### tdespell_aspell ##############################

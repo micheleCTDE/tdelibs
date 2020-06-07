@@ -1,8 +1,5 @@
 [Desktop Entry]
 Name=LDAP
-Name[bn]=এল-ডি-এ-পি (LDAP)
-Name[hi]=एलडीएपी (LDAP)
-Name[te]=ఎల్డిఏపి
 X-TDE-Library=tdeabc_ldaptdeio
 Type=Service
 X-TDE-ServiceTypes=TDEResources/Plugin

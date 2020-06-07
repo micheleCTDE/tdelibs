@@ -25,9 +25,10 @@ link_directories(
 
 ##### other data ################################
 
-install( FILES
-    kdetrayproxy.desktop
-  DESTINATION ${SERVICES_INSTALL_DIR}/kded )
+tde_create_translated_desktop(
+  SOURCE kdetrayproxy.desktop
+  DESTINATION ${SERVICES_INSTALL_DIR}/kded
+)
 
 
 ##### kded_kdetrayproxy #########################

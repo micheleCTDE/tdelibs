@@ -59,7 +59,14 @@ install( FILES
 
 ##### other data ################################
 
-install( FILES tdehtml.desktop tdehtmlimage.desktop DESTINATION ${SERVICES_INSTALL_DIR} )
+foreach( _service tdehtml.desktop tdehtmlimage.desktop )
+  tde_create_translated_desktop(
+    SOURCE ${_service}
+    DESTINATION ${SERVICES_INSTALL_DIR}
+    PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdehtml-desktops
+  )
+endforeach()
+
 install( FILES tdehtml.rc tdehtml_browser.rc tdehtml_popupmenu.rc DESTINATION ${DATA_INSTALL_DIR}/tdehtml )
 
 

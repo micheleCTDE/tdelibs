@@ -80,8 +80,11 @@ install( FILES
 
 ##### other data ################################
 
-install( FILES all_languages.desktop
-  DESTINATION ${LOCALE_INSTALL_DIR} RENAME all_languages )
+tde_create_translated_desktop(
+  SOURCE all_languages.desktop
+  DESTINATION ${LOCALE_INSTALL_DIR}
+  OUTPUT_NAME all_languages
+)
 
 install( FILES 40.colors Web.colors Royal.colors Rainbow.colors
   DESTINATION ${CONFIG_INSTALL_DIR}/colors )
@@ -92,8 +95,11 @@ install( FILES kdebug.areas kdebugrc language.codes
 install( FILES kmdcodec_compat.h
   DESTINATION ${INCLUDE_INSTALL_DIR}/tdeio RENAME kmdcodec.h )
 
-install( FILES eventsrc
-  DESTINATION ${DATA_INSTALL_DIR}/knotify )
+tde_create_translated_desktop(
+  SOURCE eventsrc
+  DESTINATION ${DATA_INSTALL_DIR}/knotify
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdecore-eventsrc
+)
 
 ##### libtdecore ################################
 

@@ -11,6 +11,12 @@
 
 ##### other data ################################
 
-install( FILES
+foreach( _mimetype 
     vrml.desktop
-  DESTINATION ${MIME_INSTALL_DIR}/model )
+)
+  tde_create_translated_desktop(
+    SOURCE ${_mimetype}
+    DESTINATION ${MIME_INSTALL_DIR}/model
+    PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/mimetypes
+  )
+endforeach()

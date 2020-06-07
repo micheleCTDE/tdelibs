@@ -25,7 +25,11 @@ link_directories(
 
 ##### other data ################################
 
-install( FILES metainfo.protocol DESTINATION ${SERVICES_INSTALL_DIR} )
+tde_create_translated_desktop(
+  SOURCE metainfo.protocol
+  DESTINATION ${SERVICES_INSTALL_DIR}
+  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeioslave-desktops
+)
 
 
 ##### tdeio_metainfo ##############################
