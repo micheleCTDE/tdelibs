@@ -4,7 +4,7 @@ MimeType=application/x-tlz
 Icon=application-x-tarz
 Patterns=*.tar.lzma;*.tlz;*.tar.lz
 
-Comment=LZIP Tar Archive
+Comment=LZMA Tar Archive
 
 [Property::X-TDE-LocalProtocol]
 Type=TQString
