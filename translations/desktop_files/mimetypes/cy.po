@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-06-07 22:54+0200\n"
+"POT-Creation-Date: 2020-06-10 23:05+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -927,8 +927,8 @@ msgstr "Archif Tar wedi'i Gzipio"
 
 #. Comment
 #: application/x-tlz.desktop:7
-msgid "LZIP Tar Archive"
-msgstr "Archif Tar wedi'i LZIPio"
+msgid "LZMA Tar Archive"
+msgstr "Archif Tar wedi'i LZMAio"
 
 #. Comment
 #: application/x-trash.desktop:6
@@ -1666,5 +1666,5 @@ msgstr "Fideo Theora"
 #~ msgid "LZIP File"
 #~ msgstr "Ffeil LZIP"
 
-#~ msgid "LZMA Tar Archive"
-#~ msgstr "Archif Tar wedi'i LZMAio"
+#~ msgid "LZIP Tar Archive"
+#~ msgstr "Archif Tar wedi'i LZIPio"

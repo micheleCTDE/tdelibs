@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-06-07 22:54+0200\n"
+"POT-Creation-Date: 2020-06-10 23:05+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -919,8 +919,8 @@ msgstr "Arkib Tar diGzipkan"
 
 #. Comment
 #: application/x-tlz.desktop:7
-msgid "LZIP Tar Archive"
-msgstr "Arkib Tar diLZIPkan"
+msgid "LZMA Tar Archive"
+msgstr "Arkib Tar diLZMAkan"
 
 #. Comment
 #: application/x-trash.desktop:6
@@ -1647,5 +1647,5 @@ msgstr "Video Theora"
 #~ msgid "LZIP File"
 #~ msgstr "Fail LZIP"
 
-#~ msgid "LZMA Tar Archive"
-#~ msgstr "Arkib Tar diLZMAkan"
+#~ msgid "LZIP Tar Archive"
+#~ msgstr "Arkib Tar diLZIPkan"

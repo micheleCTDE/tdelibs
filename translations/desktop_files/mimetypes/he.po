@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-06-07 22:54+0200\n"
+"POT-Creation-Date: 2020-06-10 23:05+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -918,8 +918,8 @@ msgstr "ארכיון Tar דחוס ע\"י Gzip"
 
 #. Comment
 #: application/x-tlz.desktop:7
-msgid "LZIP Tar Archive"
-msgstr "ארכיון Tar דחוס ע\"י LZIP"
+msgid "LZMA Tar Archive"
+msgstr "ארכיון Tar דחוס ע\"י LZMA"
 
 #. Comment
 #: application/x-trash.desktop:6
@@ -1644,5 +1644,5 @@ msgstr "סרט Theora"
 #~ msgid "LZIP File"
 #~ msgstr "קובץ LZIP"
 
-#~ msgid "LZMA Tar Archive"
-#~ msgstr "ארכיון Tar דחוס ע\"י LZMA"
+#~ msgid "LZIP Tar Archive"
+#~ msgstr "ארכיון Tar דחוס ע\"י LZIP"

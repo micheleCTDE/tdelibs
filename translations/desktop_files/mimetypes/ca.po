@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-06-07 22:54+0200\n"
+"POT-Creation-Date: 2020-06-10 23:05+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -918,7 +918,7 @@ msgstr "Arxiu TAR gzipat"
 
 #. Comment
 #: application/x-tlz.desktop:7
-msgid "LZIP Tar Archive"
+msgid "LZMA Tar Archive"
 msgstr "Arxiu TAR gzipat"
 
 #. Comment
@@ -1647,5 +1647,5 @@ msgstr "Vídeo Theora"
 #~ msgid "LZIP File"
 #~ msgstr "Fitxer LZIP"
 
-#~ msgid "LZMA Tar Archive"
+#~ msgid "LZIP Tar Archive"
 #~ msgstr "Arxiu TAR gzipat"

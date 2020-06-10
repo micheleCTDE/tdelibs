@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-06-07 22:54+0200\n"
+"POT-Creation-Date: 2020-06-10 23:05+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -924,8 +924,8 @@ msgstr "Gzipped Tar Idosiye yo mu bushinguro"
 
 #. Comment
 #: application/x-tlz.desktop:7
-msgid "LZIP Tar Archive"
-msgstr "LZIPped Tar Idosiye yo mu bushinguro"
+msgid "LZMA Tar Archive"
+msgstr "LZMAped Tar Idosiye yo mu bushinguro"
 
 #. Comment
 #: application/x-trash.desktop:6
@@ -1655,5 +1655,5 @@ msgstr "Theora Inyerekanamashusho"
 #~ msgid "LZIP File"
 #~ msgstr "LZIP Idosiye"
 
-#~ msgid "LZMA Tar Archive"
-#~ msgstr "LZMAped Tar Idosiye yo mu bushinguro"
+#~ msgid "LZIP Tar Archive"
+#~ msgstr "LZIPped Tar Idosiye yo mu bushinguro"

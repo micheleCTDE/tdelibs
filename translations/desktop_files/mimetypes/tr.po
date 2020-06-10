@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-06-07 22:54+0200\n"
+"POT-Creation-Date: 2020-06-10 23:05+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -918,8 +918,8 @@ msgstr "Gzip'lenmiş Tar Arşivi"
 
 #. Comment
 #: application/x-tlz.desktop:7
-msgid "LZIP Tar Archive"
-msgstr "LZIP'lenmiş Tar Arşivi"
+msgid "LZMA Tar Archive"
+msgstr "LZMA'lenmiş Tar Arşivi"
 
 #. Comment
 #: application/x-trash.desktop:6
@@ -1646,5 +1646,5 @@ msgstr "Theora Video Dosyası"
 #~ msgid "LZIP File"
 #~ msgstr "LZIP Dosyası"
 
-#~ msgid "LZMA Tar Archive"
-#~ msgstr "LZMA'lenmiş Tar Arşivi"
+#~ msgid "LZIP Tar Archive"
+#~ msgstr "LZIP'lenmiş Tar Arşivi"
