@@ -98,6 +98,7 @@ set( ${target}_SRCS
 tde_add_library( ${target} SHARED AUTOMOC
   SOURCES ${${target}_SRCS}
   VERSION 0.0.0
-  LINK tdeui-shared tdeabc-shared tdeparts-shared
+  LINK tdeui-shared tdeparts-shared
+  LINK_PRIVATE tdeabc-shared
   DESTINATION ${LIB_INSTALL_DIR}
 )

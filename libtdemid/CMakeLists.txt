@@ -46,6 +46,7 @@ set( ${target}_SRCS
 tde_add_library( ${target} SHARED
   SOURCES ${${target}_SRCS}
   VERSION 0.0.95
-  LINK tdecore-shared ${ALSA_LIBRARIES}
+  LINK tdecore-shared
+  LINK_PRIVATE ${ALSA_LIBRARIES}
   DESTINATION ${LIB_INSTALL_DIR}
 )
