@@ -42,7 +42,8 @@ set( ${target}_SRCS
 tde_add_library( ${target} SHARED
   SOURCES ${${target}_SRCS}
   VERSION 14.0.0
-  LINK tdecore-shared ${LIB_UTIL}
+  LINK tdecore-shared
+  LINK_PRIVATE ${LIB_UTIL}
   DESTINATION ${LIB_INSTALL_DIR}
 )
 

@@ -40,7 +40,7 @@ set( ${target}_SRCS
 
 tde_add_executable( ${target}
   SOURCES ${${target}_SRCS}
-  LINK kICE-static ltdlc-static tdeparts-shared ${XFT_LIBRARIES}
+  LINK kICE-static ltdlc-static tdeparts-shared ${FONTCONFIG_LIBRARIES} ${XFT_LIBRARIES}
   DESTINATION ${BIN_INSTALL_DIR}
 )
 
