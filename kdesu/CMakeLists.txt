@@ -42,7 +42,8 @@ set( ${target}_SRCS
 tde_add_library( ${target} SHARED
   SOURCES ${${target}_SRCS}
   VERSION 4.2.0
-  LINK kdecore-shared ${LIB_UTIL}
+  LINK kdecore-shared
+  LINK_PRIVATE ${LIB_UTIL}
   DESTINATION ${LIB_INSTALL_DIR}
 )
 

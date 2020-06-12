@@ -88,7 +88,8 @@ tde_add_library( ${target} SHARED AUTOMOC
   VERSION 4.2.0
   LINK ${VSCRIPT} kjava-static kjs_html-static khtmldom-static khtmlcss-static
     khtmlhtml-static khtmlxml-static khtmlrender-static khtmlmisc-static
-    kutils-shared kdeprint-shared kjs-shared ${JPEG_LIBRARIES}
+    kutils-shared kdeprint-shared
+  LINK_PRIVATE kjs-shared ${JPEG_LIBRARIES}
   DESTINATION ${LIB_INSTALL_DIR}
 )
 

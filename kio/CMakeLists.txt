@@ -66,6 +66,7 @@ tde_add_library( ${target} SHARED
   SOURCES ${CMAKE_CURRENT_BINARY_DIR}/dummy.cpp
   VERSION 4.2.0
   EMBED kssl-static kiocore-static ksycoca-static kbookmarks-static kfile-static
-  LINK ltdlc-static kdeui-shared kdesu-shared kwalletclient-shared ${ACL_LIBRARIES}
+  LINK kdeui-shared kwalletclient-shared
+  LINK_PRIVATE ltdlc-static kdesu-shared ${ACL_LIBRARIES}
   DESTINATION ${LIB_INSTALL_DIR}
 )

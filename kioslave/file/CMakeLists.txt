@@ -45,7 +45,6 @@ set( ${target}_SRCS
 
 tde_add_kpart( ${target} AUTOMOC
   SOURCES ${${target}_SRCS}
-  LINK kio-shared
+  LINK kio-shared ${ACL_LIBRARIES}
   DESTINATION ${PLUGIN_INSTALL_DIR}
 )
-

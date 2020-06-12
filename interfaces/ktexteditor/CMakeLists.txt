@@ -90,6 +90,7 @@ set( ${target}_SRCS
 tde_add_library( ${target} SHARED AUTOMOC
   SOURCES ${${target}_SRCS}
   VERSION 0.0.0
-  LINK kdeui-shared kabc-shared kparts-shared
+  LINK kdeui-shared kparts-shared
+  LINK_PRIVATE kabc-shared
   DESTINATION ${LIB_INSTALL_DIR}
 )
