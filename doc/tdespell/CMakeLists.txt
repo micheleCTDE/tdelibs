@@ -10,4 +10,3 @@
 #################################################
 
 tde_create_handbook( SRCDIR ${CMAKE_SOURCE_DIR}/kdoctools DESTINATION tdespell )
-add_dependencies( tdespell-en-handbook meinproc )
