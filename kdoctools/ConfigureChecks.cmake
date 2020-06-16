@@ -14,9 +14,11 @@ if( NOT TDE_RELEASE_ENTITIES )
   set( ENTITIES_FILE "${CMAKE_CURRENT_SOURCE_DIR}/customization/entities/general.entities" )
 
   if( NOT EXISTS ${TDEVERSION_FILE} )
+    file( RELATIVE_PATH TDEVERSION_FILE ${CMAKE_SOURCE_DIR} ${TDEVERSION_FILE} )
     tde_message_fatal( "${TDEVERSION_FILE} not found! Check your sources." )
   endif( )
   if( NOT EXISTS ${ENTITIES_FILE} )
+    file( RELATIVE_PATH ENTITIES_FILE ${CMAKE_SOURCE_DIR} ${ENTITIES_FILE} )
     tde_message_fatal( "${ENTITIES_FILE} not found! Check your sources." )
   endif( )
 
@@ -65,34 +67,12 @@ if( NOT TDE_RELEASE_ENTITIES )
           TDE_RELEASE_DATE  "${TDE_RELEASE_DATE}" )
 
   # update entities
+  file( RELATIVE_PATH ENTITIES_FILE ${CMAKE_SOURCE_DIR} ${ENTITIES_FILE} )
   message( STATUS "Updating ${ENTITIES_FILE}
     TDE Release Version: ${TDE_VERSION_STRING}
     TDE Release Date: ${TDE_RELEASE_DATE}
     TDE Release Copyright: ${TDE_RELEASE_COPYRIGHT}"
   )
-  file( READ ${ENTITIES_FILE} ENTITIES_DATA )
-  if( "${ENTITIES_DATA}" MATCHES "ENTITY tde-release-version" )
-    string( REGEX REPLACE "(ENTITY tde-release-version) \"[^\"]*\""
-            "\\1 \"${TDE_VERSION_STRING}\"" ENTITIES_DATA "${ENTITIES_DATA}" )
-  else( )
-    set( ENTITIES_DATA
-         "${ENTITIES_DATA}<!ENTITY tde-release-version \"${TDE_VERSION_STRING}\">\n" )
-  endif( )
-  if( "${ENTITIES_DATA}" MATCHES "ENTITY tde-release-date" )
-    string( REGEX REPLACE "(ENTITY tde-release-date) \"[^\"]*\""
-            "\\1 \"${TDE_RELEASE_DATE}\"" ENTITIES_DATA "${ENTITIES_DATA}" )
-  else( )
-    set( ENTITIES_DATA
-         "${ENTITIES_DATA}<!ENTITY tde-release-date \"${TDE_RELEASE_DATE}\">\n" )
-  endif( )
-  if( "${ENTITIES_DATA}" MATCHES "ENTITY tde-copyright-date" )
-    string( REGEX REPLACE "(ENTITY tde-copyright-date) \"[^\"]*\""
-            "\\1 \"${TDE_RELEASE_COPYRIGHT}\"" ENTITIES_DATA "${ENTITIES_DATA}" )
-  else( )
-    set( ENTITIES_DATA
-         "${ENTITIES_DATA}<!ENTITY tde-copyright-date \"${TDE_RELEASE_COPYRIGHT}\">\n" )
-  endif( )
-  file( WRITE ${ENTITIES_FILE} "${ENTITIES_DATA}" )
   set( TDE_RELEASE_ENTITIES 1 CACHE INTERNAL "" )
 
 endif( )
