@@ -37,19 +37,28 @@ install( PROGRAMS move_tdeio_help_cache.sh DESTINATION ${KCONF_UPDATE_INSTALL_DI
 install( FILES tdeio_help.upd DESTINATION ${KCONF_UPDATE_INSTALL_DIR} )
 install( FILES help.protocol ghelp.protocol DESTINATION ${SERVICES_INSTALL_DIR} )
 
-# FIXME why automake version is so complicated?
-# install-data-local:
-#       @(for subdir in customization docbook; do \
-#           for dir in `( cd $(srcdir)/$$subdir && find . -type d ! -name CVS | grep -v '\.svn' )`; do \
-#               $(mkinstalldirs) $(DESTDIR)$(kde_datadir)/ksgmltools2/$$subdir/$$dir ;\
-#               for file in `(cd $(srcdir)/$$subdir && ls -1 $$dir/*)`; do \
-#                   if test -f $(srcdir)/$$subdir/$$file; then \
-#                       $(INSTALL_DATA) $(srcdir)/$$subdir/$$file  $(DESTDIR)$(kde_datadir)/ksgmltools2/$$subdir/$$file; fi ;\
-#               done ;\
-#           done ;\
-#       done )
-install( DIRECTORY customization docbook DESTINATION ${DATA_INSTALL_DIR}/ksgmltools2 PATTERN ".svn" EXCLUDE )
-install( FILES man-template.docbook template.docbook DESTINATION ${DATA_INSTALL_DIR}/ksgmltools2 )
+file(
+  COPY
+    customization docbook
+    man-template.docbook template.docbook
+  DESTINATION
+    ${CMAKE_BINARY_DIR}/ksgmltools2
+  PATTERN ".svn" EXCLUDE
+  REGEX "customization/entities/general.entities$" EXCLUDE
+)
+configure_file(
+  customization/entities/general.entities
+  ${CMAKE_BINARY_DIR}/ksgmltools2/customization/entities/general.entities
+  @ONLY
+)
+
+install(
+  DIRECTORY
+    ${CMAKE_BINARY_DIR}/ksgmltools2/
+  DESTINATION
+    ${DATA_INSTALL_DIR}/ksgmltools2
+)
+
 
 ##### kbzipfilter_dummy ##############################
 
