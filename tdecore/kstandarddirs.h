@@ -80,7 +80,7 @@ class TDEStandardDirsPrivate;
  * @li locale - Translation files for TDELocale.
  * @li mime - Mime types.
  * @li module - Module (dynamically loaded library).
- * @li qtplugins - Qt plugins (dynamically loaded objects for Qt)
+ * @li tqtplugins - TQt plugins (dynamically loaded objects for TQt)
  * @li services - Services.
  * @li servicetypes - Service types.
  * @li scripts - Application scripting additions.

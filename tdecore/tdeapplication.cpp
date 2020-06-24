@@ -1074,7 +1074,7 @@ void TDEApplication::init(bool GUIenabled)
 #endif
 
     {
-        TQStringList plugins = TDEGlobal::dirs()->resourceDirs( "qtplugins" );
+        TQStringList plugins = TDEGlobal::dirs()->resourceDirs( "tqtplugins" );
         TQStringList::Iterator it = plugins.begin();
         while (it != plugins.end()) {
             addLibraryPath( *it );
@@ -1710,7 +1710,7 @@ void TDEApplication::parseCommandLine( )
     if (args->isSet("style"))
     {
 
-        TQStringList plugins = TDEGlobal::dirs()->resourceDirs( "qtplugins" );
+        TQStringList plugins = TDEGlobal::dirs()->resourceDirs( "tqtplugins" );
         TQStringList::Iterator itp = plugins.begin();
         while (itp != plugins.end()) {
             addLibraryPath( *itp );
