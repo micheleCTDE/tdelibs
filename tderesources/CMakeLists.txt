@@ -38,17 +38,15 @@ install( FILES
 
 ##### other data ################################
 
-foreach( _desktop tderesources_plugin.desktop tderesources_manager.desktop )
-  tde_create_translated_desktop(
-    SOURCE ${_desktop}
-    DESTINATION ${SERVICETYPES_INSTALL_DIR}
-    PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tderesources-desktops
-  )
-endforeach()
+tde_create_translated_desktop(
+  SOURCE tderesources_plugin.desktop tderesources_manager.desktop
+  DESTINATION ${SERVICETYPES_INSTALL_DIR}
+  PO_DIR tderesources-desktops
+)
 
 tde_create_translated_desktop(
   SOURCE tderesources.desktop
-  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tderesources-desktops
+  PO_DIR tderesources-desktops
 )
 
 

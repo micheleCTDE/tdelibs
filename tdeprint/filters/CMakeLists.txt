@@ -11,20 +11,17 @@
 
 ##### other data ################################
 
-foreach( _desktop
+tde_create_translated_desktop(
+  SOURCE
     enscript.desktop psnup.desktop
     imagetops.desktop pdfwrite.desktop
     psbook1.desktop psbook2.desktop
     psbook.desktop psselect.desktop
     ps2pdf.desktop pdf2ps.desktop
     poster.desktop
+  DESTINATION ${DATA_INSTALL_DIR}/tdeprint/filters
+  PO_DIR tdeprint-desktops
 )
-  tde_create_translated_desktop(
-    SOURCE ${_desktop}
-    DESTINATION ${DATA_INSTALL_DIR}/tdeprint/filters
-    PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeprint-desktops
-  )
-endforeach()
 
 install(
   FILES

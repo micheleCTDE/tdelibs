@@ -32,7 +32,7 @@ link_directories(
 tde_create_translated_desktop(
   SOURCE binary.desktop
   DESTINATION ${DATA_INSTALL_DIR}/tdeabc/formats
-  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeabc-desktops
+  PO_DIR tdeabc-desktops
 )
 
 

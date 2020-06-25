@@ -11,7 +11,8 @@
 
 ##### other data ################################
 
-foreach( _mimetype
+tde_create_translated_desktop(
+  SOURCE
     x-dvi.desktop x-gzdvi.desktop x-bz2dvi.desktop
     x-tex-gf.desktop x-gzip.desktop x-pak.desktop
     x-object.desktop x-tex-pk.desktop pdf.desktop
@@ -103,13 +104,9 @@ foreach( _mimetype
     vnd.ms-powerpoint.template.macroEnabled.12.desktop
     vnd.ms-powerpoint.slideshow.macroEnabled.12.desktop
     x-lzma.desktop x-tlz.desktop x-txz.desktop x-xz.desktop
+  DESTINATION ${MIME_INSTALL_DIR}/application
+  PO_DIR mimetypes
 )
-  tde_create_translated_desktop(
-    SOURCE ${_mimetype}
-    DESTINATION ${MIME_INSTALL_DIR}/application
-    PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/mimetypes
-  )
-endforeach()
 
 install( FILES uninstall.desktop DESTINATION ${MIME_INSTALL_DIR}/application RENAME x-applix.desktop )
 install( FILES uninstall.desktop DESTINATION ${MIME_INSTALL_DIR}/application RENAME x-oowriter.desktop )

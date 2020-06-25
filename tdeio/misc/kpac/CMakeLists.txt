@@ -33,13 +33,13 @@ link_directories(
 tde_create_translated_desktop(
   SOURCE proxyscout.desktop
   DESTINATION ${SERVICES_INSTALL_DIR}/kded
-  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeio-desktops
+  PO_DIR tdeio-desktops
 )
 
 tde_create_translated_desktop(
   SOURCE eventsrc
   DESTINATION ${DATA_INSTALL_DIR}/proxyscout
-  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeio-kpac-eventsrc
+  PO_DIR tdeio-kpac-eventsrc
 )
 
 

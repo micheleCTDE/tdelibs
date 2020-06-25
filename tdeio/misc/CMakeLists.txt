@@ -46,18 +46,15 @@ install( FILES uiserver.h DESTINATION ${INCLUDE_INSTALL_DIR}/tdeio )
 
 ##### other data ################################
 
-foreach( _service
+tde_create_translated_desktop(
+  SOURCE
     tdeio_uiserver.desktop tdemailservice.protocol
     telnet.protocol rlogin.protocol rtsp.protocol
     ssh.protocol mms.protocol mmst.protocol mmsu.protocol
     pnm.protocol rtspt.protocol rtspu.protocol
+  DESTINATION ${SERVICES_INSTALL_DIR}
+  PO_DIR tdeio-desktops
 )
-  tde_create_translated_desktop(
-    SOURCE ${_service}
-    DESTINATION ${SERVICES_INSTALL_DIR}
-    PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeio-desktops
-  )
-endforeach()
 
 install( FILES fileshareset DESTINATION ${BIN_INSTALL_DIR}
   PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_EXECUTE WORLD_EXECUTE SETUID )

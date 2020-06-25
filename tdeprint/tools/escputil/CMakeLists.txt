@@ -27,7 +27,7 @@ link_directories(
 tde_create_translated_desktop(
   SOURCE escputil.desktop
   DESTINATION ${DATA_INSTALL_DIR}/tdeprint/tools
-  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeprint-desktops
+  PO_DIR tdeprint-desktops
 )
 
 

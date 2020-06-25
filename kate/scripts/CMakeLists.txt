@@ -14,7 +14,7 @@
 tde_create_translated_desktop(
   SOURCE jstest.desktop
   DESTINATION ${DATA_INSTALL_DIR}/katepart/scripts
-  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/kate-desktops
+  PO_DIR kate-desktops
 )
 
 install( FILES

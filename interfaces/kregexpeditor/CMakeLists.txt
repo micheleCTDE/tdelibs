@@ -20,5 +20,5 @@ install( FILES
 tde_create_translated_desktop(
   SOURCE kregexpeditor.desktop
   DESTINATION ${SERVICETYPES_INSTALL_DIR}
-  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/interfaces-desktops
+  PO_DIR interfaces-desktops
 )

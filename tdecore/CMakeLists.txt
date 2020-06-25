@@ -97,7 +97,7 @@ install( FILES kmdcodec_compat.h
 tde_create_translated_desktop(
   SOURCE eventsrc
   DESTINATION ${DATA_INSTALL_DIR}/knotify
-  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdecore-eventsrc
+  PO_DIR tdecore-eventsrc
 )
 
 ##### libtdecore ################################

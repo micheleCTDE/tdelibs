@@ -21,11 +21,11 @@ install( FILES
 tde_create_translated_desktop(
   SOURCE kcm_instantmessenger.desktop
   DESTINATION ${DATA_INSTALL_DIR}/kcm_componentchooser
-  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/interfaces-desktops
+  PO_DIR interfaces-desktops
 )
 
 tde_create_translated_desktop(
   SOURCE dcopinstantmessenger.desktop
   DESTINATION ${SERVICETYPES_INSTALL_DIR}
-  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/interfaces-desktops
+  PO_DIR interfaces-desktops
 )

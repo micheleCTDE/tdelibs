@@ -51,22 +51,19 @@ install( FILES
 
 ##### other data ################################
 
-foreach( _service
+tde_create_translated_desktop(
+  SOURCE
     tdetexteditor.desktop
     tdetexteditoreditor.desktop
     tdetexteditorplugin.desktop
+  DESTINATION ${SERVICETYPES_INSTALL_DIR}
+  PO_DIR interfaces-desktops
 )
-  tde_create_translated_desktop(
-    SOURCE ${_service}
-    DESTINATION ${SERVICETYPES_INSTALL_DIR}
-    PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/interfaces-desktops
-  )
-endforeach()
 
 tde_create_translated_desktop(
   SOURCE kcm_tdetexteditor.desktop
   DESTINATION ${DATA_INSTALL_DIR}/kcm_componentchooser
-  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/interfaces-desktops
+  PO_DIR interfaces-desktops
 )
 
 

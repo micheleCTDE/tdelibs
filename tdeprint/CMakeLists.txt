@@ -65,13 +65,13 @@ install( FILES testprint.ps DESTINATION ${DATA_INSTALL_DIR}/tdeprint )
 tde_create_translated_desktop(
   SOURCE specials.desktop
   DESTINATION ${DATA_INSTALL_DIR}/tdeprint
-  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeprint-desktops
+  PO_DIR tdeprint-desktops
 )
 
 tde_create_translated_desktop(
   SOURCE tdeprintd.desktop
   DESTINATION ${SERVICES_INSTALL_DIR}/kded
-  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeprint-desktops
+  PO_DIR tdeprint-desktops
 )
 install( FILES tdeprintrc DESTINATION ${CONFIG_INSTALL_DIR} )
 
