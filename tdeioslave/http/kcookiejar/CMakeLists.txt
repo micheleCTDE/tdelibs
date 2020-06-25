@@ -30,7 +30,7 @@ link_directories(
 tde_create_translated_desktop(
   SOURCE kcookiejar.desktop
   DESTINATION ${SERVICES_INSTALL_DIR}/kded
-  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeioslave-desktops
+  PO_DIR tdeioslave-desktops
 )
 
 install( FILES kcookiescfg.upd DESTINATION ${KCONF_UPDATE_INSTALL_DIR} )

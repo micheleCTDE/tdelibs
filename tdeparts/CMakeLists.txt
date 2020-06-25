@@ -40,15 +40,12 @@ install( FILES
 
 ##### other data ################################
 
-foreach( _desktop
+tde_create_translated_desktop(
+  SOURCE
     kpart.desktop krop.desktop krwp.desktop browserview.desktop
+  DESTINATION ${SERVICETYPES_INSTALL_DIR}
+  PO_DIR tdeparts-desktops
 )
-  tde_create_translated_desktop(
-    SOURCE ${_desktop}
-    DESTINATION ${SERVICETYPES_INSTALL_DIR}
-    PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeparts-desktops
-  )
-endforeach()
 
 
 #### tdeparts #####################################

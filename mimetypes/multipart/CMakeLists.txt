@@ -11,12 +11,9 @@
 
 ##### other data ################################
 
-foreach( _mimetype
+tde_create_translated_desktop(
+  SOURCE
     mixed.desktop x-mixed-replace.desktop
+  DESTINATION ${MIME_INSTALL_DIR}/multipart
+  PO_DIR mimetypes
 )
-  tde_create_translated_desktop(
-    SOURCE ${_mimetype}
-    DESTINATION ${MIME_INSTALL_DIR}/multipart
-    PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/mimetypes
-  )
-endforeach()

@@ -43,7 +43,7 @@ link_directories(
 tde_create_translated_desktop(
   SOURCE cups.print
   DESTINATION ${DATA_INSTALL_DIR}/tdeprint/plugins
-  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeprint-desktops
+  PO_DIR tdeprint-desktops
 )
 
 install( FILES preview.png preview-mini.png DESTINATION ${DATA_INSTALL_DIR}/tdeprint )

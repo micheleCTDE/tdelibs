@@ -28,7 +28,7 @@ link_directories(
 tde_create_translated_desktop(
   SOURCE tdetexteditor_docwordcompletion.desktop
   DESTINATION ${SERVICES_INSTALL_DIR}
-  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/kate-desktops
+  PO_DIR kate-desktops
 )
 
 install( FILES docwordcompletionui.rc DESTINATION ${DATA_INSTALL_DIR}/tdetexteditor_docwordcompletion )

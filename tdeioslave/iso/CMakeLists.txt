@@ -33,25 +33,25 @@ link_directories(
 tde_create_translated_desktop(
   SOURCE iso.protocol
   DESTINATION ${SERVICES_INSTALL_DIR}
-  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeioslave-desktops
+  PO_DIR tdeioslave-desktops
 )
 
 tde_create_translated_desktop(
   SOURCE isoservice.desktop
   DESTINATION ${DATA_INSTALL_DIR}/konqueror/servicemenus
-  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeioslave-desktops
+  PO_DIR tdeioslave-desktops
 )
 
 tde_create_translated_desktop(
   SOURCE tdeio_isorc
   DESTINATION ${CONFIG_INSTALL_DIR}
-  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeioslave-desktops
+  PO_DIR tdeioslave-desktops
 )
 
 tde_create_translated_desktop(
   SOURCE tdeio_iso.desktop
   DESTINATION ${APPS_INSTALL_DIR}
-  PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/tdeioslave-desktops
+  PO_DIR tdeioslave-desktops
 )
 
 

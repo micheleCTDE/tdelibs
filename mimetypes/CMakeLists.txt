@@ -22,10 +22,8 @@ add_subdirectory( uri )
 
 ##### other data ################################
 
-foreach( _mimetype all.desktop allfiles.desktop )
-  tde_create_translated_desktop(
-    SOURCE ${_mimetype}
-    DESTINATION ${MIME_INSTALL_DIR}/all
-    PO_DIR ${CMAKE_SOURCE_DIR}/translations/desktop_files/mimetypes
-  )
-endforeach()
+tde_create_translated_desktop(
+  SOURCE all.desktop allfiles.desktop
+  DESTINATION ${MIME_INSTALL_DIR}/all
+  PO_DIR mimetypes
+)
