@@ -2,7 +2,7 @@
 #include "config.h"
 
 #ifdef HAVE_JASPER
-
+#include <unistd.h>
 #include "jp2.h"
 
 #if !defined(__STDC_LIMIT_MACROS)
