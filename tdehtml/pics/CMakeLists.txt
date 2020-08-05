@@ -14,7 +14,3 @@
 tde_install_icons(
     bug images_display wallet_open
   DESTINATION ${DATA_INSTALL_DIR}/tdehtml/icons )
-
-tde_install_icons(
-    dbgnext dbgrun dbgrunto dbgstep
-)
