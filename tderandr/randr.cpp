@@ -63,7 +63,7 @@ SingleScreenData::SingleScreenData()
 	gamma_green = 0.0;
 	gamma_blue = 0.0;
 
-	current_rotation_index = 0;
+	current_rotation_index = ROTATION_0_DEGREES_INDEX;
 	current_orientation_mask = 0;
 	has_x_flip = false;
 	has_y_flip = false;
