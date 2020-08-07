@@ -26,6 +26,11 @@
 #include <tdecmodule.h>
 #include <tdeconfig.h>
 
+#define ROTATION_0_DEGREES_INDEX 0
+#define ROTATION_90_DEGREES_INDEX 1
+#define ROTATION_180_DEGREES_INDEX 2
+#define ROTATION_270_DEGREES_INDEX 3
+
 class KTimerDialog;
 class RandRScreenPrivate;
 
