@@ -35,10 +35,10 @@
 #include <ksimpleconfig.h>
 #include <tdelibs_export.h>
 
-#define ROTATION_0_DEGREES_STRING "0 degrees"
-#define ROTATION_90_DEGREES_STRING "90 degrees"
-#define ROTATION_180_DEGREES_STRING "180 degrees"
-#define ROTATION_270_DEGREES_STRING "270 degrees"
+#define ROTATION_0_DEGREES_STRING I18N_NOOP("0 degrees")
+#define ROTATION_90_DEGREES_STRING I18N_NOOP("90 degrees")
+#define ROTATION_180_DEGREES_STRING I18N_NOOP("180 degrees")
+#define ROTATION_270_DEGREES_STRING I18N_NOOP("270 degrees")
 
 /**
  * Simple API covering most of the uses of libtderandr.
