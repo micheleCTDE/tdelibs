@@ -1097,7 +1097,6 @@ endif( WITH_HSPELL )
 ##### write configure files #####################
 
 configure_file( config.h.cmake config.h )
-configure_file( dcop/dcop-path.h.cmake dcop/dcop-path.h )
 configure_file( kdecore/kdemacros.h.cmake kdecore/kdemacros.h )
 configure_file( kjs/global.h.in kjs/global.h )
 configure_file( kio/kssl/ksslconfig.h.cmake kio/kssl/ksslconfig.h )

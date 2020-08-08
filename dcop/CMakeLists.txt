@@ -30,6 +30,12 @@ link_directories(
 )
 
 
+##### Define where your dcop binary is ##########
+
+set( DCOP_PATH "${BIN_INSTALL_DIR}" )
+configure_file( dcop-path.h.cmake dcop-path.h )
+
+
 ##### headers ###################################
 
 install( FILES
