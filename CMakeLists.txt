@@ -1094,6 +1094,17 @@ if( WITH_HSPELL )
 endif( WITH_HSPELL )
 
 
+##### find tools path ###########################
+
+if( NOT WIN32 AND NOT ICEAUTH_PATH )
+  find_program( ICEAUTH_PATH iceauth )
+  if( ${ICEAUTH_PATH} STREQUAL "ICEAUTH_PATH-NOTFOUND" )
+    tde_message_fatal( "iceauth command was not found in path." )
+  endif()
+  message( STATUS "Found iceauth: ${ICEAUTH_PATH}" )
+endif( NOT WIN32 AND NOT ICEAUTH_PATH )
+
+
 ##### write configure files #####################
 
 configure_file( config.h.cmake config.h )
