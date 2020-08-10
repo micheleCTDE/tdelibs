@@ -213,7 +213,7 @@ void initCompressedPpd(const char *dirname)
 	// If we were to rerun initPpd here then all drivers would be duplicated!
 }
 
-int parsePpdFile(const char *filename, const char *origin, const char *metadata, FILE *output_file)
+int parsePpdFile(const char *filename, const char * /*origin*/, const char * /*metadata*/, FILE *output_file)
 {
 	gzFile	ppd_file;
 	char	line[4096], value[256], langver[64] = {0}, desc[256] = {0};
