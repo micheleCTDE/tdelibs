@@ -280,7 +280,7 @@ int getMaticPrinterInfos(const char *base, const char *id, char *make, char *mod
 	return 1;
 }
 
-int parseMaticFile(const char *driver, const char *origin, const char *metadata, FILE *output)
+int parseMaticFile(const char *driver, const char * /*origin*/, const char * /*metadata*/, FILE *output)
 {
 	FILE	*drFile;
 	char	name[32] = {0},
