@@ -23,6 +23,14 @@
 
 #include <stdio.h>
 
+#if !defined(UNUSED)
+#  if defined(__GNUC__) && ( __GNUC__ > 2 || (__GNUC__ == 2 && __GNUC_MINOR__ > 4) )
+#    define UNUSED(x) UNUSED_ ## x __attribute__((__unused__))
+#  else
+#    define UNUSED(x) UNUSED_ ## x
+#  endif
+#endif
+
 void registerHandler(const char *name, void(*initf)(const char*), int(*parsef)(const char*, const char*, const char*, FILE*));
 void initFoomatic(void);
 int execute(int argc, char *argv[]);
