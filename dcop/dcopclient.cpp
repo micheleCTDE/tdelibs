@@ -41,6 +41,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <sys/stat.h>
 #include <sys/file.h>
 #include <sys/socket.h>
+#include <sys/un.h>
 #include <fcntl.h>
 #include <unistd.h>
 
@@ -710,10 +711,12 @@ bool DCOPClient::isSuspended() const
     return !d->notifier->isEnabled();
 }
 
-#ifdef SO_PEERCRED
+#if defined(SO_PEERCRED) || defined(LOCAL_PEEREID)
+#define USE_PEER_IS_US
 // Check whether the remote end is owned by the same user.
 static bool peerIsUs(int sockfd)
 {
+#ifdef SO_PEERCRED
 #if defined(__OpenBSD__)
     struct sockpeercred cred;
 #else
@@ -723,6 +726,13 @@ static bool peerIsUs(int sockfd)
     if (getsockopt(sockfd, SOL_SOCKET, SO_PEERCRED, &cred, &siz) != 0)
         return false;
     return (cred.uid == getuid());
+#elif defined LOCAL_PEEREID
+    struct unpcbid cred;
+    socklen_t siz = sizeof(cred);
+    if (getsockopt(sockfd, 0, LOCAL_PEEREID, &cred, &siz) != 0 || siz != sizeof(cred))
+        return false;
+    return (cred.unp_euid == geteuid());
+#endif
 }
 #else
 // Check whether the socket is owned by the same user.
@@ -868,7 +878,7 @@ bool DCOPClient::attachInternal( bool registerAsAnonymous )
         return false;
     }
 
-#ifdef SO_PEERCRED
+#ifdef USE_PEER_IS_US
     d->foreign_server = !peerIsUs(socket());
 #else
     d->foreign_server = !isServerSocketOwnedByUser(d->serverAddr);
