@@ -66,8 +66,11 @@
 /* Define if you have strvercmp prototype */
 #cmakedefine HAVE_STRVERCMP_PROTO 1
 
-/* Define to 1 if execinfo.h exists and defines backtrace (GLIBC >= 2.1) */
+/* Define to 1 if GLIBC >= 2.1 compatible backtrace facility exists */
 #cmakedefine HAVE_BACKTRACE 1
+#ifdef HAVE_BACKTRACE
+#define BACKTRACE_H <@Backtrace_HEADER@>
+#endif
 
 /* Define to 1 if gcc (or may be some over compiller) provides abi::__cxa_demangle() */
 #cmakedefine HAVE_ABI_CXA_DEMANGLE 1
