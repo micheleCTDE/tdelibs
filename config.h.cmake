@@ -1134,11 +1134,7 @@ __END_DECLS
 
 
 
-/*
- * On HP-UX, the declaration of vsnprintf() is needed every time !
- */
-
-#if !defined(HAVE_VSNPRINTF) || defined(hpux)
+#if !defined(HAVE_VSNPRINTF_PROTO)
 #if __STDC__
 #include <stdarg.h>
 #include <stdlib.h>
