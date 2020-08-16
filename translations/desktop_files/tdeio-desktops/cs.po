@@ -1,20 +1,21 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Slávek Banko <slavek.banko@axis.cz>, 2020.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-03 21:00+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"PO-Revision-Date: 2020-08-16 19:10+0000\n"
+"Last-Translator: Slávek Banko <slavek.banko@axis.cz>\n"
+"Language-Team: Czech <https://mirror.git.trinitydesktop.org/weblate/projects/"
+"tdelibs/tdeio-desktop-files/cs/>\n"
 "Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Generator: Weblate 4.1.1\n"
 
 #. Name
 #: application.desktop:4
@@ -44,7 +45,7 @@ msgstr "Podpora pro kešování hesel"
 #. Name
 #: kscan.desktop:4
 msgid "KScan"
-msgstr ""
+msgstr "KScan"
 
 #. Name
 #: kurifilterplugin.desktop:4
@@ -74,7 +75,7 @@ msgstr "Modul démona KSSL pro KDED"
 #. Name
 #: misc/tdeio_uiserver.desktop:4
 msgid "tdeio_uiserver"
-msgstr ""
+msgstr "tdeio_uiserver"
 
 #. Comment
 #: misc/tdeio_uiserver.desktop:5
@@ -114,7 +115,7 @@ msgstr "Modul KFile pro metadata"
 #. Description
 #: data.protocol:8
 msgid "A tdeioslave for data URIs (rfc2397)"
-msgstr "Kioslave pro datová URI (rfc2397)"
+msgstr "TDEioslave pro datová URI (rfc2397)"
 
 #. Description
 #: misc/mms.protocol:11
