@@ -1,5 +1,8 @@
 /* config.h.in.  Generated from configure.in by autoheader.  */
 
+/* Define where ispell libdir is */
+#cmakedefine ISPELL_LIBDIR "@ISPELL_LIBDIR@"
+
 /* Define where aspell data dir is */
 #define ASPELL_DATADIR "@ASPELL_DATADIR@"
 
