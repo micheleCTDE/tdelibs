@@ -6,6 +6,9 @@
 /* Define where aspell data dir is */
 #define ASPELL_DATADIR "@ASPELL_DATADIR@"
 
+/* Define default spell checker */
+#define DEFAULT_SPELL_CHECKER KS_CLIENT_@DEFAULT_SPELL_CHECKER@
+
 /* Avahi API 0.6 */
 #cmakedefine HAVE_DNSSD 1
 #cmakedefine AVAHI_API_0_6 1

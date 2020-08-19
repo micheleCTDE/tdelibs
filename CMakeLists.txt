@@ -1125,6 +1125,10 @@ if( WITH_HSPELL )
 endif( WITH_HSPELL )
 
 
+####" default spell checker #####################
+set( DEFAULT_SPELL_CHECKER "ISPELL" CACHE STRING "default spell checker" )
+
+
 ##### find tools path ###########################
 
 if( NOT WIN32 AND NOT ICEAUTH_PATH )
