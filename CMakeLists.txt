@@ -1176,6 +1176,10 @@ if( WITH_HSPELL )
 endif( WITH_HSPELL )
 
 
+####" default spell checker #####################
+set( DEFAULT_SPELL_CHECKER "ISPELL" CACHE STRING "default spell checker" )
+
+
 ##### enable TDEIconLoader debugging ############
 
 if ( WITH_TDEICONLOADER_DEBUG )
