@@ -94,10 +94,14 @@ PTY::~PTY()
 int PTY::getpt()
 {
 
-#if defined(HAVE_GETPT) && defined(HAVE_PTSNAME)
+#if (defined(HAVE_GETPT) || defined(HAVE_POSIX_OPENPT)) && defined(HAVE_PTSNAME)
 
     // 1: UNIX98: preferred way
+#ifdef HAVE_GETPT
     ptyfd = ::getpt();
+#elif defined(HAVE_POSIX_OPENPT)
+    ptyfd = ::posix_openpt(O_RDWR);
+#endif
     ttyname = ::ptsname(ptyfd);
     return ptyfd;
 

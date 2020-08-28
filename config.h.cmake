@@ -446,6 +446,9 @@
 /* Define to 1 if you have the `poll' function. */
 #cmakedefine HAVE_POLL 1
 
+/* Define to 1 if you have the `posix_openpt' function. */
+#cmakedefine HAVE_POSIX_OPENPT 1
+
 /* Define to 1 if the assembler supports AltiVec instructions. */
 #undef HAVE_PPC_ALTIVEC
 
