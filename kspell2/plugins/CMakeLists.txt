@@ -9,12 +9,6 @@
 #
 #################################################
 
-if( WITH_ASPELL )
-  add_subdirectory( aspell )
-endif(WITH_ASPELL)
-
-if( WITH_HSPELL )
-  add_subdirectory( hspell )
-endif(WITH_HSPELL)
-
-add_subdirectory( ispell )
+tde_conditional_add_subdirectory( WITH_ASPELL aspell )
+tde_conditional_add_subdirectory( WITH_HSPELL hspell )
+tde_conditional_add_subdirectory( WITH_ISPELL ispell )
