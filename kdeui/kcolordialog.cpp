@@ -64,7 +64,10 @@
 #include <config.h>
 #include <kdebug.h>
 
+#ifdef HAVE_CONFIG_H
 #include "config.h"
+#endif
+
 #ifdef Q_WS_X11
 #include <X11/Xlib.h> 
 
@@ -626,9 +629,6 @@ static const char * const *namedColorFilePath( void )
 #ifdef X11_RGBFILE
     X11_RGBFILE,
 #endif
-	"/usr/share/X11/rgb.txt",
-    "/usr/X11R6/lib/X11/rgb.txt",
-    "/usr/openwin/lib/X11/rgb.txt", // for Solaris.
     0
   };
   return path;
