@@ -1164,6 +1164,30 @@ if( NOT WIN32 AND NOT ICEAUTH_PATH )
 endif( NOT WIN32 AND NOT ICEAUTH_PATH )
 
 
+##### find the rgb.txt file
+
+message( STATUS "Looking for rgb.txt" )
+find_file( PATH_RGB rgb.txt
+    PATHS
+        /usr/share/X11
+        /usr/X11R6/lib/X11
+        /usr/openwin/lib/X11
+)
+if( PATH_RGB )
+    message( STATUS "Found rgb.txt file: ${PATH_RGB}" )
+    set( X11_RGBFILE "${PATH_RGB}" )
+endif()
+
+
+##### Look for xmllint
+
+find_program( XMLLINT_EXE xmllint )
+if( XMLLINT_EXE )
+    set( XMLLINT "${XMLLINT_EXE}" )
+    message( STATUS "Found xmllint: ${XMLLINT}" )
+endif()
+
+
 ##### write configure files #####################
 
 configure_file( config.h.cmake config.h )
