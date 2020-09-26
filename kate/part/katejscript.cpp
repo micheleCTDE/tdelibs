@@ -1166,4 +1166,3 @@ void KateIndentJScriptManager::parseScriptHeader(const TQString &filePath,
   f.close();
 }
 //END
-// kate: space-indent on; indent-width 2; replace-tabs on;

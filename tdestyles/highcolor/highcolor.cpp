@@ -2167,7 +2167,3 @@ void HighColorStyle::renderGradient( TQPainter* p, const TQRect& r,
 		}
 	}
 }
-
-
-// vim: set noet ts=4 sw=4:
-

@@ -1028,5 +1028,3 @@ uint KateRenderer::spaceWidth()
 {
   return attribute(0)->width(*config()->fontStruct(), TQChar(' '), m_tabWidth);
 }
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

@@ -241,6 +241,3 @@ void ToolBarHandler::connectToActionContainer( TQWidget *container )
 }
 
 #include "tdetoolbarhandler.moc"
-
-/* vim: et sw=4 ts=4
- */

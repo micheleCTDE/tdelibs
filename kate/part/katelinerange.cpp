@@ -71,5 +71,3 @@ bool operator<= (const KateLineRange& r, const KateTextCursor& c)
 {
   return r.line < c.line() || r.startCol <= c.col();
 }
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

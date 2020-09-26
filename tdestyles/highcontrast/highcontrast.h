@@ -173,8 +173,4 @@ class HighContrastStyle : public TDEStyle
 		HighContrastStyle( const HighContrastStyle & );
 		HighContrastStyle& operator=( const HighContrastStyle & );
 };
-
-// vim: set noet ts=4 sw=4:
-// kate: indent-width 4; replace-tabs off; smart-indent on; tab-width 4;
-
 #endif

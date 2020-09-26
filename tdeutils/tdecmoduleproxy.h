@@ -365,4 +365,3 @@ private:
 };
 
 #endif // TDECMODULEPROXY_H
-// vim: sw=4 ts=4 noet

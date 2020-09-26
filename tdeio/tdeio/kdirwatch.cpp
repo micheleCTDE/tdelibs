@@ -1,4 +1,3 @@
-// -*- c-basic-offset: 2 -*-
 /* This file is part of the KDE libraries
    Copyright (C) 1998 Sven Radej <sven@lisa.exp.univie.ac.at>
 
@@ -1816,7 +1815,3 @@ KDirWatch::Method KDirWatch::internalMethod()
 
 #include "kdirwatch.moc"
 #include "kdirwatch_p.moc"
-
-//sven
-
-// vim: sw=2 ts=8 et

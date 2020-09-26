@@ -1,4 +1,4 @@
-/*  -*- C++ -*-
+/*
     This file is part of the KDE libraries
     Copyright (C) 1997 Tim D. Gilman (tdgilman@best.org)
               (C) 1998-2001 Mirko Boehm (mirko@kde.org)

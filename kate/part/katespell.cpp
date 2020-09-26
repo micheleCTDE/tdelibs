@@ -216,6 +216,3 @@ void KateSpell::spellCleanDone()
   kdDebug (13020) << "SPELLING END" << endl;
 }
 //END
-
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

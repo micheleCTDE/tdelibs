@@ -800,5 +800,3 @@ void KNotify::sessionReady()
 	}
 	d->inStartup = false;
 }
-
-// vim: sw=4 sts=4 ts=8 et

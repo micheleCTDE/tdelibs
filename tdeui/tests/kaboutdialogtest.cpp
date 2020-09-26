@@ -1,4 +1,4 @@
-/* -*- C++ -*-
+/*
  * This file shows an example for the KDE about dialog.
  *
  * copyright:  (C) Mirko Boehm, 1999

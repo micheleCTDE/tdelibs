@@ -80,5 +80,3 @@ class KDE_ARTS_EXPORT KAudioManagerPlay
 
 
 #endif // KAUDIOMANAGERPLAY_H
-
-// vim: sw=4 ts=4

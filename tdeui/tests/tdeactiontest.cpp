@@ -33,6 +33,3 @@ int main( int argc, char **argv )
     
     return 0;
 }
-
-/* vim: et sw=4 ts=4
- */

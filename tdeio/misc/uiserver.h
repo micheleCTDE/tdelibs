@@ -425,6 +425,4 @@ private:
   static int s_jobId;
   friend class no_bogus_warning_from_gcc;
 };
-
-// -*- mode: c++; c-basic-offset: 2 -*-
 #endif

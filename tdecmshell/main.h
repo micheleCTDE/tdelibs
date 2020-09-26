@@ -98,7 +98,4 @@ k_dcop:
     virtual void activate( TQCString asn_id );
 
 };
-
-
-// vim: sw=4 et sts=4
 #endif //__tdecmshell_h__

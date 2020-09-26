@@ -376,8 +376,5 @@ class TDEFX_EXPORT TDEStyle: public TQCommonStyle
 	private:
 		TDEStylePrivate *d;
 };
-
-
-// vim: set noet ts=4 sw=4:
 #endif
 

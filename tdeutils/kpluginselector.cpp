@@ -719,8 +719,5 @@ void KPluginSelector::defaults()
     delete kcms;
     // FIXME: update changed state
 }
-
-// vim: sw=4 sts=4 et
-
 #include "kpluginselector.moc"
 #include "kpluginselector_p.moc"

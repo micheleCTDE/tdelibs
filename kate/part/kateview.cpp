@@ -1921,5 +1921,3 @@ void KateView::getIMSelectionValue( uint *imStartLine, uint *imStart, uint *imEn
   *imSelEnd = m_imSelEnd;
 }
 //END IM INPUT STUFF
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

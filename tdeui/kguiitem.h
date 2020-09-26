@@ -90,9 +90,4 @@ private:
     class KGuiItemPrivate;
     KGuiItemPrivate *d;
 };
-
-/* vim: et sw=4
- */
-
 #endif
-

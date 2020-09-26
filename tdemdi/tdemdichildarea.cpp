@@ -789,5 +789,3 @@ void KMdiChildArea::getCaptionColors( const TQPalette& /*pal*/, TQColor& activeB
 	inactiveBG = TDEGlobalSettings::inactiveTitleColor();
 	inactiveFG = TDEGlobalSettings::inactiveTextColor();
 }
-
-// kate: space-indent off; replace-tabs off; tab-width 4; indent-mode csands;

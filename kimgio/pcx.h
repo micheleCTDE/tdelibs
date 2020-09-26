@@ -101,6 +101,3 @@ class PCXHEADER
 } KDE_PACKED;
 
 #endif // PCX_H
-
-/* vim: et sw=2 ts=2
-*/

@@ -528,7 +528,3 @@ KDE_EXPORT void kimgio_pcx_write( TQImageIO *io )
 
   io->setStatus( 0 );
 }
-
-/* vim: et sw=2 ts=2
-*/
-

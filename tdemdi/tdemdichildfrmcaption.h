@@ -141,5 +141,3 @@ private:
 };
 
 #endif //_TDEMDI_FRM_CAPTION_H_
-
-// kate: space-indent off; replace-tabs off; indent-mode csands; tab-width 4;

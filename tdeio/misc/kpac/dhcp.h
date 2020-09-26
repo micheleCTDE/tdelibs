@@ -73,6 +73,3 @@ struct dhcp_msg
 #define DHCP_OPT_END      0xff
 
 #endif
-
-/* vim: ts=4 sw=4 noet
- */

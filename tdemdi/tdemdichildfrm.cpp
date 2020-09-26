@@ -1405,5 +1405,3 @@ TQRect KMdiChildFrm::mdiAreaContentsRect() const
 		return empty;
 	}
 }
-
-// kate: indent-mode csands; tab-width 4; space-indent off; replace-tabs off;

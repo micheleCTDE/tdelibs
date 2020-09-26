@@ -225,5 +225,3 @@ const TQPtrList<TDEConfigDialogManager>& TDECModule::configs() const
 
 void TDECModule::virtual_hook( int, void* )
 { /*BASE::virtual_hook( id, data );*/ }
-
-// vim: sw=4 et sts=4

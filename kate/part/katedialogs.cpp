@@ -1731,5 +1731,3 @@ void KateModOnHdPrompt::slotUser1()
 }
 
 //END KateModOnHdPrompt
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

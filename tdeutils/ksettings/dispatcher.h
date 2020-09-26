@@ -128,6 +128,4 @@ class TDEUTILS_EXPORT Dispatcher : public TQObject
 };
 
 }
-
-// vim: sw=4 sts=4 et
 #endif // KSETTINGS_DISPATCHER_H

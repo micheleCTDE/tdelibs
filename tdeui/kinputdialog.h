@@ -287,6 +287,3 @@ class TDEUI_EXPORT KInputDialog : public KDialogBase
 };
 
 #endif // KINPUTDIALOG_H
-
-/* vim: set ai et sw=2 ts=2
-*/

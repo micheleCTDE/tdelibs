@@ -556,7 +556,3 @@ KPassivePopup *KPassivePopup::message( int popupStyle, const TQString &caption, 
 
     return pop;
 }
-
-// Local Variables:
-// c-basic-offset: 4
-// End:

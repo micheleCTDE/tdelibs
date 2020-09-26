@@ -670,5 +670,3 @@ void TDECModuleProxy::emitQuickHelpChanged()
 
 /***************************************************************/
 #include "tdecmoduleproxy.moc"
-
-// vim: sw=4 ts=4 noet

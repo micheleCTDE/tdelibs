@@ -1,4 +1,4 @@
-/* -*- C++ -*-
+/*
    Dialog widget using the addressbook,
    provided for inclusion in other programs.
 

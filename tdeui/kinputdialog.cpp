@@ -467,6 +467,3 @@ KTextEdit *KInputDialog::textEdit() const
 }
 
 #include "kinputdialog.moc"
-
-/* vim: set ai et sw=2 ts=2
-*/

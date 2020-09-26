@@ -2932,6 +2932,3 @@ KTabWidget * KMdiMainFrm::tabWidget() const
 }
 
 #include "tdemdimainfrm.moc"
-
-// vim: ts=2 sw=2 et
-// kate: space-indent off; tab-width 4; replace-tabs off; indent-mode csands;

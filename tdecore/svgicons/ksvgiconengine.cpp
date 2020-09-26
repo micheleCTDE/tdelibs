@@ -688,5 +688,3 @@ double KSVGIconEngine::height()
 {
 	return d->height;
 }
-
-// vim:ts=4:noet

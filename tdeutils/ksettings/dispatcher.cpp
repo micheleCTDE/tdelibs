@@ -153,5 +153,3 @@ void Dispatcher::unregisterInstance( TQObject * obj )
 } //namespace
 
 #include "dispatcher.moc"
-
-// vim: sw=4 sts=4 et

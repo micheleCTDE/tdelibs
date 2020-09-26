@@ -2634,5 +2634,3 @@ void TDEListView::virtual_hook( int, void* )
 
 #include "tdelistview.moc"
 #include "tdelistviewlineedit.moc"
-
-// vim: noet

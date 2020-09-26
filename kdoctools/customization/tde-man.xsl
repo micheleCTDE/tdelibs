@@ -1,5 +1,4 @@
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
-<!-- vim:set syntax=xml ts=2 et: -->
 <xsl:import href="../docbook/xsl/manpages/docbook.xsl"/>
 
 <!-- Disable the automatically generated AUTHORS section by overloading the

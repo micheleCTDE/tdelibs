@@ -283,5 +283,3 @@ void KateBookmarks::marksChanged ()
 {
   m_bookmarkClear->setEnabled( !m_view->getDoc()->marks().isEmpty() );
 }
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

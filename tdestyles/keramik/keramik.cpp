@@ -3000,6 +3000,3 @@ int KeramikStyle::styleHint(StyleHint sh, const TQStyleControlElementData &ceDat
 
 	return ret;
 }
-
-// vim: ts=4 sw=4 noet
-// kate: indent-width 4; replace-tabs off; tab-width 4; space-indent off;

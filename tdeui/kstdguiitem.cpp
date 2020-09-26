@@ -283,5 +283,3 @@ KGuiItem KStdGuiItem::overwrite()
 {
   return KGuiItem( i18n("&Overwrite"), "document-save-as" );
 }
-
-// vim: set ts=2 sts=2 sw=2 et:

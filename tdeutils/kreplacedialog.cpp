@@ -155,6 +155,4 @@ void KReplaceDialog::slotOk()
     KFindDialog::slotOk();
     m_replace->addToHistory(replacement());
 }
-
-// kate: space-indent on; indent-width 4; replace-tabs on;
 #include "kreplacedialog.moc"

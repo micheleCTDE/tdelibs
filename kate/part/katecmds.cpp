@@ -601,5 +601,3 @@ bool KateCommands::Date::exec (Kate::View *view, const TQString &cmd, TQString &
   return true;
 }
 //END Date
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

@@ -285,6 +285,3 @@ endRegion="block" />
   </general>
 
 </language>
-
-<!-- It's recommended to put the following line in the Variables field under Settings->Configure Kate->Open/Save->Modes&Filetypes -->
-<!-- kate: space-indent on; indent-width 4; mixed-indent off; indent-mode cstyle; -->

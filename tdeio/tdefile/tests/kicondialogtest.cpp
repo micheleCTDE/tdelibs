@@ -14,6 +14,3 @@ int main( int argc, char **argv )
 
     return app.exec();
 }
-
-/* vim: et sw=4
- */

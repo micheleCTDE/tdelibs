@@ -1,4 +1,4 @@
-/* -*- c++ -*-
+/*
  * Copyright (C)2000 Daniel M. Duley <mosfet@kde.org>
  *
  * All rights reserved.

@@ -1,4 +1,4 @@
-/*  -*- C++ -*-
+/*
  *  Copyright (C) 2004 Thiago Macieira <thiago.macieira@kdemail.net>
  *
  *  This library is free software; you can redistribute it and/or

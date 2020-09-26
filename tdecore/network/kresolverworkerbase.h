@@ -1,4 +1,4 @@
-/*  -*- C++ -*-
+/*
  *  Copyright (C) 2003,2004 Thiago Macieira <thiago.macieira@kdemail.net>
  *
  *

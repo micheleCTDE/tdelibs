@@ -143,5 +143,3 @@ namespace KPAC
         download( KURL( line.stripWhiteSpace() ) );
     }
 }
-
-// vim: ts=4 sw=4 et

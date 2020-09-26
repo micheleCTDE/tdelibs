@@ -1,4 +1,3 @@
-// klocaletest.cpp     -*- C++ -*-
 //
 // $Id$
 //

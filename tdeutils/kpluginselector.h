@@ -213,6 +213,4 @@ class TDEUTILS_EXPORT KPluginSelector : public TQWidget
 	class KPluginSelectorPrivate;
         KPluginSelectorPrivate * d;
 };
-
-// vim: sw=4 sts=4 et tw=80
 #endif // KPLUGINSELECTOR_H

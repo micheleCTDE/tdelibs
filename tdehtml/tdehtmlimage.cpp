@@ -351,7 +351,4 @@ void TDEHTMLImageBrowserExtension::disableScrolling()
 
 using namespace KParts;
 
-/* vim: et sw=4 ts=4
- */
-
 #include "tdehtmlimage.moc"

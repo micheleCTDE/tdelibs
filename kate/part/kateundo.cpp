@@ -388,5 +388,3 @@ bool KateUndoGroup::isOnlyType(KateUndoGroup::UndoType type)
 
   return true;
 }
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

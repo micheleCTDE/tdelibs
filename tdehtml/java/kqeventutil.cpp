@@ -1,4 +1,3 @@
-// -*- c++ -*-
 /* This file is part of the KDE project
  *
  * Copyright (C) 2000 Wynn Wilkes <wynnw@caldera.com>

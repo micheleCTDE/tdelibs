@@ -318,5 +318,3 @@ void KMdiChildFrmCaption::slot_moveViaSystemMenu()
 	m_pParent->m_bDragging = true;
 	m_offset = mapFromGlobal( TQCursor::pos() );
 }
-
-// kate: space-indent off; replace-tabs off; indent-mode csands; tab-width 4;

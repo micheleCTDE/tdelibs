@@ -1001,5 +1001,3 @@ void KatePrintLayout::setOptions( const TQMap<TQString,TQString>& opts )
 
 #include "kateprinter.moc"
 #endif //!Q_WS_WIN
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

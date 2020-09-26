@@ -1,5 +1,3 @@
-/* -*- c++ -*- */
-
 #ifndef krulertest_h
 #define krulertest_h
 

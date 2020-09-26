@@ -226,6 +226,3 @@ void KGuiItem::setEnabled( bool enabled )
 {
     d->m_enabled = enabled;
 }
-
-// vim: set et sw=4:
-

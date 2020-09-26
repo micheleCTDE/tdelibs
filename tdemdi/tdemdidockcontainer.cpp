@@ -854,5 +854,3 @@ void KMdiDockContainer::nextToolView()
 	m_tb->setTab( tab->id(), true );
 	tabClicked( tab->id() );
 }
-
-// kate: space-indent off; tab-width 4; replace-tabs off; indent-mode csands;

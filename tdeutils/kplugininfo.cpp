@@ -355,5 +355,3 @@ void KPluginInfo::defaults()
     kdDebug( 703 ) << k_funcinfo << endl;
     setPluginEnabled( isPluginEnabledByDefault() );
 }
-
-// vim: sw=4 sts=4 et

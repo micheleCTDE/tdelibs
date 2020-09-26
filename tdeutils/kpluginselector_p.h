@@ -183,6 +183,4 @@ class KPluginSelectionWidget : public TQWidget
         struct KPluginSelectionWidgetPrivate;
         KPluginSelectionWidgetPrivate * d;
 };
-
-// vim: sw=4 sts=4 et
 #endif // KPLUGINSELECTOR_P_H

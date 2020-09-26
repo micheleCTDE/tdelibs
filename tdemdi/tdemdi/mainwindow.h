@@ -195,5 +195,3 @@ class KMDI_EXPORT MainWindow : public KParts::DockMainWindow
 }
 
 #endif //_MainWindow_H_
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

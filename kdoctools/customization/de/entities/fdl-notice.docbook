@@ -45,10 +45,3 @@ und &FDLBackCoverText;. Eine Kopie der Lizenz findet sich im <xref linkend="gnu-
      of free software license, such as the GNU General Public License,
      to permit their use in free software.
  -->
-<!--
-Local variables:
-mode: sgml
-sgml-general-insert-case: lower
-sgml-parent-document: ("index.docbook" "book" "bookinfo" "legalnotice" "para")
-End:
--->

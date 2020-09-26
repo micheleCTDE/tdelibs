@@ -33,4 +33,3 @@ Christoph Cullmann \<cullmann@kde.org\>
 */
 // DOXYGEN_REFERENCES = tdecore tdeio tdeui tdeparts interfaces/kdocument interfaces/tdetexteditor kjs
 // DOXYGEN_SET_PROJECT_NAME = Kate
-// vim:ts=4:sw=4:expandtab:filetype=doxygen

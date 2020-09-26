@@ -250,5 +250,3 @@ typedef TQValueStack<BuildState> BuildStateStack;
 }
 
 #endif
-/* vim: et sw=4
- */

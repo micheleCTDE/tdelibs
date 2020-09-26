@@ -1340,5 +1340,3 @@ void RegressionTest::resizeTopLevelWidget( int w, int h )
 }
 
 #include "test_regression.moc"
-
-// kate: indent-width 4

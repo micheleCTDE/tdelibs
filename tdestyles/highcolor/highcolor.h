@@ -184,7 +184,4 @@ class HighColorStyle : public TDEStyle
 		HighColorStyle( const HighColorStyle & );
 		HighColorStyle& operator=( const HighColorStyle & );
 };
-
-// vim: set noet ts=4 sw=4:
-
 #endif

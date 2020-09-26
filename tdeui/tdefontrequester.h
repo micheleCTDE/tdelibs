@@ -152,6 +152,3 @@ class TDEUI_EXPORT TDEFontRequester : public TQWidget
 };
 
 #endif // TDEFONTREQUESTER_H
-
-/* vim: et sw=2 ts=2
-*/

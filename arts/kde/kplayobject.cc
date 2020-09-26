@@ -299,5 +299,3 @@ bool KDE::PlayObject::stream()
 {
 	return m_isStream;
 }
-
-// vim: sw=4 ts=4 noet

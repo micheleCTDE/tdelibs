@@ -831,6 +831,3 @@ void BuildState::reset()
 
     currentDefaultMergingIt = currentClientMergingIt = MergingIndexList::Iterator();
 }
-
-/* vim: et sw=4
- */

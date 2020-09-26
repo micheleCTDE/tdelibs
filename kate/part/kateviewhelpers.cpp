@@ -1201,5 +1201,3 @@ void KateViewEncodingAction::setMode (int mode)
   doc->setEncodingSticky( true );
   doc->reloadFile();
 }
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

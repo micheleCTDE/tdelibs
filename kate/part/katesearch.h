@@ -239,5 +239,3 @@ class SearchCommand : public Kate::Command, public Kate::CommandExtension
 };
 
 #endif
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

@@ -197,7 +197,3 @@ namespace KParts
 }
 
 #endif
-
-/**
- * vim: et sw=4
- */

@@ -254,5 +254,3 @@ void KDE::POFHelper::connectAmanPlay()
 }
 
 #include "kplayobjectfactory_p.moc"
-
-// vim: sw=4 ts=4 noet

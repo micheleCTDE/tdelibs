@@ -701,5 +701,3 @@ bool ReadWritePart::waitSaveComplete()
 }
 
 #include "part.moc"
-
-// vim:sw=2:ts=8:et
