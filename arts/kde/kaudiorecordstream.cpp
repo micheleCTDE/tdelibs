@@ -262,8 +262,5 @@ void KByteSoundReceiver::process_indata( Arts::DataPacket<Arts::mcopbyte> * inpa
 	emit data( (char *)inpacket->contents, inpacket->size );
 	inpacket->processed();
 }
-
-// vim:sw=4:ts=4
-
 #include "kaudiorecordstream.moc"
 #include "kaudiorecordstream_p.moc"

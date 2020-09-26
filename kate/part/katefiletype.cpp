@@ -593,4 +593,3 @@ void KateViewFileTypeAction::setType (int mode)
     doc->updateFileType(mode-1, true);
 }
 //END KateViewFileTypeAction
-// kate: space-indent on; indent-width 2; replace-tabs on;

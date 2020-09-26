@@ -678,5 +678,3 @@ TQDataStream & operator>> ( TQDataStream & s, KACL & a )
     a.setACL( str );
     return s;
 }
-
-// vim:set ts=8 sw=4:

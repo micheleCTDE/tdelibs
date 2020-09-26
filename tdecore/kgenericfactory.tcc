@@ -266,7 +266,3 @@ namespace KDEPrivate
 }
 
 #endif
-
-/*
- * vim: et sw=4
- */

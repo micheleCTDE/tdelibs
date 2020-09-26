@@ -1,4 +1,3 @@
-// -*- c++ -*-
 /* This file is part of the KDE libraries
     Copyright (C) 2002 Jan-Pascal van Best <janpascal@vanbest.org>
 

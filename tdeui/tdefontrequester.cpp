@@ -122,6 +122,3 @@ void TDEFontRequester::setToolTip()
 }
 
 #include "tdefontrequester.moc"
-
-/* vim: et sw=2 ts=2
-*/

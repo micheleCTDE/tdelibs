@@ -78,5 +78,3 @@ namespace KPAC
 }
 
 #endif // KPAC_PROXYSCOUT_H
-
-// vim: ts=4 sw=4 et

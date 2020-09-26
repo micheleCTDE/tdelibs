@@ -51,5 +51,3 @@ namespace KPAC
 }
 
 #endif // KPAC_DISCOVERY_H
-
-// vim: ts=4 sw=4 et

@@ -1,5 +1,3 @@
-//  -*- c-basic-offset:4; indent-tabs-mode:nil -*-
-// vim: set ts=4 sts=4 sw=4 et:
 /* This file is part of the KDE libraries
    Copyright (C) 2001, 2003 Alexander Kellett <lypanov@kde.org>
 

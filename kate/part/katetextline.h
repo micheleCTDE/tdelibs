@@ -452,5 +452,3 @@ class KateTextLine : public TDEShared
 };
 
 #endif
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

@@ -236,7 +236,3 @@ void TDECModuleInfo::setNeedsTest( bool val )
 {
   d->testModule = val;
 }
-
-
-
-// vim: ts=2 sw=2 et

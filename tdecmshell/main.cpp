@@ -345,4 +345,3 @@ extern "C" KDE_EXPORT int kdemain(int _argc, char *_argv[])
 
     return 0;
 }
-// vim: sw=4 et sts=4

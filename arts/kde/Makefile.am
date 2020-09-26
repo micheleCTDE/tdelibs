@@ -36,5 +36,3 @@ kconverttest_SOURCES = kconverttest.cc
 kiotest_LDADD = libartskde.la -lqtmcop -lkmedia2 -lsoundserver_idl
 kiotestslow_LDADD = $(kiotest_LDADD)
 kconverttest_LDADD = $(kiotest_LDADD)
-
-# vim: ts=8 noet

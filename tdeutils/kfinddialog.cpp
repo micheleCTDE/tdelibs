@@ -556,5 +556,4 @@ void KFindDialog::slotOk()
     if ( testWFlags( WShowModal ) )
         accept();
 }
-// kate: space-indent on; indent-width 4; replace-tabs on;
 #include "kfinddialog.moc"

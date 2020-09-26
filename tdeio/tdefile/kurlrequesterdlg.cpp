@@ -131,5 +131,3 @@ KURLRequester * KURLRequesterDlg::urlRequester()
 }
 
 #include "kurlrequesterdlg.moc"
-
-// vim:ts=4:sw=4:tw=78

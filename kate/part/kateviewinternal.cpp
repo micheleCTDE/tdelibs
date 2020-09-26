@@ -3492,5 +3492,3 @@ void KateViewInternal::imEndEvent( TQIMEvent *e )
   m_imPreeditSelStart = 0;
 }
 //END IM INPUT STUFF
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

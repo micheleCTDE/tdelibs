@@ -300,5 +300,3 @@ private:
 };
 
 #endif   // _TDEMDI_CHILDAREA_H_
-
-// kate: indent-mode csands; tab-width 4; auto-insert-doxygen on;

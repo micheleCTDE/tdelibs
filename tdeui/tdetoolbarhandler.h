@@ -64,6 +64,3 @@ private:
 } // namespace KDEPrivate
 
 #endif // TDEBARHANDLER_H
-
-/* vim: et sw=4 ts=4
- */

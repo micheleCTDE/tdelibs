@@ -469,4 +469,3 @@ void KSSLInfoDlg::mailClicked(const TQString &url) {
 }
 
 #include "ksslinfodlg.moc"
-// vim: ts=4 sw=4 et

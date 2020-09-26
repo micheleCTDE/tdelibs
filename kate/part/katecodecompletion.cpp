@@ -562,5 +562,3 @@ void KateArgHint::adjustSize( )
     if( x() + width() > screen.x() + screen.width() )
         move( screen.x() + screen.width() - width(), y() );
 }
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

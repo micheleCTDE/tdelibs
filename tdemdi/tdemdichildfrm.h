@@ -442,5 +442,3 @@ private:
 };
 
 #endif //_TDEMDI_CHILDFRM_H_
-
-// kate: space-indent off; replace-tabs off; tab-width 4; indent-mode csands;

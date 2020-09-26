@@ -1,5 +1,3 @@
-// -*- c++ -*-
-
 #include <tdecmdlineargs.h>
 #include <tdelocale.h>
 #include <kinstance.h>

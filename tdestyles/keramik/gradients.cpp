@@ -175,5 +175,3 @@ void GradientPainter::renderGradient( TQPainter* p, const TQRect& r, TQColor c,
 	
 	entry.m_pixmap = 0;//Don't free too early..
 }
-
-// vim: ts=4 sw=4 noet

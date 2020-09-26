@@ -1,4 +1,4 @@
-/* -*- c++ -*-
+/*
  * Copyright (C)2000 Waldo Bastian <bastian@kde.org>
  *
  * All rights reserved.

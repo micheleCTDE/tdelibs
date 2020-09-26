@@ -1,4 +1,3 @@
-// -*- c-basic-offset: 2 -*-
 /* This file is part of the KDE libraries
     Copyright (C) 1997 Stephan Kulow <coolo@kde.org>
     Copyright (C) 1999-2003 Hans Petter Bieker <bieker@kde.org>

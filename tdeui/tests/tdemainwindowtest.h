@@ -14,5 +14,3 @@ private slots:
 };
 
 #endif // TDEMAINWINDOWTEST_H
-/* vim: et sw=4 ts=4
- */

@@ -1,5 +1,3 @@
-// -*- c++ -*-
-
 /*
  *   Copyright            : (C) 2001-2002 by Richard Moore
  *   Copyright            : (C) 2004-2005 by Sascha Cunz
@@ -361,8 +359,3 @@ private:
 };
 
 #endif // KPASSIVEPOPUP_H
-
-// Local Variables:
-// c-basic-offset: 4
-// End:
-

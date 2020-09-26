@@ -1,4 +1,4 @@
-/* vi: set ts=2 sw=2 tw=78:
+/*
 
  Extracts the dcopclient form a DCOPRef
 

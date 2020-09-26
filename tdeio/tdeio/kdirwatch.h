@@ -295,5 +295,3 @@ class TDEIO_EXPORT KDirWatch : public TQObject
 };
 
 #endif
-
-// vim: sw=3 et

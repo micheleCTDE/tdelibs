@@ -83,6 +83,4 @@ class TDEUTILS_EXPORT ComponentsDialog : public KDialogBase
 };
 
 }
-
-// vim: sw=4 sts=4 et
 #endif // KSETTINGS_COMPONENTSDIALOG_H

@@ -60,5 +60,3 @@ namespace KPAC
 }
 
 #endif // KPAC_DOWNLOADER_H
-
-// vim: ts=4 sw=4 et

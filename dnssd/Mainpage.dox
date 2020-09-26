@@ -37,4 +37,3 @@ Jakub Stachowski
 // DOXYGEN_REFERENCES = tdecore tdeui
 // DOXYGEN_SET_PROJECT_NAME = DNSSD
 // DOXYGEN_SET_EXCLUDE_PATTERNS += */dnssd/avahi* */dnssd/mdnsd*
-// vim:ts=4:sw=4:expandtab:filetype=doxygen

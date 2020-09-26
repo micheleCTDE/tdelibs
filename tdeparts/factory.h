@@ -134,9 +134,4 @@ protected:
 };
 
 }
-
-/*
- * vim: et sw=4
- */
-
 #endif

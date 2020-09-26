@@ -214,7 +214,5 @@ class TDEUTILS_EXPORT TDECModuleLoader
         const char * name = 0, const TQStringList & args = TQStringList() );
 
 };
-
-// vim: ts=2 sw=2 et
 #endif // MODLOADER_H
 

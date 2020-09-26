@@ -280,5 +280,3 @@ KMDI::TabWidgetVisibility TabWidget::tabWidgetVisibility( ) const
 }
 
 }
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

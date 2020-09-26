@@ -770,5 +770,3 @@ void KMdiChildView::raise()
 
 	TQWidget::raise();
 }
-
-// kate: space-indent off; replace-tabs off; indent-mode csands; tab-width 4;

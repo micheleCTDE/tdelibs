@@ -314,6 +314,4 @@ class TDEUTILS_EXPORT KPluginInfo
         class KPluginInfoPrivate;
         KPluginInfoPrivate * d;
 };
-
-// vim: sw=4 sts=4 et tw=80
 #endif // KPLUGININFO_H

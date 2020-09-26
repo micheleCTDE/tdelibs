@@ -86,5 +86,3 @@ void KAudioManagerPlay::stop()
 	d->started = false;
 	d->amanPlay.stop();
 }
-
-// vim: sw=4 ts=4

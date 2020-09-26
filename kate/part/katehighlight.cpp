@@ -3473,5 +3473,3 @@ void KateViewHighlightAction::setHl (int mode)
     doc->setHlMode((uint)mode);
 }
 //END KateViewHighlightAction
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

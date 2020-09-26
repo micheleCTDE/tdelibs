@@ -1607,5 +1607,3 @@ void KateStyleListCaption::paintCell( TQPainter *p, const TQColorGroup& /*cg*/, 
   TQListViewItem::paintCell( p, mcg, col, width, align );
 }
 //END
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

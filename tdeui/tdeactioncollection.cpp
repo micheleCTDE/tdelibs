@@ -796,7 +796,4 @@ void TDEActionPtrShortcutList::virtual_hook( int id, void* data )
 void TDEActionCollection::virtual_hook( int, void* )
 { /*BASE::virtual_hook( id, data );*/ }
 
-/* vim: et sw=2 ts=2
- */
-
 #include "tdeactioncollection.moc"

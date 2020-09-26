@@ -1,4 +1,4 @@
-/* -*- C++ -*-
+/*
    This file implements the application programming interface
    for using kab's addressbook files within other programs.
    Parse it with kdoc to get the API documentation.

@@ -106,6 +106,4 @@ Arts::SoundServerV2 KArtsServer::server(void)
 
 	return d->server;
 }
-
-// vim: sw=4 ts=4 noet
 #include "kartsserver.moc"

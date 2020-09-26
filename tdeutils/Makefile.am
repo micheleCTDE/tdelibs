@@ -27,5 +27,3 @@ METASOURCES = AUTO
 
 DOXYGEN_REFERENCES = tdecore tdeui tdeio
 include ../admin/Doxyfile.am
-
-# vim: et

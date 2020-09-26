@@ -121,5 +121,3 @@ signals:
 
 
 #endif 
-// kate: space-indent off; tab-width 4; replace-tabs off; indent-mode csands;
-

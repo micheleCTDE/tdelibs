@@ -284,5 +284,3 @@ private:
 };
 
 #endif //KCMULTIDIALOG_H
-
-// vim: sw=4 sts=4 et

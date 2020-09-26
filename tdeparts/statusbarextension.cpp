@@ -174,5 +174,3 @@ void StatusBarExtension::removeStatusBarItem( TQWidget * widget )
 }
 
 #include "statusbarextension.moc"
-
-// vim: ts=2 sw=2 et

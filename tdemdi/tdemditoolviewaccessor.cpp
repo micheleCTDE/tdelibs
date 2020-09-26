@@ -265,5 +265,3 @@ void KMdiToolViewAccessor::show()
 #ifndef NO_INCLUDE_MOCFILES
 #include "tdemditoolviewaccessor.moc"
 #endif 
-// kate: space-indent off; tab-width 4; replace-tabs off; indent-mode csands;
-

@@ -1,4 +1,3 @@
-// // interface.h -*- C++ -*-
 // Copyright (C)  2002  Dominique Devriese <devriese@kde.org>
 // Copyright (C)  2005  Peter Rockai <me@mornfall.net>
 

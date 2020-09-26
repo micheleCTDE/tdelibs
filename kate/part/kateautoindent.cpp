@@ -2539,5 +2539,3 @@ void ScriptIndentConfigPage::apply ()
   kdDebug(13030) << "ScriptIndentConfigPagE::apply() was called, save config options now!" << endl;
 }
 //END ScriptIndentConfigPage
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

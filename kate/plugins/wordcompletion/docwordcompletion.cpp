@@ -551,4 +551,3 @@ void DocWordCompletionConfigPage::defaults()
 //END DocWordCompletionConfigPage
 
 #include "docwordcompletion.moc"
-// kate: space-indent on; indent-width 2; replace-tabs on; mixed-indent off;

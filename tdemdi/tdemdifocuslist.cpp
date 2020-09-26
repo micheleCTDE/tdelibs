@@ -66,5 +66,3 @@ void KMdiFocusList::objectHasBeenDestroyed( TQObject * o )
 	TQWidget *w = ( TQWidget* ) o;
 	m_list.remove( w );
 }
-
-// kate: space-indent off; tab-width 4; replace-tabs off; indent-mode csands;

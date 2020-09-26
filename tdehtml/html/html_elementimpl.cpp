@@ -1,4 +1,3 @@
-// -*- c-basic-offset: 4; -*-
 /**
  * This file is part of the DOM implementation for KDE.
  *

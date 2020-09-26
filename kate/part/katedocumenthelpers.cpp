@@ -52,5 +52,3 @@ void KateBrowserExtension::slotSelectionChanged()
   if (m_doc->activeView())
     emit enableAction( "copy", m_doc->activeView()->hasSelection() );
 }
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

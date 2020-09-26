@@ -9,5 +9,3 @@
   - automatically save changes of hidden modules when the dialog is deleted
   - ask as soon as KCMultiDialog can detect that there are unsaved changes to
     hidden KCMs (it might even be possible to show the KCMs for that)
-
-# vim: tw=80

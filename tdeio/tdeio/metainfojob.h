@@ -1,5 +1,3 @@
-// -*- c++ -*-
-// vim: ts=4 sw=4 et
 /*  This file is part of the KDE libraries
     Copyright (C) 2001 Rolf Magnus <ramagnus@kde.org>
     parts of this taken from previewjob.h

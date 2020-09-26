@@ -114,7 +114,4 @@ class TDEUTILS_EXPORT PluginPage : public TDECModule
 };
 
 }
-
-// vim: sw=4 sts=4 et
-
 #endif // KSETTINGS_PLUGINPAGE_H

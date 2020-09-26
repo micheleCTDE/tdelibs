@@ -742,5 +742,3 @@ TQPtrCollection::Item KateSuperRangeList::newItem(TQPtrCollection::Item d)
 
   return TQPtrList<KateSuperRange>::newItem(d);
 }
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

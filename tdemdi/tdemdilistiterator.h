@@ -57,5 +57,3 @@ private:
 };
 
 #endif // _TDEMDILISTITERATOR_H_ 
-// kate: space-indent off; tab-width 4; replace-tabs off; indent-mode csands;
-

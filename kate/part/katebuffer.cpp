@@ -1656,5 +1656,3 @@ void KateBufBlockList::removeInternal (KateBufBlock *buf)
 }
 
 //END KateBufBlockList
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

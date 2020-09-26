@@ -1,5 +1,3 @@
-// -*- C++;indent-tabs-mode: t; tab-width: 4; c-basic-offset: 4; -*-
-
 /**
 * KImageIO Routines to read (and perhaps in the future, write) images
 * in the high dynamic range EXR format.

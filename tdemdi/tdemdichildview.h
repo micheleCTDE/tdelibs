@@ -611,5 +611,3 @@ inline KMdiChildFrm *KMdiChildView::mdiParent() const
 }
 
 #endif //_TDEMDI_CHILD_VIEW_H_
-
-// kate: space-indent off; replace-tabs off; indent-mode csands; tab-width 4;

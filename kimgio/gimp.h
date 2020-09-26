@@ -1,6 +1,6 @@
 #ifndef GIMP_H
 #define GIMP_H
-/* -*- c++ -*-
+/*
  * gimp.h: Header for a Qt 3 plug-in for reading GIMP XCF image files
  * Copyright (C) 2001 lignum Computing, Inc. <allen@lignumcomputing.com>
  * Copyright (C) 2004 Melchior FRANZ <mfranz@kde.org>

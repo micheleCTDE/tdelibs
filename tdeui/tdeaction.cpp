@@ -1288,7 +1288,4 @@ const KGuiItem& TDEAction::guiItem() const
 void TDEAction::virtual_hook( int, void* )
 { /*BASE::virtual_hook( id, data );*/ }
 
-/* vim: et sw=2 ts=2
- */
-
 #include "tdeaction.moc"

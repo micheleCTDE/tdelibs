@@ -1,4 +1,4 @@
-/* -*- C++ -*-
+/*
    This file declares the basic personal information management class
    used in the TDE addressbook.
 

@@ -203,8 +203,5 @@ void KByteSoundProducer::request_outdata( Arts::DataPacket<Arts::mcopbyte> *pack
 		packet->send();
 	}
 }
-
-// vim: sw=4 ts=4 tw=80
-
 #include "kaudioplaystream.moc"
 #include "kaudioplaystream_p.moc"

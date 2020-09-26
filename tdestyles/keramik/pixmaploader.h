@@ -362,6 +362,3 @@ namespace Keramik
 }
 
 #endif
-
-// vim: ts=4 sw=4 noet
-// kate: indent-width 4; replace-tabs off; tab-width 4;

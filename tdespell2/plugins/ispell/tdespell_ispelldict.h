@@ -1,4 +1,4 @@
-/**
+/*
  * tdespell_ispelldict.h
  *
  * Copyright (C)  2003  Zack Rusin <zack@kde.org>

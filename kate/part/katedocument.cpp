@@ -5180,5 +5180,3 @@ bool KateDocument::toggleBlockSelectionMode ()
 //END DEPRECATED
 
 //END DEPRECATED STUFF
-
-// kate: space-indent on; indent-width 2; replace-tabs on;

@@ -85,4 +85,3 @@ void PluginPage::defaults()
 } //namespace
 
 #include "pluginpage.moc"
-// vim: sw=4 sts=4 et

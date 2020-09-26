@@ -47,4 +47,3 @@ k_dcop_signals:
 	virtual void statusChange( int status ) = 0;
 };
 #endif
-// vim: sw=4 ts=4

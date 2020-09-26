@@ -309,7 +309,4 @@ void Plugin::loadPlugins( TQObject *parent, KXMLGUIClient* parentGUIClient, TDEI
         }
     }
 }
-
-// vim:sw=4:et:sts=4
-
 #include "plugin.moc"

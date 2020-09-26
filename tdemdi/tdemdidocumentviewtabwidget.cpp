@@ -143,6 +143,3 @@ KMdi::TabWidgetVisibility KMdiDocumentViewTabWidget::tabWidgetVisibility( )
 #ifndef NO_INCLUDE_MOCFILES
 #include "tdemdidocumentviewtabwidget.moc"
 #endif
-
-// kate: space-indent off; tab-width 4; replace-tabs off; indent-mode csands;
-

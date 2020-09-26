@@ -208,6 +208,4 @@ protected:
 private:
   class ObserverPrivate* d;
 };
-
-// -*- mode: c++; c-basic-offset: 2 -*-
 #endif

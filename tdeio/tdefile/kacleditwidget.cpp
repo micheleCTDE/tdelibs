@@ -1051,4 +1051,3 @@ bool KACLListView::defaultMaskCanBeDeleted() const
 #include "kacleditwidget.moc"
 #include "kacleditwidget_p.moc"
 #endif
-// vim:set ts=8 sw=4:

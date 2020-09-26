@@ -80,5 +80,3 @@ private:
 };
 
 #endif // KAUDIOPLAYSTREAM_P_H
-
-// vim: sw=4 ts=4

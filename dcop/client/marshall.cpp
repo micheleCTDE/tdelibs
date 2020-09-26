@@ -409,6 +409,3 @@ void marshall( TQDataStream &arg, QCStringList args, uint &i, TQString type )
     }
     i++;
 }
-
-// vim: set noet ts=8 sts=4 sw=4:
-

@@ -469,5 +469,3 @@ namespace KPAC
         return retval.toString( exec ).qstring();
     }
 }
-
-// vim: ts=4 sw=4 et

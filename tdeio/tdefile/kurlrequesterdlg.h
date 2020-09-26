@@ -110,5 +110,3 @@ private:
 };
 
 #endif // KURLREQUESTERDIALOG_H
-
-// vim:ts=4:sw=4:tw=78

@@ -1,4 +1,3 @@
-/*  -*- C++ -*- */
 #ifndef QCONFIGDB_H
 #define QCONFIGDB_H
 

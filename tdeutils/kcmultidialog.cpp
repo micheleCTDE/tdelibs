@@ -415,6 +415,3 @@ void KCMultiDialog::dialogClosed()
     for( ModuleList::Iterator it = m_modules.begin(); it != end; ++it )
             ( *it ).kcm->deleteClient();
 }
-
-
-// vim: sw=4 et sts=4
