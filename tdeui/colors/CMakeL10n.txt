@@ -19,5 +19,4 @@ file( WRITE "${CMAKE_CURRENT_SOURCE_DIR}/rgb.txt.tde_l10n" "${_colorsRC}" )
 tde_l10n_create_template(
   CATALOG "tdelibs_colors"
   SOURCES rgb.txt.tde_l10n
-  EXCLUDES _translatorinfo
 )
