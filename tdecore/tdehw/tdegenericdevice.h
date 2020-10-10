@@ -231,7 +231,7 @@ class TDECORE_EXPORT TDEGenericDevice : public TQObject
 		*
 		* This method is non-portable, so be careful!
 		*/
-		void internalSetDeviceNode(TQString sn);
+		void internalSetDeviceNode(TQString dn);
 
 		/**
 		* @param bl true if this device has been blacklisted for update actions

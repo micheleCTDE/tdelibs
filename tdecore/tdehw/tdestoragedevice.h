@@ -194,6 +194,16 @@ class TDECORE_EXPORT TDEStorageDevice : public TDEGenericDevice
 		TQString diskUUID();
 
 		/**
+		* @return a TQString with the device mapped name, if any
+		*/
+		TQString mappedName();
+
+		/**
+		* Find and store the alternative mapped name of a mapped device
+		*/
+		void updateMappedName();
+
+		/**
 		 * @return an OR-ed combination of TDEDiskDeviceType::TDEDiskDeviceType type flags
 		 */
 		TDEDiskDeviceType::TDEDiskDeviceType diskType();
@@ -425,7 +435,7 @@ class TDECORE_EXPORT TDEStorageDevice : public TDEGenericDevice
 		 *
 		 * This method is non-portable, so be careful!
 		 */
-		void internalSetDeviceNode(TQString sn);
+		void internalSetDeviceNode(TQString dn);
 
 		/**
 		 * @param a TQString with the disk or partition label, if any
@@ -492,6 +502,7 @@ class TDECORE_EXPORT TDEStorageDevice : public TDEGenericDevice
 		void internalGetLUKSKeySlotStatus();
 
 	private:
+		TQString m_mappedName;  // Alternative name for a mapped device
 		TDEDiskDeviceType::TDEDiskDeviceType m_diskType;
 		TDEDiskDeviceStatus::TDEDiskDeviceStatus m_diskStatus;
 		TQString m_diskName;

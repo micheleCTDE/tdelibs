@@ -91,8 +91,8 @@ TQString TDEGenericDevice::deviceNode() {
 	return m_deviceNode;
 }
 
-void TDEGenericDevice::internalSetDeviceNode(TQString sn) {
-	m_deviceNode = sn;
+void TDEGenericDevice::internalSetDeviceNode(TQString dn) {
+	m_deviceNode = dn;
 }
 
 TQString TDEGenericDevice::deviceBus() {
