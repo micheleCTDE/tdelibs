@@ -259,6 +259,22 @@ class TDECORE_EXPORT TDEStorageDevice : public TDEGenericDevice
 		TQStringVariantMap unmountDevice();
 
 		/**
+		 * Unlock/decrypt an encrypted storage device
+		 *
+		 * @param a TQString containing the passphrase
+		 *
+		 * @return a TQStringVariantMap object containing information about the operation outcome
+		 */
+		TQStringVariantMap unlockDevice(const TQString &passphrase);
+
+		/**
+		 * Lock/encrypt an encrypted storage device
+		 *
+		 * @return a TQStringVariantMap object containing information about the operation outcome
+		 */
+		TQStringVariantMap lockDevice();
+
+		/**
 		 * @return a TQString with the mount path, if mounted
 		 */
 		TQString mountPath();
