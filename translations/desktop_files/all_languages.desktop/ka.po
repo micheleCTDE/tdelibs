@@ -178,12 +178,12 @@ msgstr "ინგლისური"
 
 #. Name
 #: all_languages.desktop:66
-msgid "British English"
+msgid "English (British)"
 msgstr "ინგლისური (დიდი ბრიტანეთი)"
 
 #. Name
 #: all_languages.desktop:68
-msgid "American English"
+msgid "English (American)"
 msgstr "ინგლისური (აშშ)"
 
 #. Name
@@ -208,7 +208,7 @@ msgstr "ბასკური"
 
 #. Name
 #: all_languages.desktop:78
-msgid "Farsi (Persian)"
+msgid "Persian"
 msgstr "სპარსული (ფარსი)"
 
 #. Name
@@ -238,7 +238,7 @@ msgstr "ფრიზიული"
 
 #. Name
 #: all_languages.desktop:90
-msgid "Irish Gaelic"
+msgid "Irish"
 msgstr "ირლანდიური (გალური)"
 
 #. Name
@@ -593,7 +593,7 @@ msgstr "ოსური"
 
 #. Name
 #: all_languages.desktop:232
-msgid "Panjabi"
+msgid "Punjabi"
 msgstr "პენჯაბი"
 
 #. Name
@@ -618,7 +618,7 @@ msgstr "პორტუგალური"
 
 #. Name
 #: all_languages.desktop:242
-msgid "Brazilian Portuguese"
+msgid "Portuguese (Brazil)"
 msgstr "ბრაზილიური (პორტუგალური)"
 
 #. Name
@@ -888,7 +888,7 @@ msgstr "ჩინური"
 
 #. Name
 #: all_languages.desktop:350
-msgid "Chinese Simplified"
+msgid "Chinese (Simplified)"
 msgstr "ჩინური გამარტივებული"
 
 #. Name
@@ -898,7 +898,7 @@ msgstr "ჩინური (ჰონგ კონგი)"
 
 #. Name
 #: all_languages.desktop:354
-msgid "Chinese Traditional"
+msgid "Chinese (Traditional)"
 msgstr "ჩინური ტრადიციული"
 
 #. Name

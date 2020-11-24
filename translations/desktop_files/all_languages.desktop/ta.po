@@ -178,12 +178,12 @@ msgstr "ஆங்கிலம்"
 
 #. Name
 #: all_languages.desktop:66
-msgid "British English"
+msgid "English (British)"
 msgstr "பிரிட்டிஷ் ஆங்கிலம்"
 
 #. Name
 #: all_languages.desktop:68
-msgid "American English"
+msgid "English (American)"
 msgstr "அமெரிக்கன் ஆங்கிலம்"
 
 #. Name
@@ -208,7 +208,7 @@ msgstr "பாஸ்க்"
 
 #. Name
 #: all_languages.desktop:78
-msgid "Farsi (Persian)"
+msgid "Persian"
 msgstr "பார்சி (பெர்சியன்)"
 
 #. Name
@@ -238,7 +238,7 @@ msgstr "ஃபரீசியன்"
 
 #. Name
 #: all_languages.desktop:90
-msgid "Irish Gaelic"
+msgid "Irish"
 msgstr "ஐரிஷ் காலிக்"
 
 #. Name
@@ -593,7 +593,7 @@ msgstr "ஒசெட்டியன்"
 
 #. Name
 #: all_languages.desktop:232
-msgid "Panjabi"
+msgid "Punjabi"
 msgstr "பஞ்சாபி"
 
 #. Name
@@ -618,7 +618,7 @@ msgstr "போர்த்துக்கீசிய"
 
 #. Name
 #: all_languages.desktop:242
-msgid "Brazilian Portuguese"
+msgid "Portuguese (Brazil)"
 msgstr "பிரேஸிலிய போர்த்துக்கீசிய"
 
 #. Name
@@ -890,7 +890,7 @@ msgstr "சீனம்"
 
 #. Name
 #: all_languages.desktop:350
-msgid "Chinese Simplified"
+msgid "Chinese (Simplified)"
 msgstr "சீனம் சுலபமாக்கப்பட்டது"
 
 #. Name
@@ -900,7 +900,7 @@ msgstr ""
 
 #. Name
 #: all_languages.desktop:354
-msgid "Chinese Traditional"
+msgid "Chinese (Traditional)"
 msgstr "சீனம் பழமையானது"
 
 #. Name

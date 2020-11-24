@@ -179,13 +179,13 @@ msgstr "अंग्रेज़ी"
 #. Name
 #: all_languages.desktop:66
 #, fuzzy
-msgid "British English"
+msgid "English (British)"
 msgstr "अंग्रेज़ी"
 
 #. Name
 #: all_languages.desktop:68
 #, fuzzy
-msgid "American English"
+msgid "English (American)"
 msgstr "अंग्रेज़ी"
 
 #. Name
@@ -210,7 +210,7 @@ msgstr "बाश्क"
 
 #. Name
 #: all_languages.desktop:78
-msgid "Farsi (Persian)"
+msgid "Persian"
 msgstr "फ़ारसी (पर्सियन)"
 
 #. Name
@@ -241,7 +241,7 @@ msgstr "फ्रिसियन"
 #. Name
 #: all_languages.desktop:90
 #, fuzzy
-msgid "Irish Gaelic"
+msgid "Irish"
 msgstr "गैलिक"
 
 #. Name
@@ -596,7 +596,7 @@ msgstr "ओसेटियन"
 
 #. Name
 #: all_languages.desktop:232
-msgid "Panjabi"
+msgid "Punjabi"
 msgstr "पंजाबी"
 
 #. Name
@@ -621,7 +621,7 @@ msgstr "पोर्तुगीस"
 
 #. Name
 #: all_languages.desktop:242
-msgid "Brazilian Portuguese"
+msgid "Portuguese (Brazil)"
 msgstr "ब्राजिलियन पुर्तगाली"
 
 #. Name
@@ -893,7 +893,7 @@ msgstr "चाइनीस"
 
 #. Name
 #: all_languages.desktop:350
-msgid "Chinese Simplified"
+msgid "Chinese (Simplified)"
 msgstr ""
 
 #. Name
@@ -903,7 +903,7 @@ msgstr ""
 
 #. Name
 #: all_languages.desktop:354
-msgid "Chinese Traditional"
+msgid "Chinese (Traditional)"
 msgstr ""
 
 #. Name

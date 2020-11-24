@@ -179,12 +179,12 @@ msgstr "Engleză"
 
 #. Name
 #: all_languages.desktop:66
-msgid "British English"
+msgid "English (British)"
 msgstr "Engleză britanică"
 
 #. Name
 #: all_languages.desktop:68
-msgid "American English"
+msgid "English (American)"
 msgstr "Engleză americană"
 
 #. Name
@@ -209,7 +209,7 @@ msgstr "Bască"
 
 #. Name
 #: all_languages.desktop:78
-msgid "Farsi (Persian)"
+msgid "Persian"
 msgstr "Farsi (Persană)"
 
 #. Name
@@ -239,7 +239,7 @@ msgstr "Frisiană"
 
 #. Name
 #: all_languages.desktop:90
-msgid "Irish Gaelic"
+msgid "Irish"
 msgstr "Galeză irlandeză"
 
 #. Name
@@ -594,7 +594,7 @@ msgstr "Osetiană"
 
 #. Name
 #: all_languages.desktop:232
-msgid "Panjabi"
+msgid "Punjabi"
 msgstr "Panjabă"
 
 #. Name
@@ -619,7 +619,7 @@ msgstr "Portugheză"
 
 #. Name
 #: all_languages.desktop:242
-msgid "Brazilian Portuguese"
+msgid "Portuguese (Brazil)"
 msgstr "Portugheză braziliană"
 
 #. Name
@@ -889,7 +889,7 @@ msgstr "Chineză"
 
 #. Name
 #: all_languages.desktop:350
-msgid "Chinese Simplified"
+msgid "Chinese (Simplified)"
 msgstr "Chineză simplificată"
 
 #. Name
@@ -899,7 +899,7 @@ msgstr "Chineză (Hong Kong)"
 
 #. Name
 #: all_languages.desktop:354
-msgid "Chinese Traditional"
+msgid "Chinese (Traditional)"
 msgstr "Chineză tradiţională"
 
 #. Name

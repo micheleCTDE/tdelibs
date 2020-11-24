@@ -178,12 +178,12 @@ msgstr "Inglizcha"
 
 #. Name
 #: all_languages.desktop:66
-msgid "British English"
+msgid "English (British)"
 msgstr "Inglizcha (Angliya)"
 
 #. Name
 #: all_languages.desktop:68
-msgid "American English"
+msgid "English (American)"
 msgstr "Inglizcha (AQSH)"
 
 #. Name
@@ -208,7 +208,7 @@ msgstr "Baskcha"
 
 #. Name
 #: all_languages.desktop:78
-msgid "Farsi (Persian)"
+msgid "Persian"
 msgstr "Forscha (Perscha)"
 
 #. Name
@@ -239,7 +239,7 @@ msgstr "Frizcha"
 #. Name
 #: all_languages.desktop:90
 #, fuzzy
-msgid "Irish Gaelic"
+msgid "Irish"
 msgstr "Galikcha"
 
 #. Name
@@ -597,7 +597,7 @@ msgstr "Ossetincha"
 
 #. Name
 #: all_languages.desktop:232
-msgid "Panjabi"
+msgid "Punjabi"
 msgstr "Panjabcha"
 
 #. Name
@@ -622,7 +622,7 @@ msgstr "Portugalcha"
 
 #. Name
 #: all_languages.desktop:242
-msgid "Brazilian Portuguese"
+msgid "Portuguese (Brazil)"
 msgstr "Portugalcha (Braziliya)"
 
 #. Name
@@ -894,7 +894,7 @@ msgstr "Xitoycha"
 
 #. Name
 #: all_languages.desktop:350
-msgid "Chinese Simplified"
+msgid "Chinese (Simplified)"
 msgstr "Soddalashtirilgan Xitoycha"
 
 #. Name
@@ -904,7 +904,7 @@ msgstr "Xitoycha (Gongkong)"
 
 #. Name
 #: all_languages.desktop:354
-msgid "Chinese Traditional"
+msgid "Chinese (Traditional)"
 msgstr "Anʼanaviy Xitoycha"
 
 #. Name

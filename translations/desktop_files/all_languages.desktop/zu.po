@@ -179,13 +179,13 @@ msgstr "Isi-Ngisi"
 #. Name
 #: all_languages.desktop:66
 #, fuzzy
-msgid "British English"
+msgid "English (British)"
 msgstr "Isi-Ngisi"
 
 #. Name
 #: all_languages.desktop:68
 #, fuzzy
-msgid "American English"
+msgid "English (American)"
 msgstr "Isi-Ngisi"
 
 #. Name
@@ -211,7 +211,7 @@ msgstr "Isi-Basque"
 #. Name
 #: all_languages.desktop:78
 #, fuzzy
-msgid "Farsi (Persian)"
+msgid "Persian"
 msgstr "Isi-Frisiyani"
 
 #. Name
@@ -242,7 +242,7 @@ msgstr "Isi-Frisiyani"
 #. Name
 #: all_languages.desktop:90
 #, fuzzy
-msgid "Irish Gaelic"
+msgid "Irish"
 msgstr "Isi-Gayelikhi"
 
 #. Name
@@ -599,7 +599,7 @@ msgstr "Isi-Ossethiyani"
 
 #. Name
 #: all_languages.desktop:232
-msgid "Panjabi"
+msgid "Punjabi"
 msgstr "Isi-Phanjabi"
 
 #. Name
@@ -625,7 +625,7 @@ msgstr "Isi-Phuthukesi"
 #. Name
 #: all_languages.desktop:242
 #, fuzzy
-msgid "Brazilian Portuguese"
+msgid "Portuguese (Brazil)"
 msgstr "Isi-Phuthukesi"
 
 #. Name
@@ -897,7 +897,7 @@ msgstr "Isi-Shayina"
 
 #. Name
 #: all_languages.desktop:350
-msgid "Chinese Simplified"
+msgid "Chinese (Simplified)"
 msgstr ""
 
 #. Name
@@ -907,7 +907,7 @@ msgstr ""
 
 #. Name
 #: all_languages.desktop:354
-msgid "Chinese Traditional"
+msgid "Chinese (Traditional)"
 msgstr ""
 
 #. Name

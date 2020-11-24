@@ -63,9 +63,9 @@ Name=Greek
 [en]
 Name=English
 [en_GB]
-Name=British English
+Name=English (British)
 [en_US]
-Name=American English
+Name=English (American)
 [eo]
 Name=Esperanto
 [es]
@@ -75,7 +75,7 @@ Name=Estonian
 [eu]
 Name=Basque
 [fa]
-Name=Farsi (Persian)
+Name=Persian
 [fi]
 Name=Finnish
 [fj]
@@ -87,7 +87,7 @@ Name=French
 [fy]
 Name=Frisian
 [ga]
-Name=Irish Gaelic
+Name=Irish
 [gd]
 Name=Gaelic
 [gl]
@@ -229,7 +229,7 @@ Name=Oriya
 [os]
 Name=Ossetian
 [pa]
-Name=Panjabi
+Name=Punjabi
 [pi]
 Name=Pali
 [pl]
@@ -239,7 +239,7 @@ Name=Pushto
 [pt]
 Name=Portuguese
 [pt_BR]
-Name=Brazilian Portuguese
+Name=Portuguese (Brazil)
 [qu]
 Name=Quechua
 [rn]
@@ -347,10 +347,10 @@ Name=Zhuang
 [zh]
 Name=Chinese
 [zh_CN]
-Name=Chinese Simplified
+Name=Chinese (Simplified)
 [zh_HK]
 Name=Chinese (Hong Kong)
 [zh_TW]
-Name=Chinese Traditional
+Name=Chinese (Traditional)
 [zu]
 Name=Zulu

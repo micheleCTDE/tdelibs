@@ -179,12 +179,12 @@ msgstr "Saozneg"
 
 #. Name
 #: all_languages.desktop:66
-msgid "British English"
+msgid "English (British)"
 msgstr "Saozneg eus Bro Saoz"
 
 #. Name
 #: all_languages.desktop:68
-msgid "American English"
+msgid "English (American)"
 msgstr "Saozneg eus SUA"
 
 #. Name
@@ -209,7 +209,7 @@ msgstr "Euskareg"
 
 #. Name
 #: all_languages.desktop:78
-msgid "Farsi (Persian)"
+msgid "Persian"
 msgstr "Farsieg (Persieg)"
 
 #. Name
@@ -239,7 +239,7 @@ msgstr "Frisianeg"
 
 #. Name
 #: all_languages.desktop:90
-msgid "Irish Gaelic"
+msgid "Irish"
 msgstr "Iwerzhoneg eus Bro Iwerzhon"
 
 #. Name
@@ -597,7 +597,7 @@ msgstr "Ossetieg"
 
 #. Name
 #: all_languages.desktop:232
-msgid "Panjabi"
+msgid "Punjabi"
 msgstr "Pendjabieg"
 
 #. Name
@@ -622,7 +622,7 @@ msgstr "Portugaleg"
 
 #. Name
 #: all_languages.desktop:242
-msgid "Brazilian Portuguese"
+msgid "Portuguese (Brazil)"
 msgstr "Portugaleg Brazil"
 
 #. Name
@@ -893,7 +893,7 @@ msgstr "Sinaeg"
 
 #. Name
 #: all_languages.desktop:350
-msgid "Chinese Simplified"
+msgid "Chinese (Simplified)"
 msgstr "Sineg eeun"
 
 #. Name
@@ -903,7 +903,7 @@ msgstr "Sinaeg (Hong Kong)"
 
 #. Name
 #: all_languages.desktop:354
-msgid "Chinese Traditional"
+msgid "Chinese (Traditional)"
 msgstr "Sinaeg da gustum"
 
 #. Name
