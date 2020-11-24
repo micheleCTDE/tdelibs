@@ -178,12 +178,12 @@ msgstr "Инглизча"
 
 #. Name
 #: all_languages.desktop:66
-msgid "British English"
+msgid "English (British)"
 msgstr "Инглизча (Англия)"
 
 #. Name
 #: all_languages.desktop:68
-msgid "American English"
+msgid "English (American)"
 msgstr "Инглизча (АҚШ)"
 
 #. Name
@@ -208,7 +208,7 @@ msgstr "Баскча"
 
 #. Name
 #: all_languages.desktop:78
-msgid "Farsi (Persian)"
+msgid "Persian"
 msgstr "Форсча (Персча)"
 
 #. Name
@@ -239,7 +239,7 @@ msgstr "Фризча"
 #. Name
 #: all_languages.desktop:90
 #, fuzzy
-msgid "Irish Gaelic"
+msgid "Irish"
 msgstr "Галикча"
 
 #. Name
@@ -594,7 +594,7 @@ msgstr "Оссетинча"
 
 #. Name
 #: all_languages.desktop:232
-msgid "Panjabi"
+msgid "Punjabi"
 msgstr "Панжабча"
 
 #. Name
@@ -619,7 +619,7 @@ msgstr "Португалча"
 
 #. Name
 #: all_languages.desktop:242
-msgid "Brazilian Portuguese"
+msgid "Portuguese (Brazil)"
 msgstr "Португалча (Бразилия)"
 
 #. Name
@@ -890,7 +890,7 @@ msgstr "Хитойча"
 
 #. Name
 #: all_languages.desktop:350
-msgid "Chinese Simplified"
+msgid "Chinese (Simplified)"
 msgstr "Соддалаштирилган Хитойча"
 
 #. Name
@@ -900,7 +900,7 @@ msgstr "Хитойча (Гонгконг)"
 
 #. Name
 #: all_languages.desktop:354
-msgid "Chinese Traditional"
+msgid "Chinese (Traditional)"
 msgstr "Анъанавий Хитойча"
 
 #. Name

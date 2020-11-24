@@ -178,12 +178,12 @@ msgstr "Enska"
 
 #. Name
 #: all_languages.desktop:66
-msgid "British English"
+msgid "English (British)"
 msgstr "Bresk enska"
 
 #. Name
 #: all_languages.desktop:68
-msgid "American English"
+msgid "English (American)"
 msgstr "Bandarísk enska"
 
 #. Name
@@ -208,7 +208,7 @@ msgstr "Baskamál"
 
 #. Name
 #: all_languages.desktop:78
-msgid "Farsi (Persian)"
+msgid "Persian"
 msgstr "Farsi (Persneska)"
 
 #. Name
@@ -238,7 +238,7 @@ msgstr "Frísneska"
 
 #. Name
 #: all_languages.desktop:90
-msgid "Irish Gaelic"
+msgid "Irish"
 msgstr "Írsk gelíska"
 
 #. Name
@@ -596,7 +596,7 @@ msgstr ""
 
 #. Name
 #: all_languages.desktop:232
-msgid "Panjabi"
+msgid "Punjabi"
 msgstr ""
 
 #. Name
@@ -621,7 +621,7 @@ msgstr "Portúgalska"
 
 #. Name
 #: all_languages.desktop:242
-msgid "Brazilian Portuguese"
+msgid "Portuguese (Brazil)"
 msgstr "Brasílísk Portúgalska"
 
 #. Name
@@ -892,7 +892,7 @@ msgstr "Kínverska"
 
 #. Name
 #: all_languages.desktop:350
-msgid "Chinese Simplified"
+msgid "Chinese (Simplified)"
 msgstr "Einfölduð kínverska"
 
 #. Name
@@ -902,7 +902,7 @@ msgstr "Kínverska (Hong Kong)"
 
 #. Name
 #: all_languages.desktop:354
-msgid "Chinese Traditional"
+msgid "Chinese (Traditional)"
 msgstr "Hefðbundin kínverska"
 
 #. Name

@@ -178,12 +178,12 @@ msgstr "អង់គ្លេស"
 
 #. Name
 #: all_languages.desktop:66
-msgid "British English"
+msgid "English (British)"
 msgstr "អង់គ្លេស (អង់គ្លេស)"
 
 #. Name
 #: all_languages.desktop:68
-msgid "American English"
+msgid "English (American)"
 msgstr "អង់គ្លេស អាមេរិក"
 
 #. Name
@@ -208,7 +208,7 @@ msgstr "បាស្កេ"
 
 #. Name
 #: all_languages.desktop:78
-msgid "Farsi (Persian)"
+msgid "Persian"
 msgstr "ហ្វាស៊ី (ពឺស៊ាន)"
 
 #. Name
@@ -238,7 +238,7 @@ msgstr "ហ្វ្រីស៊ាន"
 
 #. Name
 #: all_languages.desktop:90
-msgid "Irish Gaelic"
+msgid "Irish"
 msgstr "អៀរឡង់ ហ្កែលិគ"
 
 #. Name
@@ -593,7 +593,7 @@ msgstr "អូសសិត្យុង"
 
 #. Name
 #: all_languages.desktop:232
-msgid "Panjabi"
+msgid "Punjabi"
 msgstr "ពូនយ៉ាប៊ី"
 
 #. Name
@@ -618,7 +618,7 @@ msgstr "ព័រទុយហ្គាល់"
 
 #. Name
 #: all_languages.desktop:242
-msgid "Brazilian Portuguese"
+msgid "Portuguese (Brazil)"
 msgstr "ប្រេស៊ីល ព័រទុយហ្គាល់"
 
 #. Name
@@ -888,7 +888,7 @@ msgstr "ចិន"
 
 #. Name
 #: all_languages.desktop:350
-msgid "Chinese Simplified"
+msgid "Chinese (Simplified)"
 msgstr "ចិនសាមញ្ញ"
 
 #. Name
@@ -898,7 +898,7 @@ msgstr "ចិន (ហុងកុង)"
 
 #. Name
 #: all_languages.desktop:354
-msgid "Chinese Traditional"
+msgid "Chinese (Traditional)"
 msgstr "ចិន​បុរាណ"
 
 #. Name

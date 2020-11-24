@@ -178,13 +178,13 @@ msgstr "Saesneg"
 
 #. Name
 #: all_languages.desktop:66
-msgid "British English"
+msgid "English (British)"
 msgstr "Saesneg Prydain"
 
 #. Name
 #: all_languages.desktop:68
 #, fuzzy
-msgid "American English"
+msgid "English (American)"
 msgstr "Saesneg Prydain"
 
 #. Name
@@ -209,7 +209,7 @@ msgstr "Basgeg"
 
 #. Name
 #: all_languages.desktop:78
-msgid "Farsi (Persian)"
+msgid "Persian"
 msgstr "Farsi (Perseg)"
 
 #. Name
@@ -240,7 +240,7 @@ msgstr "Frisieg"
 #. Name
 #: all_languages.desktop:90
 #, fuzzy
-msgid "Irish Gaelic"
+msgid "Irish"
 msgstr "Gaeleg"
 
 #. Name
@@ -595,7 +595,7 @@ msgstr "Oseteg"
 
 #. Name
 #: all_languages.desktop:232
-msgid "Panjabi"
+msgid "Punjabi"
 msgstr ""
 
 #. Name
@@ -620,7 +620,7 @@ msgstr "Portiwgaleg"
 
 #. Name
 #: all_languages.desktop:242
-msgid "Brazilian Portuguese"
+msgid "Portuguese (Brazil)"
 msgstr "Portiwgaleg Brasil"
 
 #. Name
@@ -891,7 +891,7 @@ msgstr "Tseineeg"
 
 #. Name
 #: all_languages.desktop:350
-msgid "Chinese Simplified"
+msgid "Chinese (Simplified)"
 msgstr "Tseineeg Syml"
 
 #. Name
@@ -901,7 +901,7 @@ msgstr ""
 
 #. Name
 #: all_languages.desktop:354
-msgid "Chinese Traditional"
+msgid "Chinese (Traditional)"
 msgstr "Tsieineeg Traddodiadol"
 
 #. Name

@@ -179,12 +179,12 @@ msgstr "Angļu"
 
 #. Name
 #: all_languages.desktop:66
-msgid "British English"
+msgid "English (British)"
 msgstr "Britu angļu"
 
 #. Name
 #: all_languages.desktop:68
-msgid "American English"
+msgid "English (American)"
 msgstr "Amerikāņu angļu"
 
 #. Name
@@ -209,7 +209,7 @@ msgstr "Basku"
 
 #. Name
 #: all_languages.desktop:78
-msgid "Farsi (Persian)"
+msgid "Persian"
 msgstr "Persiešu (Farsi)"
 
 #. Name
@@ -239,7 +239,7 @@ msgstr "Frīziešu"
 
 #. Name
 #: all_languages.desktop:90
-msgid "Irish Gaelic"
+msgid "Irish"
 msgstr ""
 
 #. Name
@@ -599,7 +599,7 @@ msgstr "Osetīņu"
 
 #. Name
 #: all_languages.desktop:232
-msgid "Panjabi"
+msgid "Punjabi"
 msgstr "Pandžabu"
 
 #. Name
@@ -624,7 +624,7 @@ msgstr "Portugāļu"
 
 #. Name
 #: all_languages.desktop:242
-msgid "Brazilian Portuguese"
+msgid "Portuguese (Brazil)"
 msgstr "Brazīlijas portugāļu"
 
 #. Name
@@ -898,7 +898,7 @@ msgstr "Ķīniešu"
 
 #. Name
 #: all_languages.desktop:350
-msgid "Chinese Simplified"
+msgid "Chinese (Simplified)"
 msgstr "Ķīniešu vienkāršotā"
 
 #. Name
@@ -908,7 +908,7 @@ msgstr "Ķīniešu (Honkongas)"
 
 #. Name
 #: all_languages.desktop:354
-msgid "Chinese Traditional"
+msgid "Chinese (Traditional)"
 msgstr "Ķīniešu tradicionālā"
 
 #. Name

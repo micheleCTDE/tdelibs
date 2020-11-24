@@ -178,12 +178,12 @@ msgstr "Ingelesa"
 
 #. Name
 #: all_languages.desktop:66
-msgid "British English"
+msgid "English (British)"
 msgstr "Ingelesa (britainiarra)"
 
 #. Name
 #: all_languages.desktop:68
-msgid "American English"
+msgid "English (American)"
 msgstr "Ingelesa (amerikarra)"
 
 #. Name
@@ -208,7 +208,7 @@ msgstr "Euskara"
 
 #. Name
 #: all_languages.desktop:78
-msgid "Farsi (Persian)"
+msgid "Persian"
 msgstr "Farsiera (Persiera)"
 
 #. Name
@@ -238,7 +238,7 @@ msgstr "Frisiera"
 
 #. Name
 #: all_languages.desktop:90
-msgid "Irish Gaelic"
+msgid "Irish"
 msgstr "Irlandar gaelikoa"
 
 #. Name
@@ -596,7 +596,7 @@ msgstr "Osetiera"
 
 #. Name
 #: all_languages.desktop:232
-msgid "Panjabi"
+msgid "Punjabi"
 msgstr "Punjabera"
 
 #. Name
@@ -621,7 +621,7 @@ msgstr "Portugesa"
 
 #. Name
 #: all_languages.desktop:242
-msgid "Brazilian Portuguese"
+msgid "Portuguese (Brazil)"
 msgstr "Portugesa (Brasilgoa)"
 
 #. Name
@@ -891,7 +891,7 @@ msgstr "Txinera"
 
 #. Name
 #: all_languages.desktop:350
-msgid "Chinese Simplified"
+msgid "Chinese (Simplified)"
 msgstr "Txinatar soildua"
 
 #. Name
@@ -901,7 +901,7 @@ msgstr "Txinera (Hong Kong)"
 
 #. Name
 #: all_languages.desktop:354
-msgid "Chinese Traditional"
+msgid "Chinese (Traditional)"
 msgstr "Txinatar tradizionala"
 
 #. Name

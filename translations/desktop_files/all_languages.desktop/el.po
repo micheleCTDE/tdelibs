@@ -178,12 +178,12 @@ msgstr "Αγγλικά"
 
 #. Name
 #: all_languages.desktop:66
-msgid "British English"
+msgid "English (British)"
 msgstr "Αγγλικά (Μ. Βρετανίας)"
 
 #. Name
 #: all_languages.desktop:68
-msgid "American English"
+msgid "English (American)"
 msgstr "Αγγλικά (Αμερικής)"
 
 #. Name
@@ -208,7 +208,7 @@ msgstr "Βασκικά"
 
 #. Name
 #: all_languages.desktop:78
-msgid "Farsi (Persian)"
+msgid "Persian"
 msgstr "Farsi (Περσικά)"
 
 #. Name
@@ -239,7 +239,7 @@ msgstr "Farsi (Περσικά)"
 
 #. Name
 #: all_languages.desktop:90
-msgid "Irish Gaelic"
+msgid "Irish"
 msgstr ""
 
 #. Name
@@ -598,7 +598,7 @@ msgstr ""
 
 #. Name
 #: all_languages.desktop:232
-msgid "Panjabi"
+msgid "Punjabi"
 msgstr ""
 
 #. Name
@@ -623,7 +623,7 @@ msgstr "Πορτογαλικά"
 
 #. Name
 #: all_languages.desktop:242
-msgid "Brazilian Portuguese"
+msgid "Portuguese (Brazil)"
 msgstr "Πορτογαλικά Βραζιλίας"
 
 #. Name
@@ -895,7 +895,7 @@ msgstr "Κινέζικα"
 
 #. Name
 #: all_languages.desktop:350
-msgid "Chinese Simplified"
+msgid "Chinese (Simplified)"
 msgstr "Κινέζικα απλά"
 
 #. Name
@@ -905,7 +905,7 @@ msgstr "Κινέζικα (Χονγκ Κονγκ)"
 
 #. Name
 #: all_languages.desktop:354
-msgid "Chinese Traditional"
+msgid "Chinese (Traditional)"
 msgstr "Κινέζικα παραδοσιακά"
 
 #. Name

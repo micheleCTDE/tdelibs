@@ -179,13 +179,13 @@ msgstr "Sekgowa"
 #. Name
 #: all_languages.desktop:66
 #, fuzzy
-msgid "British English"
+msgid "English (British)"
 msgstr "Sekgowa"
 
 #. Name
 #: all_languages.desktop:68
 #, fuzzy
-msgid "American English"
+msgid "English (American)"
 msgstr "Sekgowa"
 
 #. Name
@@ -211,7 +211,7 @@ msgstr "Se-Basque"
 #. Name
 #: all_languages.desktop:78
 #, fuzzy
-msgid "Farsi (Persian)"
+msgid "Persian"
 msgstr "Se-Frisian"
 
 #. Name
@@ -242,7 +242,7 @@ msgstr "Se-Frisian"
 #. Name
 #: all_languages.desktop:90
 #, fuzzy
-msgid "Irish Gaelic"
+msgid "Irish"
 msgstr "Se-Gaelic"
 
 #. Name
@@ -599,8 +599,8 @@ msgstr "Se-Ossetian"
 
 #. Name
 #: all_languages.desktop:232
-msgid "Panjabi"
-msgstr "Se-Panjabi"
+msgid "Punjabi"
+msgstr "Se-Punjabi"
 
 #. Name
 #: all_languages.desktop:234
@@ -625,7 +625,7 @@ msgstr "Sepotokisi"
 #. Name
 #: all_languages.desktop:242
 #, fuzzy
-msgid "Brazilian Portuguese"
+msgid "Portuguese (Brazil)"
 msgstr "Sepotokisi"
 
 #. Name
@@ -898,7 +898,7 @@ msgstr "Se-China"
 
 #. Name
 #: all_languages.desktop:350
-msgid "Chinese Simplified"
+msgid "Chinese (Simplified)"
 msgstr ""
 
 #. Name
@@ -908,7 +908,7 @@ msgstr ""
 
 #. Name
 #: all_languages.desktop:354
-msgid "Chinese Traditional"
+msgid "Chinese (Traditional)"
 msgstr ""
 
 #. Name

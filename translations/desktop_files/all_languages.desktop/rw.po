@@ -178,12 +178,12 @@ msgstr "Icyongereza"
 
 #. Name
 #: all_languages.desktop:66
-msgid "British English"
+msgid "English (British)"
 msgstr "Icyongereza, Nyongereza"
 
 #. Name
 #: all_languages.desktop:68
-msgid "American English"
+msgid "English (American)"
 msgstr "Icyongereza cy'Amerika"
 
 #. Name
@@ -208,7 +208,7 @@ msgstr "Ikibasike"
 
 #. Name
 #: all_languages.desktop:78
-msgid "Farsi (Persian)"
+msgid "Persian"
 msgstr "Igifarisi"
 
 #. Name
@@ -238,7 +238,7 @@ msgstr "Igifuriziyani"
 
 #. Name
 #: all_languages.desktop:90
-msgid "Irish Gaelic"
+msgid "Irish"
 msgstr "Ikinyirilande Gayerike"
 
 #. Name
@@ -593,7 +593,7 @@ msgstr "Icyosetiyani"
 
 #. Name
 #: all_languages.desktop:232
-msgid "Panjabi"
+msgid "Punjabi"
 msgstr "Igipanjabi"
 
 #. Name
@@ -618,7 +618,7 @@ msgstr "Igiporutigali"
 
 #. Name
 #: all_languages.desktop:242
-msgid "Brazilian Portuguese"
+msgid "Portuguese (Brazil)"
 msgstr "Igiporutigali cya Burezile"
 
 #. Name
@@ -891,7 +891,7 @@ msgstr "Igishinwa"
 
 #. Name
 #: all_languages.desktop:350
-msgid "Chinese Simplified"
+msgid "Chinese (Simplified)"
 msgstr "Igishinwa Cyoroheje"
 
 #. Name
@@ -901,7 +901,7 @@ msgstr ""
 
 #. Name
 #: all_languages.desktop:354
-msgid "Chinese Traditional"
+msgid "Chinese (Traditional)"
 msgstr "Igishinwa Karande"
 
 #. Name

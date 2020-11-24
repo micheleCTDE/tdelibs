@@ -178,12 +178,12 @@ msgstr "Anh"
 
 #. Name
 #: all_languages.desktop:66
-msgid "British English"
+msgid "English (British)"
 msgstr "Anh (quốc Anh)"
 
 #. Name
 #: all_languages.desktop:68
-msgid "American English"
+msgid "English (American)"
 msgstr "Anh (Mỹ)"
 
 #. Name
@@ -208,7 +208,7 @@ msgstr "Ba-x-quợ"
 
 #. Name
 #: all_languages.desktop:78
-msgid "Farsi (Persian)"
+msgid "Persian"
 msgstr "Pha-xi"
 
 #. Name
@@ -238,7 +238,7 @@ msgstr "Ph-ri-xi"
 
 #. Name
 #: all_languages.desktop:90
-msgid "Irish Gaelic"
+msgid "Irish"
 msgstr "Xen-tợ Ái-nhĩ-lan"
 
 #. Name
@@ -593,7 +593,7 @@ msgstr "Óc-xe-ti-an"
 
 #. Name
 #: all_languages.desktop:232
-msgid "Panjabi"
+msgid "Punjabi"
 msgstr "Pan-gia-bi"
 
 #. Name
@@ -618,7 +618,7 @@ msgstr "Bồ-đào-nha"
 
 #. Name
 #: all_languages.desktop:242
-msgid "Brazilian Portuguese"
+msgid "Portuguese (Brazil)"
 msgstr "Bồ-đào-nha (Bra-xin)"
 
 #. Name
@@ -888,7 +888,7 @@ msgstr "Trung quốc"
 
 #. Name
 #: all_languages.desktop:350
-msgid "Chinese Simplified"
+msgid "Chinese (Simplified)"
 msgstr "Trung quốc (phổ thông)"
 
 #. Name
@@ -898,7 +898,7 @@ msgstr "Trung quốc (Hồng Kông)"
 
 #. Name
 #: all_languages.desktop:354
-msgid "Chinese Traditional"
+msgid "Chinese (Traditional)"
 msgstr "Trung quốc (truyền thống)"
 
 #. Name

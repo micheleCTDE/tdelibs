@@ -178,12 +178,12 @@ msgstr "Englisch"
 
 #. Name
 #: all_languages.desktop:66
-msgid "British English"
+msgid "English (British)"
 msgstr "Englisch (UK)"
 
 #. Name
 #: all_languages.desktop:68
-msgid "American English"
+msgid "English (American)"
 msgstr "Englisch (US)"
 
 #. Name
@@ -208,7 +208,7 @@ msgstr "Baskisch"
 
 #. Name
 #: all_languages.desktop:78
-msgid "Farsi (Persian)"
+msgid "Persian"
 msgstr "Farsi (Persisch)"
 
 #. Name
@@ -238,7 +238,7 @@ msgstr "Friesisch"
 
 #. Name
 #: all_languages.desktop:90
-msgid "Irish Gaelic"
+msgid "Irish"
 msgstr "Irisches Gälisch"
 
 #. Name
@@ -594,7 +594,7 @@ msgstr "Ossetisch"
 
 #. Name
 #: all_languages.desktop:232
-msgid "Panjabi"
+msgid "Punjabi"
 msgstr "Pandschabi"
 
 #. Name
@@ -619,7 +619,7 @@ msgstr "Portugiesisch"
 
 #. Name
 #: all_languages.desktop:242
-msgid "Brazilian Portuguese"
+msgid "Portuguese (Brazil)"
 msgstr "Brasilianisches Portugiesisch"
 
 #. Name
@@ -891,7 +891,7 @@ msgstr "Chinesisch"
 
 #. Name
 #: all_languages.desktop:350
-msgid "Chinese Simplified"
+msgid "Chinese (Simplified)"
 msgstr "Chinesisch (vereinfachtes)"
 
 #. Name
@@ -901,7 +901,7 @@ msgstr "Chinesisch (Hongkong)"
 
 #. Name
 #: all_languages.desktop:354
-msgid "Chinese Traditional"
+msgid "Chinese (Traditional)"
 msgstr "Chinesisch (traditionelles)"
 
 #. Name

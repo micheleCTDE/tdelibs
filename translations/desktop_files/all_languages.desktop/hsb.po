@@ -179,12 +179,12 @@ msgstr "Jendźelsce"
 
 #. Name
 #: all_languages.desktop:66
-msgid "British English"
+msgid "English (British)"
 msgstr "Jendźelsce (WB)"
 
 #. Name
 #: all_languages.desktop:68
-msgid "American English"
+msgid "English (American)"
 msgstr "Jendźelsce (USA)"
 
 #. Name
@@ -209,7 +209,7 @@ msgstr "Baskisce"
 
 #. Name
 #: all_languages.desktop:78
-msgid "Farsi (Persian)"
+msgid "Persian"
 msgstr "Farsi (Persisce)"
 
 #. Name
@@ -239,7 +239,7 @@ msgstr "Frizisce"
 
 #. Name
 #: all_languages.desktop:90
-msgid "Irish Gaelic"
+msgid "Irish"
 msgstr "Gaelisce (Irska)"
 
 #. Name
@@ -597,7 +597,7 @@ msgstr "Osetisce"
 
 #. Name
 #: all_languages.desktop:232
-msgid "Panjabi"
+msgid "Punjabi"
 msgstr "Pandźabisce"
 
 #. Name
@@ -622,7 +622,7 @@ msgstr "Portugalsce"
 
 #. Name
 #: all_languages.desktop:242
-msgid "Brazilian Portuguese"
+msgid "Portuguese (Brazil)"
 msgstr "Portugalsce (Brazilska)"
 
 #. Name
@@ -894,7 +894,7 @@ msgstr "Chinsce"
 
 #. Name
 #: all_languages.desktop:350
-msgid "Chinese Simplified"
+msgid "Chinese (Simplified)"
 msgstr "Chinsce (zjednorjene)"
 
 #. Name
@@ -904,7 +904,7 @@ msgstr ""
 
 #. Name
 #: all_languages.desktop:354
-msgid "Chinese Traditional"
+msgid "Chinese (Traditional)"
 msgstr "Chinsce (tradicionalnje)"
 
 #. Name
