@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-06-03 19:58+0200\n"
+"POT-Creation-Date: 2020-11-25 17:36+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -201,715 +201,720 @@ msgstr "Espanhòl"
 
 #. Name
 #: all_languages.desktop:74
-msgid "Estonian"
+msgid "Spanish (Argentina)"
 msgstr ""
 
 #. Name
 #: all_languages.desktop:76
+msgid "Estonian"
+msgstr ""
+
+#. Name
+#: all_languages.desktop:78
 msgid "Basque"
 msgstr "Bascon"
 
 #. Name
-#: all_languages.desktop:78
+#: all_languages.desktop:80
 msgid "Persian"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:80
+#: all_languages.desktop:82
 msgid "Finnish"
 msgstr "Finlandès"
 
 #. Name
-#: all_languages.desktop:82
+#: all_languages.desktop:84
 msgid "Fijian"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:84
+#: all_languages.desktop:86
 msgid "Faroese"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:86
+#: all_languages.desktop:88
 msgid "French"
 msgstr "Franchimand"
 
 #. Name
-#: all_languages.desktop:88
+#: all_languages.desktop:90
 msgid "Frisian"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:90
+#: all_languages.desktop:92
 msgid "Irish"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:92
+#: all_languages.desktop:94
 msgid "Gaelic"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:94
+#: all_languages.desktop:96
 msgid "Galician"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:96
+#: all_languages.desktop:98
 msgid "Guarani"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:98
+#: all_languages.desktop:100
 msgid "Gujarati"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:100
+#: all_languages.desktop:102
 msgid "Manx"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:102
+#: all_languages.desktop:104
 msgid "Hausa"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:104
+#: all_languages.desktop:106
 msgid "Hebrew"
 msgstr "Hebreu"
 
 #. Name
-#: all_languages.desktop:106
+#: all_languages.desktop:108
 msgid "Hindi"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:108
+#: all_languages.desktop:110
 msgid "Hiri Motu"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:110
+#: all_languages.desktop:112
 msgid "Croatian"
 msgstr "Cròatian"
 
 #. Name
-#: all_languages.desktop:112
+#: all_languages.desktop:114
 msgid "Upper Sorbian"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:114
+#: all_languages.desktop:116
 msgid "Hungarian"
 msgstr "Hongarian"
 
 #. Name
-#: all_languages.desktop:116
+#: all_languages.desktop:118
 msgid "Armenian"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:118
+#: all_languages.desktop:120
 msgid "Herero"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:120
+#: all_languages.desktop:122
 msgid "Interlingua"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:122
+#: all_languages.desktop:124
 msgid "Indonesian"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:124
+#: all_languages.desktop:126
 msgid "Interlingue"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:126
+#: all_languages.desktop:128
 msgid "Inupiaq"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:128
+#: all_languages.desktop:130
 msgid "Ido"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:130
+#: all_languages.desktop:132
 msgid "Icelandic"
 msgstr "Islandès"
 
 #. Name
-#: all_languages.desktop:132
+#: all_languages.desktop:134
 msgid "Italian"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:134
+#: all_languages.desktop:136
 msgid "Inuktitut"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:136
+#: all_languages.desktop:138
 msgid "Japanese"
 msgstr "Japònès"
 
 #. Name
-#: all_languages.desktop:138
+#: all_languages.desktop:140
 #, fuzzy
 msgid "Javanese"
 msgstr "Japònès"
 
 #. Name
-#: all_languages.desktop:140
+#: all_languages.desktop:142
 msgid "Georgian"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:142
+#: all_languages.desktop:144
 msgid "Kikuyu"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:144
+#: all_languages.desktop:146
 msgid "Kazakh"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:146
+#: all_languages.desktop:148
 msgid "Kalaallisut"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:148
+#: all_languages.desktop:150
 msgid "Khmer"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:150
+#: all_languages.desktop:152
 msgid "Kannada"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:152
+#: all_languages.desktop:154
 msgid "Korean"
 msgstr "Còrean"
 
 #. Name
-#: all_languages.desktop:154
+#: all_languages.desktop:156
 msgid "Kashmiri"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:156
+#: all_languages.desktop:158
 msgid "Kurdish"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:158
+#: all_languages.desktop:160
 msgid "Komi"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:160
+#: all_languages.desktop:162
 #, fuzzy
 msgid "Cornish"
 msgstr "Danès"
 
 #. Name
-#: all_languages.desktop:162
+#: all_languages.desktop:164
 msgid "Kirghiz"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:164
+#: all_languages.desktop:166
 msgid "Latin"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:166
+#: all_languages.desktop:168
 msgid "Luxembourgish"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:168
+#: all_languages.desktop:170
 msgid "Limburgan"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:170
+#: all_languages.desktop:172
 msgid "Lingala"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:172
+#: all_languages.desktop:174
 msgid "Lao"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:174
+#: all_languages.desktop:176
 msgid "Lithuanian"
 msgstr "Litua"
 
 #. Name
-#: all_languages.desktop:176
+#: all_languages.desktop:178
 msgid "Latvian"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:178
+#: all_languages.desktop:180
 msgid "Malagasy"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:180
+#: all_languages.desktop:182
 msgid "Marshallese"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:182
+#: all_languages.desktop:184
 msgid "Maori"
 msgstr "Maòri"
 
 #. Name
-#: all_languages.desktop:184
+#: all_languages.desktop:186
 msgid "Macedonian"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:186
+#: all_languages.desktop:188
 msgid "Malayalam"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:188
+#: all_languages.desktop:190
 msgid "Mongolian"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:190
+#: all_languages.desktop:192
 msgid "Moldavian"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:192
+#: all_languages.desktop:194
 msgid "Marathi"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:194
+#: all_languages.desktop:196
 msgid "Malay"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:196
+#: all_languages.desktop:198
 msgid "Maltese"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:198
+#: all_languages.desktop:200
 msgid "Burmese"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:200
+#: all_languages.desktop:202
 msgid "Nauru"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:202
+#: all_languages.desktop:204
 msgid "Norwegian Bokmål"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:204
+#: all_languages.desktop:206
 msgid "Ndebele, North"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:206
+#: all_languages.desktop:208
 msgid "Low Saxon"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:208
+#: all_languages.desktop:210
 msgid "Nepali"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:210
+#: all_languages.desktop:212
 msgid "Ndonga"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:212
+#: all_languages.desktop:214
 msgid "Dutch"
 msgstr "Olandès"
 
 #. Name
-#: all_languages.desktop:214
+#: all_languages.desktop:216
 msgid "Norwegian Nynorsk"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:216
+#: all_languages.desktop:218
 msgid "Ndebele, South"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:218
+#: all_languages.desktop:220
 msgid "Northern Sotho"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:220
+#: all_languages.desktop:222
 msgid "Navajo"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:222
+#: all_languages.desktop:224
 msgid "Chichewa"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:224
+#: all_languages.desktop:226
 msgid "Occitan"
 msgstr "Occitàn"
 
 #. Name
-#: all_languages.desktop:226
+#: all_languages.desktop:228
 msgid "Oromo"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:228
+#: all_languages.desktop:230
 msgid "Oriya"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:230
+#: all_languages.desktop:232
 msgid "Ossetian"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:232
+#: all_languages.desktop:234
 msgid "Punjabi"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:234
+#: all_languages.desktop:236
 msgid "Pali"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:236
+#: all_languages.desktop:238
 msgid "Polish"
 msgstr "Pòlònès"
 
 #. Name
-#: all_languages.desktop:238
+#: all_languages.desktop:240
 msgid "Pushto"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:240
+#: all_languages.desktop:242
 msgid "Portuguese"
 msgstr "Pòrtuguès"
 
 #. Name
-#: all_languages.desktop:242
+#: all_languages.desktop:244
 #, fuzzy
 msgid "Portuguese (Brazil)"
 msgstr "Pòrtuguès"
 
 #. Name
-#: all_languages.desktop:244
+#: all_languages.desktop:246
 msgid "Quechua"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:246
+#: all_languages.desktop:248
 msgid "Rundi"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:248
+#: all_languages.desktop:250
 msgid "Romanian"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:250
+#: all_languages.desktop:252
 msgid "Romany"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:252
+#: all_languages.desktop:254
 msgid "Russian"
 msgstr "Rus"
 
 #. Name
-#: all_languages.desktop:254
+#: all_languages.desktop:256
 msgid "Kinyarwanda"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:256
+#: all_languages.desktop:258
 msgid "Sanskrit"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:258
+#: all_languages.desktop:260
 #, fuzzy
 msgid "Sardinian"
 msgstr "Ucranian"
 
 #. Name
-#: all_languages.desktop:260
+#: all_languages.desktop:262
 msgid "Sindhi"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:262
+#: all_languages.desktop:264
 msgid "Northern Sami"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:264
+#: all_languages.desktop:266
 msgid "Sango"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:266
+#: all_languages.desktop:268
 msgid "Sinhalese"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:268
+#: all_languages.desktop:270
 msgid "Slovak"
 msgstr "Eslòvac"
 
 #. Name
-#: all_languages.desktop:270
+#: all_languages.desktop:272
 msgid "Slovenian"
 msgstr "Eslòvian"
 
 #. Name
-#: all_languages.desktop:272
+#: all_languages.desktop:274
 msgid "Samoan"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:274
+#: all_languages.desktop:276
 msgid "Shona"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:276
+#: all_languages.desktop:278
 msgid "Somali"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:278
+#: all_languages.desktop:280
 msgid "Albanian"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:280
+#: all_languages.desktop:282
 msgid "Serbian"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:282
+#: all_languages.desktop:284
 msgid "Serbian Latin"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:284
+#: all_languages.desktop:286
 msgid "Swati"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:286
+#: all_languages.desktop:288
 msgid "Sotho, Southern"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:288
+#: all_languages.desktop:290
 msgid "Sundanese"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:290
+#: all_languages.desktop:292
 msgid "Swedish"
 msgstr "Suedès"
 
 #. Name
-#: all_languages.desktop:292
+#: all_languages.desktop:294
 msgid "Swahili"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:294
+#: all_languages.desktop:296
 msgid "Tamil"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:296
+#: all_languages.desktop:298
 msgid "Telugu"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:298
+#: all_languages.desktop:300
 msgid "Tajik"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:300
+#: all_languages.desktop:302
 msgid "Thai"
 msgstr "Tai"
 
 #. Name
-#: all_languages.desktop:302
+#: all_languages.desktop:304
 msgid "Tigrinya"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:304
+#: all_languages.desktop:306
 msgid "Turkmen"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:306
+#: all_languages.desktop:308
 msgid "Tswana"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:308
+#: all_languages.desktop:310
 msgid "Tonga"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:310
+#: all_languages.desktop:312
 msgid "Turkish"
 msgstr "Turc"
 
 #. Name
-#: all_languages.desktop:312
+#: all_languages.desktop:314
 msgid "Tsonga"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:314
+#: all_languages.desktop:316
 msgid "Tatar"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:316
+#: all_languages.desktop:318
 msgid "Twi"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:318
+#: all_languages.desktop:320
 #, fuzzy
 msgid "Tahitian"
 msgstr "Cròatian"
 
 #. Name
-#: all_languages.desktop:320
+#: all_languages.desktop:322
 msgid "Uighur"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:322
+#: all_languages.desktop:324
 msgid "Ukrainian"
 msgstr "Ucranian"
 
 #. Name
-#: all_languages.desktop:324
+#: all_languages.desktop:326
 msgid "Urdu"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:326
+#: all_languages.desktop:328
 msgid "Uzbek"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:328
+#: all_languages.desktop:330
 msgid "Uzbek (Cyrillic)"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:330
+#: all_languages.desktop:332
 msgid "Venda"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:332
+#: all_languages.desktop:334
 msgid "Vietnamese"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:334
+#: all_languages.desktop:336
 msgid "Volapük"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:336
+#: all_languages.desktop:338
 msgid "Walloon"
 msgstr "Valon"
 
 #. Name
-#: all_languages.desktop:338
+#: all_languages.desktop:340
 msgid "Wolof"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:340
+#: all_languages.desktop:342
 msgid "Xhosa"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:342
+#: all_languages.desktop:344
 msgid "Yiddish"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:344
+#: all_languages.desktop:346
 msgid "Yoruba"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:346
+#: all_languages.desktop:348
 msgid "Zhuang"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:348
+#: all_languages.desktop:350
 msgid "Chinese"
 msgstr "Chinès"
 
 #. Name
-#: all_languages.desktop:350
+#: all_languages.desktop:352
 msgid "Chinese (Simplified)"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:352
+#: all_languages.desktop:354
 msgid "Chinese (Hong Kong)"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:354
+#: all_languages.desktop:356
 msgid "Chinese (Traditional)"
 msgstr ""
 
 #. Name
-#: all_languages.desktop:356
+#: all_languages.desktop:358
 msgid "Zulu"
 msgstr ""
