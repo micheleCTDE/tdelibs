@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-11-25 17:36+0100\n"
-"PO-Revision-Date: 2020-11-27 13:59+0000\n"
+"PO-Revision-Date: 2020-12-02 17:59+0000\n"
 "Last-Translator: Jan Stolarek <jwstolarek@gmail.com>\n"
 "Language-Team: Polish <https://mirror.git.trinitydesktop.org/weblate/"
 "projects/tdelibs/all-languages/pl/>\n"
@@ -396,7 +396,7 @@ msgstr "Khmerski"
 #. Name
 #: all_languages.desktop:152
 msgid "Kannada"
-msgstr ""
+msgstr "Kannada"
 
 #. Name
 #: all_languages.desktop:154
@@ -446,7 +446,7 @@ msgstr "Limburgiański"
 #. Name
 #: all_languages.desktop:172
 msgid "Lingala"
-msgstr ""
+msgstr "Lingala"
 
 #. Name
 #: all_languages.desktop:174
@@ -521,7 +521,7 @@ msgstr "Birmański"
 #. Name
 #: all_languages.desktop:202
 msgid "Nauru"
-msgstr ""
+msgstr "Nauru"
 
 #. Name
 #: all_languages.desktop:204
@@ -546,7 +546,7 @@ msgstr "Nepalski"
 #. Name
 #: all_languages.desktop:212
 msgid "Ndonga"
-msgstr ""
+msgstr "Ndonga"
 
 #. Name
 #: all_languages.desktop:214
@@ -571,12 +571,12 @@ msgstr "Północne Sotho"
 #. Name
 #: all_languages.desktop:222
 msgid "Navajo"
-msgstr ""
+msgstr "Nawaho"
 
 #. Name
 #: all_languages.desktop:224
 msgid "Chichewa"
-msgstr ""
+msgstr "Cziczewa"
 
 #. Name
 #: all_languages.desktop:226
@@ -586,12 +586,12 @@ msgstr "Okcytański"
 #. Name
 #: all_languages.desktop:228
 msgid "Oromo"
-msgstr ""
+msgstr "Oromski"
 
 #. Name
 #: all_languages.desktop:230
 msgid "Oriya"
-msgstr ""
+msgstr "Orija"
 
 #. Name
 #: all_languages.desktop:232
@@ -606,7 +606,7 @@ msgstr "Pendżabski"
 #. Name
 #: all_languages.desktop:236
 msgid "Pali"
-msgstr ""
+msgstr "Pali"
 
 #. Name
 #: all_languages.desktop:238
@@ -616,7 +616,7 @@ msgstr "Polski"
 #. Name
 #: all_languages.desktop:240
 msgid "Pushto"
-msgstr ""
+msgstr "Pasztuński"
 
 #. Name
 #: all_languages.desktop:242
@@ -631,12 +631,12 @@ msgstr "Portugalski (brazylijski)"
 #. Name
 #: all_languages.desktop:246
 msgid "Quechua"
-msgstr ""
+msgstr "Keczua"
 
 #. Name
 #: all_languages.desktop:248
 msgid "Rundi"
-msgstr ""
+msgstr "Rundi"
 
 #. Name
 #: all_languages.desktop:250
@@ -656,7 +656,7 @@ msgstr "Rosyjski"
 #. Name
 #: all_languages.desktop:256
 msgid "Kinyarwanda"
-msgstr ""
+msgstr "Rwanda"
 
 #. Name
 #: all_languages.desktop:258
@@ -671,7 +671,7 @@ msgstr "Sardyński"
 #. Name
 #: all_languages.desktop:262
 msgid "Sindhi"
-msgstr ""
+msgstr "Sindhi"
 
 #. Name
 #: all_languages.desktop:264
@@ -681,7 +681,7 @@ msgstr "Północny Sami"
 #. Name
 #: all_languages.desktop:266
 msgid "Sango"
-msgstr ""
+msgstr "Sango"
 
 #. Name
 #: all_languages.desktop:268
@@ -706,7 +706,7 @@ msgstr "Samoański"
 #. Name
 #: all_languages.desktop:276
 msgid "Shona"
-msgstr ""
+msgstr "Shona"
 
 #. Name
 #: all_languages.desktop:278
@@ -731,7 +731,7 @@ msgstr "Serbski łaciński"
 #. Name
 #: all_languages.desktop:286
 msgid "Swati"
-msgstr ""
+msgstr "Suazi"
 
 #. Name
 #: all_languages.desktop:288
@@ -751,7 +751,7 @@ msgstr "Szwedzki"
 #. Name
 #: all_languages.desktop:294
 msgid "Swahili"
-msgstr ""
+msgstr "Suahili"
 
 #. Name
 #: all_languages.desktop:296
@@ -761,7 +761,7 @@ msgstr "Tamiljski"
 #. Name
 #: all_languages.desktop:298
 msgid "Telugu"
-msgstr ""
+msgstr "Telugu"
 
 #. Name
 #: all_languages.desktop:300
@@ -776,7 +776,7 @@ msgstr "Tajski"
 #. Name
 #: all_languages.desktop:304
 msgid "Tigrinya"
-msgstr ""
+msgstr "Tigrinia"
 
 #. Name
 #: all_languages.desktop:306
@@ -786,12 +786,12 @@ msgstr "Turkmeński"
 #. Name
 #: all_languages.desktop:308
 msgid "Tswana"
-msgstr ""
+msgstr "Tswana"
 
 #. Name
 #: all_languages.desktop:310
 msgid "Tonga"
-msgstr ""
+msgstr "Tonga"
 
 #. Name
 #: all_languages.desktop:312
@@ -801,7 +801,7 @@ msgstr "Turecki"
 #. Name
 #: all_languages.desktop:314
 msgid "Tsonga"
-msgstr ""
+msgstr "Tsonga"
 
 #. Name
 #: all_languages.desktop:316
@@ -811,7 +811,7 @@ msgstr "Tatarski"
 #. Name
 #: all_languages.desktop:318
 msgid "Twi"
-msgstr ""
+msgstr "Twi"
 
 #. Name
 #: all_languages.desktop:320
@@ -831,7 +831,7 @@ msgstr "Ukraiński"
 #. Name
 #: all_languages.desktop:326
 msgid "Urdu"
-msgstr ""
+msgstr "Urdu"
 
 #. Name
 #: all_languages.desktop:328
@@ -846,7 +846,7 @@ msgstr "Uzbecki (cyrlica)"
 #. Name
 #: all_languages.desktop:332
 msgid "Venda"
-msgstr ""
+msgstr "Venda"
 
 #. Name
 #: all_languages.desktop:334
@@ -856,7 +856,7 @@ msgstr "Wietnamski"
 #. Name
 #: all_languages.desktop:336
 msgid "Volapük"
-msgstr ""
+msgstr "Volapük"
 
 #. Name
 #: all_languages.desktop:338
@@ -866,12 +866,12 @@ msgstr "Waloński"
 #. Name
 #: all_languages.desktop:340
 msgid "Wolof"
-msgstr ""
+msgstr "Wolof"
 
 #. Name
 #: all_languages.desktop:342
 msgid "Xhosa"
-msgstr ""
+msgstr "Xhosa"
 
 #. Name
 #: all_languages.desktop:344
@@ -881,12 +881,12 @@ msgstr "Jidysz"
 #. Name
 #: all_languages.desktop:346
 msgid "Yoruba"
-msgstr ""
+msgstr "Joruba"
 
 #. Name
 #: all_languages.desktop:348
 msgid "Zhuang"
-msgstr ""
+msgstr "Zhuang"
 
 #. Name
 #: all_languages.desktop:350
