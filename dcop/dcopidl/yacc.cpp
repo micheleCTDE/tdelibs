@@ -134,7 +134,7 @@ void yyerror( const char *s )
 
 
 /* Line 189 of yacc.c  */
-#line 138 "yacc.cc"
+#line 138 "yacc.cpp"
 
 /* Enabling traces.  */
 #ifndef YYDEBUG
@@ -245,7 +245,7 @@ typedef union YYSTYPE
 
 
 /* Line 214 of yacc.c  */
-#line 249 "yacc.cc"
+#line 249 "yacc.cpp"
 } YYSTYPE;
 # define YYSTYPE_IS_TRIVIAL 1
 # define yystype YYSTYPE /* obsolescent; will be withdrawn */
@@ -257,7 +257,7 @@ typedef union YYSTYPE
 
 
 /* Line 264 of yacc.c  */
-#line 261 "yacc.cc"
+#line 261 "yacc.cpp"
 
 #ifdef short
 # undef short
@@ -3167,7 +3167,7 @@ yyreduce:
 
 
 /* Line 1455 of yacc.c  */
-#line 3171 "yacc.cc"
+#line 3171 "yacc.cpp"
       default: break;
     }
   YY_SYMBOL_PRINT ("-> $$ =", yyr1[yyn], &yyval, &yyloc);

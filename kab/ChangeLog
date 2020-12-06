@@ -11,7 +11,7 @@ Tue Dec 22 22:56:58 1998  Mirko Boehm  <mirko@kde.org>
 	* businesscard.h (class BusinessCard): Hopefully remove
 	trigraph.
 
-	* datepickerdialog.cc (DateLabel): Removed default value
+	* datepickerdialog.cpp (DateLabel): Removed default value
 	in the implementation.
 
 	* keyvaluemap.h: Removed a default value for a function

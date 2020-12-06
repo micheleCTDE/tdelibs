@@ -24,7 +24,7 @@ link_directories(
 set( target dcopidl )
 
 set( ${target}_SRCS
-  main.cpp yacc.cc scanner.cc
+  main.cpp yacc.cpp scanner.cpp
 )
 
 tde_add_executable( ${target}

@@ -34,7 +34,7 @@ install( FILES
 set( target tdewalletclient )
 
 set( ${target}_SRCS
-  tdewallet.skel tdewallet.cc
+  tdewallet.skel tdewallet.cpp
 )
 
 tde_add_library( ${target} SHARED AUTOMOC

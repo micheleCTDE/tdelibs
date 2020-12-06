@@ -1,6 +1,6 @@
 /**************************************************************************
 
-    synthout.cc   - class synthOut which handles the /dev/sequencer device
+    synthout.cpp   - class synthOut which handles the /dev/sequencer device
 			for synths (as AWE32)
     This file is part of LibKMid 0.9.5
     Copyright (C) 1997,98  Antonio Larrosa Jimenez and P.J.Leonard

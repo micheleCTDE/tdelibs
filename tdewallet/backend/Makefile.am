@@ -5,12 +5,12 @@ lib_LTLIBRARIES = libtdewalletbackend.la
 
 libtdewalletbackend_la_LDFLAGS = $(KDE_RPATH) $(all_libraries) -version-info 1:0 -no-undefined
 libtdewalletbackend_la_LIBADD = $(LIB_TQT) ../../tdecore/libtdecore.la
-libtdewalletbackend_la_SOURCES = blockcipher.cc		\
-			       blowfish.cc		\
-			       cbc.cc			\
-			       sha1.cc			\
-			       tdewalletentry.cc		\
-			       tdewalletbackend.cc
+libtdewalletbackend_la_SOURCES = blockcipher.cpp		\
+			       blowfish.cpp		\
+			       cbc.cpp			\
+			       sha1.cpp			\
+			       tdewalletentry.cpp		\
+			       tdewalletbackend.cpp
 
 
 libtdewalletbackend_la_METASOURCES = AUTO

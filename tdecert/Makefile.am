@@ -2,7 +2,7 @@ INCLUDES= -I$(top_srcdir)/tdeio/kssl -I$(top_builddir)/tdeio/kssl -I$(top_srcdir
 
 kde_module_LTLIBRARIES = libtdecertpart.la
 
-libtdecertpart_la_SOURCES	= tdecertpart.cc
+libtdecertpart_la_SOURCES	= tdecertpart.cpp
 
 libtdecertpart_la_LDFLAGS = $(KDE_PLUGIN) $(all_libraries)
 libtdecertpart_la_LIBADD = $(LIB_TDEPARTS) $(LIB_TQT) $(LIB_TDEUI) $(LIB_TDEFILE) $(LIB_TDECORE)

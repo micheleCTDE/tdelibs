@@ -73,8 +73,8 @@ set( target tdehtml )
 
 set( ${target}_SRCS
   tdehtmlview.cpp tdehtml_part.cpp tdehtml_run.cpp
-  tdehtml_factory.cpp tdehtml_settings.cc tdehtml_events.cpp
-  tdehtml_ext.cpp tdehtml_pagecache.cpp tdehtml_iface.cc
+  tdehtml_factory.cpp tdehtml_settings.cpp tdehtml_events.cpp
+  tdehtml_ext.cpp tdehtml_pagecache.cpp tdehtml_iface.cpp
   tdehtml_printsettings.cpp tdehtmlimage.cpp kjserrordlg.ui
   htmlpageinfo.ui tdehtml_iface.skel
 )

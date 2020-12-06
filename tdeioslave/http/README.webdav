@@ -13,7 +13,7 @@ Applications supporting extended webdav features
 [none currently]
 
 Much of the info here is elaborated by rfc #2518; the rest can be understood by reading
-davPropStat() in http.cc, specifically the setMetaData() calls.
+davPropStat() in http.cpp, specifically the setMetaData() calls.
 
 Extended information is transferred via tdeio's metadata system...
 

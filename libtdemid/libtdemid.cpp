@@ -1,6 +1,6 @@
 /**************************************************************************
  
-    libtdemid.cc  - class KMidSimpleAPI that makes it easy to use libtdemid
+    libtdemid.cpp  - class KMidSimpleAPI that makes it easy to use libtdemid
                         and a C wrapper.
     This file is part of LibKMid 0.9.5
     Copyright (C) 2000  Antonio Larrosa Jimenez

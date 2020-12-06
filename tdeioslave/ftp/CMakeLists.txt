@@ -38,7 +38,7 @@ tde_create_translated_desktop(
 set( target tdeio_ftp )
 
 set( ${target}_SRCS
-  ftp.cc
+  ftp.cpp
 )
 
 tde_add_kpart( ${target} AUTOMOC

@@ -44,7 +44,7 @@ tde_create_translated_desktop(
 set( target tdeio_file )
 
 set( ${target}_SRCS
-  file.cc
+  file.cpp
 )
 
 tde_add_kpart( ${target} AUTOMOC

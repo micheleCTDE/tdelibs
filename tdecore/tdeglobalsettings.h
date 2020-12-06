@@ -238,7 +238,7 @@ class TDECORE_EXPORT TDEGlobalSettings
      * Use TDEIO::trash() to trash files, "trash:/" to list the trash contents.
      */
     static TQString trashPath() { initPaths(); return *s_trashPath; }
-    // KDE4: if you want to remove the above, move it to kdesktop/init.cc, which needs
+    // KDE4: if you want to remove the above, move it to kdesktop/init.cpp, which needs
     // to know the old location of the trash
 
     /**

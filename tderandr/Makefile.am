@@ -9,7 +9,7 @@ libtderandrincludedir = $(includedir)/libtderandr
 libtderandrinclude_HEADERS = randr.h lowlevel_randr.h ktimerdialog.h libtderandr.h
 
 lib_LTLIBRARIES = libtderandr.la
-libtderandr_la_SOURCES  = randr.cpp lowlevel_randr.c ktimerdialog.cpp libtderandr.cc
+libtderandr_la_SOURCES  = randr.cpp lowlevel_randr.c ktimerdialog.cpp libtderandr.cpp
 METASOURCES = AUTO
 
 libtderandr_la_LDFLAGS = $(KDE_MT_LDFLAGS) -version-info 0:95  -no-undefined

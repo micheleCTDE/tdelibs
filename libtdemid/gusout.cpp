@@ -1,6 +1,6 @@
 /**************************************************************************
 
-    gusout.cc  - class GUSOut which implements support for Gravis
+    gusout.cpp  - class GUSOut which implements support for Gravis
          Ultrasound cards through a /dev/sequencer device
     This file is part of LibKMid 0.9.5
     Copyright (C) 1998,99,2000  Antonio Larrosa Jimenez

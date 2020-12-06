@@ -1,6 +1,6 @@
 /**************************************************************************
 
-    fmout.cc   - class fmOut which handles the /dev/sequencer device
+    fmout.cpp   - class fmOut which handles the /dev/sequencer device
 			for fm synths
     This file is part of LibKMid 0.9.5
     Copyright (C) 1998,99,2000  Antonio Larrosa Jimenez

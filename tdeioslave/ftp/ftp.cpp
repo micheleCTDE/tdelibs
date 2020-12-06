@@ -100,8 +100,8 @@ namespace TDEIO {
         mimimumMimeSize =     1024
     };
 
-    // JPF: this helper was derived from write_all in file.cc (FileProtocol).
-    static // JPF: in ftp.cc we make it static
+    // JPF: this helper was derived from write_all in file.cpp (FileProtocol).
+    static // JPF: in ftp.cpp we make it static
     /**
      * This helper handles some special issues (blocking and interrupted
      * system call) when writing to a file handle.

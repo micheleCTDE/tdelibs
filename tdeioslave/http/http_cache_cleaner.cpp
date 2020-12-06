@@ -77,7 +77,7 @@ public:
 };
 
 // !START OF SYNC!
-// Keep the following in sync with the cache code in http.cc
+// Keep the following in sync with the cache code in http.cpp
 #define CACHE_REVISION "7\n"
 
 FileInfo *readEntry( const TQString &filename)
@@ -158,7 +158,7 @@ FileInfo *readEntry( const TQString &filename)
    unlink( CEF.data());
    return 0;
 }
-// Keep the above in sync with the cache code in http.cc
+// Keep the above in sync with the cache code in http.cpp
 // !END OF SYNC!
 
 void scanDirectory(FileInfoList &fileEntries, const TQString &name, const TQString &strDir)

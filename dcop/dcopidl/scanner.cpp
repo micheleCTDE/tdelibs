@@ -1,6 +1,6 @@
-#line 2 "scanner.cc"
+#line 2 "scanner.cpp"
 
-#line 4 "scanner.cc"
+#line 4 "scanner.cpp"
 
 #define  YY_INT_ALIGNED short int
 
@@ -940,7 +940,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 class TQString;
 
 #ifndef KDE_USE_FINAL
-#include "yacc.cc.h"
+#include "yacc.cpp.h"
 #endif
 
 extern int idl_line_no;
@@ -1026,7 +1026,7 @@ static char translate_char( const char *s )
 /*--------------------------------------------------------------------------*/
 /*--------------------------------------------------------------------------*/
 /*--------------------------------------------------------------------------*/
-#line 1030 "scanner.cc"
+#line 1030 "scanner.cpp"
 
 #define INITIAL 0
 
@@ -1216,7 +1216,7 @@ YY_DECL
 #line 148 "scanner.ll"
 
 
-#line 1220 "scanner.cc"
+#line 1220 "scanner.cpp"
 
 	if ( !(yy_init) )
 		{
@@ -1767,7 +1767,7 @@ YY_RULE_SETUP
 #line 288 "scanner.ll"
 ECHO;
 	YY_BREAK
-#line 1771 "scanner.cc"
+#line 1771 "scanner.cpp"
 			case YY_STATE_EOF(INITIAL):
 				yyterminate();
 

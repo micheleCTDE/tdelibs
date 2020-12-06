@@ -192,7 +192,7 @@ void KMimeTypeChooser::editMimeType()
   if ( !(d->lvMimeTypes->currentItem() && (d->lvMimeTypes->currentItem())->parent()) )
     return;
   TQString mt = (d->lvMimeTypes->currentItem()->parent())->text( 0 ) + "/" + (d->lvMimeTypes->currentItem())->text( 0 );
-  // thanks to libkonq/konq_operations.cc
+  // thanks to libkonq/konq_operations.cpp
   connect( KSycoca::self(), TQT_SIGNAL(databaseChanged()),
            this, TQT_SLOT(slotSycocaDatabaseChanged()) );
   TQString keditfiletype = TQString::fromLatin1("keditfiletype");

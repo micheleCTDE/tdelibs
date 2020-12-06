@@ -17,7 +17,7 @@
    Boston, MA 02110-1301, USA.
 */
 
-// This is also from _Applied_Cryptography_.  See blowfish.cc for more details.
+// This is also from _Applied_Cryptography_.  See blowfish.cpp for more details.
 
 #ifndef __bfdefs_h
 #define __bfdefs_h
