@@ -29,6 +29,7 @@ tde_add_check_executable( backendtest AUTOMOC
     LINK tdewalletbackend-shared tdewalletclient-shared )
 add_test( NAME "tdewallet/backed/backendtest"
     COMMAND sh -x "${CMAKE_CURRENT_SOURCE_DIR}/backendtest.sh" )
+set_tests_properties( "tdewallet/backed/backendtest" PROPERTIES TIMEOUT 30)
 tde_add_check_executable( testbf AUTOMOC
     SOURCES testbf.cpp ../blockcipher.cc ../blowfish.cc
     LINK tdewalletbackend-shared tdewalletclient-shared TEST )
