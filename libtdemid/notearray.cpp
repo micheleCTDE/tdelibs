@@ -1,6 +1,6 @@
 /**************************************************************************
 
-    notearray.cc  - NoteArray class, which holds an array of notes
+    notearray.cpp  - NoteArray class, which holds an array of notes
     This file is part of LibKMid 0.9.5
     Copyright (C) 1998,99,2000  Antonio Larrosa Jimenez
     LibKMid's homepage : http://www.arrakis.es/~rlarrosa/libtdemid.html            

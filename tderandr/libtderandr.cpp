@@ -1,4 +1,4 @@
-/*  libtderandr.cc     - class KRandr that makes it easy to use XRandr in KDE
+/*  libtderandr.cpp     - class KRandr that makes it easy to use XRandr in KDE
     This file is part of KRandr 0.9.5
     Copyright (C) 2010  Timothy Pearson
     LibKRandr's homepage : http://www.trinitydesktop.org

@@ -708,7 +708,7 @@
 	from innerHTML() and innerText()
 
 2005-05-14  Ivor Hewitt <ivor@ivor.org>
-        * tdehtml_settings.cc: Support full wildcard expressions in AdblocK
+        * tdehtml_settings.cpp: Support full wildcard expressions in AdblocK
 
 2005-05-12  Luciano Montanaro <mikelima@cirulla.net>
 	* html/html_formimpl.cpp: Make a return keypress activate form
@@ -2500,7 +2500,7 @@
 	repaint handling over here, since TableSections don't inherit RenderBox,
 	but still have a background.
 
-	* tdehtml_settings.cc (init)/html4.css: MediumFontSize up to 12. Form elements
+	* tdehtml_settings.cpp (init)/html4.css: MediumFontSize up to 12. Form elements
 	get font-size: small instead.
 
 2004-02-24  Dirk Mueller  <mueller@kde.org>
@@ -3859,7 +3859,7 @@
 
 2003-10-04  Dirk Mueller  <mueller@kde.org>
 
-	* tdehtml_settings.cc (init): change default for JS debugger to off.
+	* tdehtml_settings.cpp (init): change default for JS debugger to off.
 
 	* html/html_elementimpl.cpp (createContextualFragment): Fix memory
 	leaks. Adjust code style. Adjust return to avoid dangling return leaks.

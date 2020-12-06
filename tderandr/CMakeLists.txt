@@ -37,7 +37,7 @@ install( FILES
 set( target tderandr )
 
 set( ${target}_SRCS
-  randr.cpp lowlevel_randr.c ktimerdialog.cpp libtderandr.cc
+  randr.cpp lowlevel_randr.c ktimerdialog.cpp libtderandr.cpp
 )
 
 tde_add_library( ${target} SHARED AUTOMOC

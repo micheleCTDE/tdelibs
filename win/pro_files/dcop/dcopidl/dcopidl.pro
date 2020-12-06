@@ -15,7 +15,7 @@ DEFINES += YY_ALWAYS_INTERACTIVE
 
 SOURCES = \
 main.cpp \
-scanner.cc \
-yacc.cc
+scanner.cpp \
+yacc.cpp
 
 HEADERS		=

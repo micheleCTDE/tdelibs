@@ -26,7 +26,7 @@ link_directories(
 set( target artsmessage )
 
 set( ${target}_SRCS
-  artsmessage.cc
+  artsmessage.cpp
 )
 
 tde_add_executable( ${target}

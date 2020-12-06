@@ -62,7 +62,7 @@ tde_add_tdeinit_executable( ${target} AUTOMOC
 set( target tdeio_http )
 
 set( ${target}_SRCS
-  http.cc
+  http.cpp
 )
 
 tde_add_kpart( ${target} AUTOMOC

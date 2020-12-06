@@ -82,7 +82,7 @@ void TDEToolBarLabelAction::init()
 {
   d->m_label = static_cast<TQLabel*>(widget());
   /* these lines were copied from Konqueror's KonqDraggableLabel class in
-     konq_misc.cc */
+     konq_misc.cpp */
   d->m_label->setBackgroundMode(TQt::PaletteButton);
   d->m_label->setAlignment((TQApplication::reverseLayout()
 			 ? Qt::AlignRight : Qt::AlignLeft) |

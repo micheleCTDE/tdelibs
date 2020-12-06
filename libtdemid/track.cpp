@@ -1,6 +1,6 @@
 /**************************************************************************
 
-    track.cc  - class track, which has a midi file track and its events
+    track.cpp  - class track, which has a midi file track and its events
     This file is part of LibKMid 0.9.5
     Copyright (C) 1997,98,99,2000  Antonio Larrosa Jimenez
     LibKMid's homepage : http://www.arrakis.es/~rlarrosa/libtdemid.html

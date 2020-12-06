@@ -172,7 +172,7 @@ void KFileItem::init( bool _determineMimeTypeOnDemand )
           if ( KDE_stat( path.data(), &buf ) == 0 ) {
               mode = buf.st_mode;
           }
-          else { // link pointing to nowhere (see tdeio/file/file.cc)
+          else { // link pointing to nowhere (see tdeio/file/file.cpp)
               mode = (S_IFMT-1) | S_IRWXU | S_IRWXG | S_IRWXO;
           }
         }

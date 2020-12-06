@@ -30,9 +30,9 @@ link_directories(
 set( target tdewalletbackend )
 
 set( ${target}_SRCS
-  blockcipher.cc blowfish.cc
-  cbc.cc sha1.cc tdewalletentry.cc
-  tdewalletbackend.cc
+  blockcipher.cpp blowfish.cpp
+  cbc.cpp sha1.cpp tdewalletentry.cpp
+  tdewalletbackend.cpp
 )
 
 tde_add_library( ${target} SHARED

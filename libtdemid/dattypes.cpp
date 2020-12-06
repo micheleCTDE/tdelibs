@@ -1,6 +1,6 @@
 /**************************************************************************
  
-    dattypes.cc  - Some always useful definitions and functions
+    dattypes.cpp  - Some always useful definitions and functions
     This file is part of LibKMid 0.9.5
     Copyright (C) 1997,98,99,2000  Antonio Larrosa Jimenez
     LibKMid's homepage : http://www.arrakis.es/~rlarrosa/libtdemid.html

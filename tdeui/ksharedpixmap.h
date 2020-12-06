@@ -40,7 +40,7 @@ class TDESharedPixmapPrivate;
  *
  * The server part of shared pixmaps is not implemented here. 
  * That part is provided by KPixmapServer, in the source file:
- * tdebase/kdesktop/pixmapserver.cc.
+ * tdebase/kdesktop/pixmapserver.cpp.
  *
  * An example: copy from a shared pixmap:
  * \code

@@ -1,6 +1,6 @@
 /**************************************************************************
 
-    midimapper.cc  - The midi mapper object  
+    midimapper.cpp  - The midi mapper object  
     This file is part of LibKMid 0.9.5
     Copyright (C) 1997,98,99,2000  Antonio Larrosa Jimenez
     LibKMid's homepage : http://www.arrakis.es/~rlarrosa/libtdemid.html            

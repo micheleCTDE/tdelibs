@@ -37,10 +37,10 @@ install( FILES
 set( target tdemid )
 
 set( ${target}_SRCS
-  midiout.cc player.cc track.cc midimapper.cc
-  midfile.cc dattypes.cc midistat.cc deviceman.cc
-  synthout.cc fmout.cc gusout.cc alsaout.cc voiceman.cc
-  mt32togm.cc notearray.cc libtdemid.cc
+  midiout.cpp player.cpp track.cpp midimapper.cpp
+  midfile.cpp dattypes.cpp midistat.cpp deviceman.cpp
+  synthout.cpp fmout.cpp gusout.cpp alsaout.cpp voiceman.cpp
+  mt32togm.cpp notearray.cpp libtdemid.cpp
 )
 
 tde_add_library( ${target} SHARED

@@ -32,9 +32,9 @@ lib_LTLIBRARIES = libtdehtml.la
 kde_module_LTLIBRARIES = libtdehtmlpart.la tdehtmlimagepart.la
 
 libtdehtml_la_SOURCES = kjserrordlg.ui tdehtmlview.cpp tdehtml_part.cpp tdehtml_run.cpp\
-			tdehtml_factory.cpp tdehtml_settings.cc tdehtml_events.cpp \
+			tdehtml_factory.cpp tdehtml_settings.cpp tdehtml_events.cpp \
 			tdehtml_ext.cpp tdehtml_pagecache.cpp tdehtml_iface.skel \
-			tdehtml_iface.cc tdehtml_printsettings.cpp htmlpageinfo.ui \
+			tdehtml_iface.cpp tdehtml_printsettings.cpp htmlpageinfo.ui \
 			tdehtmlimage.cpp
 
 libtdehtml_la_METASOURCES = AUTO

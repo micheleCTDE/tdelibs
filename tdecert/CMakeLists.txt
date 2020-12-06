@@ -44,7 +44,7 @@ install( FILES tdecertpart.rc DESTINATION ${DATA_INSTALL_DIR}/tdecertpart )
 set( target libtdecertpart )
 
 set( ${target}_SRCS
-  tdecertpart.cc
+  tdecertpart.cpp
 )
 
 tde_add_kpart( ${target} AUTOMOC

@@ -1,6 +1,6 @@
 /**************************************************************************
 
-    alsaout.cc   - class AlsaOut which represents an alsa client/port pair
+    alsaout.cpp   - class AlsaOut which represents an alsa client/port pair
     This file is part of LibKMid 0.9.5
     Copyright (C) 2000  Antonio Larrosa Jimenez
     LibKMid's homepage : http://www.arrakis.es/~rlarrosa/libtdemid.html

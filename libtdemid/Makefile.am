@@ -12,10 +12,10 @@ libtdemidinclude_HEADERS = midiout.h player.h track.h midimapper.h \
 	midispec.h libtdemid.h
 
 lib_LTLIBRARIES = libtdemid.la
-libtdemid_la_SOURCES  = midiout.cc player.cc track.cc midimapper.cc \
-	midfile.cc dattypes.cc midistat.cc deviceman.cc synthout.cc \
-	fmout.cc gusout.cc alsaout.cc voiceman.cc mt32togm.cc notearray.cc \
-	libtdemid.cc
+libtdemid_la_SOURCES  = midiout.cpp player.cpp track.cpp midimapper.cpp \
+	midfile.cpp dattypes.cpp midistat.cpp deviceman.cpp synthout.cpp \
+	fmout.cpp gusout.cpp alsaout.cpp voiceman.cpp mt32togm.cpp notearray.cpp \
+	libtdemid.cpp
 
 libtdemid_la_LDFLAGS = $(KDE_MT_LDFLAGS) -version-info 0:95  -no-undefined
 libtdemid_la_LIBADD = $(LIBASOUND) ../tdecore/libtdecore.la $(LIB_QT)

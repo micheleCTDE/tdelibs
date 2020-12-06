@@ -43,15 +43,15 @@ install( FILES
 set( target artskde )
 
 set( ${target}_SRCS
-  artskde.cc kioinputstream_impl.cpp kplayobject.cc
-  kplayobjectfactory.cc kartsfloatwatch.cpp kartsdispatcher.cc
+  artskde.cpp kioinputstream_impl.cpp kplayobject.cpp
+  kplayobjectfactory.cpp kartsfloatwatch.cpp kartsdispatcher.cpp
   kaudiorecordstream.cpp kaudioplaystream.cpp kartsserver.cpp
-  kdatarequest_impl.cpp kaudioconverter.cc kvideowidget.cpp
-  kplayobjectcreator.cc kaudiomanagerplay.cpp
+  kdatarequest_impl.cpp kaudioconverter.cpp kvideowidget.cpp
+  kplayobjectcreator.cpp kaudiomanagerplay.cpp
 )
 
 add_custom_command(
-  OUTPUT artskde.cc artskde.h
+  OUTPUT artskde.cpp artskde.h
   COMMAND ${ARTS_MCOPIDL_EXECUTABLE}
     -I${ARTS_INCLUDEDIR} ${CMAKE_CURRENT_SOURCE_DIR}/artskde.idl
   DEPENDS artskde.idl
