@@ -80,6 +80,7 @@ configure_file( kmimetypetest.sh.cmake kmimetypetest.sh @ONLY )
 add_test( NAME "kio/kmimetypetest"
     COMMAND sh -x "${CMAKE_CURRENT_BINARY_DIR}/kmimetypetest.sh"
     WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}" )
+set_tests_properties( "kio/kmimetypetest" PROPERTIES TIMEOUT 30)
 
 
 # TODO add kdirwatchunittest

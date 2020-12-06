@@ -10,7 +10,9 @@ clean_up
 # create temporary home
 export HOME=$PWD/test-home
 mkdir $HOME
+export ICEAUTHORITY=$HOME/.ICEauthority
 
+echo '* Starting dcop server'
 ../dcopserver --nofork &
 DCOP_SERVER_PID=$!
 
@@ -22,6 +24,10 @@ die() {
 }
 
 trap 'die "The script interrupted by user"' 2 15
+while ! ../dcopserver --serverid 2>/dev/null; do
+  echo '* Wait for the dcop server'
+  sleep 2
+done
 
 echo '* Running batch mode'
 ./dcop_test --batch >batch.stdout || die "Failed to run dcop_test"
