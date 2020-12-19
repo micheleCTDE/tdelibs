@@ -34,25 +34,42 @@ namespace VCARD
 	
 class KVCARD_EXPORT AdrParam : public Param
 {
+	public:
+		AdrParam();
+		AdrParam(const AdrParam&);
+		AdrParam(const TQCString&);
+		AdrParam & operator = (AdrParam&);
+		AdrParam & operator = (const TQCString&);
+		bool operator ==(AdrParam&);
+		bool operator !=(AdrParam& x) {return !(*this==x);}
+		bool operator ==(const TQCString& s) {AdrParam a(s);return(*this==a);} 
+		bool operator != (const TQCString& s) {return !(*this == s);}
 
-#include "AdrParam-generated.h"
+		virtual ~AdrParam();
+		void parse() {if(!parsed_) _parse();parsed_=true;assembled_=false;}
+
+		void assemble() {if(assembled_) return;parse();_assemble();assembled_=true;}
+
+		void _parse();
+		void _assemble();
+		const char * className() const { return "AdrParam"; }
+
+		TQStrList adrTypeList()
+		{ parse(); return adrTypeList_; }
+
+		TQCString textParam()
+		{ parse(); return textParam_; }
 	
-	TQStrList adrTypeList()
-	{ parse(); return adrTypeList_; }
-	
-	TQCString textParam()
-	{ parse(); return textParam_; }
-	
-	void setAdrTypeList(const TQStrList & l)
-	{ adrTypeList_ = l; assembled_ = false; }
-	
-	void setTextParam(const TQCString & s)
-	{ textParam_ = s; assembled_ = false; }
-	
-	enum AdrType {
-		AdrDom, AdrIntl, AdrPostal, AdrParcel, AdrHome, AdrWork, AdrPref,
-		AdrIANA, AdrX
-	};
+		void setAdrTypeList(const TQStrList & l)
+		{ adrTypeList_ = l; assembled_ = false; }
+
+		void setTextParam(const TQCString & s)
+		{ textParam_ = s; assembled_ = false; }
+
+		enum AdrType {
+			AdrDom, AdrIntl, AdrPostal, AdrParcel, AdrHome, AdrWork, AdrPref,
+			AdrIANA, AdrX
+		};
 	
 	private:
 		
