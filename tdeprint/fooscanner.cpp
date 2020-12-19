@@ -457,10 +457,14 @@ char *yytext;
 		{ \
 			result = tdeprint_foomatic2scanner_device->readBlock( buf, max_size ); \
 			if ( result < 0 ) \
+			{ \
 				result = 0; \
+			} \
 		} \
 		else \
+		{ \
 			result = 0; \
+		} \
 	}
 
 TQIODevice* tdeprint_foomatic2scanner_device = NULL;

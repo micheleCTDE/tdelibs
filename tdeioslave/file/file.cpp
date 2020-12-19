@@ -1446,7 +1446,8 @@ void FileProtocol::mount( bool _ro, const char *_fstype, const TQString& _dev, c
               buffer.sprintf( "%s %s %s %s 2>%s", mountProg.latin1(), readonly.data(), dev.data(), point.data(), tmp );
             else
               // mount giving device + mountpoint + fstype
-#if defined(__svr4__) && defined(__sun__) // MARCO for Solaris 8 and I
+#if defined(__svr4__) && defined(__sun__)
+							  // MACRO for Solaris 8 and I
                 // believe this is true for SVR4 in general
                 buffer.sprintf( "%s -F %s %s %s %s 2>%s"
 				mountProg.latin1()
