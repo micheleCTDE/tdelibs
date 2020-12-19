@@ -39,15 +39,32 @@ typedef TQPtrListIterator<VCard> VCardListIterator;
 
 class KVCARD_EXPORT VCardEntity : public Entity
 {
+	public:
+		VCardEntity();
+		VCardEntity(const VCardEntity&);
+		VCardEntity(const TQCString&);
+		VCardEntity & operator = (VCardEntity&);
+		VCardEntity & operator = (const TQCString&);
+		bool operator ==(VCardEntity&);
+		bool operator !=(VCardEntity& x) {return !(*this==x);}
+		bool operator ==(const TQCString& s) {VCardEntity a(s);return(*this==a);} 
+		bool operator != (const TQCString& s) {return !(*this == s);}
 
-#include "VCardEntity-generated.h"
-	
-	void setCardList(const VCardList & l);
-	VCardList & cardList();
+		virtual ~VCardEntity();
+		void parse() {if(!parsed_) _parse();parsed_=true;assembled_=false;}
+
+		void assemble() {if(assembled_) return;parse();_assemble();assembled_=true;}
+
+		void _parse();
+		void _assemble();
+		const char * className() const { return "VCardEntity"; }
+
+		void setCardList(const VCardList & l);
+		VCardList & cardList();
 	
 	private:
   
-  VCardList cardList_;
+		VCardList cardList_;
 
 };
 

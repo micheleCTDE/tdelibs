@@ -36,30 +36,47 @@ namespace VCARD
 
 class KVCARD_EXPORT ContentLine : public Entity
 {
+	public:
+		ContentLine();
+		ContentLine(const ContentLine&);
+		ContentLine(const TQCString&);
+		ContentLine & operator = (ContentLine&);
+		ContentLine & operator = (const TQCString&);
+		bool operator ==(ContentLine&);
+		bool operator !=(ContentLine& x) {return !(*this==x);}
+		bool operator ==(const TQCString& s) {ContentLine a(s);return(*this==a);} 
+		bool operator != (const TQCString& s) {return !(*this == s);}
 
-#include "ContentLine-generated.h"
-	
-	TQCString	group()		{ parse(); return group_;	}
-	TQCString	name()		{ parse(); return name_;	}
-	Value	*	value()		{ parse(); return value_;	}
-	ParamList	paramList()	{ parse(); return paramList_;	}
-	ParamType	paramType()	{ parse(); return paramType_;	}
-	ValueType	valueType()	{ parse(); return valueType_;	}
-	EntityType	entityType()	{ parse(); return entityType_;	}
-	
-	void setGroup		(const TQCString & s)
-	{ group_ = s; assembled_ = false; }
-	
-	void setName		(const TQCString & s)
-	{ name_ = s; assembled_ = false; }
-	
-	void setValue		(Value *s)
-	{ value_ = s; assembled_ = false; }
-	
-	void setParamList	(const ParamList & l)
-	{ paramList_ = l; assembled_ = false; }
+		virtual ~ContentLine();
+		void parse() {if(!parsed_) _parse();parsed_=true;assembled_=false;}
 
-	void clear		();
+		void assemble() {if(assembled_) return;parse();_assemble();assembled_=true;}
+
+		void _parse();
+		void _assemble();
+		const char * className() const { return "ContentLine"; }
+
+		TQCString	group()		{ parse(); return group_;	}
+		TQCString	name()		{ parse(); return name_;	}
+		Value	*	value()		{ parse(); return value_;	}
+		ParamList	paramList()	{ parse(); return paramList_;	}
+		ParamType	paramType()	{ parse(); return paramType_;	}
+		ValueType	valueType()	{ parse(); return valueType_;	}
+		EntityType	entityType()	{ parse(); return entityType_;	}
+
+		void setGroup		(const TQCString & s)
+		{ group_ = s; assembled_ = false; }
+
+		void setName		(const TQCString & s)
+		{ name_ = s; assembled_ = false; }
+
+		void setValue		(Value *s)
+		{ value_ = s; assembled_ = false; }
+
+		void setParamList	(const ParamList & l)
+		{ paramList_ = l; assembled_ = false; }
+
+		void clear		();
 	
 	private:
 		

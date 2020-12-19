@@ -34,20 +34,37 @@ namespace VCARD
 
 class KVCARD_EXPORT AgentParam : public Param
 {
-	
-#include "AgentParam-generated.h"
-	
-	bool refer()
-	{ parse(); return refer_; }
-	
-	URIValue uri()
-	{ parse(); return uri_; }
-	
-	void setRefer(bool b)
-	{ refer_ = b; assembled_ = false; }
+	public:
+		AgentParam();
+		AgentParam(const AgentParam&);
+		AgentParam(const TQCString&);
+		AgentParam & operator = (AgentParam&);
+		AgentParam & operator = (const TQCString&);
+		bool operator ==(AgentParam&);
+		bool operator !=(AgentParam& x) {return !(*this==x);}
+		bool operator ==(const TQCString& s) {AgentParam a(s);return(*this==a);} 
+		bool operator != (const TQCString& s) {return !(*this == s);}
 
-	void setURI(const TQCString & s)
-	{ uri_ = s; assembled_ = false; }
+		virtual ~AgentParam();
+		void parse() {if(!parsed_) _parse();parsed_=true;assembled_=false;}
+
+		void assemble() {if(assembled_) return;parse();_assemble();assembled_=true;}
+
+		void _parse();
+		void _assemble();
+		const char * className() const { return "AgentParam"; }
+	
+		bool refer()
+		{ parse(); return refer_; }
+
+		URIValue uri()
+		{ parse(); return uri_; }
+
+		void setRefer(bool b)
+		{ refer_ = b; assembled_ = false; }
+
+		void setURI(const TQCString & s)
+		{ uri_ = s; assembled_ = false; }
 	
 	private:
 		
