@@ -1,6 +1,5 @@
 INCLUDES = \
 	-I$(srcdir)/include \
-	-I$(srcdir)/include/generated \
 	$(all_includes)
 
 ### KDE 4.0: either make noinst or rename to something like libkvcard
