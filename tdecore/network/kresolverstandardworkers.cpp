@@ -199,7 +199,7 @@ namespace
 # elif defined(HAVE_GETHOSTBYNAME_R) && (!defined(AF_INET6) || !defined(HAVE_GETHOSTBYNAME2))
 #  define USE_GETHOSTBYNAME_R
 # elif defined(HAVE_GETHOSTBYNAME2)
-#  define USE_GETHOSTBYNAME2)
+#  define USE_GETHOSTBYNAME2
 # else
 #  define USE_GETHOSTBYNAME
 # endif

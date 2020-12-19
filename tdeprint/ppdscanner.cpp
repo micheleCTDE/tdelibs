@@ -552,10 +552,14 @@ TQIODevice *tdeprint_ppdscanner_device = NULL;
 		{ \
 			result = tdeprint_ppdscanner_device->readBlock(buf,max_size); \
 			if (result < 0) \
+			{ \
 				result = 0; \
+			} \
 		} \
 		else \
+		{ \
 			result = 0; \
+		} \
 	}
 int tdeprint_ppdscanner_lno = 0;
 

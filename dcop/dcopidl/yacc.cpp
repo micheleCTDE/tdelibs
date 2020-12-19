@@ -1128,7 +1128,9 @@ while (YYID (0))
 # define YYDPRINTF(Args)			\
 do {						\
   if (yydebug)					\
+	{ \
     YYFPRINTF Args;				\
+	} \
 } while (YYID (0))
 
 # define YY_SYMBOL_PRINT(Title, Type, Value, Location)			  \

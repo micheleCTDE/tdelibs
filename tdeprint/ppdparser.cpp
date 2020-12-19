@@ -578,13 +578,17 @@ while (0)
 # define YYDPRINTF(Args)			\
 do {						\
   if (yydebug)					\
+	{ \
     YYFPRINTF Args;				\
+	} \
 } while (0)
 
 # define YYDSYMPRINT(Args)			\
 do {						\
   if (yydebug)					\
+	{ \
     yysymprint Args;				\
+	} \
 } while (0)
 
 # define YYDSYMPRINTF(Title, Token, Value, Location)		\

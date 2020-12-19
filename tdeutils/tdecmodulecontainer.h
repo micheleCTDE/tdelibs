@@ -203,8 +203,12 @@ extern "C" \
 	{ \
 		TQStringList modList = TQStringList::split( ",", TQString(modules).remove( " " )); \
 		for ( TQStringList::Iterator it = modList.begin(); it != modList.end(); ++it ) \
+		{ \
 			if ( TDECModuleLoader::testModule( *it ) ) \
+			{ \
 				return true; \
+			} \
+		} \
 		return false; \
 	} \
 }
