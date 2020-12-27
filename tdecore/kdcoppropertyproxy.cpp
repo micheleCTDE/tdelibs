@@ -121,6 +121,22 @@ TQValueList<TQCString> KDCOPPropertyProxy::functions( TQObject *object )
   return res;
 }
 
+#define MARSHAL( type ) \
+  case TQVariant::type: \
+  { \
+    reply << prop.to##type(); \
+    break; \
+  }
+
+#define DEMARSHAL( type, val ) \
+  case TQVariant::type: \
+  { \
+    val v; \
+    stream >> v; \
+    prop = TQVariant( v ); \
+    break; \
+  }
+
 bool KDCOPPropertyProxy::processPropertyRequest( const TQCString &fun, const TQByteArray &data,
                                                  TQCString &replyType, TQByteArray &replyData,
                                                  TQObject *object )
@@ -184,15 +200,6 @@ bool KDCOPPropertyProxy::processPropertyRequest( const TQCString &fun, const TQB
     if ( type == TQVariant::Invalid )
       return false;
 
-#define DEMARSHAL( type, val ) \
-  case TQVariant::type: \
-    { \
-      val v; \
-      stream >> v; \
-      prop = TQVariant( v ); \
-    } \
-    break;
-
     typedef TQValueList<TQVariant> ListType;
     typedef TQMap<TQString,TQVariant> MapType;
 
@@ -250,11 +257,6 @@ bool KDCOPPropertyProxy::processPropertyRequest( const TQCString &fun, const TQB
 
     replyType = prop.typeName();
     TQDataStream reply( replyData, IO_WriteOnly );
-
-#define MARSHAL( type ) \
-  case TQVariant::type: \
-    reply << prop.to##type(); \
-    break;
 
     switch ( prop.type() )
     {

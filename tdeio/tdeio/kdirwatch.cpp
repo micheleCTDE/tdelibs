@@ -1549,10 +1549,14 @@ void KDirWatchPrivate::checkFAMEvent(FAMEvent* fe)
             removeEntry(0,e->path,sub_entry); // <e> can be invalid here!!
             sub_entry->m_status = Normal;
             if (!useFAM(sub_entry))
+            {
 #ifdef HAVE_INOTIFY
               if (!useINotify(sub_entry ))
 #endif
+              {
                 useStat(sub_entry);
+              }
+            }
           }
           break;
         }

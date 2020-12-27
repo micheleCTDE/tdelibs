@@ -1952,8 +1952,10 @@ kdDebug(6200) << "box " << box << " b " << box->inlineBox() << " isText " << box
     	&& !(*ebit)->isInlineTextBox()) {
       EditableCaretBoxIterator copy = ebit;
       --ebit;
-      if (ebit == (*_it)->preBegin()) /*adjacent = false;
-      else */ebit = copy;
+      if (ebit == (*_it)->preBegin())
+				/*adjacent = false;
+      else */
+				ebit = copy;
     }/*end if*/
 #endif
 #if 0
