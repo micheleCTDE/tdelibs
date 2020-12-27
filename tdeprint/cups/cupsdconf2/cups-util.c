@@ -237,11 +237,11 @@ cupsGetConf(void)
 
   while ((bytes =
 #if CUPS_VERSION_MAJOR < 1 || (CUPS_VERSION_MAJOR == 1 && CUPS_VERSION_MINOR < 2)
-          httpRead
+          httpRead(cups_server, buffer, sizeof(buffer))
 #else
-          httpRead2
+          httpRead2(cups_server, buffer, sizeof(buffer))
 #endif
-          (cups_server, buffer, sizeof(buffer))) > 0)
+		) > 0)
   {
     write(fd, buffer, bytes);
   }
@@ -341,21 +341,22 @@ cupsPutConf(const char *name)		/* I - Name of the config file to send */
 	        break;
 	}
 	else
+	{
 #if CUPS_VERSION_MAJOR < 1 || (CUPS_VERSION_MAJOR == 1 && CUPS_VERSION_MINOR < 2)
-          httpWrite
+          httpWrite(cups_server, buffer, bytes);
 #else
-          httpWrite2
+          httpWrite2(cups_server, buffer, bytes);
 #endif
-              (cups_server, buffer, bytes);
+	}
 
     if (status == HTTP_CONTINUE)
     {
 #if CUPS_VERSION_MAJOR < 1 || (CUPS_VERSION_MAJOR == 1 && CUPS_VERSION_MINOR < 2)
-        httpWrite
+        httpWrite(cups_server, buffer, 0);
 #else
-        httpWrite2
+        httpWrite2(cups_server, buffer, 0);
 #endif
-            (cups_server, buffer, 0);
+
 	while ((status = httpUpdate(cups_server)) == HTTP_CONTINUE);
     }
 
