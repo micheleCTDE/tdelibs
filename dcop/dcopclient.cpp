@@ -436,9 +436,9 @@ static void DCOPProcessMessage(IceConn iceConn, IcePointer clientObject,
                     return;
                 }
             }
+            tqWarning("Very strange! got a DCOPReplyDelayed opcode, but we were not waiting for a reply!");
+            return;
         }
-        tqWarning("Very strange! got a DCOPReplyDelayed opcode, but we were not waiting for a reply!");
-        return;
     case DCOPCall:
     case DCOPFind:
     case DCOPSend:

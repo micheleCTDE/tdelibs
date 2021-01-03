@@ -1105,13 +1105,15 @@ void RenderTableSection::addCell( RenderTableCell *cell, RenderTableRow *row )
 		    grid[cRow].height = height;
 		break;
 	    case Relative:
+		  {
 #if 0
 		// we treat this as variable. This is correct according to HTML4, as it only specifies length for the height.
 		if ( cRowHeight.type == Variable ||
 		     ( cRowHeight.type == Relative && cRowHeight.value < height.value ) )
 		     grid[cRow].height = height;
-		     break;
 #endif
+		     break;
+			}
 	    default:
 		break;
 	    }
