@@ -479,7 +479,9 @@ TQVariant TDEConfigBase::readPropertyEntry( const char *pKey,
       case TQVariant::Quaternion:
       case TQVariant::UserType:
 #endif // USE_QT4
+      {
           break;
+      }
   }
 
   Q_ASSERT( 0 );
@@ -1404,7 +1406,9 @@ void TDEConfigBase::writeEntry ( const char *pKey, const TQVariant &prop,
     case TQVariant::Quaternion:
     case TQVariant::UserType:
 #endif // USE_QT4
+      {
         break;
+      }
     }
 
   Q_ASSERT( 0 );

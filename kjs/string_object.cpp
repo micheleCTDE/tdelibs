@@ -570,7 +570,9 @@ Value StringProtoFuncImp::call(ExecState *exec, Object &thisObj, const List &arg
     result = String(s);
     break;
   case LocaleCompare:
+  {
     return Number(localeCompare(s, a0.toString(exec)));
+  }
 #ifndef KJS_PURE_ECMA
   case Big:
     result = String("<big>" + s + "</big>");
