@@ -20,4 +20,6 @@ install( FILES
     pdf2ps.xml poster.desktop poster.xml
   DESTINATION ${DATA_INSTALL_DIR}/kdeprint/filters )
 
-install( PROGRAMS imagetops DESTINATION ${BIN_INSTALL_DIR} )
+if( WITH_IMAGETOPS_BINARY )
+  install( PROGRAMS imagetops DESTINATION ${BIN_INSTALL_DIR} )
+endif()
