@@ -75,6 +75,7 @@ OPTION( WITH_LIBART "Enable libart support (for SVG icons)" ${WITH_ALL_OPTIONS} 
 OPTION( WITH_LIBIDN "Enable support for libidn" ${WITH_ALL_OPTIONS} )
 OPTION( WITH_SSL "Enable support for SSL" ON )
 OPTION( WITH_CUPS "Enable CUPS support" ON )
+OPTION( WITH_IMAGETOPS_BINARY "Enable installation of imagetops binary" ${WITH_ALL_OPTIONS} )
 OPTION( WITH_LUA "Enable LUA support" ${WITH_ALL_OPTIONS} )
 OPTION( WITH_TIFF "Enable tiff support" ${WITH_ALL_OPTIONS} )
 OPTION( WITH_JASPER "Enable jasper (jpeg2k) support" ${WITH_ALL_OPTIONS} )

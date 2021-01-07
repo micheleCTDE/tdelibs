@@ -34,4 +34,6 @@ install(
   DESTINATION ${DATA_INSTALL_DIR}/tdeprint/filters
 )
 
-install( PROGRAMS imagetops DESTINATION ${BIN_INSTALL_DIR} )
+if( WITH_IMAGETOPS_BINARY )
+  install( PROGRAMS imagetops DESTINATION ${BIN_INSTALL_DIR} )
+endif()
