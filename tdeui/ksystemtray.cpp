@@ -81,7 +81,7 @@ KSystemTray::KSystemTray( TQWidget* parent, const char* name )
 
     if (parentWidget())
     {
-        new TDEAction(i18n("Minimize"), TDEShortcut(),
+        new TDEAction(i18n("Minimize"), "view-restore", TDEShortcut(),
                     TQT_TQOBJECT(this), TQT_SLOT( minimizeRestoreAction() ),
                     d->actionCollection, "minimizeRestore");
 #ifdef Q_WS_X11
