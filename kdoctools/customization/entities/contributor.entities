@@ -18,7 +18,7 @@
     Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
 
     Send suggestions, comments, etc. to the TDE development team mailing list
-    <trinity-devel@lists.pearsoncomputing.net>.
+    <devels@trinitydesktop.org>.
 
     USAGE
 
@@ -447,4 +447,4 @@
 <!ENTITY Danny.Allen.mail '<email>danny@dannyallen.co.uk</email>'>
 
 <!ENTITY tde-authors '<personname><surname>The &tde; Team</surname></personname>'>
-<!ENTITY tde-authors.mail '<email>trinity-devel@lists.pearsoncomputing.net</email>'>
+<!ENTITY tde-authors.mail '<email>devels@trinitydesktop.org</email>'>
