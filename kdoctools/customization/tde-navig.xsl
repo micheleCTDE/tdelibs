@@ -202,7 +202,7 @@
         </div>
 <div id="comments" style="position:relative; top: 5px; left: 1em; height:85px; width: 50%; color: #000000">
 	<p>Would you like to comment or contribute an update to this page?<br/>
-        Send feedback to the <a href="mailto:trinity-devel@lists.pearsoncomputing.net" style="background:transparent; color:#000000; text-decoration: underline;">TDE Development Team</a></p>
+        Send feedback to the <a href="mailto:devels@trinitydesktop.org" style="background:transparent; color:#000000; text-decoration: underline;">TDE Development Team</a></p>
 	</div>
 
       </div>
