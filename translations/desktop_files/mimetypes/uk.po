@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-06-02 16:07+0200\n"
+"POT-Creation-Date: 2021-04-11 18:20+0000\n"
 "PO-Revision-Date: 2020-07-21 13:31+0000\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: Ukrainian <https://mirror.git.trinitydesktop.org/weblate/"
@@ -548,7 +548,7 @@ msgid "Script (possibly executable)"
 msgstr "Скрипт, який, можливо, можна виконати"
 
 #. Comment
-#: application/x-executable.desktop:2
+#: application/x-executable.desktop:2 application/x-pie-executable.desktop:2
 msgid "Executable File"
 msgstr "Програма"
 

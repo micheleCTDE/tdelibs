@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-06-02 16:07+0200\n"
+"POT-Creation-Date: 2021-04-11 18:20+0000\n"
 "PO-Revision-Date: 2020-08-22 23:31+0000\n"
 "Last-Translator: Slávek Banko <slavek.banko@axis.cz>\n"
 "Language-Team: Czech <https://mirror.git.trinitydesktop.org/weblate/projects/"
@@ -547,7 +547,7 @@ msgid "Script (possibly executable)"
 msgstr "Skript (pravděpodobně spustitelný)"
 
 #. Comment
-#: application/x-executable.desktop:2
+#: application/x-executable.desktop:2 application/x-pie-executable.desktop:2
 msgid "Executable File"
 msgstr "Spustitelný soubor"
 
