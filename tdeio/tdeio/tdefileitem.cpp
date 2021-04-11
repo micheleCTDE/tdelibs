@@ -700,7 +700,7 @@ TQPixmap KFileItem::pixmap( int _size, int _state ) const
   if (p.isNull())
       kdWarning() << "Pixmap not found for mimetype " << m_pMimeType->name() << endl;
 
-  if ( mime->name() == "application/x-executable" ) {
+  if ( mime->name() == "application/x-executable" || mime->name() == "application/x-pie-executable" ) {
 	// At first glance it might seem to be a good idea to
 	// look for .desktop files for this executable before resorting to the embedded icon
 	// in the same fashion as the minicli, but on close examination this is NOT A GOOD IDEA.
