@@ -10,4 +10,5 @@
 #################################################
 
 
-add_subdirectory( dbus )
+#add_subdirectory( dbus )
+add_subdirectory( tdedbus )
