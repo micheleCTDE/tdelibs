@@ -119,6 +119,13 @@ unsigned int reverse_bits(unsigned int x)
 // Helper function implemented in tdestoragedevice.cpp
 TQString decodeHexEncoding(TQString str);
 
+extern "C" {
+	KDE_EXPORT TDEHardwareDevices* create_tdeHardwareDevices()
+	{
+		return new TDEHardwareDevices();
+	}
+}
+
 TDEHardwareDevices::TDEHardwareDevices() {
 	// Initialize members
 	pci_id_map = 0;

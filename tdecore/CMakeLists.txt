@@ -17,7 +17,6 @@ add_subdirectory( tests )
 if( WITH_TDEHWLIB )
   add_subdirectory( tdehw )
   set( TDEHW_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/tdehw )
-  set( TDEHW_LIB tdehw-static )
 endif( WITH_TDEHWLIB )
 
 if( WITH_LIBART )
@@ -140,8 +139,8 @@ set( ${target}_SRCS
 
 tde_add_library( ${target} SHARED AUTOMOC
   SOURCES ${${target}_SRCS}
-  VERSION 14.0.0
-  EMBED tdecorenetwork-static ${TDEHW_LIB}
+  VERSION 14.1.0
+  EMBED tdecorenetwork-static
   LINK DCOP-shared tdefx-shared ICE SM ${ZLIB_LIBRARIES}
   LINK_PRIVATE ltdlc-static ${KDESVGICONS} ${XCOMPOSITE_LIBRARIES}
     ${LIBIDN_LIBRARIES} ${LIBBFD_LIBRARIES} ${LIB_UTIL} ${GAMIN_LIBRARIES}
