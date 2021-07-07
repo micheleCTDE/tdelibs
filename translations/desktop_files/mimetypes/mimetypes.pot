@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-04-11 18:20+0000\n"
+"POT-Creation-Date: 2021-07-07 18:16+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -57,22 +57,19 @@ msgid "MBOX Mail Folder"
 msgstr ""
 
 #. Comment
-#: application/msexcel.desktop:7
-#: application/vnd.ms-excel.desktop:6
+#: application/msexcel.desktop:7 application/vnd.ms-excel.desktop:6
 #: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.desktop:6
 msgid "Microsoft Excel Spreadsheet"
 msgstr ""
 
 #. Comment
-#: application/mspowerpoint.desktop:7
-#: application/vnd.ms-powerpoint.desktop:6
+#: application/mspowerpoint.desktop:7 application/vnd.ms-powerpoint.desktop:6
 #: application/vnd.openxmlformats-officedocument.presentationml.presentation.desktop:6
 msgid "Microsoft PowerPoint Presentation"
 msgstr ""
 
 #. Comment
-#: application/msword.desktop:8
-#: application/vnd.ms-word.desktop:6
+#: application/msword.desktop:8 application/vnd.ms-word.desktop:6
 #: application/vnd.openxmlformats-officedocument.wordprocessingml.document.desktop:6
 msgid "Microsoft Word Document"
 msgstr ""
@@ -153,8 +150,7 @@ msgid "Mozilla XUL File"
 msgstr ""
 
 #. Comment
-#: application/vnd.ms-access.desktop:5
-#: application/x-msaccess.desktop:6
+#: application/vnd.ms-access.desktop:5 application/x-msaccess.desktop:6
 msgid "Microsoft Access Database"
 msgstr ""
 
@@ -520,8 +516,7 @@ msgid "dBASE Document"
 msgstr ""
 
 #. Comment
-#: application/x-deb.desktop:6
-#: application/x-debian-package.desktop:7
+#: application/x-deb.desktop:6 application/x-debian-package.desktop:7
 msgid "Debian Package"
 msgstr ""
 
@@ -551,8 +546,7 @@ msgid "Script (possibly executable)"
 msgstr ""
 
 #. Comment
-#: application/x-executable.desktop:2
-#: application/x-pie-executable.desktop:2
+#: application/x-executable.desktop:2 application/x-pie-executable.desktop:2
 msgid "Executable File"
 msgstr ""
 
@@ -662,8 +656,7 @@ msgid "Java Web Start application"
 msgstr ""
 
 #. Comment
-#: application/x-javascript.desktop:6
-#: text/javascript.desktop:5
+#: application/x-javascript.desktop:6 text/javascript.desktop:5
 msgid "JavaScript File"
 msgstr ""
 
@@ -863,8 +856,7 @@ msgid "Shared Library"
 msgstr ""
 
 #. Comment
-#: application/x-shellscript.desktop:2
-#: text/x-shellscript.desktop:2
+#: application/x-shellscript.desktop:2 text/x-shellscript.desktop:2
 msgid "Shell Script"
 msgstr ""
 
@@ -1069,8 +1061,7 @@ msgid "C64 SID Music"
 msgstr ""
 
 #. Comment
-#: audio/vnd.rn-realaudio.desktop:7
-#: audio/x-pn-realaudio.desktop:5
+#: audio/vnd.rn-realaudio.desktop:7 audio/x-pn-realaudio.desktop:5
 msgid "RealAudio File"
 msgstr ""
 
