@@ -91,16 +91,4 @@ enum TDEDisplayPowerLevel {
 };
 };
 
-namespace TDEHardwareEvent {
-enum TDEHardwareEvent {
-	HardwareListModified,
-	MountTableModified,
-	HardwareAdded,
-	HardwareRemoved,
-	HardwareUpdated,
-	Other,
-	Last = Other
-};
-};
-
 #endif // _TDEHWCOMMON_H

@@ -250,8 +250,6 @@ class TDECORE_EXPORT TDEHardwareDevices : public TQObject
 		void hardwareAdded(TDEGenericDevice*);
 		void hardwareRemoved(TDEGenericDevice*);
 		void hardwareUpdated(TDEGenericDevice*);
-		void mountTableModified();
-		void hardwareEvent(TDEHardwareEvent::TDEHardwareEvent, TQString uuid);
 
 		/**
 		* @param keycode the code of the key that was pressed/released
