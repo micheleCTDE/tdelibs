@@ -719,6 +719,7 @@ TQString TDEStorageDevice::mountPath() {
 			if ((testNode == deviceNode()) || (testNode == mappedName()) || (testNode == ("/dev/disk/by-uuid/" + diskUUID()))) {
 				TQString ret = *mountInfo.at(1);
 				ret.replace("\\040", " ");
+				file.close();
 				return ret;
 			}
 			lines += line;
