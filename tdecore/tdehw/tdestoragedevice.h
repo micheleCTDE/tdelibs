@@ -350,13 +350,6 @@ class TDECORE_EXPORT TDEStorageDevice : public TDEGenericDevice
 		TQStringVariantMap ejectDrive();
 
 		/**
-		 * @param path Full path to arbitrary file or directory
-		 * @return TQString with type of file system containing the given file,
-		 * or TQString::null if file system type unknown
-		 */
-		static TQString determineFileSystemType(TQString path);
-
-		/**
 		 * Set the unlock password to use in subsequent LUKS operations
 		 * @see cryptClearOperationsUnlockPassword
 		 *
