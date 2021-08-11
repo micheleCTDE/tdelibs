@@ -199,11 +199,6 @@ class TDECORE_EXPORT TDEStorageDevice : public TDEGenericDevice
 		TQString mappedName();
 
 		/**
-		* Find and store the alternative mapped name of a mapped device
-		*/
-		void updateMappedName();
-
-		/**
 		 * @return an OR-ed combination of TDEDiskDeviceType::TDEDiskDeviceType type flags
 		 */
 		TDEDiskDeviceType::TDEDiskDeviceType diskType();
@@ -493,6 +488,16 @@ class TDECORE_EXPORT TDEStorageDevice : public TDEGenericDevice
 		 * @internal
 		 */
 		void internalGetLUKSKeySlotStatus();
+
+		/**
+		* Find and store the alternative mapped name of a mapped device
+		*/
+		void internalUpdateMappedName();
+
+		/**
+		* Find and store the mount point of the device, if any
+		*/
+		void internalUpdateMountPath();
 
 	private:
 		TQString m_mappedName;  // Alternative name for a mapped device
