@@ -17,7 +17,7 @@ cmake_minimum_required( VERSION 2.8.12 )
 project( tdelibs )
 
 set( PACKAGE tdelibs )
-set( VERSION R14.0.11 )
+set( VERSION R14.0.12 )
 
 
 ##### include essential cmake modules ###########
