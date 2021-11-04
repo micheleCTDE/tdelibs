@@ -212,6 +212,12 @@ public:
        */
       void removed( const TQString & text );
 
+      /**
+       * This signal is emitted when the user renames a list item.
+       * @since R14.1.0
+       */
+      void renamed( const TQString &from, const TQString &to );
+
    protected slots:
       //the names should be self-explaining
       void moveItemUp();
