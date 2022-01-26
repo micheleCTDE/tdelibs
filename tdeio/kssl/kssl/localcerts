@@ -34,3 +34,5 @@ GeoTrust_Universal_CA.pem
 GeoTrust_Universal_CA2.pem
 quovadis.pem
 ac_offline_raiz_certicamara.pem
+isrg-root-x1.pem
+isrg-root-x2.pem
