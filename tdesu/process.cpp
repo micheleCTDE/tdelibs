@@ -359,6 +359,7 @@ int PtyProcess::exec(const TQCString &command, const QCStringList &args)
         putenv(const_cast<TQCString&>(*it).data());
     }
     unsetenv("TDE_FULL_SESSION");
+    unsetenv("XDG_RUNTIME_DIR");
     
     // set temporarily LC_ALL to C, for su (to be able to parse "Password:")
     const char* old_lc_all = getenv( "LC_ALL" );
