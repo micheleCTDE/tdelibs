@@ -120,6 +120,7 @@ tde_l10n_create_template(
     "^tdecore/tdeconfig_compiler/example/"
     "^tdeio/"
     "^tdeioslave/"
+    "^tdemarkdown/md4c/"
     "^tdeprint/"
     "^tdeui/colors/"
     "^tdestyles/.*/config/"

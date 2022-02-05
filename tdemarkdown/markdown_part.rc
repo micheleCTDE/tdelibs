@@ -1,0 +1,4 @@
+<!DOCTYPE kpartgui SYSTEM "kpartgui.dtd">
+<kpartgui name="MarkdownPart" version="1">
+<StatusBar/>
+</kpartgui>
