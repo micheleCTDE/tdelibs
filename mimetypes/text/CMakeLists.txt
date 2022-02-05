@@ -21,6 +21,7 @@ tde_create_translated_desktop(
     x-bibtex.desktop rdf.desktop rss.desktop calendar.desktop x-adasrc.desktop x-perl.desktop
     x-csv.desktop x-latex.desktop x-xslfo.desktop x-xslt.desktop vnd.wap.wml.desktop x-katefilelist.desktop
     docbook.desktop x-mswinurl.desktop x-hex.desktop vnd.abc.desktop javascript.desktop x-python.desktop
+    markdown.desktop
   DESTINATION ${MIME_INSTALL_DIR}/text
   PO_DIR mimetypes
 )
