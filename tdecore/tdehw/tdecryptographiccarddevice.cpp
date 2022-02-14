@@ -709,7 +709,7 @@ int TDECryptographicCardDevice::decryptDataEncryptedWithCertPublicKey(TQValueLis
 	int ret = -1;
 
 	if (!m_watcherObject) {
-		if (errstr) *errstr = i18n("Card watcher object not available");
+		if (errstr) *errstr = i18n("Internal error: card watcher object not available");
 		return -1;
 	}
 

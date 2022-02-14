@@ -227,13 +227,18 @@ TQString TDEGenericDevice::busID() {
 TQString TDEGenericDevice::friendlyName() {
 	if (m_friendlyName.isNull()) {
 		if (type() == TDEGenericDeviceType::RootSystem) {
-			m_friendlyName = "Linux System";
+#ifdef __linux__
+			m_friendlyName = i18n("Linux System");
+#else  // __linux__
+            // Just in case this somehow can be supported on a non-linux system
+			m_friendlyName = i18n("Local System");
+#endif // __linux__
 		}
 		else if (type() == TDEGenericDeviceType::Root) {
 			TQString friendlyDriverName = systemPath();
 			friendlyDriverName.truncate(friendlyDriverName.length()-1);
 			friendlyDriverName.remove(0, friendlyDriverName.findRev("/")+1);
-			m_friendlyName = friendlyDriverName;
+			m_friendlyName = i18n("Device directory (%1)").arg(friendlyDriverName);
 		}
 		else if (m_modAlias.lower().startsWith("pci")) {
 			m_friendlyName = TDEGlobal::hardwareDevices()->findPCIDeviceName(m_vendorID, m_modelID, m_subvendorID, m_submodelID);

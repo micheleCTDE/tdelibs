@@ -2389,6 +2389,7 @@ TDEGenericDevice* TDEHardwareDevices::classifyUnknownDevice(udev_device* dev, TD
 				}
 				else if (usbInterfaceClass == 14) {
 					// Fingerprint Reader
+					// NOTE: usb class 14 is actually for "Video" devices but uvc devices (webcams) should have been handled above
 					if (!device) device = new TDEGenericDevice(TDEGenericDeviceType::BiometricSecurity);
 				}
 				else if (usbInterfaceClass == 254) {
@@ -4200,10 +4201,12 @@ TQString TDEHardwareDevices::getFriendlyDeviceTypeStringFromType(TDEGenericDevic
 
 	// Keep this in sync with the TDEGenericDeviceType definition in the header
 	if (query == TDEGenericDeviceType::Root) {
-		ret = i18n("Root");
+		//i18n: this represents a pseudo device type of a device class directory like /sys/devices/* on linux
+		ret = i18n("Device directory");
 	}
 	else if (query == TDEGenericDeviceType::RootSystem) {
-		ret = i18n("System Root");
+		//i18n: this represents the whole local system and /sys/devices/ directory
+		ret = i18n("Root System");
 	}
 	else if (query == TDEGenericDeviceType::CPU) {
 		ret = i18n("CPU");
@@ -4278,7 +4281,7 @@ TQString TDEHardwareDevices::getFriendlyDeviceTypeStringFromType(TDEGenericDevic
 		ret = i18n("Camera");
 	}
 	else if (query == TDEGenericDeviceType::TextIO) {
-		ret = i18n("Text I/O");
+		ret = i18n("TTY Device");
 	}
 	else if (query == TDEGenericDeviceType::Serial) {
 		ret = i18n("Serial Communications Controller");
