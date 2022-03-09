@@ -277,8 +277,11 @@ namespace tdehtml
         bool isTransparent() const { return isFullyTransparent; }
         bool isErrorImage() const { return m_hadError; }
         bool isBlockedImage() const { return m_wasBlocked; }
+        bool isVectorImage() const { return isSVG; }
         const TQString& suggestedFilename() const { return m_suggestedFilename; }
         void setSuggestedFilename( const TQString& s ) { m_suggestedFilename = s;  }
+        TQByteArray svg() const { return svgData; }
+        const TQString svgExtension() const { return (isSVGZ ? "svgz" : (isSVG ? "svg" : TQString::null)); }
 #ifdef IMAGE_TITLES
         const TQString& suggestedTitle() const { return m_suggestedTitle; }
         void setSuggestedTitle( const TQString& s ) { m_suggestedTitle = s;  }
@@ -313,10 +316,15 @@ namespace tdehtml
 #ifdef IMAGE_TITLES
         TQString m_suggestedTitle;
 #endif
-	TQMovie* m;
+        TQMovie*  m;
         TQPixmap* p;
-	TQPixmap* scaled;
-	TQPixmap* bg;
+        TQPixmap* scaled;
+        TQPixmap* bg;
+
+        bool        isSVG, isSVGZ;
+        TQByteArray svgData;
+        TQPixmap   *svgRender;
+
         QRgb bgColor;
         TQSize bgSize;
         mutable TQPixmap* pixPart;

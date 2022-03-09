@@ -33,7 +33,7 @@ set( target tdehtmlmisc )
 set( ${target}_SRCS
   decoder.cpp loader.cpp loader_jpeg.cpp guess_ja.cpp
   htmlhashes.cpp helper.cpp arena.cpp stringit.cpp
-  knsplugininstaller.cpp
+  knsplugininstaller.cpp svgrender.cpp
 )
 
 tde_add_library( ${target} STATIC_PIC AUTOMOC

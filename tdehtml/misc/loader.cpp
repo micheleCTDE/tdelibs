@@ -74,6 +74,8 @@
 #include <tdetempfile.h>
 #endif
 
+#include "svgrender.h"
+
 #include "html/html_documentimpl.h"
 #include "css/css_stylesheetimpl.h"
 #include "xml/dom_docimpl.h"
@@ -461,7 +463,7 @@ private:
 
 static TQString buildAcceptHeader()
 {
-    return "image/png, image/jpeg, video/x-mng, image/jp2, image/gif;q=0.5,*/*;q=0.1";
+    return "image/png, image/jpeg, image/svg+xml, video/x-mng, image/jp2, image/gif;q=0.5,*/*;q=0.1";
 }
 
 // -------------------------------------------------------------------------------------
@@ -490,6 +492,18 @@ CachedImage::CachedImage(DocLoader* dl, const DOMString &url, TDEIO::CacheContro
         m_wasBlocked = true;
         CachedObject::finish();
     }
+
+    /* SVG support */
+    isSVGZ    = url.string().lower().endsWith(".svgz"); // used for setting correct temp file extension
+    isSVG     = url.string().lower().endsWith(".svg") || isSVGZ;
+    svgData   = TQByteArray();
+    svgRender = new TQPixmap();
+#ifndef HAVE_LIBART
+    if(isSVG)
+    {
+        kdDebug(6060) << url.string() << " is a SVG(Z) file but tdelibs was compiled without LIBART support" << endl;
+    }
+#endif
 }
 
 CachedImage::~CachedImage()
@@ -654,6 +668,12 @@ const TQPixmap &CachedImage::pixmap( ) const
         else
             return m->framePixmap();
     }
+
+    else if(isSVG)
+    {
+        return *svgRender;
+    }
+
     else if(p)
         return *p;
 
@@ -663,15 +683,56 @@ const TQPixmap &CachedImage::pixmap( ) const
 
 TQSize CachedImage::pixmap_size() const
 {
-    if (m_wasBlocked) return Cache::blockedPixmap->size();
-    return (m_hadError ? Cache::brokenPixmap->size() : m ? m->framePixmap().size() : ( p ? p->size() : TQSize()));
+    if(m_wasBlocked)
+    {
+        return Cache::blockedPixmap->size();
+    }
+    else if(m_hadError)
+    {
+        return Cache::brokenPixmap->size();
+    }
+    else if(isSVG)
+    {
+        return svgRender->size();
+    }
+    else if(m)
+    {
+        return m->framePixmap().size();
+    }
+    else if(p)
+    {
+        return p->size();
+    }
+    else
+    {
+        return TQSize();
+    }
 }
 
 
 TQRect CachedImage::valid_rect() const
 {
-    if (m_wasBlocked) return Cache::blockedPixmap->rect();
-    return (m_hadError ? Cache::brokenPixmap->rect() : m ? TQRect(m->getValidRect()) : ( p ? TQRect(p->rect()) : TQRect()) );
+    if (m_wasBlocked)
+    {
+        return Cache::blockedPixmap->rect();
+    }
+    else if (m_hadError)
+    {
+        return Cache::brokenPixmap->rect();
+    }
+    else if(isSVG)
+    {
+        return TQRect(svgRender->rect());
+    }
+    else if(m)
+    {
+        return TQRect(m->getValidRect());
+    }
+    else if(p)
+    {
+        return TQRect(p->rect());
+    }
+    return TQRect();
 }
 
 
@@ -680,7 +741,6 @@ void CachedImage::do_notify(const TQPixmap& p, const TQRect& r)
     for (TQPtrDictIterator<CachedObjectClient> it( m_clients ); it.current();)
         it()->setPixmap( p, r, this);
 }
-
 
 void CachedImage::movieUpdated( const TQRect& r )
 {
@@ -820,6 +880,11 @@ void CachedImage::clear()
     bgSize = TQSize(-1,-1);
     delete pixPart; pixPart = 0;
 
+    isSVG     = false;
+    isSVGZ    = false;
+    svgData   = TQByteArray();
+    svgRender = 0;
+
     formatType = 0;
     typeChecked = false;
     setSize(0);
@@ -833,6 +898,32 @@ void CachedImage::data ( TQBuffer &_buffer, bool eof )
 #ifdef LOADER_DEBUG
     kdDebug( 6060 ) << this << "in CachedImage::data(buffersize " << _buffer.buffer().size() <<", eof=" << eof << endl;
 #endif
+
+    if( isSVG && eof )
+    {
+        /* Store SVG data for later use */
+        svgData = _buffer.buffer();
+
+#ifdef HAVE_LIBART
+        /* Render and store SVG as pixmap */
+        TQImage i = renderSVG(svgData, svgExtension());
+        if(i.isNull())
+        {
+            m_hadError = true;
+            return;
+        }
+
+        if(!svgRender->convertFromImage(i))
+        {
+            kdDebug(6060) << "Could not convert TQImage of rendered SVG to TQPixmap!" << endl;
+            m_hadError = true;
+        }
+#else
+        m_hadError = true;
+#endif
+        return;
+    }
+
     if ( !typeChecked )
     {
         // don't attempt incremental loading if we have all the data already
@@ -905,8 +996,8 @@ void CachedImage::finish()
     Status oldStatus = m_status;
     CachedObject::finish();
     if ( oldStatus != m_status ) {
-	const TQPixmap &pm = pixmap();
-	do_notify( pm, pm.rect() );
+        const TQPixmap &pm = pixmap();
+        do_notify( pm, pm.rect() );
     }
     TQSize s = pixmap_size();
     setSize( s.width() * s.height() * 2);
