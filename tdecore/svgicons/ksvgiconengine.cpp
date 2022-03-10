@@ -18,7 +18,6 @@
     Boston, MA 02110-1301, USA.
 */
 
-#include <tqdom.h>
 #include <tqfile.h>
 #include <tqcolor.h>
 #include <tqimage.h>
@@ -540,7 +539,7 @@ KSVGIconEngine::~KSVGIconEngine()
 	delete d;
 }
 
-bool KSVGIconEngine::load(int width, int height, const TQString &path)
+bool KSVGIconEngine::load(const TQString &path, int width, int height)
 {
 	if(path.isNull()) return false;
 
@@ -585,11 +584,24 @@ bool KSVGIconEngine::load(int width, int height, const TQString &path)
 		svgDocument.setContent(buffer);
 	}
 
-	if(svgDocument.isNull())
+  return parse(svgDocument, width, height);
+}
+
+bool KSVGIconEngine::load(int width, int height, const TQString &path)
+{
+    return load(path, width, height);
+}
+
+
+bool KSVGIconEngine::parse(const TQDomDocument& data, int width, int height)
+{
+  if(data.isNull())
+  {
 		return false;
+  }
 
 	// Check for root element
-	TQDomNode rootNode = svgDocument.namedItem("svg");
+	TQDomNode rootNode = data.namedItem("svg");
 	if(rootNode.isNull() || !rootNode.isElement())
 		return false;
 
@@ -689,6 +701,19 @@ bool KSVGIconEngine::load(int width, int height, const TQString &path)
 	d->painter->finish();
 
 	return true;
+}
+
+bool KSVGIconEngine::parse(const TQString& data, int width, int height)
+{
+  if(data.isNull())
+  {
+    return false;
+  }
+
+  TQDomDocument svgDocument("svg");
+  svgDocument.setContent(data);
+
+  return parse(svgDocument, width, height);
 }
 
 KSVGIconPainter *KSVGIconEngine::painter()
