@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-07-07 18:16+0000\n"
+"POT-Creation-Date: 2022-04-15 19:59+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1398,6 +1398,13 @@ msgstr "Dokument Teks Diperkayakan Minimum"
 #: text/html.desktop:2
 msgid "HTML Document"
 msgstr "Dokumen HTML"
+
+#. Comment
+#: text/markdown.desktop:2
+#, fuzzy
+#| msgid "Karbon14 Document"
+msgid "Markdown document"
+msgstr "Dokumen Karbon14"
 
 #. Comment
 #: text/plain.desktop:3

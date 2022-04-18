@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-07-07 18:16+0000\n"
+"POT-Creation-Date: 2022-04-15 19:59+0200\n"
 "PO-Revision-Date: 2020-08-22 23:31+0000\n"
 "Last-Translator: Slávek Banko <slavek.banko@axis.cz>\n"
 "Language-Team: Czech <https://mirror.git.trinitydesktop.org/weblate/projects/"
@@ -1395,6 +1395,13 @@ msgstr "Lehce obohacený textový dokument"
 #: text/html.desktop:2
 msgid "HTML Document"
 msgstr "Dokument HTML"
+
+#. Comment
+#: text/markdown.desktop:2
+#, fuzzy
+#| msgid "Karbon14 Document"
+msgid "Markdown document"
+msgstr "Dokument Karbon14"
 
 #. Comment
 #: text/plain.desktop:3
