@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-04-11 20:22+0000\n"
+"POT-Creation-Date: 2022-04-15 19:59+0200\n"
 "PO-Revision-Date: 2021-06-27 09:07+0000\n"
 "Last-Translator: Michele Calgaro <michele.calgaro@yahoo.it>\n"
 "Language-Team: Italian <https://mirror.git.trinitydesktop.org/weblate/"
@@ -1385,6 +1385,12 @@ msgstr "Documento di testo arricchito semplicemente"
 #: text/html.desktop:2
 msgid "HTML Document"
 msgstr "Documento HTML"
+
+#. Comment
+#: text/markdown.desktop:2
+#, fuzzy
+msgid "Markdown document"
+msgstr "Documento Karbon14"
 
 #. Comment
 #: text/plain.desktop:3
