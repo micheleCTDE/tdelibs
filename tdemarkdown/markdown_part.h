@@ -34,7 +34,7 @@ class MarkdownPart : public TDEHTMLPart
         bool openURL(const KURL& u);
 
         /* Parser */
-        TQString& parse(MD_CHAR* document);
+        TQString& parse(MD_CHAR* document, MD_CHAR* title = nullptr);
 
     private:
         TQString m_buffer;
