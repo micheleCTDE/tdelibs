@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
-# Slávek Banko <slavek.banko@axis.cz>, 2020.
+# Slávek Banko <slavek.banko@axis.cz>, 2020, 2022.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-04-15 19:59+0200\n"
-"PO-Revision-Date: 2020-08-22 23:31+0000\n"
+"PO-Revision-Date: 2022-04-19 23:20+0000\n"
 "Last-Translator: Slávek Banko <slavek.banko@axis.cz>\n"
 "Language-Team: Czech <https://mirror.git.trinitydesktop.org/weblate/projects/"
 "tdelibs/mimetypes/cs/>\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Weblate 4.1.1\n"
+"X-Generator: Weblate 4.11.2\n"
 
 #. Comment
 #: all.desktop:4
@@ -1388,9 +1388,8 @@ msgstr "Dokument HTML"
 
 #. Comment
 #: text/markdown.desktop:2
-#, fuzzy
 msgid "Markdown document"
-msgstr "Dokument Karbon14"
+msgstr "Dokument Markdown"
 
 #. Comment
 #: text/plain.desktop:3
