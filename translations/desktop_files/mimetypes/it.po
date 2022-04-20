@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
-# Michele Calgaro <michele.calgaro@yahoo.it>, 2021.
+# Michele Calgaro <michele.calgaro@yahoo.it>, 2021, 2022.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-04-15 19:59+0200\n"
-"PO-Revision-Date: 2021-06-27 09:07+0000\n"
+"PO-Revision-Date: 2022-04-21 11:20+0000\n"
 "Last-Translator: Michele Calgaro <michele.calgaro@yahoo.it>\n"
 "Language-Team: Italian <https://mirror.git.trinitydesktop.org/weblate/"
 "projects/tdelibs/mimetypes/it/>\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.7\n"
+"X-Generator: Weblate 4.11.2\n"
 
 #. Comment
 #: all.desktop:4
@@ -1398,10 +1398,8 @@ msgstr "Documento HTML"
 
 #. Comment
 #: text/markdown.desktop:2
-#, fuzzy
-#| msgid "Karbon14 Document"
 msgid "Markdown document"
-msgstr "Documento Karbon14"
+msgstr "Documento Markdown"
 
 #. Comment
 #: text/plain.desktop:3
