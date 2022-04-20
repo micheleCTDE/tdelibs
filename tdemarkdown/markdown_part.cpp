@@ -38,7 +38,7 @@ MarkdownPart::MarkdownPart(TQWidget* parentWidget, const char* widgetName,
     setMetaRefreshEnabled(false);
     setPluginsEnabled(false);
     setAutoloadImages(true);
-    setXMLFile( locate("data", "libtdemarkdown/markdown_part.rc") );
+    setXMLFile( locate("data", "tdemarkdown/markdown_part.rc") );
 }
 
 MarkdownPart::~MarkdownPart()
