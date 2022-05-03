@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
-# Roman Savochenko <roman@oscada.org>, 2020.
+# Roman Savochenko <roman@oscada.org>, 2020, 2022.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-04-15 19:59+0200\n"
-"PO-Revision-Date: 2020-07-21 13:31+0000\n"
+"PO-Revision-Date: 2022-04-24 16:20+0000\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: Ukrainian <https://mirror.git.trinitydesktop.org/weblate/"
 "projects/tdelibs/mimetypes/uk/>\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
 "%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 4.1.1\n"
+"X-Generator: Weblate 4.11.2\n"
 
 #. Comment
 #: all.desktop:4
@@ -1389,9 +1389,8 @@ msgstr "Документ HTML"
 
 #. Comment
 #: text/markdown.desktop:2
-#, fuzzy
 msgid "Markdown document"
-msgstr "Документ Karbon14"
+msgstr "Документ Markdown"
 
 #. Comment
 #: text/plain.desktop:3
