@@ -271,6 +271,7 @@ private slots:
 private:
   void fillFamilyListBox(bool onlyFixedFonts = false);
   void fillSizeList();
+  TQString style_name(const TQString &name);
   // This one must be static since getFontList( TQStringList, char*) is so
   static void addFont( TQStringList &list, const char *xfont );
 
