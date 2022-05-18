@@ -289,14 +289,14 @@
 7126         tdeio_devices
 7127         tdeio_fish
 7128         tdeio_svn
-7129         tdeio-appinfo
-7130         tdeio-apt
+7129         tdeio_appinfo
+7130         tdeio_apt
 7131         tdeio_xz
-7132         tdeio-ftps
-7133         tdeio-gopher
-7134         tdeio-locate
-7135         tdeio-sword
-7136         tdeio-umountwrapper
+7132         tdeio_ftps
+7133         tdeio_gopher
+7134         tdeio_locate
+7135         tdeio_sword
+7136         tdeio_umountwrapper
 
 # tdesdk
 8100         kompare
