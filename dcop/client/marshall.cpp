@@ -159,6 +159,9 @@ TQCString demarshal( TQDataStream &stream, const TQString &type )
     } else if ( type == TQSTRINGLIST_OBJECT_NAME_STRING )
     {
         return demarshal( stream, TQVALUELIST_OBJECT_NAME_STRING "<" TQSTRING_OBJECT_NAME_STRING ">" );
+    } else if ( type == "TQStringVariantMap" )
+    {
+        return demarshal(stream, TQMAP_OBJECT_NAME_STRING "<" TQSTRING_OBJECT_NAME_STRING "," TQVARIANT_OBJECT_NAME_STRING ">");
     } else if ( type == TQCOLOR_OBJECT_NAME_STRING )
     {
         TQColor c;
