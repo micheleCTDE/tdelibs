@@ -250,6 +250,14 @@ public:
   static void getFontList( TQStringList &list, uint fontListCriteria);
 
   /**
+   *
+   * Fill the font family list of the TDEFontChooser
+   *
+   * @param list The font list.
+   */
+    void setFamilyList( TQStringList list );
+
+  /**
    * Reimplemented for internal reasons.
    */
   virtual TQSize sizeHint( void ) const;
@@ -300,8 +308,9 @@ private:
 
   TQFont        selFont;
 
+  TQString      selectedFamily;
   TQString      selectedStyle;
-  int          selectedSize;
+  int           selectedSize;
   TQMap<TQString, TQString> currentStyles;
 
   bool usingFixed;

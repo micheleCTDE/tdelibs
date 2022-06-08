@@ -473,8 +473,18 @@ TQString TDEFontChooser::style_name(const TQString &style)
 
 void TDEFontChooser::family_chosen_slot(const TQString& family)
 {
+    TQString currentFamily;
+    if (family.isEmpty())
+    {
+      currentFamily = familyListBox->currentText();
+    }
+    else
+    {
+      currentFamily = family;
+    }
+
     TQFontDatabase dbase;
-    TQStringList styles = dbase.styles(family);
+    TQStringList styles = dbase.styles(currentFamily);
     styleListBox->clear();
     currentStyles.clear();
     for ( TQStringList::Iterator it = styles.begin(); it != styles.end(); ++it ) {
@@ -492,12 +502,21 @@ void TDEFontChooser::family_chosen_slot(const TQString& family)
     styleListBox->blockSignals(true);
     TQListBoxItem *item = styleListBox->findItem(selectedStyle);
     if (item)
+    {
        styleListBox->setSelected(styleListBox->findItem(selectedStyle), true);
+    }
     else
+    {
        styleListBox->setSelected(0, true);
+    }
     styleListBox->blockSignals(false);
 
     style_chosen_slot(TQString::null);
+
+    if (!family.isEmpty() )
+    {
+      selectedFamily = family;
+    }
 }
 
 void TDEFontChooser::size_chosen_slot(const TQString& size){
@@ -683,6 +702,15 @@ void TDEFontChooser::getFontList( TQStringList &list, uint fontListCriteria)
   lstSys.sort();
 
   list = lstSys;
+}
+
+void TDEFontChooser::setFamilyList( TQStringList list )
+{
+  familyListBox->blockSignals(true);
+  familyListBox->clear();
+  familyListBox->insertStringList(list);
+  setFont( TDEGlobalSettings::generalFont(), usingFixed );
+  familyListBox->blockSignals(false);
 }
 
 void TDEFontChooser::addFont( TQStringList &list, const char *xfont )
