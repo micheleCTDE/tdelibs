@@ -17,7 +17,6 @@ cmake_minimum_required( VERSION 3.1 )
 project( tdelibs )
 
 set( PACKAGE tdelibs )
-set( VERSION R14.1.0 )
 
 
 ##### include essential cmake modules ###########
@@ -38,6 +37,11 @@ include( CheckStructHasMember )
 
 include( TDEMacros )
 include( TDESetupPaths )
+
+
+##### set version number ########################
+
+tde_set_project_version( )
 
 
 ##### setup and find essential stuff ############
