@@ -146,8 +146,8 @@
 			<itemData name="diffheader1" defStyleNum="dsNormal" backgroundColor="#eeeeee" color="#800000" bold="true" />
 			<itemData name="diffheader2" defStyleNum="dsNormal" backgroundColor="#eeeeee" color="#800000" />
 			<itemData name="diffheaderdiff" defStyleNum="dsNormal" backgroundColor="#eeeeee" color="#000000" bold="true" />
-			<itemData name="difflineremove" defStyleNum="dsNormal" backgroundColor="#ffeef0" />
-			<itemData name="difflineadd" defStyleNum="dsNormal" backgroundColor="#e6ffed" />
+			<itemData name="difflineremove" defStyleNum="dsString" backgroundColor="#ffeef0" />
+			<itemData name="difflineadd" defStyleNum="dsOthers" backgroundColor="#e6ffed" />
 			<itemData name="strongemphasis" defStyleNum="dsNormal" italic="true" bold="true"/>
 			<itemData name="ruler" defStyleNum="dsNormal" color="#e200e2" bold="true" />
 			<itemData name="strikeout" defStyleNum="dsNormal" strikeOut="true" backgroundColor="#fafaaf" />
