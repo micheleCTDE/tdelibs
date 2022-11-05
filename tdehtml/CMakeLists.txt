@@ -93,7 +93,7 @@ tde_add_library( ${target} SHARED AUTOMOC
   LINK ${VSCRIPT} kjava-static kjs_html-static tdehtmldom-static tdehtmlcss-static
     tdehtmlhtml-static tdehtmlxml-static tdehtmlrender-static tdehtmlmisc-static
     tdeutils-shared tdeprint-shared
-  LINK_PRIVATE kjs-shared ${JPEG_LIBRARIES}
+  LINK_PRIVATE kjs-shared
   DESTINATION ${LIB_INSTALL_DIR}
 )
 
