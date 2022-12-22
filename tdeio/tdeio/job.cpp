@@ -2,6 +2,8 @@
     Copyright (C) 2000 Stephan Kulow <coolo@kde.org>
                        David Faure <faure@kde.org>
                        Waldo Bastian <bastian@kde.org>
+    Copyright (C) 2009 Andreas Gruenbacher <agruen@suse.de>
+    Copyright (C) 2022 Alexander Hajnal <trinitydesktop@alephnull.net>
 
     This library is free software; you can redistribute it and/or
     modify it under the terms of the GNU Library General Public
@@ -77,6 +79,88 @@ extern "C" {
 #include <netwm.h>
 #include <fixx11h.h>
 #endif
+
+
+
+// Set this macro if libattr is installed and working
+#define USE_XATTR 1
+
+// Extended attribute support (added AKH 2017-11-26, updated AKH 2022-12-16)
+// Based on copyattr.c by Andreas Gruenbacher (included with libattr)
+// This does NOT also copy Access Control Lists!
+
+#ifdef USE_XATTR
+
+//#include <errno.h>  // For errno (already included above)
+//#include <stdlib.h> // For free (already included above)
+//#include <string.h> // For errno, strdup, and strcmp (already implictly included above)
+#include <stdarg.h> // For va_start and va_end
+
+extern "C" {
+# include <attr/error_context.h>
+# include <attr/libattr.h>
+}
+
+/*
+ * Optional error handler for attr_copy_file(). CTX is the error
+ * context passed to attr_copy_file(), ERR is the errno value
+ * that occurred. FMT and the rest are printf style arguments.
+ */
+static void
+error(struct error_context *ctx, const char *fmt, ...)
+{
+	va_list ap;
+
+	va_start(ap, fmt);
+	if (vfprintf(stderr, fmt, ap))
+		fprintf(stderr, ": ");
+	fprintf(stderr, "%s\n", strerror(errno));
+	va_end(ap);
+}
+
+/*
+ * Optional handler for quoting path names in error messages.
+ * (This is a very stupid example!)
+ */
+static const char *
+quote(struct error_context *ctx, const char *pathname)
+{
+	char *pn = strdup(pathname), *p;
+	pathname = strdup(pathname);
+	for (p = pn; *p != '\0'; p++)
+		if (*p & 0x80)
+			*p='?';
+	return pn;
+}
+
+static void
+quote_free(struct error_context *ctx, const char *name)
+{
+	free((void *)name);
+}
+
+/*
+ * The error context we pass to attr_copy_file().
+ */
+struct error_context ctx = { error, quote, quote_free };
+
+/*
+ * Optional attribute filter for attr_copy_file(). This example
+ * excludes all attributes other than extended user attributes.
+ * 
+ * This function isn't used by the current code.
+ */
+static int is_user_attr(const char *name, struct error_context *ctx)
+{
+	// Note that non-Linux systems (including Solaris and Darwin/OSX) may 
+	// use a different naming scheme for user attributes.  AFAIK FreeBSD 
+	// and NetBSD do support the "user" namespace.
+	return strcmp(name, "user.") == 0;
+}
+
+#endif /* USE_XATTR */
+
+
 
 using namespace TDEIO;
 template class TQPtrList<TDEIO::Job>;
@@ -1958,6 +2042,14 @@ void FileCopyJob::slotResult( TDEIO::Job *job)
    if (job == m_copyJob)
    {
       m_copyJob = 0;
+
+#ifdef USE_XATTR
+      {
+          // Copy extended attributes (added AKH 2017-11-26)
+          attr_copy_file(TQFile::encodeName(m_src.path()), TQFile::encodeName(m_dest.path()), NULL, &ctx);
+      }
+#endif
+
       if (m_move)
       {
          d->m_delJob = file_delete( m_src, false/*no GUI*/ ); // Delete source
