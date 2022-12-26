@@ -82,15 +82,20 @@ extern "C" {
 
 
 
-// Set this macro if libattr is installed and working
-#define USE_XATTR 1
+// This macro is set if user extended attribute support is available.
+// Uncomment it here for testing purposes
+//#define DO_USER_XATTR_COPYING 1
+
+// To determine which backend is available check for the following macros:
+// HAVE_ATTR__ATTR_COPY_FILE  ->  attr_copy_file via libattr (Linux)
 
 // Extended attribute support (added AKH 2017-11-26, updated AKH 2022-12-16)
 // Based on copyattr.c by Andreas Gruenbacher (included with libattr)
 // This does NOT also copy Access Control Lists!
 
-#ifdef USE_XATTR
+#ifdef DO_USER_XATTR_COPYING
 
+//#include <stdio.h>  // For stderr, (v)fprintf (already included above)
 //#include <errno.h>  // For errno (already included above)
 //#include <stdlib.h> // For free (already included above)
 //#include <string.h> // For errno, strdup, and strcmp (already implictly included above)
@@ -2043,7 +2048,7 @@ void FileCopyJob::slotResult( TDEIO::Job *job)
    {
       m_copyJob = 0;
 
-#ifdef USE_XATTR
+#ifdef DO_USER_XATTR_COPYING
       {
           // Copy extended attributes (added AKH 2017-11-26)
           attr_copy_file(TQFile::encodeName(m_src.path()), TQFile::encodeName(m_dest.path()), NULL, &ctx);
