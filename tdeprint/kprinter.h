@@ -289,7 +289,7 @@ public:
 	/**
 	 * See TQPrinter::setOrientation().
 	 */
-	void setOrientation(Orientation);
+	void setOrientation(Orientation, bool locking = false);
 	/**
 	 * See TQPrinter::pageOrder().
 	 */
@@ -347,7 +347,7 @@ public:
 	/**
 	 * See TQPrinter::setPageSize().
 	 */
-	void setPageSize(PageSize);
+	void setPageSize(PageSize, bool locking = false);
 	/**
 	 * See TQPrinter::printerName().
 	 */
