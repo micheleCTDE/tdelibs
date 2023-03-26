@@ -446,6 +446,10 @@ TDEAboutData::license() const
        l = "QPL v1.0";
        f = locate("data", "LICENSES/QPL_V1.0");
        break;
+    case License_MIT:
+       l = "MIT";
+       f = locate("data", "LICENSES/MIT");
+       break;
     case License_Custom:
        if (mLicenseText && *mLicenseText)
           return( i18n(mLicenseText) );
