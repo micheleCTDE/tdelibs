@@ -1419,7 +1419,6 @@ msgstr "Dogfen HTML"
 #. Comment
 #: text/markdown.desktop:2
 #, fuzzy
-#| msgid "Karbon14 Document"
 msgid "Markdown document"
 msgstr "Dogfen Karbon14"
 

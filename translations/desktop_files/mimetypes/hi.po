@@ -1409,7 +1409,6 @@ msgstr "HTML दस्तावेज़ "
 #. Comment
 #: text/markdown.desktop:2
 #, fuzzy
-#| msgid "Karbon14 Document"
 msgid "Markdown document"
 msgstr "कारबन14 दस्तावेज़"
 

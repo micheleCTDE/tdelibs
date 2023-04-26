@@ -1467,7 +1467,6 @@ msgstr "Manwalwa a WML"
 #. Comment
 #: text/markdown.desktop:2
 #, fuzzy
-#| msgid "Karbon14 Document"
 msgid "Markdown document"
 msgstr "Manwalwa a Karbon14"
 

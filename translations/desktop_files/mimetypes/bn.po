@@ -1411,7 +1411,6 @@ msgstr "এইচ-টি-এম-এল (HTML) নথী"
 #. Comment
 #: text/markdown.desktop:2
 #, fuzzy
-#| msgid "Karbon14 Document"
 msgid "Markdown document"
 msgstr "কার্বন-১৪ নথী"
 

@@ -1469,7 +1469,6 @@ msgstr "Uhlu lwamafayela lwe-WML"
 #. Comment
 #: text/markdown.desktop:2
 #, fuzzy
-#| msgid "Karbon14 Document"
 msgid "Markdown document"
 msgstr "Uhlu lwamafayela lwe-Karbon14"
 
