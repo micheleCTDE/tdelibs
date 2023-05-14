@@ -157,7 +157,11 @@ bool KNSPluginInstallEngine::findPlugin()
 
     // get system infos
     // TODO/FIX : correct this to work with x86-64 machines
+#ifdef Q_OS_SOLARIS
+    struct utsname sysinfo;
+#else /* default */
     utsname sysinfo;
+#endif /* default */
     if(uname(&sysinfo))
         return false;
     TQString sysname(sysinfo.sysname);
