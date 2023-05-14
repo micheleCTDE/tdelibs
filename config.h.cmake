@@ -174,6 +174,9 @@
 /* Define to 1 if you have the <dl.h> header file. */
 #cmakedefine HAVE_DL_H 1
 
+/* Define to 1 if you have the <sys/dl.h> header file. */
+#cmakedefine HAVE_SYS_DL_H 1
+
 /* Define if your system has Linux Directory Notification */
 #undef HAVE_DNOTIFY
 
@@ -239,6 +242,9 @@
 
 /* Define to 1 if you have the `getpeereid' function. */
 #cmakedefine HAVE_GETPEEREID 1
+
+/* Define to 1 if you have the `getpeerucred' function. */
+#cmakedefine HAVE_GETPEERUCRED 1
 
 /* Define to 1 if you have the `getpeername' function. */
 #cmakedefine HAVE_GETPEERNAME 1
@@ -650,6 +656,9 @@
 
 /* Define to 1 if you have the <sys/ucred.h> header file. */
 #cmakedefine HAVE_SYS_UCRED_H 1
+
+/* Define to 1 if you have the <ucred.h> header file. */
+#cmakedefine HAVE_UCRED_H 1
 
 /* Define if system has the sys/xattr.h header. */
 #cmakedefine HAVE_SYS_XATTR_H 1

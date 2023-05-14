@@ -42,7 +42,7 @@
 #include <sys/mman.h>
 #endif
 
-#ifdef Q_OS_SOLARIS
+#if defined(Q_OS_SOLARIS) && !defined(__dilos__)
 extern "C" 
 {
 	extern int madvise(caddr_t, size_t, int); 

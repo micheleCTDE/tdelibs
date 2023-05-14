@@ -33,6 +33,7 @@
 #include <volmgt.h>
 #endif
 #ifdef HAVE_SYS_MNTTAB_H
+#include <stdio.h>
 #include <sys/mnttab.h>
 #endif
 #ifdef HAVE_MNTENT_H
