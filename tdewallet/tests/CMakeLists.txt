@@ -26,7 +26,6 @@ link_directories(
 
 add_definitions (
     -DKDE_NO_COMPAT
-    -DTQT_NO_COMPAT
     -DTQT_NO_ASCII_CAST
 )
 
