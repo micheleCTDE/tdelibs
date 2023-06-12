@@ -347,7 +347,7 @@ TDEConfig *cfg;
 		 << "";
 #else /* !OpenBSD && !CygWin */
 
-#ifdef(Q_OS_SOLARIS)
+#ifdef Q_OS_SOLARIS
 
    libpaths << "/" SYSTEM_LIBDIR KDELIBSUFF "/"
 	    << "/usr/" SYSTEM_LIBDIR KDELIBSUFF "/"
