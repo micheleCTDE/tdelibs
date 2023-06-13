@@ -98,6 +98,7 @@ SPAN.charliteral   { color: #008080 }
 .line {
 text-align: left;
 font-family: monospace;
+white-space: pre;
 }
 
 .lineno {
