@@ -81,7 +81,6 @@
 #include <tqregexp.h>
 #include <tqscrollbar.h>
 #include <tqscrollview.h>
-#include <tqsemimodal.h>
 #include <tqsizegrip.h>
 #include <tqslider.h>
 #include <tqspinbox.h>
@@ -707,7 +706,6 @@ static GtkObject *initialize(TQPtrDict<GtkObject> &dict) {
     dict.insert(TQRadioButton::staticMetaObject(), myGtkRadioButton);
     dict.insert(TQScrollBar::staticMetaObject(), myGtkScrollbar);
     dict.insert(TQScrollView::staticMetaObject(), myGtkViewport);
-    dict.insert(TQSemiModal::staticMetaObject(), myGtkDialog);
     dict.insert(TQSizeGrip::staticMetaObject(), myGtkWidget);
     dict.insert(TQSlider::staticMetaObject(), myGtkScale);
     dict.insert(TQSpinBox::staticMetaObject(), myGtkSpinButton);

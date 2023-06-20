@@ -41,7 +41,6 @@
 #include <pwd.h>
 #include <unistd.h>
 #include <tqfile.h>
-#include <tqsortedlist.h>
 #include <tdeglobal.h>
 #include <kstandarddirs.h>
 #include <kdebug.h>

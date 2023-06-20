@@ -32,7 +32,7 @@
 #include <tqlayout.h>
 #include <tqstring.h>
 #include <tqstringlist.h>
-#include <tqsortedlist.h>
+#include <tqptrlist.h>
 #include <tqimage.h>
 #include <tqpixmap.h>
 #include <tqlabel.h>
@@ -401,7 +401,7 @@ void TDEIconDialog::showIcons()
     else
 	filelist=mFileList;
 
-    TQSortedList <IconPath>iconlist;
+    TQPtrList <IconPath>iconlist;
     iconlist.setAutoDelete(true);
     TQStringList::Iterator it;
     for( it = filelist.begin(); it != filelist.end(); ++it )

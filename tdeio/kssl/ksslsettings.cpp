@@ -30,7 +30,6 @@
 #include <unistd.h>
 
 #include <tqfile.h>
-#include <tqsortedlist.h>
 
 #include "ksslsettings.h"
 #include <tdeglobal.h>
