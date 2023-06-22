@@ -204,6 +204,11 @@ void KFileItem::init( bool _determineMimeTypeOnDemand )
       // otherwise, determineMimeType will be able to do better.
       m_bMimeTypeKnown = (!_determineMimeTypeOnDemand) || accurate;
   }
+
+  // Initialize hidden file matching apparatus
+  //-Debug: TSMTRACE "KFileItem::init(): Initialization for '" << m_url.fileName() << "' almost complete, initializing the hidden file matcher"  << endl;
+  m_pHiddenFileMatcher = nullptr; // need to do or next will segfault
+  setHiddenFileMatcher( TDEGlobal::hiddenFileMatcher() );
 }
 
 void KFileItem::readUDSEntry( bool _urlIsDirectory )
@@ -830,15 +835,55 @@ bool KFileItem::isWritable() const
   return true;
 }
 
+void KFileItem::setHiddenFileMatcher( TDEStringMatcher *hiddenFileMatcher )
+{
+  //-Debug: TSMTRACE << "KFileItem::setHiddenFileMatcher(...) called for " << m_url.fileName() << endl ;
+
+  if ( hiddenFileMatcher == m_pHiddenFileMatcher )
+    return;
+
+  //-Debug: TSMTRACE << "  Attempting to disconnect slots from hidden file matcher (" << m_pHiddenFileMatcher << ") signals ... " << endl;
+  if (m_pHiddenFileMatcher != nullptr)
+    disconnect( m_pHiddenFileMatcher, 0, this, 0 );
+    ; //-Debug: TSMTRACE << "  ... all slots successfully disconnected" << endl;
+
+  //-Debug: TSMTRACE << "  Changing hidden file matcher from " << m_pHiddenFileMatcher << " to " << hiddenFileMatcher << endl;
+  m_pHiddenFileMatcher = hiddenFileMatcher;
+
+  if (  hiddenFileMatcher != nullptr ) {
+    //-Debug: TSMTRACE << "  New pattern string: "  << hiddenFileMatcher->getMatchSpecString()  << endl ;
+    //-Debug: TSMTRACE << "  Attempting to reconnect slots to hidden file matcher signals ... " << endl;
+    if ( connect( m_pHiddenFileMatcher, TQT_SIGNAL( destroyed() ), this, TQT_SLOT( setHiddenFileMatcher() ) ) )
+      ; //-Debug: TSMTRACE << "    Connected slot sethiddenFileMatcher() to signal destroyed()" << endl;
+    if ( connect( m_pHiddenFileMatcher, TQT_SIGNAL( patternsChanged() ), this, TQT_SLOT( reEvaluateHidden() ) ) )
+      ; //-Debug: TSMTRACE << "    Connected slot reEvaluateHidden() to signal patternsChanged()" << endl;
+  }
+  else {
+    kdWarning() << "KFileItem::setHiddenFileMatcher: called with null pointer, nothing will be hidden any more" << endl;
+  }
+
+  //-Debug: TSMTRACE << "KFileItem::setHiddenFileMatcher(...) finished, calling reEvaluateHidden()" << endl ;
+  reEvaluateHidden();
+}
+
+void KFileItem::reEvaluateHidden()
+{
+  //-Debug: TSMTRACE << "KFileItem::reEvaluateHidden() called for " << m_url.fileName() <<endl ;
+  if ( m_pHiddenFileMatcher == nullptr ) // abnormal
+    m_bHiddenByMatcher = false;
+  else if ( !m_url.isEmpty() )
+    m_bHiddenByMatcher = m_pHiddenFileMatcher->matchAny( m_url.fileName() );
+  else // should never happen
+    m_bHiddenByMatcher = m_pHiddenFileMatcher->matchAny( m_strName );
+  //-Debug: TSMTRACE << "KFileItem::reEvaluateHidden() completed for " << m_url.fileName() << " [" << m_bHiddenByMatcher << "]" << endl ;
+}
+
 bool KFileItem::isHidden() const
 {
   if ( m_hidden != Auto )
       return m_hidden == Hidden;
-
-  if ( !m_url.isEmpty() )
-      return m_url.fileName()[0] == '.';
-  else // should never happen
-      return m_strName[0] == '.';
+  // TSMTRACE << "KFileItem::isHidden() called for " << m_url.fileName() << " [" << m_bHiddenByMatcher << "]"  <<endl ;
+  return m_bHiddenByMatcher;
 }
 
 bool KFileItem::isDir() const
@@ -1071,6 +1116,9 @@ void KFileItem::assign( const KFileItem & item )
     // note: m_extra is NOT copied, as we'd have no control over who is
     // deleting the data or not.
 
+    // We have to do this (vs. copying properties) to establish new signal/slot connections
+    setHiddenFileMatcher( item.m_pHiddenFileMatcher );
+
     // We had a mimetype previously (probably), so we need to re-determine it
     determineMimeType();
 
@@ -1276,3 +1324,5 @@ TQDataStream & operator>> ( TQDataStream & s, KFileItem & a )
     a.refresh();
     return s;
 }
+
+#include "tdefileitem.moc"

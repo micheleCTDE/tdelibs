@@ -24,6 +24,7 @@
 #include <sys/stat.h>
 
 #include <tqptrlist.h>
+#include <tdestringmatcher.h>
 #include <tdeio/global.h>
 #include <kurl.h>
 #include <kacl.h>
@@ -38,8 +39,9 @@
  * (UDSEntry isn't very friendly to use).
  * It includes many file attributes such as mimetype, icon, text, mode, link...
  */
-class TDEIO_EXPORT KFileItem
+class TDEIO_EXPORT KFileItem : public TQObject
 {
+Q_OBJECT
 public:
   enum { Unknown = (mode_t) - 1 };
 
@@ -228,16 +230,29 @@ public:
    */
   bool isWritable() const;
 
-    /**
-   * Checks whether the file is hidden.
-   * @return true if the file is hidden.
+public slots:
+
+  /**
+   * Sets object that encapsulates criteria for determining whether or not
+   * a filesystem entity is hidden based on characteristics of its name.
+   * This object will be referred to as the "hidden file matcher"
+   */
+  void setHiddenFileMatcher( TDEStringMatcher *hiddenFileMatcher = nullptr );
+
+  /**
+   * Checks whether or not the current filesystem object is "hidden"
+   * according to current hidden file matcher. Result is cached for
+   * for use by function isHidden()
+   */
+  void reEvaluateHidden();
+
+public:
+
+  /**
+   * @return true if the file is "hidden".
    */
   bool isHidden() const;
 
-  /**
-   * Returns the link destination if isLink() == true.
-   * @return the link destination. TQString::null if the item is not a link
-   */
   TQString linkDest() const;
 
   /**
@@ -261,7 +276,7 @@ public:
    * @return the file size, or 0 if not known
    */ 
   TDEIO::filesize_t size(bool &hasSize) const;
-  
+
   //FIXME KDE4 deprecate this in favor of time(unsigned int which, bool &hasSize)
   /**
    * Requests the modification, access or creation time, depending on @p which.
@@ -667,8 +682,20 @@ private:
 
   bool m_bMimeTypeKnown:1;
 
-  // Auto: check leading dot.
+  // Auto: check if item is hidden.
   enum { Auto, Hidden, Shown } m_hidden:3;
+
+  /**
+   * Caches result of most recent call to method reEvaluateHidden().
+   */
+  bool m_bHiddenByMatcher:1;
+
+  /**
+   * Object that encapsulates criteria for determining whether or not
+   * this filesystem entity is hidden based on characteristics of its
+   * name. Referred to as the "hidden file matcher".
+   */
+  TDEStringMatcher *m_pHiddenFileMatcher;
 
    // For special case like link to dirs over FTP
   TQString m_guessedMimeType;
