@@ -86,7 +86,8 @@ mimetypeapplicationdata_DATA = x-dvi.desktop x-gzdvi.desktop x-bz2dvi.desktop \
 	vnd.ms-powerpoint.presentation.macroEnabled.12.desktop \
 	vnd.ms-powerpoint.template.macroEnabled.12.desktop \
 	vnd.ms-powerpoint.slideshow.macroEnabled.12.desktop \
-	x-lzma.desktop x-tlzma.desktop x-lzip.desktop x-tlz.desktop x-txz.desktop x-xz.desktop
+	x-lzma.desktop x-tlzma.desktop x-lzip.desktop x-tlz.desktop x-txz.desktop x-xz.desktop \
+	vnd.gentoo.ebuild.desktop
 
 mimetypeapplicationdatadir = $(kde_mimedir)/application
 
