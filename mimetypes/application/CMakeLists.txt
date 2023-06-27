@@ -105,6 +105,7 @@ tde_create_translated_desktop(
     vnd.ms-powerpoint.template.macroEnabled.12.desktop
     vnd.ms-powerpoint.slideshow.macroEnabled.12.desktop
     x-lzma.desktop x-tlzma.desktop x-lzip.desktop x-tlz.desktop x-txz.desktop x-xz.desktop
+    vnd.gentoo.ebuild.desktop
   DESTINATION ${MIME_INSTALL_DIR}/application
   PO_DIR mimetypes
 )
