@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-15 19:59+0200\n"
+"POT-Creation-Date: 2023-06-30 18:14+0000\n"
 "PO-Revision-Date: 2022-04-19 23:20+0000\n"
 "Last-Translator: Slávek Banko <slavek.banko@axis.cz>\n"
 "Language-Team: Czech <https://mirror.git.trinitydesktop.org/weblate/projects/"
@@ -144,6 +144,11 @@ msgstr "Skript pro filtrování pošty SIEVE"
 #: application/smil.desktop:6
 msgid "Synchronized Multimedia Integration Language"
 msgstr "Jazyk pro integraci synchronizovaných multimédií"
+
+#. Comment
+#: application/vnd.gentoo.ebuild.desktop:3
+msgid "Gentoo ebuild file"
+msgstr ""
 
 #. Comment
 #: application/vnd.mozilla.xul+xml.desktop:7

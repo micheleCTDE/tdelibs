@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-15 19:59+0200\n"
+"POT-Creation-Date: 2023-06-30 18:14+0000\n"
 "PO-Revision-Date: 2022-04-21 11:20+0000\n"
 "Last-Translator: Michele Calgaro <michele.calgaro@yahoo.it>\n"
 "Language-Team: Italian <https://mirror.git.trinitydesktop.org/weblate/"
@@ -144,6 +144,11 @@ msgstr "Script filtro di posta SIEVE"
 #: application/smil.desktop:6
 msgid "Synchronized Multimedia Integration Language"
 msgstr "Linguaggio d'integrazione multimediale sincronizzata"
+
+#. Comment
+#: application/vnd.gentoo.ebuild.desktop:3
+msgid "Gentoo ebuild file"
+msgstr ""
 
 #. Comment
 #: application/vnd.mozilla.xul+xml.desktop:7
