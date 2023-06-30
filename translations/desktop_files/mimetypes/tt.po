@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-15 19:59+0200\n"
+"POT-Creation-Date: 2023-06-30 20:14+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -143,6 +143,11 @@ msgstr "Xäbär Sözüçe SIEVE-Ämerlek"
 #. Comment
 #: application/smil.desktop:6
 msgid "Synchronized Multimedia Integration Language"
+msgstr ""
+
+#. Comment
+#: application/vnd.gentoo.ebuild.desktop:3
+msgid "Gentoo ebuild file"
 msgstr ""
 
 #. Comment

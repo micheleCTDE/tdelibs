@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-15 19:59+0200\n"
+"POT-Creation-Date: 2023-06-30 18:14+0000\n"
 "PO-Revision-Date: 2022-04-24 16:20+0000\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: Ukrainian <https://mirror.git.trinitydesktop.org/weblate/"
@@ -145,6 +145,11 @@ msgstr "Сценарій фільтру для електронної пошти
 #: application/smil.desktop:6
 msgid "Synchronized Multimedia Integration Language"
 msgstr "Мова для синхронного спілкування мультимедіа"
+
+#. Comment
+#: application/vnd.gentoo.ebuild.desktop:3
+msgid "Gentoo ebuild file"
+msgstr ""
 
 #. Comment
 #: application/vnd.mozilla.xul+xml.desktop:7
