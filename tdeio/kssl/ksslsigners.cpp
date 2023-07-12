@@ -199,7 +199,7 @@ TQStringList KSSLSigners::list() {
                          "caList()",
                          data, rettype, retval);
 
-     if (rc && rettype == TQSTRINGLIST_OBJECT_NAME_STRING) {
+     if (rc && rettype == "TQStringList") {
         TQDataStream retStream(retval, IO_ReadOnly);
         retStream >> drc;
      }
@@ -218,7 +218,7 @@ TQString KSSLSigners::getCert(TQString subject) {
                          "caGetCert(TQString)",
                          data, rettype, retval);
 
-     if (rc && rettype == TQSTRING_OBJECT_NAME_STRING) {
+     if (rc && rettype == "TQString") {
         TQDataStream retStream(retval, IO_ReadOnly);
         retStream >> drc;
      }
