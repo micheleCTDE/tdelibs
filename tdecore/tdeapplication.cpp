@@ -2540,8 +2540,8 @@ void TDEApplication::tdedisplaySetPalette()
 void TDEApplication::tdedisplaySetFont()
 {
     TQApplication::setFont(TDEGlobalSettings::generalFont(), true);
-    TQApplication::setFont(TDEGlobalSettings::menuFont(), true, TQMENUBAR_OBJECT_NAME_STRING);
-    TQApplication::setFont(TDEGlobalSettings::menuFont(), true, TQPOPUPMENU_OBJECT_NAME_STRING);
+    TQApplication::setFont(TDEGlobalSettings::menuFont(), true, "TQMenuBar");
+    TQApplication::setFont(TDEGlobalSettings::menuFont(), true, "TQPopupMenu");
     TQApplication::setFont(TDEGlobalSettings::menuFont(), true, "TDEPopupTitle");
 
     // "patch" standard TQStyleSheet to follow our fonts
@@ -2644,8 +2644,8 @@ void TDEApplication::installKDEPropertyMap()
     kdeMap->insert( "KIntSpinBox", "value" );
     kdeMap->insert( "KDoubleNumInput", "value" );
     // Temp til fixed in QT then enable ifdef with the correct version num
-    kdeMap->insert( TQGROUPBOX_OBJECT_NAME_STRING, "checked" );
-    kdeMap->insert( TQTABWIDGET_OBJECT_NAME_STRING, "currentPage" );
+    kdeMap->insert( "TQGroupBox", "checked" );
+    kdeMap->insert( "TQTabWidget", "currentPage" );
     TQSqlPropertyMap::installDefaultMap( kdeMap );
 #endif
 }

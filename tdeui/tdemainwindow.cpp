@@ -403,7 +403,7 @@ void TDEMainWindow::hide()
 
         d->hiddenDockWindows.clear();
 
-        TQObjectList *list = queryList( TQDOCKWINDOW_OBJECT_NAME_STRING );
+        TQObjectList *list = queryList( "TQDockWindow" );
         for( TQObjectListIt it( *list ); it.current(); ++it ) {
             TQDockWindow *dw = (TQDockWindow*)it.current();
             if ( dw->isTopLevel() && dw->isVisible() ) {

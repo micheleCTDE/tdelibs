@@ -897,7 +897,7 @@ void TDEHTMLView::layout()
 
 void TDEHTMLView::closeChildDialogs()
 {
-    TQObjectList *dlgs = queryList(TQDIALOG_OBJECT_NAME_STRING);
+    TQObjectList *dlgs = queryList("TQDialog");
     for (TQObject *dlg = dlgs->first(); dlg; dlg = dlgs->next())
     {
         KDialogBase* dlgbase = dynamic_cast<KDialogBase *>( dlg );

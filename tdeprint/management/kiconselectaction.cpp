@@ -76,7 +76,7 @@ void TDEIconSelectAction::setItems(const TQStringList& lst, const TQStringList& 
 int TDEIconSelectAction::plug(TQWidget* widget, int index)
 {
 	int	value(-1);
-	if (widget->inherits(TQPOPUPMENU_OBJECT_NAME_STRING))
+	if (widget->inherits("TQPopupMenu"))
 	{
 		createPopupMenu();
 		value = TDESelectAction::plug(widget, index);

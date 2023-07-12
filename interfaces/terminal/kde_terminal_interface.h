@@ -53,7 +53,7 @@ class TQStrList;
  *  };
  *  // fetch the part..
  *  KParts::Part* p = static_cast<KParts::Part*>(
- *      factory->create( this, "tralala", TQOBJECT_OBJECT_NAME_STRING,
+ *      factory->create( this, "tralala", "TQObject",
  *                       "KParts::ReadOnlyPart" ) );
  *  assert( p );
  *  setCentralWidget( p->widget() );

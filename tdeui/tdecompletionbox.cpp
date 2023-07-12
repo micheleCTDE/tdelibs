@@ -343,7 +343,7 @@ TQRect TDECompletionBox::calculateGeometry() const
     // to adjust it. Do that here as well, for consistency
     const TQObject* combo;
     if ( d->m_parent && (combo = d->m_parent->parent() ) &&
-        combo->inherits(TQCOMBOBOX_OBJECT_NAME_STRING) )
+        combo->inherits("TQComboBox") )
     {
         const TQComboBox* cb = static_cast<const TQComboBox*>(TQT_TQWIDGET_CONST(combo));
 

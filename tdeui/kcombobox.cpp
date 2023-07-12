@@ -249,7 +249,7 @@ void KComboBox::wheelEvent( TQWheelEvent *ev )
 void KComboBox::setLineEdit( TQLineEdit *edit )
 {
     if ( !editable() && edit &&
-         !qstrcmp( edit->className(), TQLINEEDIT_OBJECT_NAME_STRING ) )
+         !qstrcmp( edit->className(), "TQLineEdit" ) )
     {
         // uic generates code that creates a read-only KComboBox and then
         // calls combo->setEditable( true ), which causes TQComboBox to set up

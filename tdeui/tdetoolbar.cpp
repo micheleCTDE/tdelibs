@@ -2237,7 +2237,7 @@ void TDEToolBar::slotContextAboutToHide()
   TQPtrListIterator<TQWidget> it( widgets );
   TQWidget *wdg;
   while ( ( wdg = it.current() ) != 0 ) {
-    if ( wdg->inherits( TQTOOLBUTTON_OBJECT_NAME_STRING ) )
+    if ( wdg->inherits( "TQToolButton" ) )
       static_cast<TQToolButton*>( wdg )->setDown( false );
     ++it;
   }
