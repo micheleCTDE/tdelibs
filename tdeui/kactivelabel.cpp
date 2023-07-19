@@ -59,8 +59,8 @@ void KActiveLabel::init()
 void KActiveLabel::paletteChanged()
 {
    TQPalette p = kapp ? kapp->palette() : palette();
-   p.setBrush(TQColorGroup::Base, p.brush(TQPalette::Normal, TQColorGroup::Background));
-   p.setColor(TQColorGroup::Text, p.color(TQPalette::Normal, TQColorGroup::Foreground));
+   p.setBrush(TQColorGroup::Base, p.brush(TQPalette::Active, TQColorGroup::Background));
+   p.setColor(TQColorGroup::Text, p.color(TQPalette::Active, TQColorGroup::Foreground));
    setPalette(p);
 }
 

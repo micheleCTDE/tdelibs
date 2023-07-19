@@ -332,7 +332,7 @@ void KTextEdit::setReadOnly(bool readOnly)
         if ( d->customPalette )
         {
             TQPalette p = palette();
-            TQColor color = p.color(TQPalette::Normal, TQColorGroup::Base);
+            TQColor color = p.color(TQPalette::Active, TQColorGroup::Base);
             p.setColor(TQColorGroup::Base, color);
             p.setColor(TQColorGroup::Background, color);
             setPalette( p );

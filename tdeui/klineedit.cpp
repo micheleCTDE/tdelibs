@@ -140,9 +140,9 @@ void KLineEdit::init()
 
     TQPalette p = palette();
     if ( !d->previousHighlightedTextColor.isValid() )
-      d->previousHighlightedTextColor=p.color(TQPalette::Normal,TQColorGroup::HighlightedText);
+      d->previousHighlightedTextColor=p.color(TQPalette::Active,TQColorGroup::HighlightedText);
     if ( !d->previousHighlightColor.isValid() )
-      d->previousHighlightColor=p.color(TQPalette::Normal,TQColorGroup::Highlight);
+      d->previousHighlightColor=p.color(TQPalette::Active,TQColorGroup::Highlight);
 
     d->drawClickMsg = false;
 }

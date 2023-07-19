@@ -450,7 +450,7 @@ void KThemeStyle::polish( TQPalette &p )
 
     if ( isPixmap( Background ) )
     {
-        TQBrush bgBrush( p.color( TQPalette::Normal,
+        TQBrush bgBrush( p.color( TQPalette::Active,
                                 TQColorGroup::Background ),
                                 *uncached( Background ) );
         brushHandle = uncached( Background )->handle();
@@ -499,7 +499,7 @@ bool KThemeStyle::objectEventHandler( const TQStyleControlElementData &ceData, C
                                 pos.x(), pos.y());
                 p.end();
                 TQPalette pal(w->palette());
-                TQBrush brush( pal.color( TQPalette::Normal,
+                TQBrush brush( pal.color( TQPalette::Active,
                                                         TQColorGroup::Background),
                                     pix );
                 pal.setBrush(TQColorGroup::Base, brush);
@@ -524,7 +524,7 @@ void KThemeStyle::polish( const TQStyleControlElementData &ceData, ControlElemen
         TQWidget *w = reinterpret_cast<TQWidget*>(ptr);
 
         if (::tqqt_cast<TQStatusBar*>(w))
-            w->setPaletteBackgroundColor(TQApplication::palette().color(TQPalette::Normal, TQColorGroup::Background));
+            w->setPaletteBackgroundColor(TQApplication::palette().color(TQPalette::Active, TQColorGroup::Background));
 
         if (::tqqt_cast<TQLabel*>(w) && !qstrcmp(w->name(), "tde toolbar widget"))
             installObjectEventHandler(ceData, elementFlags, ptr, this);

@@ -455,12 +455,12 @@ void KURLBar::resizeEvent( TQResizeEvent *e )
 void KURLBar::paletteChange( const TQPalette & )
 {
     TQPalette pal = palette();
-    TQColor gray = pal.color( TQPalette::Normal, TQColorGroup::Background );
-    TQColor selectedTextColor = pal.color( TQPalette::Normal, TQColorGroup::BrightText );
-    TQColor foreground = pal.color( TQPalette::Normal, TQColorGroup::Foreground );
-    pal.setColor( TQPalette::Normal,   TQColorGroup::Base, gray );
-    pal.setColor( TQPalette::Normal,   TQColorGroup::HighlightedText, selectedTextColor );
-    pal.setColor( TQPalette::Normal,   TQColorGroup::Text, foreground );
+    TQColor gray = pal.color( TQPalette::Active, TQColorGroup::Background );
+    TQColor selectedTextColor = pal.color( TQPalette::Active, TQColorGroup::BrightText );
+    TQColor foreground = pal.color( TQPalette::Active, TQColorGroup::Foreground );
+    pal.setColor( TQPalette::Active,   TQColorGroup::Base, gray );
+    pal.setColor( TQPalette::Active,   TQColorGroup::HighlightedText, selectedTextColor );
+    pal.setColor( TQPalette::Active,   TQColorGroup::Text, foreground );
     pal.setColor( TQPalette::Inactive, TQColorGroup::Base, gray );
     pal.setColor( TQPalette::Inactive, TQColorGroup::HighlightedText, selectedTextColor );
     pal.setColor( TQPalette::Inactive, TQColorGroup::Text, foreground );

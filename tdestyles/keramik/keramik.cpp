@@ -2812,7 +2812,7 @@ bool KeramikStyle::objectEventHandler( const TQStyleControlElementData &ceData, 
 			TQWidget* widget = TQT_TQWIDGET( object );
 			TQPainter p( widget );
 			Keramik::RectTilePainter( keramik_frame_shadow, false, false, 2, 2 ).draw( &p, ceData.rect,
-				widget->palette().color( TQPalette::Normal, TQColorGroup::Button ),
+				widget->palette().color( TQPalette::Active, TQColorGroup::Button ),
 				Qt::black, false, Keramik::TilePainter::PaintFullBlend);
 			recursion = false;
 			return true;
@@ -2859,8 +2859,8 @@ bool KeramikStyle::objectEventHandler( const TQStyleControlElementData &ceData, 
 					{
 						TQPainter p( listbox );
 						Keramik::RectTilePainter( keramik_combobox_list, false, false ).draw( &p, 0, 0, listbox->width(), listbox->height(),
-								listbox->palette().color( TQPalette::Normal, TQColorGroup::Button ),
-								listbox->palette().color( TQPalette::Normal, TQColorGroup::Background ) );
+								listbox->palette().color( TQPalette::Active, TQColorGroup::Button ),
+								listbox->palette().color( TQPalette::Active, TQColorGroup::Background ) );
 			
 						TQPaintEvent newpaint( paint->region().intersect( listbox->contentsRect() ), paint->erased() );
 						recursion = true;
