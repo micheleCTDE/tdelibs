@@ -34,7 +34,7 @@ class SlaveConfig;
  */
 class TDEIO_EXPORT SessionData : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     SessionData();

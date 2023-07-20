@@ -34,7 +34,7 @@
  */
 class TDEIO_EXPORT_DEPRECATED TDECrashBookmarkImporter : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     TDECrashBookmarkImporter( const TQString & fileName ) : m_fileName(fileName) {}
     ~TDECrashBookmarkImporter() {}

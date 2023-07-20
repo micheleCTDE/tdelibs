@@ -38,7 +38,7 @@ class TDEToggleAction;
  */
 class TDEIO_EXPORT KDirSelectDialog : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     /**

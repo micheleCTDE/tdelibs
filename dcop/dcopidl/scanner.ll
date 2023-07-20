@@ -235,7 +235,6 @@ FALSE			return T_FALSE;
 "k_dcop_signals"		return T_DCOP_SIGNAL_AREA;
 typedef			return T_TYPEDEF;
 K_DCOP			return T_DCOP;
-Q_OBJECT		;
 TQ_OBJECT		;
 ("0"|"0L")		return T_NULL;
 "extern "[A-Za-z0-9_ \t*]+	return T_EXTERN;

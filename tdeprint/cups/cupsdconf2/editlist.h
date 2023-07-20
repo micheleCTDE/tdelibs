@@ -28,7 +28,7 @@ class TQPushButton;
 
 class EditList : public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	EditList(TQWidget *parent = 0, const char *name = 0);

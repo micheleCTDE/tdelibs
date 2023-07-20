@@ -35,7 +35,7 @@ class TDEActionCollection;
  **/
 class TDEIO_EXPORT KFileViewSignaler : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     /**

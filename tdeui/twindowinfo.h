@@ -38,7 +38,7 @@
 */
 class TDEUI_EXPORT KWindowInfo : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     /**

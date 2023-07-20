@@ -47,7 +47,7 @@ class TDEUI_EXPORT KDockSplitter : public TQWidget
   // which copies the whole definition of the class to be able to access separatorPosInPercent etc. 
   // This needs real fixing in KDE4.
   
-  Q_OBJECT
+  TQ_OBJECT
 public:
   /**
    * Constructor.
@@ -247,7 +247,7 @@ private:
 */
 class TDEUI_EXPORT KDockButton_Private : public TQPushButton
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   KDockButton_Private( TQWidget *parent=0, const char *name=0 );
   ~KDockButton_Private();
@@ -272,7 +272,7 @@ private:
 */
 class KDockWidgetPrivate : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   KDockWidgetPrivate();
   ~KDockWidgetPrivate();

@@ -40,7 +40,7 @@ class KTimeout;
 class TDEWalletTransaction;
 
 class TDEWalletD : public KDEDModule {
-	Q_OBJECT
+	TQ_OBJECT
 	K_DCOP
 	public:
 		TDEWalletD(const TQCString &name);

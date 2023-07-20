@@ -32,7 +32,7 @@ class TQLineEdit;
 
 class KPPosterPage : public KPrintDialogPage
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KPPosterPage( TQWidget *parent = 0, const char *name = 0 );
 	~KPPosterPage();

@@ -44,7 +44,7 @@ class KateView;
  **/
 class KateSuperCursor : public TQObject, public KateDocCursor, public Kate::Cursor
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
     /**
@@ -169,7 +169,7 @@ class KateSuperRange : public TQObject, public KateRange
 {
 			  friend class KateSuperRangeList;
 
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   /// Determine how the range reacts to characters inserted immediately outside the range.
@@ -338,7 +338,7 @@ protected:
 
 class KateSuperRangeList : public TQObject, public TQPtrList<KateSuperRange>
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   /**

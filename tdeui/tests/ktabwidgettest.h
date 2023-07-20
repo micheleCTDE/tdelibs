@@ -15,7 +15,7 @@
 
 class Test : public TQVBox
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   Test( TQWidget* parent=0, const char *name =0 );
 

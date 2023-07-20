@@ -8,7 +8,7 @@ class KFileItem;
 
 class PreviewTest : public TQWidget
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     PreviewTest();
 

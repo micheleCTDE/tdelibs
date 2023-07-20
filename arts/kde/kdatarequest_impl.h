@@ -32,7 +32,7 @@ namespace Arts
 class KDataRequest_impl : public TQObject, virtual public KDataRequest_skel,
 						  virtual public StdSynthModule
 {
-Q_OBJECT
+TQ_OBJECT
 public:
 	KDataRequest_impl();
 	~KDataRequest_impl();

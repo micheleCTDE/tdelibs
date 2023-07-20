@@ -56,7 +56,7 @@ class Engine;
  */
 class KDE_EXPORT DownloadDialog : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
     struct Private;
   public:
     /**

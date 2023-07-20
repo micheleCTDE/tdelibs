@@ -45,7 +45,7 @@ class TDEAction;
  */
 class TDEPRINT_EXPORT KMJobManager : public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	enum JobType { ActiveJobs = 0, CompletedJobs = 1 };

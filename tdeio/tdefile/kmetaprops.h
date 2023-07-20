@@ -30,7 +30,7 @@ class KFileMetaInfoItem;
  */
 class TDEIO_EXPORT KFileMetaPropsPlugin : public KPropsDlgPlugin
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   /**
    * Constructor

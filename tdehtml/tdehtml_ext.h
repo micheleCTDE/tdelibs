@@ -40,7 +40,7 @@
  */
 class TDEHTMLPartBrowserExtension : public KParts::BrowserExtension
 {
-  Q_OBJECT
+  TQ_OBJECT
   friend class TDEHTMLPart;
   friend class TDEHTMLView;
 public:
@@ -114,7 +114,7 @@ private:
  */
 class TDEHTMLPopupGUIClient : public TQObject, public KXMLGUIClient
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   TDEHTMLPopupGUIClient( TDEHTMLPart *tdehtml, const TQString &doc, const KURL &url );
   virtual ~TDEHTMLPopupGUIClient();
@@ -151,7 +151,7 @@ private:
 
 class TDEHTMLZoomFactorAction : public TDEAction
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     //BCI: remove in KDE 4
     TDEHTMLZoomFactorAction( TDEHTMLPart *part, bool direction, const TQString &text, const TQString &icon, const TQObject *receiver, const char *slot, TQObject *parent, const char *name );

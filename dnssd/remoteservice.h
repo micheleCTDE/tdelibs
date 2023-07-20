@@ -41,7 +41,7 @@ service is resolved are name, type.and domain.
  */
 class TDEDNSSD_EXPORT RemoteService : public TQObject, public ServiceBase
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	typedef TDESharedPtr<RemoteService> Ptr;
 	

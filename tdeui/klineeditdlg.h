@@ -39,7 +39,7 @@ class TQValidator;
 
 class TDEUI_EXPORT_DEPRECATED KLineEditDlg : public KDialogBase
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   /**
    * Create a dialog that asks for a single line of text. _value is

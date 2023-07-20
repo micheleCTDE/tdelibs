@@ -28,7 +28,7 @@
  **/
 class TDEUI_EXPORT TDEListViewLineEdit : public KLineEdit
 {
-Q_OBJECT
+TQ_OBJECT
 public:
 	TDEListViewLineEdit(TDEListView *parent);
 	~TDEListViewLineEdit();

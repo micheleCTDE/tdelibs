@@ -34,7 +34,7 @@ struct NetworkStatusStruct;
 
 class NetworkStatusModule : virtual public KDEDModule/*, public ClientIface, ServiceIface*/ // <-spot the multiple inheritance pb
 {
-Q_OBJECT
+TQ_OBJECT
 K_DCOP
 public:
 	NetworkStatusModule( const TQCString & obj );

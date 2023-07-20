@@ -30,7 +30,7 @@ class TQProgressDialog;
 
 class KMDBCreator : public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KMDBCreator(TQObject *parent = 0, const char *name = 0);
 	~KMDBCreator();

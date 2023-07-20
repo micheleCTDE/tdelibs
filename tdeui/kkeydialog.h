@@ -57,7 +57,7 @@ class KKeyChooserItem;
  */
 class TDEUI_EXPORT KKeyChooser : public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
  public:
 	enum ActionType { Application, ApplicationGlobal, Standard, Global };
 
@@ -273,7 +273,7 @@ typedef KKeyChooser KKeyChooser;
  */
 class TDEUI_EXPORT KKeyDialog : public KDialogBase
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	/**

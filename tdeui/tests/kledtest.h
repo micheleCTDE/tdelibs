@@ -8,7 +8,7 @@
 
 class KLedTest : public TQWidget
 {
-  Q_OBJECT
+  TQ_OBJECT
 protected:
   TQTimer timer;
   KLed *leds[/*KLed::NoOfShapes*/2* /*KLed::NoOfLooks*/3* /*KLed::NoOfStates*/2];

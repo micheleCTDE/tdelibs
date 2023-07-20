@@ -30,7 +30,7 @@ struct CupsLocation;
 
 class CupsdSecurityPage : public CupsdPage
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	CupsdSecurityPage(TQWidget *parent = 0, const char *name = 0);

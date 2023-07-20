@@ -28,7 +28,7 @@
  * @since 3.2
  */
 class TDEIO_EXPORT KBookmarkDomBuilder : public TQObject {
-   Q_OBJECT
+   TQ_OBJECT
 public:
    KBookmarkDomBuilder(const KBookmarkGroup &group, KBookmarkManager *);
    virtual ~KBookmarkDomBuilder();

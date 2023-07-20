@@ -291,7 +291,7 @@ Example:
 \code
 class MyClass: public QObject, virtual public MyInterface
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     MyClass();
@@ -340,7 +340,7 @@ just as well have defined a k_dcop section directly within MyClass:
 \code
 class MyClass: public QObject, virtual public DCOPObject
 {
-  Q_OBJECT
+  TQ_OBJECT
   K_DCOP
 
   public:

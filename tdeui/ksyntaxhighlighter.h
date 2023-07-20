@@ -93,7 +93,7 @@ private:
  */
 class TDEUI_EXPORT KDictSpellingHighlighter : public TQObject, public KSpellingHighlighter
 {
-Q_OBJECT
+TQ_OBJECT
 
 public:
     KDictSpellingHighlighter( TQTextEdit *textEdit,

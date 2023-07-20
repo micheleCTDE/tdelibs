@@ -42,7 +42,7 @@ class TQEvent;
  */
 class TDEUI_EXPORT TDECompletionBox : public TDEListBox
 {
-    Q_OBJECT
+    TQ_OBJECT
     TQ_PROPERTY( bool isTabHandling READ isTabHandling WRITE setTabHandling )
     TQ_PROPERTY(TQString cancelledText READ cancelledText WRITE setCancelledText)
     TQ_PROPERTY( bool activateOnSelect READ activateOnSelect WRITE setActivateOnSelect )

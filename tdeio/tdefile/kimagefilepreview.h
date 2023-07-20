@@ -30,7 +30,7 @@ namespace TDEIO { class Job; class PreviewJob; }
  */
 class TDEIO_EXPORT KImageFilePreview : public KPreviewWidgetBase
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 	public:
 		KImageFilePreview(TQWidget *parent);

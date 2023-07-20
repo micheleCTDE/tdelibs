@@ -38,7 +38,7 @@ class TQTimer;
  */
 class PartMonitor : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
     PartMonitor(TDEHTMLPart *_part);
     ~PartMonitor();
@@ -124,7 +124,7 @@ class ScriptInterpreter;
  */
 class RegressionTest : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
 
     RegressionTest(TDEHTMLPart *part, const TQString &baseDir, const TQString &outputDir,

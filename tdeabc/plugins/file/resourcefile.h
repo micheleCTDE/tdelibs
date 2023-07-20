@@ -39,7 +39,7 @@ class Lock;
 */
 class KABC_EXPORT ResourceFile : public Resource
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     /**

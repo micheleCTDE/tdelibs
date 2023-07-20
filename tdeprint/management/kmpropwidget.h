@@ -29,7 +29,7 @@ class KMWizard;
 
 class TDEPRINT_EXPORT KMPropWidget : public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KMPropWidget(TQWidget *parent = 0, const char *name = 0);
 	virtual ~KMPropWidget();

@@ -39,7 +39,7 @@ class KWindowListMenuPrivate;
 
 class TDEUI_EXPORT KWindowListMenu : public TDEPopupMenu
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     KWindowListMenu( TQWidget *parent = 0, const char *name = 0 );

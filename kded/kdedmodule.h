@@ -54,7 +54,7 @@ class Kded;
 
 class KDE_EXPORT KDEDModule : public TQObject, public DCOPObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 // For inclusion in KDE4 (since it's BIC) long-needed fix for allowing
 // DCOP-based kdedmodules -- Gav <gav@kde.org>.
 //  K_DCOP

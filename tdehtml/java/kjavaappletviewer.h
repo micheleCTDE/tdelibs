@@ -43,7 +43,7 @@ class TDEConfig;
 class CoverWidget;
 
 class KJavaAppletViewerBrowserExtension : public KParts::BrowserExtension {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     KJavaAppletViewerBrowserExtension (KJavaAppletViewer *parent);
     void urlChanged (const TQString & url);
@@ -57,7 +57,7 @@ public slots:
 };
 
 class KJavaAppletViewerLiveConnectExtension : public KParts::LiveConnectExtension {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     KJavaAppletViewerLiveConnectExtension(KJavaAppletViewer * parent);
 
@@ -78,7 +78,7 @@ private:
 };
 
 class KJavaAppletViewer : public KParts::ReadOnlyPart {
-    Q_OBJECT
+    TQ_OBJECT
 public: 
     KJavaAppletViewer (TQWidget * wparent, const char * wname,
               TQObject * parent, const char * name, const TQStringList &args);
@@ -116,7 +116,7 @@ private:
 };
 
 class KJavaAppletViewerFactory : public KParts::Factory {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     KJavaAppletViewerFactory ();
     virtual ~KJavaAppletViewerFactory ();
@@ -130,7 +130,7 @@ private:
 };
 
 class AppletParameterDialog : public KDialogBase {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     AppletParameterDialog (KJavaAppletWidget * parent);
 protected slots:

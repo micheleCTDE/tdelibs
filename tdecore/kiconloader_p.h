@@ -35,7 +35,7 @@ public:
 
 class TDEIconLoaderPrivate : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     TQStringList mThemesInTree;
     TDEIconGroup *mpGroups;

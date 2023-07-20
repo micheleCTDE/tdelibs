@@ -36,7 +36,7 @@ class View;
 
 class KDataToolPlugin : public KTextEditor::Plugin, public KTextEditor::PluginViewInterface
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	KDataToolPlugin( TQObject *parent = 0, const char* name = 0, const TQStringList &args = TQStringList() );
@@ -51,7 +51,7 @@ public:
 
 class KDataToolPluginView : public TQObject, public KXMLGUIClient
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	KDataToolPluginView( KTextEditor::View *view );

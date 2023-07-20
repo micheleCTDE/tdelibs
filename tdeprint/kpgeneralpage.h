@@ -30,7 +30,7 @@ class TQLabel;
 
 class TDEPRINT_EXPORT KPGeneralPage : public KPrintDialogPage
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KPGeneralPage(KMPrinter *pr, DrMain *dr, TQWidget *parent = 0, const char *name = 0);
 	~KPGeneralPage();

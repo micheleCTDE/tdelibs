@@ -35,7 +35,7 @@ class KTabWidgetPrivate;
  */
 class TDEUI_EXPORT KTabWidget : public TQTabWidget
 {
-    Q_OBJECT
+    TQ_OBJECT
     TQ_PROPERTY( bool tabReorderingEnabled READ isTabReorderingEnabled WRITE setTabReorderingEnabled )
     TQ_PROPERTY( bool hoverCloseButton READ hoverCloseButton WRITE setHoverCloseButton )
     TQ_PROPERTY( bool hoverCloseButtonDelayed READ hoverCloseButtonDelayed WRITE setHoverCloseButtonDelayed )

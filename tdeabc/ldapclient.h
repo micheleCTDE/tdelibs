@@ -84,7 +84,7 @@ class KABC_EXPORT LdapObject
   */
 class KABC_EXPORT LdapClient : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     LdapClient( TQObject* parent = 0, const char* name = 0 );
@@ -206,7 +206,7 @@ typedef TQValueList<LdapResult> LdapResultList;
   */
 class KABC_EXPORT LdapSearch : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     LdapSearch();

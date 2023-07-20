@@ -20,7 +20,7 @@ class TQPaintEvent;
 
 class Hello : public KMdiChildView
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     Hello( const char *title, const char *text, TQWidget* parentWidget = 0 );
 signals:

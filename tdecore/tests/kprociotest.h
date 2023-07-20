@@ -17,7 +17,7 @@
 
 class Dummy : public TQObject
 {
- Q_OBJECT
+ TQ_OBJECT
 
  public slots:
    void printMessage(TDEProcess *proc)

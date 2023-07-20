@@ -36,7 +36,7 @@ class KFileItem;
  */
 class KFileAudioPreview : public KPreviewWidgetBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     KFileAudioPreview(TQWidget *parent = 0, const char *name = 0 );

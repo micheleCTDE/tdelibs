@@ -40,7 +40,7 @@ class KAudioPlayStreamPrivate;
 */
 
 class KDE_ARTS_EXPORT KAudioPlayStream : public TQObject {
-   Q_OBJECT
+   TQ_OBJECT
 public:
 	/**
 	 * Creates a KAudioPlayStream on server with a title. You should pass the KArtsServer also

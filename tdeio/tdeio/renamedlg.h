@@ -47,7 +47,7 @@ enum RenameDlg_Result { R_RESUME = 6, R_RESUME_ALL = 7, R_OVERWRITE = 4, R_OVERW
  */
 class TDEIO_EXPORT RenameDlg : public TQDialog
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   /**
    * Construct a "rename" dialog.

@@ -43,7 +43,7 @@ namespace KNS {
 
 class Security : public TQObject
 {
-Q_OBJECT
+TQ_OBJECT
 public:
   static Security* const ref()
   {

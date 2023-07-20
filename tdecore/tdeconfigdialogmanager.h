@@ -77,7 +77,7 @@ class TQSqlPropertyMap;
  */
 class TDECORE_EXPORT TDEConfigDialogManager : public TQObject {
 
-Q_OBJECT
+TQ_OBJECT
 
 signals:
   /**

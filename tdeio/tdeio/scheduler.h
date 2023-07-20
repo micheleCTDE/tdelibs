@@ -108,7 +108,7 @@ namespace TDEIO {
      **/
 
     class TDEIO_EXPORT Scheduler : public TQObject, virtual public DCOPObject {
-        Q_OBJECT
+        TQ_OBJECT
 
     public:
         typedef TQPtrList<SimpleJob> JobList;

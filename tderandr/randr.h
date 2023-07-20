@@ -100,7 +100,7 @@ class TDERANDR_EXPORT SingleScreenData {
 
 class RandRScreen : public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	enum orientations {

@@ -77,7 +77,7 @@ class TDEHTMLViewPrivate;
  **/
 class TDEHTML_EXPORT TDEHTMLView : public TQScrollView
 {
-    Q_OBJECT
+    TQ_OBJECT
 
     friend class DOM::HTMLDocumentImpl;
     friend class DOM::HTMLTitleElementImpl;

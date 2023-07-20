@@ -46,7 +46,7 @@ class DockMainWindowPrivate;
  */
 class TDEPARTS_EXPORT DockMainWindow : public KDockMainWindow, virtual public PartBase
 {
-  Q_OBJECT
+  TQ_OBJECT
  public:
   /**
    * Constructor, same signature as KDockMainWindow.

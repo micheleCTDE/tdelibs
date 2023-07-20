@@ -42,7 +42,7 @@ class KGWizardPage2;
  * @short KDE Key Generation Dialog
  */
 class TDEIO_EXPORT KSSLKeyGen : public KWizard {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	/**
 	 *  Construct a keygen dialog.

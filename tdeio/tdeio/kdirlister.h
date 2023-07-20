@@ -58,7 +58,7 @@ class TDEIO_EXPORT KDirLister : public TQObject
   friend class KDirListerPrivate;
   friend class KDirListerCache;
 
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY( bool autoUpdate READ autoUpdate WRITE setAutoUpdate )
   TQ_PROPERTY( bool showingDotFiles READ showingDotFiles WRITE setShowingDotFiles )
   TQ_PROPERTY( bool dirOnlyMode READ dirOnlyMode WRITE setDirOnlyMode )

@@ -37,7 +37,7 @@ struct KEncodingFileDialogPrivate;
 
 class TDEIO_EXPORT KEncodingFileDialog : public KFileDialog
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     class Result {

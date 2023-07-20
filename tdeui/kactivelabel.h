@@ -36,7 +36,7 @@ class KActiveLabelPrivate;
   */
 class TDEUI_EXPORT KActiveLabel : public TQTextBrowser
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     /**
      * Constructor.

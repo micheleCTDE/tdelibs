@@ -44,7 +44,7 @@ namespace TDEABC {
 
 class KABC_EXPORT ResourceLDAPTDEIOConfig : public KRES::ConfigWidget
 { 
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     ResourceLDAPTDEIOConfig( TQWidget* parent = 0, const char* name = 0 );
@@ -68,7 +68,7 @@ class KABC_EXPORT ResourceLDAPTDEIOConfig : public KRES::ConfigWidget
 
 class AttributesDialog : public KDialogBase
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     AttributesDialog( const TQMap<TQString, TQString> &attributes, int rdnprefix,
@@ -93,7 +93,7 @@ class AttributesDialog : public KDialogBase
 
 class OfflineDialog : public KDialogBase
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     OfflineDialog( bool autoCache, int cachePolicy, const KURL &src, 

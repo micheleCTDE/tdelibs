@@ -44,7 +44,7 @@ class FormatPlugin;
 */
 class KABC_EXPORT ResourceNet : public Resource
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     ResourceNet( const TDEConfig* );

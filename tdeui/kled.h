@@ -44,7 +44,7 @@ class TQColor;
  */
 class TDEUI_EXPORT KLed : public TQWidget
 {
-    Q_OBJECT
+    TQ_OBJECT
     TQ_ENUMS( State Shape Look )
     TQ_PROPERTY( State state READ state WRITE setState )
     TQ_PROPERTY( Shape shape READ shape WRITE setShape )

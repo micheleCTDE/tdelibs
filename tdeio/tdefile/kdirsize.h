@@ -29,7 +29,7 @@
  */
 class TDEIO_EXPORT KDirSize : public TDEIO::Job
 {
-  Q_OBJECT
+  TQ_OBJECT
 protected:
   KDirSize( const KURL & directory );
   KDirSize( const KFileItemList & lstItems );

@@ -55,7 +55,7 @@ class TDEBufferedIOPrivate;
  */
 class TDECORE_EXPORT TDEBufferedIO: public KAsyncIO
 {
-  Q_OBJECT
+  TQ_OBJECT
   
 
 protected:

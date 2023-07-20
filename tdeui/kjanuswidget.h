@@ -66,7 +66,7 @@ class KGuiItem;
  */
 class TDEUI_EXPORT KJanusWidget : public TQWidget
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   private:
     class IconListBox : public TDEListBox

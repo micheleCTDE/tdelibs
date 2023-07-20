@@ -67,7 +67,7 @@ Copyright (C) 2000 Daniel M. Duley   <mosfet@kde.org>
 
 class KThemeStyle: public KThemeBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     /**
      * Constructs a new KThemeStyle object.

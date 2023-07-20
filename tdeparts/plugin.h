@@ -48,7 +48,7 @@ namespace KParts
  */
 class TDEPARTS_EXPORT Plugin : public TQObject, virtual public KXMLGUIClient
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     /**
      * Struct holding information about a plugin

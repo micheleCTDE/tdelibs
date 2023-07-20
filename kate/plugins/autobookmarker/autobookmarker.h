@@ -50,7 +50,7 @@ class AutoBookmarker
   : public KTextEditor::Plugin, public KTextEditor::PluginViewInterface,
     public KTextEditor::ConfigInterfaceExtension
 {
-  Q_OBJECT
+  TQ_OBJECT
   public:
     AutoBookmarker( TQObject *parent = 0,
                         const char* name = 0,
@@ -96,7 +96,7 @@ class ABGlobal
 
 class AutoBookmarkerConfigPage : public KTextEditor::ConfigPage
 {
-  Q_OBJECT
+  TQ_OBJECT
   public:
     AutoBookmarkerConfigPage( TQWidget *parent, const char *name );
     virtual ~AutoBookmarkerConfigPage() {};
@@ -118,7 +118,7 @@ class AutoBookmarkerConfigPage : public KTextEditor::ConfigPage
 
 class AutoBookmarkerEntEditor : public KDialogBase
 {
-  Q_OBJECT
+  TQ_OBJECT
   public:
     AutoBookmarkerEntEditor( TQWidget *parent, AutoBookmarkEnt *e );
     ~AutoBookmarkerEntEditor(){};

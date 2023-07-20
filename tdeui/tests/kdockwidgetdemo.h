@@ -29,7 +29,7 @@ class Preview;
 class DirectoryView;
 
 class SFileDialog : public TQDialog
-{Q_OBJECT
+{TQ_OBJECT
 
 public:
 	SFileDialog( TQString initially = TQString::null,
@@ -87,7 +87,7 @@ private:
 };
 
 class DirectoryView : public TQListView
-{Q_OBJECT
+{TQ_OBJECT
 public:
   DirectoryView( TQWidget *parent = 0, const char *name = 0 );
   virtual void setOpen ( TQListViewItem *, bool );
@@ -108,7 +108,7 @@ private:
 };
 /******************************************************************************************************/
 class PixmapView : public TQScrollView
-{Q_OBJECT
+{TQ_OBJECT
 public:
   PixmapView( TQWidget *parent );
   void setPixmap( const TQPixmap &pix );
@@ -119,7 +119,7 @@ private:
 };
 
 class Preview : public TQWidgetStack
-{Q_OBJECT
+{TQ_OBJECT
 public:
   Preview( TQWidget *parent );
 
@@ -133,7 +133,7 @@ private:
 };
 
 class CustomFileDialog : public TQFileDialog
-{Q_OBJECT
+{TQ_OBJECT
 public:
   CustomFileDialog( TQWidget* parent );
   ~CustomFileDialog();

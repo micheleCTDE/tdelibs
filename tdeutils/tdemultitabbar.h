@@ -55,7 +55,7 @@ class KMultiTabBarInternal;
  */
 class TDEUTILS_EXPORT KMultiTabBar: public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	/**
 	 * The tab bar's orientation. Also constraints the bar's position.
@@ -204,7 +204,7 @@ private:
  */
 class TDEUTILS_EXPORT KMultiTabBarButton: public TQPushButton
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	/** @internal */
 	KMultiTabBarButton(const TQPixmap& pic,const TQString&, TQPopupMenu *popup,
@@ -267,7 +267,7 @@ protected slots:
  */
 class TDEUTILS_EXPORT KMultiTabBarTab: public KMultiTabBarButton
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
   /** @internal */
 	KMultiTabBarTab(const TQPixmap& pic,const TQString&,int id,TQWidget *parent,

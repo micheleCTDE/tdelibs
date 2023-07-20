@@ -31,7 +31,7 @@ class TQString;
 
 class KAudioConverter : public TQObject
 {
-Q_OBJECT
+TQ_OBJECT
 public:
 	KAudioConverter();
 	~KAudioConverter();

@@ -38,7 +38,7 @@ class Resource;
  */
 class KABC_EXPORT_DEPRECATED ResourceSelectDialog : KDialog
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     ResourceSelectDialog( AddressBook *ab, TQWidget *parent = 0,

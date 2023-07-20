@@ -53,7 +53,7 @@ class KABC_EXPORT EmailSelectDialog : public KDialogBase
 */
 class KABC_EXPORT DistributionListEditor : public TQWidget
 {
-    Q_OBJECT
+    TQ_OBJECT
   public:
     DistributionListEditor( AddressBook *, TQWidget *parent );
     virtual ~DistributionListEditor();

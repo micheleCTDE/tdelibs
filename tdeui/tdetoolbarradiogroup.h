@@ -48,7 +48,7 @@ class TDEToolBarRadioGroupPrivate;
   */
 class TDEUI_EXPORT TDEToolBarRadioGroup : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   /**

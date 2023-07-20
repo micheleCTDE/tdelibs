@@ -32,7 +32,7 @@ class TQComboBox;
 
 class TDEPRINT_EXPORT MarginWidget : public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	MarginWidget(TQWidget *parent = 0, const char *name = 0, bool allowMetricUnit = true);
 	~MarginWidget();

@@ -48,7 +48,7 @@ class KSSLCertChain;
  * @short KDE SSL Information Dialog
  */
 class TDEIO_EXPORT KSSLInfoDlg : public KDialog {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	/**
 	 *  Construct a KSSL Information Dialog

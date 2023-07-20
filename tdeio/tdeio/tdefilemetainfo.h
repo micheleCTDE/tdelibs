@@ -1393,7 +1393,7 @@ private:
  **/
 class TDEIO_EXPORT KFilePlugin : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     /**
@@ -1647,7 +1647,7 @@ class TDEIO_EXPORT KFileMetaInfoProvider: private QObject
 {
     friend class KFilePlugin;
 
-  Q_OBJECT
+  TQ_OBJECT
 public:
     virtual ~KFileMetaInfoProvider();
 

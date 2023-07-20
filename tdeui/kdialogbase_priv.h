@@ -30,7 +30,7 @@
  */
 class TDEUI_EXPORT KDialogBaseButton : public KPushButton
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     KDialogBaseButton( const KGuiItem &text, int key, TQWidget *parent=0,
@@ -47,7 +47,7 @@ class TDEUI_EXPORT KDialogBaseButton : public KPushButton
  */
 class TDEUI_EXPORT KDialogBaseTile : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     KDialogBaseTile( TQObject *parent=0, const char *name=0 );

@@ -54,7 +54,7 @@ class TQIconViewItem;
 class TDEIO_EXPORT KCombiView : public TQSplitter,
 		   public KFileView
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     KCombiView( TQWidget *parent, const char *name);

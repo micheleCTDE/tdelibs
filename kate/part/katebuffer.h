@@ -340,7 +340,7 @@ class KateBufBlockList
  */
 class KateBuffer : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   friend class KateBufBlock;
 

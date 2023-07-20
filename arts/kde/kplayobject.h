@@ -29,7 +29,7 @@
 
 class KDE_EXPORT KPlayObject : public TQObject
 {
-Q_OBJECT
+TQ_OBJECT
 public:
 	KPlayObject();
 	KPlayObject(Arts::PlayObject playobject, bool isStream);
@@ -187,7 +187,7 @@ class PlayObjectFactory;
   */
 class KDE_EXPORT PlayObject : public TQObject
 {
-Q_OBJECT
+TQ_OBJECT
 public:
 	~PlayObject();
 

@@ -29,7 +29,7 @@ class TQPushButton;
 
 class KMDriverDbWidget : public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KMDriverDbWidget(TQWidget *parent = 0, const char *name = 0);
 	~KMDriverDbWidget();

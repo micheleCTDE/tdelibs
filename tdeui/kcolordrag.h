@@ -34,7 +34,7 @@ class KColorDragPrivate;
  * See the Qt drag'n'drop documentation.
  */
 class TDEUI_EXPORT KColorDrag : public TQStoredDrag {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     /**

@@ -53,7 +53,7 @@
  */
 class TDEUI_EXPORT KProgressBoxDialog : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 
     public:
         /**

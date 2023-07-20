@@ -73,7 +73,7 @@ namespace KSettings
 class TDEUTILS_EXPORT Dialog : public TQObject
 {
     friend class PageNode;
-    Q_OBJECT
+    TQ_OBJECT
     public:
         /**
          * Tells the dialog whether the entries in the listview are all static

@@ -46,7 +46,7 @@ namespace KNS {
  */
 class KDE_EXPORT Provider : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
   public:
     typedef TQPtrList<Provider> List;
 
@@ -190,7 +190,7 @@ class KDE_EXPORT Provider : public TQObject
  */
 class KDE_EXPORT ProviderLoader : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
   public:
     /**
      * Constructor.

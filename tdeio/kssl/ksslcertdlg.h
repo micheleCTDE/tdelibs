@@ -41,7 +41,7 @@ class TQPushButton;
  * @short KDE X.509 Certificate Dialog
  */
 class TDEIO_EXPORT KSSLCertDlg : public KDialog {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	/**
 	 *  Construct a KSSL certificate dialog

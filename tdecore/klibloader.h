@@ -52,7 +52,7 @@ class TDECORE_EXPORT KLibrary : public TQObject
     friend class KLibLoader;
     friend class TQAsciiDict<KLibrary>;
 
-    Q_OBJECT
+    TQ_OBJECT
 public:
     /**
      * Don't create KLibrary objects on your own. Instead use KLibLoader.
@@ -143,7 +143,7 @@ class TDECORE_EXPORT KLibLoader : public TQObject
 {
     friend class KLibrary;
 
-    Q_OBJECT
+    TQ_OBJECT
 public:
     /**
      * You should NEVER destruct an instance of KLibLoader
@@ -332,7 +332,7 @@ private:
  */
 class TDECORE_EXPORT KLibFactory : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     /**
      * Create a new factory.

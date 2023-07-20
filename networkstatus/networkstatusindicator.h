@@ -29,7 +29,7 @@
 
 class StatusBarNetworkStatusIndicator : public TQHBox
 {
-Q_OBJECT
+TQ_OBJECT
 public:
   StatusBarNetworkStatusIndicator( TQWidget * parent, const char * name );
   virtual ~StatusBarNetworkStatusIndicator();

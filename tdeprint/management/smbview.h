@@ -27,7 +27,7 @@ class KTempFile;
 
 class SmbView : public TDEListView
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	SmbView(TQWidget *parent = 0, const char *name = 0);
 	~SmbView();

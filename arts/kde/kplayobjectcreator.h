@@ -31,7 +31,7 @@ namespace KDE {
 
 class PlayObjectCreator : public TQObject
 {
-Q_OBJECT
+TQ_OBJECT
 public:
 	PlayObjectCreator(Arts::SoundServerV2 server);
 	~PlayObjectCreator();

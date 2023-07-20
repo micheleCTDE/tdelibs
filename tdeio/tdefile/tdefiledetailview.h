@@ -107,7 +107,7 @@ private:
  */
 class TDEIO_EXPORT KFileDetailView : public TDEListView, public KFileView
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     KFileDetailView(TQWidget *parent, const char *name);

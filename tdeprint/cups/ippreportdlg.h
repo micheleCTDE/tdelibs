@@ -27,7 +27,7 @@ class KTextEdit;
 
 class IppReportDlg : public KDialogBase
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	IppReportDlg(TQWidget *parent = 0, const char *name = 0);
 	static void report(IppRequest *req, int group, const TQString& caption = TQString::null);

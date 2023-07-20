@@ -42,7 +42,7 @@ class TDEConfigPrivate;
 */
 class TDECORE_EXPORT TDEConfig : public TDEConfigBase
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
 

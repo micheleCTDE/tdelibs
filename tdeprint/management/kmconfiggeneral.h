@@ -28,7 +28,7 @@ class TQCheckBox;
 class TQPushButton;
 class KMConfigGeneral : public KMConfigPage
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KMConfigGeneral(TQWidget *parent = 0);
 

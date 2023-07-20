@@ -39,7 +39,7 @@
 class KJavaProcessPrivate;
 class KJavaProcess : public TDEProcess //QObject
 {
-Q_OBJECT
+TQ_OBJECT
 
 public:
     /**

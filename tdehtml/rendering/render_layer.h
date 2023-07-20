@@ -65,7 +65,7 @@ namespace tdehtml {
 
 class RenderScrollMediator: public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     RenderScrollMediator(RenderLayer* layer)
     :m_layer(layer) {}
@@ -80,7 +80,7 @@ private:
 // This class handles the auto-scrolling of layers with overflow: marquee.
 class Marquee: public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     Marquee(RenderLayer* l);

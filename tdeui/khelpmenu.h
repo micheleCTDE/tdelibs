@@ -130,7 +130,7 @@ class KHelpMenuPrivate;
 
 class TDEUI_EXPORT KHelpMenu : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     enum MenuId

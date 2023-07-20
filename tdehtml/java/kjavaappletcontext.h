@@ -42,7 +42,7 @@ class KJavaAppletContextPrivate;
 
 class KJavaAppletContext : public TQObject
 {
-Q_OBJECT
+TQ_OBJECT
 
 public:
     KJavaAppletContext();

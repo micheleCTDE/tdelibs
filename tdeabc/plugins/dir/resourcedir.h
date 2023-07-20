@@ -40,7 +40,7 @@ class Lock;
 */
 class KABC_EXPORT ResourceDir : public Resource
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     ResourceDir( const TDEConfig* );

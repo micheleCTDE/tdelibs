@@ -179,7 +179,7 @@ class TDEUI_EXPORT KFloatValidator : public TQValidator {
 **/
 
 class TDEUI_EXPORT KDoubleValidator : public TQDoubleValidator {
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY( bool acceptLocalizedNumbers READ acceptLocalizedNumbers WRITE setAcceptLocalizedNumbers )
 public:
   /** Constuct a locale-aware KDoubleValidator with default range

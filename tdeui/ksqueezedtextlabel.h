@@ -44,7 +44,7 @@
  * QLabel
  */
 class TDEUI_EXPORT KSqueezedTextLabel : public TQLabel {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   /**

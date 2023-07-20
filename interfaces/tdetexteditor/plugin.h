@@ -37,7 +37,7 @@ class KTEXTEDITOR_EXPORT Plugin : public TQObject
 {
   friend class PrivatePlugin;
 
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     Plugin ( Document *document = 0, const char *name = 0 );

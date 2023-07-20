@@ -41,7 +41,7 @@ namespace KMDIPrivate
 class KMDI_EXPORT KMDIGUIClient : public TQObject,
 			public KXMLGUIClient
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 
 	KMDIGUIClient( KMdiMainFrm *mdiMainFrm, bool showMDIModeAction, const char *name = 0 );
@@ -120,7 +120,7 @@ private:
  */
 class KMDI_EXPORT ToggleToolViewAction: public TDEToggleAction
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 
 	ToggleToolViewAction( const TQString& text, const TDEShortcut& cut = TDEShortcut(), KDockWidget *dw = 0, KMdiMainFrm *mdiMainFrm = 0,

@@ -52,7 +52,7 @@ class TDECModuleProxy;
  */
 class TDEUTILS_EXPORT TDECModuleContainer : public TDECModule
 {
-	Q_OBJECT
+	TQ_OBJECT
 	public:
 		/**
 		 * Creates a TDECModuleContainer with tabs, each one containing one of the

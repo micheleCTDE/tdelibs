@@ -106,7 +106,7 @@ protected:
 // generic class for all buttons
 class RenderButton : public RenderFormElement
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     RenderButton(DOM::HTMLGenericFormElementImpl* node);
 
@@ -126,7 +126,7 @@ protected:
 
 class RenderCheckBox : public RenderButton
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     RenderCheckBox(DOM::HTMLInputElementImpl* node);
 
@@ -146,7 +146,7 @@ public slots:
 
 class RenderRadioButton : public RenderButton
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     RenderRadioButton(DOM::HTMLInputElementImpl* node);
 
@@ -216,7 +216,7 @@ public:
 
 class RenderLineEdit : public RenderFormElement
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     RenderLineEdit(DOM::HTMLInputElementImpl *element);
 
@@ -253,7 +253,7 @@ private:
 
 class LineEditWidget : public KLineEdit
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     LineEditWidget(DOM::HTMLInputElementImpl* input,
                    TDEHTMLView* view, TQWidget* parent);
@@ -307,7 +307,7 @@ protected:
 
 class RenderFileButton : public RenderFormElement
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     RenderFileButton(DOM::HTMLInputElementImpl *element);
 
@@ -378,7 +378,7 @@ protected:
 
 class RenderSelect : public RenderFormElement
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     RenderSelect(DOM::HTMLSelectElementImpl *element);
 
@@ -417,7 +417,7 @@ protected slots:
 // -------------------------------------------------------------------------
 class TextAreaWidget : public KTextEdit
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     TextAreaWidget(int wrap, TQWidget* parent);
     virtual ~TextAreaWidget();
@@ -452,7 +452,7 @@ private:
 
 class RenderTextArea : public RenderFormElement
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     RenderTextArea(DOM::HTMLTextAreaElementImpl *element);
     ~RenderTextArea();

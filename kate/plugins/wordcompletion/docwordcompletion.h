@@ -44,7 +44,7 @@ class DocWordCompletionPlugin
   , public KTextEditor::PluginViewInterface
   , public KTextEditor::ConfigInterfaceExtension
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     DocWordCompletionPlugin( TQObject *parent = 0,
@@ -81,7 +81,7 @@ class DocWordCompletionPlugin
 class DocWordCompletionPluginView
    : public TQObject, public KXMLGUIClient
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     DocWordCompletionPluginView( uint treshold=3, bool autopopup=true, KTextEditor::View *view=0,
@@ -113,7 +113,7 @@ class DocWordCompletionPluginView
 
 class DocWordCompletionConfigPage : public KTextEditor::ConfigPage
 {
-  Q_OBJECT
+  TQ_OBJECT
   public:
     DocWordCompletionConfigPage( DocWordCompletionPlugin *completion, TQWidget *parent, const char *name );
     virtual ~DocWordCompletionConfigPage() {};

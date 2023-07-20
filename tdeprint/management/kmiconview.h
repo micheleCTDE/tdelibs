@@ -47,7 +47,7 @@ private:
 
 class KMIconView : public TDEIconView
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	enum ViewMode { Big, Small };
 

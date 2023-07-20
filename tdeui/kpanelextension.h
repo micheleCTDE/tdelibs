@@ -96,7 +96,7 @@ class KPanelExtensionPrivate;
  **/
 class TDEUI_EXPORT KPanelExtension : public TQFrame
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
 

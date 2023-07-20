@@ -32,7 +32,7 @@ class TQPushButton;
  */
 class TDEIO_EXPORT KFileSharePropsPlugin : public KPropsDlgPlugin
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     KFileSharePropsPlugin( KPropertiesDialog *_props );
     virtual ~KFileSharePropsPlugin();

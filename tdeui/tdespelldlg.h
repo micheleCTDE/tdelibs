@@ -45,7 +45,7 @@ enum KS_RESULT {
 
 class TDEUI_EXPORT KSpellDlg : public KDialogBase
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   class KSpellDlgPrivate;
   KSpellDlgPrivate *d;

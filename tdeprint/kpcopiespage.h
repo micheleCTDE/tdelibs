@@ -33,7 +33,7 @@ class KPrinter;
 
 class TDEPRINT_EXPORT KPCopiesPage : public KPrintDialogPage, public KPReloadObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KPCopiesPage(KPrinter *prt = 0, TQWidget *parent = 0, const char *name = 0);
 	~KPCopiesPage();

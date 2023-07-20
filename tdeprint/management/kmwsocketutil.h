@@ -39,7 +39,7 @@ class KMWSocketUtil;
 class SocketConfig : public KDialogBase
 {
 	friend class KMWSocketUtil;
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	SocketConfig(KMWSocketUtil *util, TQWidget *parent = 0, const char *name = 0);
 	~SocketConfig();

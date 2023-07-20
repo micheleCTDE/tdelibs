@@ -42,7 +42,7 @@ class KJavaUploaderPrivate;
 
 class KJavaTDEIOJob : public TQObject
 {
-Q_OBJECT
+TQ_OBJECT
 public:
     virtual ~KJavaTDEIOJob();
     virtual void jobCommand( int cmd ) = 0;
@@ -51,7 +51,7 @@ public:
 
 class KJavaDownloader : public KJavaTDEIOJob
 {
-Q_OBJECT
+TQ_OBJECT
 
 public:
     KJavaDownloader( int ID, const TQString& url );
@@ -71,7 +71,7 @@ private:
 
 class KJavaUploader : public KJavaTDEIOJob
 {
-Q_OBJECT
+TQ_OBJECT
 
 public:
     KJavaUploader( int ID, const TQString& url );

@@ -27,7 +27,7 @@ class TDEProcess;
 
 class PosterPreview : public TQFrame
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	PosterPreview( TQWidget *parent = 0, const char *name = 0 );
 	PosterPreview( const TQString& postersize, const TQString& mediasize, TQWidget *parent = 0, const char *name = 0 );

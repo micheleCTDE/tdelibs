@@ -28,7 +28,7 @@ class TQComboBox;
 
 class CupsdServerPage : public CupsdPage
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	CupsdServerPage(TQWidget *parent = 0, const char *name = 0);

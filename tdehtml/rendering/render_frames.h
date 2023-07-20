@@ -93,7 +93,7 @@ private:
 
 class RenderPart : public tdehtml::RenderWidget
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     RenderPart(DOM::HTMLElementImpl* node);
 
@@ -123,7 +123,7 @@ public slots:
 
 class RenderFrame : public tdehtml::RenderPart
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     RenderFrame( DOM::HTMLFrameElementImpl *frame );
 
@@ -146,7 +146,7 @@ public slots:
 // I can hardly call the class RenderObject ;-)
 class RenderPartObject : public tdehtml::RenderPart
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     RenderPartObject( DOM::HTMLElementImpl * );
 

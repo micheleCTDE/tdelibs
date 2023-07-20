@@ -46,7 +46,7 @@ public TQObject,
 #endif // USE_QT4
 public TQIODevice
 {
-  Q_OBJECT
+  TQ_OBJECT
   
 protected:
   KAsyncIO()			// cannot be accessed externally

@@ -7,7 +7,7 @@
 
 class Driver : public TQObject, public Test_stub
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 	public:
 		Driver(const char*);

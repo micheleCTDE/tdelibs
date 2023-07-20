@@ -29,7 +29,7 @@ class TQComboBox;
 
 class CupsdBrowsingPage : public CupsdPage
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	CupsdBrowsingPage(TQWidget *parent = 0, const char *name = 0);

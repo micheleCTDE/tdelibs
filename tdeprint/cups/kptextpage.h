@@ -30,7 +30,7 @@ class MarginWidget;
 
 class KPTextPage : public KPrintDialogPage
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KPTextPage(DrMain *driver, TQWidget *parent = 0, const char *name = 0);
 	~KPTextPage();

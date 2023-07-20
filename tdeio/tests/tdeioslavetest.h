@@ -27,7 +27,7 @@
 #include "tdeio/slave.h"
 
 class KioslaveTest : public TDEMainWindow {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   KioslaveTest( TQString src, TQString dest, uint op, uint pr );

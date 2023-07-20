@@ -53,7 +53,7 @@ class KIntNumInput;
  */
 class TDEUI_EXPORT TDEFontChooser : public TQWidget
 {
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY( TQFont font READ font WRITE setFont )
 
 public:
@@ -347,7 +347,7 @@ private:
  * @version $Id$
  */
 class TDEUI_EXPORT TDEFontDialog : public KDialogBase  {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
   /**

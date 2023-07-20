@@ -82,7 +82,7 @@ class KABC_EXPORT AddresseeItem : public TQListViewItem
 */
 class KABC_EXPORT AddresseeDialog : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 
   public:
     /**

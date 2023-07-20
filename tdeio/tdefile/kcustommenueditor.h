@@ -32,7 +32,7 @@ class TDEConfigBase;
   */
 class TDEIO_EXPORT KCustomMenuEditor : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     /**
      * Create a dialog for editing a custom menu

@@ -7,7 +7,7 @@ class KFileMetaInfo;
 
 class DummyMeta : public KFilePlugin
 {
-    Q_OBJECT
+    TQ_OBJECT
     
 public:
     DummyMeta( TQObject *parent, const char *name, const TQStringList &args );

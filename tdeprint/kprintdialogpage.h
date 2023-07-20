@@ -89,7 +89,7 @@ class DrMain;
  */
 class TDEPRINT_EXPORT KPrintDialogPage : public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	/**
 	 * Standard constructor.

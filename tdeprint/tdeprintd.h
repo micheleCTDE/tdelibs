@@ -33,7 +33,7 @@ class StatusWindow;
 
 class KDEPrintd : public KDEDModule
 {
-	Q_OBJECT
+	TQ_OBJECT
 	K_DCOP
 
 public:

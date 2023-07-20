@@ -44,7 +44,7 @@ class TDEGlobalAccelPrivate;
 */
 class TDECORE_EXPORT TDEGlobalAccel : public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
  public:
 	/**
 	 * Creates a new TDEGlobalAccel object with the given pParent and

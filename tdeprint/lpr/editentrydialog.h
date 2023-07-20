@@ -33,7 +33,7 @@ class TQWidgetStack;
 
 class EditEntryDialog : public KDialogBase
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	EditEntryDialog(PrintcapEntry *entry, TQWidget *parent = 0, const char *name = 0);
 

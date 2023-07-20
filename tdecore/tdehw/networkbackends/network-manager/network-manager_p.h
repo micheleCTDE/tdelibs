@@ -71,7 +71,7 @@ class TDENetworkConnectionManager_BackendNMPrivate;
 
 class TDENetworkConnectionManager_BackendNM_DBusSignalReceiver : public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 	public:
 		TDENetworkConnectionManager_BackendNM_DBusSignalReceiver(TDENetworkConnectionManager_BackendNMPrivate*);
@@ -86,7 +86,7 @@ class TDENetworkConnectionManager_BackendNM_DBusSignalReceiver : public TQObject
 
 class TDENetworkConnectionManager_BackendNMPrivate : public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 	public:
 		TDENetworkConnectionManager_BackendNMPrivate(TDENetworkConnectionManager_BackendNM*);

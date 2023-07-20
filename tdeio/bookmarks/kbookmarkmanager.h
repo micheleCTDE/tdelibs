@@ -50,7 +50,7 @@
  */
 class TDEIO_EXPORT KBookmarkManager : public TQObject, public DCOPObject
 {
-    Q_OBJECT
+    TQ_OBJECT
     K_DCOP
 protected:
     /**
@@ -350,7 +350,7 @@ protected:
  */
 class TDEIO_EXPORT KExtendedBookmarkOwner : public TQObject, virtual public KBookmarkOwner
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     typedef TQValueList<QPair<TQString,TQString> > QStringPairList;
 public slots:

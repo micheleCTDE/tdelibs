@@ -45,7 +45,7 @@
  */
 class TDEUI_EXPORT KProgress : public TQProgressBar
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   /**
@@ -186,7 +186,7 @@ private:
  */
 class TDEUI_EXPORT KProgressDialog : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 
     public:
         /**

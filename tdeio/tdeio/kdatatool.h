@@ -193,7 +193,7 @@ private:
  */
 class TDEIO_EXPORT KDataToolAction : public TDEAction
 {
-    Q_OBJECT
+    TQ_OBJECT
     
 public:
     /**
@@ -253,7 +253,7 @@ private:
  */
 class TDEIO_EXPORT KDataTool : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
     
 public:
     /**

@@ -36,7 +36,7 @@ class TQDragObject;
  */
 class TDEUI_EXPORT KPushButton : public TQPushButton
 {
-    Q_OBJECT
+    TQ_OBJECT
     TQ_PROPERTY(int stdItem READ guiItm WRITE setGuiItm )
     TQ_PROPERTY(bool isDragEnabled READ isDragEnabled WRITE setDragEnabled)
 

@@ -36,7 +36,7 @@
  */
 class KDE_ARTS_EXPORT KArtsServer : public TQObject
 {
-Q_OBJECT
+TQ_OBJECT
 
 public:
 	/**

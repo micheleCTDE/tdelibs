@@ -28,7 +28,7 @@ class TQPushButton;
 
 class QDirLineEdit : public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	QDirLineEdit(bool file, TQWidget *parent = 0, const char *name = 0);
 	~QDirLineEdit();

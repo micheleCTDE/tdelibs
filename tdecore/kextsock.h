@@ -94,7 +94,7 @@ class KExtendedSocketPrivate;
  */
 class TDECORE_EXPORT KExtendedSocket: public TDEBufferedIO // public TQObject, public QIODevice
 {
-  Q_OBJECT
+  TQ_OBJECT
   
 
 public:

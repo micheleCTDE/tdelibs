@@ -42,7 +42,7 @@
 class TDEUI_EXPORT TDEIconView : public TQIconView
 {
   friend class TDEIconViewItem;
-  Q_OBJECT
+  TQ_OBJECT
   TQ_ENUMS( Mode )
   TQ_PROPERTY( Mode mode READ mode WRITE setMode )
 

@@ -45,7 +45,7 @@ namespace KMediaPlayer
  */
 class KDE_EXPORT Player : public KParts::ReadOnlyPart, public PlayerDCOPObject
 {
-Q_OBJECT
+TQ_OBJECT
 
 public:
 	/** This constructor is what to use when no GUI is required, as in the

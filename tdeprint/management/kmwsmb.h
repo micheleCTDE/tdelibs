@@ -28,7 +28,7 @@ class TQLabel;
 
 class KMWSmb : public KMWizardPage
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KMWSmb(TQWidget *parent = 0, const char *name = 0);
 

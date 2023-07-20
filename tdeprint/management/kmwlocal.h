@@ -30,7 +30,7 @@ class TQListViewItem;
 
 class KMWLocal : public KMWizardPage
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KMWLocal(TQWidget *parent = 0, const char *name = 0);
 

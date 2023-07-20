@@ -27,7 +27,7 @@ class TQComboBox;
 
 class KMWUsers : public KMWizardPage
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KMWUsers(TQWidget *parent = 0, const char *name = 0);
 	virtual ~KMWUsers();

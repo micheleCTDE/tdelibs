@@ -74,7 +74,7 @@ namespace tdehtml
 {
   class KDE_EXPORT ChildFrame : public TQObject
   {
-      Q_OBJECT
+      TQ_OBJECT
   public:
       enum Type { Frame, IFrame, Object };
 
@@ -129,7 +129,7 @@ static int tdehtml_part_dcop_counter = 0;
 
 class TDEHTMLWalletQueue : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
   public:
     TDEHTMLWalletQueue(TQObject *parent) : TQObject(parent) {
 #ifndef TDEHTML_NO_WALLET

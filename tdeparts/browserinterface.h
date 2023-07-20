@@ -37,7 +37,7 @@ namespace KParts
  */
 class TDEPARTS_EXPORT BrowserInterface : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     BrowserInterface( TQObject *parent, const char *name = 0 );
     virtual ~BrowserInterface();

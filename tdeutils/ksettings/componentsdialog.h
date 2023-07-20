@@ -39,7 +39,7 @@ namespace KSettings
 */
 class TDEUTILS_EXPORT ComponentsDialog : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
     public:
         /**
           Create Dialog.

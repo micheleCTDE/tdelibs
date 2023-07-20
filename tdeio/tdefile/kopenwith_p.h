@@ -73,7 +73,7 @@ protected:
  */
 class TDEApplicationTree : public TDEListView
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     TDEApplicationTree( TQWidget *parent );
 

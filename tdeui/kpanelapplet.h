@@ -96,7 +96,7 @@ class TQPopupMenu;
  **/
 class TDEUI_EXPORT KPanelApplet : public TQFrame
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
 

@@ -31,7 +31,7 @@ namespace KPAC
 {
     class Discovery : public Downloader
     {
-        Q_OBJECT
+        TQ_OBJECT
     public:
         Discovery( TQObject* );
 

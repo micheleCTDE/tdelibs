@@ -52,7 +52,7 @@ class TDEUTILS_EXPORT Dispatcher : public TQObject
 {
     friend class KStaticDeleter<Dispatcher>;
 
-    Q_OBJECT
+    TQ_OBJECT
     public:
         /**
          * Get a reference the the Dispatcher object.

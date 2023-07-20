@@ -52,7 +52,7 @@ namespace TDEWallet {
  */
 class TDEIO_EXPORT Wallet : public TQObject, public DCOPObject {
 	K_DCOP
-	Q_OBJECT
+	TQ_OBJECT
 	protected:
 		/**
 		 *  Construct a TDEWallet object.

@@ -39,7 +39,7 @@
  */
 class TDEUI_EXPORT KKeyButton: public TQPushButton
 {
-	Q_OBJECT
+	TQ_OBJECT
 
  public:
 	/**

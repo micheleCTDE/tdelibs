@@ -154,7 +154,7 @@ protected:
  * to the name of the command.
  */
 class TDEUI_EXPORT KCommandHistory : public TQObject {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     /**
      * Creates a command history, to store commands.

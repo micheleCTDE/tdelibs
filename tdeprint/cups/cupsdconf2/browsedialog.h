@@ -28,7 +28,7 @@ struct CupsdConf;
 
 class BrowseDialog : public KDialogBase
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	BrowseDialog(TQWidget *parent = 0, const char *name = 0);

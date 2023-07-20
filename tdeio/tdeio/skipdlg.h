@@ -36,7 +36,7 @@ namespace TDEIO {
  */
 class TDEIO_EXPORT SkipDlg : public KDialog
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   SkipDlg( TQWidget *parent, bool _multi, const TQString& _error_text, bool _modal = false );
   ~SkipDlg();

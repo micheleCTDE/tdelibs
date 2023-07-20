@@ -26,7 +26,7 @@ typedef TDEABC::LdapClient LdapClient;
 
 class TestLDAPClient : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     TestLDAPClient() {}

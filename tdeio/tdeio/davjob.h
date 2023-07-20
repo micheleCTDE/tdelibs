@@ -54,7 +54,7 @@ namespace TDEIO {
      * @since 3.1
      */
     class TDEIO_EXPORT DavJob : public TransferJob {
-    Q_OBJECT
+    TQ_OBJECT
 
     public:
         /**

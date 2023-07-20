@@ -31,7 +31,7 @@ class KFileMetaPreview;
  */
 class TDEIO_EXPORT KPreviewPropsPlugin : public KPropsDlgPlugin
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
 

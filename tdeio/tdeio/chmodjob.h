@@ -36,7 +36,7 @@ namespace TDEIO {
      */
     class TDEIO_EXPORT ChmodJob : public TDEIO::Job
     {
-        Q_OBJECT
+        TQ_OBJECT
     public:
 	/**
 	 * Create new ChmodJobs using the TDEIO::chmod() function.

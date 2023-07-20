@@ -66,7 +66,7 @@ class KPKCS12Item : public TDEListViewItem {
 
 
 class KCertPart : public KParts::ReadWritePart {
-Q_OBJECT
+TQ_OBJECT
 public:
   KCertPart(TQWidget *parentWidget, const char *widgetName,
             TQObject *parent = 0L, const char *name = 0L,

@@ -36,7 +36,7 @@
 
 class Q_EXPORT_STYLE_LIGHT_V2 LightStyleV2 : public TDEStyle
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     LightStyleV2();

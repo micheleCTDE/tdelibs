@@ -32,7 +32,7 @@ class KByteSoundReceiver : public TQObject,
                            public Arts::ByteSoundReceiver_skel,
                            public Arts::StdSynthModule
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 	public:
 		KByteSoundReceiver( int rate, int bits, int channels, const char * title );

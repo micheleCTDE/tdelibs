@@ -71,7 +71,7 @@ class TabWidget;
 
 class KMDI_EXPORT MainWindow : public KParts::DockMainWindow
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   friend class KMDI::ToolViewAccessor;
 

@@ -48,7 +48,7 @@ protected:
  */
 class TDEIO_EXPORT KMimeTypeResolverHelper : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     KMimeTypeResolverHelper( KMimeTypeResolverBase *resolver,

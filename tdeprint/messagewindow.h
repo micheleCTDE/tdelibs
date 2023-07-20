@@ -29,7 +29,7 @@ class TQLabel;
 
 class TDEPRINT_EXPORT MessageWindow : public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	~MessageWindow();

@@ -31,7 +31,7 @@ namespace KPAC
 {
     class Downloader : public TQObject
     {
-        Q_OBJECT
+        TQ_OBJECT
     public:
         Downloader( TQObject* );
 

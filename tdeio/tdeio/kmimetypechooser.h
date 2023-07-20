@@ -33,7 +33,7 @@
  */
 class TDEIO_EXPORT KMimeTypeChooser : public TQVBox
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     /**

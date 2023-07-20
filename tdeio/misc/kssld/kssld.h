@@ -38,7 +38,7 @@ class KOpenSSLProxy;
 
 class KSSLD : public KDEDModule
 {
-  Q_OBJECT
+  TQ_OBJECT
   K_DCOP
 
 public:

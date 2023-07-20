@@ -190,7 +190,7 @@ class KDialogBaseTile;
  */
 class TDEUI_EXPORT KDialogBase : public KDialog
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
 

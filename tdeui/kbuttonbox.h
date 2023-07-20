@@ -41,7 +41,7 @@ class KButtonBoxPrivate;
 
 class TDEUI_EXPORT KButtonBox : public TQWidget
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   /**

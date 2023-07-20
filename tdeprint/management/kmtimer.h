@@ -36,7 +36,7 @@
  */
 class TDEPRINT_EXPORT KMTimer : public TQTimer
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	void delay(int t);
 	~KMTimer();

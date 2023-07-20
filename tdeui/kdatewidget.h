@@ -35,7 +35,7 @@
 */
 class TDEUI_EXPORT KDateWidget : public TQWidget
 {
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY( TQDate date READ date WRITE setDate )
 
 public:

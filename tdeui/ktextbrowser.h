@@ -41,7 +41,7 @@
 
 class TDEUI_EXPORT KTextBrowser : public TQTextBrowser
 {
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY( bool notifyClick READ isNotifyClick WRITE setNotifyClick )
 
   public:

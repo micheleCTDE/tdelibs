@@ -29,7 +29,7 @@ class ServiceIface_stub;
 
 class TestService : virtual public TQObject, ProviderIface
 {
-Q_OBJECT
+TQ_OBJECT
 public:
 	TestService();
 	virtual ~TestService();

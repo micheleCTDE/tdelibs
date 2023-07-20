@@ -89,7 +89,7 @@ private:
  */
 class KNSPluginInstallEngine : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
 
     /*
@@ -171,7 +171,7 @@ private slots:
  */
 class KNSPluginWizard : public KWizard
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
         
     /**

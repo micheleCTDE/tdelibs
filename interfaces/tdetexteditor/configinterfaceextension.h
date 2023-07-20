@@ -28,7 +28,7 @@ namespace KTextEditor
 
 class KTEXTEDITOR_EXPORT ConfigPage : public TQWidget
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     ConfigPage ( TQWidget *parent=0, const char *name=0 );

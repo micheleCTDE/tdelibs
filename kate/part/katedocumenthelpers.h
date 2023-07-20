@@ -35,7 +35,7 @@ class KateDocument;
  */
 class KateBrowserExtension : public KParts::BrowserExtension
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     /**

@@ -25,7 +25,7 @@
 
 class KPrintProcess : public KShellProcess
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KPrintProcess();
 	~KPrintProcess();

@@ -36,7 +36,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 class TDEUI_EXPORT KPanelAppMenu : public TQObject, public DCOPObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     /**
      * Constructs a new menu with the given title.

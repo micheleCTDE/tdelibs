@@ -47,7 +47,7 @@ class TQBitmap;
  */
 class TDEUI_EXPORT KDualColorButton : public TQWidget
 {
-    Q_OBJECT
+    TQ_OBJECT
     TQ_ENUMS( DualColor )
     TQ_PROPERTY( TQColor foreground READ foreground WRITE setForeground )
     TQ_PROPERTY( TQColor background READ background WRITE setBackground )

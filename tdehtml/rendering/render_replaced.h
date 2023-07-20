@@ -83,7 +83,7 @@ protected:
 
 class RenderWidget : public TQObject, public RenderReplaced, public tdehtml::Shared<RenderWidget>
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     RenderWidget(DOM::NodeImpl* node);
     virtual ~RenderWidget();

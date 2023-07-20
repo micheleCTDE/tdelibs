@@ -35,7 +35,7 @@
  */
 class TDECORE_EXPORT TDEClipboardSynchronizer : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     /** Systray widget for manipulating the clipboard. */

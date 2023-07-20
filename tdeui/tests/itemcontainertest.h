@@ -11,7 +11,7 @@ class TQLabel;
 
 class TopLevel : public TQWidget
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
 
     TopLevel( TQWidget *parent=0, const char *name=0 );

@@ -57,7 +57,7 @@ public TQObject,
 #endif // USE_QT4
 public KActiveSocketBase
 {
-  Q_OBJECT
+  TQ_OBJECT
   
 
 public:

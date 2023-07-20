@@ -50,7 +50,7 @@ class KDateTable;
  **/
 class TDEUI_EXPORT KDatePicker: public TQFrame
 {
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY( TQDate date READ date WRITE setDate)
   TQ_PROPERTY( bool closeButton READ hasCloseButton WRITE setCloseButton )
   TQ_PROPERTY( int fontSize READ fontSize WRITE setFontSize )

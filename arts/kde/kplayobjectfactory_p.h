@@ -32,7 +32,7 @@ namespace KDE
 class POFHelper : public TQObject
 {
 	friend class PlayObjectFactory;
-	Q_OBJECT
+	TQ_OBJECT
 private slots:
 	void connectAmanPlay();
 private:

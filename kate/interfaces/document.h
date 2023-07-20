@@ -61,7 +61,7 @@ class KATEPARTINTERFACES_EXPORT Cursor : public KTextEditor::Cursor
 
 class KATEPARTINTERFACES_EXPORT ConfigPage : public KTextEditor::ConfigPage
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     ConfigPage ( TQWidget *parent=0, const char *name=0 ) : KTextEditor::ConfigPage (parent, name) { ; };
@@ -79,7 +79,7 @@ class KATEPARTINTERFACES_EXPORT ConfigPage : public KTextEditor::ConfigPage
 
 class KATEPARTINTERFACES_EXPORT ActionMenu : public TDEActionMenu
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     ActionMenu ( const TQString& text, TQObject* parent = 0, const char* name = 0 )
@@ -188,7 +188,7 @@ class KATEPARTINTERFACES_EXPORT Document : public KTextEditor::Document, public 
                      public KTextEditor::MarkInterfaceExtension,
                      public KTextEditor::SelectionInterfaceExt
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     Document ();

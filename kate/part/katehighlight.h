@@ -340,7 +340,7 @@ class KateHighlighting
 
 class KateHlManager : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   private:
     KateHlManager();
@@ -408,7 +408,7 @@ class KateHlManager : public TQObject
 
 class KateViewHighlightAction: public Kate::ActionMenu
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     KateViewHighlightAction(const TQString& text, TQObject* parent = 0, const char* name = 0)

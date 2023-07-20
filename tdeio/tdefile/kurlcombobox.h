@@ -40,7 +40,7 @@
  */
 class TDEIO_EXPORT KURLComboBox : public KComboBox
 {
-    Q_OBJECT
+    TQ_OBJECT
     TQ_PROPERTY(TQStringList urls READ urls WRITE setURLs DESIGNABLE true)
     TQ_PROPERTY(int maxItems READ maxItems WRITE setMaxItems DESIGNABLE true)
 

@@ -70,7 +70,7 @@ class TDEConfigDialogManager;
  * @since 3.2
  */
 class TDEUI_EXPORT TDEConfigDialog : public KDialogBase {
-Q_OBJECT
+TQ_OBJECT
 
 signals:
   /**

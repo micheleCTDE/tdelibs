@@ -69,7 +69,7 @@ namespace TDEIO
 */
 class TDEIO_EXPORT ProgressBase : public TQWidget {
 
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
 

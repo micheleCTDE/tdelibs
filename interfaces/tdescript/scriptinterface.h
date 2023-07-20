@@ -46,7 +46,7 @@ class KScriptClientInterface;
 	**/
 	class KDE_EXPORT KScriptInterface : public TQObject
 	{
-	Q_OBJECT
+	TQ_OBJECT
 	public:
 		/**
 		*	Return the current script code data

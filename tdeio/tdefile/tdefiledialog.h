@@ -75,7 +75,7 @@ struct KFileDialogPrivate;
  */
 class TDEIO_EXPORT KFileDialog : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
 

@@ -36,7 +36,7 @@ class TQVButtonGroup;
 
 class TDEUI_EXPORT KEdGotoLine : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     KEdGotoLine( TQWidget *parent=0, const char *name=0, bool modal=true );
@@ -58,7 +58,7 @@ private:
 ///
 class TDEUI_EXPORT KEdFind : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
     TQ_PROPERTY( TQString text READ getText WRITE setText )
     TQ_PROPERTY( bool caseSensitivity READ case_sensitive WRITE setCaseSensitive )
     TQ_PROPERTY( bool direction READ get_direction WRITE setDirection )
@@ -108,7 +108,7 @@ private:
 ///
 class TDEUI_EXPORT KEdReplace : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
 
@@ -170,7 +170,7 @@ private:
 
 class TDEUI_EXPORT_DEPRECATED KEdit : public TQMultiLineEdit
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     /**

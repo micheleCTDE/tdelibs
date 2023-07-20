@@ -62,7 +62,7 @@ class TQImage;
  */
 class TDEIO_EXPORT KScanDialog : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     /**
@@ -235,7 +235,7 @@ private:
  */
 class TDEIO_EXPORT KOCRDialog : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     /**

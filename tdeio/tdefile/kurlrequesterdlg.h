@@ -37,7 +37,7 @@ class KFileDialog;
  */
 class TDEIO_EXPORT KURLRequesterDlg : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     /**

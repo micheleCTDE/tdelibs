@@ -48,7 +48,7 @@ class TQPopupMenu;
 
 class HighContrastStyle : public TDEStyle
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 	public:
 		HighContrastStyle();

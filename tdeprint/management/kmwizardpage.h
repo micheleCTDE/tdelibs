@@ -28,7 +28,7 @@ class KMPrinter;
 
 class TDEPRINT_EXPORT KMWizardPage : public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KMWizardPage(TQWidget *parent = 0, const char *name = 0);
 	virtual ~KMWizardPage();

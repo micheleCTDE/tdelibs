@@ -32,7 +32,7 @@ typedef TQMap<KPassivePopup*, TQString> TQStringPopupIDMap;
 
 class TDEUI_EXPORT TDEPassivePopupStackContainer : public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	TDEPassivePopupStackContainer(TQWidget *parent=0, const char *name=0);

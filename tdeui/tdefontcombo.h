@@ -34,7 +34,7 @@
  */
 class TDEUI_EXPORT TDEFontCombo : public KComboBox
 {
-    Q_OBJECT
+    TQ_OBJECT
     TQ_PROPERTY(TQString family READ currentFont WRITE setCurrentFont)
     TQ_PROPERTY(bool bold READ bold WRITE setBold DESIGNABLE true)
     TQ_PROPERTY(bool italic READ italic WRITE setItalic DESIGNABLE true)

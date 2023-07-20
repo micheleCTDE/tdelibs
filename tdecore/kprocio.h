@@ -49,7 +49,7 @@ class TQTextCodec;
 
 class TDECORE_EXPORT KProcIO : public TDEProcess
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   /**

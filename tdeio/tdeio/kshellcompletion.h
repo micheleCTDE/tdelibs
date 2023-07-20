@@ -39,7 +39,7 @@ class KShellCompletionPrivate;
  */
 class TDEIO_EXPORT KShellCompletion : public KURLCompletion 
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
         /**

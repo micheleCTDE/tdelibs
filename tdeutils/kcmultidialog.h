@@ -42,7 +42,7 @@ class TDECModuleInfo;
  */
 class TDEUTILS_EXPORT KCMultiDialog : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     /**

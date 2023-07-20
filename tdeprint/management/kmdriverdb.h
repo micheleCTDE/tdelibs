@@ -31,7 +31,7 @@ class KMDBCreator;
 
 class KMDriverDB : public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	static KMDriverDB* self();
 

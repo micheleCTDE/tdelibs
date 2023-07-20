@@ -27,7 +27,7 @@ class KFind;
 
 class KFindTest : public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 	public:
 		KFindTest(const TQStringList &text) :

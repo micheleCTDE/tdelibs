@@ -40,7 +40,7 @@ namespace KParts {
  */
 class TDEPARTS_EXPORT HistoryProvider : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     static HistoryProvider * self();

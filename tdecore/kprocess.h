@@ -129,7 +129,7 @@ class KPty;
  **/
 class TDECORE_EXPORT TDEProcess : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
 
@@ -903,7 +903,7 @@ class KShellProcessPrivate;
 */
 class TDECORE_EXPORT KShellProcess: public TDEProcess
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
 

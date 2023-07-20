@@ -44,7 +44,7 @@ class TQLabel;
  */
 class KTimerDialog : public KDialogBase
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
 

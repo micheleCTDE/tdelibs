@@ -38,7 +38,7 @@ class TDEProcess;
  * information for a given partition (mount point).
  */
 class TDEIO_EXPORT KDiskFreeSp : public TQObject
-{  Q_OBJECT
+{  TQ_OBJECT
 public:
    KDiskFreeSp( TQObject *parent=0, const char *name=0 );
    /**

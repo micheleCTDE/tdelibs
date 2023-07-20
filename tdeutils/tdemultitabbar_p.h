@@ -29,7 +29,7 @@
 
 class KMultiTabBarInternal: public TQScrollView
 {
-        Q_OBJECT
+        TQ_OBJECT
 public:
         KMultiTabBarInternal(TQWidget *parent,KMultiTabBar::KMultiTabBarMode bm);
         int appendTab(const TQPixmap &,int=-1,const TQString& =TQString::null);

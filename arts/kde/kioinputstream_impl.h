@@ -35,7 +35,7 @@ class TDEIOInputStream_impl : public TQObject, virtual public TDEIOInputStream_s
 					    virtual public InputStream_skel,
 					    virtual public StdSynthModule
 {
-Q_OBJECT
+TQ_OBJECT
 public:
 	TDEIOInputStream_impl();
 	~TDEIOInputStream_impl();

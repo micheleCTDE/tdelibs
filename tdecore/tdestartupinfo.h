@@ -67,7 +67,7 @@ class TDEStartupInfoPrivate;
 class TDECORE_EXPORT TDEStartupInfo
     : public TQObject
     {
-    Q_OBJECT
+    TQ_OBJECT
     
     public:
         /**

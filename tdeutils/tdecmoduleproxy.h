@@ -67,7 +67,7 @@ class TDEProcess;
  */
 class TDEUTILS_EXPORT TDECModuleProxy : public TQWidget
 {
-Q_OBJECT
+TQ_OBJECT
 
 
 	friend class TDECModuleProxyRootCommunicatorImpl;

@@ -30,7 +30,7 @@ class TQIconViewItem;
 
 class KMPrinterView : public TQWidgetStack
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	enum ViewType { Icons = 0, List, Tree };
 

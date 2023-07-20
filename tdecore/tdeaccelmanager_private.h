@@ -133,7 +133,7 @@ class TQPopupMenu;
 
 class TDEPopupAccelManager : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
 
@@ -166,7 +166,7 @@ private:
 
 class QWidgetStackAccelManager : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
 

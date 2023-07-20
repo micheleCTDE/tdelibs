@@ -35,7 +35,7 @@
 
 class HTTPFilterBase : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     HTTPFilterBase();
     ~HTTPFilterBase();
@@ -55,7 +55,7 @@ protected:
 
 class HTTPFilterChain : public HTTPFilterBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     HTTPFilterChain();
 
@@ -70,7 +70,7 @@ private:
 
 class HTTPFilterMD5 : public HTTPFilterBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     HTTPFilterMD5();
 
@@ -86,7 +86,7 @@ private:
 
 class HTTPFilterGZip : public HTTPFilterBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     HTTPFilterGZip();
     ~HTTPFilterGZip();
@@ -111,7 +111,7 @@ protected:
 
 class HTTPFilterDeflate : public HTTPFilterGZip
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     HTTPFilterDeflate();
 };

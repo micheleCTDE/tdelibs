@@ -51,7 +51,7 @@ namespace KNotify
  */
 class TDEIO_EXPORT KNotifyDialog : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     /**
@@ -188,7 +188,7 @@ namespace KNotify
      */
     class TDEIO_EXPORT KNotifyWidget : public KNotifyWidgetBase
     {
-        Q_OBJECT
+        TQ_OBJECT
 
     public:
         KNotifyWidget( TQWidget* parent = 0, const char* name = 0,

@@ -85,7 +85,7 @@ class TDEUI_EXPORT TDEListView : public TQListView
 {
   friend class TDEListViewItem;
 
-  Q_OBJECT
+  TQ_OBJECT
   
   TQ_ENUMS( SelectionModeExt )
   TQ_PROPERTY( bool fullWidth READ fullWidth WRITE setFullWidth )

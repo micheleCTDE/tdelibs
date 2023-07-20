@@ -34,7 +34,7 @@ class KDialogBase;
 
 class TDEPRINT_EXPORT KXmlCommandSelector : public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KXmlCommandSelector(bool canBeNull = true, TQWidget *parent = 0, const char *name = 0, KDialogBase *dlg = 0);
 

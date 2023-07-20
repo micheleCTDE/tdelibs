@@ -52,7 +52,7 @@ class TQMenuBar;
  */
 class TDEPRINT_EXPORT KMMainView : public TQWidget, public KPReloadObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KMMainView(TQWidget *parent = 0, const char *name = 0, TDEActionCollection *coll = 0);
 	~KMMainView();

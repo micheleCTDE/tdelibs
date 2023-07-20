@@ -46,7 +46,7 @@ class MainWindowPrivate;
  */
 class TDEPARTS_EXPORT MainWindow : public TDEMainWindow, virtual public PartBase
 {
-  Q_OBJECT
+  TQ_OBJECT
  public:
   /**
    * Constructor, same signature as TDEMainWindow.

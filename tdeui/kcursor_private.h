@@ -38,7 +38,7 @@ class TQWidget;
 */
 class KCursorPrivateAutoHideEventFilter : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     KCursorPrivateAutoHideEventFilter( TQWidget* widget );
@@ -71,7 +71,7 @@ private:
 class KCursorPrivate : public TQObject
 {
     friend class KCursor; // to shut up the compiler
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     static KCursorPrivate *self();

@@ -38,7 +38,7 @@ class DOMStringImpl;
 
 class HTMLObjectBaseElementImpl : public TQObject, public HTMLElementImpl
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     HTMLObjectBaseElementImpl(DocumentImpl *doc);
 

@@ -57,7 +57,7 @@ namespace TDEIO {
  */
 class TDEIO_EXPORT KRun : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   /**
    * Create a KRun object to run the preferred application for a file/URL.
@@ -477,7 +477,7 @@ public:
  */
 class TDEIO_EXPORT TDEProcessRunner : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
 

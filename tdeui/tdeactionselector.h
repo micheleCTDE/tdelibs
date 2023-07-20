@@ -77,7 +77,7 @@ class TDEActionSelectorPrivate;
 */
 
 class TDEUI_EXPORT TDEActionSelector : public TQWidget {
-  Q_OBJECT
+  TQ_OBJECT
   TQ_ENUMS( ButtonIconSize InsertionPolicy )
   TQ_PROPERTY( bool moveOnDoubleClick READ moveOnDoubleClick WRITE setMoveOnDoubleClick )
   TQ_PROPERTY( bool keyboardEnabled READ keyboardEnabled WRITE setKeyboardEnabled )

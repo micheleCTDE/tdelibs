@@ -72,7 +72,7 @@ namespace KSettings
  */
 class TDEUTILS_EXPORT PluginPage : public TDECModule
 {
-    Q_OBJECT
+    TQ_OBJECT
     public:
         /**
          * Standart TDECModule constructor. Automatically creates the the

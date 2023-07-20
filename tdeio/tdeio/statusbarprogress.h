@@ -59,7 +59,7 @@ class Job;
 */
 class TDEIO_EXPORT StatusbarProgress : public ProgressBase {
 
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
 

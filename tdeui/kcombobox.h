@@ -150,7 +150,7 @@ class KURL;
  */
 class TDEUI_EXPORT KComboBox : public TQComboBox, public TDECompletionBase
 {
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY( bool autoCompletion READ autoCompletion WRITE setAutoCompletion )
   TQ_PROPERTY( bool contextMenuEnabled READ isContextMenuEnabled WRITE setContextMenuEnabled )
   TQ_PROPERTY( bool urlDropsEnabled READ isURLDropsEnabled WRITE setURLDropsEnabled )
@@ -539,7 +539,7 @@ class KPixmapProvider;
  */
 class TDEUI_EXPORT KHistoryCombo : public KComboBox
 {
-    Q_OBJECT
+    TQ_OBJECT
     TQ_PROPERTY( TQStringList historyItems READ historyItems WRITE setHistoryItems )
 
 public:
@@ -798,7 +798,7 @@ private:
 
 class TDEUI_EXPORT KHistoryComboEditor : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     KHistoryComboEditor( const TQStringList& entries, TQWidget *parent = 0L );

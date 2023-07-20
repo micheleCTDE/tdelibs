@@ -30,7 +30,7 @@ class ImagePosition;
 
 class KPImagePage : public KPrintDialogPage
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KPImagePage(DrMain *driver = 0, TQWidget *parent = 0, const char *name = 0);
 	~KPImagePage();

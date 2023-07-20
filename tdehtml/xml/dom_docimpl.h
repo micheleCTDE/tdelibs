@@ -184,7 +184,7 @@ private:
  */
 class DocumentImpl : public TQObject, private tdehtml::CachedObjectClient, public NodeBaseImpl
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     DocumentImpl(DOMImplementationImpl *_implementation, TDEHTMLView *v);
     ~DocumentImpl();

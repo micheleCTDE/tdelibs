@@ -47,7 +47,7 @@ class KFileTreeView;
 
 class TDEIO_EXPORT KFileTreeBranch : public KDirLister
 {
-   Q_OBJECT
+   TQ_OBJECT
 public:
    /**
     * constructs a branch for KFileTreeView. Does not yet start to list it.

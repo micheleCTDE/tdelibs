@@ -33,7 +33,7 @@ class TQTextBrowser;
 
 class KPFilterPage : public KPrintDialogPage
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KPFilterPage(TQWidget *parent = 0, const char *name = 0);
 	~KPFilterPage();

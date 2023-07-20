@@ -307,7 +307,7 @@ class BrowserExtensionPrivate;
   */
 class TDEPARTS_EXPORT BrowserExtension : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY( bool urlDropHandling READ isURLDropHandlingEnabled WRITE setURLDropHandlingEnabled )
 public:
   /**
@@ -723,7 +723,7 @@ private:
  */
 class TDEPARTS_EXPORT BrowserHostExtension : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   BrowserHostExtension( KParts::ReadOnlyPart *parent,
                         const char *name = 0L );
@@ -791,7 +791,7 @@ private:
  */
 class TDEPARTS_EXPORT LiveConnectExtension : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   enum Type {
       TypeVoid=0, TypeBool, TypeFunction, TypeNumber, TypeObject, TypeString

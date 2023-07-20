@@ -36,7 +36,7 @@ namespace TDEIO {
  */
 class TDEIO_EXPORT DefaultProgress : public ProgressBase {
 
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   /**

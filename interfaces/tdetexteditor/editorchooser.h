@@ -16,7 +16,7 @@ class KTEXTEDITOR_EXPORT EditorChooser: public TQWidget
 {                    
   friend class PrivateEditorChooser;
 
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     EditorChooser(TQWidget *parent=0,const char *name=0);
@@ -36,7 +36,7 @@ class KTEXTEDITOR_EXPORT EditorChooser: public TQWidget
 /*
 class EditorChooserBackEnd: public ComponentChooserPlugin {
 
-Q_OBJECT
+TQ_OBJECT
 public:
 	EditorChooserBackEnd(TQObject *parent=0, const char *name=0);
 	virtual ~EditorChooserBackEnd();

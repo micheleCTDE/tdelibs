@@ -8,7 +8,7 @@
 
 class TestModule : public KDEDModule
 {
-   Q_OBJECT
+   TQ_OBJECT
    K_DCOP
 public:
    TestModule(const TQCString &obj);

@@ -27,7 +27,7 @@ class KReplace;
 
 class KReplaceTest : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     KReplaceTest( const TQStringList& text, int button )
         : TQObject( 0L ), m_text( text ), m_replace( 0 ), m_button( button ) {}

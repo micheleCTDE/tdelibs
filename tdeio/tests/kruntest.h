@@ -25,7 +25,7 @@
 
 class testKRun : public KRun
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
 
   testKRun( const KURL& _url, mode_t _mode = 0,
@@ -42,7 +42,7 @@ public:
 class TQPushButton;
 class Receiver : public TQWidget
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   Receiver();
   ~Receiver() {}

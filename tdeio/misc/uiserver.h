@@ -57,7 +57,7 @@ struct ListProgressColumnConfig
 */
 class TDEIO_EXPORT ListProgress : public TDEListView {
 
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
 
@@ -105,7 +105,7 @@ protected:
 */
 class TDEIO_EXPORT ProgressItem : public TQObject, public TQListViewItem {
 
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   ProgressItem( ListProgress* view, TQListViewItem *after, TQCString app_id, int job_id,
@@ -217,7 +217,7 @@ class UIServerSystemTray;
 class TDEIO_EXPORT UIServer : public TDEMainWindow, public DCOPObject {
 
   K_DCOP
-  Q_OBJECT
+  TQ_OBJECT
 
   UIServer();
   virtual ~UIServer();

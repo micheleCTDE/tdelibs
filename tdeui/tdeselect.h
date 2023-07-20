@@ -42,7 +42,7 @@
  */
 class TDEUI_EXPORT KXYSelector : public TQWidget
 {
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY( int xValue READ xValue WRITE setXValue )
   TQ_PROPERTY( int yValue READ yValue WRITE setYValue )
   
@@ -158,7 +158,7 @@ private:
  */
 class TDEUI_EXPORT TDESelector : public TQWidget, public TQRangeControl
 {
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY( int value READ value WRITE setValue )
   TQ_PROPERTY( int minValue READ minValue WRITE setMinValue )
   TQ_PROPERTY( int maxValue READ maxValue WRITE setMaxValue )
@@ -292,7 +292,7 @@ private:
  **/
 class TDEUI_EXPORT KGradientSelector : public TDESelector
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   TQ_PROPERTY( TQColor firstColor READ firstColor WRITE setFirstColor )
   TQ_PROPERTY( TQColor secondColor READ secondColor WRITE setSecondColor )

@@ -38,7 +38,7 @@ class TQStringList;
 
 class KElfPlugin: public KFilePlugin
 {
-    Q_OBJECT
+    TQ_OBJECT
   
     
 public:

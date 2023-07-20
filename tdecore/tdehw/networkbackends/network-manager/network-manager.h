@@ -211,7 +211,7 @@ class TDENetworkConnectionManager_BackendNMPrivate;
 
 class TDECORE_EXPORT TDENetworkConnectionManager_BackendNM : public TDENetworkConnectionManager
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 	public:
 		TDENetworkConnectionManager_BackendNM(TDENetworkDevice* networkDevice);

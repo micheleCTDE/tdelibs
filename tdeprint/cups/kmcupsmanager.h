@@ -35,7 +35,7 @@ class KMCupsManager : public KMManager
 	friend class KMWIppPrinter;
 	friend class KMCupsJobManager;
 
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KMCupsManager(TQObject *parent, const char *name, const TQStringList & /*args*/);
 	virtual ~KMCupsManager();

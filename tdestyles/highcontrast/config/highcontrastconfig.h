@@ -31,7 +31,7 @@ class TQCheckBox;
 
 class HighContrastStyleConfig: public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	HighContrastStyleConfig(TQWidget* parent);
 	~HighContrastStyleConfig();

@@ -28,7 +28,7 @@
 
 // @internal
 class KTimeout : public TQObject {
-	Q_OBJECT
+	TQ_OBJECT
 	public:
 		KTimeout(int size = 29);
 		virtual ~KTimeout();

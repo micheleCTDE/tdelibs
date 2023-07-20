@@ -108,7 +108,7 @@ namespace KEditToolbarInternal
  */
 class TDEUI_EXPORT KEditToolbar : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
   /**
    * Constructor for apps that do not use components.
@@ -268,7 +268,7 @@ private:
  */
 class TDEUI_EXPORT KEditToolbarWidget : public TQWidget, virtual public KXMLGUIClient
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   /**
    * Constructor.  This is the only entry point to this class.  You

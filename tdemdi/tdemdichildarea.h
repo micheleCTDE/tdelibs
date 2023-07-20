@@ -54,7 +54,7 @@ class KMDI_EXPORT KMdiChildArea : public TQFrame
 	friend class KMdiChildFrmCaption;
 	friend class KMdiChildFrm;
 
-Q_OBJECT
+TQ_OBJECT
 
 	// attributes
 public:

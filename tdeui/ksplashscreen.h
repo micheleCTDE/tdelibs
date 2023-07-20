@@ -40,7 +40,7 @@ class TQPixmap;
  */
 class TDEUI_EXPORT KSplashScreen : public TQSplashScreen
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
 

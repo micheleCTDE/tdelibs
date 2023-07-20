@@ -30,7 +30,7 @@ class QEventLoopExPrivate;
 
 class QEventLoopEx : public TQEventLoop
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	QEventLoopEx( TQObject *parent = 0, const char *name = 0 );
