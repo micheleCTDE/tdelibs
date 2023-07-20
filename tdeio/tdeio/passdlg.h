@@ -35,7 +35,7 @@ namespace TDEIO {
  */
 class TDEIO_EXPORT PasswordDialog : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     /**

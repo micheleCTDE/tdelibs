@@ -30,7 +30,7 @@ class TQListBoxItem;
 
 class CJanusWidget : public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	CJanusWidget(TQWidget *parent, const char *name);
 	~CJanusWidget();

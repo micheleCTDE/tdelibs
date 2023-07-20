@@ -43,7 +43,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 class TestObject : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   TestObject(const TQCString &app);
 
@@ -58,7 +58,7 @@ private:
 
 class MyDCOPObject : public TQObject, public DCOPObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   MyDCOPObject(const TQCString &name) : DCOPObject(name) {}
   bool process(const TQCString &fun, const TQByteArray &data,

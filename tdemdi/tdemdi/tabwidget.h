@@ -55,7 +55,7 @@ namespace KMDI
 
 class KMDI_EXPORT TabWidget : public KTabWidget
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     TabWidget(TQWidget* parent, const char* name=0);

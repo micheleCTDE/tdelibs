@@ -38,7 +38,7 @@ namespace DOM
 
 class KDE_EXPORT TDEHTMLFactory : public KParts::Factory
 {
-  Q_OBJECT
+  TQ_OBJECT
   friend class DOM::DocumentImpl;
   friend class TDEHTMLViewPrivate;
 public:

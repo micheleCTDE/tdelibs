@@ -31,7 +31,7 @@ class KateView;
 
 class KateArbitraryHighlightRange : public KateSuperRange, public KateAttribute
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   KateArbitraryHighlightRange(KateSuperCursor* start, KateSuperCursor* end, TQObject* parent = 0L, const char* name = 0L);
@@ -59,7 +59,7 @@ public:
  */
 class KateArbitraryHighlight : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   KateArbitraryHighlight(KateDocument* parent = 0L, const char* name = 0L);

@@ -24,7 +24,7 @@
 
 class KDirWatchTest : public KUnitTest::Tester
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   enum { sigDirty, sigCreated, sigDeleted };

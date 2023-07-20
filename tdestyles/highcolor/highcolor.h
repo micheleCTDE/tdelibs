@@ -57,7 +57,7 @@ class TQPopupMenu;
 
 class HighColorStyle : public TDEStyle
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 	public:
 		enum StyleType { HighColor = 0, Default, B3 };

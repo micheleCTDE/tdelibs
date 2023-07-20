@@ -32,7 +32,7 @@ namespace KRES {
 
 class TDERESOURCES_EXPORT ConfigWidget : public TQWidget
 {
-    Q_OBJECT
+    TQ_OBJECT
   public:
     ConfigWidget( TQWidget *parent = 0, const char *name = 0 );
 

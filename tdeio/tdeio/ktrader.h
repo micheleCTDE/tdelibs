@@ -84,7 +84,7 @@
  */
 class TDEIO_EXPORT TDETrader : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     /**
      * A list of services.

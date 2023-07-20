@@ -67,7 +67,7 @@ class TDEMainWindow;
  */
 class TDEUI_EXPORT TDEToggleAction : public TDEAction
 {
-    Q_OBJECT
+    TQ_OBJECT
     
     TQ_PROPERTY( bool checked READ isChecked WRITE setChecked )
     TQ_PROPERTY( TQString exclusiveGroup READ exclusiveGroup WRITE setExclusiveGroup )
@@ -230,7 +230,7 @@ private:
  */
 class TDEUI_EXPORT TDERadioAction : public TDEToggleAction
 {
-  Q_OBJECT
+  TQ_OBJECT
   
 public:
     /**
@@ -330,7 +330,7 @@ private:
  */
 class TDEUI_EXPORT TDESelectAction : public TDEAction
 {
-    Q_OBJECT
+    TQ_OBJECT
     
     TQ_PROPERTY( int currentItem READ currentItem WRITE setCurrentItem )
     TQ_PROPERTY( TQStringList items READ items WRITE setItems )
@@ -583,7 +583,7 @@ private:
  */
 class TDEUI_EXPORT_DEPRECATED TDEListAction : public TDESelectAction
 {
-    Q_OBJECT
+    TQ_OBJECT
     
 public:
     /**
@@ -699,7 +699,7 @@ private:
  */
 class TDEUI_EXPORT TDERecentFilesAction : public TDEListAction  // TODO public TDESelectAction
 {
-  Q_OBJECT
+  TQ_OBJECT
   
   TQ_PROPERTY( uint maxItems READ maxItems WRITE setMaxItems )
 public:
@@ -909,7 +909,7 @@ private:
 
 class TDEUI_EXPORT TDEFontAction : public TDESelectAction
 {
-    Q_OBJECT
+    TQ_OBJECT
     
     TQ_PROPERTY( TQString font READ font WRITE setFont )
 public:
@@ -960,7 +960,7 @@ private:
 
 class TDEUI_EXPORT TDEFontSizeAction : public TDESelectAction
 {
-    Q_OBJECT
+    TQ_OBJECT
     
     TQ_PROPERTY( int fontSize READ fontSize WRITE setFontSize )
 public:
@@ -1019,7 +1019,7 @@ private:
  */
 class TDEUI_EXPORT TDEActionMenu : public TDEAction
 {
-  Q_OBJECT
+  TQ_OBJECT
   
   TQ_PROPERTY( bool delayed READ delayed WRITE setDelayed )
   TQ_PROPERTY( bool stickyMenu READ stickyMenu WRITE setStickyMenu )
@@ -1093,7 +1093,7 @@ private:
  */
 class TDEUI_EXPORT TDEToolBarPopupAction : public TDEAction
 {
-  Q_OBJECT
+  TQ_OBJECT
   
   TQ_PROPERTY( bool delayed READ delayed WRITE setDelayed )
   TQ_PROPERTY( bool stickyMenu READ stickyMenu WRITE setStickyMenu )
@@ -1216,7 +1216,7 @@ private:
  */
 class TDEUI_EXPORT TDEToggleToolBarAction : public TDEToggleAction
 {
-    Q_OBJECT
+    TQ_OBJECT
     
 public:
     /**
@@ -1263,7 +1263,7 @@ private:
  */
 class TDEUI_EXPORT TDEToggleFullScreenAction : public TDEToggleAction
 {
-    Q_OBJECT
+    TQ_OBJECT
     
 public:
     /**
@@ -1308,7 +1308,7 @@ private:
  */
 class TDEUI_EXPORT KWidgetAction : public TDEAction
 {
-    Q_OBJECT
+    TQ_OBJECT
     
 public:
     /**
@@ -1353,7 +1353,7 @@ private:
 
 class TDEUI_EXPORT TDEActionSeparator : public TDEAction
 {
-    Q_OBJECT
+    TQ_OBJECT
     
 public:
     TDEActionSeparator( TQObject* parent = 0, const char* name = 0 );
@@ -1380,7 +1380,7 @@ private:
  */
 class TDEUI_EXPORT TDEPasteTextAction: public TDEAction
 {
-    Q_OBJECT
+    TQ_OBJECT
     
 public:
     /**

@@ -40,7 +40,7 @@ class TDEHTMLPageCachePrivate;
  */
 class TDEHTMLPageCache : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   /**
    * static "constructor".
@@ -116,7 +116,7 @@ private:
 class TDEHTMLPageCacheDelivery : public TQObject
 {
    friend class TDEHTMLPageCache;
-Q_OBJECT
+TQ_OBJECT
 public:
    TDEHTMLPageCacheDelivery(int _fd)
     : fd(_fd) { }

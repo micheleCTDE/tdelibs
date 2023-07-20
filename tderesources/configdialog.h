@@ -34,7 +34,7 @@ namespace KRES {
 
 class TDERESOURCES_EXPORT ConfigDialog : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
   public:
     // Resource=0: create new resource
     ConfigDialog( TQWidget *parent, const TQString& resourceFamily,

@@ -39,7 +39,7 @@ namespace tdehtml
  */
 class TDEHTMLImageFactory : public KParts::Factory
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     TDEHTMLImageFactory();
     virtual ~TDEHTMLImageFactory();
@@ -59,7 +59,7 @@ private:
  */
 class TDEHTMLImage : public KParts::ReadOnlyPart, public tdehtml::CachedObjectClient
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     TDEHTMLImage( TQWidget *parentWidget, const char *widgetName,
                 TQObject *parent, const char *name, TDEHTMLPart::GUIProfile prof );
@@ -100,7 +100,7 @@ private:
  */
 class TDEHTMLImageBrowserExtension : public KParts::BrowserExtension
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     TDEHTMLImageBrowserExtension( TDEHTMLImage *parent, const char *name = 0 );
 

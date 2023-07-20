@@ -46,7 +46,7 @@ class KAuthIconPrivate;
  */
 class TDEUI_EXPORT KAuthIcon : public TQWidget
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   /**
@@ -102,7 +102,7 @@ class KRootPermsIconPrivate;
  */
 class TDEUI_EXPORT KRootPermsIcon : public KAuthIcon
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   KRootPermsIcon(TQWidget *parent = 0, const char *name = 0);
@@ -134,7 +134,7 @@ class KWritePermsIconPrivate;
  */
 class TDEUI_EXPORT KWritePermsIcon : public KAuthIcon
 {
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY( TQString fileName READ fileName WRITE setFileName )
 
 public:

@@ -55,7 +55,7 @@ class TQTimer;
  */
 class TDEIO_EXPORT KURLRequester : public TQHBox
 {
-    Q_OBJECT
+    TQ_OBJECT
     TQ_PROPERTY( TQString url READ url WRITE setURL )
     TQ_PROPERTY( bool showLocalProtocol READ showLocalProtocol WRITE setShowLocalProtocol )
     TQ_PROPERTY( TQString filter READ filter WRITE setFilter )
@@ -289,7 +289,7 @@ private:
  */
 class TDEIO_EXPORT KURLComboRequester : public KURLRequester
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     /**
      * Constructs a KURLRequester widget with a combobox.

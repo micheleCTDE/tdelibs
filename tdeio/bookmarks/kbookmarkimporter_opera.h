@@ -32,7 +32,7 @@
  */
 class TDEIO_EXPORT_DEPRECATED KOperaBookmarkImporter : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     KOperaBookmarkImporter( const TQString & fileName ) : m_fileName(fileName) {}
     ~KOperaBookmarkImporter() {}

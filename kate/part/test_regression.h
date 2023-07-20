@@ -162,7 +162,7 @@ class OutputFunction : public KJS::ObjectImp
  */
 class RegressionTest : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
 
     RegressionTest(KateDocument *part, TDEConfig *baseConfig,

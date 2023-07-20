@@ -70,7 +70,7 @@ class TQPixmap;
  */
 class TDEUI_EXPORT KURLLabel : public TQLabel
 {
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY (TQString url READ url WRITE setURL)
   TQ_PROPERTY (TQString tipText READ tipText WRITE setTipText )
   TQ_PROPERTY (TQPixmap altPixmap READ altPixmap WRITE setAltPixmap)

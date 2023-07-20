@@ -34,7 +34,7 @@ class TQLabel;
 
 class ISearchPlugin : public KTextEditor::Plugin, public KTextEditor::PluginViewInterface
 {
-	Q_OBJECT
+	TQ_OBJECT
 	
 public:
 	ISearchPlugin( TQObject *parent = 0, const char* name = 0, const TQStringList &args = TQStringList() );
@@ -49,7 +49,7 @@ private:
 
 class ISearchPluginView : public TQObject, public KXMLGUIClient
 {
-	Q_OBJECT
+	TQ_OBJECT
 	
 public:
 	ISearchPluginView( KTextEditor::View *view );

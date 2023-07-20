@@ -5,7 +5,7 @@
 
 class MyObject: public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     MyObject();
 

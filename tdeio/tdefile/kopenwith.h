@@ -45,7 +45,7 @@ class KOpenWithDlgPrivate;
  */
 class TDEIO_EXPORT KOpenWithDlg : public TQDialog //#TODO: Use KDialogBase for KDE4
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
 
     /**

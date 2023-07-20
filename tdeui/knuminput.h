@@ -48,7 +48,7 @@ class KIntSpinBox;
  */
 class TDEUI_EXPORT KNumInput : public TQWidget
 {
-    Q_OBJECT
+    TQ_OBJECT
     
     TQ_PROPERTY( TQString label READ label WRITE setLabel )
 public:
@@ -187,7 +187,7 @@ private:
 
 class TDEUI_EXPORT KIntNumInput : public KNumInput
 {
-    Q_OBJECT
+    TQ_OBJECT
     
     TQ_PROPERTY( int value READ value WRITE setValue )
     TQ_PROPERTY( int minValue READ minValue WRITE setMinValue )
@@ -433,7 +433,7 @@ class KDoubleLine;
 
 class TDEUI_EXPORT KDoubleNumInput : public KNumInput
 {
-    Q_OBJECT
+    TQ_OBJECT
     
     TQ_PROPERTY( double value READ value WRITE setValue )
     TQ_PROPERTY( double minValue READ minValue WRITE setMinValue )
@@ -706,7 +706,7 @@ private:
  */
 class TDEUI_EXPORT KIntSpinBox : public TQSpinBox
 {
-    Q_OBJECT
+    TQ_OBJECT
     
     TQ_PROPERTY( int base READ base WRITE setBase )
 
@@ -836,7 +836,7 @@ private:
 **/
 
 class TDEUI_EXPORT KDoubleSpinBox : public TQSpinBox {
-  Q_OBJECT
+  TQ_OBJECT
   
   TQ_PROPERTY( bool acceptLocalizedNumbers READ acceptLocalizedNumbers WRITE setAcceptLocalizedNumbers )
   TQ_OVERRIDE( double maxValue READ maxValue WRITE setMaxValue )

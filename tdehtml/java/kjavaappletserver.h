@@ -39,7 +39,7 @@ class JSStackFrame;
 
 class KJavaAppletServer : public TQObject
 {
-Q_OBJECT
+TQ_OBJECT
 
 public:
     /**
@@ -161,7 +161,7 @@ private:
 
 class PermissionDialog : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     PermissionDialog( TQWidget* );
     ~PermissionDialog();

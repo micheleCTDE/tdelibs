@@ -133,7 +133,7 @@ public:
  */
 class KDirListerCache : public TQObject, KDirNotify
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   KDirListerCache( int maxCount = 10 );
   ~KDirListerCache();

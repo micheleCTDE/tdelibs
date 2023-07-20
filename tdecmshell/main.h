@@ -32,7 +32,7 @@
  */
 class KCMShell : public TDEApplication
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
 
@@ -81,7 +81,7 @@ private:
  */
 class KCMShellMultiDialog : public KCMultiDialog, public DCOPObject
 {
-    Q_OBJECT
+    TQ_OBJECT
     K_DCOP
 
 public:

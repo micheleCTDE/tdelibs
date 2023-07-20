@@ -49,7 +49,7 @@ class LdapSearch;
  */
 class KABC_EXPORT AddressLineEdit : public KLineEdit
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   AddressLineEdit(TQWidget* parent, bool useCompletion = true,
 		const char *name = 0L);

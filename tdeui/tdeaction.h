@@ -202,7 +202,7 @@ class TDEMainWindow;
 class TDEUI_EXPORT TDEAction : public TQObject
 {
   friend class TDEActionCollection;
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY( int containerCount READ containerCount )
   TQ_PROPERTY( TQString plainText READ plainText )
   TQ_PROPERTY( TQString text READ text WRITE setText )

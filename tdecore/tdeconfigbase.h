@@ -69,7 +69,7 @@ class TDEConfigGroup;
  */
 class TDECORE_EXPORT TDEConfigBase : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
   
 
   friend class TDEConfigBackEnd;

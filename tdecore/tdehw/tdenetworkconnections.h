@@ -1015,7 +1015,7 @@ class TQTimer;
 
 class TDECORE_EXPORT TDENetworkConnectionManager : public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 	public:
 		/**
@@ -1364,7 +1364,7 @@ class TDECORE_EXPORT TDENetworkConnectionManager : public TQObject
 
 class TDECORE_EXPORT TDEGlobalNetworkManager : public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 	public:
 		/**

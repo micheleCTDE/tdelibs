@@ -53,7 +53,7 @@ class KMultipleDragPrivate;
  */
 class TDECORE_EXPORT KMultipleDrag : public TQDragObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     /**

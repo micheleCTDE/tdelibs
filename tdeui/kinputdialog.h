@@ -47,7 +47,7 @@ class KInputDialogPrivate;
  */
 class TDEUI_EXPORT KInputDialog : public KDialogBase
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   private:
 

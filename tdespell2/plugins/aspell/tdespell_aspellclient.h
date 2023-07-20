@@ -33,7 +33,7 @@ using KSpell2::Dictionary;
 
 class ASpellClient : public KSpell2::Client
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     ASpellClient( TQObject *parent, const char *name, const TQStringList & /* args */  );
     ~ASpellClient();

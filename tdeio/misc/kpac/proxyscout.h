@@ -38,7 +38,7 @@ namespace KPAC
 
     class ProxyScout : public KDEDModule
     {
-        Q_OBJECT
+        TQ_OBJECT
         K_DCOP
     public:
         ProxyScout( const TQCString& );

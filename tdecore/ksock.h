@@ -90,7 +90,7 @@ class TDEServerSocketPrivate;
  */
 class TDECORE_EXPORT TDESocket : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     /**
      * Constructs a TDESocket with the provided file descriptor.
@@ -253,7 +253,7 @@ private:
 */
 class TDECORE_EXPORT TDEServerSocket : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     /**
      * Constructor.

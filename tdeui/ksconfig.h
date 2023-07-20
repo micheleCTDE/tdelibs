@@ -86,7 +86,7 @@ enum KSpellClients {
 
 class TDEUI_EXPORT KSpellConfig : public TQWidget
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     /**

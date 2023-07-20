@@ -38,7 +38,7 @@ class TQWidget;
 class TDEUI_EXPORT KPasswordEdit
     : public TQLineEdit
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     enum EchoModes { OneStar, ThreeStars, NoEcho };
@@ -150,7 +150,7 @@ private:
 class TDEUI_EXPORT KPasswordDialog
     : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     /**

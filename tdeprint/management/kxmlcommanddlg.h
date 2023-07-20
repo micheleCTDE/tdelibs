@@ -42,7 +42,7 @@ class KXmlCommand;
 
 class KXmlCommandAdvancedDlg : public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KXmlCommandAdvancedDlg(TQWidget *parent = 0, const char *name = 0);
 	~KXmlCommandAdvancedDlg();
@@ -93,7 +93,7 @@ private:
 
 class KXmlCommandDlg : public KDialogBase
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KXmlCommandDlg(TQWidget *parent = 0, const char *name = 0);
 

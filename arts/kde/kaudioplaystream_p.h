@@ -37,7 +37,7 @@ class KAudioPlayStream;
 class KByteSoundProducer;
 
 class KAudioPlayStreamPrivate : public TQObject {
-   Q_OBJECT
+   TQ_OBJECT
 public:
 	KAudioPlayStreamPrivate( KArtsServer*, const TQString title, TQObject*, const char* =0 );
 	~KAudioPlayStreamPrivate();

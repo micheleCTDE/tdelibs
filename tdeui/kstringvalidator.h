@@ -58,7 +58,7 @@
  * @author Marc Mutz <mutz@kde.org>
  **/
 class TDEUI_EXPORT KStringListValidator : public TQValidator {
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY( TQStringList stringList READ stringList WRITE setStringList )
   TQ_PROPERTY( bool rejecting READ isRejecting WRITE setRejecting )
   TQ_PROPERTY( bool fixupEnabled READ isFixupEnabled WRITE setFixupEnabled )
@@ -118,7 +118,7 @@ private:
  **/
 class TDEUI_EXPORT KMimeTypeValidator : public TQValidator
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   KMimeTypeValidator( TQObject* parent, const char* name=0)
     : TQValidator( parent, name ) {}

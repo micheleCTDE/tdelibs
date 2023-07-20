@@ -29,7 +29,7 @@
  */
 class TDEIO_EXPORT KFileMetaInfoWidget: public TQWidget
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     enum Mode
     {

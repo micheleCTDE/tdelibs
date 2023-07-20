@@ -56,7 +56,7 @@ struct TDEStylePrivate;
  */
 class TDEFX_EXPORT TDEStyle: public TQCommonStyle
 {
-	Q_OBJECT
+	TQ_OBJECT
 	
 
 	public:

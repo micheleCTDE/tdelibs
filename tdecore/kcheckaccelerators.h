@@ -65,7 +65,7 @@ class TQTextView;
 */
 class TDECORE_EXPORT KCheckAccelerators : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     /**
      * Creates a KCheckAccelerators instance for the given object.

@@ -51,7 +51,7 @@ class KBookmarkBar;
 class TDEPopupMenu;
 
 class KImportedBookmarksActionMenu : public TDEActionMenu {
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY( TQString type READ type WRITE setType )
   TQ_PROPERTY( TQString location READ location WRITE setLocation )
 public:
@@ -72,7 +72,7 @@ public:
 };
 
 class KBookmarkActionMenu : public TDEActionMenu {
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY( TQString url READ url WRITE setUrl )
   TQ_PROPERTY( TQString address READ address WRITE setAddress )
   TQ_PROPERTY( bool readOnly READ readOnly WRITE setReadOnly )
@@ -97,7 +97,7 @@ public:
 };
 
 class KBookmarkAction : public TDEAction {
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY( TQString url READ url WRITE setUrl )
   TQ_PROPERTY( TQString address READ address WRITE setAddress )
 public:
@@ -135,7 +135,7 @@ public:
 
 class KBookmarkEditDialog : public KDialogBase
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   typedef enum { ModifyMode, InsertionMode } BookmarkEditType;

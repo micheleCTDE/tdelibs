@@ -34,7 +34,7 @@
  */
 class TDEIO_EXPORT_DEPRECATED KNSBookmarkImporter : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     KNSBookmarkImporter( const TQString & fileName ) : m_fileName(fileName) {}
     ~KNSBookmarkImporter() {}

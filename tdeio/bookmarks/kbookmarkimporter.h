@@ -34,7 +34,7 @@
  */
 class TDEIO_EXPORT KBookmarkImporterBase : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     KBookmarkImporterBase() {}
     virtual ~KBookmarkImporterBase() {}
@@ -84,7 +84,7 @@ private:
  */
 class TDEIO_EXPORT KXBELBookmarkImporterImpl : public KBookmarkImporterBase, protected KBookmarkGroupTraverser
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     KXBELBookmarkImporterImpl() {}
     virtual void parse();

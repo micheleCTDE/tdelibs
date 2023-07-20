@@ -32,7 +32,7 @@ namespace KSpell2
     class DefaultDictionary : public TQObject,
                               public Dictionary
     {
-        Q_OBJECT
+        TQ_OBJECT
     public:
         DefaultDictionary( const TQString& lang, Broker *broker );
         ~DefaultDictionary();

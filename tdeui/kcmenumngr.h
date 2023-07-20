@@ -77,7 +77,7 @@ the position of the micro focus hint of the widget ( TQWidget::microFocusHint() 
 
 class TDEUI_EXPORT KContextMenuManager : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
 
     /**

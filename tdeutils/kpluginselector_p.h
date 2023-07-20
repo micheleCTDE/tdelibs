@@ -41,7 +41,7 @@ class TDECModuleInfo;
  */
 class KPluginSelectionWidget : public TQWidget
 {
-    Q_OBJECT
+    TQ_OBJECT
     public:
         /**
          * Create a new Plugin Selector widget.

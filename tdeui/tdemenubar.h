@@ -41,7 +41,7 @@
 
 class TDEUI_EXPORT KMenuBar : public TQMenuBar
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
 

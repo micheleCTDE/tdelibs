@@ -40,7 +40,7 @@ class KPrintDialogPage;
  */
 class TDEPRINT_EXPORT KPrintDialog : public KDialog, public KPReloadObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KPrintDialog(TQWidget *parent = 0, const char *name = 0);
 	~KPrintDialog();

@@ -40,7 +40,7 @@ class KURLCompletionPrivate;
  */
 class TDEIO_EXPORT KURLCompletion : public TDECompletion
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	/**

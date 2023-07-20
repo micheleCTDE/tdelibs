@@ -10,7 +10,7 @@
  */
 class Dummy : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   Dummy( TDEHTMLPart *part ) : TQObject( part ) { m_part = part; };
 

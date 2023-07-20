@@ -63,7 +63,7 @@ namespace Arts
  */
 class KDE_EXPORT KArtsDispatcher : public TQObject
 {
-Q_OBJECT
+TQ_OBJECT
 public:
 	/**
 	 * Constructor.

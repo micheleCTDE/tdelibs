@@ -45,7 +45,7 @@ class KSpellDlg;
 
 class TDEUI_EXPORT KSpell : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
 

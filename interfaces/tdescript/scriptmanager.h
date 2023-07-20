@@ -38,7 +38,7 @@ class ScriptInfo;
 	**/
 	class KDE_EXPORT KScriptManager : public TQObject, public KScriptClientInterface
 	{
-	Q_OBJECT
+	TQ_OBJECT
 	friend class KScriptInterface;
 	public:
 		/**

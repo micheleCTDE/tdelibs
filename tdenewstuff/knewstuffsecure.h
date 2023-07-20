@@ -39,7 +39,7 @@ to the standard TDENewStuff class.
 */
 class KDE_EXPORT TDENewStuffSecure : public  TQObject, public TDENewStuff
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
     /** Constructor.

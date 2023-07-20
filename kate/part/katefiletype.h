@@ -78,7 +78,7 @@ class KateFileTypeManager
 
 class KateFileTypeConfigTab : public KateConfigPage
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     KateFileTypeConfigTab( TQWidget *parent );
@@ -114,7 +114,7 @@ class KateFileTypeConfigTab : public KateConfigPage
 
 class KateViewFileTypeAction : public Kate::ActionMenu
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     KateViewFileTypeAction(const TQString& text, TQObject* parent = 0, const char* name = 0)

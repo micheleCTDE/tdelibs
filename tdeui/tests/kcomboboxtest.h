@@ -11,7 +11,7 @@ class KComboBox;
 
 class KComboBoxTest : public TQWidget
 {
-  Q_OBJECT
+  TQ_OBJECT
     
 public:
   KComboBoxTest ( TQWidget *parent=0, const char *name=0 );

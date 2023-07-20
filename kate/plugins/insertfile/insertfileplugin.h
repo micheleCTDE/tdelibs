@@ -32,7 +32,7 @@
 
 class InsertFilePlugin : public KTextEditor::Plugin, public KTextEditor::PluginViewInterface
 {             
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     InsertFilePlugin( TQObject *parent = 0, 
@@ -50,7 +50,7 @@ class InsertFilePlugin : public KTextEditor::Plugin, public KTextEditor::PluginV
 
 class InsertFilePluginView : public TQObject, public KXMLGUIClient
 {
-  Q_OBJECT
+  TQ_OBJECT
   public:
     InsertFilePluginView( KTextEditor::View *view, const char *name=0 );
     ~InsertFilePluginView() {};

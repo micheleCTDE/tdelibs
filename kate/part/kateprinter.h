@@ -50,7 +50,7 @@ class KatePrinter
 */
 class KatePrintTextSettings : public KPrintDialogPage
 {
-  Q_OBJECT
+  TQ_OBJECT
   public:
     KatePrintTextSettings( KPrinter *printer, TQWidget *parent=0, const char *name=0 );
     ~KatePrintTextSettings(){};
@@ -77,7 +77,7 @@ class KatePrintTextSettings : public KPrintDialogPage
 
 class KatePrintHeaderFooter : public KPrintDialogPage
 {
-  Q_OBJECT
+  TQ_OBJECT
   public:
     KatePrintHeaderFooter( KPrinter *printer, TQWidget *parent=0, const char *name=0 );
     ~KatePrintHeaderFooter(){};
@@ -115,7 +115,7 @@ class KatePrintHeaderFooter : public KPrintDialogPage
 */
 class KatePrintLayout : public KPrintDialogPage
 {
-  Q_OBJECT
+  TQ_OBJECT
   public:
     KatePrintLayout( KPrinter *printer, TQWidget *parent=0, const char *name=0 );
     ~KatePrintLayout(){};

@@ -47,7 +47,7 @@ Every page is a KCM. This is what you need for creating a page:
 \code
 class MyAppConfig : public TDECModule
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   MyAppConfig( QWidget *parent, const char *name = 0, const QStringList &args =
       QStringList() );

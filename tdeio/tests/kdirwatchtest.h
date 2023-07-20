@@ -21,7 +21,7 @@
 
 class myTest : public TQObject 
 {
-   Q_OBJECT
+   TQ_OBJECT
 public:
    myTest() { };
 public slots:

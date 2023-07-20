@@ -33,7 +33,7 @@ namespace KSpell2
     class Dictionary;
     class BackgroundEngine : public TQObject
     {
-        Q_OBJECT
+        TQ_OBJECT
     public:
         BackgroundEngine( TQObject *parent );
         ~BackgroundEngine();

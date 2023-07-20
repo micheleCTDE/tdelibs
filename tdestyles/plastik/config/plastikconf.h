@@ -31,7 +31,7 @@ class TQCheckBox;
 
 class PlastikStyleConfig: public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	PlastikStyleConfig(TQWidget* parent);
 	~PlastikStyleConfig();

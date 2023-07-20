@@ -15,7 +15,7 @@ class KHelpMenu;
 
 class testWindow  : public TDEMainWindow
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     testWindow (TQWidget *parent=0, const char *name=0);

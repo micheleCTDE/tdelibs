@@ -182,7 +182,7 @@ namespace TDEWallet
  */
 class TDEHTML_EXPORT TDEHTMLPart : public KParts::ReadOnlyPart
 {
-  Q_OBJECT
+  TQ_OBJECT
   friend class TDEHTMLView;
   friend class DOM::HTMLTitleElementImpl;
   friend class DOM::HTMLFrameElementImpl;

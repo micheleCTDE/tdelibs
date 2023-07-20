@@ -26,7 +26,7 @@ class TQCheckBox;
 
 class TDEHTMLPrintSettings : public KPrintDialogPage
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	TDEHTMLPrintSettings(TQWidget *parent = 0, const char *name = 0);
 	~TDEHTMLPrintSettings();

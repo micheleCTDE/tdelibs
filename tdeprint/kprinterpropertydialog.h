@@ -32,7 +32,7 @@ class TQTabWidget;
 
 class TDEPRINT_EXPORT KPrinterPropertyDialog : public KDialogBase
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KPrinterPropertyDialog(KMPrinter *printer, TQWidget *parent = 0, const char *name = 0);
 	~KPrinterPropertyDialog();

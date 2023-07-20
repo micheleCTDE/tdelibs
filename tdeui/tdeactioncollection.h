@@ -80,7 +80,7 @@ class TDEUI_EXPORT TDEActionCollection : public TQObject
   friend class TDEAction;
   friend class KXMLGUIClient;
 
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   TDEActionCollection( TQWidget *parent, const char *name = 0, TDEInstance *instance = 0 );

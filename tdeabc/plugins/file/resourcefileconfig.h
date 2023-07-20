@@ -30,7 +30,7 @@ namespace TDEABC {
 
 class KABC_EXPORT ResourceFileConfig : public KRES::ConfigWidget
 { 
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   ResourceFileConfig( TQWidget* parent = 0, const char* name = 0 );

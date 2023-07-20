@@ -61,7 +61,7 @@ class TDEUTILS_EXPORT KPluginSelector : public TQWidget
 {
     friend class KPluginSelectionWidget;
 
-    Q_OBJECT
+    TQ_OBJECT
     public:
         /**
          * Create a new KPluginSelector.

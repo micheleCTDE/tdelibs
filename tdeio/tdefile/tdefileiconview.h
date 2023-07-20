@@ -81,7 +81,7 @@ namespace TDEIO {
  */
 class TDEIO_EXPORT KFileIconView : public TDEIconView, public KFileView
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     KFileIconView(TQWidget *parent, const char *name);

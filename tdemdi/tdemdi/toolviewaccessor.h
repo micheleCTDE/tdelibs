@@ -39,7 +39,7 @@ class MainWindow;
 
 class ToolViewAccessor : public TQObject
 {
-   Q_OBJECT
+   TQ_OBJECT
 
    friend class KMDI::MainWindow;
    friend class KMDIPrivate::GUIClient;

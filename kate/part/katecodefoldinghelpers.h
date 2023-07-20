@@ -117,7 +117,7 @@ class KateCodeFoldingTree : public TQObject
 {
   friend class KateCodeFoldingNode;
 
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     KateCodeFoldingTree (KateBuffer *buffer);

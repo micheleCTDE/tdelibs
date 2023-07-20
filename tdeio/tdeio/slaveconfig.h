@@ -45,7 +45,7 @@ namespace TDEIO {
      */
     class TDEIO_EXPORT SlaveConfig : public TQObject
     {
-	Q_OBJECT
+	TQ_OBJECT
     public:
         static SlaveConfig *self();
         ~SlaveConfig();

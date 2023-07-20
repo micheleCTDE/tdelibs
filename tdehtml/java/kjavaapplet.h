@@ -48,7 +48,7 @@ class KJavaAppletPrivate;
 
 class KJavaApplet : public TQObject
 {
-Q_OBJECT
+TQ_OBJECT
 
 public:
     // states describing the life cycle of an applet.

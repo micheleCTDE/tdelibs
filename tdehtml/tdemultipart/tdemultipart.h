@@ -38,7 +38,7 @@ class KLineParser;
  */
 class KMultiPart : public KParts::ReadOnlyPart
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     KMultiPart( TQWidget *parentWidget, const char *widgetName,
                 TQObject *parent, const char *name, const TQStringList& );
@@ -99,7 +99,7 @@ private:
 #if 0
 class KMultiPartBrowserExtension : public KParts::BrowserExtension
 {
-    //Q_OBJECT
+    //TQ_OBJECT
 public:
     KMultiPartBrowserExtension( KMultiPart *parent, const char *name = 0 );
 

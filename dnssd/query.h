@@ -38,7 +38,7 @@ name, either multicast or unicast DNS will be used.
  */
 class TDEDNSSD_EXPORT Query : public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	/**
 	Creates new query. 

@@ -65,7 +65,7 @@ class TQVBox;
  */
 class TDEUI_EXPORT KPassivePopup : public TQFrame
 {
-    Q_OBJECT
+    TQ_OBJECT
     TQ_PROPERTY (bool autoDelete READ autoDelete WRITE setAutoDelete )
     TQ_PROPERTY (int timeout READ timeout WRITE setTimeout )
 

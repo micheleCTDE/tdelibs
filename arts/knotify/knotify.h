@@ -30,7 +30,7 @@ class TDEConfig;
 
 class KNotify : public TQObject, public DCOPObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 	K_DCOP
 	
 	public:

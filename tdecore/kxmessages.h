@@ -52,7 +52,7 @@ class KXMessagesPrivate;
 class TDECORE_EXPORT KXMessages
     : public TQWidget
     {
-    Q_OBJECT
+    TQ_OBJECT
     public:
 	/**
 	 * Creates an instance which will receive X messages.

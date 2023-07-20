@@ -43,7 +43,7 @@ This class should not be used directly.
  */
 class Responder : public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	Responder();

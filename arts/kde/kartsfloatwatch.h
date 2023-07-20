@@ -48,7 +48,7 @@ namespace Arts { class KFloatWatchProxy_impl; }
  * \endcode
  */
 class KArtsFloatWatch : public TQObject {
-	Q_OBJECT
+	TQ_OBJECT
 private:
 	KArtsFloatWatchPrivate *d;
 	friend class Arts::KFloatWatchProxy_impl;

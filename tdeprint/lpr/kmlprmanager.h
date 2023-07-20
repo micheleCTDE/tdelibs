@@ -34,7 +34,7 @@ class KPrinter;
 
 class KMLprManager : public KMManager
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KMLprManager(TQObject *parent, const char *name, const TQStringList & /*args*/);
 

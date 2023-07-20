@@ -92,7 +92,7 @@ class TDEAccelPrivate;
 
 class TDECORE_EXPORT TDEAccel : public TQAccel
 {
-	Q_OBJECT
+	TQ_OBJECT
  public:
 	/**
 	 * Creates a new TDEAccel that watches @p pParent, which is also

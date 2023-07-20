@@ -33,7 +33,7 @@ using namespace std;
 
 class PrintSignals : public TQObject
 {
-   Q_OBJECT
+   TQ_OBJECT
 public:
    PrintSignals() : TQObject() { }
 
@@ -100,7 +100,7 @@ public slots:
 
 class KDirListerTest : public TQWidget
 {
-   Q_OBJECT
+   TQ_OBJECT
 public:
    KDirListerTest( TQWidget *parent=0, const char *name=0 );
    ~KDirListerTest();

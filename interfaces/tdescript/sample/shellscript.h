@@ -26,7 +26,7 @@
 //using namespace KScriptInterface;
 class ShellScript :  public KScriptInterface
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	ShellScript(KScriptClientInterface *parent, const char *name, const TQStringList &args);
 	virtual ~ShellScript();

@@ -38,7 +38,7 @@
  */
 class TDEIO_EXPORT KFilePreview : public TQSplitter, public KFileView
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     KFilePreview(TQWidget *parent, const char *name);

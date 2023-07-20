@@ -50,7 +50,7 @@ class KMdiTaskBarButtonPrivate;
   */
 class KMDI_EXPORT KMdiTaskBarButton : public TQPushButton
 {
-	Q_OBJECT
+	TQ_OBJECT
 	// methods
 public:
 	/**
@@ -128,7 +128,7 @@ class KMdiTaskBarPrivate;
  */
 class KMDI_EXPORT KMdiTaskBar : public TDEToolBar
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	/**
 	* Constructor (NoFocus, minimum width = 1, an internal TQPtrList of taskbar buttons (autodelete))

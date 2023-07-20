@@ -40,7 +40,7 @@ class KSimpleConfigPrivate;
  */
 class TDECORE_EXPORT KSimpleConfig : public TDEConfig
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   /**

@@ -45,7 +45,7 @@
 */
 class TDEUI_EXPORT KWizard : public TQWizard
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
 /**
 * Constructor

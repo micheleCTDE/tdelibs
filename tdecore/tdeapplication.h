@@ -96,7 +96,7 @@ class TDEApplicationPrivate;
 class TDECORE_EXPORT TDEApplication : public TQApplication, public TDEInstance
 {
 
-  Q_OBJECT
+  TQ_OBJECT
 public:
   /** Position of the caption (presumably in the application window's
   *   title bar). This enum appears to be unused.
@@ -660,7 +660,7 @@ public slots:
    *
    * \code
    * class MyListView : public TDEListView {
-   *   Q_OBJECT
+   *   TQ_OBJECT
    * public:
    *   MyListView( TQWidget * parent = 0, const char * name = 0, WFlags f = 0 ) : TDEListView( parent, name, f ) {}
    *   virtual ~MyListView() {}

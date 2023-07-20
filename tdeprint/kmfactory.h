@@ -44,7 +44,7 @@ class KPReloadObject;
 
 class TDEPRINT_EXPORT KMFactory : public TQObject, public DCOPObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 	K_DCOP
 
 public:

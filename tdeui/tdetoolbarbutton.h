@@ -43,7 +43,7 @@ class TQPainter;
  */
 class TDEUI_EXPORT TDEToolBarButton : public TQToolButton
 {
-  Q_OBJECT
+  TQ_OBJECT
   
 
 public:

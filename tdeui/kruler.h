@@ -69,7 +69,7 @@
  */
 class TDEUI_EXPORT KRuler : public TQFrame
 {
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY( int minValue READ minValue WRITE setMinValue )
   TQ_PROPERTY( int maxValue READ maxValue WRITE setMaxValue )
   TQ_PROPERTY( int value READ value WRITE setValue )

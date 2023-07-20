@@ -41,7 +41,7 @@ class TQProgressBar;
 
 class KeramikStyle : public TDEStyle
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	KeramikStyle();

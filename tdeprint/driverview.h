@@ -38,7 +38,7 @@ public:
 
 class TDEPRINT_EXPORT DriverView : public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	DriverView(TQWidget *parent = 0, const char *name = 0);
 	~DriverView();

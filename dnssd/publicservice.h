@@ -60,7 +60,7 @@ service->publishAsync();
 
 class TDEDNSSD_EXPORT PublicService : public TQObject, public ServiceBase
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	/**
 	@param name Service name. If set to TQString::null, computer name will be used and will be

@@ -52,7 +52,7 @@ enum Bias
 
 class KateViewInternal : public TQWidget
 {
-    Q_OBJECT
+    TQ_OBJECT
 
     friend class KateView;
     friend class KateIconBorder;

@@ -17,7 +17,7 @@
 
 class TDEIO_EXPORT KFileMetaPreview : public KPreviewWidgetBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     KFileMetaPreview(TQWidget *parent, const char *name = 0);

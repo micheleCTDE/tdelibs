@@ -33,7 +33,7 @@
  */
 class TDEIO_EXPORT_DEPRECATED KIEBookmarkImporter : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     KIEBookmarkImporter( const TQString & fileName ) : m_fileName(fileName) {}
     ~KIEBookmarkImporter() {}

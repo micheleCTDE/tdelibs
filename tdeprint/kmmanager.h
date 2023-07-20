@@ -47,7 +47,7 @@ class PrinterFilter;
  */
 class TDEPRINT_EXPORT KMManager : public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 friend class KMVirtualManager;
 friend class KMSpecialManager;

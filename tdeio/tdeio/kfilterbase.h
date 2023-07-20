@@ -37,7 +37,7 @@ class TQIODevice;
  */
 class TDEIO_EXPORT KFilterBase : public TQObject // needs to inherit TQObject for KLibFactory::create
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     KFilterBase();
     virtual ~KFilterBase();

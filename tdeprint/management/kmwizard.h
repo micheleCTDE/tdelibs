@@ -36,7 +36,7 @@ class SidePixmap;
 
 class TDEPRINT_EXPORT KMWizard : public TQDialog
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	enum PageType {
 		Start   = 0,

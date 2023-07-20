@@ -122,7 +122,7 @@ inline bool KThemePixmap::isOld()
  */
 class KThemeCache : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     /**
      * The scale hints supported by the cache. Note that Tiled is not here
@@ -213,7 +213,7 @@ class KThemeBasePrivate;
  */
 class KThemeBase: public TDEStyle
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     /**
      * Constructs a new KThemeBase object.

@@ -59,7 +59,7 @@ class TQRect;
 class TDEUTILS_EXPORT KReplaceDialog:
     public KFindDialog
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
 

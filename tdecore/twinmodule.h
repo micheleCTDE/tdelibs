@@ -55,7 +55,7 @@ class KWinModulePrivate;
  */
 class TDECORE_EXPORT KWinModule : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
 

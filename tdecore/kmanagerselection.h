@@ -50,7 +50,7 @@ class TDESelectionOwnerPrivate;
 class TDECORE_EXPORT TDESelectionOwner
     : public TQObject
     {
-    Q_OBJECT
+    TQ_OBJECT
     public:
         /**
          * This constructor initializes the object, but doesn't perform any
@@ -173,7 +173,7 @@ class TDESelectionWatcherPrivate;
 class TDECORE_EXPORT TDESelectionWatcher
     : public TQObject
     {
-    Q_OBJECT
+    TQ_OBJECT
     public:
         /**
          * This constructor initializes the object, but doesn't perform any

@@ -36,7 +36,7 @@
  */
 class TDEUI_EXPORT KTimeWidget : public TQWidget
 {
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY( TQTime time READ time WRITE setTime )
 
 public:

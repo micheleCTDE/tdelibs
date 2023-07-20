@@ -62,7 +62,7 @@ class KSystemTrayPrivate;
  **/
 class TDEUI_EXPORT KSystemTray : public TQLabel
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
 
     /**

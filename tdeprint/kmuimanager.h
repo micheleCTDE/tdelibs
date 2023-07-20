@@ -35,7 +35,7 @@ class TQListView;
 
 class TDEPRINT_EXPORT KMUiManager : public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	enum PrintDialogFlagType
 	{

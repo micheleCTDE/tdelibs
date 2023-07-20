@@ -7,7 +7,7 @@
 
 class TestService : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     TestService(const TQString &exec);
 

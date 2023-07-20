@@ -47,7 +47,7 @@ namespace TDEIO {
      */
     class TDEIO_EXPORT Connection : public TQObject
     {
-	Q_OBJECT
+	TQ_OBJECT
     public:
 	/**
 	 * Creates a new connection.

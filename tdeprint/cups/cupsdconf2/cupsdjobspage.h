@@ -27,7 +27,7 @@ class TQCheckBox;
 
 class CupsdJobsPage : public CupsdPage
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	CupsdJobsPage(TQWidget *parent = 0, const char *name = 0);

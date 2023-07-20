@@ -6,7 +6,7 @@
 
 class KDualColorWidget : public TQWidget
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     KDualColorWidget(TQWidget *parent=0, const char *name=0);
 protected slots:

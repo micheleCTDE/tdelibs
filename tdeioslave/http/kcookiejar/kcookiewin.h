@@ -39,7 +39,7 @@ class KURLLabel;
 
 class KCookieDetail : public TQGroupBox
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public :
     KCookieDetail( KHttpCookieList cookieList, int cookieCount, TQWidget *parent=0,
@@ -63,7 +63,7 @@ private slots:
 
 class KCookieWin : public KDialog
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public :
     KCookieWin( TQWidget *parent, KHttpCookieList cookieList, int defaultButton=0,

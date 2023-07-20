@@ -34,7 +34,7 @@ namespace TDEABC {
 */
 class KABC_EXPORT Lock : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
   public:
     /**
       Constructor.

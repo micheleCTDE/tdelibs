@@ -40,7 +40,7 @@ class KService;
 // No need for this in libtdeio - apps only get readonly access
 class Kded : public TQObject, public DCOPObject, public DCOPObjectProxy
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
    Kded(bool checkUpdates, bool new_startup);
    virtual ~Kded();
@@ -175,7 +175,7 @@ private:
 
 class KUpdateD : public TQObject
 {
-   Q_OBJECT
+   TQ_OBJECT
 public:
    KUpdateD();
    ~KUpdateD();
@@ -202,7 +202,7 @@ private:
 
 class KHostnameD : public TQObject
 {
-   Q_OBJECT
+   TQ_OBJECT
 public:
    KHostnameD(int pollInterval);
    ~KHostnameD();

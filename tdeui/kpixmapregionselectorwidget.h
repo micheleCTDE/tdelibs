@@ -43,7 +43,7 @@ class TDEPopupMenu;
  */
 class TDEUI_EXPORT KPixmapRegionSelectorWidget : public TQWidget
 {
-   Q_OBJECT
+   TQ_OBJECT
 public:
    /**
     * Constructor for a KPixmapRegionSelectorWidget.

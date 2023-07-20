@@ -183,7 +183,7 @@ class CategoriesMap : public TQMap<int, TQString>
 class AddressBook : public TQFrame
 {
   // ############################################################################
-  Q_OBJECT
+  TQ_OBJECT
   // ----------------------------------------------------------------------------
 public:
   /**

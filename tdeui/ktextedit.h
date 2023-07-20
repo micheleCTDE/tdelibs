@@ -42,7 +42,7 @@ class KSpell;
  */
 class TDEUI_EXPORT KTextEdit : public TQTextEdit
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     /**

@@ -29,7 +29,7 @@ class KLibFactory;
 
 class KPrintPreview : public KDialogBase
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KPrintPreview(TQWidget *parent = 0, bool previewOnly = false);
 	~KPrintPreview();
@@ -49,7 +49,7 @@ private:
 
 class KPreviewProc : public TDEProcess
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KPreviewProc();
 	virtual ~KPreviewProc();

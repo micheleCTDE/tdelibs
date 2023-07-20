@@ -57,7 +57,7 @@ class TDEBufferedSocketPrivate;
  */
 class TDECORE_EXPORT TDEBufferedSocket: public KStreamSocket
 {
-  Q_OBJECT
+  TQ_OBJECT
   
 public:
   /**

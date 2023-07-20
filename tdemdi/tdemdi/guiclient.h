@@ -44,7 +44,7 @@ class GUIClientPrivate;
 
 class GUIClient : public TQObject, public KXMLGUIClient
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     GUIClient( KMDI::MainWindow *mdiMainFrm, const char *name = 0 );
@@ -78,7 +78,7 @@ class GUIClient : public TQObject, public KXMLGUIClient
 
 class ToggleToolViewAction:public TDEToggleAction
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     ToggleToolViewAction ( const TQString& text, const TDEShortcut& cut = TDEShortcut(),

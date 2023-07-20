@@ -54,7 +54,7 @@ class KABC_EXPORT Ticket
  */
 class KABC_EXPORT Resource : public KRES::Resource
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
 

@@ -27,7 +27,7 @@ class KLineEdit;
 
 class Form1 : public TQWidget
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     Form1( TQWidget* parent = 0, const char* name = 0 );

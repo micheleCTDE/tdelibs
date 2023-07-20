@@ -33,7 +33,7 @@ class TQString;
 	*	interfaces with this class.
 	* @code
 	*	class MyScript : public TQObject, public KScriptClientInterface {
-	*	Q_OBJECT
+	*	TQ_OBJECT
 	*	public:
 	*
 	*	MyScript(TQObject *parent)

@@ -29,7 +29,7 @@
 class KateDocument;
 
 class KateTemplateHandler: public TQObject, public KateKeyInterceptorFunctor {
-		Q_OBJECT
+		TQ_OBJECT
 	public:
 		KateTemplateHandler(KateDocument *doc,uint line,uint column, const TQString &templateString, const TQMap<TQString,TQString> &initialValues);
 		virtual ~KateTemplateHandler();

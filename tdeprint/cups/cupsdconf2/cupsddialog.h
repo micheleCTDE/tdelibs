@@ -28,7 +28,7 @@ struct CupsdConf;
 
 class CupsdDialog : public KDialogBase
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	CupsdDialog(TQWidget *parent = 0, const char *name = 0);
 	~CupsdDialog();

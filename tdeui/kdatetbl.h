@@ -39,7 +39,7 @@ class TDEPopupMenu;
 */
 class TDEUI_EXPORT KDateInternalWeekSelector : public TQLineEdit
 {
-  Q_OBJECT
+  TQ_OBJECT
 protected:
   TQIntValidator *val;
   int result;
@@ -66,7 +66,7 @@ private:
 */
 class TDEUI_EXPORT KDateInternalMonthPicker : public TQGridView
 {
-  Q_OBJECT
+  TQ_OBJECT
 protected:
   /**
    * Store the month that has been clicked [1..12].
@@ -139,7 +139,7 @@ private:
 */
 class TDEUI_EXPORT KDateInternalYearSelector : public TQLineEdit
 {
-  Q_OBJECT
+  TQ_OBJECT
 protected:
   TQIntValidator *val;
   int result;
@@ -165,7 +165,7 @@ private:
  */
 class TDEUI_EXPORT TDEPopupFrame : public TQFrame
 {
-  Q_OBJECT
+  TQ_OBJECT
 protected:
   /**
    * The result. It is returned from exec() when the popup window closes.
@@ -262,7 +262,7 @@ public:
  */
 class TDEUI_EXPORT KDateTable : public TQGridView
 {
-    Q_OBJECT
+    TQ_OBJECT
     TQ_PROPERTY( TQDate date READ getDate WRITE setDate )
     TQ_PROPERTY( bool popupMenu READ popupMenuEnabled WRITE setPopupMenuEnabled )
 

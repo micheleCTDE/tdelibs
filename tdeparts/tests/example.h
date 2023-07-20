@@ -10,7 +10,7 @@ class TQWidget;
 
 class Shell : public KParts::MainWindow
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   Shell();
   virtual ~Shell();

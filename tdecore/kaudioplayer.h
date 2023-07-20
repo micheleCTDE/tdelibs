@@ -54,7 +54,7 @@ class KAudioPlayerPrivate;
  */
 //REVISED: hausmann
 class TDECORE_EXPORT KAudioPlayer : public TQObject {
-Q_OBJECT
+TQ_OBJECT
 public:
 	/**
 	 * Constructor.

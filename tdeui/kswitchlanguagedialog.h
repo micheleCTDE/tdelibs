@@ -37,7 +37,7 @@ class KSwitchLanguageDialogPrivate;
 
 class TDEUI_EXPORT KSwitchLanguageDialog : public KDialogBase
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
         /**

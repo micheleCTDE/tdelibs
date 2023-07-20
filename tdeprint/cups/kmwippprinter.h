@@ -31,7 +31,7 @@ class NetworkScanner;
 
 class KMWIppPrinter : public KMWizardPage
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KMWIppPrinter(TQWidget *parent = 0, const char *name = 0);
 	~KMWIppPrinter();

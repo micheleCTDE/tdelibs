@@ -52,7 +52,7 @@ namespace KParts
    */
   class TDEPARTS_EXPORT StatusBarExtension : public TQObject
   {
-    Q_OBJECT
+    TQ_OBJECT
 
     public:
       StatusBarExtension( KParts::ReadOnlyPart *parent, const char *name=0L );

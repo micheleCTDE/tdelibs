@@ -52,7 +52,7 @@ class KPanelMenuPrivate;
  */
 class TDEUI_EXPORT KPanelMenu : public TDEPopupMenu
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     /**

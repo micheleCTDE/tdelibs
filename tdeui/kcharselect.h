@@ -50,7 +50,7 @@ class KCharSelectPrivate;
 
 class TDEUI_EXPORT KCharSelectTable : public TQGridView
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     KCharSelectTable( TQWidget *parent, const char *name, const TQString &_font,
@@ -139,7 +139,7 @@ private:
 
 class TDEUI_EXPORT KCharSelect : public TQVBox
 {
-    Q_OBJECT
+    TQ_OBJECT
     TQ_PROPERTY( TQString fontFamily READ font WRITE setFont )
     TQ_PROPERTY( int tableNum READ tableNum WRITE setTableNum )
     TQ_PROPERTY( bool fontComboEnabled READ isFontComboEnabled WRITE enableFontCombo )

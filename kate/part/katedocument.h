@@ -84,7 +84,7 @@ class KateDocument : public Kate::Document,
                      public DCOPObject
 {
   K_DCOP
-  Q_OBJECT
+  TQ_OBJECT
 
   friend class KateViewInternal;
   friend class KateRenderer;

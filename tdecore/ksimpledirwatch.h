@@ -65,7 +65,7 @@ class KSimpleDirWatchPrivate;
   */
 class TDEIO_EXPORT KSimpleDirWatch : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
     
   public:
    /**

@@ -36,7 +36,7 @@ class DownloadDialog;
  */
 class Button : public KPushButton
 {
-    Q_OBJECT
+    TQ_OBJECT
 
     public:
         /**

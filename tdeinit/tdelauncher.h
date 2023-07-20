@@ -41,7 +41,7 @@
 
 class IdleSlave : public TQObject
 {
-   Q_OBJECT
+   TQ_OBJECT
 public:
    IdleSlave(TDESocket *socket);
    bool match( const TQString &protocol, const TQString &host, bool connected);
@@ -107,7 +107,7 @@ struct serviceResult
 
 class TDELauncher : public TDEApplication, public DCOPObject
 {
-   Q_OBJECT
+   TQ_OBJECT
 
 public:
    TDELauncher(int _tdeinitSocket, bool new_startup);

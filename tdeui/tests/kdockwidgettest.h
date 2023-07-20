@@ -22,7 +22,7 @@
 class TQPushButton;
 
 class DockApplication : public KDockMainWindow
-{Q_OBJECT
+{TQ_OBJECT
 public:
   DockApplication( const char* name );
   ~DockApplication();
@@ -57,7 +57,7 @@ private:
 
 class CTW:public TQTabWidget,public KDockContainer
 {
-        Q_OBJECT
+        TQ_OBJECT
 public:
         CTW(TQWidget *parent):TQTabWidget(parent,"MyDockContainer"),KDockContainer(){insertTab(new TQLabel("BLAH",this),"BLUP");}
         virtual ~CTW(){;}

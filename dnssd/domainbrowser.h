@@ -40,7 +40,7 @@ class DomainBrowserPrivate;
 */
 class TDEDNSSD_EXPORT DomainBrowser : public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	/**
 	Standard constructor. It takes all parameters from global configuration.

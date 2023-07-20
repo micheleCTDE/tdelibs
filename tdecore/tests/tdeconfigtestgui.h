@@ -41,7 +41,7 @@
 
 class TDEConfigTestView : public TQDialog
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   TDEConfigTestView( TQWidget *parent=0, const char *name=0 );
   ~TDEConfigTestView();

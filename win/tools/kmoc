@@ -6,7 +6,7 @@
 
 mkdir -p moc
 find . -maxdepth 1 -name \*.h | while read ; do 
-	grep Q_OBJECT $REPLY > /dev/null || continue
+	grep TQ_OBJECT $REPLY > /dev/null || continue
 	moc=moc/`echo $REPLY | sed -e "s/\\.h/\\.moc/;s/\\.\\///"`
 	if [ $moc -ot $REPLY ] ; then echo mocing $REPLY... ; moc $REPLY -o $moc ; fi
 done

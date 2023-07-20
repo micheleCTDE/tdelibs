@@ -97,7 +97,7 @@ class KReplaceNextDialog;
 class TDEUTILS_EXPORT KReplace :
     public KFind
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
 

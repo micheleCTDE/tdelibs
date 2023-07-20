@@ -30,7 +30,7 @@ class TQButton;
 
 class KMInstancePage : public TQWidget, public KMPrinterPage
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KMInstancePage(TQWidget *parent = 0, const char *name = 0);
 	~KMInstancePage();

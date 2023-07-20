@@ -37,7 +37,7 @@
  */
 class TDEUI_EXPORT TDEPopupTitle : public TQWidget
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     /**
@@ -121,7 +121,7 @@ private:
  * @author Hamish Rodda <rodda@kde.org>
  */
 class TDEUI_EXPORT TDEPopupMenu : public TQPopupMenu {
-    Q_OBJECT
+    TQ_OBJECT
     
 public:
     /**

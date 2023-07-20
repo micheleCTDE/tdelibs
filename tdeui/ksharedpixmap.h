@@ -57,7 +57,7 @@ class TDEUI_EXPORT TDESharedPixmap:
     public TQWidget,
     public KPixmap
 {
-    Q_OBJECT
+    TQ_OBJECT
     
 
 public:

@@ -40,7 +40,7 @@ namespace Arts { class StereoEffectStack; }
 */
 class KDE_ARTS_EXPORT KAudioRecordStream : public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 	public:
 		/**

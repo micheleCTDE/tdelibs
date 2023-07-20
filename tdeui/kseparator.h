@@ -32,7 +32,7 @@
 */
 class TDEUI_EXPORT KSeparator : public TQFrame
 {
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY( int orientation READ orientation WRITE setOrientation )
  public:
   /**

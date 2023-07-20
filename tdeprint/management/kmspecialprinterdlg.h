@@ -31,7 +31,7 @@ class KXmlCommandSelector;
 
 class KMSpecialPrinterDlg : public KDialogBase
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KMSpecialPrinterDlg(TQWidget *parent = 0, const char *name = 0);
 

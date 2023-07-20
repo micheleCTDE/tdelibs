@@ -6,7 +6,7 @@
 class SMTP;
 
 class BugMailer : public TQObject {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     BugMailer(SMTP* s) : TQObject(0, "mailer"), sm(s) {}
 

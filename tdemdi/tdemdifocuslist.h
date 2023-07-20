@@ -25,7 +25,7 @@
 
 class KMDI_EXPORT KMdiFocusList: public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KMdiFocusList( TQObject *parent );
 	~KMdiFocusList();

@@ -51,7 +51,7 @@ class ProviderDialog;
  */
 class KDE_EXPORT Engine : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
     struct Private;
   public:
     /**

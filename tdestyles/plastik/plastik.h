@@ -56,7 +56,7 @@ class TQTimer;
 
 class PlastikStyle : public TDEStyle
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     PlastikStyle();

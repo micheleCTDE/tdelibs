@@ -29,7 +29,7 @@
   */
 class MainWidget : public KMdiMainFrm
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     MainWidget(TQDomElement& dockConfig,KMdi::MdiMode mode);
     virtual ~MainWidget();
@@ -50,7 +50,7 @@ private:
   */
 class RestartWidget : public TDEMainWindow
 {
-    Q_OBJECT
+    TQ_OBJECT
 // methods
 public:
     RestartWidget();

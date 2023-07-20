@@ -180,7 +180,7 @@ private:
  */
 class TDEPARTS_EXPORT Part : public TQObject, public PartBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
 
@@ -337,7 +337,7 @@ class ReadOnlyPartPrivate;
  */
 class TDEPARTS_EXPORT ReadOnlyPart : public Part
 {
-  Q_OBJECT
+  TQ_OBJECT
   friend class ReadWritePart;
 public:
   /**
@@ -543,7 +543,7 @@ private:
  */
 class TDEPARTS_EXPORT ReadWritePart : public ReadOnlyPart
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   /**
    * Constructor.

@@ -38,7 +38,7 @@ class TQSocketNotifier;
  */
 class TDECORE_EXPORT TDEProcessController : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   /**

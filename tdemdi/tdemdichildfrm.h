@@ -51,7 +51,7 @@ class TQToolButton;
   */
 class KMDI_EXPORT KMdiWin32IconButton : public TQLabel
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KMdiWin32IconButton( TQWidget* parent, const char* name = 0 );
 	virtual void mousePressEvent( TQMouseEvent* );
@@ -132,7 +132,7 @@ class KMDI_EXPORT KMdiChildFrm : public TQFrame
 	friend class KMdiChildArea;
 	friend class KMdiChildFrmCaption;
 
-	Q_OBJECT
+	TQ_OBJECT
 
 	// attributes
 public:

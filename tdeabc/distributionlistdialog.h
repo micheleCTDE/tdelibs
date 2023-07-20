@@ -54,7 +54,7 @@ class DistributionListManager;
 */
 class KABC_EXPORT DistributionListDialog : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 
   public:
     /**
@@ -100,7 +100,7 @@ class KABC_EXPORT EmailSelector : public KDialogBase
 */
 class KABC_EXPORT DistributionListEditorWidget : public TQWidget
 {
-    Q_OBJECT
+    TQ_OBJECT
 
   public:
     DistributionListEditorWidget( AddressBook *, TQWidget *parent );

@@ -46,7 +46,7 @@ namespace TDEIO {
      * @author Leo Savernik
      */
     class DataSlave : public TDEIO::Slave {
-	Q_OBJECT
+	TQ_OBJECT
     public:
 	DataSlave();
 

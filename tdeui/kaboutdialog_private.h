@@ -34,7 +34,7 @@ class TQVBoxLayout;
  */
 class KImageTrackLabel : public TQLabel
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     enum MouseMode
@@ -68,7 +68,7 @@ class TDEAboutContainerBasePrivate;
  */
 class TDEAboutContainerBase : public TQWidget
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     enum LayoutType

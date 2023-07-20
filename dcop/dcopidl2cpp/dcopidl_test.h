@@ -10,7 +10,7 @@
 
 class TDEUI_EXPORT DefaultTest : public TQObject, virtual public DCOPObject
 {
-   Q_OBJECT
+   TQ_OBJECT
    K_DCOP
 public:
    DefaultTest();
@@ -70,7 +70,7 @@ public:
 
 class NonHashingTest : public TQObject, virtual public DCOPObject
 {
-   Q_OBJECT
+   TQ_OBJECT
    K_DCOP
 public:
    NonHashingTest();
@@ -80,7 +80,7 @@ k_dcop:
 
 class HashingTest : public TQObject, virtual public DCOPObject
 {
-   Q_OBJECT
+   TQ_OBJECT
    K_DCOP
 public:
    HashingTest();

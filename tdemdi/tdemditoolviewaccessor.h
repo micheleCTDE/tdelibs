@@ -37,7 +37,7 @@ class KMDIGUIClient;
 
 class KMDI_EXPORT KMdiToolViewAccessor : public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 
 	friend class KMdiMainFrm;

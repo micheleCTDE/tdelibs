@@ -79,7 +79,7 @@ class TQSocketNotifier;
 
 class TDECORE_EXPORT TDEEventDevice : public TDEGenericDevice
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 	public:
 		/**

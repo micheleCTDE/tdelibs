@@ -47,7 +47,7 @@ namespace Kate {
  */
 class KateScrollBar : public TQScrollBar
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     KateScrollBar(Orientation orientation, class KateViewInternal *parent, const char* name = 0L);
@@ -94,7 +94,7 @@ class KateScrollBar : public TQScrollBar
 
 class KateCmdLine : public KLineEdit
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     KateCmdLine (KateView *view);
@@ -121,7 +121,7 @@ class KateCmdLine : public KLineEdit
 
 class KateIconBorder : public TQWidget
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     KateIconBorder( KateViewInternal* internalView, TQWidget *parent );
@@ -184,7 +184,7 @@ class KateIconBorder : public TQWidget
 
 class KateViewEncodingAction : public TDEActionMenu
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     KateViewEncodingAction(KateDocument *_doc, KateView *_view, const TQString& text, TQObject* parent = 0, const char* name = 0);

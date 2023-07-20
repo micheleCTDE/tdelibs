@@ -44,7 +44,7 @@ class Job;
  */
 class TDEIO_EXPORT KAutoMount : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
   friend class gcc_gives_a_warning_without_this;
 public:
   /**
@@ -89,7 +89,7 @@ private:
  */
 class TDEIO_EXPORT KAutoUnmount : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
   friend class gcc_gives_a_warning_without_this;
 public:
   /**

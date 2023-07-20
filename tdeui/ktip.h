@@ -107,7 +107,7 @@ private:
  */
 class TDEUI_EXPORT KTipDialog : public KDialog
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     /**
      * Construct a tip dialog.

@@ -28,7 +28,7 @@ class TQLineEdit;
 
 class KMConfigFilter : public KMConfigPage
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KMConfigFilter(TQWidget *parent = 0, const char *name = 0);
 

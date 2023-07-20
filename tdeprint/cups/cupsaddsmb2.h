@@ -34,7 +34,7 @@ class TQLineEdit;
 
 class CupsAddSmb : public KDialog
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	enum State { None, Start, MkDir, Copy, AddDriver, AddPrinter };

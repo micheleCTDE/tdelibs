@@ -7,7 +7,7 @@ namespace TDEWallet { class Wallet; }
 
 class WalletReceiver : public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 public slots:
 	void walletOpened( bool );
 };

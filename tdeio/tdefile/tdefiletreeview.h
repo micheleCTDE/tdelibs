@@ -65,7 +65,7 @@ private:
  */
 class TDEIO_EXPORT KFileTreeView : public TDEListView
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     KFileTreeView( TQWidget *parent, const char *name = 0 );
     virtual ~KFileTreeView();

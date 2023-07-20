@@ -25,7 +25,7 @@
 
 class KServiceProgressDialog : public KProgressDialog
 {
-   Q_OBJECT
+   TQ_OBJECT
 public:
    KServiceProgressDialog(TQWidget *parent, const char *name, 
                           const TQString &caption, const TQString &text);

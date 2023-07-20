@@ -33,7 +33,7 @@ class KTEXTEDITOR_EXPORT View : public TQWidget, public KXMLGUIClient
 {
   friend class PrivateView;
 
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     /**

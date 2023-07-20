@@ -33,7 +33,7 @@ class KMPrinter;
 
 class TDEPRINT_EXPORT KPrinterImpl : public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KPrinterImpl(TQObject *parent = 0, const char *name = 0);
 	virtual ~KPrinterImpl();

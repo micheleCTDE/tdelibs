@@ -29,7 +29,7 @@ class NetworkScanner;
 
 class KMWSocket : public KMWizardPage
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KMWSocket(TQWidget *parent = 0, const char *name = 0);
 	~KMWSocket();

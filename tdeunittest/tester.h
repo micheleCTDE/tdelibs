@@ -685,7 +685,7 @@ namespace KUnitTest
      */
     class TDEUNITTEST_EXPORT SlotTester : public Tester
     {
-        Q_OBJECT
+        TQ_OBJECT
 
     public:
         SlotTester(const char *name = 0L);

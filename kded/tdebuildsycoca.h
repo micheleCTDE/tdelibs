@@ -37,7 +37,7 @@ class TQDataStream;
 // No need for this in libtdeio - apps only get readonly access
 class KBuildSycoca : public KSycoca
 {
-   Q_OBJECT
+   TQ_OBJECT
 public:
    KBuildSycoca();
    virtual ~KBuildSycoca();

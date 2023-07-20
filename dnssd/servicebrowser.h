@@ -53,7 +53,7 @@ to constructor, domains configured by user will be searched.
  */
 class TDEDNSSD_EXPORT ServiceBrowser : public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	/**
 	@li AutoDelete -  DomainBrowser object passes in constructor should be deleted when ServiceBrowser is deleted

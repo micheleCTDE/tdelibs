@@ -26,7 +26,7 @@ class KPrinter;
 
 class TDEPRINT_EXPORT KPrintAction : public TDEActionMenu
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	enum PrinterType { All, Regular, Specials };
 

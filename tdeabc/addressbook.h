@@ -42,7 +42,7 @@ class Ticket;
  */
 class KABC_EXPORT AddressBook : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   friend KABC_EXPORT TQDataStream &operator<<( TQDataStream &, const AddressBook & );
   friend KABC_EXPORT TQDataStream &operator>>( TQDataStream &, AddressBook & );

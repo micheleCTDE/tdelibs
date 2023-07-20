@@ -116,7 +116,7 @@ public:
  */
 class DCOPServer : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     DCOPServer(bool _suicide);
     ~DCOPServer();

@@ -30,7 +30,7 @@ class KFileFilterComboPrivate;
 
 class TDEIO_EXPORT KFileFilterCombo : public KComboBox
 {
-    Q_OBJECT
+    TQ_OBJECT
 
  public:
     KFileFilterCombo(TQWidget *parent= 0, const char *name= 0);

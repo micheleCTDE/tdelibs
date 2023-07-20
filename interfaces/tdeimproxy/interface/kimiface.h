@@ -57,12 +57,12 @@
  * @endcode
  * and the class implementing KIMIface must pass "KIMIface" to the DCOPObject constructor:
  * @code
- * // just need TQObject inheritance and Q_OBJECT if you want signals and slots
+ * // just need TQObject inheritance and TQ_OBJECT if you want signals and slots
  * // no need to use K_DCOP macro again
  *
  * class MyIMIface : public TQObject, public KIMIface
  * {
- *     Q_OBJECT
+ *     TQ_OBJECT
  * public:
  *    MyIMIface(TQObject* parent = 0, const char* name) :
  *        DCOPObject("KIMIface"), // <-- passing the interface name as required

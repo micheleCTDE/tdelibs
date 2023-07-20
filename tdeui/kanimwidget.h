@@ -54,7 +54,7 @@ class KAnimWidgetPrivate;
  */
 class TDEUI_EXPORT KAnimWidget : public TQFrame
 {
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY( int size READ size WRITE setSize )
   TQ_PROPERTY( TQString icons READ icons WRITE setIcons )
 

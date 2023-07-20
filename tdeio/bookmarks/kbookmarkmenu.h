@@ -76,7 +76,7 @@ namespace TDEIO { class Job; }
  */
 class TDEIO_EXPORT KBookmarkMenu : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
   friend class KBookmarkMenuNSImporter;
   friend class RMB;
 public:
@@ -238,7 +238,7 @@ protected:
  */
 class TDEIO_EXPORT KBookmarkMenuNSImporter : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   KBookmarkMenuNSImporter( KBookmarkManager* mgr, KBookmarkMenu * menu, TDEActionCollection * act ) :
      m_menu(menu), m_actionCollection(act), m_pManager(mgr) {}

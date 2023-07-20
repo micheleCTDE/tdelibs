@@ -31,7 +31,7 @@ class KDirWatch;
  */
 class KFileSharePrivate : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   KFileSharePrivate();

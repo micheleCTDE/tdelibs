@@ -31,7 +31,7 @@
 
 class VFolderMenu : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   class appsInfo;
   class SubMenu {

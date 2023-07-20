@@ -33,7 +33,7 @@ class KDesktopFilePrivate;
  */
 class TDECORE_EXPORT KDesktopFile : public TDEConfig
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   /**

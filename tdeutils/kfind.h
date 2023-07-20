@@ -103,7 +103,7 @@
 class TDEUTILS_EXPORT KFind :
     public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
     
 
 public:

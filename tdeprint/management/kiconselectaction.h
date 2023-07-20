@@ -26,7 +26,7 @@ class TDEIconSelectActionPrivate;
 
 class TDEIconSelectAction : public TDESelectAction
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	TDEIconSelectAction(const TQString& text, int accel = 0, TQObject* parent = 0, const char* name = 0);
 	virtual ~TDEIconSelectAction();

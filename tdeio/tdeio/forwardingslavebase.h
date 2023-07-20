@@ -87,7 +87,7 @@ class ForwardingSlaveBasePrivate;
  */
 class TDEIO_EXPORT ForwardingSlaveBase : public TQObject, public SlaveBase
 {
-Q_OBJECT
+TQ_OBJECT
 public:
     ForwardingSlaveBase(const TQCString &protocol,
                         const TQCString &poolSocket,

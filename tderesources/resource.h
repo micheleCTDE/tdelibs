@@ -128,7 +128,7 @@ extern "C"
 
 class ResourceExampleConfig : public KRES::ResourceConfigWidget
 {
-    Q_OBJECT
+    TQ_OBJECT
   public:
     ResourceExampleConfig( TQWidget *parent = 0, const char *name = 0 );
 
@@ -257,7 +257,7 @@ class TDERESOURCES_EXPORT Resource : public TQObject
     friend class Factory;
     friend class ManagerImpl;
 
-    Q_OBJECT
+    TQ_OBJECT
   public:
     typedef TQValueList<Resource *> List;
 

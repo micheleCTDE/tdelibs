@@ -29,7 +29,7 @@ namespace KSpell2
     class BackgroundChecker;
     class KDE_EXPORT Dialog : public KDialogBase
     {
-        Q_OBJECT
+        TQ_OBJECT
     public:
         Dialog( BackgroundChecker *checker,
                 TQWidget *parent, const char *name=0 );

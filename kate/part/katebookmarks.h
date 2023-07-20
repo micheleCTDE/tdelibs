@@ -37,7 +37,7 @@ class TQMenuData;
 
 class KateBookmarks : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     enum Sorting { Position, Creation };

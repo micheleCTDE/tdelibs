@@ -46,7 +46,7 @@ class TQVBox;
 
 class KateCodeCompletionCommentLabel : public TQLabel
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     KateCodeCompletionCommentLabel( TQWidget* parent, const TQString& text) : TQLabel( parent, "toolTipTip",
@@ -66,7 +66,7 @@ class KateCodeCompletionCommentLabel : public TQLabel
 
 class KateCodeCompletion : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   friend class KateViewInternal;
 
@@ -116,7 +116,7 @@ class KateCodeCompletion : public TQObject
 
 class KateArgHint: public TQFrame
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
       KateArgHint( KateView* =0, const char* =0 );

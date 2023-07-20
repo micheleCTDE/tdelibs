@@ -28,7 +28,7 @@ class TQListViewItem;
 
 class KMWOther : public KMWizardPage
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KMWOther(TQWidget *parent = 0, const char *name = 0);
 

@@ -28,7 +28,7 @@
  */
 class ScriptLoader : virtual public QObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 	public:
 		/** 
 		* Default Constructor

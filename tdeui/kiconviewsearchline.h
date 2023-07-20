@@ -37,7 +37,7 @@ class TQIconViewItem;
  */
 class TDEUI_EXPORT TDEIconViewSearchLine : public KLineEdit
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
 

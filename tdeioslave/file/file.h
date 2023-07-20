@@ -42,7 +42,7 @@
 
 class FileProtocol : public TQObject, public TDEIO::SlaveBase
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   FileProtocol( const TQCString &pool, const TQCString &app);
   virtual ~FileProtocol() { }

@@ -106,7 +106,7 @@ typedef TQMap<TQString, ContactPresenceListCurrent> PresenceStringMap;
  */
 class TDEIMPROXY_EXPORT KIMProxy : public TQObject, virtual public KIMProxyIface
 {
-	Q_OBJECT
+	TQ_OBJECT
 	struct Private;
 
 	template<class> friend class KStaticDeleter;

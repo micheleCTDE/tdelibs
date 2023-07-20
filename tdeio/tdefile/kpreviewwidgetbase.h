@@ -43,7 +43,7 @@ class KURL;
  */
 class TDEIO_EXPORT KPreviewWidgetBase : public TQWidget
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     /**

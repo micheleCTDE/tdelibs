@@ -33,7 +33,7 @@ class TDECModuleProxyIfaceImpl: public TQObject, virtual public TDECModuleProxyI
 	 * Update: This is probably not possible, since we don't want the DCOPObject when 
 	 * we're running in root mode. */
 
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 
@@ -79,7 +79,7 @@ private:
 class TDECModuleProxyRootCommunicatorImpl: public TQObject, 
 	virtual public TDECModuleProxyRootDispatcher
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	TDECModuleProxyRootCommunicatorImpl( const TQCString& name, TDECModuleProxy* const client );

@@ -46,7 +46,7 @@ class TQToolButton;
 
 class TDEUI_EXPORT TDEListViewSearchLine : public KLineEdit
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
 
@@ -218,7 +218,7 @@ private:
  */
 class TDEUI_EXPORT TDEListViewSearchLineWidget : public TQHBox
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     /**

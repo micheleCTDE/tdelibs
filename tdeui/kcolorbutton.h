@@ -36,7 +36,7 @@ class KColorButtonPrivate;
 */
 class TDEUI_EXPORT KColorButton : public TQPushButton
 {
-    Q_OBJECT
+    TQ_OBJECT
     TQ_PROPERTY( TQColor color READ color WRITE setColor )
     TQ_PROPERTY( TQColor defaultColor READ defaultColor WRITE setDefaultColor )
 

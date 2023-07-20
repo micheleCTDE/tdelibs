@@ -94,7 +94,7 @@ namespace KJS {
   };
 
   class KJSErrorDialog : public KDialogBase {
-    Q_OBJECT
+    TQ_OBJECT
   public:
     KJSErrorDialog(TQWidget *parent, const TQString& errorMessage, bool showDebug);
     virtual ~KJSErrorDialog();
@@ -111,7 +111,7 @@ namespace KJS {
   };
 
   class EvalMultiLineEdit : public TQMultiLineEdit {
-    Q_OBJECT
+    TQ_OBJECT
   public:
       EvalMultiLineEdit(TQWidget *parent);
       const TQString & code() const { return m_code; }
@@ -122,7 +122,7 @@ namespace KJS {
   };
 
   class SourceDisplay : public TQScrollView {
-    Q_OBJECT
+    TQ_OBJECT
   public:
     SourceDisplay(KJSDebugWin *debugWin, TQWidget *parent, const char *name = 0);
     ~SourceDisplay();
@@ -159,7 +159,7 @@ namespace KJS {
    */
   class KJSDebugWin : public TDEMainWindow, public Debugger, public TDEInstance
   {
-    Q_OBJECT
+    TQ_OBJECT
     friend class SourceDisplay;
   public:
     KJSDebugWin(TQWidget *parent=0, const char *name=0);

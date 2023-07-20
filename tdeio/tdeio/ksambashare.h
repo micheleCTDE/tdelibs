@@ -33,7 +33,7 @@ class KSambaSharePrivate;
  */
 class TDEIO_EXPORT KSambaShare : public TQObject 
 {
-Q_OBJECT
+TQ_OBJECT
 public:
   /**
    * Returns the one and only instance of KSambaShare

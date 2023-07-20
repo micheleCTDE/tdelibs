@@ -62,7 +62,7 @@ class KateView : public Kate::View,
                  public KTextEditor::SelectionInterfaceExt,
                  public KTextEditor::BlockSelectionInterface
 {
-    Q_OBJECT
+    TQ_OBJECT
 
     friend class KateViewInternal;
     friend class KateIconBorder;

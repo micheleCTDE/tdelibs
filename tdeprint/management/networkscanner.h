@@ -27,7 +27,7 @@
 
 class TDEPRINT_EXPORT NetworkScanner : public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	NetworkScanner( int port = 9100, TQWidget *parent = 0, const char *name = 0 );
@@ -77,7 +77,7 @@ class TQComboBox;
 
 class NetworkScannerConfig : public KDialogBase
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	NetworkScannerConfig(NetworkScanner *scanner, const char *name = 0);

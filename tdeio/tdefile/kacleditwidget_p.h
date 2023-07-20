@@ -49,7 +49,7 @@ class TQCheckBox;
 */
 class KACLListView : public TDEListView
 {
-    Q_OBJECT
+    TQ_OBJECT
     
     friend class KACLListViewItem;
 public:
@@ -133,7 +133,7 @@ private:
 
 class EditACLEntryDialog : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
     
 public:
     EditACLEntryDialog( KACLListView *listView, KACLListViewItem *item,

@@ -96,7 +96,7 @@ namespace KUnitTest
      */
     class TDEUNITTEST_EXPORT Runner : public TQObject
     {
-        Q_OBJECT
+        TQ_OBJECT
     
     public:
         /*! Registers a test case. A registry will be automatically created if necessary.

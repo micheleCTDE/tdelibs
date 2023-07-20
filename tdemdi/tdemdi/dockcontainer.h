@@ -38,7 +38,7 @@ namespace KMDI
 
 class DockContainer: public TQWidget, public KDockContainer
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     DockContainer(TQWidget *parent, TQWidget *win, int position, int flags);

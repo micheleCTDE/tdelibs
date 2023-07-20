@@ -34,7 +34,7 @@ class KNFSSharePrivate;
  */
 class TDEIO_EXPORT KNFSShare : public TQObject 
 {
-Q_OBJECT
+TQ_OBJECT
 public:
   /**
    * Returns the one and only instance of KNFSShare

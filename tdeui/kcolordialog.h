@@ -57,7 +57,7 @@ class KColorCells;
 */
 class TDEUI_EXPORT KHSSelector : public KXYSelector
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   /**
@@ -101,7 +101,7 @@ class KValueSelectorPrivate;
  */
 class TDEUI_EXPORT KValueSelector : public TDESelector
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   /**
@@ -197,7 +197,7 @@ private:
  **/
 class TDEUI_EXPORT KPaletteTable : public TQWidget
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   KPaletteTable( TQWidget *parent, int minWidth=210, int cols = 16);
   ~KPaletteTable();
@@ -252,7 +252,7 @@ private:
 */
 class TDEUI_EXPORT KColorCells : public TQGridView
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   KColorCells( TQWidget *parent, int rows, int cols );
   ~KColorCells();
@@ -310,7 +310,7 @@ private:
  */
 class TDEUI_EXPORT KColorPatch : public TQFrame
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   KColorPatch( TQWidget *parent );
   virtual ~KColorPatch();
@@ -376,7 +376,7 @@ private:
  **/
 class TDEUI_EXPORT KColorDialog : public KDialogBase
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     /**

@@ -23,7 +23,7 @@
  */
 class KSimpleDirWatchPrivate : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
 
   enum entryStatus { Normal = 0, NonExistent };

@@ -26,7 +26,7 @@ struct CupsdConf;
 
 class CupsdPage : public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	CupsdPage(TQWidget *parent = 0, const char *name = 0);
 	virtual ~CupsdPage();

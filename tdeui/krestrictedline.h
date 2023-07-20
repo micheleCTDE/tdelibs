@@ -43,7 +43,7 @@
  */
 class TDEUI_EXPORT KRestrictedLine : public KLineEdit
 {
-  Q_OBJECT
+  TQ_OBJECT
   TQ_PROPERTY( TQString validChars READ validChars WRITE setValidChars )
 
 public:

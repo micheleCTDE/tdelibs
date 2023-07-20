@@ -47,7 +47,7 @@ class KUniqueApplicationPrivate;
  */
 class TDECORE_EXPORT KUniqueApplication : public TDEApplication, public DCOPObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   /**
    * Constructor. Takes command line arguments from TDECmdLineArgs

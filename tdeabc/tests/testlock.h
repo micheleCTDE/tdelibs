@@ -30,7 +30,7 @@ class TQListView;
 
 class KABC_EXPORT LockWidget : public TQWidget
 {
-    Q_OBJECT
+    TQ_OBJECT
   public:
     LockWidget( const TQString &identifier );
     ~LockWidget();

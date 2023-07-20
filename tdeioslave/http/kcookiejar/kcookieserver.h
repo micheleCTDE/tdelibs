@@ -38,7 +38,7 @@ class TDEConfig;
 
 class KCookieServer : public KDEDModule
 {
-  Q_OBJECT
+  TQ_OBJECT
   K_DCOP
 public:
   KCookieServer(const TQCString &);

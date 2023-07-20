@@ -43,7 +43,7 @@ class TQPushButton;
  */
 class TDEUI_EXPORT TDEFontRequester : public TQWidget
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   TQ_PROPERTY( TQString title READ title WRITE setTitle )
   TQ_PROPERTY( TQString sampleText READ sampleText WRITE setSampleText )

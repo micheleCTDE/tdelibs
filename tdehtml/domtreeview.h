@@ -26,7 +26,7 @@
 
 class DOMTreeView : public TDEListView
 {
-    Q_OBJECT
+    TQ_OBJECT
     public: 
 	DOMTreeView(TQWidget *parent, TDEHTMLPart *part, const char * name = 0);
 	~DOMTreeView();

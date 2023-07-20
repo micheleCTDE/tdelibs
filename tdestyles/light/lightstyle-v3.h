@@ -39,7 +39,7 @@
 
 class Q_EXPORT_STYLE_LIGHT_V3 LightStyleV3 : public TDEStyle
 {
-    Q_OBJECT
+    TQ_OBJECT
     TQStyle *basestyle;
 
 public:

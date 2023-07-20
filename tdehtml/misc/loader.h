@@ -255,7 +255,7 @@ namespace tdehtml
      */
     class CachedImage : public TQObject, public CachedObject
     {
-	Q_OBJECT
+	TQ_OBJECT
     public:
 	CachedImage(DocLoader* dl, const DOM::DOMString &url, TDEIO::CacheControl cachePolicy, const char* accept);
 	virtual ~CachedImage();
@@ -407,7 +407,7 @@ namespace tdehtml
      */
     class Loader : public TQObject
     {
-	Q_OBJECT
+	TQ_OBJECT
 
     public:
 	Loader();

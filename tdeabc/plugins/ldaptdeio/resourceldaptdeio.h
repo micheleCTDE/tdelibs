@@ -32,7 +32,7 @@ namespace TDEABC {
 
 class KABC_EXPORT ResourceLDAPTDEIO : public Resource
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     enum CachePolicy{ Cache_No, Cache_NoConnection, Cache_Always };

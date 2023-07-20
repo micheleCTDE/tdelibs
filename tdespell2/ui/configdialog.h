@@ -28,7 +28,7 @@ namespace KSpell2
     class Broker;
     class ConfigDialog : public KDialogBase
     {
-        Q_OBJECT
+        TQ_OBJECT
     public:
         ConfigDialog( Broker *broker,
                       TQWidget *parent );

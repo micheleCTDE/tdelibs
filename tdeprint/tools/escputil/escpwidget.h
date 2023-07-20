@@ -29,7 +29,7 @@ class TQCheckBox;
 
 class EscpWidget : public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	EscpWidget(TQWidget *parent = 0, const char *name = 0);

@@ -11,7 +11,7 @@
 
 class AsteroidStyle : public TDEStyle
 {
-	Q_OBJECT
+	TQ_OBJECT
 	
 public:
 	AsteroidStyle();

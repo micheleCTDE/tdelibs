@@ -34,7 +34,7 @@ namespace TDEIO {
  */
 class PasteDialog : public KDialogBase
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     PasteDialog( const TQString &caption, const TQString &label,
                  const TQString &value, const TQStringList& items,

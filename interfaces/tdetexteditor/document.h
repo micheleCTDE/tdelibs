@@ -32,7 +32,7 @@ class KTEXTEDITOR_EXPORT Document : public KTextEditor::Editor
 {
   friend class PrivateDocument;
 
-  Q_OBJECT
+  TQ_OBJECT
   
 
   public:

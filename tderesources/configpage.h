@@ -51,7 +51,7 @@ class ConfigViewItem;
 
 class TDERESOURCES_EXPORT ConfigPage : public TQWidget, public ManagerObserver<Resource>
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     ConfigPage( TQWidget *parent = 0, const char *name = 0 );

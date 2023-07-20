@@ -41,7 +41,7 @@ namespace KParts {
      */
     class TDEPARTS_EXPORT BrowserRun : public KRun
     {
-        Q_OBJECT
+        TQ_OBJECT
     public:
         /**
          * @param url the URL we're probing

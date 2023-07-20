@@ -33,7 +33,7 @@
 class TDEGlobalAccelPrivate : public TQWidget, public TDEAccelBase
 {
 	friend class TDEGlobalAccel;
-	Q_OBJECT
+	TQ_OBJECT
  public:
 	TDEGlobalAccelPrivate();
 	virtual ~TDEGlobalAccelPrivate();

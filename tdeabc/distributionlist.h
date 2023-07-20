@@ -188,7 +188,7 @@ class KABC_EXPORT DistributionListManager
 
 class KABC_EXPORT DistributionListWatcher : public TQObject
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     /**

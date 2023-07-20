@@ -45,7 +45,7 @@ class TQTextEdit;
  **/
 class TDEUI_EXPORT KWhatsThisManager : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
     public:
         static void init ();
         bool eventFilter (TQObject *o, TQEvent *e);

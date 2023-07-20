@@ -34,7 +34,7 @@ class TDEAccelActions;
  */
 class TDECORE_EXPORT TDEShortcutMenu : public TQPopupMenu
 {
-	Q_OBJECT
+	TQ_OBJECT
  public:
 	TDEShortcutMenu( TQWidget* pParent, TDEAccelActions* pActions, KKeySequence seq );
 

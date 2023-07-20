@@ -28,7 +28,7 @@ class TDEPopupMenu;
 
 class TDEIO_EXPORT KFileBookmarkHandler : public TQObject, public KBookmarkOwner
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     KFileBookmarkHandler( KFileDialog *dialog );

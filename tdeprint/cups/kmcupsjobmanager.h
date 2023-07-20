@@ -28,7 +28,7 @@ class KMPrinter;
 
 class KMCupsJobManager : public KMJobManager
 {
-	Q_OBJECT
+	TQ_OBJECT
 
 public:
 	KMCupsJobManager(TQObject *parent, const char *name, const TQStringList &/*args*/);

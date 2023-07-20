@@ -95,7 +95,7 @@ namespace TDEIO {
  */
 class TDEIO_EXPORT KDirOperator : public TQWidget
 {
-    Q_OBJECT
+    TQ_OBJECT
 
  public:
     /**

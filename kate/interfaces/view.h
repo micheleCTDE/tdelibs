@@ -43,7 +43,7 @@ class KATEPARTINTERFACES_EXPORT View : public KTextEditor::View, public KTextEdi
               public KTextEditor::PopupMenuInterface, public KTextEditor::ViewCursorInterface,
               public KTextEditor::CodeCompletionInterface, public KTextEditor::DynWordWrapInterface
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
     /**

@@ -9,7 +9,7 @@ namespace TDEIO {
 }
 
 class SpeedTest : public TQObject {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     SpeedTest(const KURL & url);

@@ -51,7 +51,7 @@ class TQLayoutItem;
  */
 class TDEUI_EXPORT KDialog : public TQDialog
 {
-  Q_OBJECT
+  TQ_OBJECT
 
   public:
 
@@ -188,7 +188,7 @@ class TDEUI_EXPORT KDialog : public TQDialog
 class KDialogQueuePrivate;
 class TDEUI_EXPORT KDialogQueue : public TQObject
 {
-      Q_OBJECT
+      TQ_OBJECT
 
 public:
 
@@ -217,7 +217,7 @@ protected:
   */
 class TDEUI_EXPORT KSMModalDialogHeader : public TQWidget
 {
-      Q_OBJECT
+      TQ_OBJECT
 
 public:
       KSMModalDialogHeader( TQWidget* parent );
@@ -240,7 +240,7 @@ class TQFrame;
 class TQGridLayout;
 class TDEUI_EXPORT KSMModalDialog : public TQWidget
 {
-      Q_OBJECT
+      TQ_OBJECT
 
 public:
       KSMModalDialog( TQWidget* parent );

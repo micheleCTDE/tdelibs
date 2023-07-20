@@ -48,7 +48,7 @@ namespace TDEIO {
 
 class HTTPProtocol : public TQObject, public TDEIO::TCPSlaveBase
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   HTTPProtocol( const TQCString &protocol, const TQCString &pool,
                 const TQCString &app );

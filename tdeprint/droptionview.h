@@ -37,7 +37,7 @@ class DriverItem;
 
 class OptionBaseView : public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	OptionBaseView(TQWidget *parent = 0, const char *name = 0);
 	virtual void setOption(DrBase*);
@@ -52,7 +52,7 @@ protected:
 
 class OptionNumericView : public OptionBaseView
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	OptionNumericView(TQWidget *parent = 0, const char *name = 0);
 	void setOption(DrBase *opt);
@@ -82,7 +82,7 @@ private:
 
 class OptionListView : public OptionBaseView
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	OptionListView(TQWidget *parent = 0, const char *name = 0);
 	void setOption(DrBase *opt);
@@ -98,7 +98,7 @@ private:
 
 class OptionBooleanView : public OptionBaseView
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	OptionBooleanView(TQWidget *parent = 0, const char *name = 0);
 	void setOption(DrBase *opt);
@@ -114,7 +114,7 @@ private:
 
 class DrOptionView : public TQGroupBox
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	DrOptionView(TQWidget *parent = 0, const char *name = 0);
 	void setAllowFixed(bool on) 	{ m_allowfixed = on; }

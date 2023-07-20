@@ -30,7 +30,7 @@ class TQListViewItem;
 
 class KFileList : public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KFileList(TQWidget *parent = 0, const char *name = 0);
 	virtual ~KFileList();

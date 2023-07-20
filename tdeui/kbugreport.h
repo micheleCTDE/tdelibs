@@ -42,7 +42,7 @@ class KBugReportPrivate;
  */
 class TDEUI_EXPORT KBugReport : public KDialogBase
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   /**
    * Creates a bug-report dialog.

@@ -30,7 +30,7 @@ class TQLabel;
 
 class TDEPRINT_EXPORT PluginComboBox : public TQWidget, public KPReloadObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	PluginComboBox(TQWidget *parent = 0, const char *name = 0);
 

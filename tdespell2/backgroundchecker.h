@@ -48,7 +48,7 @@ namespace KSpell2
      */
     class KDE_EXPORT BackgroundChecker : public TQObject
     {
-        Q_OBJECT
+        TQ_OBJECT
     public:
         BackgroundChecker( const Broker::Ptr& broker, TQObject *parent =0,
                            const char *name =0 );

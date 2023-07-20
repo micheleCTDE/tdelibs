@@ -38,7 +38,7 @@ namespace TDEWallet {
 
 class KPasswdServer : public KDEDModule
 {
-  Q_OBJECT
+  TQ_OBJECT
   K_DCOP
 public:
   KPasswdServer(const TQCString &);

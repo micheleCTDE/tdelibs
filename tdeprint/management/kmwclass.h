@@ -26,7 +26,7 @@ class TDEListBox;
 
 class KMWClass : public KMWizardPage
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KMWClass(TQWidget *parent = 0, const char *name = 0);
 	~KMWClass();

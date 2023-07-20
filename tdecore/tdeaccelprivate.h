@@ -11,7 +11,7 @@ class TDEAccelAction;
  */
 class TDECORE_EXPORT TDEAccelPrivate : public TQObject, public TDEAccelBase
 {
-	Q_OBJECT
+	TQ_OBJECT
  public:
 	TDEAccel* m_pAccel;
 	TQWidget* m_pWatch;

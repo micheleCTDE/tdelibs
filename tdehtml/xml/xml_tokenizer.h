@@ -118,7 +118,7 @@ private:
 
 class Tokenizer : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 public:
     virtual void begin() = 0;
     // script output must be prepended, while new data

@@ -39,7 +39,7 @@ class Part;
  */
 class TDEPARTS_EXPORT Factory : public KLibFactory
 {
-  Q_OBJECT
+  TQ_OBJECT
 public:
   Factory( TQObject *parent = 0, const char *name = 0 );
   virtual ~Factory();

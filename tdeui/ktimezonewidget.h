@@ -59,7 +59,7 @@ class KTimezoneWidgetPrivate;
 class TDEUI_EXPORT KTimezoneWidget :
     public TDEListView
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     /**

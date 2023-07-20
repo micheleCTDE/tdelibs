@@ -92,7 +92,7 @@ class SlaveInterfacePrivate;
  */
 class TDEIO_EXPORT SlaveInterface : public TQObject
 {
-    Q_OBJECT
+    TQ_OBJECT
 
 public:
     SlaveInterface( Connection *connection );

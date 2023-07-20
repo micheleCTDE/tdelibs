@@ -58,7 +58,7 @@ class KBlankEffectPrivate;
 */
 class KDE_EXPORT KScreenSaver : public TQWidget
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
     /**
      * @param id The winId() of the widget to draw the screensaver into.
@@ -93,7 +93,7 @@ private:
 */
 class KBlankEffect : public TQObject
 {
-	Q_OBJECT
+	TQ_OBJECT
 public:
 	KBlankEffect( TQObject *parent=0 );
 	~KBlankEffect();

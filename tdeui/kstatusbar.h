@@ -34,7 +34,7 @@ class KStatusBar;
  */
 class TDEUI_EXPORT KStatusBarLabel : public TQLabel
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
 
@@ -86,7 +86,7 @@ signals:
  */
 class TDEUI_EXPORT KStatusBar : public TQStatusBar
 {
-  Q_OBJECT
+  TQ_OBJECT
 
 public:
   /**

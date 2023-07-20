@@ -38,7 +38,7 @@ class KColorComboInternal;
  */
 class TDEUI_EXPORT KColorCombo : public TQComboBox
 {
-    Q_OBJECT
+    TQ_OBJECT
     TQ_PROPERTY( TQColor color READ color WRITE setColor )
 
 public:
