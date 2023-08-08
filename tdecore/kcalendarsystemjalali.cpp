@@ -304,7 +304,7 @@ TQDate KCalendarSystemJalali::addMonths( const TQDate & date, int nmonths ) cons
 
 TQDate KCalendarSystemJalali::addDays( const TQDate & date, int ndays ) const
 {
-  return TQT_TQDATE_OBJECT(date.addDays( ndays ));
+  return date.addDays( ndays );
 }
 
 int KCalendarSystemJalali::monthsInYear( const TQDate & date ) const

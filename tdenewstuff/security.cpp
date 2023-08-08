@@ -226,7 +226,7 @@ void Security::slotCheckValidity()
   if (file.open(IO_ReadOnly))
   {
      context.reset();
-     context.update(TQT_TQIODEVICE_OBJECT(file));
+     context.update(file);
      md5sum = context.hexDigest();
      file.close();
   }
@@ -298,7 +298,7 @@ void Security::slotSignFile()
   if (file.open(IO_ReadOnly))
   {
     context.reset();
-    context.update(TQT_TQIODEVICE_OBJECT(file));
+    context.update(file);
     md5sum = context.hexDigest();
     file.close();
   }

@@ -1969,8 +1969,8 @@ TQString TDELocale::formatDateTime(const TQDateTime &pDateTime,
 				bool includeSeconds) const
 {
   return translate("concatenation of dates and time", "%1 %2")
-    .arg( formatDate( TQT_TQDATE_OBJECT(pDateTime.date()), shortFormat ) )
-    .arg( formatTime( TQT_TQTIME_OBJECT(pDateTime.time()), includeSeconds ) );
+    .arg( formatDate( pDateTime.date(), shortFormat ) )
+    .arg( formatTime( pDateTime.time(), includeSeconds ) );
 }
 
 TQString i18n(const char* text)

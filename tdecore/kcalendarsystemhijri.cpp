@@ -539,7 +539,7 @@ int KCalendarSystemHijri::weekDayOfPray() const
 
 TQDate KCalendarSystemHijri::addDays( const TQDate & date, int ndays ) const
 {
-  return TQT_TQDATE_OBJECT(date.addDays( ndays ));
+  return date.addDays( ndays );
 }
 
 TQDate KCalendarSystemHijri::addMonths( const TQDate & date, int nmonths ) const

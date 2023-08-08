@@ -286,7 +286,7 @@ KSSLCNode *node;
 			if ( !node->permanent ) {
 				node->expires = TQDateTime::currentDateTime();
 				// FIXME: make this configurable
-					node->expires = TQT_TQDATETIME_OBJECT(node->expires.addSecs(5));
+					node->expires = node->expires.addSecs(5);
 			} else {
 					node->expires = node->cert->getQDTNotAfter(); // set to certs expiry date
 			}
@@ -309,7 +309,7 @@ KSSLCNode *node;
 
 	if (!permanent) {
 		n->expires = TQDateTime::currentDateTime();
-		n->expires = TQT_TQDATETIME_OBJECT(n->expires.addSecs(5));
+		n->expires = n->expires.addSecs(5);
 	} else {
 		if ( !n->expires.isValid() )
 			n->expires = n->cert->getQDTNotAfter(); // set to certs expiry date

@@ -507,7 +507,7 @@ const KTimezone *KTimezones::local()
         // Compute the MD5 sum of /etc/localtime.
         KMD5 context("");
         context.reset();
-        context.update(TQT_TQIODEVICE_OBJECT(f));
+        context.update(f);
         TQIODevice::Offset referenceSize = f.size();
         TQString referenceMd5Sum = context.hexDigest();
         f.close();
@@ -526,7 +526,7 @@ const KTimezone *KTimezones::local()
                     {
                         // Only do the heavy lifting for file sizes which match.
                         context.reset();
-                        context.update(TQT_TQIODEVICE_OBJECT(f));
+                        context.update(f);
                         candidateMd5Sum = context.hexDigest();
                     }
                     f.close();
