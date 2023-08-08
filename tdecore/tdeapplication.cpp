@@ -1389,7 +1389,7 @@ void TDEApplication::propagateSessionManager()
     bool check = smEnv.isEmpty();
     if ( !check && smModificationTime ) {
          TQFileInfo info( fName );
-         TQTime current = TQT_TQTIME_OBJECT(info.lastModified().time());
+         TQTime current = info.lastModified().time();
          check = current > *smModificationTime;
     }
     if ( check ) {
@@ -1398,7 +1398,7 @@ void TDEApplication::propagateSessionManager()
         if ( !f.open( IO_ReadOnly ) )
             return;
         TQFileInfo info ( f );
-        smModificationTime = new TQTime( TQT_TQTIME_OBJECT(info.lastModified().time()) );
+        smModificationTime = new TQTime( info.lastModified().time() );
         TQTextStream t(&f);
         t.setEncoding( TQTextStream::Latin1 );
         TQString s = t.readLine();

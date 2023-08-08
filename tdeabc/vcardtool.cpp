@@ -139,7 +139,7 @@ TQString VCardTool::createVCards( Addressee::List list, VCard::Version version )
     card.addLine( createAgent( version, (*addrIt).agent() ) );
 
     // BDAY
-    card.addLine( VCardLine( "BDAY", createDateTime( TQT_TQDATETIME_OBJECT((*addrIt).birthday()) ) ) );
+    card.addLine( VCardLine( "BDAY", createDateTime( (*addrIt).birthday()) ) ) );
 
     // CATEGORIES
     if ( version == VCard::v3_0 ) {
@@ -262,7 +262,7 @@ TQString VCardTool::createVCards( Addressee::List list, VCard::Version version )
       card.addLine( VCardLine( "PRODID", TQString((*addrIt).productId()) ) );
 
     // REV
-    card.addLine( VCardLine( "REV", createDateTime( TQT_TQDATETIME_OBJECT((*addrIt).revision()) ) ) );
+    card.addLine( VCardLine( "REV", createDateTime( (*addrIt).revision()) ) ) );
 
     // ROLE
     VCardLine roleLine( "ROLE", TQString((*addrIt).role()) );

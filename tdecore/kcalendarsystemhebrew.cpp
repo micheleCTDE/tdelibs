@@ -306,7 +306,7 @@ int KCalendarSystemHebrew::weeksInYear(int year) const
   int nWeekNumber = weekNumber(temp);
   if(nWeekNumber == 1)  // last week belongs to next year
   {
-    temp = TQT_TQDATE_OBJECT(temp.addDays(-7));
+    temp = temp.addDays(-7);
     nWeekNumber = weekNumber(temp);
   }
 
@@ -574,7 +574,7 @@ int KCalendarSystemHebrew::weekDayOfPray() const
 // Ok
 TQDate KCalendarSystemHebrew::addDays( const TQDate & date, int ndays ) const
 {
-  return TQT_TQDATE_OBJECT(date.addDays( ndays ));
+  return date.addDays( ndays );
 }
 
 // Ok

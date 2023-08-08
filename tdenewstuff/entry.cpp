@@ -332,7 +332,7 @@ void Entry::parseDomElement( const TQDomElement &element )
     if ( e.tagName() == "version" ) setVersion( e.text().stripWhiteSpace() );
 //     if ( e.tagName() == "release" ) setRelease( e.text().toInt() );
     if ( e.tagName() == "created" ) {
-      TQDate date = TQT_TQDATE_OBJECT(TQDate::fromString( e.text().stripWhiteSpace(), Qt::ISODate ));
+      TQDate date = TQDate::fromString( e.text().stripWhiteSpace(), Qt::ISODate );
       setReleaseDate( date );
     }
     if ( e.tagName() == "smallpreviewpic1" ) {

@@ -220,8 +220,8 @@ void KPSchedulePage::setOptions(const TQMap<TQString,TQString>& opts)
 		else if (t == "third-shift") item = 7;
 		else
 		{
-			TQTime	qt = TQT_TQTIME_OBJECT(TQTime::fromString(t));
-			m_tedit->setTime(TQT_TQTIME_OBJECT(qt.addSecs(-3600 * m_gmtdiff)));
+			TQTime	qt = TQTime::fromString(t);
+			m_tedit->setTime(qt.addSecs(-3600 * m_gmtdiff));
 			item = 8;
 		}
 

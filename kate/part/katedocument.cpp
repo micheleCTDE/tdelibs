@@ -4964,7 +4964,7 @@ bool KateDocument::createDigest( TQCString &result )
     if ( f.open( IO_ReadOnly) )
     {
       KMD5 md5;
-      ret = md5.update( TQT_TQIODEVICE_OBJECT(f) );
+      ret = md5.update( f );
       md5.hexDigest( result );
       f.close();
       ret = true;

@@ -58,7 +58,7 @@ int KCalendarSystemGregorian::weeksInYear(int year) const
   // If the last day of the year is in the first week, we have to check the
   // week before
   if ( temp.weekNumber() == 1 )
-    temp = TQT_TQDATE_OBJECT(temp.addDays(-7));
+    temp = temp.addDays(-7);
 
   return temp.weekNumber();
 }
@@ -221,17 +221,17 @@ bool KCalendarSystemGregorian::setYMD(TQDate & date, int y, int m, int d) const
 
 TQDate KCalendarSystemGregorian::addYears(const TQDate & date, int nyears) const
 {
-  return TQT_TQDATE_OBJECT(date.addYears(nyears));
+  return date.addYears(nyears);
 }
 
 TQDate KCalendarSystemGregorian::addMonths(const TQDate & date, int nmonths) const
 {
-  return TQT_TQDATE_OBJECT(date.addMonths(nmonths));
+  return date.addMonths(nmonths);
 }
 
 TQDate KCalendarSystemGregorian::addDays(const TQDate & date, int ndays) const
 {
-  return TQT_TQDATE_OBJECT(date.addDays(ndays));
+  return date.addDays(ndays);
 }
 
 TQString KCalendarSystemGregorian::weekDayName(int col, bool shortName) const

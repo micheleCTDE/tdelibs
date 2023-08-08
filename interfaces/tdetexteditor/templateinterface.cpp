@@ -75,8 +75,8 @@ bool TemplateInterface::expandMacros( TQMap<TQString, TQString> &map, TQWidget *
   TDEABC::StdAddressBook *addrBook = 0;
   TDEABC::Addressee userAddress;
   TQDateTime datetime = TQDateTime::currentDateTime();
-  TQDate date = TQT_TQDATE_OBJECT(datetime.date());
-  TQTime time = TQT_TQTIME_OBJECT(datetime.time());
+  TQDate date = datetime.date();
+  TQTime time = datetime.time();
 
   TQMap<TQString,TQString>::Iterator it;
   for ( it = map.begin(); it != map.end(); ++it )
