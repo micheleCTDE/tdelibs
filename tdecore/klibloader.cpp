@@ -222,7 +222,7 @@ void KLibrary::slotObjectCreated( TQObject *obj )
 
 void KLibrary::slotObjectDestroyed()
 {
-  m_objs.removeRef( TQT_TQOBJECT_CONST(sender()) );
+  m_objs.removeRef( sender() );
 
   if ( m_objs.count() == 0 )
   {

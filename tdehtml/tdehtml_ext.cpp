@@ -263,7 +263,7 @@ void TDEHTMLPartBrowserExtension::copy()
 void TDEHTMLPartBrowserExtension::searchProvider()
 {
     // action name is of form "previewProvider[<searchproviderprefix>:]"
-    const TQString searchProviderPrefix = TQString( TQT_TQOBJECT_CONST(sender())->name() ).mid( 14 );
+    const TQString searchProviderPrefix = TQString( sender()->name() ).mid( 14 );
 
     KURIFilterData data;
     TQStringList list;

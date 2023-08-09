@@ -322,12 +322,12 @@ void TDERadioAction::slotActivated()
 {
   if ( isChecked() )
   {
-    const TQObject *senderObj = TQT_TQOBJECT_CONST(sender());
+    const TQObject *senderObj = sender();
 
     if ( !senderObj || !::tqqt_cast<const TDEToolBarButton *>( senderObj ) )
       return;
 
-    const_cast<TDEToolBarButton *>( static_cast<const TDEToolBarButton *>( TQT_TQWIDGET_CONST(senderObj) ) )->on( true );
+    const_cast<TDEToolBarButton *>( static_cast<const TDEToolBarButton *>( senderObj ) )->on( true );
 
     return;
   }

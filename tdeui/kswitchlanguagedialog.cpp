@@ -142,7 +142,7 @@ void KSwitchLanguageDialog::slotAddLanguageButton()
 
 void KSwitchLanguageDialog::removeButtonClicked()
 {
-    TQObject const *signalSender = TQT_TQOBJECT_CONST(sender());
+    TQObject const *signalSender = sender();
     
     if (signalSender == NULL)
     {

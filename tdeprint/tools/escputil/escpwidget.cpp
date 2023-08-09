@@ -243,7 +243,7 @@ void EscpWidget::slotReceivedStderr(TDEProcess*, char *buf, int len)
 
 void EscpWidget::slotButtonClicked()
 {
-	TQString	arg = TQT_TQOBJECT_CONST(sender())->name();
+	TQString	arg = sender()->name();
 	startCommand(arg);
 }
 

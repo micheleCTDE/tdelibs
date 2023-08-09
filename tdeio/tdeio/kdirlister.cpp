@@ -935,7 +935,7 @@ void KDirListerCache::slotFileDirty( const KURL& _url )
 // delayed updating of files, FAM is flooding us with events
 void KDirListerCache::slotFileDirtyDelayed()
 {
-  TQString file = TQString::fromUtf8( TQT_TQOBJECT_CONST(sender())->name() );
+  TQString file = TQString::fromUtf8( sender()->name() );
 
   kdDebug(7004) << k_funcinfo << file << endl;
 
