@@ -345,7 +345,7 @@ TQRect TDECompletionBox::calculateGeometry() const
     if ( d->m_parent && (combo = d->m_parent->parent() ) &&
         combo->inherits("TQComboBox") )
     {
-        const TQComboBox* cb = static_cast<const TQComboBox*>(TQT_TQWIDGET_CONST(combo));
+        const TQComboBox* cb = static_cast<const TQComboBox*>(combo);
 
         //Expand to the combo width
         w = TQMAX( w, cb->width() );

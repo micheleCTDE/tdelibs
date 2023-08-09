@@ -5033,7 +5033,7 @@ void TDEHTMLPart::slotParentCompleted()
 
 void TDEHTMLPart::slotChildStarted( TDEIO::Job *job )
 {
-  tdehtml::ChildFrame *child = frame( TQT_TQOBJECT_CONST(sender()) );
+  tdehtml::ChildFrame *child = frame( sender() );
 
   assert( child );
 
@@ -5060,7 +5060,7 @@ void TDEHTMLPart::slotChildCompleted()
 
 void TDEHTMLPart::slotChildCompleted( bool pendingAction )
 {
-  tdehtml::ChildFrame *child = frame( TQT_TQOBJECT_CONST(sender()) );
+  tdehtml::ChildFrame *child = frame( sender() );
 
   if ( child ) {
     kdDebug(6050) << this << " slotChildCompleted child=" << child << " m_frame=" << child->m_frame << endl;
@@ -5093,7 +5093,7 @@ void TDEHTMLPart::slotChildDocCreated()
 
 void TDEHTMLPart::slotChildURLRequest( const KURL &url, const KParts::URLArgs &args )
 {
-  tdehtml::ChildFrame *child = frame( TQT_TQOBJECT_CONST(sender())->parent() );
+  tdehtml::ChildFrame *child = frame( sender()->parent() );
   TDEHTMLPart *callingHtmlPart = const_cast<TDEHTMLPart *>(dynamic_cast<const TDEHTMLPart *>(sender()->parent()));
 
   // TODO: handle child target correctly! currently the script are always executed fur the parent
