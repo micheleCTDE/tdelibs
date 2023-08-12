@@ -737,7 +737,7 @@ void KFileIconView::listingCompleted()
 // need to remove our tooltip, eventually
 bool KFileIconView::eventFilter( TQObject *o, TQEvent *e )
 {
-    if ( TQT_BASE_OBJECT(o) == TQT_BASE_OBJECT(viewport()) || TQT_BASE_OBJECT(o) == TQT_BASE_OBJECT(this) ) {
+    if ( o == viewport() || o == this ) {
         int type = e->type();
         if ( type == TQEvent::Leave ||
              type == TQEvent::FocusOut )

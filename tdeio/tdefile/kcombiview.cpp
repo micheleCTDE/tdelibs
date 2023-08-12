@@ -358,9 +358,9 @@ bool KCombiView::eventFilter( TQObject *o, TQEvent *e )
     // only the focused view may have a selection
     if ( type == TQEvent::FocusIn )
     {
-        if ( TQT_BASE_OBJECT(o) == TQT_BASE_OBJECT(left) )
+        if ( o == left )
             right->clearSelection();
-        else if ( TQT_BASE_OBJECT(o) == TQT_BASE_OBJECT(right->widget()) )
+        else if ( o == right->widget() )
             left->clearSelection();
     }
     

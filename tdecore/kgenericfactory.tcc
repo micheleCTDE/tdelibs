@@ -150,7 +150,7 @@ namespace KDEPrivate
                                        const TQStringList &args, Type2Type<TQWidget> )
         {
 
-            WidgetParentType *p = dynamic_cast<WidgetParentType *>( static_cast<TQT_BASE_OBJECT_NAME*>(parent) );
+            WidgetParentType *p = dynamic_cast<WidgetParentType *>( parent );
             if ( parent && !p ) 
                 return 0;
             return new Product( p, name, args );
@@ -160,7 +160,7 @@ namespace KDEPrivate
                                        TQObject *parent, const char *name,
                                        const TQStringList &args, Type2Type<TQObject> )
         { 
-            ParentType *p = dynamic_cast<ParentType *>( static_cast<TQT_BASE_OBJECT_NAME*>(parent) );
+            ParentType *p = dynamic_cast<ParentType *>( parent );
             if ( parent && !p )
                 return 0;
             return new Product( p, name, args ); 
@@ -179,9 +179,9 @@ namespace KDEPrivate
                                         const char *className, 
                                         const TQStringList &args )
         {
-            return static_cast<TQObject*>(static_cast<QObject*>(ConcreteFactory<Product, ParentType>::create( parentWidget, widgetName,
-                                                                 parent, name, className, 
-                                                                 args )));
+            return static_cast<TQObject*>(ConcreteFactory<Product, ParentType>::create( parentWidget, widgetName,
+                parent, name, className,
+                args ));
         }
  
     };

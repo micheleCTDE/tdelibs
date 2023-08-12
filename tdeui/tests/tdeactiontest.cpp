@@ -10,7 +10,7 @@ int main( int argc, char **argv )
 {
     TDEApplication app( argc, argv, "tdeactiontest" );
 
-    TDEActionCollection coll( static_cast<TQObject *>( 0 ) );
+    TDEActionCollection coll(  0  );
 
     TQGuardedPtr<TDEAction> action1 = new TDERadioAction("test",0, &coll);
     TQGuardedPtr<TDEAction> action2 = new TDERadioAction("test",0, &coll);

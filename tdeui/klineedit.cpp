@@ -1006,7 +1006,7 @@ void KLineEdit::dropEvent(TQDropEvent *e)
 
 bool KLineEdit::eventFilter( TQObject* o, TQEvent* ev )
 {
-    if( TQT_BASE_OBJECT(o) == TQT_BASE_OBJECT(this) )
+    if( o == this )
     {
         KCursor::autoHideEventFilter( TQT_TQOBJECT(this), ev );
         if ( ev->type() == TQEvent::AccelOverride )

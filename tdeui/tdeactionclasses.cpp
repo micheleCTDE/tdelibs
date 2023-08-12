@@ -2103,7 +2103,7 @@ void TDEToggleFullScreenAction::setChecked( bool c )
 
 bool TDEToggleFullScreenAction::eventFilter( TQObject* o, TQEvent* e )
 {
-    if( TQT_BASE_OBJECT(o) == TQT_BASE_OBJECT(window) )
+    if( o == window )
         if( e->type() == TQEvent::WindowStateChange )
             {
             if( window->isFullScreen() != isChecked())

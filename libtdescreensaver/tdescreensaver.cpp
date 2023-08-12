@@ -90,7 +90,7 @@ void KScreenSaver::embed( TQWidget *w )
 bool KScreenSaver::eventFilter( TQObject *o, TQEvent *e )
 {
     // make sure events get to the original window owner
-    if ( d->owner && TQT_BASE_OBJECT(o) == TQT_BASE_OBJECT(this) ) {
+    if ( d->owner && o == this ) {
 	TQApplication::sendEvent( d->owner, e );
 	return false;
     }

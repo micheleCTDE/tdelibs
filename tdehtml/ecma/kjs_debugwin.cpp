@@ -678,7 +678,7 @@ bool KJSDebugWin::eventFilter(TQObject *o, TQEvent *e)
   case TQEvent::Quit:
     while (o->parent())
       o = TQT_TQOBJECT(o->parent());
-    if (TQT_BASE_OBJECT(o) == TQT_BASE_OBJECT(this))
+    if (o == this)
       return TQWidget::eventFilter(o,e);
     else
       return true;

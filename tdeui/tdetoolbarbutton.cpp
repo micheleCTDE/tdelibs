@@ -410,7 +410,7 @@ void TDEToolBarButton::enterEvent(TQEvent *)
 
 bool TDEToolBarButton::eventFilter(TQObject *o, TQEvent *ev)
 {
-  if (TQT_BASE_OBJECT(o) == TQT_BASE_OBJECT(this))
+  if (o == this)
   {
 
     // Popup the menu when the left mousebutton is pressed and the mouse
