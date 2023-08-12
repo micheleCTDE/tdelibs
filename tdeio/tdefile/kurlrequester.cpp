@@ -386,7 +386,7 @@ void KURLRequester::slotUpdateURL()
 
 bool KURLRequester::eventFilter( TQObject *obj, TQEvent *ev )
 {
-    if ( ( TQT_BASE_OBJECT(d->edit) == TQT_BASE_OBJECT(obj) ) || ( TQT_BASE_OBJECT(d->combo) == TQT_BASE_OBJECT(obj) ) )
+    if ( ( d->edit == obj ) || ( d->combo == obj ) )
     {
         if (( ev->type() == TQEvent::FocusIn ) || ( ev->type() == TQEvent::FocusOut ))
             // Forward focusin/focusout events to the urlrequester; needed by file form element in tdehtml

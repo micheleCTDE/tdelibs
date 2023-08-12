@@ -536,7 +536,7 @@ bool KJanusWidget::setSwallowedWidget( TQWidget *widget )
   }
   else
   {
-    if( TQT_BASE_OBJECT(widget->parent()) != TQT_BASE_OBJECT(mSwallowPage) )
+    if( widget->parent() != mSwallowPage )
     {
       widget->reparent( mSwallowPage, 0, TQPoint(0,0) );
     }

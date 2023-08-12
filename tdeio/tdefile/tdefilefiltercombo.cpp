@@ -179,7 +179,7 @@ void KFileFilterCombo::slotFilterChanged()
 
 bool KFileFilterCombo::eventFilter( TQObject *o, TQEvent *e )
 {
-    if ( TQT_BASE_OBJECT(o) == TQT_BASE_OBJECT(lineEdit()) && e->type() == TQEvent::FocusOut ) {
+    if ( o == lineEdit() && e->type() == TQEvent::FocusOut ) {
         if ( currentText() != d->lastFilter )
             emit filterChanged();
     }

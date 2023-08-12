@@ -425,7 +425,7 @@ static TQString fixTip(TQString tip)
 
   bool KTipDialog::eventFilter(TQObject *o, TQEvent *e)
   {
-    if (TQT_BASE_OBJECT(o) == TQT_BASE_OBJECT(mTipText) && e->type()== TQEvent::KeyPress &&
+    if (o == mTipText && e->type()== TQEvent::KeyPress &&
 		(((TQKeyEvent *)e)->key() == Key_Return ||
 		((TQKeyEvent *)e)->key() == Key_Space ))
 		accept();
