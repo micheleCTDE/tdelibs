@@ -42,11 +42,7 @@ public:
     void close(void);
     void flush(void);
 
-#ifdef USE_QT4
-    qint64 size(void) const;
-#else // USE_QT4
     Offset size(void) const;
-#endif // USE_QT4
     Offset  at(void) const;
     bool at(Offset pos);
     bool atEnd(void) const;

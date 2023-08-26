@@ -1092,8 +1092,6 @@ void KLineEdit::setCompletionBox( TDECompletionBox *box )
                  TQT_SLOT(setTextWorkaround( const TQString& )) );
         connect( d->completionBox, TQT_SIGNAL(userCancelled( const TQString& )),
                  TQT_SLOT(userCancelled( const TQString& )) );
-
-        // TODO: we need our own slot, and to call setModified(true) if Qt4 has that.
         connect( d->completionBox, TQT_SIGNAL( activated( const TQString& )),
                  TQT_SIGNAL(completionBoxActivated( const TQString& )) );
     }

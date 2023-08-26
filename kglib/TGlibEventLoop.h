@@ -25,11 +25,7 @@ Boston, MA 02110-1301, USA.
 #include <tqeventloop.h>
 
 
-#ifdef USE_QT3
-	#define GLIB_EVENT_LOOP TGlibEventLoop glibEventLoop;
-#else
-	#define GLIB_EVENT_LOOP
-#endif
+#define GLIB_EVENT_LOOP TGlibEventLoop glibEventLoop;
 
 
 class TGlibEventLoop : public TQEventLoop {

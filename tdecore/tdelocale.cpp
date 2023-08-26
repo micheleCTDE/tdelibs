@@ -2083,22 +2083,12 @@ void TDELocale::initFileNameEncoding(TDEConfig *)
   // which, on Unix platforms, use the locale's codec.
 }
 
-#ifdef USE_QT3
 TQCString TDELocale::encodeFileNameUTF8( const TQString & fileName )
-#endif // USE_QT3
-#ifdef USE_QT4
-QByteArray TDELocale::encodeFileNameUTF8( const QString & fileName )
-#endif // USE_QT4
 {
   return TQString(fileName).utf8();
 }
 
-#ifdef USE_QT3
 TQString TDELocale::decodeFileNameUTF8( const TQCString & localFileName )
-#endif // USE_QT3
-#ifdef USE_QT4
-QString TDELocale::decodeFileNameUTF8( const QByteArray & localFileName )
-#endif // USE_QT4
 {
   return TQString::fromUtf8(localFileName);
 }

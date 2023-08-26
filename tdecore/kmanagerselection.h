@@ -28,10 +28,6 @@ DEALINGS IN THE SOFTWARE.
 #include <tqobject.h>
 #include <tdelibs_export.h>
 
-#ifdef Q_MOC_RUN
-#define Q_WS_X11
-#endif // Q_MOC_RUN
-
 #ifdef Q_WS_X11 // FIXME(E)
 
 #include <X11/Xlib.h>

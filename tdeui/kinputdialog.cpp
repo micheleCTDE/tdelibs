@@ -17,10 +17,6 @@
   Boston, MA 02110-1301, USA.
 */
 
-#ifdef USE_QT4
-#undef Status
-#endif // USE_QT4
-
 #include <tqlayout.h>
 #include <tqlabel.h>
 #include <tqvalidator.h>

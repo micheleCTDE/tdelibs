@@ -64,7 +64,6 @@ struct CollectionCache: public NodeListImpl::Cache
     virtual void clear(DocumentImpl* doc)
     {
         Cache::clear(doc);
-        //qDeletaAll here in Qt4
         nameCache.clear();
     }
 };

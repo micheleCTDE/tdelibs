@@ -82,11 +82,7 @@ public:
     // Not implemented
 #ifdef qdoc
 #else
-#ifdef USE_QT4
-    virtual qint64 size() const;
-#else // USE_QT4
     virtual TQIODevice::Offset size() const;
-#endif // USE_QT4
 #endif
 
     virtual TQIODevice::Offset at() const;

@@ -78,11 +78,7 @@ void KQIODeviceGZip::flush(void)
     }
 }
 
-#ifdef USE_QT4
-qint64 KQIODeviceGZip::size(void) const
-#else // USE_QT4
 TQIODevice::Offset KQIODeviceGZip::size(void) const
-#endif // USE_QT4
 {
     return 0; // You cannot determine size!
 }
