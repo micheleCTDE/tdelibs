@@ -67,11 +67,7 @@ public:
     virtual void close() {}
     virtual void flush() {}
 
-#ifdef USE_QT4
-    virtual qint64 size() const { return m_length; }
-#else // USE_QT4
     virtual Offset size() const { return m_length; }
-#endif // USE_QT4
 
     virtual TQT_TQIO_LONG tqreadBlock ( char * data, TQT_TQIO_ULONG maxlen )
     {

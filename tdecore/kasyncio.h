@@ -25,10 +25,6 @@
 #include <tqiodevice.h>
 #include "tdelibs_export.h"
 
-#ifdef Q_MOC_RUN
-#define USE_QT4
-#endif // Q_MOC_RUN
-
 class KAsyncIOPrivate;
 /**
  * Asynchronous I/O Support
@@ -39,12 +35,7 @@ class KAsyncIOPrivate;
  * @author Thiago Macieira <thiago.macieira@kdemail.net>
  * @short Asynchronous I/O support
  */
-class TDECORE_EXPORT KAsyncIO:
-#ifdef USE_QT4
-#else // USE_QT4
-public TQObject,
-#endif // USE_QT4
-public TQIODevice
+class TDECORE_EXPORT KAsyncIO: public TQObject, public TQIODevice
 {
   TQ_OBJECT
   

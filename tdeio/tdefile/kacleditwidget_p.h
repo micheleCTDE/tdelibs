@@ -24,10 +24,6 @@
 #include <config.h>
 #endif
 
-#ifdef Q_MOC_RUN
-#define USE_POSIX_ACL
-#endif // Q_MOC_RUN
-
 #ifdef USE_POSIX_ACL
 #include <tdelistview.h>
 #include <sys/acl.h>

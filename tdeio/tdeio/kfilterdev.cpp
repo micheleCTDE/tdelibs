@@ -169,11 +169,7 @@ void KFilterDev::flush()
     // Hmm, might not be enough...
 }
 
-#ifdef USE_QT4
-qint64 KFilterDev::size() const
-#else // USE_QT4
 TQIODevice::Offset KFilterDev::size() const
-#endif // USE_QT4
 {
     // Well, hmm, Houston, we have a problem.
     // We can't know the size of the uncompressed data

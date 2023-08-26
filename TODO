@@ -8,8 +8,7 @@ that we would like to make for the next binary incompatible release.
 - Change all FooPrivate *d; -> Private * const d; and place initialization
   in the constructor (for classes that would benefit from this).  To help catch silly
   mistakes since d should never change. Also consider changing to use KStaticDeleter to
-  help prevent mistakes where developers forget to delete the pointer. Maybe make use of
-  Qt4 helper macros? 
+  help prevent mistakes where developers forget to delete the pointer.
 
 - Move all utility functions away from TDEApplication. TBD: Make TDEApplication 
   a very thin wrapper around QApplication. Ideally, TDEApplication should go 
@@ -210,7 +209,7 @@ an alternative help->contents action)
   KPixmapIO can't dither, and it generally doesn't make much sense to have this class.
 
 - TDEListView: merge setDropHighlighter and setDropVisualizer, add a setDnDMode to choose between
-  "dnd to move items" (e.g. keditbookmarks) and "dnd onto items" (e.g. kmail). Unless Qt4 does it all :)
+  "dnd to move items" (e.g. keditbookmarks) and "dnd onto items" (e.g. kmail).
 
 - Move TDEIO::findDeviceMountPoint, findPathMoundPoint, probably_slow_mounted, and testFileSystemFlag to KMountPoint,
   to merge that code.
