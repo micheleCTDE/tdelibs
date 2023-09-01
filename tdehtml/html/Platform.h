@@ -194,8 +194,6 @@
 /* for Unicode, KDE uses Qt, everything else uses ICU */
 #if PLATFORM(KDE) || PLATFORM(QT)
 #define WTF_USE_QT3_UNICODE 1
-#elif PLATFORM(SYMBIAN)
-#define WTF_USE_SYMBIAN_UNICODE 1
 #else
 #define WTF_USE_ICU_UNICODE 1
 #endif
