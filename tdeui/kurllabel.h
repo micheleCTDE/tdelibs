@@ -163,7 +163,7 @@ public:
    */
 #ifdef qdoc
 #else
-  virtual void setFocusPolicy ( TQ_FocusPolicy policy );
+  virtual void setFocusPolicy ( TQWidget::FocusPolicy policy );
 #endif
 
   /**

@@ -44,7 +44,7 @@ void KActiveLabel::init()
    setVScrollBarMode(TQScrollView::AlwaysOff);
    setHScrollBarMode(TQScrollView::AlwaysOff);
    setFrameStyle(TQFrame::NoFrame);
-   setFocusPolicy( TQ_TabFocus );
+   setFocusPolicy( TQWidget::TabFocus );
    paletteChanged();
 
    connect(this, TQT_SIGNAL(linkClicked(const TQString &)),
