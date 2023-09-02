@@ -129,7 +129,7 @@ TDEToolBarButton::TDEToolBarButton( const TQString& _icon, int _id,
             this,         TQT_SLOT( modeChange() ));
   }
 
-  setFocusPolicy( TQ_NoFocus );
+  setFocusPolicy( TQWidget::NoFocus );
 
   // connect all of our slots and start trapping events
   connect(this, TQT_SIGNAL( clicked() ),
@@ -162,7 +162,7 @@ TDEToolBarButton::TDEToolBarButton( const TQPixmap& pixmap, int _id,
             this,         TQT_SLOT( modeChange() ));
   }
 
-  setFocusPolicy( TQ_NoFocus );
+  setFocusPolicy( TQWidget::NoFocus );
 
   // connect all of our slots and start trapping events
   connect(this, TQT_SIGNAL( clicked() ),
