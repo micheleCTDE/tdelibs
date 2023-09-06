@@ -34,7 +34,7 @@ endif( )
 if( EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../../dependencies/tqt3/src/xml/qxml.cpp )
   # hide "#define" to allow strings to be extracted using xgettext
   file( READ ${CMAKE_CURRENT_SOURCE_DIR}/../../dependencies/tqt3/src/xml/qxml.cpp _tqt_qxml )
-  string( REGEX REPLACE "\n(#define[^\n]*)(QT_TRANSLATE_NOOP)" "\n/*\\1*/\\2" _tqt_qxml ${_tqt_qxml} )
+  string( REGEX REPLACE "\n(#define[^\n]*)(TQT_TRANSLATE_NOOP)" "\n/*\\1*/\\2" _tqt_qxml ${_tqt_qxml} )
   file( WRITE ${CMAKE_CURRENT_SOURCE_DIR}/../../dependencies/tqt3/src/xml/qxml.cpp.tde_l10n "${_tqt_qxml}" )
 endif( )
 
@@ -127,7 +127,7 @@ tde_l10n_create_template(
   KEYWORDS
     tr tr:1,2
     translate translate:1,2
-    QT_TRANSLATE_NOOP QT_TRANSLATE_NOOP:1,2
+    TQT_TRANSLATE_NOOP TQT_TRANSLATE_NOOP:1,2
   X-POT "-"
 )
 

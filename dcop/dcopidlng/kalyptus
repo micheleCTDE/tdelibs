@@ -100,7 +100,7 @@ $allowed_k_dcop_accesors_re = join("|", @allowed_k_dcop_accesors);
     _STYLE_WINDOWS => '',
     QT_STATIC_CONST => 'static const',
     Q_EXPORT => '',
-    Q_REFCOUNT => '',
+    TQ_REFCOUNT => '',
     QM_EXPORT_CANVAS => '',
     QM_EXPORT_DNS => '',
     QM_EXPORT_ICONVIEW => '',
@@ -426,7 +426,7 @@ LOOP:
 						|| $p =~ /^\s*TQ_PROPERTY/		# and TQ_PROPERTY
 						|| $p =~ /^\s*TQ_OVERRIDE/		# and TQ_OVERRIDE
 						|| $p =~ /^\s*TQ_SETS/
-						|| $p =~ /^\s*Q_DUMMY_COMPARISON_OPERATOR/
+						|| $p =~ /^\s*TQ_DUMMY_COMPARISON_OPERATOR/
 						|| $p =~ /^\s*K_SYCOCATYPE/		# and K_SYCOCA stuff
 						|| $p =~ /^\s*K_SYCOCAFACTORY/	#
 						|| $p =~ /^\s*KSVG_/			# and KSVG stuff ;)
@@ -708,7 +708,7 @@ sub identifyDecl
 					\s*(class|struct|union|namespace) # 2 struct type
 					\s*([A-Z_]*EXPORT[A-Z_]*)?		  # 3 export
 					(?:\s*TQ_PACKED)?
-					(?:\s*Q_REFCOUNT)?
+					(?:\s*TQ_REFCOUNT)?
 					\s+([\w_]+						  # 4 name
 							(?:<[\w_ :,]+?>)?		  # maybe explicit template
 									#	 (eat chars between <> non-hungry)
