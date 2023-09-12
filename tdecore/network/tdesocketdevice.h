@@ -142,7 +142,7 @@ public:
   /**
    * Reimplementation from TQIODevice. You should not call this function in sockets.
    */
-  virtual bool open(TQ_OpenMode mode);
+  virtual bool open(int mode);
 
   /**
    * Closes the socket. Reimplemented from TQIODevice.

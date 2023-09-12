@@ -287,7 +287,7 @@ class TDEFX_EXPORT TDEStyle: public TQCommonStyle
 		void unPolish( const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, void * );
 		void polishPopupMenu( const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, void *ptr );
 
-		void drawPrimitive( TQ_PrimitiveElement pe,
+		void drawPrimitive( PrimitiveElement pe,
 					TQPainter* p,
 					const TQStyleControlElementData &ceData,
 					ControlElementFlags elementFlags,
@@ -344,7 +344,7 @@ class TDEFX_EXPORT TDEStyle: public TQCommonStyle
 					const TQStyleOption& = TQStyleOption::SO_Default,
 					const TQWidget* widget = 0 ) const;
 
-		int styleHint( TQ_StyleHint sh, const TQStyleControlElementData &ceData,
+		int styleHint( StyleHint sh, const TQStyleControlElementData &ceData,
 					ControlElementFlags elementFlags,
 					const TQStyleOption &opt = TQStyleOption::SO_Default,
 					TQStyleHintReturn* shr = 0,
