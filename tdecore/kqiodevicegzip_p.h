@@ -38,7 +38,7 @@ public:
     KQIODeviceGZip(const TQString& filename);
     ~KQIODeviceGZip(void);
 
-    bool open(TQ_OpenMode mode);
+    bool open(int mode);
     void close(void);
     void flush(void);
 

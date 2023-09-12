@@ -76,7 +76,7 @@ public:
                              const TQStyleOption& = TQStyleOption::Default,
                              const TQWidget* widget = 0 ) const;
 
-    void drawPrimitive(TQ_PrimitiveElement pe,
+    void drawPrimitive(PrimitiveElement pe,
                        TQPainter *p,
                        const TQStyleControlElementData &ceData,
                        ControlElementFlags elementFlags,
@@ -137,7 +137,7 @@ public:
                            const TQStyleOption &o,
                            const TQWidget *w = 0) const;
 
-    int styleHint(TQ_StyleHint, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags,
+    int styleHint(StyleHint, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags,
                   const TQStyleOption & = TQStyleOption::Default,
                   TQStyleHintReturn * = 0, const TQWidget * = 0 ) const;
 

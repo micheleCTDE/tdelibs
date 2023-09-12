@@ -55,7 +55,7 @@ public:
      */
 #ifdef qdoc
 #else
-    virtual bool open( TQ_OpenMode mode );
+    virtual bool open( int mode );
 #endif
     /**
      * Close after reading or writing.

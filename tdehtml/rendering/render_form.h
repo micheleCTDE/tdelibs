@@ -95,7 +95,7 @@ public:
 protected:
     virtual bool isRenderButton() const { return false; }
     virtual bool isEditable() const { return false; }
-    TQ_Alignment textAlignment() const;
+    Qt::AlignmentFlags textAlignment() const;
 
     TQPoint m_mousePos;
     int m_state;
