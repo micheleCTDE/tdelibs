@@ -33,7 +33,7 @@
 #ifdef QT_PLUGIN
 #  define Q_EXPORT_STYLE_LIGHT_V3
 #else
-#  define Q_EXPORT_STYLE_LIGHT_V3 Q_EXPORT
+#  define Q_EXPORT_STYLE_LIGHT_V3 TQ_EXPORT
 #endif // QT_PLUGIN
 
 

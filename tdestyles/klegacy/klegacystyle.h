@@ -31,7 +31,7 @@
 class KLegacyStylePrivate;
 
 
-class Q_EXPORT KLegacyStyle : public TDEStyle {
+class TQ_EXPORT KLegacyStyle : public TDEStyle {
     TQ_OBJECT
 public:
     KLegacyStyle(void);
