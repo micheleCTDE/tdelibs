@@ -1,7 +1,7 @@
 KDE Image I/O library
 ---------------------
 This library allows applications that use the Qt library
-(i.e. QImageIO, QImage, QPixmap and friends) to read and
+(i.e. QImageIO, TQImage, QPixmap and friends) to read and
 write images in extra formats. Current formats include:
 
 JPEG	<read> <write>

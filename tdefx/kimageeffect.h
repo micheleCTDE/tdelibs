@@ -398,7 +398,7 @@ public:
            const TQColor &cb, int ncols=0);
 
     /**
-     * Build a hash on any given QImage
+     * Build a hash on any given TQImage
      *
      * @param image The TQImage to process
      * @param lite The hash faces the indicated lighting (cardinal poles).

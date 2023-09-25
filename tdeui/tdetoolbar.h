@@ -645,7 +645,7 @@ public:
    * You can do with this whatever you want,
    * except change its height (hardcoded). If you change its width
    * you will probably have to call TQToolBar::updateRects(true)
-   * @see QWidget
+   * @see TQWidget
    * @see updateRects()
    */
     TQWidget *getWidget (int id); // ### KDE4: make this const!

@@ -148,7 +148,7 @@ namespace DOM {
         CSSPrimitiveValueImpl *parseColorFromValue(Value* val);
         CSSValueImpl* parseCounterContent(ValueList *args, bool counters);
 
-        static bool parseColor(const TQString &name, QRgb& rgb);
+        static bool parseColor(const TQString &name, TQRgb& rgb);
 
         // CSS3 Parsing Routines (for properties specific to CSS3)
         bool parseShadow(int propId, bool important);

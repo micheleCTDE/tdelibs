@@ -73,9 +73,9 @@ public:
     virtual bool tqt_emit( int, QUObject* );
     virtual bool tqt_property( int, int, QVariant* );
     static QMetaObject* staticMetaObject();
-    QObject* qObject();
-    static QString tr( const char *, const char * = 0 );
-    static QString trUtf8( const char *, const char * = 0 );
+    TQObject* qObject();
+    static TQString tr( const char *, const char * = 0 );
+    static TQString trUtf8( const char *, const char * = 0 );
 private:
 CODE
 
@@ -119,8 +119,8 @@ public:
     virtual const char *className() const;
     virtual bool tqt_invoke( int, QUObject* );
     virtual bool tqt_emit( int, QUObject* );
-    static QString tr( const char *, const char * = 0 );
-    static QString trUtf8( const char *, const char * = 0 );
+    static TQString tr( const char *, const char * = 0 );
+    static TQString trUtf8( const char *, const char * = 0 );
 private:
 CODE
 };
@@ -418,7 +418,7 @@ LOOP:
 		}
 
 		next if ( $p =~ /^\s*$/s ); 		# blank lines
-#			|| $p =~ /^\s*TQ_OBJECT/		# QObject macro
+#			|| $p =~ /^\s*TQ_OBJECT/		# TQObject macro
 #			);
 #
 
@@ -1470,7 +1470,7 @@ sub newMethod
 	This property contains a list of nodes, one for each parameter.
 
 	Each parameter node has the following properties:
-	* ArgType the type of the argument, e.g. const QString&
+	* ArgType the type of the argument, e.g. const TQString&
 	* ArgName the name of the argument - optionnal
 	* DefaultValue the default value of the argument - optionnal
 

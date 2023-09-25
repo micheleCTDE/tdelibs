@@ -85,7 +85,7 @@ void KMPrinterView::setViewType(ViewType t)
 		default:
 			break;
 	}
-	QString	oldcurrent = m_current;
+	TQString	oldcurrent = m_current;
 	if ( m_listset )
 		setPrinterList(KMManager::self()->printerList(false));
 	if (m_type == KMPrinterView::Tree)

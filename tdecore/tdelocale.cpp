@@ -1218,34 +1218,34 @@ static void _inc_by_one(TQString &str, int position)
       switch(last_char)
 	{
 	case '0':
-	  str[i] = (QChar)'1';
+	  str[i] = (TQChar)'1';
 	  break;
 	case '1':
-	  str[i] = (QChar)'2';
+	  str[i] = (TQChar)'2';
 	  break;
 	case '2':
-	  str[i] = (QChar)'3';
+	  str[i] = (TQChar)'3';
 	  break;
 	case '3':
-	  str[i] = (QChar)'4';
+	  str[i] = (TQChar)'4';
 	  break;
 	case '4':
-	  str[i] = (QChar)'5';
+	  str[i] = (TQChar)'5';
 	  break;
 	case '5':
-	  str[i] = (QChar)'6';
+	  str[i] = (TQChar)'6';
 	  break;
 	case '6':
-	  str[i] = (QChar)'7';
+	  str[i] = (TQChar)'7';
 	  break;
 	case '7':
-	  str[i] = (QChar)'8';
+	  str[i] = (TQChar)'8';
 	  break;
 	case '8':
-	  str[i] = (QChar)'9';
+	  str[i] = (TQChar)'9';
 	  break;
 	case '9':
-	  str[i] = (QChar)'0';
+	  str[i] = (TQChar)'0';
 	  if (i == 0) str.prepend('1');
 	  continue;
 	case '.':
@@ -1310,8 +1310,8 @@ TQString TDELocale::formatNumber(const TQString &numStr, bool round,
 
   
   // Skip the sign (for now)
-  bool neg = (tmpString[0] == (QChar)'-');
-  if (neg  ||  tmpString[0] == (QChar)'+') tmpString.remove(0, 1);
+  bool neg = (tmpString[0] == (TQChar)'-');
+  if (neg  ||  tmpString[0] == (TQChar)'+') tmpString.remove(0, 1);
 
   // Split off exponential part (including 'e'-symbol)
   TQString mantString = tmpString.section('e', 0, 0,
@@ -1472,7 +1472,7 @@ double TDELocale::readNumber(const TQString &_str, bool * ok) const
   }
 
   TQString tot;
-  if (neg) tot = (QChar)'-';
+  if (neg) tot = (TQChar)'-';
 
   tot += major + '.' + minor + exponentialPart;
 
@@ -1502,7 +1502,7 @@ double TDELocale::readMoney(const TQString &_str, bool * ok) const
   // (with a special case for parenthesis)
   if (negativeMonetarySignPosition() == ParensAround)
     {
-      if (str[0] == (QChar)'(' && str[str.length()-1] == (QChar)')')
+      if (str[0] == (TQChar)'(' && str[str.length()-1] == (TQChar)')')
         {
 	  neg = true;
 	  str.remove(str.length()-1,1);
@@ -1569,7 +1569,7 @@ double TDELocale::readMoney(const TQString &_str, bool * ok) const
   }
 
   TQString tot;
-  if (neg) tot = (QChar)'-';
+  if (neg) tot = (TQChar)'-';
   tot += major + '.' + minior;
   return tot.toDouble(ok);
 }
@@ -1626,7 +1626,7 @@ TQDate TDELocale::readDate(const TQString &intstr, const TQString &fmt, bool* ok
 
     TQChar c = fmt.at(fmtpos++);
 
-    if (c != (QChar)'%') {
+    if (c != (TQChar)'%') {
       if (c.isSpace() && str.at(strpos).isSpace())
         strpos++;
       else if (c != str.at(strpos++))
@@ -1648,7 +1648,7 @@ TQDate TDELocale::readDate(const TQString &intstr, const TQString &fmt, bool* ok
           error = true;
 	  j = 1;
 	  while (error && (j < 8)) {
-	    TQString s = calendar()->weekDayName(j, c == (QChar)'a').lower();
+	    TQString s = calendar()->weekDayName(j, c == (TQChar)'a').lower();
 	    int len = s.length();
 	    if (str.mid(strpos, len) == s)
             {
@@ -1665,7 +1665,7 @@ TQDate TDELocale::readDate(const TQString &intstr, const TQString &fmt, bool* ok
 	  if (d->nounDeclension && d->dateMonthNamePossessive) {
 	    j = 1;
 	    while (error && (j < 13)) {
-	      TQString s = calendar()->monthNamePossessive(j, year, c == (QChar)'b').lower();
+	      TQString s = calendar()->monthNamePossessive(j, year, c == (TQChar)'b').lower();
 	      int len = s.length();
 	      if (str.mid(strpos, len) == s) {
 	        month = j;
@@ -1677,7 +1677,7 @@ TQDate TDELocale::readDate(const TQString &intstr, const TQString &fmt, bool* ok
 	  }
 	  j = 1;
 	  while (error && (j < 13)) {
-	    TQString s = calendar()->monthName(j, year, c == (QChar)'b').lower();
+	    TQString s = calendar()->monthName(j, year, c == (TQChar)'b').lower();
 	    int len = s.length();
 	    if (str.mid(strpos, len) == s) {
 	      month = j;
@@ -1766,7 +1766,7 @@ TQTime TDELocale::readTime(const TQString &intstr, ReadTimeFlags flags, bool *ok
 
       TQChar c = Format.at(Formatpos++);
 
-      if (c != (QChar)'%')
+      if (c != (TQChar)'%')
 	{
 	  if (c.isSpace())
 	    strpos++;
@@ -1885,7 +1885,7 @@ TQString TDELocale::formatTime(const TQTime &pTime, bool includeSecs, bool isDur
 	  switch ( TQChar(rst.at( format_index )).unicode() )
 	    {
 	    case '%':
-	      buffer[index++] = (QChar)'%';
+	      buffer[index++] = (TQChar)'%';
 	      break;
 	    case 'H':
 	      put_it_in( buffer, index, pTime.hour() );

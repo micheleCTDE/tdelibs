@@ -79,7 +79,7 @@ void KPrinterImpl::preparePrinting(KPrinter *printer)
 		// Find the page size:
 		// 1) print option
 		// 2) default driver option
-		QString	psname = printer->option("PageSize");
+		TQString	psname = printer->option("PageSize");
 		if (psname.isEmpty())
 		{
 			DrListOption	*opt = (DrListOption*)driver->findOption("PageSize");

@@ -55,7 +55,7 @@ private:
 	KMIconView	*m_iconview;
 	KMListView	*m_listview;
 	ViewType	m_type;
-	QString		m_current;
+	TQString		m_current;
 	bool m_listset;
 };
 

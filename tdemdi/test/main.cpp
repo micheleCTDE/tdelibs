@@ -60,7 +60,7 @@ int main( int argc, char **argv )
 //   SHOW(h1->tabCaption());
 
    TQWidget* w = new TQWidget(mainWdg);
-   KMdiChildView* h2 = mainWdg->createWrapper(w, "I'm a common but wrapped QWidget!", "Hello2");
+   KMdiChildView* h2 = mainWdg->createWrapper(w, "I'm a common but wrapped TQWidget!", "Hello2");
    mainWdg->addWindow( h2 );
 //   SHOW(h2->caption());
 //   SHOW(h2->tabCaption());

@@ -88,8 +88,8 @@ bool PrintcapEntry::readLine(const TQString& line)
 		{
 			int	p = l[i].find('=');
 			if (p == -1) p = 2;
-			QString	key = l[i].left(p);
-			QString	value = l[i].right(l[i].length()-(l[i][p] == '=' ? p+1 : p));
+			TQString	key = l[i].left(p);
+			TQString	value = l[i].right(l[i].length()-(l[i][p] == '=' ? p+1 : p));
 			m_args[key] = value;
 		}
 		return true;
@@ -114,7 +114,7 @@ void PrintcapEntry::writeEntry(TQTextStream& t)
 
 TQString PrintcapEntry::comment(int index)
 {
-	QString	w;
+	TQString	w;
 	if (m_comment.startsWith("##PRINTTOOL3##"))
 	{
 		int	p(0);
@@ -166,7 +166,7 @@ TQStringList splitPrinttoolLine(const TQString& line)
 
 bool PrinttoolEntry::readEntry(TQTextStream& t)
 {
-	QString	line;
+	TQString	line;
 	QStringList	args;
 
 	m_resolutions.setAutoDelete(true);
@@ -264,7 +264,7 @@ DrMain* PrinttoolEntry::createDriver()
 					ch->set("text",TQString::fromLatin1("%2x%3 DPI (%1)").arg(it.current()->comment).arg(it.current()->xdpi).arg(it.current()->ydpi));
 				lopt->addChoice(ch);
 			}
-			QString	defval = lopt->choices()->first()->name();
+			TQString	defval = lopt->choices()->first()->name();
 			lopt->set("default",defval);
 			lopt->setValueText(defval);
 		}
@@ -290,7 +290,7 @@ DrMain* PrinttoolEntry::createDriver()
 					ch->set("text",TQString::fromLatin1("%1 - %2").arg(it.current()->bpp).arg(it.current()->comment));
 				lopt->addChoice(ch);
 			}
-			QString	defval = lopt->choices()->first()->name();
+			TQString	defval = lopt->choices()->first()->name();
 			lopt->set("default",defval);
 			lopt->setValueText(defval);
 		}
@@ -394,7 +394,7 @@ DrMain* PrinttoolEntry::createDriver()
 
 TQString getPrintcapLine(TQTextStream& t, TQString *lastcomment)
 {
-	QString	line, buffer, comm;
+	TQString	line, buffer, comm;
 	while (!t.eof())
 	{
 		buffer = t.readLine().stripWhiteSpace();

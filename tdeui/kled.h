@@ -236,7 +236,7 @@ public:
    * in OFF state.
    * Defaults to 300.
    *
-   * @see QColor
+   * @see TQColor
    *
    * @param darkfactor sets the factor to darken the LED.
    * @short sets the factor to darken the LED.

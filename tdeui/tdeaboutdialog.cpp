@@ -1026,7 +1026,7 @@ TDEAboutContributor::setName(const TQString& n)
   // ############################################################
 }
 
-QString
+TQString
 TDEAboutContributor::getName()
 {
   // ###########################################################
@@ -1041,7 +1041,7 @@ TDEAboutContributor::setURL(const TQString& u)
   // ###########################################################
 }
 
-QString
+TQString
 TDEAboutContributor::getURL()
 {
   // ###########################################################
@@ -1057,7 +1057,7 @@ TDEAboutContributor::setEmail(const TQString& e)
   // ###########################################################
 }
 
-QString
+TQString
 TDEAboutContributor::getEmail()
 {
   // ###########################################################

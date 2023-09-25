@@ -116,7 +116,7 @@ typedef union YYSTYPE
 #line 67 "yacc.yy"
 
   long   _int;
-  QString        *_str;
+  TQString        *_str;
   unsigned short          _char;
   double _float;
 

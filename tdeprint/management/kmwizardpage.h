@@ -43,7 +43,7 @@ public:
         bool needsInitOnBack()          { return m_needsinitonback; }
 
 protected:
-	QString	m_title;
+	TQString	m_title;
 	int	m_ID;
 	int	m_nextpage;
         bool    m_needsinitonback;

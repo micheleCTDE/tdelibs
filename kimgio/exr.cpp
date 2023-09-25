@@ -53,7 +53,7 @@ using namespace Imf;
  * format into the normal 32 bit pixel format. Process is from the
  * ILM code.
  */
-QRgb RgbaToQrgba(struct Rgba imagePixel)
+TQRgb RgbaToQrgba(struct Rgba imagePixel)
 {
 	float r,g,b,a;
 	

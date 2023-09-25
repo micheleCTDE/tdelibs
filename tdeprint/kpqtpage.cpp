@@ -235,7 +235,7 @@ void KPQtPage::slotColorModeChanged(int ID)
 
 void KPQtPage::slotNupChanged(int ID)
 {
-	QString	pixstr;
+	TQString	pixstr;
 	switch (ID)
 	{
 		case NUP_1: pixstr = "tdeprint_nup1"; break;
@@ -256,7 +256,7 @@ void KPQtPage::setOptions(const TQMap<TQString,TQString>& opts)
 	slotColorModeChanged(ID);
 	if (driver())
 	{
-		QString	val = opts["PageSize"];
+		TQString	val = opts["PageSize"];
 		if (!val.isEmpty())
 		{
 			DrListOption	*opt = static_cast<DrListOption*>(driver()->findOption("PageSize"));

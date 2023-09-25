@@ -38,7 +38,7 @@
 
 static TQString instanceName(const TQString& prname, const TQString& instname)
 {
-	QString	str(prname);
+	TQString	str(prname);
 	if (!instname.isEmpty())
 		str.append("/"+instname);
 	return str;
@@ -60,7 +60,7 @@ KMPrinter* KMVirtualManager::findPrinter(const TQString& name)
 
 KMPrinter* KMVirtualManager::findInstance(KMPrinter *p, const TQString& name)
 {
-	QString	instname(instanceName(p->printerName(),name));
+	TQString	instname(instanceName(p->printerName(),name));
 	return findPrinter(instname);
 }
 
@@ -96,7 +96,7 @@ void KMVirtualManager::setDefault(KMPrinter *p, bool saveflag)
 
 bool KMVirtualManager::isDefault(KMPrinter *p, const TQString& name)
 {
-	QString	instname(instanceName(p->printerName(),name));
+	TQString	instname(instanceName(p->printerName(),name));
 	KMPrinter	*printer = findPrinter(instname);
 	if (printer)
 		return printer->isSoftDefault();
@@ -106,7 +106,7 @@ bool KMVirtualManager::isDefault(KMPrinter *p, const TQString& name)
 
 void KMVirtualManager::create(KMPrinter *p, const TQString& name)
 {
-	QString	instname = instanceName(p->printerName(),name);
+	TQString	instname = instanceName(p->printerName(),name);
 	if (findPrinter(instname) != NULL) return;
 	KMPrinter	*printer = new KMPrinter;
 	printer->setName(instname);
@@ -123,7 +123,7 @@ void KMVirtualManager::create(KMPrinter *p, const TQString& name)
 
 void KMVirtualManager::copy(KMPrinter *p, const TQString& src, const TQString& name)
 {
-	QString	instsrc(instanceName(p->printerName(),src)), instname(instanceName(p->printerName(),name));
+	TQString	instsrc(instanceName(p->printerName(),src)), instname(instanceName(p->printerName(),name));
 	KMPrinter	*prsrc = findPrinter(instsrc);
 	if (!prsrc || findPrinter(instname) != NULL) return;
 	KMPrinter	*printer = new KMPrinter;
@@ -137,7 +137,7 @@ void KMVirtualManager::copy(KMPrinter *p, const TQString& src, const TQString& n
 
 void KMVirtualManager::remove(KMPrinter *p, const TQString& name)
 {
-        QString	instname = instanceName(p->printerName(),name);
+        TQString	instname = instanceName(p->printerName(),name);
 	KMPrinter	*printer = findPrinter(instname);
 	if (!printer) return;
         if (name.isEmpty())
@@ -153,7 +153,7 @@ void KMVirtualManager::remove(KMPrinter *p, const TQString& name)
 
 void KMVirtualManager::setAsDefault(KMPrinter *p, const TQString& name, TQWidget *parent)
 {
-	QString	instname(instanceName(p->printerName(),name));
+	TQString	instname(instanceName(p->printerName(),name));
 
 	if ( p->isSpecial() )
 	{
@@ -294,7 +294,7 @@ void KMVirtualManager::loadFile(const TQString& filename)
 
 void KMVirtualManager::triggerSave()
 {
-	QString	filename;
+	TQString	filename;
 	if (getuid() == 0)
 	{
 		if (TDEStandardDirs::makeDir(TQFile::decodeName("/etc/cups")))

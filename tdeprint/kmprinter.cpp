@@ -90,7 +90,7 @@ TQString KMPrinter::pixmap()
 {
 	if (!m_pixmap.isEmpty()) return m_pixmap;
 
-	QString	str("tdeprint_printer");
+	TQString	str("tdeprint_printer");
 	if (!isValid()) str.append("_defect");
 	else
 	{
@@ -133,7 +133,7 @@ int KMPrinter::compare(KMPrinter *p1, KMPrinter *p2)
 
 TQString KMPrinter::stateString() const
 {
-	QString	s;
+	TQString	s;
 	switch (state())
 	{
 		case KMPrinter::Idle: s = i18n("Idle"); break;
@@ -184,7 +184,7 @@ bool KMPrinter::autoConfigure(KPrinter *printer, TQWidget *parent)
 								true);
 			dialog->setOperationMode (KFileDialog::Saving);
 
-			QString	mimetype = option("kde-special-mimetype");
+			TQString	mimetype = option("kde-special-mimetype");
 
 			if (!mimetype.isEmpty())
 			{

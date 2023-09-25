@@ -23,12 +23,12 @@
 #include <sys/types.h>
 #include <tdeio/global.h>
 
-typedef QPair<TQString, unsigned short> ACLUserPermissions;
+typedef TQPair<TQString, unsigned short> ACLUserPermissions;
 typedef TQValueList<ACLUserPermissions> ACLUserPermissionsList;
 typedef TQValueListIterator<ACLUserPermissions> ACLUserPermissionsIterator;
 typedef TQValueListConstIterator<ACLUserPermissions> ACLUserPermissionsConstIterator;
 
-typedef QPair<TQString, unsigned short> ACLGroupPermissions;
+typedef TQPair<TQString, unsigned short> ACLGroupPermissions;
 typedef TQValueList<ACLGroupPermissions> ACLGroupPermissionsList;
 typedef TQValueListIterator<ACLGroupPermissions> ACLGroupPermissionsIterator;
 typedef TQValueListConstIterator<ACLGroupPermissions> ACLGroupPermissionsConstIterator;
@@ -146,7 +146,7 @@ public:
   bool setNamedUserPermissions( const TQString& name, unsigned short );
 
   /** Returns the list of all group permission entries. Each entry consists
-   * of a name/permissions pair. This is a QPair, therefore access is provided 
+   * of a name/permissions pair. This is a TQPair, therefore access is provided 
    * via the .first and .next members.
    * @return the list of all group permission entries. */
   ACLUserPermissionsList allUserPermissions() const;
@@ -170,7 +170,7 @@ public:
   bool setNamedGroupPermissions( const TQString& name, unsigned short );
 
   /** Returns the list of all group permission entries. Each entry consists
-   * of a name/permissions pair. This is a QPair, therefor access is provided 
+   * of a name/permissions pair. This is a TQPair, therefor access is provided 
    * via the .first and .next members.
    * @return the list of all group permission entries. */
 

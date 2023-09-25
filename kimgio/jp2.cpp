@@ -45,7 +45,7 @@ jas_image_t*
 read_image( const TQImageIO* io )
 {
     jas_stream_t* in = 0;
-    // for QIODevice's other than TQFile, a temp. file is used.
+    // for TQIODevice's other than TQFile, a temp. file is used.
     KTempFile* tempf = 0;
 
     TQFile* qf = 0;

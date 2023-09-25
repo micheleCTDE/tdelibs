@@ -25,7 +25,7 @@
 
 #define yylval tdeprint_ppdlval
 
-QIODevice *tdeprint_ppdscanner_device = NULL;
+TQIODevice *tdeprint_ppdscanner_device = NULL;
 #define YY_INPUT(buf,result,max_size) \
 	{ \
 		if (tdeprint_ppdscanner_device) \
@@ -122,7 +122,7 @@ L        [[:alnum:]]
 
 %%
 
-void tdeprint_ppdscanner_init(QIODevice *d)
+void tdeprint_ppdscanner_init(TQIODevice *d)
 {
 	tdeprint_ppdscanner_device = d;
 	tdeprint_ppdscanner_lno = 1;

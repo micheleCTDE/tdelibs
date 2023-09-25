@@ -6,7 +6,7 @@ libartskde is a simple KDE->aRts wrapper
 that allows the developer to use KDE
 technology to access aRts.
 ie. no need to deal with std::string's anymore
-etc.. you can just use QString's or KURL's
+etc.. you can just use TQString's or KURL's
 to play sound
 
 2. How to use it to play sounds?

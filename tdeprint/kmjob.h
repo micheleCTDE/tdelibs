@@ -111,9 +111,9 @@ protected:
 protected:
 	// normal members
 	int	m_ID;
-	QString	m_name;
-	QString	m_printer;
-	QString	m_owner;
+	TQString	m_name;
+	TQString	m_printer;
+	TQString	m_owner;
 	int	m_state;
 	int	m_size;
 	int	m_type;
@@ -123,7 +123,7 @@ protected:
 	bool	m_remote;
 
 	// internal members
-	QString	m_uri;
+	TQString	m_uri;
 	TQValueVector<TQString>	m_attributes;
 };
 

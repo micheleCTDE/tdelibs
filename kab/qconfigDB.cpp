@@ -656,7 +656,7 @@ KeyValueMap::insert(const TQCString& key, const TQString& value, bool force)
   TQCString v;
   // -----
   v=value.utf8();
-  kdDebug(GUARD, KAB_KDEBUG_AREA) <<  "KeyValueMap::insert[QString]: trying to "
+  kdDebug(GUARD, KAB_KDEBUG_AREA) <<  "KeyValueMap::insert[TQString]: trying to "
       "insert \"" << (!value.isNull() ? "true" : "false")
 				  << "\" for key\n           -->"
 				  << v
@@ -670,19 +670,19 @@ KeyValueMap::get(const TQCString& key, TQString& value) const
 {
   bool GUARD; GUARD=false;
   // ###########################################################################
-  kdDebug(GUARD, KAB_KDEBUG_AREA) <<  "KeyValueMap::get[QString]: trying to get "
+  kdDebug(GUARD, KAB_KDEBUG_AREA) <<  "KeyValueMap::get[TQString]: trying to get "
       "a TQString value for key " << key << endl;
   TQCString v;
   // ----- get string representation:
   if(!get(key, v))
     {
-	kdDebug(GUARD, KAB_KDEBUG_AREA) <<  "KeyValueMap::get[QString]: key "
+	kdDebug(GUARD, KAB_KDEBUG_AREA) <<  "KeyValueMap::get[TQString]: key "
 					<< key << " not in KeyValueMap.\n";
 	return false;
     }
   // ----- find its state:
   value=TQString::fromUtf8(v); // is there a better way?
-  kdDebug(GUARD, KAB_KDEBUG_AREA) <<  "KeyValueMap::get[QString]: success, value"
+  kdDebug(GUARD, KAB_KDEBUG_AREA) <<  "KeyValueMap::get[TQString]: success, value"
 	     " (in UTF8) is " << v << endl;
   return true;
   // ###########################################################################

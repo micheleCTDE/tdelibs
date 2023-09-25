@@ -75,7 +75,7 @@ void KPMarginPage::initPageSize(const TQString& ps, bool landscape)
 
 	if (driver() && m_usedriver )
 	{
-		QString	pageSize(ps);
+		TQString	pageSize(ps);
 
 		if (pageSize.isEmpty())
 		{
@@ -105,7 +105,7 @@ void KPMarginPage::initPageSize(const TQString& ps, bool landscape)
 
 void KPMarginPage::setOptions(const TQMap<TQString,TQString>& opts)
 {
-	QString	orient = opts["orientation-requested"];
+	TQString	orient = opts["orientation-requested"];
 	bool 	land = (orient.isEmpty()? opts["kde-orientation"] == "Landscape" : orient == "4" || orient == "5");
 	TQString ps = opts[ "kde-printsize" ];
 	if ( ps.isEmpty() )
@@ -120,7 +120,7 @@ void KPMarginPage::setOptions(const TQMap<TQString,TQString>& opts)
 	initPageSize(ps, land);
 
 	bool	marginset(false);
-	QString	value;
+	TQString	value;
 	if (!(value=opts["kde-margin-top"]).isEmpty() && value.toFloat() != m_margin->top())
 	{
 		marginset = true;

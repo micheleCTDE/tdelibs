@@ -158,7 +158,7 @@ void LdapClient::cancelQuery()
 
 void LdapClient::slotData( TDEIO::Job*, const TQByteArray& data )
 {
-#ifndef NDEBUG // don't create the QString
+#ifndef NDEBUG // don't create the TQString
 //  TQString str( data );
 //  kdDebug(5700) << "LdapClient: Got \"" << str << "\"\n";
 #endif

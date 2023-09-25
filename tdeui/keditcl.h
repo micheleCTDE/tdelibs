@@ -403,7 +403,7 @@ protected:
 private:
     TQTimer* repaintTimer;
 
-    QString	killbufferstring;
+    TQString	killbufferstring;
     TQWidget     *parent;
     KEdFind 	*srchdialog;
     KEdReplace 	*replace_dialog;

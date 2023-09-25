@@ -57,7 +57,7 @@ RichPage::~RichPage()
 
 void RichPage::setOptions(const TQMap<TQString,TQString>& opts)
 {
-	QString	value;
+	TQString	value;
 
 	value = opts["app-rich-margin"];
 	if (!value.isEmpty())

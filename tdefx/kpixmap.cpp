@@ -75,7 +75,7 @@ static bool kdither_32_to_8( const TQImage *src, TQImage *dst )
     pv[2] = new int[sw];
 
     for ( y=0; y < src->height(); y++ ) {
-	// p = (QRgb *)src->scanLine(y);
+	// p = (TQRgb *)src->scanLine(y);
 	b = dst->scanLine(y);
 	int endian = (TQImage::systemBitOrder() == TQImage::BigEndian);
 	int x;

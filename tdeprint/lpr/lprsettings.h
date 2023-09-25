@@ -58,9 +58,9 @@ protected:
 private:
 	static LprSettings*	m_self;
 	Mode	m_mode;
-	QString	m_printcapfile;
+	TQString	m_printcapfile;
 	bool	m_local;
-	QString	m_spooldir;
+	TQString	m_spooldir;
 	TQString m_defaultremotehost;
 };
 

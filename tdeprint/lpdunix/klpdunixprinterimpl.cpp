@@ -47,7 +47,7 @@ void KLpdUnixPrinterImpl::initLprPrint(TQString& cmd, KPrinter *printer)
 // look for executable, starting with "lpr"
 TQString KLpdUnixPrinterImpl::executable()
 {
-	QString	exe = TDEStandardDirs::findExe("lpr");
+	TQString	exe = TDEStandardDirs::findExe("lpr");
 	if (exe.isEmpty())
 		exe = TDEStandardDirs::findExe("lp");
 	return exe;

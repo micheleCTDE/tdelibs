@@ -247,7 +247,7 @@ const char * const url;
 #if 0
 // == charset tests
 	// -------------------- string
-const QChar
+const TQChar
 const TQChar * const charset_urls[] = {
 #endif
 

@@ -52,7 +52,7 @@ Broker::Ptr broker = Broker::openBroker( someKSettingsObject );
 Dictionary *enDict = broker->dictionary( "en_US" );
 Dictionary *deDict = broker->dictionary( "de_DE" );
 
-void someFunc( const QString& word )
+void someFunc( const TQString& word )
 {
     if ( enDict->check( word ) ) {
         kdDebug()<<"Word \""<<word<<"\" is misspelled." <<endl;

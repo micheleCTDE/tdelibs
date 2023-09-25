@@ -46,9 +46,9 @@ protected:
 
 protected:
 	CupsdConf	*conf_;
-	QString		label_;
-	QString		header_;
-	QString		pixmap_;
+	TQString		label_;
+	TQString		header_;
+	TQString		pixmap_;
 };
 
 #endif

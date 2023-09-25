@@ -298,7 +298,7 @@ void KValueSelector::drawPalette( TQPixmap *pixmap )
 	TQImage image( xSize, ySize, 32 );
 	TQColor col;
 	uint *p;
-	QRgb rgb;
+	TQRgb rgb;
 
 	if ( orientation() == Qt::Horizontal )
 	{

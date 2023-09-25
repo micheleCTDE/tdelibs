@@ -8,13 +8,13 @@
     <LINK_SCOPE>TDEUI_EXPORT</LINK_SCOPE>
     <SUPER>MyNamespace::MyParentClass</SUPER>
     <SUPER>DCOPObject</SUPER>
-    <SUPER>QValueList&lt;<TYPE>QString</TYPE>&gt;</SUPER>
+    <SUPER>QValueList&lt;<TYPE>TQString</TYPE>&gt;</SUPER>
     <FUNC>
-        <TYPE>QString</TYPE>
+        <TYPE>TQString</TYPE>
         <NAME>url</NAME>
      </FUNC>
     <FUNC qual="const">
-        <TYPE>QString</TYPE>
+        <TYPE>TQString</TYPE>
         <NAME>constTest</NAME>
      </FUNC>
     <FUNC>

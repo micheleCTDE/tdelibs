@@ -44,9 +44,9 @@ To create a lock, call a special request, with the following data:
 
 int, value 5 (LOCK request)
 KURL url - the location of the resource to lock
-QString scope - the scope of the lock, currently "exclusive" or "shared"
-QString type - the type of the lock, currently only "write"
-QString owner (optional) - owner contact details (url)
+TQString scope - the scope of the lock, currently "exclusive" or "shared"
+TQString type - the type of the lock, currently only "write"
+TQString owner (optional) - owner contact details (url)
 
 Additionally, the lock timeout requested from the server may be altered from the default
 of Infinity by setting the metadata "davTimeout" to the number of seconds, or 0 for

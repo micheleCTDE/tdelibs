@@ -53,9 +53,9 @@ protected:
 	virtual void configureWizard(KMWizard*);
 
 protected:
-	QString		m_pixmap;
-	QString		m_title;
-	QString		m_header;
+	TQString		m_pixmap;
+	TQString		m_title;
+	TQString		m_header;
 	KMPrinter	*m_printer;
 	bool 		m_canchange;
 };

@@ -139,7 +139,7 @@ TQWidget* KFileMetaInfoWidget::makeWidget()
 
 #if 0
         case TQVariant::Size:        // a QSize
-        case TQVariant::String:      // a QString
+        case TQVariant::String:      // a TQString
         case TQVariant::List:        // a QValueList
         case TQVariant::Map:         // a QMap
         case TQVariant::StringList:  //  a QStringList
@@ -147,12 +147,12 @@ TQWidget* KFileMetaInfoWidget::makeWidget()
         case TQVariant::Pixmap:      // a QPixmap
         case TQVariant::Brush:       // a QBrush
         case TQVariant::Rect:        // a QRect
-        case TQVariant::Color:       // a QColor
+        case TQVariant::Color:       // a TQColor
         case TQVariant::Palette:     // a QPalette
         case TQVariant::ColorGroup:  // a QColorGroup
         case TQVariant::IconSet:     // a QIconSet
         case TQVariant::Point:       // a QPoint
-        case TQVariant::Image:       // a QImage
+        case TQVariant::Image:       // a TQImage
         case TQVariant::CString:     // a QCString
         case TQVariant::PointArray:  // a QPointArray
         case TQVariant::Region:      // a QRegion

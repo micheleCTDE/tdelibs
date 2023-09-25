@@ -45,9 +45,9 @@ protected:
 	void setPagePixmap(const TQString& s)	{ m_pixmap = s; }
 
 protected:
-	QString	m_name;
-	QString	m_header;
-	QString	m_pixmap;
+	TQString	m_name;
+	TQString	m_header;
+	TQString	m_pixmap;
 };
 
 #endif

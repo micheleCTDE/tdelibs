@@ -134,7 +134,7 @@ void KMCupsUiManager::setupWizard(KMWizard *wizard)
 	backend->addBackend(KMWizard::Class,i18n("Cl&ass of printers"),false,whatsThisClassOfPrinters);
 
 	IppRequest	req;
-	QString		uri;
+	TQString		uri;
 
 	req.setOperation(CUPS_GET_DEVICES);
 	uri = TQString::fromLocal8Bit("ipp://%1/printers/").arg(CupsInfos::self()->hostaddr());

@@ -46,11 +46,11 @@ void KColorWidget::doIntensityLoop()
 	  KImageEffect::intensity(image, -1./max);
 	else {
 	  uint *qptr=(uint *)image.bits();
-	  QRgb qrgb;
+	  TQRgb qrgb;
 	  int size=pixmap.width()*pixmap.height();
 	  for (int i=0;i<size; i++, qptr++)
 	    {
-	      qrgb=*(QRgb *)qptr;
+	      qrgb=*(TQRgb *)qptr;
 	      *qptr=tqRgb((int)(tqRed(qrgb)*1./max),
 			 (int)(tqGreen(qrgb)*1./max),
 			 (int)(tqBlue(qrgb)*1./max));

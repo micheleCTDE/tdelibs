@@ -189,7 +189,7 @@ KTipDialog::KTipDialog(KTipDatabase *db, TQWidget *parent, const char *name)
 	img = TQImage(locate("data", "tdewizard/pics/wizard_small.png"));
 	// colorize and check to figure the correct color
 	TDEIconEffect::colorize(img, mBlendedColor, 1.0);
-	QRgb colPixel( img.pixel(0,0) );
+	TQRgb colPixel( img.pixel(0,0) );
 
 	mBlendedColor = TQColor(tqRed(colPixel),tqGreen(colPixel),tqBlue(colPixel));
     }

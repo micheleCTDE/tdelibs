@@ -926,7 +926,7 @@ TDECmdLineArgs::usage(const char *id)
             name = name.mid(1);
             if ((name[0] == '[') && (name[name.length()-1] == ']'))
          name = name.mid(1, name.length()-2);
-            printQ(optionFormatString.arg(QString(name), -25)
+            printQ(optionFormatString.arg(TQString(name), -25)
      .arg(description));
          }
          else
@@ -950,12 +950,12 @@ TDECmdLineArgs::usage(const char *id)
                opt = opt + name;
                if (!option->def)
                {
-                  printQ(optionFormatString.arg(QString(opt), -25)
+                  printQ(optionFormatString.arg(TQString(opt), -25)
                          .arg(description));
                }
                else
                {
-                  printQ(optionFormatStringDef.arg(QString(opt), -25)
+                  printQ(optionFormatStringDef.arg(TQString(opt), -25)
                          .arg(description).arg(option->def));
                }
                opt = "";

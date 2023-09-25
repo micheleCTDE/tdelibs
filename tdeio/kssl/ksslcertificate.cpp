@@ -1033,7 +1033,7 @@ unsigned char *p = cert;
 	// FIXME: return code!
 	d->kossl->i2d_X509(getCert(), &p);
 
-	// encode it into a QString
+	// encode it into a TQString
 	qba.duplicate((const char*)cert, certlen);
 	delete[] cert;
 #endif

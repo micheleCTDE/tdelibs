@@ -93,7 +93,7 @@ default so that it doesn't change when the default changes?
 KDE3.0 Changes
 ==============
 
-*) writeEntry now returns void instead of QString.
+*) writeEntry now returns void instead of TQString.
 *) deleteEntry functions added
 
 

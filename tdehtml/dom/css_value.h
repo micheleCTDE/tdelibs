@@ -596,7 +596,7 @@ public:
      * @deprecated
      */
     RGBColor(const TQColor& c) { m_color = c.rgb(); }
-    RGBColor(QRgb color);
+    RGBColor(TQRgb color);
 
     RGBColor(const RGBColor &other);
     RGBColor & operator = (const RGBColor &other);
@@ -624,9 +624,9 @@ public:
     /**
      * @internal
      */
-    QRgb color() const { return m_color; }
+    TQRgb color() const { return m_color; }
 protected:
-    QRgb m_color;
+    TQRgb m_color;
 };
 
 class RectImpl;

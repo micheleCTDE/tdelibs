@@ -297,8 +297,8 @@ private:
 	ScreenList		m_screens;
 
 	bool			m_valid;
-	QString			m_errorCode;
-	QString			m_version;
+	TQString			m_errorCode;
+	TQString			m_version;
 
 	int				m_eventBase;
 	int				m_errorBase;

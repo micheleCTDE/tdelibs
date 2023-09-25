@@ -483,7 +483,7 @@ RGBColor::RGBColor(const RGBColor &other)
     m_color = other.m_color;
 }
 
-RGBColor::RGBColor(QRgb color)
+RGBColor::RGBColor(TQRgb color)
 {
     m_color = color;
 }

@@ -81,7 +81,7 @@ public:
     const TQChar &operator [] (int pos) { return s[pos]; }
     bool containsOnlyWhitespace() const;
 
-    // ignores trailing garbage, unlike QString
+    // ignores trailing garbage, unlike TQString
     int toInt(bool* ok = 0) const;
 
     tdehtml::Length* toLengthArray(int& len) const;

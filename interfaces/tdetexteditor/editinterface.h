@@ -48,12 +48,12 @@ class KTEXTEDITOR_EXPORT EditInterface
   * slots !!!
   */
     /**
-    * @return the complete document as a single QString
+    * @return the complete document as a single TQString
     */
     virtual TQString text () const = 0;
 
     /**
-    * @return a QString
+    * @return a TQString
     */
     virtual TQString text ( uint startLine, uint startCol, uint endLine, uint endCol ) const = 0;
 

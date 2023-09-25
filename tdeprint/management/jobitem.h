@@ -40,7 +40,7 @@ public:
 private:
 	KMJob	*m_job;
 	int	m_ID;
-	QString	m_uri;
+	TQString	m_uri;
 };
 
 inline int JobItem::jobID() const

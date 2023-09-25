@@ -40,7 +40,7 @@ TQString KLpdPrinterImpl::executable()
 
 bool KLpdPrinterImpl::setupCommand(TQString& cmd, KPrinter *printer)
 {
-	QString	exestr = executable();
+	TQString	exestr = executable();
 	if (exestr.isEmpty())
 	{
 		printer->setErrorMessage(i18n("The <b>%1</b> executable could not be found in your path. Check your installation.").arg("lpr"));

@@ -81,7 +81,7 @@ void KMListViewItem::updatePrinter(KMPrinter *p)
 		int	st(p->isValid() ? (int)TDEIcon::DefaultState : (int)TDEIcon::LockOverlay);
 		m_state = ((p->isHardDefault() ? 0x1 : 0x0) | (p->ownSoftDefault() ? 0x2 : 0x0) | (p->isValid() ? 0x4 : 0x0));
 		update = (oldstate != m_state);
-		QString	name = (p->isVirtual() ? p->instanceName() : p->name());
+		TQString	name = (p->isVirtual() ? p->instanceName() : p->name());
 		if (name != text(0))
 			setText(0, name);
 		setPixmap(0, SmallIcon(p->pixmap(), 0, st));

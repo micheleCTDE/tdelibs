@@ -54,7 +54,7 @@ protected slots:
 	void slotExited( TDEProcess* );
 
 private:
-	QString	m_buffer;
+	TQString	m_buffer;
 	TQStringList m_tempfiles;
 	TQString m_output, m_tempoutput, m_command;
 	int m_state;

@@ -129,7 +129,7 @@ static KLibFactory* componentFactory()
 
 static bool continuePrint(const TQString& msg_, TQWidget *parent, bool previewOnly)
 {
-	QString	msg(msg_);
+	TQString	msg(msg_);
 	if (previewOnly)
 	{
 		KMessageBox::error(parent, msg);
@@ -275,7 +275,7 @@ bool KPrintPreview::preview(const TQString& file, bool previewOnly, WId parentId
 		exe = conf->readPathEntry("PreviewCommand", "gv");
 		if (TDEStandardDirs::findExe(exe).isEmpty())
 		{
-			QString	msg = i18n("The preview program %1 cannot be found. "
+			TQString	msg = i18n("The preview program %1 cannot be found. "
 						       "Check that the program is correctly installed and "
 						       "located in a directory included in your PATH "
 						       "environment variable.").arg(exe);
@@ -314,7 +314,7 @@ bool KPrintPreview::preview(const TQString& file, bool previewOnly, WId parentId
 	// start the preview process
 	if (!proc.startPreview())
 	{
-		QString	msg = i18n("Preview failed: unable to start program %1.").arg(exe);
+		TQString	msg = i18n("Preview failed: unable to start program %1.").arg(exe);
 		return continuePrint(msg, parentW, previewOnly);
 	}
 	else if (!previewOnly)

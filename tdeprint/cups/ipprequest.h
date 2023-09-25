@@ -102,7 +102,7 @@ protected:
 
 private:
 	ipp_t	*request_;
-	QString	host_;
+	TQString	host_;
 	int 	port_;
 	bool	connect_;
 	int	dump_;

@@ -32,15 +32,15 @@ class TQPainter;
 namespace tdehtml
 {
     class RenderObject;
-     const QRgb transparentColor = 0x00000000;
-     const QRgb invertedColor    = 0x00000002;
+     const TQRgb transparentColor = 0x00000000;
+     const TQRgb invertedColor    = 0x00000002;
 
     extern TQPainter *printpainter;
     void setPrintPainter( TQPainter *printer );
     
     bool hasSufficientContrast(const TQColor &c1, const TQColor &c2);
     TQColor retrieveBackgroundColor(const RenderObject *obj);
-    QRgb tqRgbaFromHsla(double h, double s, double l, double a);
+    TQRgb tqRgbaFromHsla(double h, double s, double l, double a);
 
     //enumerator for findSelectionNode
     enum FindSelectionResult { SelectionPointBefore,

@@ -52,7 +52,7 @@ DEALINGS IN THE SOFTWARE.
 #include <X11/Xatom.h>
 
 class TDESelectionOwnerPrivate
-    : public QWidget
+    : public TQWidget
     {
     public:
         TDESelectionOwnerPrivate( TDESelectionOwner* owner );
@@ -367,7 +367,7 @@ Atom TDESelectionOwner::xa_timestamp = None;
 
 
 class TDESelectionWatcherPrivate
-    : public QWidget
+    : public TQWidget
     {
     public:
         TDESelectionWatcherPrivate( TDESelectionWatcher* watcher );

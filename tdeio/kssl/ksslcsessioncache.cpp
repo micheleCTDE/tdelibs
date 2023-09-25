@@ -54,7 +54,7 @@
 
 #ifdef KSSL_HAVE_SSL
 
-typedef QPair<TQString,TQString> KSSLCSession;
+typedef TQPair<TQString,TQString> KSSLCSession;
 typedef TQPtrList<KSSLCSession> KSSLCSessions;
 
 static KSSLCSessions *sessions = 0L;

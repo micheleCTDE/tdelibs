@@ -1953,7 +1953,7 @@ static Length convertToLength( CSSPrimitiveValueImpl *primitiveValue, RenderStyl
 // color mapping code
 struct colorMap {
     int css_value;
-    QRgb color;
+    TQRgb color;
 };
 
 static const colorMap cmap[] = {

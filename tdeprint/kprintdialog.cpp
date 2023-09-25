@@ -554,7 +554,7 @@ void KPrintDialog::initialize(KPrinter *printer)
 
 	if (plist)
 	{
-		QString	oldP = d->m_printers->currentText();
+		TQString	oldP = d->m_printers->currentText();
 		d->m_printers->clear();
 		TQPtrListIterator<KMPrinter>	it(*plist);
 		int 	defsoft(-1), defhard(-1), defsearch(-1);
@@ -969,8 +969,8 @@ void KPrintDialog::slotOpenFileDialog()
 	KMPrinter *prt = KMFactory::self()->manager()->findPrinter(d->m_printers->currentText());
 	if (prt)
 	{
-		QString	mimetype(prt->option("kde-special-mimetype"));
-		QString	ext(prt->option("kde-special-extension"));
+		TQString	mimetype(prt->option("kde-special-mimetype"));
+		TQString	ext(prt->option("kde-special-extension"));
 
 		if (!mimetype.isEmpty())
 		{

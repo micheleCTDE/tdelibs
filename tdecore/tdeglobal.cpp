@@ -139,7 +139,7 @@ void TDEGlobal::setActiveInstance(TDEInstance *i)
 }
 
 /**
- * Create a static QString
+ * Create a static TQString
  *
  * To be used inside functions(!) like:
  * static const TQString &myString = TDEGlobal::staticQString("myText");
@@ -157,7 +157,7 @@ public:
 };
 
 /**
- * Create a static QString
+ * Create a static TQString
  *
  * To be used inside functions(!) like:
  * static const TQString &myString = TDEGlobal::staticQString(i18n("My Text"));

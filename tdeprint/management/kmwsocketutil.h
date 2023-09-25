@@ -26,8 +26,8 @@
 
 struct SocketInfo
 {
-	QString	IP;
-	QString	Name;
+	TQString	IP;
+	TQString	Name;
 	int	Port;
 };
 
