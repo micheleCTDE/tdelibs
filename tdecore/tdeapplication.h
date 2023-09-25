@@ -1452,7 +1452,7 @@ signals:
    * connect to this to monitor global font changes, especially if you are
    * using explicit fonts.
    *
-   * Note: If you derive from a QWidget-based class, a faster method is to
+   * Note: If you derive from a TQWidget-based class, a faster method is to
    *       reimplement TQWidget::fontChange(). This is the preferred way
    *       to get informed about font updates.
    */

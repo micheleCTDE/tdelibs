@@ -352,7 +352,7 @@ class TDEIO_EXPORT KExtendedBookmarkOwner : public TQObject, virtual public KBoo
 {
     TQ_OBJECT
 public:
-    typedef TQValueList<QPair<TQString,TQString> > QStringPairList;
+    typedef TQValueList<TQPair<TQString,TQString> > QStringPairList;
 public slots:
     void fillBookmarksList( KExtendedBookmarkOwner::QStringPairList & list ) { emit signalFillBookmarksList( list ); };
 signals:

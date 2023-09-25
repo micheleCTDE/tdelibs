@@ -35,13 +35,13 @@ KFoomaticPrinterImpl::~KFoomaticPrinterImpl()
 // look for executable
 TQString KFoomaticPrinterImpl::executable()
 {
-	QString	exe = TDEStandardDirs::findExe("foomatic-printjob");
+	TQString	exe = TDEStandardDirs::findExe("foomatic-printjob");
 	return exe;
 }
 
 bool KFoomaticPrinterImpl::setupCommand(TQString& cmd, KPrinter *printer)
 {
-	QString		exe = executable();
+	TQString		exe = executable();
 	if (!exe.isEmpty())
 	{
 		cmd = exe + TQString::fromLatin1(" -P %1 -# %2").arg(quote(printer->printerName())).arg(printer->numCopies());

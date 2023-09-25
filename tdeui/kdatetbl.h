@@ -186,7 +186,7 @@ public slots:
    */
   void close(int r);
   /**
-   * Hides the widget. Reimplemented from QWidget
+   * Hides the widget. Reimplemented from TQWidget
    */
   void hide();
 

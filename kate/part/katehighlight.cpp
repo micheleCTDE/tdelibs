@@ -1289,7 +1289,7 @@ void KateHighlighting::generateContextStack(int *ctxNum, int ctx, TQMemArray<sho
  */
 int KateHighlighting::makeDynamicContext(KateHlContext *model, const TQStringList *args)
 {
-  QPair<KateHlContext *, TQString> key(model, args->front());
+  TQPair<KateHlContext *, TQString> key(model, args->front());
   short value;
 
   if (dynamicCtxs.contains(key))
@@ -1694,7 +1694,7 @@ void KateHighlighting::getKateHlItemDataList (uint schema, KateHlItemDataList &l
 
       TQString tmp=s[0]; if (!tmp.isEmpty()) p->defStyleNum=tmp.toInt();
 
-      QRgb col;
+      TQRgb col;
 
       tmp=s[1]; if (!tmp.isEmpty()) {
          col=tmp.toUInt(0,16); p->setTextColor(col); }
@@ -3281,7 +3281,7 @@ void KateHlManager::getDefaults(uint schema, KateAttributeList &list)
         s << "";
 
       TQString tmp;
-      QRgb col;
+      TQRgb col;
 
       tmp=s[0]; if (!tmp.isEmpty()) {
          col=tmp.toUInt(0,16); i->setTextColor(col); }

@@ -52,7 +52,7 @@ protected:
 private:
 	TQPtrList<CupsdPage>	pagelist_;
 	CupsdConf		*conf_;
-	QString			filename_;
+	TQString			filename_;
 };
 
 #endif

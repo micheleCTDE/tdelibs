@@ -128,7 +128,7 @@ class TDECORE_EXPORT KURL
 {
 public:
   /**
-   * Flags to choose how file: URLs are treated when creating their QString
+   * Flags to choose how file: URLs are treated when creating their TQString
    * representation with prettyURL(int,AdjustementFlags)
    *
    * However it is recommended to use pathOrURL() instead of this variant of prettyURL()

@@ -96,10 +96,10 @@ class TDECORE_EXPORT TDEAccel : public TQAccel
  public:
 	/**
 	 * Creates a new TDEAccel that watches @p pParent, which is also
-	 * the QObject's parent.
+	 * the TQObject's parent.
 	 *
 	 * @param pParent the parent and widget to watch for key strokes
-	 * @param psName the name of the QObject
+	 * @param psName the name of the TQObject
 	 */
 	TDEAccel( TQWidget* pParent, const char* psName = 0 );
 
@@ -107,8 +107,8 @@ class TDECORE_EXPORT TDEAccel : public TQAccel
 	 * Creates a new TDEAccel that watches @p watch.
 	 *
 	 * @param watch the widget to watch for key strokes
-	 * @param parent the parent of the QObject
-	 * @param psName the name of the QObject
+	 * @param parent the parent of the TQObject
+	 * @param psName the name of the TQObject
 	 */
 	TDEAccel( TQWidget* watch, TQObject* parent, const char* psName = 0 );
 	virtual ~TDEAccel();

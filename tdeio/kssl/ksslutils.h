@@ -45,7 +45,7 @@ class TQDateTime;
  *
  *  @param tm the OpenSSL ASN1_UTCTIME pointer
  *
- *  @return the date formatted in a QString
+ *  @return the date formatted in a TQString
  *  @see ASN1_UTCTIME_QDateTime
  */
 KDE_EXPORT TQString ASN1_UTCTIME_QString(ASN1_UTCTIME *tm);
@@ -66,7 +66,7 @@ KDE_EXPORT TQDateTime ASN1_UTCTIME_QDateTime(ASN1_UTCTIME *tm, int *isGmt);
  *
  *  @param aint the OpenSSL ASN1_INTEGER pointer
  *
- *  @return the number formatted in a QString
+ *  @return the number formatted in a TQString
  */
 KDE_EXPORT TQString ASN1_INTEGER_QString(ASN1_INTEGER *aint);
 #endif

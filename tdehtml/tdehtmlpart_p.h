@@ -146,10 +146,10 @@ class TDEHTMLWalletQueue : public TQObject
 #ifndef TDEHTML_NO_WALLET
     TDEWallet::Wallet *wallet;
 #endif // TDEHTML_NO_WALLET
-    typedef QPair<DOM::HTMLFormElementImpl*, TQGuardedPtr<DOM::DocumentImpl> > Caller;
+    typedef TQPair<DOM::HTMLFormElementImpl*, TQGuardedPtr<DOM::DocumentImpl> > Caller;
     typedef TQValueList<Caller> CallerList;
     CallerList callers;
-    TQValueList<QPair<TQString, TQMap<TQString, TQString> > > savers;
+    TQValueList<TQPair<TQString, TQMap<TQString, TQString> > > savers;
 
   signals:
     void walletOpened(TDEWallet::Wallet*);
@@ -172,7 +172,7 @@ class TDEHTMLWalletQueue : public TQObject
           }
         }
         wallet->setFolder(TDEWallet::Wallet::FormDataFolder());
-        for (TQValueList<QPair<TQString, TQMap<TQString, TQString> > >::Iterator i = savers.begin(); i != savers.end(); ++i) {
+        for (TQValueList<TQPair<TQString, TQMap<TQString, TQString> > >::Iterator i = savers.begin(); i != savers.end(); ++i) {
           wallet->writeMap((*i).first, (*i).second);
         }
       }

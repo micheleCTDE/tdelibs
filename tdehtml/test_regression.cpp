@@ -994,12 +994,12 @@ bool RegressionTest::imageEqual( const TQImage &lhsi, const TQImage &rhsi )
 
     for ( int y = 0; y < h; ++y )
     {
-        QRgb* ls = ( QRgb* ) lhsi.scanLine( y );
-        QRgb* rs = ( QRgb* ) rhsi.scanLine( y );
+        TQRgb* ls = ( TQRgb* ) lhsi.scanLine( y );
+        TQRgb* rs = ( TQRgb* ) rhsi.scanLine( y );
         if ( memcmp( ls, rs, bytes ) ) {
             for ( int x = 0; x < w; ++x ) {
-                QRgb l = ls[x];
-                QRgb r = rs[x];
+                TQRgb l = ls[x];
+                TQRgb r = rs[x];
                 if ( ( abs( tqRed( l ) - tqRed(r ) ) < 20 ) &&
                      ( abs( tqGreen( l ) - tqGreen(r ) ) < 20 ) &&
                      ( abs( tqBlue( l ) - tqBlue(r ) ) < 20 ) )

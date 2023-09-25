@@ -125,7 +125,7 @@ void KMInfoPage::setPrinter(KMPrinter *p)
 		m_uri->setText(p->uri().prettyURL());
 		if (p->isClass(false))
 		{
-			QString	s;
+			TQString	s;
 			for (TQStringList::ConstIterator it=p->members().begin(); it!=p->members().end(); ++it)
 				s.append(KURL(*it).prettyURL() + ", ");
 			s.truncate(s.length()-2);

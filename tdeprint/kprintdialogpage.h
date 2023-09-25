@@ -144,7 +144,7 @@ public:
 	 * @returns the page title
 	 * @see setTitle()
 	 */
-	QString	title() const 			{ return m_title; }
+	TQString	title() const 			{ return m_title; }
 	/**
 	 * Set the page title. This title will be used as tab name for this page in the print
 	 * dialog.
@@ -183,7 +183,7 @@ protected:
 	KMPrinter	*m_printer;
 	DrMain		*m_driver;
 	int 		m_ID;
-	QString		m_title;
+	TQString		m_title;
 	bool		m_onlyreal;
 };
 

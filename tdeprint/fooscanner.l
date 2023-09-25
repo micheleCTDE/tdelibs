@@ -72,7 +72,7 @@ D        [[:digit:]]
 
 %%
 
-void tdeprint_foomatic2scanner_init( QIODevice *d )
+void tdeprint_foomatic2scanner_init( TQIODevice *d )
 {
 	tdeprint_foomatic2scanner_device = d;
 }

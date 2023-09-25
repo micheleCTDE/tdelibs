@@ -37,7 +37,7 @@ int SMTPClientStatus[] = {
 
 #define SMTP_READ_BUFFER_SIZE 256
 
-class SMTP:public QObject
+class SMTP:public TQObject
 {
     TQ_OBJECT
 public:

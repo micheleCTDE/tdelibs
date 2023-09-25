@@ -41,7 +41,7 @@ void GsChecker::loadDriverList()
 	if (proc.open("gs -h",IO_ReadOnly))
 	{
 		QTextStream	t(&proc);
-		QString	buffer, line;
+		TQString	buffer, line;
 		bool	ok(false);
 		while (!t.eof())
 		{

@@ -70,7 +70,7 @@ public:
      * or 0L if no scan-support
      * is available. Pass a suitable @p parent widget, if you like. If you
      * don't you have to 'delete' the returned pointer yourself.
-     * @param parent the QWidget's parent, or 0
+     * @param parent the TQWidget's parent, or 0
      * @param name the name of the TQObject, can be 0
      * @param modal if true the dialog is model
      * @return the KScanDialog, or 0 if the function failed
@@ -100,7 +100,7 @@ protected:
      * @param dialogFace the KDialogBase::DialogType
      * @param buttonMask a ORed mask of all buttons (see
      * KDialogBase::ButtonCode)
-     * @param parent the QWidget's parent, or 0
+     * @param parent the TQWidget's parent, or 0
      * @param name the name of the TQObject, can be 0
      * @param modal if true the dialog is model
      * @see KDialogBase
@@ -187,7 +187,7 @@ public:
     /**
      * Your library should reimplement this method to return your KScanDialog
      * derived dialog.
-     * @param parent the QWidget's parent, or 0
+     * @param parent the TQWidget's parent, or 0
      * @param name the name of the TQObject, can be 0
      * @param modal if true the dialog is model
      */
@@ -197,7 +197,7 @@ public:
 protected:
     /**
      * Creates a new KScanDialogFactory.
-     * @param parent the QWidget's parent, or 0
+     * @param parent the TQWidget's parent, or 0
      * @param name the name of the TQObject, can be 0
      */
     KScanDialogFactory( TQObject *parent=0, const char *name=0 );
@@ -243,7 +243,7 @@ public:
      * or 0L if no OCR-support
      * is available. Pass a suitable @p parent widget, if you like. If you
      * don't you have to 'delete' the returned pointer yourself.
-     * @param parent the QWidget's parent, or 0
+     * @param parent the TQWidget's parent, or 0
      * @param name the name of the TQObject, can be 0
      * @param modal if true the dialog is model
      * @return the KOCRDialog, or 0 if the function failed
@@ -260,7 +260,7 @@ protected:
      * @param dialogFace the KDialogBase::DialogType
      * @param buttonMask a ORed mask of all buttons (see
      * KDialogBase::ButtonCode)
-     * @param parent the QWidget's parent, or 0
+     * @param parent the TQWidget's parent, or 0
      * @param name the name of the TQObject, can be 0
      * @param modal if true the dialog is model
      */
@@ -323,7 +323,7 @@ public:
     /**
      * Your library should reimplement this method to return your KOCRDialog
      * derived dialog.
-     * @param parent the QWidget's parent, or 0
+     * @param parent the TQWidget's parent, or 0
      * @param name the name of the TQObject, can be 0
      * @param modal if true the dialog is model
      */
@@ -333,7 +333,7 @@ public:
 protected:
     /**
      * Creates a new KScanDialogFactory.
-     * @param parent the QWidget's parent, or 0
+     * @param parent the TQWidget's parent, or 0
      * @param name the name of the TQObject, can be 0
      */
     KOCRDialogFactory( TQObject *parent=0, const char *name=0 );

@@ -32,7 +32,7 @@ public:
 	void broadcastOption(const TQString& key, const TQString& value);
 
 private:
-	QString	m_exepath;
+	TQString	m_exepath;
 };
 
 #endif

@@ -56,7 +56,7 @@
         <xsd:annotation>
             <xsd:documentation>
                 
-                The name used for every name and group attribute. Maps to QObject::name() in most cases. 
+                The name used for every name and group attribute. Maps to TQObject::name() in most cases. 
             </xsd:documentation>
         </xsd:annotation>
         <xsd:restriction base="xsd:Name">

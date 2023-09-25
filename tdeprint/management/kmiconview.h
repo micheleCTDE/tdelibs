@@ -40,7 +40,7 @@ protected:
 
 private:
 	int		m_mode;
-	QString		m_pixmap;
+	TQString		m_pixmap;
 	char		m_state;
 	bool		m_isclass;
 };

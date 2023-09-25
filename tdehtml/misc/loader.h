@@ -317,7 +317,7 @@ namespace tdehtml
         TQPixmap* p;
 	TQPixmap* scaled;
 	TQPixmap* bg;
-        QRgb bgColor;
+        TQRgb bgColor;
         TQSize bgSize;
         mutable TQPixmap* pixPart;
 

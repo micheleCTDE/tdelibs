@@ -123,7 +123,7 @@ void OptionNumericView::slotSliderChanged(int value)
 {
 	if (blockSS) return;
 
-	QString	txt;
+	TQString	txt;
 	if (m_integer)
 		txt = TQString::number(value);
 	else
@@ -226,7 +226,7 @@ void OptionListView::slotSelectionChanged()
 {
 	if (blockSS) return;
 
-	QString	s = m_choices[m_list->currentItem()];
+	TQString	s = m_choices[m_list->currentItem()];
 	emit valueChanged(s);
 }
 

@@ -43,10 +43,10 @@ error message is printed to stderr and the command exits with exit-code '2'.
 
 The default selection criteria is "any". Applications can declare their own 
 select_func as they see fit, e.g. konqueror could declare 
-"isDoingProtocol(QString protocol)" and then the following command would 
+"isDoingProtocol(TQString protocol)" and then the following command would 
 select a konqueror mainwindow that is currently handling the help-protocol:
 
-   "dcopfind 'konqueror*'  'konqueror-mainwindow*' 'isDoingProtocol(QString 
+   "dcopfind 'konqueror*'  'konqueror-mainwindow*' 'isDoingProtocol(TQString 
 protocol)' help"
 
 

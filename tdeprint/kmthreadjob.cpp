@@ -44,7 +44,7 @@ KMThreadJob::~KMThreadJob()
 
 TQString KMThreadJob::jobFile()
 {
-	QString	f = locateLocal("data","tdeprint/printjobs");
+	TQString	f = locateLocal("data","tdeprint/printjobs");
 	return f;
 }
 

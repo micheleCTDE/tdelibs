@@ -249,10 +249,10 @@ TQImage convertImage(const TQImage& image, int hue, int saturation, int brightne
 {
 	float	mat[3][3] = {{1.0,0.0,0.0},{0.0,1.0,0.0},{0.0,0.0,1.0}};
 	int	lut[3][3][256];
-	QRgb	c;
+	TQRgb	c;
 	int	r,g,b,v,r2,g2,b2;
 	float	gam = 1.0/(float(gamma)/1000.0);
-	QImage	img(image);
+	TQImage	img(image);
 
 	saturate(mat,saturation*0.01);
 	huerotate(mat,(float)hue);

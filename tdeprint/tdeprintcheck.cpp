@@ -74,7 +74,7 @@ bool KdeprintChecker::check(const TQStringList& uris)
 
 bool KdeprintChecker::checkURL(const KURL& url)
 {
-	QString	prot(url.protocol());
+	TQString	prot(url.protocol());
 	if (prot == "config")
 		return checkConfig(url);
 	else if (prot == "exec")
@@ -89,7 +89,7 @@ bool KdeprintChecker::checkURL(const KURL& url)
 bool KdeprintChecker::checkConfig(const KURL& url)
 {
 	// get the config filename (may contain a path)
-	QString	f(url.path().mid(1));
+	TQString	f(url.path().mid(1));
 	bool	state(false);
 
 	// first check for standard KDE config file
@@ -116,13 +116,13 @@ bool KdeprintChecker::checkConfig(const KURL& url)
 
 bool KdeprintChecker::checkExec(const KURL& url)
 {
-	QString	execname(url.path().mid(1));
+	TQString	execname(url.path().mid(1));
 	return !(TDEStandardDirs::findExe(execname).isEmpty());
 }
 
 bool KdeprintChecker::checkService(const KURL& url)
 {
-	QString	serv(url.path().mid(1));
+	TQString	serv(url.path().mid(1));
 	KExtendedSocket	sock;
 
 	bool	ok;

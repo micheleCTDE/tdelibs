@@ -42,7 +42,7 @@ That way the application's pixmap always remain valid.
 Some example code to get the idea:
 
 Server can publish an icon (test.png) like this:
-   QImage i("test.png");
+   TQImage i("test.png");
    QPixmap p;
    p.convertFromImage(i);
    tqWarning("Handle = %08x", p.handle());

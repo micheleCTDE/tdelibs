@@ -139,7 +139,7 @@ sub userName
 =head2 splitUnnested
 	Helper to split a list using a delimiter, but looking for
 	nesting with (), {}, [] and <>.
-        Example: splitting   int a, QPair<c,b> d, e=","
+        Example: splitting   int a, TQPair<c,b> d, e=","
 	on ',' will give 3 items in the list.
 
 	Parameter: delimiter, string

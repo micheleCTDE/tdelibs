@@ -103,7 +103,7 @@ private:
 		TQ_UINT32 tattoo;		//!< (unique identifier?)
 
 		//! As each tile is read from the file, it is buffered here.
-		uchar tile[TILE_WIDTH * TILE_HEIGHT * sizeof(QRgb)];
+		uchar tile[TILE_WIDTH * TILE_HEIGHT * sizeof(TQRgb)];
 
 		//! The data from tile buffer is copied to the Tile by this
 		//! method.  Depending on the type of the tile (RGB, Grayscale,
@@ -132,13 +132,13 @@ private:
 		TQ_INT32 tattoo;			//!< (unique identifier?)
 		TQ_UINT32 unit;			//!< Units of The GIMP (inch, mm, pica, etc...)
 		TQ_INT32 num_colors;		//!< number of colors in an indexed image
-		TQValueVector<QRgb> palette;	//!< indexed image color palette
+		TQValueVector<TQRgb> palette;	//!< indexed image color palette
 
 		int num_layers;			//!< number of layers
 		Layer layer;			//!< most recently read layer
 
 		bool initialized;		//!< Is the TQImage initialized?
-		TQImage image;			//!< final QImage
+		TQImage image;			//!< final TQImage
 
 		XCFImage(void) : initialized(false) {}
 	};

@@ -50,7 +50,7 @@ bool KMWName::isValid(TQString& msg)
 	}
 	else if (text(0).find(TQRegExp("\\s")) != -1)
 	{
-		QString	conv = text(0);
+		TQString	conv = text(0);
 		conv.replace(TQRegExp("\\s"), "");
 		int result = KMessageBox::warningYesNoCancel(this,
 					i18n("It is usually not a good idea to include spaces "

@@ -87,7 +87,7 @@ public:
 
 protected:
 	TQMap<TQString,TQString>	m_map;
-	QString			m_name;		// used as a search key, better to have defined directly
+	TQString			m_name;		// used as a search key, better to have defined directly
 	Type			m_type;
 	bool			m_conflict;
 };
@@ -212,7 +212,7 @@ public:
 	virtual void setValueText(const TQString& s);
 
 protected:
-	QString	m_value;
+	TQString	m_value;
 };
 
 /**********************************
@@ -336,8 +336,8 @@ public:
 	bool check(DrMain*);
 
 protected:
-	QString		m_opt1, m_opt2;
-	QString		m_choice1, m_choice2;
+	TQString		m_opt1, m_opt2;
+	TQString		m_choice1, m_choice2;
 	DrListOption	*m_option1, *m_option2;
 };
 
@@ -376,7 +376,7 @@ public:
 	TQSize margins() const;
 
 protected:
-	QString	m_name;
+	TQString	m_name;
 	float m_width, m_height, m_left, m_bottom, m_right, m_top;
 };
 

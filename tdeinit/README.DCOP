@@ -26,9 +26,9 @@ void exec_blind(QCString name, QValueList<QCString> argList);
  * 'startup_id' is for application startup notification,
  * "" is the default, "0" for none
  */
-serviceResult start_service_by_name(QString serviceName, QStringList url,
+serviceResult start_service_by_name(TQString serviceName, QStringList url,
     QValueList<QCString> envs, QCString startup_id );
-serviceResult start_service_by_name(QString serviceName, QStringList url)
+serviceResult start_service_by_name(TQString serviceName, QStringList url)
 
 /**
  * Start a service by desktop path.
@@ -48,9 +48,9 @@ serviceResult start_service_by_name(QString serviceName, QStringList url)
  * 'startup_id' is for application startup notification,
  * "" is the default, "0" for none
  */
-serviceResult start_service_by_desktop_path(QString serviceName, QStringList url,
+serviceResult start_service_by_desktop_path(TQString serviceName, QStringList url,
     QValueList<QCString> envs, QCString startup_id );
-serviceResult start_service_by_desktop_path(QString serviceName, QStringList url)
+serviceResult start_service_by_desktop_path(TQString serviceName, QStringList url)
 
 
 /**
@@ -70,14 +70,14 @@ serviceResult start_service_by_desktop_path(QString serviceName, QStringList url
  * 'startup_id' is for application startup notification,
  * "" is the default, "0" for none
  */
-serviceResult start_service_by_desktop_name(QString serviceName, QStringList url,
+serviceResult start_service_by_desktop_name(TQString serviceName, QStringList url,
     QValueList<QCString> envs, QCString startup_id );
-serviceResult start_service_by_desktop_name(QString serviceName, QStringList url)
+serviceResult start_service_by_desktop_name(TQString serviceName, QStringList url)
 
 struct serviceResult
 {
   int result;         // 0 means success. > 0 means error
   QCString dcopName; // Contains DCOP name on success
-  QString error;     // Contains error description on failure.
+  TQString error;     // Contains error description on failure.
 }
 

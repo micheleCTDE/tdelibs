@@ -35,7 +35,7 @@ namespace
 	struct GradientCacheEntry
 	{
 		TQPixmap* m_pixmap;
-		QRgb     m_color;
+		TQRgb     m_color;
 		bool     m_menu;
 		int      m_width;
 		int      m_height;

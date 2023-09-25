@@ -33,7 +33,7 @@
 #include <windows.h>
 #include "qt_windows.h"
 #include <win32_utils.h>
-static QRgb qt_colorref2qrgb(COLORREF col)
+static TQRgb qt_colorref2qrgb(COLORREF col)
 {
     return tqRgb(GetRValue(col),GetGValue(col),GetBValue(col));
 }

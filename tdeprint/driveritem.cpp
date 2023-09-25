@@ -44,7 +44,7 @@ void DriverItem::updateText()
 {
 	if (m_item)
 	{
-		QString	s(m_item->get("text"));
+		TQString	s(m_item->get("text"));
 		if (m_item->isOption())
 			s.append(TQString::fromLatin1(": <%1>").arg(m_item->prettyText()));
 		if (m_item->type() == DrBase::List)
@@ -96,7 +96,7 @@ void DriverItem::paintCell(TQPainter *p, const TQColorGroup& cg, int, int width,
 	else
 	{
 		int	w1(0);
-		QString	s(m_item->get("text") + ": <");
+		TQString	s(m_item->get("text") + ": <");
 		w1 = p->fontMetrics().width(s);
 		p->setPen(cg.text());
 		p->drawText(w,0,w1,height(),Qt::AlignLeft|Qt::AlignVCenter,s);

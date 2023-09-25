@@ -227,7 +227,7 @@ int main(int argc, char** argv)
 
 		for (int pos=0; pos<size; pos++)
 		{
-			QRgb basePix = (QRgb)*read;
+			TQRgb basePix = (TQRgb)*read;
 
 			if (tqAlpha(basePix) != 255)
 				reallySolid = false;
@@ -245,7 +245,7 @@ int main(int argc, char** argv)
 		read  = reinterpret_cast< TQ_UINT32* >(input.bits() );
 		for (int pos=0; pos<size; pos++)
 		{
-			QRgb basePix = (QRgb)*read;
+			TQRgb basePix = (TQRgb)*read;
 			//cout<<(r*destAlpha.alphas[pos])<<"\n";
 			//cout<<(int)destAlpha.alphas[pos]<<"\n";
 			TQColor clr(basePix);

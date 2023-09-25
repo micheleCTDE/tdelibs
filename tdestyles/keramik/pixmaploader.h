@@ -67,8 +67,8 @@ namespace Keramik
 			int m_id;
 			int m_width;
 			int m_height;
-			QRgb m_colorCode;
-			QRgb m_bgCode;
+			TQRgb m_colorCode;
+			TQRgb m_bgCode;
 			bool    m_disabled;
 			bool    m_blended;
 

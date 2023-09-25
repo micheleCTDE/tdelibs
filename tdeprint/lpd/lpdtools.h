@@ -38,8 +38,8 @@ public:
 	TQString arg(const TQString& key) const 	{ return m_args[key]; }
 	TQString comment(int i);
 private:
-	QString			m_name;
-	QString			m_comment;
+	TQString			m_name;
+	TQString			m_comment;
 	TQMap<TQString,TQString>	m_args;
 };
 
@@ -48,13 +48,13 @@ private:
 struct Resolution
 {
 	int 	xdpi, ydpi;
-	QString	comment;
+	TQString	comment;
 };
 
 struct BitsPerPixel
 {
-	QString	bpp;
-	QString	comment;
+	TQString	bpp;
+	TQString	comment;
 };
 
 class PrinttoolEntry
@@ -64,7 +64,7 @@ public:
 	bool readEntry(TQTextStream& t);
 	DrMain* createDriver();
 private:
-	QString			m_name, m_gsdriver, m_description, m_about;
+	TQString			m_name, m_gsdriver, m_description, m_about;
 	TQPtrList<Resolution>	m_resolutions;
 	TQPtrList<BitsPerPixel>	m_depths;
 };

@@ -108,7 +108,7 @@ DistributionList::Entry::List DistributionList::entries() const
   return mEntries;
 }
 
-typedef TQValueList< QPair<TQString, TQString> > MissingEntryList;
+typedef TQValueList< TQPair<TQString, TQString> > MissingEntryList;
 
 class DistributionListManager::DistributionListManagerPrivate
 {

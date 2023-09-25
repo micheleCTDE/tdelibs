@@ -49,8 +49,8 @@ class TDECORE_EXPORT TDEGlobalAccel : public TQObject
 	/**
 	 * Creates a new TDEGlobalAccel object with the given pParent and
 	 * psName.
-	 * @param pParent the parent of the QObject
-	 * @param psName the name of the QObject
+	 * @param pParent the parent of the TQObject
+	 * @param psName the name of the TQObject
 	 */
 	TDEGlobalAccel( TQObject* pParent, const char* psName = 0 );
 	virtual ~TDEGlobalAccel();

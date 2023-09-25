@@ -6,7 +6,7 @@
 #include <tqpen.h>
 #include <tqvariant.h>
 
-class TestWidget : public QWidget
+class TestWidget : public TQWidget
 {
 
 public:

@@ -27,7 +27,7 @@ class RGB
   public:
     RGB() { }
 
-    RGB( const QRgb color )
+    RGB( const TQRgb color )
     {
       r = tqRed( color );
       g = tqGreen( color );
@@ -44,12 +44,12 @@ class Palette
   public:
     Palette() { }
 
-    void setColor( int i, const QRgb color )
+    void setColor( int i, const TQRgb color )
     {
       rgb[ i ] = RGB( color );
     }
 
-    QRgb color( int i ) const
+    TQRgb color( int i ) const
     {
       return tqRgb( rgb[ i ].r, rgb[ i ].g, rgb[ i ].b );
     }

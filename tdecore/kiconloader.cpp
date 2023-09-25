@@ -812,7 +812,7 @@ TQPixmap TDEIconLoader::loadIcon(const TQString& _name, TDEIcon::Group group, in
 	        *img = img->convertDepth(32);
             for (int y = 0; y < img->height(); y++)
             {
-		QRgb *line = reinterpret_cast<QRgb *>(img->scanLine(y));
+		TQRgb *line = reinterpret_cast<TQRgb *>(img->scanLine(y));
                 for (int x = 0; x < img->width();  x++)
                     line[x] = (line[x] & 0x00ffffff) | (TQMIN(0x80, tqAlpha(line[x])) << 24);
 	    }
@@ -851,8 +851,8 @@ TQPixmap TDEIconLoader::loadIcon(const TQString& _name, TDEIcon::Group group, in
              line < favIcon.height();
              ++line )
         {
-            QRgb* fpos = reinterpret_cast< QRgb* >( favIcon.scanLine( line ));
-            QRgb* ipos = reinterpret_cast< QRgb* >( img->scanLine( line + y )) + x;
+            TQRgb* fpos = reinterpret_cast< TQRgb* >( favIcon.scanLine( line ));
+            TQRgb* ipos = reinterpret_cast< TQRgb* >( img->scanLine( line + y )) + x;
             for( int i = 0;
                  i < favIcon.width();
                  ++i, ++fpos, ++ipos )

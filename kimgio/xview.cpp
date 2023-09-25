@@ -144,15 +144,15 @@ KDE_EXPORT void kimgio_xv_write( TQImageIO *imageio )
 			int r, g, b;
 			if ( image.depth() == 32 )
 			{
-				QRgb *data32 = (QRgb*) data;
+				TQRgb *data32 = (TQRgb*) data;
 				r = tqRed( *data32 ) >> 5;
 				g = tqGreen( *data32 ) >> 5;		
 				b = tqBlue( *data32 ) >> 6;
-				data += sizeof( QRgb );
+				data += sizeof( TQRgb );
 			}
 			else 
 			{
-				QRgb color = image.color( *data );
+				TQRgb color = image.color( *data );
 				r = tqRed( color ) >> 5;
 				g = tqGreen( color ) >> 5;		
 				b = tqBlue( color ) >> 6;

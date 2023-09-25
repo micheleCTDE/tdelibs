@@ -251,7 +251,7 @@ class KateHighlighting
     TQValueVector<KateHlContext*> m_contexts;
     inline KateHlContext *contextNum (uint n) { if (n < m_contexts.size()) return m_contexts[n]; return 0; }
 
-    TQMap< QPair<KateHlContext *, TQString>, short> dynamicCtxs;
+    TQMap< TQPair<KateHlContext *, TQString>, short> dynamicCtxs;
 
     // make them pointers perhaps
     KateEmbeddedHlInfos embeddedHls;

@@ -55,7 +55,7 @@ unsigned char *p = csess;
 		return TQString::null;
 	}
 
-	// encode it into a QString
+	// encode it into a TQString
 	qba.duplicate((const char*)csess, slen);
 	delete[] csess;
 	rc = KCodecs::base64Encode(qba);

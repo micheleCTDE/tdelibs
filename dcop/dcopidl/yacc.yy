@@ -42,14 +42,14 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 extern int yylex();
 
-// extern QString idl_lexFile;
+// extern TQString idl_lexFile;
 extern int idl_line_no;
 extern int function_mode;
 
 static int dcop_area = 0;
 static int dcop_signal_area = 0;
 
-static QString in_namespace( "" );
+static TQString in_namespace( "" );
 
 void dcopidlInitFlex( const char *_code );
 
@@ -66,7 +66,7 @@ void yyerror( const char *s )
 %union
 {
   long   _int;
-  QString        *_str;
+  TQString        *_str;
   unsigned short          _char;
   double _float;
 }
@@ -306,7 +306,7 @@ Identifier
 	  $$ = $1;
 	}
 	| T_IDENTIFIER T_SCOPE Identifier {
-	   QString* tmp = new QString( "%1::%2" );
+	   TQString* tmp = new TQString( "%1::%2" );
            *tmp = tmp->arg(*($1)).arg(*($3));
            $$ = tmp;
 	}
@@ -315,13 +315,13 @@ Identifier
 super_class_name
 	: Identifier
 	  {
-		QString* tmp = new QString( "    <SUPER>%1</SUPER>\n" );
+		TQString* tmp = new TQString( "    <SUPER>%1</SUPER>\n" );
 		*tmp = tmp->arg( *($1) );
 		$$ = tmp;
 	  }
 	| Identifier T_LESS type_list T_GREATER
 	  {
-		QString* tmp = new QString( "    <SUPER>%1</SUPER>\n" );
+		TQString* tmp = new TQString( "    <SUPER>%1</SUPER>\n" );
 		*tmp = tmp->arg( *($1) + "&lt;" + *($3) + "&gt;" );
 		$$ = tmp;
 	  }
@@ -346,7 +346,7 @@ super_classes
 	| super_class T_COMMA super_classes
 	  {
 		/* $$ = $1; */
-		$$ = new QString( *($1) + *($3) );
+		$$ = new TQString( *($1) + *($3) );
 	  }
 	;
 
@@ -357,7 +357,7 @@ class_header
 	  }
 	| T_LEFT_CURLY_BRACKET
 	  {
-		$$ = new QString( "" );
+		$$ = new TQString( "" );
 	  }
 	;
 
@@ -371,19 +371,19 @@ opt_semicolon
 body
 	: T_RIGHT_CURLY_BRACKET
 	  {
-		$$ = new QString( "" );
+		$$ = new TQString( "" );
 	  }
 	| typedef body
 	  {
-		$$ = new QString( *($1) + *($2) );
+		$$ = new TQString( *($1) + *($2) );
 	  }
 	| T_INLINE function body
 	  {
-		$$ = new QString( *($2) + *($3) );
+		$$ = new TQString( *($2) + *($3) );
 	  }
 	| function body
 	  {
-		$$ = new QString( *($1) + *($2) );
+		$$ = new TQString( *($1) + *($2) );
 	  }
 	| dcop_signal_area_begin body
 	  {
@@ -474,11 +474,11 @@ typedef
 	: T_TYPEDEF Identifier T_LESS type_list T_GREATER Identifier T_SEMICOLON
 	  {
 		if (dcop_area) {
- 		  QString* tmp = new QString("<TYPEDEF name=\"%1\" template=\"%2\"><PARAM %3</TYPEDEF>\n");
+ 		  TQString* tmp = new TQString("<TYPEDEF name=\"%1\" template=\"%2\"><PARAM %3</TYPEDEF>\n");
 		  *tmp = tmp->arg( *($6) ).arg( *($2) ).arg( *($4) );
 		  $$ = tmp;
 		} else {
-		  $$ = new QString("");
+		  $$ = new TQString("");
 		}
 	  }
 	| T_TYPEDEF Identifier T_LESS type_list T_GREATER T_SCOPE T_IDENTIFIER Identifier T_SEMICOLON
@@ -500,26 +500,26 @@ const_qualifier
 	;
 
 int_type
-	: T_SIGNED { $$ = new QString("signed int"); }
-	| T_SIGNED T_INT { $$ = new QString("signed int"); }
-	| T_UNSIGNED { $$ = new QString("unsigned int"); }
-	| T_UNSIGNED T_INT { $$ = new QString("unsigned int"); }
-	| T_SIGNED T_SHORT { $$ = new QString("signed short int"); }
-	| T_SIGNED T_SHORT T_INT { $$ = new QString("signed short int"); }
-	| T_SIGNED T_LONG { $$ = new QString("signed long int"); }
-	| T_SIGNED T_LONG T_INT { $$ = new QString("signed long int"); }
-	| T_UNSIGNED T_SHORT { $$ = new QString("unsigned short int"); }
-	| T_UNSIGNED T_SHORT T_INT { $$ = new QString("unsigned short int"); }
-	| T_UNSIGNED T_LONG { $$ = new QString("unsigned long int"); }
-	| T_UNSIGNED T_LONG T_INT { $$ = new QString("unsigned long int"); }
-	| T_INT { $$ = new QString("int"); }
-	| T_LONG { $$ = new QString("long int"); }
-	| T_LONG T_INT { $$ = new QString("long int"); }
-	| T_SHORT { $$ = new QString("short int"); }
-	| T_SHORT T_INT { $$ = new QString("short int"); }
-	| T_CHAR { $$ = new QString("char"); }
-	| T_SIGNED T_CHAR { $$ = new QString("signed char"); }
-	| T_UNSIGNED T_CHAR { $$ = new QString("unsigned char"); }
+	: T_SIGNED { $$ = new TQString("signed int"); }
+	| T_SIGNED T_INT { $$ = new TQString("signed int"); }
+	| T_UNSIGNED { $$ = new TQString("unsigned int"); }
+	| T_UNSIGNED T_INT { $$ = new TQString("unsigned int"); }
+	| T_SIGNED T_SHORT { $$ = new TQString("signed short int"); }
+	| T_SIGNED T_SHORT T_INT { $$ = new TQString("signed short int"); }
+	| T_SIGNED T_LONG { $$ = new TQString("signed long int"); }
+	| T_SIGNED T_LONG T_INT { $$ = new TQString("signed long int"); }
+	| T_UNSIGNED T_SHORT { $$ = new TQString("unsigned short int"); }
+	| T_UNSIGNED T_SHORT T_INT { $$ = new TQString("unsigned short int"); }
+	| T_UNSIGNED T_LONG { $$ = new TQString("unsigned long int"); }
+	| T_UNSIGNED T_LONG T_INT { $$ = new TQString("unsigned long int"); }
+	| T_INT { $$ = new TQString("int"); }
+	| T_LONG { $$ = new TQString("long int"); }
+	| T_LONG T_INT { $$ = new TQString("long int"); }
+	| T_SHORT { $$ = new TQString("short int"); }
+	| T_SHORT T_INT { $$ = new TQString("short int"); }
+	| T_CHAR { $$ = new TQString("char"); }
+	| T_SIGNED T_CHAR { $$ = new TQString("signed char"); }
+	| T_UNSIGNED T_CHAR { $$ = new TQString("unsigned char"); }
 	;
 
 asterisks
@@ -530,12 +530,12 @@ asterisks
 params
 	: /* empty */
 	  {
-		$$ = new QString( "" );
+		$$ = new TQString( "" );
 	  }
 	| param
 	| params T_COMMA param
 	  {
-		$$ = new QString( *($1) + *($3) );
+		$$ = new TQString( *($1) + *($3) );
 	  }
 	;
 
@@ -546,13 +546,13 @@ type_name
 	| T_STRUCT Identifier { $$ = $2; }
 	| T_CLASS Identifier { $$ = $2; }
 	| Identifier T_LESS templ_type_list T_GREATER {
-		QString *tmp = new QString("%1&lt;%2&gt;");
+		TQString *tmp = new TQString("%1&lt;%2&gt;");
 		*tmp = tmp->arg(*($1));
 		*tmp = tmp->arg(*($3));
 		$$ = tmp;
 	 }
 	| Identifier T_LESS templ_type_list T_GREATER T_SCOPE Identifier{
-		QString *tmp = new QString("%1&lt;%2&gt;::%3");
+		TQString *tmp = new TQString("%1&lt;%2&gt;::%3");
 		*tmp = tmp->arg(*($1));
 		*tmp = tmp->arg(*($3));
 		*tmp = tmp->arg(*($6));
@@ -564,7 +564,7 @@ type_name
 templ_type_list
 	: templ_type T_COMMA templ_type_list
 	  {
-	    $$ = new QString(*($1) + "," + *($3));
+	    $$ = new TQString(*($1) + "," + *($3));
 	  }
 	| templ_type
   	  {
@@ -595,24 +595,24 @@ type
 	  }
 	| T_CONST type_name T_AMPERSAND {
 	     if (dcop_area) {
-	  	QString* tmp = new QString("<TYPE  qleft=\"const\" qright=\"" AMP_ENTITY "\">%1</TYPE>");
+	  	TQString* tmp = new TQString("<TYPE  qleft=\"const\" qright=\"" AMP_ENTITY "\">%1</TYPE>");
 		*tmp = tmp->arg( *($2) );
 		$$ = tmp;
 	     }
 	  }
 	| T_CONST type_name %prec T_UNIMPORTANT {
-		QString* tmp = new QString("<TYPE>%1</TYPE>");
+		TQString* tmp = new TQString("<TYPE>%1</TYPE>");
 		*tmp = tmp->arg( *($2) );
 		$$ = tmp;
 	}
     | type_name T_CONST %prec T_UNIMPORTANT {
-        QString* tmp = new QString("<TYPE>%1</TYPE>");
+        TQString* tmp = new TQString("<TYPE>%1</TYPE>");
         *tmp = tmp->arg( *($1) );
         $$ = tmp;
     }
     | type_name T_CONST T_AMPERSAND { 
         if (dcop_area) { 
-           QString* tmp = new QString("<TYPE  qleft=\"const\" qright=\"" AMP_ENTITY "\">%1</TYPE>"); 
+           TQString* tmp = new TQString("<TYPE  qleft=\"const\" qright=\"" AMP_ENTITY "\">%1</TYPE>"); 
            *tmp = tmp->arg( *($1) ); 
            $$ = tmp; 
         } 
@@ -623,7 +623,7 @@ type
 	  }
 
 	| type_name %prec T_UNIMPORTANT {
-		QString* tmp = new QString("<TYPE>%1</TYPE>");
+		TQString* tmp = new TQString("<TYPE>%1</TYPE>");
 		*tmp = tmp->arg( *($1) );
 		$$ = tmp;
 	}
@@ -637,7 +637,7 @@ type
 type_list
 	: type T_COMMA type_list
 	  {
-	    $$ = new QString(*($1) + "," + *($3));
+	    $$ = new TQString(*($1) + "," + *($3));
 	  }
 	| type
   	  {
@@ -649,25 +649,25 @@ param
 	: type Identifier default
 	  {
 		if (dcop_area) {
-		   QString* tmp = new QString("\n        <ARG>%1<NAME>%2</NAME></ARG>");
+		   TQString* tmp = new TQString("\n        <ARG>%1<NAME>%2</NAME></ARG>");
   		   *tmp = tmp->arg( *($1) );
   		   *tmp = tmp->arg( *($2) );
 		   $$ = tmp;		
-		} else $$ = new QString();
+		} else $$ = new TQString();
 	  }
 	| type default
 	  {
 		if (dcop_area) {
-		   QString* tmp = new QString("\n        <ARG>%1</ARG>");
+		   TQString* tmp = new TQString("\n        <ARG>%1</ARG>");
   		   *tmp = tmp->arg( *($1) );
 		   $$ = tmp;		
-		} else $$ = new QString();
+		} else $$ = new TQString();
 	  }
 	| T_TRIPLE_DOT
 	  {
 		if (dcop_area)
 			yyerror("variable arguments not supported in dcop area.");
-		$$ = new QString("");
+		$$ = new TQString("");
 	  }
 	;
 
@@ -715,8 +715,8 @@ function_header
 	: type Identifier T_LEFT_PARANTHESIS params T_RIGHT_PARANTHESIS const_qualifier
 	  {
 	     if (dcop_area || dcop_signal_area) {
-		QString* tmp = 0;
-                tmp = new QString(
+		TQString* tmp = 0;
+                tmp = new TQString(
                         "    <%4>\n"
                         "        %2\n"
                         "        <NAME>%1</NAME>"
@@ -726,19 +726,19 @@ function_header
 		*tmp = tmp->arg( *($1) );
                 *tmp = tmp->arg( *($4) );
                 
-                QString tagname = (dcop_signal_area) ? "SIGNAL" : "FUNC";
-                QString attr = ($6) ? " qual=\"const\"" : "";
-                *tmp = tmp->arg( QString("%1%2").arg(tagname).arg(attr) );
-                *tmp = tmp->arg( QString("%1").arg(tagname) );
+                TQString tagname = (dcop_signal_area) ? "SIGNAL" : "FUNC";
+                TQString attr = ($6) ? " qual=\"const\"" : "";
+                *tmp = tmp->arg( TQString("%1%2").arg(tagname).arg(attr) );
+                *tmp = tmp->arg( TQString("%1").arg(tagname) );
 		$$ = tmp;
    	     } else
-	        $$ = new QString("");
+	        $$ = new TQString("");
 	  }
 	| type T_FUNOPERATOR operator T_LEFT_PARANTHESIS params T_RIGHT_PARANTHESIS const_qualifier
 	  {
 	     if (dcop_area)
 		yyerror("operators aren't allowed in dcop areas!");
-	     $$ = new QString("");
+	     $$ = new TQString("");
 	  }
 	;
 
@@ -778,19 +778,19 @@ function
 	  {
 	      /* The constructor */
 	      assert(!dcop_area);
-              $$ = new QString("");
+              $$ = new TQString("");
 	  }
 	| Identifier T_LEFT_PARANTHESIS params T_RIGHT_PARANTHESIS T_COLON init_list function_body
 	  {
 	      /* The constructor */
 	      assert(!dcop_area);
-              $$ = new QString("");
+              $$ = new TQString("");
 	  }
 	| virtual_qualifier T_TILDE Identifier T_LEFT_PARANTHESIS T_RIGHT_PARANTHESIS function_body
 	  {
 	      /* The destructor */
   	      assert(!dcop_area);
-              $$ = new QString("");
+              $$ = new TQString("");
 	  }
 	| T_STATIC function_header function_body
 	  {
@@ -800,7 +800,7 @@ function
                  else
                      yyerror("DCOP functions cannot be static");
               } else {
-                 $$ = new QString();
+                 $$ = new TQString();
               }  
 	  }      
 	;

@@ -170,7 +170,7 @@ protected:
 	virtual void checkUpdatePossibleInternal();
 
 protected:
-	QString			m_errormsg;
+	TQString			m_errormsg;
 	KMPrinterList		m_printers, m_fprinters;	// filtered printers
 	bool 			m_hasmanagement;
 	int			m_printeroperationmask;

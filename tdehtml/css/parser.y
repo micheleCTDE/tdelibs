@@ -634,7 +634,7 @@ element_name:
     IDENT {
 	CSSParser *p = static_cast<CSSParser *>(parser);
 	DOM::DocumentImpl *doc = p->document();
-	QString tag = qString($1);
+	TQString tag = qString($1);
 	if ( doc ) {
 	    if (doc->isHTMLDocument())
 		tag = tag.lower();
@@ -699,7 +699,7 @@ attrib_id:
 	CSSParser *p = static_cast<CSSParser *>(parser);
 	DOM::DocumentImpl *doc = p->document();
 
-	QString attr = qString($1);
+	TQString attr = qString($1);
 	if ( doc ) {
 	    if (doc->isHTMLDocument())
 		attr = attr.lower();
@@ -798,7 +798,7 @@ pseudo:
     | ':' FUNCTION INTEGER ')' {
         $$ = new CSSSelector();
         $$->match = CSSSelector::PseudoClass;
-        $$->string_arg = QString::number($3);
+        $$->string_arg = TQString::number($3);
         $$->value = domString($2);
     }
     // used by :nth-* and :lang
@@ -892,7 +892,7 @@ declaration:
 
 property:
     IDENT maybe_space {
-	QString str = qString($1);
+	TQString str = qString($1);
 	$$ = getPropertyID( str.lower().latin1(), str.length() );
     }
   ;
@@ -941,7 +941,7 @@ term:
   | DIMEN maybe_space { $$.id = 0; $$.string = $1; $$.unit = CSSPrimitiveValue::CSS_DIMENSION; }
   | STRING maybe_space { $$.id = 0; $$.string = $1; $$.unit = CSSPrimitiveValue::CSS_STRING; }
   | IDENT maybe_space {
-      QString str = qString( $1 );
+      TQString str = qString( $1 );
       $$.id = getValueID( str.lower().latin1(), str.length() );
       $$.unit = CSSPrimitiveValue::CSS_IDENT;
       $$.string = $1;

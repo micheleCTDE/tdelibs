@@ -664,7 +664,7 @@ void PlastikStyle::renderPixel(TQPainter *p,
     if(fullAlphaBlend)
     // full alpha blend: paint into an image with alpha buffer and convert to a pixmap ...
     {
-        QRgb rgb = color.rgb();
+        TQRgb rgb = color.rgb();
         // generate a quite unique key -- use the unused width field to store the alpha value.
         CacheEntry search(cAlphaDot, alpha, 0, rgb);
         int key = search.key();
@@ -697,8 +697,8 @@ void PlastikStyle::renderPixel(TQPainter *p,
     } else
     // don't use an alpha buffer: calculate the resulting color from the alpha value, the fg- and the bg-color.
     {
-        QRgb rgb_a = color.rgb();
-        QRgb rgb_b = background.rgb();
+        TQRgb rgb_a = color.rgb();
+        TQRgb rgb_b = background.rgb();
         int a = alpha;
         if(a>255) a = 255;
         if(a<0) a = 0;

@@ -167,7 +167,7 @@ class KateTextLine : public TDEShared
     inline uchar *attributes () const { return m_attributes.data(); }
 
     /**
-     * Gets a QString
+     * Gets a TQString
      * @return text of line as TQString reference
      */
     inline const TQString& string() const { return m_text; }

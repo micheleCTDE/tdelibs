@@ -421,7 +421,7 @@ TQString KMManager::testPage()
 {
 	TDEConfig	*conf = KMFactory::self()->printConfig();
 	conf->setGroup("General");
-	QString	tpage = conf->readPathEntry("TestPage");
+	TQString	tpage = conf->readPathEntry("TestPage");
 	if (tpage.isEmpty())
 		tpage = locate("data","tdeprint/testprint.ps");
 	return tpage;

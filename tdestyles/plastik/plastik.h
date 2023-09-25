@@ -317,13 +317,13 @@ private:
         CacheEntryType type;
         int width;
         int height;
-        QRgb c1Rgb;
-        QRgb c2Rgb;
+        TQRgb c1Rgb;
+        TQRgb c2Rgb;
         bool horizontal;
 
         TQPixmap* pixmap;
 
-        CacheEntry(CacheEntryType t, int w, int h, QRgb c1, QRgb c2 = 0,
+        CacheEntry(CacheEntryType t, int w, int h, TQRgb c1, TQRgb c2 = 0,
                    bool hor = false, TQPixmap* p = 0 ):
             type(t), width(w), height(h), c1Rgb(c1), c2Rgb(c2), horizontal(hor), pixmap(p)
         {}

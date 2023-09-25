@@ -78,7 +78,7 @@ TQString KMJob::pixmap()
 		return TQString::fromLatin1("application-x-executable");
 
 	// normal case
-	QString	str("tdeprint_job");
+	TQString	str("tdeprint_job");
 	switch (m_state)
 	{
 		case KMJob::Printing:
@@ -104,7 +104,7 @@ TQString KMJob::pixmap()
 
 TQString KMJob::stateString()
 {
-	QString	str;
+	TQString	str;
 	switch (m_state)
 	{
 		case KMJob::Printing:
