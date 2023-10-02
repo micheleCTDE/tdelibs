@@ -158,24 +158,36 @@ public:
    */
   void setAutoErrorHandlingEnabled( bool enable, TQWidget *parent );
 
+   /**
+   * Checks whether hidden files will be shown. By default this
+   * option is disabled (hidden files will be not shown).
+   * @return true if hidden files are shown, false otherwise
+   * @see setShowingHiddenFiles()
+   */
+  bool isShowingHiddenFiles() const;
+
   /**
-   * Checks whether hidden files (files beginning with a dot) will be
-   * shown.
-   * By default this option is disabled (hidden files will be not shown).
+   * Changes the "is viewing hidden files" setting.
+   * Calls updateDirectory() if setting changed.
+   * @param show true to enable showing hidden files, false to
+   *        disable
+   * @see isShowingHiddenFiles()
+   * @see also description of @property hiddenFileMatcher
+   */
+  virtual void setShowingHiddenFiles( bool _showHiddenFiles );
+
+  /**
+   * @deprecated use isShowingHiddenFiles()
    * @return true if dot files are shown, false otherwise
    * @see setShowingDotFiles()
    */
-  bool showingDotFiles() const;
+  bool showingDotFiles() const KDE_DEPRECATED;
 
   /**
-   * Changes the "is viewing dot files" setting.
-   * Calls updateDirectory() if setting changed.
-   * By default this option is disabled (hidden files will not be shown).
-   * @param _showDotFiles true to enable showing hidden files, false to
-   *        disable
+   * @deprecated use setShowingHiddenFiles()
    * @see showingDotFiles()
    */
-  virtual void setShowingDotFiles( bool _showDotFiles );
+  virtual void setShowingDotFiles( bool _showDotFiles ) KDE_DEPRECATED;
 
   /**
    * Checks whether the KDirLister only lists directories or all
@@ -253,6 +265,17 @@ public:
 #ifndef KDE_NO_COMPAT
   KFileItem *find( const KURL& _url ) const;
 #endif
+
+  /**
+   * @return the pointer
+   * to the object that encapsulates criteria for determining whether
+   * or not the filesystem objects managed by this KDirLister should
+   * be hidden based on characteristics of their names. This object is
+   * passed to KFileItem::setHiddenFileMatcher() for each associated
+   * filesystem entity so the determination of "hidden" can be made using
+   * KDirLister's own hiddenFileMatcher instead of KFileItem's default.
+   */
+  TDEStringMatcher *hiddenFileMatcher();
 
   /**
    * Find an item by its name.
@@ -536,7 +559,7 @@ signals:
 
 protected:
   enum Changes {
-    NONE=0, NAME_FILTER=1, MIME_FILTER=2, DOT_FILES=4, DIR_ONLY_MODE=8
+    NONE=0, NAME_FILTER=1, MIME_FILTER=2, HIDDEN_FILES=4, DIR_ONLY_MODE=8
   };
 
   /**
