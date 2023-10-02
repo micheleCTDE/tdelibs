@@ -110,12 +110,6 @@ public:
     static KCharsets	        *charsets();
 
     /**
-     * The global alphanumeric character equivalence mapper.
-     * @return the global alphanumeric character equivalence mapper.
-     */
-    static TEquivChars *equivChars();
-
-    /**
      * The global hidden file matcher.
      * @return the global hidden file matcher
      */
@@ -189,7 +183,6 @@ public:
     static  TDELocale             *_locale;
     static  KCharsets	        *_charsets;
     static  TDEStringMatcher    *_hiddenFileMatcher;
-    static  TEquivChars         *_equivChars;
 
     static  KStaticDeleterList  *_staticDeleters;
 

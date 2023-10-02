@@ -11,35 +11,18 @@
 
 #include "tequivchars.h"
 
-//typedef wchar_t CHAR16;
-//typedef unsigned short CHAR16;
-typedef TQChar CHAR16;
-
-class TEquivChars_Private
-{
-public:
-
-  struct defaultCollation {
-    CHAR16 character;
-    CHAR16 collatesTo;
-  };
-
-  const defaultCollation EquivalentsTable // terminating ';' is provided in include file
-  #include "tequivchars-mapping.h"
-  uint EquivTableROWS = sizeof(EquivalentsTable)/sizeof(EquivalentsTable[0]);
+struct defaultCollation {
+  TQChar character;
+  TQChar collatesTo;
 };
 
-TEquivChars::TEquivChars()
-{
-  p = new TEquivChars_Private;
-}
+static const defaultCollation EquivalentsTable[] = {
+#include "tequivchars-mapping.h"
+};
+uint EquivTableROWS = sizeof(EquivalentsTable)/sizeof(EquivalentsTable[0]);
 
-TEquivChars::~TEquivChars()
-{
-  delete p;
-}
 
-TQString TEquivChars::replaceChars( const TQString &inputString, bool isRegex )
+const TQString TEquivChars::replaceChars( const TQString &inputString, bool isRegex )
 {
   int inStrLen = inputString.length();
   TQString outString = TQString::fromLatin1( "" );
@@ -56,11 +39,11 @@ TQString TEquivChars::replaceChars( const TQString &inputString, bool isRegex )
   bool inDirective        = false; // (*___)
   bool inGroupName        = false; // (?<___>
 #endif // REGEXP_IS_PCRE2
-  CHAR16 currChar  = 0;
-  CHAR16 prevChar  = 0;
-  CHAR16 nextChar  = 0;
+  TQChar currChar  = 0;
+  TQChar prevChar  = 0;
+  TQChar nextChar  = 0;
 
-  for ( int i = 0 ; i < inStrLen ; outString[i] = CHAR16(currChar), i++  ) {
+  for ( int i = 0 ; i < inStrLen ; outString[i] = currChar, i++  ) {
 
     prevChar = currChar;
     currChar = char16[i].unicode();
@@ -206,34 +189,32 @@ TQString TEquivChars::replaceChars( const TQString &inputString, bool isRegex )
     if ( codepoint < 128 ) {
       if ( codepoint > 64 && codepoint < 91 ) // convert upper case ASCII
         currChar = TQChar(codepoint + 32 ); // to corresponding lower case
+
       // All other ASCII characters are equivalent to themselves
       //-Debug: std::cerr << TQString(currChar).utf8().data() << "' (ascii)" << std::endl;
       continue;
     }
 #endif
 
+    // Only letters and numbers are in the table
+    if ( ! currChar.isLetterOrNumber() )
+      continue;
     // Use a simple binary search to look up an equivalent character
     int low  =  0;
-    int high =  p->EquivTableROWS - 1;
+    int high =  EquivTableROWS - 1;
     while (low <= high) {
       int mid = low + (high - low) / 2;
-      if ( currChar == p->EquivalentsTable[mid].character ) {
+      if ( currChar == EquivalentsTable[mid].character ) {
         // Found equivalent character, use it instead
-        currChar = p->EquivalentsTable[mid].collatesTo;
+        currChar = EquivalentsTable[mid].collatesTo;
         break;
       }
-      if ( p->EquivalentsTable[mid].character < currChar )
+      if ( EquivalentsTable[mid].character < currChar )
         low = mid + 1;
       else
         high = mid - 1;	
     }
     //-Debug: std::cerr << TQString(currChar).utf8().data() << "'" << std::endl;
-
-    /* FIXME: Possible ideas for optimizing table lookup speed
-       (1) Detect & handle ASCII (<128) characters separately. *DONE*
-       (2) Split table into multiple lookup tables and search each
-           in order of descending likelihood of character match.
-    */
 
   }
 

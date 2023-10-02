@@ -2,7 +2,6 @@
 #define TEQUIVCHARS_MAPPING_H
 
 #ifndef OPTIMIZE_ASCII_LOOKUP
-[2993]={ // Make sure this dimension accurately reflects content of table below
   { 0x00041 , 0x00061 }, // <LATIN CAPITAL LETTER A> => <LATIN SMALL LETTER A>
   { 0x00042 , 0x00062 }, // <LATIN CAPITAL LETTER B> => <LATIN SMALL LETTER B>
   { 0x00043 , 0x00063 }, // <LATIN CAPITAL LETTER C> => <LATIN SMALL LETTER C>
@@ -29,9 +28,6 @@
   { 0x00058 , 0x00078 }, // <LATIN CAPITAL LETTER X> => <LATIN SMALL LETTER X>
   { 0x00059 , 0x00079 }, // <LATIN CAPITAL LETTER Y> => <LATIN SMALL LETTER Y>
   { 0x0005a , 0x0007a }, // <LATIN CAPITAL LETTER Z> => <LATIN SMALL LETTER Z>
-#else
-[2967]={ // Make sure this dimension accurately reflects content of table below
-  /* Excluded ASCII characters are handled as a special case in our code. */
 #endif
   { 0x000aa , 0x00061 }, // <FEMININE ORDINAL INDICATOR> => <LATIN SMALL LETTER A>
   { 0x000b2 , 0x00032 }, // <SUPERSCRIPT TWO> => <DIGIT TWO>
@@ -3000,7 +2996,6 @@
   { 0x0ffda , 0x01173 }, // <HALFWIDTH HANGUL LETTER EU> => <HANGUL JUNGSEONG EU>
   { 0x0ffdb , 0x01174 }, // <HALFWIDTH HANGUL LETTER YI> => <HANGUL JUNGSEONG YI>
   { 0x0ffdc , 0x01175 }  // <HALFWIDTH HANGUL LETTER I> => <HANGUL JUNGSEONG I>
-};
 
 #endif
 

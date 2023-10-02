@@ -13,9 +13,6 @@
 class TDECORE_EXPORT TEquivChars
 {
 public:
-  TEquivChars();
-  ~TEquivChars();
-
   /**
       @return copy of @param inputString modified such that each alphanumeric
       character is replaced with it's collating character equivalent. If the
@@ -23,12 +20,7 @@ public:
       expression and the alphabetical characters inside Posix bracket [::]
       expressions are left as-is 
    */
-  TQString replaceChars( const TQString &inputString, bool isRegex = false );
-
-
-private:
-
-  class TEquivChars_Private *p;
+  static const TQString replaceChars( const TQString &inputString, bool isRegex = false );
 };
 
 #endif // TEQUIVCHARS_H
