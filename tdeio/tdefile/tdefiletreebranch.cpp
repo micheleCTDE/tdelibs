@@ -62,7 +62,7 @@ KFileTreeBranch::KFileTreeBranch( KFileTreeView *parent, const KURL& url,
     m_root->setPixmap( 0, pix );
     m_root->setText( 0, name );
 
-    setShowingDotFiles( showHidden );
+    setShowingHiddenFiles( showHidden );
 
     connect( this, TQT_SIGNAL( refreshItems(const KFileItemList&)),
              this, TQT_SLOT  ( slotRefreshItems( const KFileItemList& )));

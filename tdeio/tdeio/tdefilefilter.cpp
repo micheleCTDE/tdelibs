@@ -26,7 +26,7 @@
 #include "tdefilefilter.h"
 
 KSimpleFileFilter::KSimpleFileFilter()
-    : m_filterDotFiles( true ),
+    : m_filterHiddenFiles( true ),
       m_filterSpecials( true ),
       m_modeFilter( 0 )
 {
@@ -37,9 +37,9 @@ KSimpleFileFilter::~KSimpleFileFilter()
 {
 }
 
-void KSimpleFileFilter::setFilterDotFiles( bool filter )
+void KSimpleFileFilter::setFilterHiddenFiles( bool filter )
 {
-    m_filterDotFiles = filter;
+    m_filterHiddenFiles = filter;
 }
 
 void KSimpleFileFilter::setFilterSpecials( bool filter )
@@ -84,7 +84,7 @@ bool KSimpleFileFilter::passesFilter( const KFileItem *item ) const
 
     const TQString& name = item->name();
 
-    if ( m_filterDotFiles && item->isHidden() )
+    if ( m_filterHiddenFiles && item->isHidden() )
         return false;
 
     if ( m_filterSpecials && (name == dot || name == dotdot) )

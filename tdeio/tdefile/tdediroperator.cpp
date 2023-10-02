@@ -301,7 +301,7 @@ void KDirOperator::slotSimpleView()
 
 void KDirOperator::slotToggleHidden( bool show )
 {
-    dir->setShowingDotFiles( show );
+    dir->setShowingHiddenFiles( show );
     updateDir();
     if ( m_fileView )
         m_fileView->listingCompleted();
@@ -1486,7 +1486,7 @@ void KDirOperator::readConfig( TDEConfig *kc, const TQString& group )
     if ( kc->readBoolEntry( TQString::fromLatin1("Show hidden files"),
                             DefaultShowHidden ) ) {
          showHiddenAction->setChecked( true );
-         dir->setShowingDotFiles( true );
+         dir->setShowingHiddenFiles( true );
     }
     if ( kc->readBoolEntry( TQString::fromLatin1("Sort reversed"),
                             DefaultSortReversed ) )

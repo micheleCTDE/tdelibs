@@ -44,7 +44,7 @@ public:
     complete = false;
 
     autoUpdate = false;
-    isShowingDotFiles = false;
+    isShowingHiddenFiles = false;
     dirOnlyMode = false;
 
     autoErrorHandling = false;
@@ -79,7 +79,7 @@ public:
   bool complete;
 
   bool autoUpdate;
-  bool isShowingDotFiles;
+  bool isShowingHiddenFiles;
   bool dirOnlyMode;
 
   bool autoErrorHandling;
@@ -105,6 +105,16 @@ public:
   int changes;
 
   TQWidget *window; // Main window ths lister is associated with
+
+  /**
+   * Pointer to object that encapsulates criteria for determining whether
+   * or not the filesystem objects managed by this KDirLister should be
+   * hidden based on characteristics of their names. This object is
+   * passed to KFileItem::setHiddenFileMatcher() for each associated
+   * filesystem entity so the determination of "hidden" can be made using
+   * KDirLister's own TDEHiddenFileMatcher instead of KFileItem's default.
+   */
+  TDEStringMatcher *hiddenFileMatcher;
 
   TQString nameFilter;
   TQPtrList<TQRegExp> lstFilters, oldFilters;
