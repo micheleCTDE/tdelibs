@@ -56,6 +56,11 @@ public:
     void setTabColor( TQWidget *, const TQColor& color );
 
     /*!
+      Reset the color of the tab of the given widget.
+    */
+    void resetTabColor( TQWidget * );
+
+    /*!
       Returns the tab color for the given widget.
     */
     TQColor tabColor( TQWidget * ) const;

@@ -135,6 +135,14 @@ void KTabWidget::setTabColor( TQWidget *w, const TQColor& color )
     }
 }
 
+void KTabWidget::resetTabColor( TQWidget *w )
+{
+    TQTab *t = tabBar()->tabAt( indexOf( w ) );
+    if (t) {
+        static_cast<KTabBar*>(tabBar())->resetTabColor( t->identifier() );
+    }
+}
+
 TQColor KTabWidget::tabColor( TQWidget *w ) const
 {
     TQTab *t = tabBar()->tabAt( indexOf( w ) );
