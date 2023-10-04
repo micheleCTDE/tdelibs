@@ -44,6 +44,7 @@ public:
 
     const TQColor &tabColor( int ) const;
     void setTabColor( int, const TQColor& );
+    void resetTabColor( int );
 
     virtual int insertTab( TQTab *, int index = -1 );
     virtual void removeTab( TQTab * );
