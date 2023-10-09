@@ -34,7 +34,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <tqintdict.h>
 #include <tqapplication.h>
 
-#define INT32 TQ_INT32
 #ifdef Q_WS_X11
 #include <X11/Xlib.h>
 #include <X11/Xmd.h>
