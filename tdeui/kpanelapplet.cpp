@@ -94,12 +94,12 @@ void KPanelApplet::positionChange( Position )
   popupDirectionChange( popupDirection() );
 }
 
-Qt::Orientation KPanelApplet::orientation() const
+TQt::Orientation KPanelApplet::orientation() const
 {
   if( _position == pTop || _position == pBottom ) {
-    return Qt::Horizontal;
+    return TQt::Horizontal;
   } else {
-    return Qt::Vertical;
+    return TQt::Vertical;
   }
 }
 

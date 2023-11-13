@@ -277,7 +277,7 @@ public:
      * horizontally in one row.
      * @see orientation
      */
-    virtual void setOrientation( Qt::Orientation orient );
+    virtual void setOrientation( TQt::Orientation orient );
     /**
      * @returns the current orientation mode.
      * @see setOrientation
@@ -382,7 +382,7 @@ public:
     /**
      * @returns true if the bar is in vertical mode.
      */
-    bool isVertical() const { return orientation() == Qt::Vertical; }
+    bool isVertical() const { return orientation() == TQt::Vertical; }
 
 public slots:
     /**
@@ -510,14 +510,14 @@ public:
      * column.
      * @see orientation
      */
-    virtual void setOrientation( Qt::Orientation orient );
+    virtual void setOrientation( TQt::Orientation orient );
     /**
      * @returns the current orientation.
      * @see setOrientation
      */
-    Qt::Orientation orientation() const { return m_orientation; }
+    TQt::Orientation orientation() const { return m_orientation; }
 
-    bool isVertical() const { return m_orientation == Qt::Vertical; }
+    bool isVertical() const { return m_orientation == TQt::Vertical; }
 
 signals:
     /**
@@ -537,7 +537,7 @@ protected:
     virtual void paintEvent( TQPaintEvent* );
 
 private:
-    Qt::Orientation m_orientation;
+    TQt::Orientation m_orientation;
     KURLBarToolTip *m_toolTip;
 
 protected:

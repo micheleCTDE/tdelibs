@@ -906,7 +906,7 @@ KFilePropsPlugin::KFilePropsPlugin( KPropertiesDialog *_props )
     }
     iconArea = iconLabel;
   }
-  grid->addWidget(iconArea, curRow, 0, Qt::AlignLeft);
+  grid->addWidget(iconArea, curRow, 0, TQt::AlignLeft);
 
   if (d->bMultiple || isTrash || isDevice || isMediaNode || hasRoot)
   {
@@ -1676,7 +1676,7 @@ KFilePermissionsPropsPlugin::KFilePermissionsPropsPlugin( KPropertiesDialog *_pr
   TQPushButton* pbAdvancedPerm = 0;
 
   /* Group: Access Permissions */
-  gb = new TQGroupBox ( 0, Qt::Vertical, i18n("Access Permissions"), d->m_frame );
+  gb = new TQGroupBox ( 0, TQt::Vertical, i18n("Access Permissions"), d->m_frame );
   gb->layout()->setSpacing(KDialog::spacingHint());
   gb->layout()->setMargin(KDialog::marginHint());
   box->addWidget (gb);
@@ -1737,7 +1737,7 @@ KFilePermissionsPropsPlugin::KFilePermissionsPropsPlugin( KPropertiesDialog *_pr
     gl->addMultiCell(spacer, 5, 5, 0, 1);
 
     pbAdvancedPerm = new TQPushButton(i18n("A&dvanced Permissions"), gb);
-    gl->addMultiCellWidget(pbAdvancedPerm, 6, 6, 0, 1, Qt::AlignRight);
+    gl->addMultiCellWidget(pbAdvancedPerm, 6, 6, 0, 1, TQt::AlignRight);
     connect(pbAdvancedPerm, TQT_SIGNAL( clicked() ), this, TQT_SLOT( slotShowAdvancedPermissions() ));
   }
   else
@@ -1745,7 +1745,7 @@ KFilePermissionsPropsPlugin::KFilePermissionsPropsPlugin( KPropertiesDialog *_pr
 
 
   /**** Group: Ownership ****/
-  gb = new TQGroupBox ( 0, Qt::Vertical, i18n("Ownership"), d->m_frame );
+  gb = new TQGroupBox ( 0, TQt::Vertical, i18n("Ownership"), d->m_frame );
   gb->layout()->setSpacing(KDialog::spacingHint());
   gb->layout()->setMargin(KDialog::marginHint());
   box->addWidget (gb);
@@ -1941,7 +1941,7 @@ void KFilePermissionsPropsPlugin::slotShowAdvancedPermissions() {
   TQVBox *mainVBox = dlg.makeVBoxMainWidget();
 
   // Group: Access Permissions
-  gb = new TQGroupBox ( 0, Qt::Vertical, i18n("Access Permissions"), mainVBox );
+  gb = new TQGroupBox ( 0, TQt::Vertical, i18n("Access Permissions"), mainVBox );
   gb->layout()->setSpacing(KDialog::spacingHint());
   gb->layout()->setMargin(KDialog::marginHint());
 
@@ -3702,7 +3702,7 @@ KExecPropsPlugin::KExecPropsPlugin( KPropertiesDialog *_props )
   // The groupbox about swallowing
   TQGroupBox* tmpQGroupBox;
   tmpQGroupBox = new TQGroupBox( i18n("Panel Embedding"), d->m_frame );
-  tmpQGroupBox->setColumnLayout( 0, Qt::Horizontal );
+  tmpQGroupBox->setColumnLayout( 0, TQt::Horizontal );
 
   mainlayout->addWidget(tmpQGroupBox);
 
@@ -3729,7 +3729,7 @@ KExecPropsPlugin::KExecPropsPlugin( KPropertiesDialog *_props )
   // The groupbox about run in terminal
 
   tmpQGroupBox = new TQGroupBox( d->m_frame );
-  tmpQGroupBox->setColumnLayout( 0, Qt::Horizontal );
+  tmpQGroupBox->setColumnLayout( 0, TQt::Horizontal );
 
   mainlayout->addWidget(tmpQGroupBox);
 
@@ -3768,7 +3768,7 @@ KExecPropsPlugin::KExecPropsPlugin( KPropertiesDialog *_props )
   // The groupbox about run with substituted uid.
 
   tmpQGroupBox = new TQGroupBox( d->m_frame );
-  tmpQGroupBox->setColumnLayout( 0, Qt::Horizontal );
+  tmpQGroupBox->setColumnLayout( 0, TQt::Horizontal );
 
   mainlayout->addWidget(tmpQGroupBox);
 

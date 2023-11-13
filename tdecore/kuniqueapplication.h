@@ -90,8 +90,8 @@ public:
    * @since KDE 3.3
    */
   KUniqueApplication( Display *display,
-		      Qt::HANDLE visual=0,
-		      Qt::HANDLE colormap=0,
+		      TQt::HANDLE visual=0,
+		      TQt::HANDLE colormap=0,
 		      bool allowStyles=true,
 		      bool configUnique=false);
 #endif

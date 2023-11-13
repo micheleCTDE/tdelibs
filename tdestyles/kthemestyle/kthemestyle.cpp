@@ -550,9 +550,9 @@ void KThemeStyle::polish( const TQStyleControlElementData &ceData, ControlElemen
         {
             polishLock = true;
 
-            TQColorGroup clrGroup( Qt::black, TQColor( 255, 255, 220 ),
-                                TQColor( 96, 96, 96 ), Qt::black, Qt::black,
-                                Qt::black, TQColor( 255, 255, 220 ) );
+            TQColorGroup clrGroup( TQt::black, TQColor( 255, 255, 220 ),
+                                TQColor( 96, 96, 96 ), TQt::black, TQt::black,
+                                TQt::black, TQColor( 255, 255, 220 ) );
             TQPalette toolTip ( clrGroup, clrGroup, clrGroup );
 
             TQToolTip::setPalette( toolTip );
@@ -927,7 +927,7 @@ void KThemeStyle::drawPrimitive ( PrimitiveElement pe, TQPainter * p, const TQSt
                     const TQBitmap * mask = uncached( ( flags & Style_On || flags & Style_Down ) ? ExIndicatorOn : ExIndicatorOff ) ->mask();
                     if ( mask )
                     {
-                        p->setPen( Qt::color1 );
+                        p->setPen( TQt::color1 );
                         p->drawPixmap( x, y, *mask );
                     }
                     else
@@ -945,7 +945,7 @@ void KThemeStyle::drawPrimitive ( PrimitiveElement pe, TQPainter * p, const TQSt
                                                      IndicatorOff ) ->mask();
                     if ( mask )
                     {
-                        p->setPen( Qt::color1 );
+                        p->setPen( TQt::color1 );
                         p->drawPixmap( x, y, *mask );
                     }
                     else
@@ -1686,14 +1686,14 @@ void KThemeStyle::drawControl( ControlElement element,
 
                         // Draw the pixmap
                         if ( pixmap->depth() == 1 )
-                            p->setBackgroundMode( Qt::OpaqueMode );
+                            p->setBackgroundMode( TQt::OpaqueMode );
 
                         int diffw = ( ( w - pixmap->width() ) / 2 )
                                     + ( ( w - pixmap->width() ) % 2 );
                         p->drawPixmap( x + diffw, y + itemFrame, *pixmap );
 
                         if ( pixmap->depth() == 1 )
-                            p->setBackgroundMode( Qt::TransparentMode );
+                            p->setBackgroundMode( TQt::TransparentMode );
                     }
                 }
 
@@ -1851,7 +1851,7 @@ void KThemeStyle::drawTDEStylePrimitive( TDEStylePrimitive kpe,
                 if ( !roundSlider() )
                 {
                     const TQSlider * slider = ( const TQSlider* ) widget;
-                    bool horizontal = slider->orientation() == Qt::Horizontal;
+                    bool horizontal = slider->orientation() == TQt::Horizontal;
                     if ( horizontal )
                     {
                         drawBaseButton( p, x, y, w, h, *colorGroup( cg, SliderGroove ), true,
@@ -1867,7 +1867,7 @@ void KThemeStyle::drawTDEStylePrimitive( TDEStylePrimitive kpe,
                 {
                     //This code is from HighColorDefault..
                     const TQSlider* slider = ( const TQSlider* ) widget;
-                    bool horizontal = slider->orientation() == Qt::Horizontal;
+                    bool horizontal = slider->orientation() == TQt::Horizontal;
                     int gcenter = ( horizontal ? r.height() : r.width() ) / 2;
 
                     TQRect gr;
@@ -1903,7 +1903,7 @@ void KThemeStyle::drawTDEStylePrimitive( TDEStylePrimitive kpe,
                 if ( isPixmap( Slider ) )
                 {
                     const TQSlider * slider = ( const TQSlider* ) widget;
-                    bool horizontal = slider->orientation() == Qt::Horizontal;
+                    bool horizontal = slider->orientation() == TQt::Horizontal;
                     if ( horizontal )
                     {
                         bitBlt( p->device(), x, y + ( h - uncached( Slider ) ->height() ) / 2,
@@ -1928,7 +1928,7 @@ void KThemeStyle::drawTDEStylePrimitive( TDEStylePrimitive kpe,
                     //This code again from HighColor..
                     //...except sans the gradient..
                     const TQSlider* slider = ( const TQSlider* ) widget;
-                    bool horizontal = slider->orientation() == Qt::Horizontal;
+                    bool horizontal = slider->orientation() == TQt::Horizontal;
                     int x, y, w, h;
                     r.rect( &x, &y, &w, &h );
                     int x2 = x + w - 1;
@@ -2115,7 +2115,7 @@ void KThemeStyle::drawComplexControl ( TQ_ComplexControl control, TQPainter * p,
             {
                 const TQScrollBar *sb = ( const TQScrollBar* ) widget;
                 bool maxedOut = ( sb->minValue() == sb->maxValue() );
-                bool horizontal = ( sb->orientation() == Qt::Horizontal );
+                bool horizontal = ( sb->orientation() == TQt::Horizontal );
                 SFlags sflags = ( ( horizontal ? Style_Horizontal : Style_Default ) |
                                   ( maxedOut ? Style_Default : Style_Enabled ) );
 
@@ -2374,7 +2374,7 @@ void KThemeStyle::drawShade( TQPainter *p, int x, int y, int w, int h,
             ++x, ++y;
             --x2, --y2;
         }
-        p->setPen( Qt::black );
+        p->setPen( TQt::black );
         p->drawPoints( bPntArray );
         p->drawLineSegments( bLineArray );
         p->setPen( highPen );

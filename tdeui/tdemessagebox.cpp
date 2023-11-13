@@ -164,7 +164,7 @@ int KMessageBox::createKMessageBox(KDialogBase *dialog, TQPixmap icon,
     if (!icon.isNull())
        label1->setPixmap(icon);
 
-    lay->addWidget( label1, 0, Qt::AlignCenter );
+    lay->addWidget( label1, 0, TQt::AlignCenter );
     lay->addSpacing(KDialog::spacingHint());
     // Enforce <p>text</p> otherwise the word-wrap doesn't work well
     TQString qt_text = qrichtextify( text );

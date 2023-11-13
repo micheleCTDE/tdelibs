@@ -41,8 +41,8 @@ AddressDialog::AddressDialog(TQWidget *parent, const char *name)
 
 	TQGridLayout	*m1 = new TQGridLayout(w, 2, 2, 0, 5);
 	m1->setColStretch(1, 1);
-	m1->addWidget(l1, 0, 0, Qt::AlignRight);
-	m1->addWidget(l2, 1, 0, Qt::AlignRight);
+	m1->addWidget(l1, 0, 0, TQt::AlignRight);
+	m1->addWidget(l2, 1, 0, TQt::AlignRight);
 	m1->addWidget(type_, 0, 1);
 	m1->addWidget(address_, 1, 1);
 

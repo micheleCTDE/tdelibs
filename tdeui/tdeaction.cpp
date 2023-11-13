@@ -1103,7 +1103,7 @@ void TDEAction::addContainer( TQWidget* c, TQWidget* w )
 
 void TDEAction::activate()
 {
-  emit activated( TDEAction::EmulatedActivation, Qt::NoButton );
+  emit activated( TDEAction::EmulatedActivation, TQt::NoButton );
   slotActivated();
 }
 
@@ -1113,7 +1113,7 @@ void TDEAction::slotActivated()
   if ( senderObj )
   {
     if ( ::tqqt_cast<TDEAccelPrivate *>( senderObj ) )
-        emit activated( TDEAction::AccelActivation, Qt::NoButton );
+        emit activated( TDEAction::AccelActivation, TQt::NoButton );
   }
   emit activated();
 }
@@ -1149,7 +1149,7 @@ void TDEAction::slotPopupActivated()
   }
 
   kdWarning(129)<<"Don't connect TDEAction::slotPopupActivated() to anything, expect into QPopupMenus which are in containers. Use slotActivated instead."<<endl;
-  emit activated( TDEAction::PopupMenuActivation, Qt::NoButton );
+  emit activated( TDEAction::PopupMenuActivation, TQt::NoButton );
   slotActivated();
 }
 
@@ -1159,7 +1159,7 @@ void TDEAction::slotButtonClicked( int, TQt::ButtonState state )
   emit activated( TDEAction::ToolBarActivation, state );
 
   // RightButton isn't really an activation
-  if ( ( state & Qt::LeftButton ) || ( state & Qt::MidButton ) )
+  if ( ( state & TQt::LeftButton ) || ( state & TQt::MidButton ) )
     slotActivated();
 }
 

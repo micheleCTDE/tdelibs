@@ -95,7 +95,7 @@ DriverView::DriverView(TQWidget *parent, const char *name)
 	m_driver = 0;
 
 	TQSplitter	*splitter = new TQSplitter(this);
-	splitter->setOrientation(Qt::Vertical);
+	splitter->setOrientation(TQt::Vertical);
 
 	TQVBoxLayout     *vbox = new TQVBoxLayout(this, 0, 10);
 	vbox->addWidget(splitter);

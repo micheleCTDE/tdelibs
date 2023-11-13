@@ -167,7 +167,7 @@ void TDEToolBarSeparator::drawContents( TQPainter* p )
     if ( line ) {
         TQStyle::SFlags flags = TQStyle::Style_Default;
 
-        if ( orientation() == Qt::Horizontal )
+        if ( orientation() == TQt::Horizontal )
             flags = flags | TQStyle::Style_Horizontal;
 
         style().tqdrawPrimitive(TQStyle::PE_DockWindowSeparator, p,
@@ -185,7 +185,7 @@ void TDEToolBarSeparator::styleChange( TQStyle& )
 TQSize TDEToolBarSeparator::sizeHint() const
 {
     int dim = style().pixelMetric( TQStyle::PM_DockWindowSeparatorExtent, this );
-    return orientation() == Qt::Vertical ? TQSize( 0, dim ) : TQSize( dim, 0 );
+    return orientation() == TQt::Vertical ? TQSize( 0, dim ) : TQSize( dim, 0 );
 }
 
 TQSizePolicy TDEToolBarSeparator::sizePolicy() const
@@ -1159,7 +1159,7 @@ void TDEToolBar::mousePressEvent ( TQMouseEvent *m )
         return;
     TQMainWindow *mw = mainWindow();
     if ( mw->toolBarsMovable() && d->m_enableContext ) {
-        if ( m->button() == Qt::RightButton ) {
+        if ( m->button() == TQt::RightButton ) {
 	    TQGuardedPtr<TDEToolBar> guard( this );
             int i = contextMenu()->exec( m->globalPos(), 0 );
 	    // "Configure Toolbars" recreates toolbars, so we might not exist anymore.
@@ -1240,7 +1240,7 @@ void TDEToolBar::rebuildLayout()
             continue;
         TDEToolBarSeparator *ktbs = tqt_dynamic_cast<TDEToolBarSeparator *>(w);
         if ( ktbs && !ktbs->showLine() ) {
-            l->addSpacing( orientation() == Qt::Vertical ? w->sizeHint().height() : w->sizeHint().width() );
+            l->addSpacing( orientation() == TQt::Vertical ? w->sizeHint().height() : w->sizeHint().width() );
             w->hide();
             continue;
         }
@@ -1248,7 +1248,7 @@ void TDEToolBar::rebuildLayout()
             continue;
         l->addWidget( w );
         w->show();
-        if ((orientation() == Qt::Horizontal) && tqt_dynamic_cast<TQLineEdit *>(w)) // w is TQLineEdit ?
+        if ((orientation() == TQt::Horizontal) && tqt_dynamic_cast<TQLineEdit *>(w)) // w is TQLineEdit ?
             l->addSpacing(2); // A little bit extra spacing behind it.
     }
     if ( rightAligned ) {
@@ -1337,7 +1337,7 @@ void TDEToolBar::setStretchableWidget( TQWidget *w )
 
 TQSizePolicy TDEToolBar::sizePolicy() const
 {
-    if ( orientation() == Qt::Horizontal )
+    if ( orientation() == TQt::Horizontal )
         return TQSizePolicy( TQSizePolicy::Expanding, TQSizePolicy::Fixed );
     else
         return TQSizePolicy( TQSizePolicy::Fixed, TQSizePolicy::Expanding );

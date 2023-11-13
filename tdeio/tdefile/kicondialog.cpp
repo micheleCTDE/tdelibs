@@ -267,7 +267,7 @@ void TDEIconDialog::init()
     TQVBoxLayout *top = new TQVBoxLayout(main);
     top->setSpacing( spacingHint() );
 
-    TQButtonGroup *bgroup = new TQButtonGroup(0, Qt::Vertical, i18n("Icon Source"), main);
+    TQButtonGroup *bgroup = new TQButtonGroup(0, TQt::Vertical, i18n("Icon Source"), main);
     bgroup->layout()->setSpacing(KDialog::spacingHint());
     bgroup->layout()->setMargin(KDialog::marginHint());
     top->addWidget(bgroup);

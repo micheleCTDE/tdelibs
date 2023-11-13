@@ -604,9 +604,9 @@ void RenderLayer::updateScrollPositionFromScrollbars()
 }
 
 void
-RenderLayer::showScrollbar(Qt::Orientation o, bool show)
+RenderLayer::showScrollbar(TQt::Orientation o, bool show)
 {
-    TQScrollBar *sb = (o == Qt::Horizontal) ? m_hBar : m_vBar;
+    TQScrollBar *sb = (o == TQt::Horizontal) ? m_hBar : m_vBar;
 
     if (show && !sb) {
         TQScrollView* scrollView = m_object->document()->view();
@@ -623,7 +623,7 @@ RenderLayer::showScrollbar(Qt::Orientation o, bool show)
         sb = 0;
     }
 
-    if (o == Qt::Horizontal)
+    if (o == TQt::Horizontal)
 	m_hBar = sb;
     else
 	m_vBar = sb;
@@ -749,12 +749,12 @@ void RenderLayer::checkScrollbarsAfterLayout()
                           || (hasOvf && m_object->style()->overflowY() == OAUTO && haveVerticalBar != needVerticalBar);
     if (scrollbarsChanged) {
         if (m_object->style()->overflowX() == OAUTO) {
-            showScrollbar(Qt::Horizontal, needHorizontalBar);
+            showScrollbar(TQt::Horizontal, needHorizontalBar);
             if (m_hBar) 
                 m_hBar->setEnabled(true);
         }
         if (m_object->style()->overflowY() == OAUTO) {
-            showScrollbar(Qt::Vertical, needVerticalBar);
+            showScrollbar(TQt::Vertical, needVerticalBar);
             if (m_vBar)
                 m_vBar->setEnabled(true);
         }
@@ -956,8 +956,8 @@ void RenderLayer::paintLayer(RenderLayer* rootLayer, TQPainter *p,
         int ax=0;
         int ay=0;
         renderer()->absolutePosition( ax, ay );
-        p->setPen(TQPen(TQColor("yellow"), 1, Qt::DotLine));
-        p->setBrush( Qt::NoBrush );
+        p->setPen(TQPen(TQColor("yellow"), 1, TQt::DotLine));
+        p->setBrush( TQt::NoBrush );
         p->drawRect(ax, ay, width(), height());
     }
 #endif

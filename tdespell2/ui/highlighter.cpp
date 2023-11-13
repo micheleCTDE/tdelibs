@@ -127,12 +127,12 @@ void Highlighter::setCurrentLanguage( const TQString& lang )
 
 void Highlighter::setMisspelled( int start, int count )
 {
-    setFormat( start , count, Qt::red );
+    setFormat( start , count, TQt::red );
 }
 
 void Highlighter::unsetMisspelled( int start, int count )
 {
-    setFormat( start, count, Qt::black );
+    setFormat( start, count, TQt::black );
 }
 
 /*
@@ -142,7 +142,7 @@ void Highlighter::checkWords()
     if ( !w.end ) {
         if ( !d->dict->check( w.word ) ) {
             setFormat( w.start, w.word.length(),
-                       Qt::red );
+                       TQt::red );
         }
     }
 }*/

@@ -497,7 +497,7 @@ KDateTable::contentsMousePressEvent(TQMouseEvent *e)
 
   emit tableClicked();
 
-  if (  e->button() == Qt::RightButton && d->popupMenuEnabled )
+  if (  e->button() == TQt::RightButton && d->popupMenuEnabled )
   {
         TDEPopupMenu *menu = new TDEPopupMenu();
         menu->insertTitle( TDEGlobal::locale()->formatDate(clickedDate) );
@@ -756,7 +756,7 @@ KDateInternalMonthPicker::paintCell(TQPainter* painter, int row, int col)
 void
 KDateInternalMonthPicker::contentsMousePressEvent(TQMouseEvent *e)
 {
-  if(!isEnabled() || e->button() != Qt::LeftButton)
+  if(!isEnabled() || e->button() != TQt::LeftButton)
     {
       KNotifyClient::beep();
       return;
@@ -783,7 +783,7 @@ KDateInternalMonthPicker::contentsMousePressEvent(TQMouseEvent *e)
 void
 KDateInternalMonthPicker::contentsMouseMoveEvent(TQMouseEvent *e)
 {
-  if (e->state() & Qt::LeftButton)
+  if (e->state() & TQt::LeftButton)
     {
       int row, col;
       TQPoint mouseCoord;

@@ -54,7 +54,7 @@ int main( int argc, char **argv )
 
    Hello* h1 = new Hello( "Hello1", "Click the right mouse button on the mainframe!", mainWdg);
    h1->setTabCaption("Tab changed");
-   h1->setBackgroundColor( Qt::white );
+   h1->setBackgroundColor( TQt::white );
    mainWdg->addWindow( h1);
 //   SHOW(h1->caption());
 //   SHOW(h1->tabCaption());
@@ -66,7 +66,7 @@ int main( int argc, char **argv )
 //   SHOW(h2->tabCaption());
 
    Hello* h3 = new Hello( "Hello3", "Dock me using the taskbar button context menu!", 0);
-   h3->setBackgroundColor( Qt::white );
+   h3->setBackgroundColor( TQt::white );
    h3->setFont( TQFont("times",20,TQFont::Bold) );
    mainWdg->addWindow( h3, KMdi::Detach );  // undock this!
    h3->setGeometry( 20, 20, 400, 100);

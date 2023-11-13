@@ -352,7 +352,7 @@ void KateRenderer::paintTextLine(TQPainter& paint, const KateLineRange* range, i
 
   // Draws the dashed underline at the start of a folded block of text.
   if (range->startsInvisibleBlock) {
-    paint.setPen(TQPen(config()->wordWrapMarkerColor(), 1, Qt::DashLine));
+    paint.setPen(TQPen(config()->wordWrapMarkerColor(), 1, TQt::DashLine));
     paint.drawLine(0, fs->fontHeight - 1, xEnd - xStart, fs->fontHeight - 1);
   }
 

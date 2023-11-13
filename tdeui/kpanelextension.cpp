@@ -98,12 +98,12 @@ void KPanelExtension::action( Action a )
     reportBug();
 }
 
-Qt::Orientation KPanelExtension::orientation()
+TQt::Orientation KPanelExtension::orientation()
 {
     if (_position == Left || _position == Right)
-	return Qt::Vertical;
+	return TQt::Vertical;
     else
-	return Qt::Horizontal;
+	return TQt::Horizontal;
 }
 
 KPanelExtension::Size KPanelExtension::sizeSetting() const

@@ -124,7 +124,7 @@ KateTemplateHandler::KateTemplateHandler(
   connect( doc, TQT_SIGNAL( aboutToRemoveText( const KateTextRange& ) ), this, TQT_SLOT( slotAboutToRemoveText( const KateTextRange& ) ) );
   connect( doc, TQT_SIGNAL( textRemoved() ), this, TQT_SLOT( slotTextRemoved() ) );
 
-  ( *this ) ( Qt::Key_Tab );
+  ( *this ) ( TQt::Key_Tab );
 }
 
 KateTemplateHandler::~KateTemplateHandler()
@@ -283,7 +283,7 @@ void KateTemplateHandler::locateRange( const KateTextCursor& cursor )
 
 bool KateTemplateHandler::operator() ( KKey key )
 {
-  if ( key==Qt::Key_Tab )
+  if ( key==TQt::Key_Tab )
   {
     m_currentTabStop++;
 

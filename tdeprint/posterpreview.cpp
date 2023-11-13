@@ -144,9 +144,9 @@ void PosterPreview::drawContents( TQPainter *painter )
 					if ( pw > 0 && ph > 0 )
 						p->fillRect( x+m_mw+px, y+m_mh+py, TQMIN( pw, m_pw-2*m_mw-px ), TQMIN( ph, m_ph-2*m_mh-py ),
 								( selected ? TQColor(TDEGlobalSettings::highlightColor().dark( 160 )) : lightGray ) );
-					p->setPen( Qt::DotLine );
+					p->setPen( TQt::DotLine );
 					p->drawRect( x+m_mw, y+m_mh, m_pw-2*m_mw, m_ph-2*m_mh );
-					p->setPen( Qt::SolidLine );
+					p->setPen( TQt::SolidLine );
 
 					pw -= m_pw-2*m_mw-px;
 					px = 0;
@@ -177,7 +177,7 @@ void PosterPreview::mouseMoveEvent( TQMouseEvent *e )
 
 void PosterPreview::mousePressEvent( TQMouseEvent *e )
 {
-	if ( e->button() == Qt::LeftButton && m_boundingrect.isValid() )
+	if ( e->button() == TQt::LeftButton && m_boundingrect.isValid() )
 	{
 		if ( m_boundingrect.contains( e->pos() ) )
 		{

@@ -39,11 +39,11 @@ CupsdSplash::CupsdSplash(TQWidget *parent, const char *name)
 	TQLabel	*cupslogo_ = new TQLabel(this);
 	TQString	logopath = locate("data", TQString("tdeprint/cups_logo.png"));
 	cupslogo_->setPixmap(logopath.isEmpty() ? TQPixmap() : TQPixmap(logopath));
-	cupslogo_->setAlignment(Qt::AlignCenter);
+	cupslogo_->setAlignment(TQt::AlignCenter);
 	TQLabel	*kupslogo_ = new TQLabel(this);
 	logopath = locate("data", TQString("tdeprint/kde_logo.png"));
 	kupslogo_->setPixmap(logopath.isEmpty() ? TQPixmap() : TQPixmap(logopath));
-	kupslogo_->setAlignment(Qt::AlignCenter);
+	kupslogo_->setAlignment(TQt::AlignCenter);
 
 	TQLabel	*helptxt_ = new TQLabel(this);
 	helptxt_->setText(i18n( "<p>This tool will help you to configure graphically the server of the CUPS printing system. "

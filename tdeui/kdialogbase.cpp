@@ -104,7 +104,7 @@ KDialogBase::KDialogBase( TQWidget *parent, const char *name, bool modal,
   :KDialog( parent, name, modal, (WFlags)WStyle_DialogBorder ),
    mTopLayout(0), mMainWidget(0), mUrlHelp(0), mJanus(0), mActionSep(0),
    mIsActivated(false), mShowTile(false), mMessageBoxMode(false),
-   mButtonOrientation(Qt::Horizontal), d(new KDialogBasePrivate)
+   mButtonOrientation(TQt::Horizontal), d(new KDialogBasePrivate)
 {
   setCaption( caption );
 
@@ -126,7 +126,7 @@ KDialogBase::KDialogBase( int dialogFace, const TQString &caption,
   :KDialog( parent, name, modal, (WFlags)WStyle_DialogBorder ),
    mTopLayout(0), mMainWidget(0), mUrlHelp(0), mJanus(0), mActionSep(0),
    mIsActivated(false), mShowTile(false), mMessageBoxMode(false),
-   mButtonOrientation(Qt::Horizontal), d(new KDialogBasePrivate)
+   mButtonOrientation(TQt::Horizontal), d(new KDialogBasePrivate)
 {
   setCaption( caption );
 
@@ -155,7 +155,7 @@ KDialogBase::KDialogBase(  KDialogBase::DialogType dialogFace, WFlags f, TQWidge
   :KDialog( parent, name, modal, f ),
    mTopLayout(0), mMainWidget(0), mUrlHelp(0), mJanus(0), mActionSep(0),
    mIsActivated(false), mShowTile(false), mMessageBoxMode(false),
-   mButtonOrientation(Qt::Horizontal), d(new KDialogBasePrivate)
+   mButtonOrientation(TQt::Horizontal), d(new KDialogBasePrivate)
 {
   setCaption( caption );
 
@@ -183,7 +183,7 @@ KDialogBase::KDialogBase( const TQString &caption, int buttonMask,
   :KDialog( parent, name, modal, (WFlags)WStyle_DialogBorder ),
    mTopLayout(0), mMainWidget(0), mUrlHelp(0), mJanus(0), mActionSep(0),
    mIsActivated(false), mShowTile(false), mMessageBoxMode(true),
-   mButtonOrientation(Qt::Horizontal),mEscapeButton(escapeButton),
+   mButtonOrientation(TQt::Horizontal),mEscapeButton(escapeButton),
    d(new KDialogBasePrivate)
 {
   setCaption( caption );
@@ -235,7 +235,7 @@ void SButton::resize( bool sameWidth, int margin,
     if( s.width() > w ) { w = s.width(); }
   }
 
-  if( orientation == Qt::Horizontal )
+  if( orientation == TQt::Horizontal )
   {
     for( p = list.first(); p; p =  list.next() )
     {
@@ -299,7 +299,7 @@ void KDialogBase::setupLayout()
   // mTopLayout = new TQVBoxLayout( this, marginHint(), spacingHint() );
 
 
-  if( mButtonOrientation == Qt::Horizontal )
+  if( mButtonOrientation == TQt::Horizontal )
   {
     mTopLayout = new TQBoxLayout( this, TQBoxLayout::TopToBottom,
 				 marginHint(), spacingHint() );
@@ -349,10 +349,10 @@ void KDialogBase::setButtonBoxOrientation( int orientation )
     mButtonOrientation = orientation;
     if( mActionSep )
     {
-      mActionSep->setOrientation( mButtonOrientation == Qt::Horizontal ?
+      mActionSep->setOrientation( mButtonOrientation == TQt::Horizontal ?
 				  TQFrame::HLine : TQFrame::VLine );
     }
-    if( mButtonOrientation == Qt::Vertical )
+    if( mButtonOrientation == TQt::Vertical )
     {
       enableLinkedHelp(false); // 2000-06-18 Espen: No support for this yet.
     }
@@ -396,7 +396,7 @@ void KDialogBase::enableButtonSeparator( bool state )
     }
     mActionSep = new KSeparator( this );
     mActionSep->setFocusPolicy(TQWidget::NoFocus);
-    mActionSep->setOrientation( mButtonOrientation == Qt::Horizontal ?
+    mActionSep->setOrientation( mButtonOrientation == TQt::Horizontal ?
 				TQFrame::HLine : TQFrame::VLine );
     mActionSep->show();
   }
@@ -506,7 +506,7 @@ TQSize KDialogBase::minimumSizeHint() const
   if( d->mButton.box )
   {
     s2 = d->mButton.box->minimumSize();
-    if( mButtonOrientation == Qt::Horizontal )
+    if( mButtonOrientation == TQt::Horizontal )
     {
       s1.rwidth()   = TQMAX( s1.rwidth(), s2.rwidth() );
       s1.rheight() += s2.rheight();
@@ -686,7 +686,7 @@ void KDialogBase::setButtonStyle( int style )
     layoutMax = 6;
     layout = layoutRule[ d->mButton.style ];
   }
-  else if (mButtonOrientation == Qt::Horizontal)
+  else if (mButtonOrientation == TQt::Horizontal)
   {
     static const unsigned int layoutRule[5][10] =
     {
@@ -720,7 +720,7 @@ void KDialogBase::setButtonStyle( int style )
   }
 
   TQBoxLayout *lay;
-  if( mButtonOrientation == Qt::Horizontal )
+  if( mButtonOrientation == TQt::Horizontal )
   {
     lay = new TQBoxLayout( d->mButton.box, TQBoxLayout::LeftToRight, 0,
 			  spacingHint());

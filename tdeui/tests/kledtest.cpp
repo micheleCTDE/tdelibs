@@ -22,7 +22,7 @@ KLedTest::KLedTest(TQWidget* parent)
   if (kled_round) {
     //KLed l(KLed::red, &qw);				// create lamp
     //KLed l(KLed::blue, &qw);				// create lamp
-    l = new KLed(Qt::green, this);				// create lamp
+    l = new KLed(TQt::green, this);				// create lamp
     //KLed l(KLed::yellow, &qw);				// create lamp
     //KLed l(KLed::orange, &qw);				// create lamp
 
@@ -55,7 +55,7 @@ KLedTest::KLedTest(TQWidget* parent)
       for( int look=0; (int)look<3; look=(KLed::Look)(look+1)) {
 	for(state=KLed::Off; (int)state<2; state=(KLed::State)(state+1))
 	    {
-	      leds[index]=new KLed(Qt::yellow, state,
+	      leds[index]=new KLed(TQt::yellow, state,
 				   (KLed::Look)(look+1),
 				   (KLed::Shape)(shape+1), this);
 	      leds[index]->setGeometry(x, y, LedWidth, LedHeight);

@@ -115,7 +115,7 @@ bool TDECompletionBox::eventFilter( TQObject *o, TQEvent *e )
                 TQKeyEvent *ev = TQT_TQKEYEVENT( e );
                 switch ( ev->key() ) {
                     case Key_BackTab:
-                        if ( d->tabHandling && (ev->state() == Qt::NoButton ||
+                        if ( d->tabHandling && (ev->state() == TQt::NoButton ||
                              (ev->state() & ShiftButton)) ) {
                             up();
                             ev->accept();
@@ -123,7 +123,7 @@ bool TDECompletionBox::eventFilter( TQObject *o, TQEvent *e )
                         }
                         break;
                     case Key_Tab:
-                        if ( d->tabHandling && (ev->state() == Qt::NoButton) ) {
+                        if ( d->tabHandling && (ev->state() == TQt::NoButton) ) {
                             down(); // Only on TAB!!
                             ev->accept();
                             return true;
@@ -199,7 +199,7 @@ bool TDECompletionBox::eventFilter( TQObject *o, TQEvent *e )
                       break;
                     case Key_Tab:
                     case Key_BackTab:
-                        if ( ev->state() == Qt::NoButton ||
+                        if ( ev->state() == TQt::NoButton ||
                             (ev->state() & ShiftButton))
                         {
                             ev->accept();

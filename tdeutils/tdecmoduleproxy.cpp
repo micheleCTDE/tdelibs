@@ -155,7 +155,7 @@ TDECModule * TDECModuleProxy::realModule() const
 	if( d->rootMode )
 		return 0;
 
-	TQApplication::setOverrideCursor( Qt::WaitCursor );
+	TQApplication::setOverrideCursor( TQt::WaitCursor );
 	
 	TDECModuleProxy * that = const_cast<TDECModuleProxy*>( this );
 
@@ -301,7 +301,7 @@ void TDECModuleProxy::runAsRoot()
 	if ( !moduleInfo().needsRootPrivileges() )
 		return;
 
-	TQApplication::setOverrideCursor( Qt::WaitCursor );
+	TQApplication::setOverrideCursor( TQt::WaitCursor );
 
 	delete d->rootProcess;
 	delete d->embedWidget;

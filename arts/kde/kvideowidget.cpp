@@ -49,7 +49,7 @@ KFullscreenVideoWidget::KFullscreenVideoWidget( KVideoWidget *parent, const char
 {
     this->videoWidget = parent;
     setEraseColor( black );
-    setCursor(TQCursor(Qt::BlankCursor));
+    setCursor(TQCursor(TQt::BlankCursor));
 }
 
 void KFullscreenVideoWidget::windowActivationChange( bool )
@@ -306,7 +306,7 @@ void KVideoWidget::mousePressEvent( TQMouseEvent *event )
 	emit mouseButtonPressed( event->button(), pos, event->state() );
 
 	// ### Remove in KDE4
-	if ( event->button() == Qt::RightButton )
+	if ( event->button() == TQt::RightButton )
 		emit rightButtonPressed( pos );
 }
 

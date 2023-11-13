@@ -76,7 +76,7 @@ const KKeys kde_KKEYS[NB_KEYS] = {
 	{ "Direction_L", 0x1059 },
 	{ "Direction_R", 0x1060 },
 	{ "Space", 0x20 }, // translated
-	{ "Any", Qt::Key_Space },
+	{ "Any", TQt::Key_Space },
 	{ "Exclam", 0x21 }, // translated
 	{ "QuoteDbl", 0x22 },
 	{ "NumberSign", 0x23 }, // translated

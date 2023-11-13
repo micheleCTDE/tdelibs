@@ -299,7 +299,7 @@ DocumentImpl::DocumentImpl(DOMImplementationImpl *_implementation, TDEHTMLView *
     m_paintDeviceMetrics = 0;
     m_paintDevice = 0;
     m_decoderMibEnum = 0;
-    m_textColor = Qt::black;
+    m_textColor = TQt::black;
 
     m_view = v;
     m_renderArena.reset();

@@ -1636,7 +1636,7 @@ TQPalette KThemeBase::overridePalette( const TQPalette& pal )
         disfg = disfg.light( highlightVal );
     else
         // black fg - use darkgray disabled fg
-        disfg = Qt::darkGray;
+        disfg = TQt::darkGray;
 
 
     TQColorGroup disabledgrp( disfg, background,   //TODO:Convert this to the new ctor.

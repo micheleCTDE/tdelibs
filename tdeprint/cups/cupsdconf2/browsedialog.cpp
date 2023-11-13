@@ -49,9 +49,9 @@ BrowseDialog::BrowseDialog(TQWidget *parent, const char *name)
 	TQLabel	*l3 = new TQLabel(i18n("To:"), dummy);
 
 	TQGridLayout	*m1 = new TQGridLayout(dummy, 3, 2, 0, 5);
-	m1->addWidget(l1, 0, 0, Qt::AlignRight);
-	m1->addWidget(l2, 1, 0, Qt::AlignRight);
-	m1->addWidget(l3, 2, 0, Qt::AlignRight);
+	m1->addWidget(l1, 0, 0, TQt::AlignRight);
+	m1->addWidget(l2, 1, 0, TQt::AlignRight);
+	m1->addWidget(l3, 2, 0, TQt::AlignRight);
 	m1->addWidget(type_, 0, 1);
 	m1->addWidget(from_, 1, 1);
 	m1->addWidget(to_, 2, 1);

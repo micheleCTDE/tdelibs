@@ -213,7 +213,7 @@ void LdapConfigWidget::initWidget()
   if ( mFlags & W_AUTHBOX ) {
 
     TQButtonGroup *authbox =
-      new TQButtonGroup( 3, Qt::Horizontal, i18n( "Authentication" ), this );
+      new TQButtonGroup( 3, TQt::Horizontal, i18n( "Authentication" ), this );
 
     mAnonymous = new TQRadioButton( i18n( "Anonymous" ), authbox, "kcfg_ldapanon" );
     mSimple = new TQRadioButton( i18n( "Simple" ), authbox, "kcfg_ldapsimple" );

@@ -283,7 +283,7 @@ void KMdiChildFrm::mouseMoveEvent( TQMouseEvent *e )
 
 	if ( m_bResizing )
 	{
-		if ( !( e->state() & Qt::RightButton ) && !( e->state() & Qt::MidButton ) )
+		if ( !( e->state() & TQt::RightButton ) && !( e->state() & TQt::MidButton ) )
 		{
 			// same as: if no button or left button pressed
 			TQPoint p = parentWidget()->mapFromGlobal( e->globalPos() );

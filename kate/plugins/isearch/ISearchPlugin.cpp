@@ -225,7 +225,7 @@ bool ISearchPluginView::eventFilter( TQObject* o, TQEvent* e )
 
 	if( e->type() == TQEvent::KeyPress ) {
 		TQKeyEvent *keyEvent = (TQKeyEvent*)e;
-		if( keyEvent->key() == Qt::Key_Escape )
+		if( keyEvent->key() == TQt::Key_Escape )
 			quitToView( TQString::null );
 	}
 

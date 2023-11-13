@@ -56,7 +56,7 @@ OptionNumericView::OptionNumericView(TQWidget *parent, const char *name)
 : OptionBaseView(parent,name)
 {
 	m_edit = new TQLineEdit(this);
-	m_slider = new TQSlider(Qt::Horizontal,this);
+	m_slider = new TQSlider(TQt::Horizontal,this);
 	m_slider->setTickmarks(TQSlider::Below);
 	TQLabel	*lab = new TQLabel(i18n("Value:"),this);
 	m_minval = new TQLabel(this);
@@ -305,7 +305,7 @@ DrOptionView::DrOptionView(TQWidget *parent, const char *name)
 	m_stack->raiseWidget(w);
 	setTitle(i18n("No Option Selected"));
 
-	setColumnLayout(0, Qt::Vertical );
+	setColumnLayout(0, TQt::Vertical );
 	layout()->setSpacing( KDialog::spacingHint() );
 	layout()->setMargin( KDialog::marginHint() );
 	TQVBoxLayout	*main_ = new TQVBoxLayout(TQT_TQLAYOUT(layout()), KDialog::marginHint());

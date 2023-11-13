@@ -25,7 +25,7 @@ main(int argc, char**argv)
 
   TQApplication a(argc,argv);
 
-  TQWidget *main = new TQVBox(NULL,"main",Qt::WDestructiveClose);
+  TQWidget *main = new TQVBox(NULL,"main",TQt::WDestructiveClose);
   TQWidget *top = new TQHBox(main);
   TQPushButton *quit = new TQPushButton("Quit", top);
   TQObject::connect( quit, TQT_SIGNAL(clicked()), main, TQT_SLOT(close()) );

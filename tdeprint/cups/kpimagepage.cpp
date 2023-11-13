@@ -236,11 +236,11 @@ KPImagePage::KPImagePage(DrMain *driver, TQWidget *parent, const char *name)
 
 	setTitle(i18n("Image"));
 
-	TQGroupBox	*colorbox = new TQGroupBox(0, Qt::Vertical, i18n("Color Settings"), this);
+	TQGroupBox	*colorbox = new TQGroupBox(0, TQt::Vertical, i18n("Color Settings"), this);
 	  TQWhatsThis::add(this, whatsThisImagePage);
-	TQGroupBox	*sizebox = new TQGroupBox(0, Qt::Vertical, i18n("Image Size"), this);
+	TQGroupBox	*sizebox = new TQGroupBox(0, TQt::Vertical, i18n("Image Size"), this);
 	  TQWhatsThis::add(sizebox, whatsThisSizeImagePage);
-	TQGroupBox	*positionbox = new TQGroupBox(0, Qt::Vertical, i18n("Image Position"), this);
+	TQGroupBox	*positionbox = new TQGroupBox(0, TQt::Vertical, i18n("Image Position"), this);
 	  TQWhatsThis::add(positionbox, whatsThisPositionImagePage);
 
 	m_brightness = new KIntNumInput(100, colorbox);
@@ -278,7 +278,7 @@ KPImagePage::KPImagePage(DrMain *driver, TQWidget *parent, const char *name)
 	TQImage	img(locate("data", "tdeprint/preview.png"));
 	m_preview->setImage(img);
 
-	KSeparator	*sep = new KSeparator(Qt::Horizontal, colorbox);
+	KSeparator	*sep = new KSeparator(TQt::Horizontal, colorbox);
 
 	TQPushButton	*defbtn = new TQPushButton(i18n("&Default Settings"), colorbox);
 	  TQWhatsThis::add(defbtn, whatsThisResetButtonImagePage);
@@ -374,12 +374,12 @@ KPImagePage::KPImagePage(DrMain *driver, TQWidget *parent, const char *name)
 	l3->addLayout(l4, 0, 1);
 	l3->addLayout(l5, 1, 0);
 	l3->addWidget(m_position, 1, 1);
-	l4->addWidget(left, Qt::AlignLeft);
-	l4->addWidget(hcenter, Qt::AlignCenter);
-	l4->addWidget(right, Qt::AlignRight);
-	l5->addWidget(top, Qt::AlignTop);
-	l5->addWidget(vcenter, Qt::AlignVCenter);
-	l5->addWidget(bottom, Qt::AlignBottom);
+	l4->addWidget(left, TQt::AlignLeft);
+	l4->addWidget(hcenter, TQt::AlignCenter);
+	l4->addWidget(right, TQt::AlignRight);
+	l5->addWidget(top, TQt::AlignTop);
+	l5->addWidget(vcenter, TQt::AlignVCenter);
+	l5->addWidget(bottom, TQt::AlignBottom);
 }
 
 KPImagePage::~KPImagePage()

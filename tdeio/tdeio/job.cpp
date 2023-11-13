@@ -1794,7 +1794,7 @@ void FileCopyJob::startDataPump()
     m_putJob = put( m_dest, m_permissions, m_overwrite, m_resume, false /* no GUI */);
     if ( d->m_modificationTime != static_cast<time_t>( -1 ) ) {
         TQDateTime dt; dt.setTime_t( d->m_modificationTime );
-        m_putJob->addMetaData( "modified", dt.toString( Qt::ISODate ) );
+        m_putJob->addMetaData( "modified", dt.toString( TQt::ISODate ) );
     }
     //kdDebug(7007) << "FileCopyJob: m_putJob = " << m_putJob << " m_dest=" << m_dest << endl;
 

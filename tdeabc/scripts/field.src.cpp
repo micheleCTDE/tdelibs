@@ -121,7 +121,7 @@ TQString Field::value( const TDEABC::Addressee &a )
       return a.preferredEmail();
     case FieldImpl::Birthday:
       if ( a.birthday().isValid() )
-        return a.birthday().date().toString( Qt::ISODate );
+        return a.birthday().date().toString( TQt::ISODate );
       else
         return TQString::null;
     case FieldImpl::Url:
@@ -362,7 +362,7 @@ bool Field::setValue( TDEABC::Addressee &a, const TQString &value )
         return true;
       }
     case FieldImpl::Birthday:
-      a.setBirthday( TQDate::fromString( value, Qt::ISODate ) );
+      a.setBirthday( TQDate::fromString( value, TQt::ISODate ) );
       return true;
     case FieldImpl::CustomField:
       a.insertCustom( mImpl->app(), mImpl->key(), value );

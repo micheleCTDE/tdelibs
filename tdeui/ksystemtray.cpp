@@ -96,7 +96,7 @@ KSystemTray::KSystemTray( TQWidget* parent, const char* name )
         d->on_all_desktops = false;
     }
     setCaption( TDEGlobal::instance()->aboutData()->programName());
-    setAlignment( alignment() | Qt::AlignVCenter | Qt::AlignHCenter );
+    setAlignment( alignment() | TQt::AlignVCenter | TQt::AlignHCenter );
 
     // Handle the possibility that the requested system tray size is something other than 22x22 pixels, per the Free Desktop specifications
     setScaledContents(true);
@@ -148,12 +148,12 @@ void KSystemTray::mousePressEvent( TQMouseEvent *e )
 	return;
 
     switch ( e->button() ) {
-    case Qt::LeftButton:
+    case TQt::LeftButton:
         toggleActive();
 	break;
-    case Qt::MidButton:
+    case TQt::MidButton:
 	// fall through
-    case Qt::RightButton:
+    case TQt::RightButton:
 	if ( parentWidget() ) {
             TDEAction* action = d->actionCollection->action("minimizeRestore");
 	    if ( parentWidget()->isVisible() )

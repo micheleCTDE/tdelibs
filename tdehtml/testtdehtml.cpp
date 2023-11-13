@@ -105,7 +105,7 @@ int main(int argc, char *argv[])
     e.setAttribute( "name", "print" );
     toolBar.insertBefore( e, toolBar.firstChild() );
 
-    (void)new TDEAction( "Reload", "reload", Qt::Key_F5, dummy, TQT_SLOT( reload() ), doc->actionCollection(), "reload" );
+    (void)new TDEAction( "Reload", "reload", TQt::Key_F5, dummy, TQT_SLOT( reload() ), doc->actionCollection(), "reload" );
     (void)new TDEAction( "Benchmark...", 0, 0, dummy, TQT_SLOT( doBenchmark() ), doc->actionCollection(), "debugDoBenchmark" );
     TDEAction* kprint = new TDEAction( "Print", "print", 0, doc->browserExtension(), TQT_SLOT( print() ), doc->actionCollection(), "print" );
     kprint->setEnabled(true);
@@ -120,7 +120,7 @@ int main(int argc, char *argv[])
     doc->setJScriptEnabled(true);
     doc->setJavaEnabled(true);
     doc->setPluginsEnabled( true );
-    doc->setURLCursor(TQCursor(Qt::PointingHandCursor));
+    doc->setURLCursor(TQCursor(TQt::PointingHandCursor));
     a.setTopWidget(doc->widget());
     TQWidget::connect(doc, TQT_SIGNAL(setWindowCaption(const TQString &)),
 		     doc->widget()->topLevelWidget(), TQT_SLOT(setCaption(const TQString &)));

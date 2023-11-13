@@ -455,10 +455,10 @@ void TDEToolBarButton::mousePressEvent( TQMouseEvent * e )
 {
   d->m_buttonDown = true;
 
-  if ( e->button() == Qt::MidButton )
+  if ( e->button() == TQt::MidButton )
   {
     // Get TQToolButton to show the button being down while pressed
-    TQMouseEvent ev( TQEvent::MouseButtonPress, e->pos(), e->globalPos(), Qt::LeftButton, e->state() );
+    TQMouseEvent ev( TQEvent::MouseButtonPress, e->pos(), e->globalPos(), TQt::LeftButton, e->state() );
     TQToolButton::mousePressEvent(&ev);
     return;
   }
@@ -468,9 +468,9 @@ void TDEToolBarButton::mousePressEvent( TQMouseEvent * e )
 void TDEToolBarButton::mouseReleaseEvent( TQMouseEvent * e )
 {
   TQt::ButtonState state = TQt::ButtonState(e->button() | (e->state() & KeyButtonMask));
-  if ( e->button() == Qt::MidButton )
+  if ( e->button() == TQt::MidButton )
   {
-    TQMouseEvent ev( TQEvent::MouseButtonRelease, e->pos(), e->globalPos(), Qt::LeftButton, e->state() );
+    TQMouseEvent ev( TQEvent::MouseButtonRelease, e->pos(), e->globalPos(), TQt::LeftButton, e->state() );
     TQToolButton::mouseReleaseEvent(&ev);
   }
   else
@@ -676,8 +676,8 @@ void TDEToolBarButton::slotClicked()
   // emit buttonClicked when the button was clicked while being in an extension popupmenu
   if ( d->m_parent && !d->m_parent->rect().contains( geometry().center() ) ) {
     ButtonState state = TDEApplication::keyboardMouseState();
-    if ( ( state & Qt::MouseButtonMask ) == Qt::NoButton )
-      state = ButtonState( Qt::LeftButton | state );
+    if ( ( state & TQt::MouseButtonMask ) == TQt::NoButton )
+      state = ButtonState( TQt::LeftButton | state );
     emit buttonClicked( d->m_id, state ); // Doesn't work with MidButton
   }
 }

@@ -80,14 +80,14 @@ LocationDialog::LocationDialog(TQWidget *parent, const char *name)
 
 	TQGridLayout	*m1 = new TQGridLayout(dummy, 8, 2, 0, 5);
 	m1->setColStretch(1, 1);
-	m1->addWidget(l1, 0, 0, Qt::AlignRight);
-	m1->addWidget(l2, 1, 0, Qt::AlignRight);
-	m1->addWidget(l3, 2, 0, Qt::AlignRight);
-	m1->addWidget(l4, 3, 0, Qt::AlignRight);
-	m1->addWidget(l5, 4, 0, Qt::AlignRight);
-	m1->addWidget(l6, 5, 0, Qt::AlignRight);
-	m1->addWidget(l7, 6, 0, Qt::AlignRight);
-	m1->addWidget(l8, 7, 0, Qt::AlignRight|Qt::AlignTop);
+	m1->addWidget(l1, 0, 0, TQt::AlignRight);
+	m1->addWidget(l2, 1, 0, TQt::AlignRight);
+	m1->addWidget(l3, 2, 0, TQt::AlignRight);
+	m1->addWidget(l4, 3, 0, TQt::AlignRight);
+	m1->addWidget(l5, 4, 0, TQt::AlignRight);
+	m1->addWidget(l6, 5, 0, TQt::AlignRight);
+	m1->addWidget(l7, 6, 0, TQt::AlignRight);
+	m1->addWidget(l8, 7, 0, TQt::AlignRight|TQt::AlignTop);
 	m1->addWidget(resource_, 0, 1);
 	m1->addWidget(authtype_, 1, 1);
 	m1->addWidget(authclass_, 2, 1);

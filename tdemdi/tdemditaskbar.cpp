@@ -77,10 +77,10 @@ void KMdiTaskBarButton::mousePressEvent( TQMouseEvent* e )
 {
 	switch ( e->button() )
 	{
-	case Qt::LeftButton:
+	case TQt::LeftButton:
 		emit leftMouseButtonClicked( m_pWindow );
 		break;
-	case Qt::RightButton:
+	case TQt::RightButton:
 		emit rightMouseButtonClicked( m_pWindow );
 		break;
 	default:
@@ -363,7 +363,7 @@ void KMdiTaskBar::layoutTaskBar( int taskBarWidth )
 			newButtonWidth = buttonAreaWidth / buttonCount;
 		else
 			newButtonWidth = 0;
-		if ( orientation() == Qt::Vertical )
+		if ( orientation() == TQt::Vertical )
 			newButtonWidth = 80;
 		if ( newButtonWidth > 0 )
 			for ( b = m_pButtonList->first();b;b = m_pButtonList->next() )

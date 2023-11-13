@@ -344,7 +344,7 @@ bool TDEListViewLineEdit::event(TQEvent *pe)
       keyPressEvent(k);
       return true;
     }
-	  else if ((k->key() == Qt::Key_Backtab || k->key() == Qt::Key_Tab) &&
+	  else if ((k->key() == TQt::Key_Backtab || k->key() == TQt::Key_Tab) &&
 			       p->tabOrderedRenaming() && p->itemsRenameable() &&
 			       !(k->state() & ControlButton || k->state() & AltButton))
 		{
@@ -374,11 +374,11 @@ void TDEListViewLineEdit::keyPressEvent(TQKeyEvent *e)
       emit renamePrev(i,c);
     }
   }
-  else if (e->key() == Qt::Key_Return || e->key() == Qt::Key_Enter)
+  else if (e->key() == TQt::Key_Return || e->key() == TQt::Key_Enter)
 		terminate(true);
-	else if(e->key() == Qt::Key_Escape)
+	else if(e->key() == TQt::Key_Escape)
 		terminate(false);
-  else if (e->key() == Qt::Key_Down || e->key() == Qt::Key_Up)
+  else if (e->key() == TQt::Key_Down || e->key() == TQt::Key_Up)
   {
 		terminate(true);
     KLineEdit::keyPressEvent(e);
@@ -828,7 +828,7 @@ void TDEListView::contentsMousePressEvent( TQMouseEvent *e )
                 treeStepSize() * ( at->depth() + ( rootIsDecorated() ? 1 : 0) ) + itemMargin() )
            && ( p.x() >= header()->cellPos( header()->mapToActual( 0 ) ) );
 
-  if (e->button() == Qt::LeftButton && !rootDecoClicked)
+  if (e->button() == TQt::LeftButton && !rootDecoClicked)
   {
     //Start a drag
     d->startDragPos = e->pos();
@@ -885,7 +885,7 @@ void TDEListView::contentsMouseMoveEvent( TQMouseEvent *e )
 
 void TDEListView::contentsMouseReleaseEvent( TQMouseEvent *e )
 {
-  if (e->button() == Qt::LeftButton)
+  if (e->button() == TQt::LeftButton)
   {
     // If the row was already selected, maybe we want to start an in-place editing
     if ( d->pressedOnSelected && itemsRenameable() )
@@ -921,7 +921,7 @@ void TDEListView::contentsMouseDoubleClickEvent ( TQMouseEvent *e )
   // We don't want to call the parent method because it does setOpen,
   // whereas we don't do it in single click mode... (David)
   //TQListView::contentsMouseDoubleClickEvent( e );
-  if ( !e || e->button() != Qt::LeftButton ) {
+  if ( !e || e->button() != TQt::LeftButton ) {
     return;
   }
 
@@ -934,7 +934,7 @@ void TDEListView::contentsMouseDoubleClickEvent ( TQMouseEvent *e )
   if( item ) {
     emit doubleClicked( item, e->globalPos(), col );
 
-    if( (e->button() == Qt::LeftButton) && !d->bUseSingle ) {
+    if( (e->button() == TQt::LeftButton) && !d->bUseSingle ) {
       emitExecute( item, e->globalPos(), col );
     }
   }
@@ -942,7 +942,7 @@ void TDEListView::contentsMouseDoubleClickEvent ( TQMouseEvent *e )
 
 void TDEListView::slotMouseButtonClicked( int btn, TQListViewItem *item, const TQPoint &pos, int c )
 {
-  if( (btn == Qt::LeftButton) && item ) {
+  if( (btn == TQt::LeftButton) && item ) {
     emitExecute(item, pos, c);
   }
 }
@@ -1601,7 +1601,7 @@ void TDEListView::fileManagerKeyPressEvent (TQKeyEvent* e)
 	}
 
 	if (((!selectedItems) || ((selectedItems==1) && (d->selectedUsingMouse)))
-			&& (e_state==Qt::NoButton)
+			&& (e_state==TQt::NoButton)
 			&& ((e->key()==Key_Down)
 			|| (e->key()==Key_Up)
 			|| (e->key()==Key_Next)
@@ -2456,7 +2456,7 @@ TQColor TDEListViewItem::backgroundColor(int column)
   // calculate a different color if the current column is sorted (only if more than 1 column)
   if ( (view->columns() > 1) && view->shadeSortColumn() && (column == view->columnSorted()) )
   {
-    if ( color == Qt::black )
+    if ( color == TQt::black )
       color = TQColor(55, 55, 55);  // dark gray
     else
     {

@@ -46,7 +46,7 @@ ConfigDialog::ConfigDialog( TQWidget *parent, const TQString& resourceFamily,
 
   TQVBoxLayout *mainLayout = new TQVBoxLayout( main, 0, spacingHint() );
 
-  TQGroupBox *generalGroupBox = new TQGroupBox( 2, Qt::Horizontal, main );
+  TQGroupBox *generalGroupBox = new TQGroupBox( 2, TQt::Horizontal, main );
   generalGroupBox->layout()->setSpacing( spacingHint() );
   generalGroupBox->setTitle( i18n( "General Settings" ) );
 
@@ -61,7 +61,7 @@ ConfigDialog::ConfigDialog( TQWidget *parent, const TQString& resourceFamily,
 
   mainLayout->addWidget( generalGroupBox );
 
-  TQGroupBox *resourceGroupBox = new TQGroupBox( 2, Qt::Horizontal,  main );
+  TQGroupBox *resourceGroupBox = new TQGroupBox( 2, TQt::Horizontal,  main );
   resourceGroupBox->layout()->setSpacing( spacingHint() );
   resourceGroupBox->setTitle( i18n( "%1 Resource Settings" )
                               .arg( factory->typeName( resource->type() ) ) );

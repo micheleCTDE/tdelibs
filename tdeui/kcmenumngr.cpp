@@ -70,7 +70,7 @@ bool KContextMenuManager::eventFilter( TQObject *o, TQEvent * e)
     TQPoint pos;
     switch ( e->type() ) {
     case TQEvent::MouseButtonPress:
-	if (((TQMouseEvent*) e )->button() != Qt::RightButton )
+	if (((TQMouseEvent*) e )->button() != TQt::RightButton )
 	    break;
 	if ( !showOnPress )
 	    return true; // eat event for safety
@@ -78,7 +78,7 @@ bool KContextMenuManager::eventFilter( TQObject *o, TQEvent * e)
 	pos = ((TQMouseEvent*) e )->globalPos();
 	break;
     case TQEvent::MouseButtonRelease:
-	if ( showOnPress  || ((TQMouseEvent*) e )->button() != Qt::RightButton )
+	if ( showOnPress  || ((TQMouseEvent*) e )->button() != TQt::RightButton )
 	    break;
 	popup = menus[o];	
 	pos = ((TQMouseEvent*) e )->globalPos();

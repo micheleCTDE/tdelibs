@@ -148,7 +148,7 @@ void KMMainView::restoreSettings()
 	TDEConfig	*conf = KMFactory::self()->printConfig();
 	conf->setGroup("General");
 	setViewType((KMPrinterView::ViewType)conf->readNumEntry("ViewType",KMPrinterView::Icons));
-	setOrientation(conf->readNumEntry("Orientation", Qt::Vertical));
+	setOrientation(conf->readNumEntry("Orientation", TQt::Vertical));
 	bool 	view = conf->readBoolEntry("ViewToolBar",false);
 	slotToggleToolBar(view);
 	((TDEToggleAction*)m_actions->action("view_toolbar"))->setChecked(view);
@@ -608,13 +608,13 @@ void KMMainView::slotSoftDefault()
 
 void KMMainView::setOrientation(int o)
 {
-	int 	ID = (o == Qt::Horizontal ? 1 : 0);
+	int 	ID = (o == TQt::Horizontal ? 1 : 0);
 	((TDESelectAction*)m_actions->action("orientation_change"))->setCurrentItem(ID);
 	slotChangeDirection(ID);
 }
 
 int KMMainView::orientation() const
-{ return (m_boxlayout->direction() == TQBoxLayout::LeftToRight ? Qt::Horizontal : Qt::Vertical);  }
+{ return (m_boxlayout->direction() == TQBoxLayout::LeftToRight ? TQt::Horizontal : TQt::Vertical);  }
 
 void KMMainView::slotChangeDirection(int d)
 {

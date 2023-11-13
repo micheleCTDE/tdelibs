@@ -79,12 +79,12 @@ CupsdBrowsingPage::CupsdBrowsingPage(TQWidget *parent, const char *name)
 	m2->addWidget(cups_);
 	m2->addWidget(slp_);
 	m2->addStretch(1);
-	m1->addWidget(l1, 1, 0, Qt::AlignRight);
-	m1->addWidget(l2, 2, 0, Qt::AlignRight);
-	m1->addWidget(l3, 3, 0, Qt::AlignRight);
-	m1->addWidget(l4, 4, 0, Qt::AlignRight|Qt::AlignTop);
-	m1->addWidget(l5, 5, 0, Qt::AlignRight);
-	m1->addWidget(l6, 6, 0, Qt::AlignRight|Qt::AlignTop);	
+	m1->addWidget(l1, 1, 0, TQt::AlignRight);
+	m1->addWidget(l2, 2, 0, TQt::AlignRight);
+	m1->addWidget(l3, 3, 0, TQt::AlignRight);
+	m1->addWidget(l4, 4, 0, TQt::AlignRight|TQt::AlignTop);
+	m1->addWidget(l5, 5, 0, TQt::AlignRight);
+	m1->addWidget(l6, 6, 0, TQt::AlignRight|TQt::AlignTop);	
 	m1->addWidget(browseport_, 1, 1);
 	m1->addWidget(browseinterval_, 2, 1);
 	m1->addWidget(browsetimeout_, 3, 1);

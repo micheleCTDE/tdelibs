@@ -85,8 +85,8 @@ void TDEToolBarLabelAction::init()
      konq_misc.cpp */
   d->m_label->setBackgroundMode(TQt::PaletteButton);
   d->m_label->setAlignment((TQApplication::reverseLayout()
-			 ? Qt::AlignRight : Qt::AlignLeft) |
- 			Qt::AlignVCenter | TQt::ShowPrefix );
+			 ? TQt::AlignRight : TQt::AlignLeft) |
+ 			TQt::AlignVCenter | TQt::ShowPrefix );
   d->m_label->adjustSize();
 }
 

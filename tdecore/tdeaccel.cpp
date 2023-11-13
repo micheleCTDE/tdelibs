@@ -49,7 +49,7 @@
 //---------------------------------------------------------------------
 //
 // In TDEAccelEventHandler::x11Event we do our own X11 keyboard event handling
-// This allows us to map the Win key to Qt::MetaButton, Qt does not know about
+// This allows us to map the Win key to TQt::MetaButton, Qt does not know about
 // the Win key.
 //
 // TDEAccelEventHandler::x11Event will generate an AccelOverride event. The

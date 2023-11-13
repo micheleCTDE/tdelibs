@@ -132,11 +132,11 @@ void HTMLAnchorElementImpl::defaultEventHandler(EventImpl *evt)
                     state |= TQt::MetaButton;
 
                 if ( e->button() == 0 )
-                    button = Qt::LeftButton;
+                    button = TQt::LeftButton;
                 else if ( e->button() == 1 )
-                    button = Qt::MidButton;
+                    button = TQt::MidButton;
                 else if ( e->button() == 2 )
-                    button = Qt::RightButton;
+                    button = TQt::RightButton;
             }
 	    else if ( k )
 	    {
@@ -166,7 +166,7 @@ void HTMLAnchorElementImpl::defaultEventHandler(EventImpl *evt)
 
 void HTMLAnchorElementImpl::click()
 {
-    TQMouseEvent me(TQEvent::MouseButtonRelease, TQPoint(0,0),Qt::LeftButton, 0);
+    TQMouseEvent me(TQEvent::MouseButtonRelease, TQPoint(0,0),TQt::LeftButton, 0);
     dispatchMouseEvent(&me,EventImpl::CLICK_EVENT, 1);
 }
 

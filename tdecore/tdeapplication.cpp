@@ -586,7 +586,7 @@ bool TDEApplication::notify(TQObject *receiver, TQEvent *event)
              }
           }
           // Ctrl-U deletes from start of line.
-          if (key == KKey(Qt::CTRL + Qt::Key_U))
+          if (key == KKey(TQt::CTRL + TQt::Key_U))
           {
              if (t == TQEvent::KeyPress)
              {
@@ -817,7 +817,7 @@ TDEApplication::TDEApplication( Display *dpy, bool allowStyles ) :
     d->m_KAppDCOPInterface = new KAppDCOPInterface(this);
 }
 
-TDEApplication::TDEApplication( Display *dpy, bool disable_argb, Qt::HANDLE visual, Qt::HANDLE colormap, bool allowStyles ) :
+TDEApplication::TDEApplication( Display *dpy, bool disable_argb, TQt::HANDLE visual, TQt::HANDLE colormap, bool allowStyles ) :
   TQApplication( dpy, *TDECmdLineArgs::tqt_argc(), *TDECmdLineArgs::tqt_argv(),
                 disable_argb?visual:getX11RGBAVisual(dpy), disable_argb?colormap:getX11RGBAColormap(dpy) ),
   TDEInstance( TDECmdLineArgs::about), display(0L), d (new TDEApplicationPrivate)
@@ -834,7 +834,7 @@ TDEApplication::TDEApplication( Display *dpy, bool disable_argb, Qt::HANDLE visu
     d->m_KAppDCOPInterface = new KAppDCOPInterface(this);
 }
 
-TDEApplication::TDEApplication( Display *dpy, Qt::HANDLE visual, Qt::HANDLE colormap,
+TDEApplication::TDEApplication( Display *dpy, TQt::HANDLE visual, TQt::HANDLE colormap,
 		            bool allowStyles ) :
   TQApplication( dpy, *TDECmdLineArgs::tqt_argc(), *TDECmdLineArgs::tqt_argv(),
                 visual?visual:getX11RGBAVisual(dpy), colormap?colormap:getX11RGBAColormap(dpy) ),
@@ -853,7 +853,7 @@ TDEApplication::TDEApplication( Display *dpy, Qt::HANDLE visual, Qt::HANDLE colo
     d->m_KAppDCOPInterface = new KAppDCOPInterface(this);
 }
 
-TDEApplication::TDEApplication( Display *dpy, Qt::HANDLE visual, Qt::HANDLE colormap,
+TDEApplication::TDEApplication( Display *dpy, TQt::HANDLE visual, TQt::HANDLE colormap,
 		            bool allowStyles, TDEInstance * _instance ) :
   TQApplication( dpy, *TDECmdLineArgs::tqt_argc(), *TDECmdLineArgs::tqt_argv(),
                 visual?visual:getX11RGBAVisual(dpy), colormap?colormap:getX11RGBAColormap(dpy) ),
@@ -2032,23 +2032,23 @@ Display* TDEApplication::openX11RGBADisplay() {
 	return dpy;
 }
 
-Qt::HANDLE TDEApplication::getX11RGBAVisual(Display *dpy) {
+TQt::HANDLE TDEApplication::getX11RGBAVisual(Display *dpy) {
 	getX11RGBAInformation(dpy);
 	if (TDEApplication::isCompositionManagerAvailable() == true) {
 		return argb_x11_visual;
 	}
 	else {
-		return (Qt::HANDLE)NULL;
+		return (TQt::HANDLE)NULL;
 	}
 }
 
-Qt::HANDLE TDEApplication::getX11RGBAColormap(Display *dpy) {
+TQt::HANDLE TDEApplication::getX11RGBAColormap(Display *dpy) {
 	getX11RGBAInformation(dpy);
 	if (TDEApplication::isCompositionManagerAvailable() == true) {
 		return argb_x11_colormap;
 	}
 	else {
-		return (Qt::HANDLE)NULL;
+		return (TQt::HANDLE)NULL;
 	}
 }
 
@@ -2089,8 +2089,8 @@ void TDEApplication::getX11RGBAInformation(Display *dpy) {
 	}
 	
 	if( argb_visual ) {
-		argb_x11_visual = Qt::HANDLE( visual );
-		argb_x11_colormap = Qt::HANDLE( colormap );
+		argb_x11_visual = TQt::HANDLE( visual );
+		argb_x11_colormap = TQt::HANDLE( colormap );
 		argb_visual = true;
 		return;
 	}
@@ -2144,11 +2144,11 @@ Display* TDEApplication::openX11RGBADisplay() {
 	return 0;
 }
 
-Qt::HANDLE TDEApplication::getX11RGBAVisual(Display *dpy) {
+TQt::HANDLE TDEApplication::getX11RGBAVisual(Display *dpy) {
 	return 0;
 }
 
-Qt::HANDLE TDEApplication::getX11RGBAColormap(Display *dpy) {
+TQt::HANDLE TDEApplication::getX11RGBAColormap(Display *dpy) {
 	return 0;
 }
 
@@ -2462,12 +2462,12 @@ TQPalette TDEApplication::createApplicationPalette( TDEConfig *config, int contr
     if (v > 128)
 	// dark bg, light fg - need a darker disabled fg
 	disfg = disfg.dark(lowlightVal);
-    else if (disfg != Qt::black)
+    else if (disfg != TQt::black)
 	// light bg, dark fg - need a lighter disabled fg - but only if !black
 	disfg = disfg.light(highlightVal);
     else
 	// black fg - use darkgray disabled fg
-	disfg = Qt::darkGray;
+	disfg = TQt::darkGray;
 
 
     TQColorGroup disabledgrp(disfg, background,
@@ -2500,12 +2500,12 @@ TQPalette TDEApplication::createApplicationPalette( TDEConfig *config, int contr
     if (v > 128)
 	// dark button, light buttonText - need a darker disabled buttonText
 	disbtntext = disbtntext.dark(lowlightVal);
-    else if (disbtntext != Qt::black)
+    else if (disbtntext != TQt::black)
 	// light buttonText, dark button - need a lighter disabled buttonText - but only if !black
 	disbtntext = disbtntext.light(highlightVal);
     else
 	// black button - use darkgray disabled buttonText
-	disbtntext = Qt::darkGray;
+	disbtntext = TQt::darkGray;
 
     disabledgrp.setColor(TQColorGroup::ButtonText, disbtntext);
     disabledgrp.setColor(TQColorGroup::Midlight, background.light(110));
@@ -2591,15 +2591,15 @@ void TDEApplication::propagateSettings(SettingsCategory arg)
     TQApplication::setWheelScrollLines(num);
 
     bool b = config->readBoolEntry("EffectAnimateMenu", false);
-    TQApplication::setEffectEnabled( Qt::UI_AnimateMenu, b);
+    TQApplication::setEffectEnabled( TQt::UI_AnimateMenu, b);
     b = config->readBoolEntry("EffectFadeMenu", false);
-    TQApplication::setEffectEnabled( Qt::UI_FadeMenu, b);
+    TQApplication::setEffectEnabled( TQt::UI_FadeMenu, b);
     b = config->readBoolEntry("EffectAnimateCombo", false);
-    TQApplication::setEffectEnabled( Qt::UI_AnimateCombo, b);
+    TQApplication::setEffectEnabled( TQt::UI_AnimateCombo, b);
     b = config->readBoolEntry("EffectAnimateTooltip", false);
-    TQApplication::setEffectEnabled( Qt::UI_AnimateTooltip, b);
+    TQApplication::setEffectEnabled( TQt::UI_AnimateTooltip, b);
     b = config->readBoolEntry("EffectFadeTooltip", false);
-    TQApplication::setEffectEnabled( Qt::UI_FadeTooltip, b);
+    TQApplication::setEffectEnabled( TQt::UI_FadeTooltip, b);
     b = !config->readBoolEntry("EffectNoTooltip", false);
     TQToolTip::setGloballyEnabled( b );
 
@@ -3632,7 +3632,7 @@ uint TDEApplication::mouseState()
     return mousestate & 0xff00;
 }
 
-Qt::ButtonState TDEApplication::keyboardMouseState()
+TQt::ButtonState TDEApplication::keyboardMouseState()
 {
     int ret = 0;
 #ifdef Q_WS_X11

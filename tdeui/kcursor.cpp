@@ -294,7 +294,7 @@ void KCursorPrivateAutoHideEventFilter::unhideCursor()
 
     TQWidget* w = actualWidget();
 
-    if ( w->cursor().shape() != Qt::BlankCursor ) // someone messed with the cursor already
+    if ( w->cursor().shape() != TQt::BlankCursor ) // someone messed with the cursor already
 	return;
 
     if ( m_isOwnCursor )

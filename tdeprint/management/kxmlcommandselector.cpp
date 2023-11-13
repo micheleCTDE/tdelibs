@@ -91,7 +91,7 @@ KXmlCommandSelector::KXmlCommandSelector(bool canBeNull, TQWidget *parent, const
 		l1->addWidget(m_line);
 		l1->addWidget(m_browse);
 
-		KSeparator	*sep = new KSeparator(Qt::Horizontal, this);
+		KSeparator	*sep = new KSeparator(TQt::Horizontal, this);
 		l0->addWidget(sep);
 	}
 	else

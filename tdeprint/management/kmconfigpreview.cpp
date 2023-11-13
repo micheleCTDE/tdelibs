@@ -36,7 +36,7 @@ KMConfigPreview::KMConfigPreview(TQWidget *parent, const char *name)
 	setPageHeader(i18n("Preview Settings"));
 	setPagePixmap("filefind");
 
-	TQGroupBox *box = new TQGroupBox(0, Qt::Vertical, i18n("Preview Program"), this);
+	TQGroupBox *box = new TQGroupBox(0, TQt::Vertical, i18n("Preview Program"), this);
 
 	m_useext = new TQCheckBox(i18n("&Use external preview program"), box);
 	m_program = new KURLRequester(box);

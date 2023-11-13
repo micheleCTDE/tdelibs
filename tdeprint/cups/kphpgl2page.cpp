@@ -110,7 +110,7 @@ KPHpgl2Page::KPHpgl2Page(TQWidget *parent, const char *name)
 
 	setTitle("HP-GL/2");
 
-	TQGroupBox	*box = new TQGroupBox(0, Qt::Vertical, i18n("HP-GL/2 Options"), this);
+	TQGroupBox	*box = new TQGroupBox(0, TQt::Vertical, i18n("HP-GL/2 Options"), this);
 
 	m_blackplot = new TQCheckBox(i18n("&Use only black pen"), box);
 	  TQWhatsThis::add(m_blackplot, whatsThisBlackplotHpgl2Page);
@@ -119,7 +119,7 @@ KPHpgl2Page::KPHpgl2Page(TQWidget *parent, const char *name)
 	  TQWhatsThis::add(m_fitplot, whatsThisFitplotHpgl2Page);
 
 	m_penwidth = new KIntNumInput(1000, box);
-	m_penwidth->setLabel(i18n("&Pen width:"), Qt::AlignLeft|Qt::AlignVCenter);
+	m_penwidth->setLabel(i18n("&Pen width:"), TQt::AlignLeft|TQt::AlignVCenter);
 	m_penwidth->setSuffix(" [um]");
 	m_penwidth->setRange(0, 10000, 100, true);
 	  TQWhatsThis::add(m_penwidth, whatsThisPenwidthHpgl2Page);

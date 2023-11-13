@@ -18,7 +18,7 @@ DockTest::DockTest( TQWidget* parent )
   m_blueDock->setCaption( "Blue" );
   m_blueDock->setGeometry( 50, 50, 100, 100 );
   TQWidget *l = new TQWidget( m_blueDock );
-  l->setBackgroundColor( Qt::blue );
+  l->setBackgroundColor( TQt::blue );
   l->setMinimumSize( 100,100 );
   m_blueDock->setWidget( l );
 
@@ -32,7 +32,7 @@ DockTest::DockTest( TQWidget* parent )
   m_redDock->setCaption( "Red" );
   m_redDock->setGeometry( 50, 50, 100, 100 );
   l = new TQWidget( m_redDock );
-  l->setBackgroundColor( Qt::red );
+  l->setBackgroundColor( TQt::red );
   l->setMinimumSize( 100,100 );
   m_redDock->setWidget( l );
   m_redDock->manualDock( m_blueDock, KDockWidget::DockLeft, 3000 );
@@ -45,7 +45,7 @@ DockTest::DockTest( TQWidget* parent )
   m_yellowDock->setCaption( "Yellow" );
   m_yellowDock->setGeometry( 50, 50, 100, 100 );
   l = new TQWidget( m_yellowDock );
-  l->setBackgroundColor( Qt::yellow );
+  l->setBackgroundColor( TQt::yellow );
   l->setMinimumSize( 100,100 );
   m_yellowDock->setWidget( l );
   m_yellowDock->manualDock( m_blueDock, KDockWidget::DockTop, 5000 );

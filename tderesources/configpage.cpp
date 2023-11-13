@@ -105,7 +105,7 @@ ConfigPage::ConfigPage( TQWidget *parent, const char *name )
   TQVBoxLayout *mainLayout = new TQVBoxLayout( this );
 
   TQGroupBox *groupBox = new TQGroupBox( i18n( "Resources" ), this );
-  groupBox->setColumnLayout(0, Qt::Vertical );
+  groupBox->setColumnLayout(0, TQt::Vertical );
   groupBox->layout()->setSpacing( 6 );
   groupBox->layout()->setMargin( 11 );
   TQGridLayout *groupBoxLayout = new TQGridLayout( groupBox->layout(), 2, 2 );
@@ -122,7 +122,7 @@ ConfigPage::ConfigPage( TQWidget *parent, const char *name )
 
   groupBoxLayout->addWidget( mListView, 1, 0 );
   connect(  mListView, TQT_SIGNAL( doubleClicked( TQListViewItem *, const TQPoint &, int ) ), this, TQT_SLOT( slotEdit() ) );
-  KButtonBox *buttonBox = new KButtonBox( groupBox, Qt::Vertical );
+  KButtonBox *buttonBox = new KButtonBox( groupBox, TQt::Vertical );
   mAddButton = buttonBox->addButton( i18n( "&Add..." ), TQT_TQOBJECT(this), TQT_SLOT(slotAdd()) );
   mRemoveButton = buttonBox->addButton( i18n( "&Remove" ), TQT_TQOBJECT(this), TQT_SLOT(slotRemove()) );
   mRemoveButton->setEnabled( false );

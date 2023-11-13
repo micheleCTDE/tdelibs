@@ -99,25 +99,25 @@ void RenderFormElement::layout()
     setNeedsLayout(false);
 }
 
-Qt::AlignmentFlags RenderFormElement::textAlignment() const
+TQt::AlignmentFlags RenderFormElement::textAlignment() const
 {
     switch (style()->textAlign()) {
         case LEFT:
         case TDEHTML_LEFT:
-            return Qt::AlignLeft;
+            return TQt::AlignLeft;
         case RIGHT:
         case TDEHTML_RIGHT:
-            return Qt::AlignRight;
+            return TQt::AlignRight;
         case CENTER:
         case TDEHTML_CENTER:
-            return Qt::AlignHCenter;
+            return TQt::AlignHCenter;
         case JUSTIFY:
             // Just fall into the auto code for justify.
         case TAAUTO:
-            return style()->direction() == RTL ? Qt::AlignRight : Qt::AlignLeft;
+            return style()->direction() == RTL ? TQt::AlignRight : TQt::AlignLeft;
     }
     assert(false); // Should never be reached.
-    return Qt::AlignLeft;
+    return TQt::AlignLeft;
 }
 
 // -------------------------------------------------------------------------

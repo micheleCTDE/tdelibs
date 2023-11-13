@@ -110,7 +110,7 @@ void KPixmapRegionSelectorWidget::updatePixmap()
      painter.begin(&m_linedPixmap);
      painter.setRasterOp( TQt::XorROP );
      painter.fillRect(0,0,m_linedPixmap.width(), m_linedPixmap.height(), 
-                  TQBrush( TQColor(255,255,255), Qt::BDiagPattern) );
+                  TQBrush( TQColor(255,255,255), TQt::BDiagPattern) );
      painter.end();
 
      TQImage image=m_linedPixmap.convertToImage();
@@ -213,7 +213,7 @@ bool KPixmapRegionSelectorWidget::eventFilter(TQObject *obj, TQEvent *ev)
       TQMouseEvent *mev= (TQMouseEvent *)(ev);
       //kdDebug() << TQString("click at  %1,%2").arg( mev->x() ).arg( mev->y() ) << endl;
 
-      if ( mev->button() == Qt::RightButton )
+      if ( mev->button() == TQt::RightButton )
       {
          TDEPopupMenu *popup = createPopupMenu( );
          popup->exec( mev->globalPos() );
@@ -227,12 +227,12 @@ bool KPixmapRegionSelectorWidget::eventFilter(TQObject *obj, TQEvent *ev)
           && m_selectedRegion!=m_originalPixmap.rect() )
       {
          m_state=Moving;
-         cursor.setShape( Qt::SizeAllCursor );
+         cursor.setShape( TQt::SizeAllCursor );
       }
       else
       {
          m_state=Resizing;
-         cursor.setShape( Qt::CrossCursor );
+         cursor.setShape( TQt::CrossCursor );
       }
       TQApplication::setOverrideCursor(cursor);
 

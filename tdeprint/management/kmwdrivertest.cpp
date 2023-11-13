@@ -72,7 +72,7 @@ KMWDriverTest::KMWDriverTest(TQWidget *parent, const char *name)
 	lay2->addColSpacing(1,10);
 	lay2->addWidget(l1,0,0);
 	lay2->addWidget(l2,1,0);
-	lay2->addWidget(l3,2,0,Qt::AlignLeft|Qt::AlignTop);
+	lay2->addWidget(l3,2,0,TQt::AlignLeft|TQt::AlignTop);
 	lay2->addWidget(m_manufacturer,0,2);
 	lay2->addWidget(m_model,1,2);
 	lay2->addWidget(m_driverinfo,2,2);

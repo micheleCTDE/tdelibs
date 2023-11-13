@@ -144,7 +144,7 @@ bool StatusbarProgress::eventFilter( TQObject *, TQEvent *ev ) {
   if ( ev->type() == TQEvent::MouseButtonPress ) {
     TQMouseEvent *e = (TQMouseEvent*)ev;
 
-    if ( e->button() == Qt::LeftButton ) {    // toggle view on left mouse button
+    if ( e->button() == TQt::LeftButton ) {    // toggle view on left mouse button
       if ( mode == Label ) {
 	mode = Progress;
       } else if ( mode == Progress ) {

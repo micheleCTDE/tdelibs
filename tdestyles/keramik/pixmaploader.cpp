@@ -316,7 +316,7 @@ void TilePainter::draw( TQPainter *p, int x, int y, int width, int height, const
 {
 	if (mode == PaintTrivialMask)
 	{
-		p->fillRect(x, y, width, height, Qt::color1);
+		p->fillRect(x, y, width, height, TQt::color1);
 		return;
 	}
 
@@ -425,12 +425,12 @@ void TilePainter::draw( TQPainter *p, int x, int y, int width, int height, const
 						const TQBitmap* mask  = scale( col, row, w, h, color,  bg, disabled, false ).mask();
 						if (mask)
 						{
-							p->setBackgroundColor(Qt::color0);
-							p->setPen(Qt::color1);
+							p->setBackgroundColor(TQt::color0);
+							p->setPen(TQt::color1);
 							p->drawTiledPixmap( xpos, ypos, realW, realH, *mask);
 						}
 						else
-							p->fillRect ( xpos, ypos, realW, realH, Qt::color1);
+							p->fillRect ( xpos, ypos, realW, realH, TQt::color1);
 					}
 				}
 				else
@@ -445,12 +445,12 @@ void TilePainter::draw( TQPainter *p, int x, int y, int width, int height, const
 						const TQBitmap* mask = tile( col, row, color, bg, disabled, false ).mask();
 						if (mask)
 						{
-							p->setBackgroundColor(Qt::color0);
-							p->setPen(Qt::color1);
+							p->setBackgroundColor(TQt::color0);
+							p->setPen(TQt::color1);
 							p->drawTiledPixmap( xpos, ypos, realW, realH, *mask);
 						}
 						else
-							p->fillRect ( xpos, ypos, realW, realH, Qt::color1);
+							p->fillRect ( xpos, ypos, realW, realH, TQt::color1);
 
 					}
 				}

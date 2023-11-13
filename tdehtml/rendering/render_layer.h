@@ -193,7 +193,7 @@ public:
     void scrollToOffset(int x, int y, bool updateScrollbars = true, bool repaint = true);
     void scrollToXOffset(int x) { scrollToOffset(x, m_scrollY); }
     void scrollToYOffset(int y) { scrollToOffset(m_scrollX, y); }
-    void showScrollbar(Qt::Orientation, bool);
+    void showScrollbar(TQt::Orientation, bool);
     TQScrollBar* horizontalScrollbar() { return m_hBar; }
     TQScrollBar* verticalScrollbar() { return m_vBar; }
     int verticalScrollbarWidth();

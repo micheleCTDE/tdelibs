@@ -24,10 +24,10 @@
 class KArrowButtonPrivate
 {
 	public:
-		Qt::ArrowType arrow;
+		TQt::ArrowType arrow;
 };
 
-KArrowButton::KArrowButton(TQWidget *parent, Qt::ArrowType arrow,
+KArrowButton::KArrowButton(TQWidget *parent, TQt::ArrowType arrow,
 		const char *name)
 	: TQPushButton(parent, name)
 {
@@ -45,14 +45,14 @@ TQSize KArrowButton::sizeHint() const
 	return TQSize( 12, 12 );
 }
 
-void KArrowButton::setArrowType(Qt::ArrowType a)
+void KArrowButton::setArrowType(TQt::ArrowType a)
 {
 	if (d->arrow != a) {
 		d->arrow = a;
 		repaint();
 	}
 }
-Qt::ArrowType KArrowButton::arrowType() const
+TQt::ArrowType KArrowButton::arrowType() const
 {
 	return d->arrow;
 }
@@ -95,10 +95,10 @@ void KArrowButton::drawButton(TQPainter *p)
 	TQStyle::PrimitiveElement e = TQStyle::PE_ArrowLeft;
 	switch (d->arrow)
 	{
-		case Qt::LeftArrow: e = TQStyle::PE_ArrowLeft; break;
-		case Qt::RightArrow: e = TQStyle::PE_ArrowRight; break;
-		case Qt::UpArrow: e = TQStyle::PE_ArrowUp; break;
-		case Qt::DownArrow: e = TQStyle::PE_ArrowDown; break;
+		case TQt::LeftArrow: e = TQStyle::PE_ArrowLeft; break;
+		case TQt::RightArrow: e = TQStyle::PE_ArrowRight; break;
+		case TQt::UpArrow: e = TQStyle::PE_ArrowUp; break;
+		case TQt::DownArrow: e = TQStyle::PE_ArrowDown; break;
 	}
 	int flags = TQStyle::Style_Enabled;
 	if ( isDown() )

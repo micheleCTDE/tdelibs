@@ -429,7 +429,7 @@ TQColor TDEGlobalSettings::alternateBackgroundColor()
 
 TQColor TDEGlobalSettings::calculateAlternateBackgroundColor(const TQColor& base)
 {
-    if (base == Qt::white)
+    if (base == TQt::white)
         return TQColor(238,246,255);
     else
     {
@@ -437,7 +437,7 @@ TQColor TDEGlobalSettings::calculateAlternateBackgroundColor(const TQColor& base
         base.hsv( &h, &s, &v );
         if (v > 128)
             return base.dark(106);
-        else if (base != Qt::black)
+        else if (base != TQt::black)
             return base.light(110);
 
         return TQColor(32,32,32);

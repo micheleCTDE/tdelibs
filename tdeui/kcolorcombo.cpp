@@ -79,23 +79,23 @@ static void createStandardPalette()
 
     int i = 0;
 
-    standardPalette[i++] = Qt::red;
-    standardPalette[i++] = Qt::green;
-    standardPalette[i++] = Qt::blue;
-    standardPalette[i++] = Qt::cyan;
-    standardPalette[i++] = Qt::magenta;
-    standardPalette[i++] = Qt::yellow;
-    standardPalette[i++] = Qt::darkRed;
-    standardPalette[i++] = Qt::darkGreen;
-    standardPalette[i++] = Qt::darkBlue;
-    standardPalette[i++] = Qt::darkCyan;
-    standardPalette[i++] = Qt::darkMagenta;
-    standardPalette[i++] = Qt::darkYellow;
-    standardPalette[i++] = Qt::white;
-    standardPalette[i++] = Qt::lightGray;
-    standardPalette[i++] = Qt::gray;
-    standardPalette[i++] = Qt::darkGray;
-    standardPalette[i++] = Qt::black;
+    standardPalette[i++] = TQt::red;
+    standardPalette[i++] = TQt::green;
+    standardPalette[i++] = TQt::blue;
+    standardPalette[i++] = TQt::cyan;
+    standardPalette[i++] = TQt::magenta;
+    standardPalette[i++] = TQt::yellow;
+    standardPalette[i++] = TQt::darkRed;
+    standardPalette[i++] = TQt::darkGreen;
+    standardPalette[i++] = TQt::darkBlue;
+    standardPalette[i++] = TQt::darkCyan;
+    standardPalette[i++] = TQt::darkMagenta;
+    standardPalette[i++] = TQt::darkYellow;
+    standardPalette[i++] = TQt::white;
+    standardPalette[i++] = TQt::lightGray;
+    standardPalette[i++] = TQt::gray;
+    standardPalette[i++] = TQt::darkGray;
+    standardPalette[i++] = TQt::black;
 }
 #endif
 

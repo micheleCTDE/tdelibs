@@ -51,7 +51,7 @@ public:
     * addButton() are laid out from top to bottom, otherwise they
     * are laid out from left to right.
     */
-  KButtonBox(TQWidget *parent, Orientation _orientation = Qt::Horizontal,
+  KButtonBox(TQWidget *parent, Orientation _orientation = TQt::Horizontal,
 	     int border = 0, int _autoborder = 6);
 
   /**

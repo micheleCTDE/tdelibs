@@ -194,7 +194,7 @@ void KFileSharePropsPlugin::init()
 	    vbox->addWidget( label, 0 );
 	    m_pbConfig = new TQPushButton( i18n("Configure File Sharing..."), m_widget );
 	    connect( m_pbConfig, TQT_SIGNAL( clicked() ), TQT_SLOT( slotConfigureFileSharing() ) );
-	    vbox->addWidget( m_pbConfig, 0, Qt::AlignHCenter );
+	    vbox->addWidget( m_pbConfig, 0, TQt::AlignHCenter );
 
             vbox->addStretch( 10 );
             
@@ -221,7 +221,7 @@ void KFileSharePropsPlugin::init()
         vbox->addLayout( hBox, 0 );
         m_pbConfig = new TQPushButton( i18n("Configure File Sharing..."), m_widget );
         connect( m_pbConfig, TQT_SIGNAL( clicked() ), TQT_SLOT( slotConfigureFileSharing() ) );
-        hBox->addWidget( m_pbConfig, 0, Qt::AlignHCenter );
+        hBox->addWidget( m_pbConfig, 0, TQt::AlignHCenter );
         vbox->addStretch( 10 ); // align items on top
         break;
     }

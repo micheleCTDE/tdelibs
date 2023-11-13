@@ -1110,14 +1110,14 @@ const TQPixmap &KJanusWidget::IconListItem::defaultPixmap()
     pix = new TQPixmap( 32, 32 );
     TQPainter p( pix );
     p.eraseRect( 0, 0, pix->width(), pix->height() );
-    p.setPen( Qt::red );
+    p.setPen( TQt::red );
     p.drawRect ( 0, 0, pix->width(), pix->height() );
     p.end();
 
     TQBitmap mask( pix->width(), pix->height(), true );
-    mask.fill( Qt::black );
+    mask.fill( TQt::black );
     p.begin( &mask );
-    p.setPen( Qt::white );
+    p.setPen( TQt::white );
     p.drawRect ( 0, 0, pix->width(), pix->height() );
     p.end();
 
@@ -1149,14 +1149,14 @@ void KJanusWidget::IconListItem::paint( TQPainter *painter )
 void KJanusWidget::IconListItem::paintContents( TQPainter *painter )
 {
   TQFontMetrics fm = painter->fontMetrics();
-  int ht = fm.boundingRect( 0, 0, 0, 0, Qt::AlignCenter, text() ).height();
+  int ht = fm.boundingRect( 0, 0, 0, 0, TQt::AlignCenter, text() ).height();
   int wp = mPixmap.width();
   int hp = mPixmap.height();
   painter->drawPixmap( (mMinimumWidth - wp) / 2, 5, mPixmap );
 
   if( !text().isEmpty() )
   {
-    painter->drawText( 1, hp + 7, mMinimumWidth - 2, ht, Qt::AlignCenter, text() );
+    painter->drawText( 1, hp + 7, mMinimumWidth - 2, ht, TQt::AlignCenter, text() );
   }
 }
 
@@ -1168,7 +1168,7 @@ int KJanusWidget::IconListItem::height( const TQListBox *lb ) const
   }
   else
   {
-    int ht = lb->fontMetrics().boundingRect( 0, 0, 0, 0, Qt::AlignCenter, text() ).height();
+    int ht = lb->fontMetrics().boundingRect( 0, 0, 0, 0, TQt::AlignCenter, text() ).height();
     return (mPixmap.height() + ht + 10);
   }
 }
@@ -1176,7 +1176,7 @@ int KJanusWidget::IconListItem::height( const TQListBox *lb ) const
 
 int KJanusWidget::IconListItem::width( const TQListBox *lb ) const
 {
-  int wt = lb->fontMetrics().boundingRect( 0, 0, 0, 0, Qt::AlignCenter, text() ).width() + 10;
+  int wt = lb->fontMetrics().boundingRect( 0, 0, 0, 0, TQt::AlignCenter, text() ).width() + 10;
   int wp = mPixmap.width() + 10;
   int w  = TQMAX( wt, wp );
   return TQMAX( w, mMinimumWidth );

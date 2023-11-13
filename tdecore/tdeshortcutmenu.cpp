@@ -104,8 +104,8 @@ void TDEShortcutMenu::keyPressEvent( TQKeyEvent* pEvent )
 		if( iItem == -1 ) {
 			// Let Up and Down keys navigate menu,
 			// And permit Enter, Return to select the item.
-			if( pEvent->key() == Qt::Key_Up    || pEvent->key() == Qt::Key_Down ||
-			    pEvent->key() == Qt::Key_Enter || pEvent->key() == Qt::Key_Return )
+			if( pEvent->key() == TQt::Key_Up    || pEvent->key() == TQt::Key_Down ||
+			    pEvent->key() == TQt::Key_Enter || pEvent->key() == TQt::Key_Return )
 				TQPopupMenu::keyPressEvent( pEvent );
 			else
 				close();

@@ -133,7 +133,7 @@ namespace KNotify
             TQHeader *header = static_cast<TQHeader*>( parentWidget() );
             int section = 0;
 
-            if ( header->orientation() == Qt::Horizontal )
+            if ( header->orientation() == TQt::Horizontal )
                 section= header->sectionAt( p.x() );
             else
                 section= header->sectionAt( p.y() );

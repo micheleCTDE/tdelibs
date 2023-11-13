@@ -32,7 +32,7 @@ class TDEUI_EXPORT KScrollView : public TQScrollView
   TQ_OBJECT
 
 public:
-    KScrollView( TQWidget *parent = 0, const char *name = 0, Qt::WFlags f = 0 );
+    KScrollView( TQWidget *parent = 0, const char *name = 0, TQt::WFlags f = 0 );
 
     ~KScrollView();
 

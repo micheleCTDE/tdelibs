@@ -282,7 +282,7 @@ KateFileTypeConfigTab::KateFileTypeConfigTab( TQWidget *parent )
   btndel = new TQPushButton( i18n("&Delete"), hbHl );
   connect( btndel, TQT_SIGNAL(clicked()), this, TQT_SLOT(deleteType()) );
 
-  gbProps = new TQGroupBox( 2, Qt::Horizontal, i18n("Properties"), this );
+  gbProps = new TQGroupBox( 2, TQt::Horizontal, i18n("Properties"), this );
   layout->add (gbProps);
 
   // file & mime types

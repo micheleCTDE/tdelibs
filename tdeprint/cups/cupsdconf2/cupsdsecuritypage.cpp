@@ -55,11 +55,11 @@ CupsdSecurityPage::CupsdSecurityPage(TQWidget *parent, const char *name)
 	TQGridLayout	*m1 = new TQGridLayout(this, 6, 2, 10, 7);
 	m1->setRowStretch(5, 1);
 	m1->setColStretch(1, 1);
-	m1->addWidget(l1, 0, 0, Qt::AlignRight);
-	m1->addWidget(l2, 1, 0, Qt::AlignRight);
-	m1->addWidget(l3, 2, 0, Qt::AlignRight);
-	m1->addWidget(l4, 3, 0, Qt::AlignRight);
-	m1->addWidget(l5, 4, 0, Qt::AlignRight|Qt::AlignTop);
+	m1->addWidget(l1, 0, 0, TQt::AlignRight);
+	m1->addWidget(l2, 1, 0, TQt::AlignRight);
+	m1->addWidget(l3, 2, 0, TQt::AlignRight);
+	m1->addWidget(l4, 3, 0, TQt::AlignRight);
+	m1->addWidget(l5, 4, 0, TQt::AlignRight|TQt::AlignTop);
 	m1->addWidget(remoteroot_, 0, 1);
 	m1->addWidget(systemgroup_, 1, 1);
 	m1->addWidget(encryptcert_, 2, 1);

@@ -64,7 +64,7 @@ public:
 
     TQVariant v( 0.12345 );
     kdDebug() << "Variant: " << v << endl;
-    v = TQPen( Qt::red );
+    v = TQPen( TQt::red );
     kdDebug() << "Variant: " << v << endl;
 
     TQByteArray data( 6 );

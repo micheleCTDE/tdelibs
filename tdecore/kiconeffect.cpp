@@ -743,7 +743,7 @@ TDEIconEffect::visualActivate(TQWidget * widget, TQRect rect)
     TQPainter p(widget);
 
     // Use NotROP to avoid having to repaint the pixmap each time.
-    p.setPen(TQPen(Qt::black, 2, Qt::DotLine));
+    p.setPen(TQPen(TQt::black, 2, TQt::DotLine));
     p.setRasterOp(TQt::NotROP);
 
     // The spacing between the rects we draw.

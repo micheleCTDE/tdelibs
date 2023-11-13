@@ -246,7 +246,7 @@ TQWidget * KPluginSelectionWidget::insertKCM( TQWidget * parent,
     {
         //FIXME: not very verbose
         TQLabel * label = new TQLabel( i18n( "Error" ), parent );
-        label->setAlignment( Qt::AlignCenter );
+        label->setAlignment( TQt::AlignCenter );
 
         return label;
     }
@@ -264,7 +264,7 @@ void KPluginSelectionWidget::embeddPluginKCMs( KPluginInfo * plugininfo, bool ch
 {
     //if we have Services for the plugin we should be able to
     //create KCM(s)
-    TQApplication::setOverrideCursor( Qt::WaitCursor );
+    TQApplication::setOverrideCursor( TQt::WaitCursor );
     if( plugininfo->kcmServices().size() > 1 )
     {
         // we need a tabwidget
@@ -523,7 +523,7 @@ KPluginSelector::KPluginSelector( TQWidget * parent, const char * name )
     TQBoxLayout * hbox = new TQHBoxLayout( this, 0, KDialog::spacingHint() );
     hbox->setAutoAdd( true );
 
-    TQSplitter* splitter = new TQSplitter( Qt::Horizontal, this );
+    TQSplitter* splitter = new TQSplitter( TQt::Horizontal, this );
     d->frame = new TQFrame( splitter, "KPluginSelector left frame" );
     d->frame->setFrameStyle( TQFrame::NoFrame );
     ( new TQVBoxLayout( d->frame, 0, KDialog::spacingHint() ) )->setAutoAdd( true );
@@ -536,7 +536,7 @@ KPluginSelector::KPluginSelector( TQWidget * parent, const char * name )
     TQLabel * label = new TQLabel( i18n( "(This plugin is not configurable)" ),
             d->widgetstack );
     ( new TQVBoxLayout( label, 0, KDialog::spacingHint() ) )->setAutoAdd( true );
-    label->setAlignment( Qt::AlignCenter );
+    label->setAlignment( TQt::AlignCenter );
     label->setMinimumSize( 200, 200 );
 
     d->widgetstack->addWidget( label, 1 );

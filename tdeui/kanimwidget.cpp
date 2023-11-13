@@ -140,7 +140,7 @@ void KAnimWidget::mousePressEvent( TQMouseEvent *e )
 
 void KAnimWidget::mouseReleaseEvent( TQMouseEvent *e )
 {
-  if ( e->button() == Qt::LeftButton &&
+  if ( e->button() == TQt::LeftButton &&
        rect().contains( e->pos() ) )
     emit clicked();
 

@@ -41,7 +41,7 @@ KMConfigFilter::KMConfigFilter(TQWidget *parent, const char *name)
 	setPageHeader(i18n("Printer Filtering Settings"));
 	setPagePixmap("filter");
 
-	TQGroupBox	*box = new TQGroupBox(0, Qt::Vertical, i18n("Printer Filter"), this);
+	TQGroupBox	*box = new TQGroupBox(0, TQt::Vertical, i18n("Printer Filter"), this);
 
 	m_list1 = new TDEListBox(box);
 	m_list1->setSelectionMode(TDEListBox::Extended);

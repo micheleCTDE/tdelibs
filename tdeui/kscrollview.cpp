@@ -40,7 +40,7 @@ struct KScrollView::KScrollViewPrivate {
     bool scrolling;
 };
 
-KScrollView::KScrollView( TQWidget *parent, const char *name, Qt::WFlags f )
+KScrollView::KScrollView( TQWidget *parent, const char *name, TQt::WFlags f )
     : TQScrollView( parent, name, f )
 {
     d = new KScrollViewPrivate;

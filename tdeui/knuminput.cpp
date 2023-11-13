@@ -344,7 +344,7 @@ void KIntNumInput::setRange(int lower, int upper, int step, bool slider)
 	    m_slider->setRange(lower, upper);
 	else {
 	    m_slider = new TQSlider(lower, upper, step, m_spin->value(),
-				   Qt::Horizontal, this);
+				   TQt::Horizontal, this);
 	    m_slider->setTickmarks(TQSlider::Below);
 	    connect(m_slider, TQT_SIGNAL(valueChanged(int)),
 		    m_spin, TQT_SLOT(setValue(int)));
@@ -771,7 +771,7 @@ void KDoubleNumInput::setRange(double lower, double upper, double step,
             m_slider->setValue(slvalue);
         } else {
             m_slider = new TQSlider(slmin, slmax, slstep, slvalue,
-                                   Qt::Horizontal, this);
+                                   TQt::Horizontal, this);
             m_slider->setTickmarks(TQSlider::Below);
 	    // feedback line: when one moves, the other moves, too:
             connect(m_slider, TQT_SIGNAL(valueChanged(int)),
@@ -1011,7 +1011,7 @@ public:
 KDoubleSpinBox::KDoubleSpinBox( TQWidget * parent, const char * name )
   : TQSpinBox( parent, name )
 {
-  editor()->setAlignment( Qt::AlignRight );
+  editor()->setAlignment( TQt::AlignRight );
   d = new Private();
   updateValidator();
   connect( this, TQT_SIGNAL(valueChanged(int)), TQT_SLOT(slotValueChanged(int)) );
@@ -1022,7 +1022,7 @@ KDoubleSpinBox::KDoubleSpinBox( double lower, double upper, double step,
 				TQWidget * parent, const char * name )
   : TQSpinBox( parent, name )
 {
-  editor()->setAlignment( Qt::AlignRight );
+  editor()->setAlignment( TQt::AlignRight );
   d = new Private();
   setRange( lower, upper, step, precision );
   setValue( value );

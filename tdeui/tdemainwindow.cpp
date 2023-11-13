@@ -126,7 +126,7 @@ public:
                     TQApplication::sendEvent( window, &e );
                     canceled = !e.isAccepted();
 		    /* Don't even think_about deleting widgets with
-		     Qt::WDestructiveClose flag set at this point. We
+		     TQt::WDestructiveClose flag set at this point. We
 		     are faking a close event, but we are *not*_
 		     closing the window. The purpose of the faked
 		     close event is to prepare the application so it

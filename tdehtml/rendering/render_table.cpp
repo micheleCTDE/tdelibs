@@ -2699,8 +2699,8 @@ int RenderTableCell::borderBottom() const
 
 static void outlineBox(TQPainter *p, int _tx, int _ty, int w, int h)
 {
-    p->setPen(TQPen(TQColor("yellow"), 3, Qt::DotLine));
-    p->setBrush( Qt::NoBrush );
+    p->setPen(TQPen(TQColor("yellow"), 3, TQt::DotLine));
+    p->setBrush( TQt::NoBrush );
     p->drawRect(_tx, _ty, w, h );
 }
 #endif

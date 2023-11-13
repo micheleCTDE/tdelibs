@@ -213,7 +213,7 @@ void KACLListViewItem::paintCell( TQPainter* p, const TQColorGroup &cg,
     const bool lastNonDefault = !isDefault && below && below->isDefault;
     if ( type == KACLListView::Mask || lastUser || lastNonDefault )
     {
-        p->setPen( TQPen( Qt::gray, 0, TQPen::DotLine ) );
+        p->setPen( TQPen( TQt::gray, 0, TQPen::DotLine ) );
         if ( type == KACLListView::Mask )
             p->drawLine( 0, 0, width - 1, 0 );
         p->drawLine( 0, height() - 1, width - 1, height() - 1 );
