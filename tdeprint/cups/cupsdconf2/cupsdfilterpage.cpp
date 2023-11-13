@@ -54,10 +54,10 @@ CupsdFilterPage::CupsdFilterPage(TQWidget *parent, const char *name)
 	TQGridLayout	*m1 = new TQGridLayout(this, 5, 2, 10, 7);
 	m1->setRowStretch(4, 1);
 	m1->setColStretch(1, 1);
-	m1->addWidget(l1, 0, 0, Qt::AlignRight);
-	m1->addWidget(l2, 1, 0, Qt::AlignRight);
-	m1->addWidget(l3, 2, 0, Qt::AlignRight);
-	m1->addWidget(l4, 3, 0, Qt::AlignRight);
+	m1->addWidget(l1, 0, 0, TQt::AlignRight);
+	m1->addWidget(l2, 1, 0, TQt::AlignRight);
+	m1->addWidget(l3, 2, 0, TQt::AlignRight);
+	m1->addWidget(l4, 3, 0, TQt::AlignRight);
 	m1->addWidget(user_, 0, 1);
 	m1->addWidget(group_, 1, 1);
 	m1->addWidget(ripcache_, 2, 1);

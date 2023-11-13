@@ -150,7 +150,7 @@ void KFileMetaPropsPlugin::createLayout()
         if (itemList.isEmpty())
             continue;
 
-        TQGroupBox *groupBox = new TQGroupBox(2, Qt::Horizontal, 
+        TQGroupBox *groupBox = new TQGroupBox(2, TQt::Horizontal, 
             TQStyleSheet::escape(mtinfo->groupInfo(*git)->translatedName()), 
             d->m_frame);
 

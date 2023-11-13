@@ -35,7 +35,7 @@ class TQLabel;
  *
  * KHistoryCombo* findCombo = new KHistoryCombo(true, this);
  * KWidgetAction* action
- *   = new KWidgetAction(findCombo, i18n("F&ind Combo"), Qt::Key_F6, this,
+ *   = new KWidgetAction(findCombo, i18n("F&ind Combo"), TQt::Key_F6, this,
  *                       TQT_SLOT(slotFocus()), actionCollection(), "find_combo");
  *
  * new TDEToolBarLabelAction(findCombo, i18n("F&ind "), 0, this,

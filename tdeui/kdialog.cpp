@@ -326,7 +326,7 @@ void KDialog::virtual_hook( int, void* )
 { /*BASE::virtual_hook( id, data );*/ }
 
 KSMModalDialogHeader::KSMModalDialogHeader(TQWidget* parent)
-  : TQWidget( parent, "", Qt::WDestructiveClose )
+  : TQWidget( parent, "", TQt::WDestructiveClose )
 {
 	TQVBoxLayout* vbox = new TQVBoxLayout( this );
 
@@ -375,7 +375,7 @@ KSMModalDialogHeader::KSMModalDialogHeader(TQWidget* parent)
 
 	TQWidget* swidget = new TQWidget( frame );
 	swidget->resize(2, frame->sizeHint().width());
-	swidget->setBackgroundColor(Qt::black);
+	swidget->setBackgroundColor(TQt::black);
 	seperatorbox->addWidget( swidget, AlignCenter );
 
 	TQLabel* label = new TQLabel( i18n("Trinity Desktop Environment"), frame );
@@ -396,7 +396,7 @@ KSMModalDialogHeader::~KSMModalDialogHeader()
 }
 
 KSMModalDialog::KSMModalDialog(TQWidget* parent)
-  : TQWidget( 0, "systemmodaldialogclass", Qt::WStyle_Customize | Qt::WType_Dialog | Qt::WStyle_Title | Qt::WStyle_StaysOnTop | Qt::WDestructiveClose ), m_keepOnTopTimer(NULL), m_allowClose(false)
+  : TQWidget( 0, "systemmodaldialogclass", TQt::WStyle_Customize | TQt::WType_Dialog | TQt::WStyle_Title | TQt::WStyle_StaysOnTop | TQt::WDestructiveClose ), m_keepOnTopTimer(NULL), m_allowClose(false)
 
 {
 	// Signal that we do not want any window controls to be shown at all

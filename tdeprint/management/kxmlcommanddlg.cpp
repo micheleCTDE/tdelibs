@@ -125,7 +125,7 @@ KXmlCommandAdvancedDlg::KXmlCommandAdvancedDlg(TQWidget *parent, const char *nam
 	m_commandlab->setBuddy(m_command);
 	m_persistent = new TQCheckBox( i18n( "&Persistent option" ), m_dummy );
 
-	TQGroupBox	*gb = new TQGroupBox(0, Qt::Horizontal, i18n("Va&lues"), m_dummy);
+	TQGroupBox	*gb = new TQGroupBox(0, TQt::Horizontal, i18n("Va&lues"), m_dummy);
 	m_stack = new TQWidgetStack(gb);
 	TQWidget	*w1 = new TQWidget(m_stack), *w2 = new TQWidget(m_stack), *w3 = new TQWidget(m_stack);
 	m_stack->addWidget(w1, 1);
@@ -159,8 +159,8 @@ KXmlCommandAdvancedDlg::KXmlCommandAdvancedDlg(TQWidget *parent, const char *nam
 
 	KSeparator	*sep1 = new KSeparator(KSeparator::HLine, m_dummy);
 
-	TQGroupBox	*gb_input = new TQGroupBox(0, Qt::Horizontal, i18n("&Input From"), this);
-	TQGroupBox	*gb_output = new TQGroupBox(0, Qt::Horizontal, i18n("O&utput To"), this);
+	TQGroupBox	*gb_input = new TQGroupBox(0, TQt::Horizontal, i18n("&Input From"), this);
+	TQGroupBox	*gb_output = new TQGroupBox(0, TQt::Horizontal, i18n("O&utput To"), this);
 	TQLabel	*m_inputfilelab = new TQLabel(i18n("File:"), gb_input);
 	TQLabel	*m_inputpipelab = new TQLabel(i18n("Pipe:"), gb_input);
 	TQLabel	*m_outputfilelab = new TQLabel(i18n("File:"), gb_output);
@@ -201,16 +201,16 @@ KXmlCommandAdvancedDlg::KXmlCommandAdvancedDlg(TQWidget *parent, const char *nam
 	l7->addStretch(1);
 	l0->addWidget(m_dummy, 1);
 	TQGridLayout	*l1 = new TQGridLayout(m_dummy, 9, 2, 0, KDialog::spacingHint());
-	l1->addWidget(m_desclab, 0, 0, Qt::AlignRight|Qt::AlignVCenter);
+	l1->addWidget(m_desclab, 0, 0, TQt::AlignRight|TQt::AlignVCenter);
 	l1->addWidget(m_desc, 0, 1);
 	l1->addMultiCellWidget(sep1, 1, 1, 0, 1);
-	l1->addWidget(m_namelab, 2, 0, Qt::AlignRight|Qt::AlignVCenter);
+	l1->addWidget(m_namelab, 2, 0, TQt::AlignRight|TQt::AlignVCenter);
 	l1->addWidget(m_name, 2, 1);
-	l1->addWidget(m_typelab, 3, 0, Qt::AlignRight|Qt::AlignVCenter);
+	l1->addWidget(m_typelab, 3, 0, TQt::AlignRight|TQt::AlignVCenter);
 	l1->addWidget(m_type, 3, 1);
-	l1->addWidget(m_formatlab, 4, 0, Qt::AlignRight|Qt::AlignVCenter);
+	l1->addWidget(m_formatlab, 4, 0, TQt::AlignRight|TQt::AlignVCenter);
 	l1->addWidget(m_format, 4, 1);
-	l1->addWidget(m_defaultlab, 5, 0, Qt::AlignRight|Qt::AlignVCenter);
+	l1->addWidget(m_defaultlab, 5, 0, TQt::AlignRight|TQt::AlignVCenter);
 	l1->addWidget(m_default, 5, 1);
 	l1->addWidget( m_persistent, 6, 1 );
 	l1->addMultiCellWidget(gb, 7, 7, 0, 1);
@@ -225,8 +225,8 @@ KXmlCommandAdvancedDlg::KXmlCommandAdvancedDlg(TQWidget *parent, const char *nam
 	l6->addStretch(1);
 	TQGridLayout	*l5 = new TQGridLayout(w1, 3, 2, 0, KDialog::spacingHint());
 	l5->setRowStretch(2, 1);
-	l5->addWidget(m_editlab1, 0, 0, Qt::AlignRight|Qt::AlignVCenter);
-	l5->addWidget(m_editlab2, 1, 0, Qt::AlignRight|Qt::AlignVCenter);
+	l5->addWidget(m_editlab1, 0, 0, TQt::AlignRight|TQt::AlignVCenter);
+	l5->addWidget(m_editlab2, 1, 0, TQt::AlignRight|TQt::AlignVCenter);
 	l5->addWidget(m_edit1, 0, 1);
 	l5->addWidget(m_edit2, 1, 1);
 
@@ -836,8 +836,8 @@ KXmlCommandDlg::KXmlCommandDlg(TQWidget *parent, const char *name)
 	TQWidget	*dummy = new TQWidget(this, "TopDetail");
 	TQWidget	*topmain = new TQWidget(this, "TopMain");
 
-	TQGroupBox	*m_gb1 = new TQGroupBox(0, Qt::Horizontal, i18n("Supported &Input Formats"), dummy);
-	TQGroupBox	*m_gb2 = new TQGroupBox(0, Qt::Horizontal, i18n("Requirements"), topmain);
+	TQGroupBox	*m_gb1 = new TQGroupBox(0, TQt::Horizontal, i18n("Supported &Input Formats"), dummy);
+	TQGroupBox	*m_gb2 = new TQGroupBox(0, TQt::Horizontal, i18n("Requirements"), topmain);
 
 	m_description = new TQLineEdit(topmain);
 	m_idname = new TQLabel(topmain);

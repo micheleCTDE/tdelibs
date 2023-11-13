@@ -537,7 +537,7 @@ void TDEStyle::drawTDEStylePrimitive( TDEStylePrimitive kpe,
 			break;
 
 		default:
-			p->fillRect(r, Qt::yellow);	// Something really bad happened - highlight.
+			p->fillRect(r, TQt::yellow);	// Something really bad happened - highlight.
 			break;
 	}
 }
@@ -1937,7 +1937,7 @@ bool TDEStyle::objectEventHandler( const TQStyleControlElementData &ceData, Cont
 				TQToolBar *toolbar = ::tqqt_cast< TQToolBar *>( frame );
 				TQRect r = pe->rect();
 
-				if (toolbar && toolbar->orientation() == Qt::Vertical)
+				if (toolbar && toolbar->orientation() == TQt::Vertical)
 					horizontal = false;
 
 				if (horizontal) {

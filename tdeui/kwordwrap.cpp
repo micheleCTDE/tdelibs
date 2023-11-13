@@ -236,9 +236,9 @@ void KWordWrap::drawText( TQPainter *painter, int textX, int textY, int flags ) 
 	    break;
         int end = (*it);
         int x = textX;
-        if ( flags & Qt::AlignHCenter )
+        if ( flags & TQt::AlignHCenter )
             x += ( maxwidth - *itw ) / 2;
-        else if ( flags & Qt::AlignRight )
+        else if ( flags & TQt::AlignRight )
             x += maxwidth - *itw;
         painter->drawText( x, textY + y + ascent, m_text.mid( start, end - start + 1 ) );
         y += height;
@@ -246,9 +246,9 @@ void KWordWrap::drawText( TQPainter *painter, int textX, int textY, int flags ) 
     }
     // Draw the last line
     int x = textX;
-    if ( flags & Qt::AlignHCenter )
+    if ( flags & TQt::AlignHCenter )
         x += ( maxwidth - *itw ) / 2;
-    else if ( flags & Qt::AlignRight )
+    else if ( flags & TQt::AlignRight )
         x += maxwidth - *itw;
     if ( (d->m_constrainingRect.height() < 0) ||
          ((y + height) <= d->m_constrainingRect.height()) ) {

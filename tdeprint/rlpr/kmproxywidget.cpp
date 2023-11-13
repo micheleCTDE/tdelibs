@@ -29,7 +29,7 @@
 #include <kcursor.h>
 
 KMProxyWidget::KMProxyWidget(TQWidget *parent, const char *name)
-: TQGroupBox(0, Qt::Vertical, i18n("Proxy Settings"), parent, name)
+: TQGroupBox(0, TQt::Vertical, i18n("Proxy Settings"), parent, name)
 {
 	TQLabel	*m_hostlabel = new TQLabel(i18n("&Host:"), this);
 	TQLabel	*m_portlabel = new TQLabel(i18n("&Port:"), this);

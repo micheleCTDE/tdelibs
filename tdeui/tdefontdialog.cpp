@@ -85,8 +85,8 @@ class TDEFontChooser::TDEFontChooserPrivate
 {
 public:
     TDEFontChooserPrivate()
-        { m_palette.setColor(TQPalette::Active, TQColorGroup::Text, Qt::black);
-          m_palette.setColor(TQPalette::Active, TQColorGroup::Base, Qt::white); }
+        { m_palette.setColor(TQPalette::Active, TQColorGroup::Text, TQt::black);
+          m_palette.setColor(TQPalette::Active, TQColorGroup::Base, TQt::white); }
     TQPalette m_palette;
 };
 
@@ -132,7 +132,7 @@ TDEFontChooser::TDEFontChooser(TQWidget *parent, const char *name,
   if (diff) {
     familyCheckbox = new TQCheckBox(i18n("Font"), page);
     connect(familyCheckbox, TQT_SIGNAL(toggled(bool)), TQT_SLOT(toggled_checkbox()));
-    familyLayout->addWidget(familyCheckbox, 0, Qt::AlignLeft);
+    familyLayout->addWidget(familyCheckbox, 0, TQt::AlignLeft);
     TQString familyCBToolTipText =
       i18n("Change font family?");
     TQString familyCBWhatsThisText =
@@ -143,7 +143,7 @@ TDEFontChooser::TDEFontChooser(TQWidget *parent, const char *name,
   } else {
     familyCheckbox = 0;
     familyLabel = new TQLabel( i18n("Font:"), page, "familyLabel" );
-    familyLayout->addWidget(familyLabel, 1, Qt::AlignLeft);
+    familyLayout->addWidget(familyLabel, 1, TQt::AlignLeft);
   }
   gridLayout->addLayout(familyLayout, row, 0 );
 
@@ -151,7 +151,7 @@ TDEFontChooser::TDEFontChooser(TQWidget *parent, const char *name,
   if (diff) {
      styleCheckbox = new TQCheckBox(i18n("Font style"), page);
      connect(styleCheckbox, TQT_SIGNAL(toggled(bool)), TQT_SLOT(toggled_checkbox()));
-     styleLayout->addWidget(styleCheckbox, 0, Qt::AlignLeft);
+     styleLayout->addWidget(styleCheckbox, 0, TQt::AlignLeft);
     TQString styleCBToolTipText =
       i18n("Change font style?");
     TQString styleCBWhatsThisText =
@@ -162,7 +162,7 @@ TDEFontChooser::TDEFontChooser(TQWidget *parent, const char *name,
   } else {
     styleCheckbox = 0;
     styleLabel = new TQLabel( i18n("Font style:"), page, "styleLabel");
-    styleLayout->addWidget(styleLabel, 1, Qt::AlignLeft);
+    styleLayout->addWidget(styleLabel, 1, TQt::AlignLeft);
   }
   styleLayout->addSpacing( checkBoxGap );
   gridLayout->addLayout(styleLayout, row, 1 );
@@ -171,7 +171,7 @@ TDEFontChooser::TDEFontChooser(TQWidget *parent, const char *name,
   if (diff) {
     sizeCheckbox = new TQCheckBox(i18n("Size"),page);
     connect(sizeCheckbox, TQT_SIGNAL(toggled(bool)), TQT_SLOT(toggled_checkbox()));
-    sizeLayout->addWidget(sizeCheckbox, 0, Qt::AlignLeft);
+    sizeLayout->addWidget(sizeCheckbox, 0, TQt::AlignLeft);
     TQString sizeCBToolTipText =
       i18n("Change font size?");
     TQString sizeCBWhatsThisText =
@@ -182,7 +182,7 @@ TDEFontChooser::TDEFontChooser(TQWidget *parent, const char *name,
   } else {
     sizeCheckbox = 0;
     sizeLabel = new TQLabel( i18n("Size:"), page, "sizeLabel");
-    sizeLayout->addWidget(sizeLabel, 1, Qt::AlignLeft);
+    sizeLayout->addWidget(sizeLabel, 1, TQt::AlignLeft);
   }
   sizeLayout->addSpacing( checkBoxGap );
   sizeLayout->addSpacing( checkBoxGap ); // prevent label from eating border
@@ -258,7 +258,7 @@ TDEFontChooser::TDEFontChooser(TQWidget *parent, const char *name,
     sizeLayout2->setColStretch( 1, 1 ); // to prevent text from eating the right border
     sizeLayout2->addMultiCellWidget( sizeOfFont, 0, 0, 0, 1);
     sizeLayout2->addMultiCellWidget(sizeListBox, 1,1, 0,1);
-    sizeLayout2->addWidget(sizeIsRelativeCheckBox, 2, 0, Qt::AlignLeft);
+    sizeLayout2->addWidget(sizeIsRelativeCheckBox, 2, 0, TQt::AlignLeft);
     TQWhatsThis::add( sizeIsRelativeCheckBox, sizeIsRelativeCBWhatsThisText );
     TQToolTip::add(   sizeIsRelativeCheckBox, sizeIsRelativeCBToolTipText );
   }
@@ -296,7 +296,7 @@ TDEFontChooser::TDEFontChooser(TQWidget *parent, const char *name,
   //i18n: This is a classical test phrase. (It contains all letters from A to Z.)
   sampleEdit->setText(i18n("The Quick Brown Fox Jumps Over The Lazy Dog"));
   sampleEdit->setMinimumHeight( sampleEdit->fontMetrics().lineSpacing() );
-  sampleEdit->setAlignment(Qt::AlignCenter);
+  sampleEdit->setAlignment(TQt::AlignCenter);
   gridLayout->addMultiCellWidget(sampleEdit, 4, 4, 0, 2);
   TQString sampleEditWhatsThisText =
     i18n("This sample text illustrates the current settings. "

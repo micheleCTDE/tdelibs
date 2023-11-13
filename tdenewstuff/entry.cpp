@@ -332,7 +332,7 @@ void Entry::parseDomElement( const TQDomElement &element )
     if ( e.tagName() == "version" ) setVersion( e.text().stripWhiteSpace() );
 //     if ( e.tagName() == "release" ) setRelease( e.text().toInt() );
     if ( e.tagName() == "created" ) {
-      TQDate date = TQDate::fromString( e.text().stripWhiteSpace(), Qt::ISODate );
+      TQDate date = TQDate::fromString( e.text().stripWhiteSpace(), TQt::ISODate );
       setReleaseDate( date );
     }
     if ( e.tagName() == "smallpreviewpic1" ) {
@@ -366,7 +366,7 @@ TQDomElement Entry::createDomElement( TQDomDocument &doc,
   addElement( doc, entry, "downloads", TQString::number( downloads() ) );
 
   addElement( doc, entry, "created",
-              releaseDate().toString( Qt::ISODate ) );
+              releaseDate().toString( TQt::ISODate ) );
 
   addElement( doc, entry, "description", summary() );
   addElement( doc, entry, "preview", preview().url() );

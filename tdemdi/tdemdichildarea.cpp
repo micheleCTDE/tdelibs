@@ -249,7 +249,7 @@ void KMdiChildArea::resizeEvent( TQResizeEvent* e )
 void KMdiChildArea::mousePressEvent( TQMouseEvent *e )
 {
 	//Popup the window menu
-	if ( e->button() & Qt::RightButton )
+	if ( e->button() & TQt::RightButton )
 		emit popupWindowMenu( mapToGlobal( e->pos() ) );
 }
 

@@ -45,7 +45,7 @@ SelectDialog::SelectDialog( TQPtrList<Resource> list, TQWidget *parent,
   TQVBoxLayout *mainLayout = new TQVBoxLayout( this );
   mainLayout->setMargin( marginHint() );
 
-  TQGroupBox *groupBox = new TQGroupBox( 2, Qt::Horizontal,  this );
+  TQGroupBox *groupBox = new TQGroupBox( 2, TQt::Horizontal,  this );
   groupBox->setTitle( i18n( "Resources" ) );
 
   mResourceId = new TDEListBox( groupBox );

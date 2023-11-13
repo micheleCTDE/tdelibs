@@ -187,7 +187,7 @@ bool TDEConfigDialogManager::parseChildren(const TQWidget *widget, bool trackCha
         {
 		   // If the class name of the widget wasn't in the monitored widgets map, then look for 
 		   // it again using the super class name. This fixes a problem with using QtRuby/Korundum 
-		   // widgets with TDEConfigXT where 'Qt::Widget' wasn't being seen a the real deal, even 
+		   // widgets with TDEConfigXT where 'TQt::Widget' wasn't being seen a the real deal, even 
 		   // though it was a 'TQWidget'.
           changedIt = changedMap.find(childWidget->metaObject()->superClassName());
         }

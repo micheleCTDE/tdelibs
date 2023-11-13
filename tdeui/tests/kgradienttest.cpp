@@ -13,13 +13,13 @@ void KGradientWidget::paintEvent(TQPaintEvent */*ev*/)
     int it, ft;
     TQString say;
 
-    TQColor ca = Qt::black, cb = Qt::blue;
+    TQColor ca = TQt::black, cb = TQt::blue;
 
     int x = 0, y = 0;
 
     pix.resize(width()/cols, height()/rows);
     TQPainter p(this);
-    p.setPen(Qt::white);
+    p.setPen(TQt::white);
 
     // draw once, so that the benchmarking be fair :-)
     KPixmapEffect::gradient(pix,ca, cb, KPixmapEffect::VerticalGradient);

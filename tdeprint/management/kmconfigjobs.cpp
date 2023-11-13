@@ -34,7 +34,7 @@ KMConfigJobs::KMConfigJobs(TQWidget *parent, const char *name)
 	setPageHeader(i18n("Print Job Settings"));
 	setPagePixmap("application-x-executable");
 
-	TQGroupBox	*box = new TQGroupBox(0, Qt::Vertical, i18n("Jobs Shown"), this);
+	TQGroupBox	*box = new TQGroupBox(0, TQt::Vertical, i18n("Jobs Shown"), this);
 
 	m_limit = new KIntNumInput(box);
 	m_limit->setRange(0, 9999, 1, true);

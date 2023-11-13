@@ -64,7 +64,7 @@ CupsAddSmb::CupsAddSmb(TQWidget *parent, const char *name)
 	TQFont	f(m_title->font());
 	f.setBold(true);
 	m_title->setFont(f);
-	KSeparator	*m_sep = new KSeparator(Qt::Horizontal, this);
+	KSeparator	*m_sep = new KSeparator(TQt::Horizontal, this);
 	m_textinfo = new TQLabel( this );
 	m_logined = new TQLineEdit( this );
 	m_passwded = new TQLineEdit( this );

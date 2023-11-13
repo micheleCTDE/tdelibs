@@ -66,7 +66,7 @@ RenderFrameSet::RenderFrameSet( HTMLFrameSetElementImpl *frameSet)
 
   m_resizing = m_clientresizing= false;
 
-  m_cursor = Qt::ArrowCursor;
+  m_cursor = TQt::ArrowCursor;
 
   m_hSplit = -1;
   m_vSplit = -1;
@@ -498,13 +498,13 @@ bool RenderFrameSet::userResize( MouseEventImpl *evt )
   }
 
 
-  m_cursor = Qt::ArrowCursor;
+  m_cursor = TQt::ArrowCursor;
   if(m_hSplit != -1 && m_vSplit != -1)
-      m_cursor = Qt::SizeAllCursor;
+      m_cursor = TQt::SizeAllCursor;
   else if( m_vSplit != -1 )
-      m_cursor = Qt::SizeHorCursor;
+      m_cursor = TQt::SizeHorCursor;
   else if( m_hSplit != -1 )
-      m_cursor = Qt::SizeVerCursor;
+      m_cursor = TQt::SizeVerCursor;
 
   if(!m_resizing && evt->id() == EventImpl::MOUSEDOWN_EVENT)
   {
@@ -548,8 +548,8 @@ bool RenderFrameSet::userResize( MouseEventImpl *evt )
   TDEHTMLView *view = canvas()->view();
   if ((m_resizing || evt->id() == EventImpl::MOUSEUP_EVENT) && view) {
       TQPainter paint( view );
-      paint.setPen( Qt::gray );
-      paint.setBrush( Qt::gray );
+      paint.setPen( TQt::gray );
+      paint.setBrush( TQt::gray );
       paint.setRasterOp( TQt::XorROP );
       TQRect r(xPos(), yPos(), width(), height());
       const int rBord = 3;

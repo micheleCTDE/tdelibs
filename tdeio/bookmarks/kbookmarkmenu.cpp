@@ -756,7 +756,7 @@ void KBookmarkMenu::slotBookmarkSelected( TDEAction::ActivationReason /*reason*/
 
 void KBookmarkMenu::slotBookmarkSelected()
 {
-    slotBookmarkSelected(TDEAction::PopupMenuActivation, Qt::NoButton);
+    slotBookmarkSelected(TDEAction::PopupMenuActivation, TQt::NoButton);
 }
 
 KExtendedBookmarkOwner* KBookmarkMenu::extOwner()

@@ -42,7 +42,7 @@ KPMarginPage::KPMarginPage(KPrinter *prt, DrMain *driver, TQWidget *parent, cons
 	setTitle(i18n("Margins"));
 	m_usedriver = true;
 
-	TQGroupBox	*box = new TQGroupBox(1, Qt::Vertical, i18n("Margins"), this);
+	TQGroupBox	*box = new TQGroupBox(1, TQt::Vertical, i18n("Margins"), this);
 	m_margin = new MarginWidget(box, "MarginWidget", (m_printer != 0));
 	//m_margin->setSymetricMargins(true);
 	//if (m_printer)

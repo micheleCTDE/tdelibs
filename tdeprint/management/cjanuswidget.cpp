@@ -74,7 +74,7 @@ void CJanusWidget::CListBoxItem::paint(TQPainter *p)
 	int	w1 = (listBox()->contentsWidth()-m_pix.width())/2;
 
 	p->drawPixmap(w1,5,m_pix);
-	p->drawText(0,7+m_pix.height(),listBox()->contentsWidth(),p->fontMetrics().lineSpacing(),Qt::AlignHCenter,text());
+	p->drawText(0,7+m_pix.height(),listBox()->contentsWidth(),p->fontMetrics().lineSpacing(),TQt::AlignHCenter,text());
 }
 
 //***********************************************************************************

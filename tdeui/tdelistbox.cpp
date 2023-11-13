@@ -249,14 +249,14 @@ void TDEListBox::contentsMouseDoubleClickEvent ( TQMouseEvent * e )
   if( item ) {
     emit doubleClicked( item, e->globalPos() );
 
-    if( (e->button() == Qt::LeftButton) && !m_bUseSingle )
+    if( (e->button() == TQt::LeftButton) && !m_bUseSingle )
       emitExecute( item, e->globalPos() );
   }
 }
 
 void TDEListBox::slotMouseButtonClicked( int btn, TQListBoxItem *item, const TQPoint &pos )
 {
-  if( (btn == Qt::LeftButton) && item )
+  if( (btn == TQt::LeftButton) && item )
     emitExecute( item, pos );
 }
 

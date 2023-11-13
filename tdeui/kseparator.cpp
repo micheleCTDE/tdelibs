@@ -49,7 +49,7 @@ void KSeparator::setOrientation(int orientation)
 {
    switch(orientation)
    {
-      case Qt::Vertical:
+      case TQt::Vertical:
       case VLine:
          setFrameStyle( TQFrame::VLine | TQFrame::Sunken );
          setMinimumSize(2, 0);
@@ -58,7 +58,7 @@ void KSeparator::setOrientation(int orientation)
       default:
          kdWarning() << "KSeparator::setOrientation(): invalid orientation, using default orientation HLine" << endl;
          
-      case Qt::Horizontal:
+      case TQt::Horizontal:
       case HLine:
          setFrameStyle( TQFrame::HLine | TQFrame::Sunken );
          setMinimumSize(0, 2);

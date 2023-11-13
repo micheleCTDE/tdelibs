@@ -358,7 +358,7 @@ void RenderGlyph::paint(PaintInfo& paintInfo, int _tx, int _ty)
         p->drawEllipse( marker );
         return;
     case LCIRCLE:
-        p->setBrush( Qt::NoBrush );
+        p->setBrush( TQt::NoBrush );
         p->drawEllipse( marker );
         return;
     case LSQUARE:
@@ -366,7 +366,7 @@ void RenderGlyph::paint(PaintInfo& paintInfo, int _tx, int _ty)
         p->drawRect( marker );
         return;
     case LBOX:
-        p->setBrush( Qt::NoBrush );
+        p->setBrush( TQt::NoBrush );
         p->drawRect( marker );
         return;
     case LDIAMOND: {

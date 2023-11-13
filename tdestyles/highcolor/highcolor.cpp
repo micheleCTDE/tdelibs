@@ -430,7 +430,7 @@ void HighColorStyle::drawPrimitive( PrimitiveElement pe,
 			if (p && p->device()->devType() == TQInternal::Widget) {
 				TQHeader* hdr = dynamic_cast<TQHeader*>(p->device());
 				if (hdr)
-					horizontal = hdr->orientation() == Qt::Horizontal;
+					horizontal = hdr->orientation() == TQt::Horizontal;
 			}
 
 			int x,y,w,h;
@@ -730,7 +730,7 @@ void HighColorStyle::drawPrimitive( PrimitiveElement pe,
 				maskBmp.setMask(maskBmp);
 			}
 				
-			p->setPen(Qt::color1);
+			p->setPen(TQt::color1);
 			p->drawPixmap(r.x(), r.y(), maskBmp);
 			break;
 		}
@@ -1480,14 +1480,14 @@ void HighColorStyle::drawControl( TQ_ControlElement element,
 
 					// Draw the pixmap
 					if ( pixmap->depth() == 1 )
-						p->setBackgroundMode( Qt::OpaqueMode );
+						p->setBackgroundMode( TQt::OpaqueMode );
 
 					int diffw = ( ( w - pixmap->width() ) / 2 )
 									+ ( ( w - pixmap->width() ) % 2 );
 					p->drawPixmap( x+diffw, y+itemFrame, *pixmap );
 					
 					if ( pixmap->depth() == 1 )
-						p->setBackgroundMode( Qt::TransparentMode );
+						p->setBackgroundMode( TQt::TransparentMode );
 				}
 			}
 
@@ -1689,7 +1689,7 @@ void HighColorStyle::drawComplexControl( TQ_ComplexControl control,
 						TQRect pr = parent->rect();
 
 						renderGradient( p, r, cg.button(),
-									parent->orientation() == Qt::Vertical,
+									parent->orientation() == TQt::Vertical,
 									r.x(), r.y(), pr.width()-2, pr.height()-2);
 					}
 					else if (ceData.parentWidgetData.widgetObjectTypes.contains("TQToolBarExtensionWidget"))
@@ -1698,7 +1698,7 @@ void HighColorStyle::drawComplexControl( TQ_ComplexControl control,
 						TQToolBar* toolbar = (TQToolBar*)parent->parent();
 						TQRect tr = toolbar->rect();
 
-						if ( toolbar->orientation() == Qt::Horizontal ) {
+						if ( toolbar->orientation() == TQt::Horizontal ) {
 							renderGradient( p, r, cg.button(), false, r.x(), r.y(),
 									r.width(), tr.height() );
 						} else {
@@ -2048,7 +2048,7 @@ bool HighColorStyle::objectEventHandler( const TQStyleControlElementData &ceData
 	
 				// Check if the parent is a QToolbar, and use its orientation, else guess.
 				TQToolBar* tb = dynamic_cast<TQToolBar*>(parent);
-				if (tb) horiz_grad = tb->orientation() == Qt::Vertical;
+				if (tb) horiz_grad = tb->orientation() == TQt::Vertical;
 	
 				TQPainter p( widget );
 				renderGradient(&p, r, parent->colorGroup().button(), horiz_grad,
@@ -2071,11 +2071,11 @@ bool HighColorStyle::objectEventHandler( const TQStyleControlElementData &ceData
 				TQRect wr = ceData.rect, tr = ceData.parentWidgetData.rect;
 				TQPainter p( widget );
 				renderGradient(&p, wr, toolbar->colorGroup().button(),
-						toolbar->orientation() == Qt::Vertical,
+						toolbar->orientation() == TQt::Vertical,
 						wr.x(), wr.y(), tr.width() - 2, tr.height() - 2);
 				
 				p.setPen( toolbar->colorGroup().dark() );
-				if ( toolbar->orientation() == Qt::Horizontal )
+				if ( toolbar->orientation() == TQt::Horizontal )
 					p.drawLine( wr.width()-1, 0, wr.width()-1, wr.height()-1 );
 				else
 					p.drawLine( 0, wr.height()-1, wr.width()-1, wr.height()-1 );

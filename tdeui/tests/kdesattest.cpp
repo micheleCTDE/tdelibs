@@ -33,7 +33,7 @@ void KDesatWidget::paintEvent(TQPaintEvent */*ev*/)
     TQString say;
 
     TQPainter p(this);
-    p.setPen(Qt::black);
+    p.setPen(TQt::black);
 
     // original image
     time.start();

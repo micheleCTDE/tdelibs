@@ -46,8 +46,8 @@ PortDialog::PortDialog(TQWidget *parent, const char *name)
 	TQVBoxLayout	*m1 = new TQVBoxLayout(dummy, 0, 10);
 	TQGridLayout	*m2 = new TQGridLayout(0, 3, 2, 0, 5);
 	m1->addLayout(TQT_TQLAYOUT(m2));
-	m2->addWidget(l1, 0, 0, Qt::AlignRight);
-	m2->addWidget(l2, 1, 0, Qt::AlignRight);
+	m2->addWidget(l1, 0, 0, TQt::AlignRight);
+	m2->addWidget(l2, 1, 0, TQt::AlignRight);
 	m2->addMultiCellWidget(usessl_, 2, 2, 0, 1);
 	m2->addWidget(address_, 0, 1);
 	m2->addWidget(port_, 1, 1);

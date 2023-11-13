@@ -156,7 +156,7 @@ public:
      *
      * @return offset in seconds.
      */
-    int offset(Qt::TimeSpec basisSpec = Qt::UTC) const;
+    int offset(TQt::TimeSpec basisSpec = TQt::UTC) const;
 
     /**
      * Returns the offset of the given timezone to UTC at the given

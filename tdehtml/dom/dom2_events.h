@@ -624,7 +624,7 @@ public:
      * keys below represents the allowable modifier parameters for this
      * method (note: this was not documented properly in earlier versions):
      *
-     *    Qt::ShiftButton, Qt::AltButton, Qt::ControlButton, Qt::MetaButton
+     *    TQt::ShiftButton, TQt::AltButton, TQt::ControlButton, TQt::MetaButton
      *
      * Parameters:
      *
@@ -709,7 +709,7 @@ public:
      * return false.  The list of keys below represents the allowable
      * modifier parameters for this method (warning: this was not documented
      * properly in earlier versions):
-     *    Qt::ShiftButton, Qt::AltButton, Qt::ControlButton, Qt::MetaButton
+     *    TQt::ShiftButton, TQt::AltButton, TQt::ControlButton, TQt::MetaButton
      *
      * Parameters:
      *

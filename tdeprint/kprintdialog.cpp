@@ -262,7 +262,7 @@ KPrintDialog::KPrintDialog(TQWidget *parent, const char *name)
 	setCaption(i18n("Print"));
 
 	// widget creation
-	TQGroupBox	*m_pbox = new TQGroupBox(0,Qt::Vertical,i18n("Printer"), this);
+	TQGroupBox	*m_pbox = new TQGroupBox(0,TQt::Vertical,i18n("Printer"), this);
 	d->m_type = new TQLabel(m_pbox);
 	TQWhatsThis::add(d->m_type, whatsThisPrinterType);
 	d->m_state = new TQLabel(m_pbox);

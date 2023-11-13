@@ -25,7 +25,7 @@ void KColorWidget::paintEvent(TQPaintEvent *)
 {
   if(!pixmap.isNull())
     bitBlt(this, 0, 0, &pixmap, 0, 0, pixmap.width(), pixmap.height(),
-	   Qt::CopyROP, true);
+	   TQt::CopyROP, true);
 }
 
 void KColorWidget::doIntensityLoop()
@@ -58,7 +58,7 @@ void KColorWidget::doIntensityLoop()
 	}
 	pixmap.convertFromImage(image);
 	bitBlt(this, 0, 0, &pixmap, 0, 0, pixmap.width(), pixmap.height(),
-	       Qt::CopyROP, true);
+	       TQt::CopyROP, true);
       }
       stop = t.elapsed();
       tqDebug ("Total fullscreen %s dim time for %d steps : %f s",
@@ -71,7 +71,7 @@ void KColorWidget::doIntensityLoop()
 	  KImageEffect::fade(image, 1./max, black);
 	  pixmap.convertFromImage(image);
 	  bitBlt(this, 0, 0, &pixmap, 0, 0, pixmap.width(), pixmap.height(),
-		 Qt::CopyROP, true);
+		 TQt::CopyROP, true);
 	}
       }
       stop = t.elapsed();
@@ -87,14 +87,14 @@ void KColorWidget::doIntensityLoop()
         KImageEffect::intensity(image, 1./max);
         pixmap.convertFromImage(image);
         bitBlt(this, 0, 0, &pixmap, 0, 0, pixmap.width(), pixmap.height(),
-               Qt::CopyROP, true);
+               TQt::CopyROP, true);
       }
 
       for(count=0; count < max; ++count){
         KImageEffect::intensity(image, -1./max);
         pixmap.convertFromImage(image);
         bitBlt(this, 0, 0, &pixmap, 0, 0, pixmap.width(), pixmap.height(),
-               Qt::CopyROP, true);
+               TQt::CopyROP, true);
       }
 
       image = original; image.detach();
@@ -103,13 +103,13 @@ void KColorWidget::doIntensityLoop()
         KImageEffect::channelIntensity(image, -1./max, KImageEffect::Red);
         pixmap.convertFromImage(image);
         bitBlt(this, 0, 0, &pixmap, 0, 0, pixmap.width(), pixmap.height(),
-               Qt::CopyROP, true);
+               TQt::CopyROP, true);
       }
       for(count=0; count < max; ++count){
         KImageEffect::channelIntensity(image, 1./max, KImageEffect::Red);
         pixmap.convertFromImage(image);
         bitBlt(this, 0, 0, &pixmap, 0, 0, pixmap.width(), pixmap.height(),
-               Qt::CopyROP, true);
+               TQt::CopyROP, true);
       }
 
       image = original; image.detach();
@@ -118,13 +118,13 @@ void KColorWidget::doIntensityLoop()
         KImageEffect::channelIntensity(image, -1./max, KImageEffect::Green);
         pixmap.convertFromImage(image);
         bitBlt(this, 0, 0, &pixmap, 0, 0, pixmap.width(), pixmap.height(),
-               Qt::CopyROP, true);
+               TQt::CopyROP, true);
       }
       for(count=0; count < max; ++count){
         KImageEffect::channelIntensity(image, 1./max, KImageEffect::Green);
         pixmap.convertFromImage(image);
         bitBlt(this, 0, 0, &pixmap, 0, 0, pixmap.width(), pixmap.height(),
-               Qt::CopyROP, true);
+               TQt::CopyROP, true);
       }
 
       image = original; image.detach();
@@ -133,13 +133,13 @@ void KColorWidget::doIntensityLoop()
         KImageEffect::channelIntensity(image, -1./max, KImageEffect::Blue);
         pixmap.convertFromImage(image);
         bitBlt(this, 0, 0, &pixmap, 0, 0, pixmap.width(), pixmap.height(),
-               Qt::CopyROP, true);
+               TQt::CopyROP, true);
       }
       for(count=0; count < max; ++count){
         KImageEffect::channelIntensity(image, 1./max, KImageEffect::Blue);
         pixmap.convertFromImage(image);
         bitBlt(this, 0, 0, &pixmap, 0, 0, pixmap.width(), pixmap.height(),
-               Qt::CopyROP, true);
+               TQt::CopyROP, true);
       }
     }
 }

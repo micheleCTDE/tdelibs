@@ -247,7 +247,7 @@ bool ResourceSql::save( Ticket * )
         (*it).prefix() + "','" +
         (*it).suffix() + "','" +
         (*it).nickName() + "','" +
-        (*it).birthday().toString( Qt::ISODate ) + "','" +
+        (*it).birthday().toString( TQt::ISODate ) + "','" +
         (*it).mailer() + "','" +
         TQString::number( (*it).timeZone().offset() ) + "','" +
         TQString::number( (*it).geo().latitude() ) + "','" +
@@ -257,7 +257,7 @@ bool ResourceSql::save( Ticket * )
         (*it).organization() + "','" +
         (*it).note() + "','" +
         (*it).productId() + "','" +
-        (*it).revision().toString( Qt::ISODate ) + "','" +
+        (*it).revision().toString( TQt::ISODate ) + "','" +
         (*it).sortString() + "','" +
         (*it).url().url() + "')"
     );

@@ -123,7 +123,7 @@ void TreeListBoxItem::paint(TQPainter *p)
 		p->drawPixmap(xo, yo, *pix);
 		xo += (pix->width() + 2);
 	}
-	p->drawText(xo, 0, r.width()-xo, height(listBox()), Qt::AlignLeft, m_path[m_depth]);
+	p->drawText(xo, 0, r.width()-xo, height(listBox()), TQt::AlignLeft, m_path[m_depth]);
 }
 
 //-----------------------------------------------------------------------------------------

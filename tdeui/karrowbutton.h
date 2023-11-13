@@ -48,7 +48,7 @@ class TDEUI_EXPORT KArrowButton : public TQPushButton
 		 * @param arrow The direction the arrrow should be pointing in
 		 * @param name An internal name for this widget
 		 */
-		KArrowButton(TQWidget *parent = 0, Qt::ArrowType arrow = Qt::UpArrow,
+		KArrowButton(TQWidget *parent = 0, TQt::ArrowType arrow = TQt::UpArrow,
 			const char *name = 0);
 
 		/**
@@ -65,11 +65,11 @@ class TDEUI_EXPORT KArrowButton : public TQPushButton
 		* Returns the arrow type
 		* @since 3.4
 		*/
-		Qt::ArrowType arrowType() const;
+		TQt::ArrowType arrowType() const;
 
 		// hacks for moc braindamages with enums
 		int arrowTp() const { return (int) arrowType(); }
-		void setArrowTp( int tp ) { setArrowType( (Qt::ArrowType) tp ); }
+		void setArrowTp( int tp ) { setArrowType( (TQt::ArrowType) tp ); }
 	public slots:
 		/**
 		 * Defines in what direction the arrow is pointing to. Will repaint the
@@ -77,7 +77,7 @@ class TDEUI_EXPORT KArrowButton : public TQPushButton
 		 *
 		 * @param a The direction this arrow should be pointing in
 		 */
-		void setArrowType(Qt::ArrowType a);
+		void setArrowType(TQt::ArrowType a);
 
 	protected:
 		/**

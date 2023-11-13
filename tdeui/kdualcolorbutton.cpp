@@ -46,8 +46,8 @@ KDualColorButton::KDualColorButton(TQWidget *parent, const char *name, TQWidget*
                               (const unsigned char *)dcolorarrow_bits, true);
     arrowBitmap->setMask(*arrowBitmap); // heh
     resetPixmap = new TQPixmap((const char **)dcolorreset_xpm);
-    fg = TQBrush(Qt::black, Qt::SolidPattern);
-    bg = TQBrush(Qt::white, Qt::SolidPattern);
+    fg = TQBrush(TQt::black, TQt::SolidPattern);
+    bg = TQBrush(TQt::white, TQt::SolidPattern);
     curColor = Foreground;
     dragFlag = false;
     miniCtlFlag = false;
@@ -67,8 +67,8 @@ KDualColorButton::KDualColorButton(const TQColor &fgColor, const TQColor &bgColo
                               (const unsigned char *)dcolorarrow_bits, true);
     arrowBitmap->setMask(*arrowBitmap);
     resetPixmap = new TQPixmap((const char **)dcolorreset_xpm);
-    fg = TQBrush(fgColor, Qt::SolidPattern);
-    bg = TQBrush(bgColor, Qt::SolidPattern);
+    fg = TQBrush(fgColor, TQt::SolidPattern);
+    bg = TQBrush(bgColor, TQt::SolidPattern);
     curColor = Foreground;
     dragFlag = false;
     miniCtlFlag = false;
@@ -111,7 +111,7 @@ TQSize KDualColorButton::sizeHint() const
 
 void KDualColorButton::setForeground(const TQColor &c)
 {
-    fg = TQBrush(c, Qt::SolidPattern);
+    fg = TQBrush(c, TQt::SolidPattern);
     repaint(false);
 
     emit fgChanged(fg.color());
@@ -119,7 +119,7 @@ void KDualColorButton::setForeground(const TQColor &c)
 
 void KDualColorButton::setBackground(const TQColor &c)
 {
-    bg = TQBrush(c, Qt::SolidPattern);
+    bg = TQBrush(c, TQt::SolidPattern);
     repaint(false);
 
     emit bgChanged(bg.color());
@@ -128,9 +128,9 @@ void KDualColorButton::setBackground(const TQColor &c)
 void KDualColorButton::setCurrentColor(const TQColor &c)
 {
     if(curColor == Background)
-        bg = TQBrush(c, Qt::SolidPattern);
+        bg = TQBrush(c, TQt::SolidPattern);
     else
-        fg = TQBrush(c, Qt::SolidPattern);
+        fg = TQBrush(c, TQt::SolidPattern);
     repaint(false);
 }
 
@@ -211,8 +211,8 @@ void KDualColorButton::mousePressEvent(TQMouseEvent *ev)
         miniCtlFlag = true;
     }
     else if(ev->pos().x() < bgRect.x()){
-        fg.setColor(Qt::black);
-        bg.setColor(Qt::white);
+        fg.setColor(TQt::black);
+        bg.setColor(TQt::white);
         emit fgChanged(fg.color());
         emit bgChanged(bg.color());
         miniCtlFlag = true;

@@ -968,7 +968,7 @@ void KFileDialog::init(const TQString& startDir, const TQString& filter, TQWidge
     menu->plug( toolbar );
 
     //Insert a separator.
-    TDEToolBarSeparator* spacerWidget = new TDEToolBarSeparator(Qt::Horizontal, false /*no line*/,
+    TDEToolBarSeparator* spacerWidget = new TDEToolBarSeparator(TQt::Horizontal, false /*no line*/,
                                                             toolbar);
     d->m_pathComboIndex = toolbar->insertWidget(-1, -1, spacerWidget);
     toolbar->insertWidget(PATH_COMBO, 0, d->pathCombo);
@@ -1083,13 +1083,13 @@ void KFileDialog::initGUI()
 
     TQGridLayout* lafBox= new TQGridLayout(2, 3, KDialog::spacingHint());
 
-    lafBox->addWidget(d->locationLabel, 0, 0, Qt::AlignVCenter);
-    lafBox->addWidget(locationEdit, 0, 1, Qt::AlignVCenter);
-    lafBox->addWidget(d->okButton, 0, 2, Qt::AlignVCenter);
+    lafBox->addWidget(d->locationLabel, 0, 0, TQt::AlignVCenter);
+    lafBox->addWidget(locationEdit, 0, 1, TQt::AlignVCenter);
+    lafBox->addWidget(d->okButton, 0, 2, TQt::AlignVCenter);
 
-    lafBox->addWidget(d->filterLabel, 1, 0, Qt::AlignVCenter);
-    lafBox->addWidget(filterWidget, 1, 1, Qt::AlignVCenter);
-    lafBox->addWidget(d->cancelButton, 1, 2, Qt::AlignVCenter);
+    lafBox->addWidget(d->filterLabel, 1, 0, TQt::AlignVCenter);
+    lafBox->addWidget(filterWidget, 1, 1, TQt::AlignVCenter);
+    lafBox->addWidget(d->cancelButton, 1, 2, TQt::AlignVCenter);
 
     lafBox->setColStretch(1, 4);
 

@@ -18,7 +18,7 @@ sed -n '/enum Key/!d
 | sed -n 's/\s*Key_/{ "/
 		s/,.*$/ },/
 		s/ =/",/
-		s/Key_/Qt::Key_/
+		s/Key_/TQt::Key_/
 		$s/.*/& }/
 		p' \
 > kckey_a

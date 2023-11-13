@@ -729,8 +729,8 @@ bool KateSearch::doSearch( const TQString& text )
   if (arbitraryHLExample)  {
     KateArbitraryHighlightRange* hl = new KateArbitraryHighlightRange(new KateSuperCursor(m_doc, true, s.cursor), new KateSuperCursor(m_doc, true, s.cursor.line(), s.cursor.col() + s.matchedLength), this);
     hl->setBold();
-    hl->setTextColor(Qt::white);
-    hl->setBGColor(Qt::black);
+    hl->setTextColor(TQt::white);
+    hl->setBGColor(TQt::black);
     // destroy the highlight upon change
     connect(hl, TQT_SIGNAL(contentsChanged()), hl, TQT_SIGNAL(eliminated()));
     m_arbitraryHLList->append(hl);

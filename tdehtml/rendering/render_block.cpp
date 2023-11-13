@@ -695,9 +695,9 @@ void RenderBlock::layoutBlock(bool relayoutChildren)
     if (scrollsOverflow() && m_layer) {
         // For overflow:scroll blocks, ensure we have both scrollbars in place always.
         if (style()->overflowX() == OSCROLL)
-            m_layer->showScrollbar( Qt::Horizontal, true );
+            m_layer->showScrollbar( TQt::Horizontal, true );
         if (style()->overflowY() == OSCROLL)
-            m_layer->showScrollbar( Qt::Vertical, true );
+            m_layer->showScrollbar( TQt::Vertical, true );
     }
 
     setContainsPageBreak(false);

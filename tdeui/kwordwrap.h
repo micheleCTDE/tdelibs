@@ -91,8 +91,8 @@ public:
 
     /**
      * Draw the text that has been previously wrapped, at position x,y.
-     * Flags are for alignment, e.g. Qt::AlignHCenter. Default is
-     * Qt::AlignAuto.
+     * Flags are for alignment, e.g. TQt::AlignHCenter. Default is
+     * TQt::AlignAuto.
      * @param painter the TQPainter to use.
      * @param x the horizontal position of the text
      * @param y the vertical position of the text

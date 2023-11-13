@@ -111,7 +111,7 @@ class TDECORE_EXPORT KKeyNative
 	/**
 	 * Returns the qt key code.
 	 * @return the qt key code or 0 if there is no key set.
-	 * @see Qt::Key
+	 * @see TQt::Key
 	 */
 
 	int keyCodeQt() const;

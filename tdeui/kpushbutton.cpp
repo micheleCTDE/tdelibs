@@ -193,7 +193,7 @@ void KPushButton::mouseMoveEvent( TQMouseEvent *e )
         return;
     }
 
-    if ( (e->state() & Qt::LeftButton) &&
+    if ( (e->state() & TQt::LeftButton) &&
          (e->pos() - startPos).manhattanLength() >
          TDEGlobalSettings::dndEventDelay() )
     {

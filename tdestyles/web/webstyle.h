@@ -186,7 +186,7 @@ class WebStyle : public TDEStyle
     void drawArrow
       (
        TQPainter *,
-       Qt::ArrowType, 
+       TQt::ArrowType, 
        bool down,
        int x, 
        int y, 
@@ -406,7 +406,7 @@ class WebStyle : public TDEStyle
 
     int popupMenuItemHeight(bool, TQMenuItem *, const TQFontMetrics &);
 
-    GUIStyle guiStyle() const { return Qt::MotifStyle; }
+    GUIStyle guiStyle() const { return TQt::MotifStyle; }
 
     bool eventFilter(TQObject *, TQEvent *);
 };

@@ -873,7 +873,7 @@ public:
      * the key-binding simply simply @p sum up the values of the
      * modifier and the actual key.  For example, to use CTRL+E as
      * a key binding for one of the items, you would simply supply
-     * @p "Qt::CtrlButton + Qt::Key_E" as the second argument to this
+     * @p "TQt::CtrlButton + TQt::Key_E" as the second argument to this
      * function.
      *
      * @param item the feature whose key-binding needs to be set:

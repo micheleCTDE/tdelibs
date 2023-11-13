@@ -28,7 +28,7 @@ void drawColorWheel( TQPainter *p )
 {
     TQFont f( "times", 18, TQFont::Bold );
     p->setFont( f );
-    p->setPen( Qt::black );
+    p->setPen( TQt::black );
     p->setWindow( 0, 0, 500, 500 );		// defines coordinate system
 
     for ( int i=0; i<36; i++ ) {		// draws 36 rotated rectangles
@@ -83,12 +83,12 @@ void drawFonts( TQPainter *p )
 
 void drawShapes( TQPainter *p )
 {
-    TQBrush b1( Qt::blue );
-    TQBrush b2( Qt::green, Qt::Dense6Pattern );		// green 12% fill
-    TQBrush b3( Qt::NoBrush );				// void brush
-    TQBrush b4( Qt::CrossPattern );			// black cross pattern
+    TQBrush b1( TQt::blue );
+    TQBrush b2( TQt::green, TQt::Dense6Pattern );		// green 12% fill
+    TQBrush b3( TQt::NoBrush );				// void brush
+    TQBrush b4( TQt::CrossPattern );			// black cross pattern
 
-    p->setPen( Qt::red );
+    p->setPen( TQt::red );
     p->setBrush( b1 );
     p->drawRect( 10, 10, 200, 100 );
     p->setBrush( b2 );

@@ -43,8 +43,8 @@ KMConfigFonts::KMConfigFonts(TQWidget *parent, const char *name)
 	setPageHeader(i18n("Font Settings"));
 	setPagePixmap("fonts");
 
-	TQGroupBox	*box = new TQGroupBox(0, Qt::Vertical, i18n("Fonts Embedding"), this);
-	TQGroupBox	*box2 = new TQGroupBox(0, Qt::Vertical, i18n("Fonts Path"), this);
+	TQGroupBox	*box = new TQGroupBox(0, TQt::Vertical, i18n("Fonts Embedding"), this);
+	TQGroupBox	*box2 = new TQGroupBox(0, TQt::Vertical, i18n("Fonts Path"), this);
 
 	m_embedfonts = new TQCheckBox(i18n("&Embed fonts in PostScript data when printing"), box);
 	m_fontpath = new TDEListView(box2);

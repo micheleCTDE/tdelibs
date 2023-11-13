@@ -45,7 +45,7 @@ public:
     m_selectedWidget = 0;
     m_bAllowNestedParts = false;
     m_bIgnoreScrollBars = false;
-    m_activationButtonMask = Qt::LeftButton | Qt::MidButton | Qt::RightButton;
+    m_activationButtonMask = TQt::LeftButton | TQt::MidButton | TQt::RightButton;
     m_reason = PartManager::NoReason;
   }
   ~PartManagerPrivate()
@@ -56,9 +56,9 @@ public:
     case TQEvent::MouseButtonPress:
     case TQEvent::MouseButtonDblClick: {
       TQMouseEvent* mev = TQT_TQMOUSEEVENT( ev );
-      m_reason = mev->button() == Qt::LeftButton
+      m_reason = mev->button() == TQt::LeftButton
                  ? PartManager::ReasonLeftClick
-                 : ( mev->button() == Qt::MidButton
+                 : ( mev->button() == TQt::MidButton
                      ? PartManager::ReasonMidClick
                      : PartManager::ReasonRightClick );
       break;

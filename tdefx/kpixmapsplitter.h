@@ -42,7 +42,7 @@ class KPixmapSplitterPrivate;
  * splitter.setItemSize( TQSize( 20, 10 ));
  *
  * TQPixmap item( 20, 10 );
- * item.fill( Qt::white );
+ * item.fill( TQt::white );
  * TQRect rect = splitter.coordinates( 4 );
  * if ( !rect.isEmpty() )
  *     bitBlt( &item, TQPoint(0,0), &somePixmap, rect, CopyROP );

@@ -834,7 +834,7 @@ KEdReplace::KEdReplace( TQWidget *parent, const char *name, bool modal )
 {
   setWFlags( WType_TopLevel );
 
-  setButtonBoxOrientation( Qt::Vertical );
+  setButtonBoxOrientation( TQt::Vertical );
 
   TQFrame *page = makeMainWidget();
   TQVBoxLayout *topLayout = new TQVBoxLayout( page, 0, spacingHint() );

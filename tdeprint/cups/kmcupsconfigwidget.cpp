@@ -62,8 +62,8 @@ KMCupsConfigWidget::KMCupsConfigWidget(TQWidget *parent, const char *name)
 : TQWidget(parent,name)
 {
 	// widget creation
-	TQGroupBox	*m_hostbox = new TQGroupBox(0, Qt::Vertical, i18n("Server Information"), this);
-	TQGroupBox	*m_loginbox = new TQGroupBox(0, Qt::Vertical, i18n("Account Information"), this);
+	TQGroupBox	*m_hostbox = new TQGroupBox(0, TQt::Vertical, i18n("Server Information"), this);
+	TQGroupBox	*m_loginbox = new TQGroupBox(0, TQt::Vertical, i18n("Account Information"), this);
 	TQLabel	*m_hostlabel = new TQLabel(i18n("&Host:"), m_hostbox);
 	TQLabel	*m_portlabel = new TQLabel(i18n("&Port:"), m_hostbox);
 	m_host = new TQLineEdit(m_hostbox);

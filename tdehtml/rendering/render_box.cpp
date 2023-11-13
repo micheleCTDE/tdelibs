@@ -644,8 +644,8 @@ void RenderBox::paintBackgroundExtended(TQPainter *p, const TQColor &c, const Ba
 
 void RenderBox::outlineBox(TQPainter *p, int _tx, int _ty, const char *color)
 {
-    p->setPen(TQPen(TQColor(color), 1, Qt::DotLine));
-    p->setBrush( Qt::NoBrush );
+    p->setPen(TQPen(TQColor(color), 1, TQt::DotLine));
+    p->setBrush( TQt::NoBrush );
     p->drawRect(_tx, _ty, m_width, m_height);
 }
 

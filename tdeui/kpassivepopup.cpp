@@ -178,7 +178,7 @@ TQVBox * KPassivePopup::standardView(const TQString& caption,
 #endif
 		fnt.setBold( true );
 		ttl->setFont( fnt );
-		ttl->setAlignment( Qt::AlignHCenter );
+		ttl->setAlignment( TQt::AlignHCenter );
 		if ( hb ) {
 			hb->setStretchFactor( ttl, 10 ); // enforce centering
 		}
@@ -442,7 +442,7 @@ void KPassivePopup::updateMask()
 
     TQBitmap mask( width(), height(), true );
     TQPainter p( &mask );
-    TQBrush brush( Qt::white, Qt::SolidPattern );
+    TQBrush brush( TQt::white, TQt::SolidPattern );
     p.setBrush( brush );
 
     int i = 0, z = 0;

@@ -63,10 +63,10 @@ KMSpecialPrinterDlg::KMSpecialPrinterDlg(TQWidget *parent, const char *name)
 	KSeparator* sep = new KSeparator( KSeparator::HLine, dummy);
 
 	sep->setFixedHeight(10);
-	TQGroupBox	*m_gb = new TQGroupBox(1, Qt::Horizontal, i18n("Command &Settings"), dummy);
+	TQGroupBox	*m_gb = new TQGroupBox(1, TQt::Horizontal, i18n("Command &Settings"), dummy);
 	m_command = new KXmlCommandSelector(true, m_gb, "CommandSelector", this);
 
-	TQGroupBox *m_outfile_gb = new TQGroupBox( 0, Qt::Horizontal, i18n( "Outp&ut File" ), dummy );
+	TQGroupBox *m_outfile_gb = new TQGroupBox( 0, TQt::Horizontal, i18n( "Outp&ut File" ), dummy );
 
 	m_usefile = new TQCheckBox( i18n("&Enable output file"), m_outfile_gb);
 
@@ -128,7 +128,7 @@ KMSpecialPrinterDlg::KMSpecialPrinterDlg(TQWidget *parent, const char *name)
 	l0->addLayout(TQT_TQLAYOUT(l1));
 	l1->setColStretch(2,1);
 	l1->addColSpacing(0,60);
-	l1->addMultiCellWidget(m_icon, 0, 2, 0, 0, Qt::AlignCenter);
+	l1->addMultiCellWidget(m_icon, 0, 2, 0, 0, TQt::AlignCenter);
 	l1->addWidget(m_namelabel, 0, 1);
 	l1->addWidget(m_desclabel, 1, 1);
 	l1->addWidget(m_loclabel, 2, 1);

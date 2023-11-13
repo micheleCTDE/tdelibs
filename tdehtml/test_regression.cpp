@@ -965,7 +965,7 @@ TQImage RegressionTest::renderToImage()
             TQPainter* tp = new TQPainter;
             tp->begin( m_paintBuffer );
             tp->translate( -px, -py );
-            tp->fillRect(px, py, 512, 128, Qt::magenta);
+            tp->fillRect(px, py, 512, 128, TQt::magenta);
             m_part->document().handle()->renderer()->layer()->paint( tp, TQRect( px, py, 512, 128 ) );
             tp->end();
             delete tp;

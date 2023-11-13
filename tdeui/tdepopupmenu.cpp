@@ -124,7 +124,7 @@ public:
         , shortcuts(false)
         , autoExec(false)
         , lastHitIndex(-1)
-        , state(Qt::NoButton)
+        , state(TQt::NoButton)
         , m_ctxMenu(0)
     {}
 
@@ -274,7 +274,7 @@ void TDEPopupMenu::closeEvent(TQCloseEvent*e)
 
 void TDEPopupMenu::activateItemAt(int index)
 {
-    d->state = Qt::NoButton;
+    d->state = TQt::NoButton;
     TQPopupMenu::activateItemAt(index);
 }
 
@@ -285,7 +285,7 @@ TQt::ButtonState TDEPopupMenu::state() const
 
 void TDEPopupMenu::keyPressEvent(TQKeyEvent* e)
 {
-    d->state = Qt::NoButton;
+    d->state = TQt::NoButton;
     if (!d->shortcuts) {
         // continue event processing by Qpopup
         //e->ignore();

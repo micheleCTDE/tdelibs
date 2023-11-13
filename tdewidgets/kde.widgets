@@ -281,7 +281,7 @@ ConstructorArgs=(TDEABC::LdapConfigWidget::W_ALL, parent, name)
 IncludeFile=karrowbutton.h
 ToolTip=Draws a button which shows an arrow pointing into a certain direction.
 Group=Buttons (KDE)
-ConstructorArgs=(parent,Qt::UpArrow,name)
+ConstructorArgs=(parent,TQt::UpArrow,name)
 
 [KAnimWidget]
 IncludeFile=kanimwidget.h

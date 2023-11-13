@@ -21,7 +21,7 @@ void KHashWidget::paintEvent(TQPaintEvent * /*ev*/)
 
     pix.resize(width()/cols, height()/rows);
     TQPainter p(this);
-    p.setPen(Qt::white);
+    p.setPen(TQt::white);
 
     // draw once, so that the benchmarking be fair :-)
     KPixmapEffect::gradient(pix,ca, cb, KPixmapEffect::VerticalGradient);
@@ -86,9 +86,9 @@ void KHashWidget::paintEvent(TQPaintEvent * /*ev*/)
     pix.resize(width()/cols, height()/rows);
     say.setNum( ft - it); say += " ms, CrossDiagonal";
     p.drawPixmap(x*width()/cols, y*height()/rows, pix);
-    p.setPen(Qt::blue);
+    p.setPen(TQt::blue);
     p.drawText(5+(x++)*width()/cols, 15+y*height()/rows, say);
-    p.setPen(Qt::white);
+    p.setPen(TQt::white);
 
 
     y++; // next row

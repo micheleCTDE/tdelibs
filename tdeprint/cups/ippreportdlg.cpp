@@ -62,7 +62,7 @@ void IppReportDlg::slotUser1()
 			rich.draw(&painter, margin, margin, r, colorGroup());
 			TQString	s = caption() + ": " + TQString::number(page);
 			TQRect	br = painter.fontMetrics().boundingRect(s);
-			painter.drawText(r.right()-br.width()-5, r.top()-br.height()-4, br.width()+5, br.height()+4, Qt::AlignRight|Qt::AlignTop, s);
+			painter.drawText(r.right()-br.width()-5, r.top()-br.height()-4, br.width()+5, br.height()+4, TQt::AlignRight|TQt::AlignTop, s);
 			r.moveBy(0, r.height()-10);
 			painter.translate(0, -(r.height()-10));
 			if (r.top() < hh)

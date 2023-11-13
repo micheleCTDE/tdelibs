@@ -165,7 +165,7 @@ KPCopiesPage::KPCopiesPage(KPrinter *prt, TQWidget *parent, const char *name)
 	setId(KPrinter::CopiesPage);
 
 	// widget creation
-	TQButtonGroup	*m_pagebox = new TQButtonGroup(0, Qt::Vertical, i18n("Page Selection"), this);
+	TQButtonGroup	*m_pagebox = new TQButtonGroup(0, TQt::Vertical, i18n("Page Selection"), this);
 	TQWhatsThis::add(m_pagebox, whatsThisPageSelectionLabel);
 	m_all = new TQRadioButton(i18n("&All"), m_pagebox);
 	TQWhatsThis::add(m_all, whatsThisAllPagesLabel);
@@ -180,14 +180,14 @@ KPCopiesPage::KPCopiesPage(KPrinter *prt, TQWidget *parent, const char *name)
 //	TQWhatsThis::add(m_rangeedit, i18n("<p>Enter pages or group of pages to print separated by commas (1,2-5,8).</p>"));
 	//TQLabel	*m_rangeexpl = new TQLabel(m_pagebox);
 	//m_rangeexpl->setText(i18n("<p>Enter pages or group of pages to print separated by commas (1,2-5,8).</p>"));
-	TQGroupBox	*m_copybox = new TQGroupBox(0, Qt::Vertical, i18n("Output Settings"), this);
+	TQGroupBox	*m_copybox = new TQGroupBox(0, TQt::Vertical, i18n("Output Settings"), this);
 	TQWhatsThis::add(m_copybox, whatsThisCopiesLabel);
 	m_collate = new TQCheckBox(i18n("Co&llate"), m_copybox);
 	TQWhatsThis::add(m_collate, whatsThisCollateLabel);
 	m_order = new TQCheckBox(i18n("Re&verse"), m_copybox);
 	TQWhatsThis::add(m_order, whatsThisReverseLabel);
 	m_collatepix = new TQLabel(m_copybox);
-	m_collatepix->setAlignment(Qt::AlignCenter);
+	m_collatepix->setAlignment(TQt::AlignCenter);
 	m_collatepix->setMinimumHeight(70);
 	TQLabel	*m_copieslabel = new TQLabel(i18n("Cop&ies:"), m_copybox);
 	m_copies = new TQSpinBox(m_copybox);
@@ -203,7 +203,7 @@ KPCopiesPage::KPCopiesPage(KPrinter *prt, TQWidget *parent, const char *name)
 	TQLabel	*m_pagesetlabel = new TQLabel(i18n("Page &set:"), m_pagebox);
 	m_pagesetlabel->setBuddy(m_pageset);
 	TQWhatsThis::add(m_pagesetlabel, whatsThisPageSetLabel);
-	KSeparator	*sepline = new KSeparator(Qt::Horizontal, m_pagebox);
+	KSeparator	*sepline = new KSeparator(TQt::Horizontal, m_pagebox);
 	sepline->setMinimumHeight(10);
 
 	TQWidget::setTabOrder( m_all, m_current );

@@ -187,7 +187,7 @@ public:
    * 
    * @see RGBADisplay()
    */
-  TDEApplication(Display *display, bool disable_argb, Qt::HANDLE visual, Qt::HANDLE colormap, bool allowStyles);
+  TDEApplication(Display *display, bool disable_argb, TQt::HANDLE visual, TQt::HANDLE colormap, bool allowStyles);
 
   /**
    * Constructor. Parses command-line arguments. Use this constructor when you
@@ -212,7 +212,7 @@ public:
    *
    * @since KDE 3.3
    */
-  TDEApplication(Display *display, Qt::HANDLE visual = 0, Qt::HANDLE colormap = 0,
+  TDEApplication(Display *display, TQt::HANDLE visual = 0, TQt::HANDLE colormap = 0,
                bool allowStyles=true);
 
   /**
@@ -984,14 +984,14 @@ public:
    *
    * @return A pointer to the X11 display visual
    */
-   Qt::HANDLE getX11RGBAVisual(Display *dpy);
+   TQt::HANDLE getX11RGBAVisual(Display *dpy);
 
   /**
    * Returns the X11 display colormap
    *
    * @return An X11 display colormap object
    */
-   Qt::HANDLE getX11RGBAColormap(Display *dpy);
+   TQt::HANDLE getX11RGBAColormap(Display *dpy);
 
   /**
    * Returns whether or not X11 composition is available
@@ -1266,7 +1266,7 @@ protected:
   /**
    * @internal Used by KUniqueApplication
    */
-  TDEApplication( Display *display, Qt::HANDLE visual, Qt::HANDLE colormap,
+  TDEApplication( Display *display, TQt::HANDLE visual, TQt::HANDLE colormap,
 		  bool allowStyles, TDEInstance* _instance );
 
   /**
@@ -1353,8 +1353,8 @@ private:
 
   bool argb_visual;
 #if defined(Q_WS_X11)
-  Qt::HANDLE argb_x11_visual;
-  Qt::HANDLE argb_x11_colormap;
+  TQt::HANDLE argb_x11_visual;
+  TQt::HANDLE argb_x11_colormap;
 #endif
 
 public:

@@ -155,10 +155,10 @@ MarginWidget::MarginWidget(TQWidget *parent, const char* name, bool allowMetricU
 	  TQWhatsThis::add(m_left, whatsThisLeftMarginWidget);
 	m_right = new MarginValueWidget(m_left, 0.0, this);
 	  TQWhatsThis::add(m_right, whatsThisRightMarginWidget);
-	m_top->setLabel(i18n("&Top:"), Qt::AlignLeft|Qt::AlignVCenter);
-	m_bottom->setLabel(i18n("&Bottom:"), Qt::AlignLeft|Qt::AlignVCenter);
-	m_left->setLabel(i18n("Le&ft:"), Qt::AlignLeft|Qt::AlignVCenter);
-	m_right->setLabel(i18n("&Right:"), Qt::AlignLeft|Qt::AlignVCenter);
+	m_top->setLabel(i18n("&Top:"), TQt::AlignLeft|TQt::AlignVCenter);
+	m_bottom->setLabel(i18n("&Bottom:"), TQt::AlignLeft|TQt::AlignVCenter);
+	m_left->setLabel(i18n("Le&ft:"), TQt::AlignLeft|TQt::AlignVCenter);
+	m_right->setLabel(i18n("&Right:"), TQt::AlignLeft|TQt::AlignVCenter);
 	m_units = new TQComboBox(this);
 	  TQWhatsThis::add(m_units, whatsThisMeasurementUnitMarginWidget);
 	m_units->insertItem(i18n("Pixels (1/72nd in)"));

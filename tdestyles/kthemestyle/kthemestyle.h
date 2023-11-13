@@ -227,7 +227,7 @@ protected:
     mutable TQPixmap* menuCache;
     mutable TQPixmap* vsliderCache;
 
-    Qt::HANDLE brushHandle;
+    TQt::HANDLE brushHandle;
     bool brushHandleSet;
     bool kickerMode;
 

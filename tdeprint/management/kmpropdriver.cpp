@@ -44,7 +44,7 @@ KMPropDriver::KMPropDriver(TQWidget *parent, const char *name)
 	main_->setRowStretch(3,1);
 	main_->addWidget(l1,0,0);
 	main_->addWidget(l2,1,0);
-	main_->addWidget(l3,2,0,Qt::AlignTop|Qt::AlignLeft);
+	main_->addWidget(l3,2,0,TQt::AlignTop|TQt::AlignLeft);
 	main_->addWidget(m_manufacturer,0,1);
 	main_->addWidget(m_model,1,1);
 	main_->addWidget(m_driverinfo,2,1);

@@ -395,7 +395,7 @@ KateArgHint::KateArgHint( KateView* parent, const char* name )
     : TQFrame( parent, name, (WFlags)WType_Popup )
 {
     setBackgroundColor( black );
-    setPaletteForegroundColor( Qt::black );
+    setPaletteForegroundColor( TQt::black );
 
     labelDict.setAutoDelete( true );
     layout = new TQVBoxLayout( this, 1, 2 );

@@ -722,7 +722,7 @@ static void calc3DColor(TQColor &color, bool darken)
     int g = gb - (f0 * gb / 100);
     int b = bb - (f0 * bb / 100);
     if ((r == rb) && (g == gb) && (b == bb))
-      color = (color == Qt::black) ? DARK_GRAY : Qt::black;
+      color = (color == TQt::black) ? DARK_GRAY : TQt::black;
     else
       color.setRgb(r, g, b);
   } else {
@@ -730,7 +730,7 @@ static void calc3DColor(TQColor &color, bool darken)
     int g = kMin(gb + (f1 * (MAX_COLOR - gb) / 100), 255);
     int b = kMin(bb + (f1 * (MAX_COLOR - bb) / 100), 255);
     if ((r == rb) && (g == gb) && (b == bb))
-      color = (color == Qt::white) ? LIGHT_GRAY : Qt::white;
+      color = (color == TQt::white) ? LIGHT_GRAY : TQt::white;
     else
       color.setRgb(r, g, b);
   }
@@ -749,12 +749,12 @@ void RenderObject::drawBorder(TQPainter *p, int x1, int y1, int x2, int y2,
         if(invalidisInvert)
         {
             p->setRasterOp(TQt::XorROP);
-            c = Qt::white;
+            c = TQt::white;
         }
         else {
             if(style == INSET || style == OUTSET || style == RIDGE || style ==
             GROOVE)
-                c = Qt::white;
+                c = TQt::white;
             else
                 c = textcolor;
         }
@@ -773,7 +773,7 @@ void RenderObject::drawBorder(TQPainter *p, int x1, int y1, int x2, int y2,
     case DOTTED:
         if ( width == 1 ) {
             // workaround Qt brokenness
-            p->setPen(TQPen(c, width, Qt::SolidLine));
+            p->setPen(TQPen(c, width, TQt::SolidLine));
             switch(s) {
             case BSBottom:
             case BSTop:
@@ -788,11 +788,11 @@ void RenderObject::drawBorder(TQPainter *p, int x1, int y1, int x2, int y2,
             break;
         }
 
-        p->setPen(TQPen(c, width, Qt::DotLine));
+        p->setPen(TQPen(c, width, TQt::DotLine));
         /* nobreak; */
     case DASHED:
         if(style == DASHED)
-            p->setPen(TQPen(c, width == 1 ? 0 : width, width == 1 ? Qt::DotLine : Qt::DashLine));
+            p->setPen(TQPen(c, width == 1 ? 0 : width, width == 1 ? TQt::DotLine : TQt::DashLine));
 
         if (width > 0)
             switch(s) {
@@ -813,7 +813,7 @@ void RenderObject::drawBorder(TQPainter *p, int x1, int y1, int x2, int y2,
 
         if (adjbw1 == 0 && adjbw2 == 0)
         {
-            p->setPen(Qt::NoPen);
+            p->setPen(TQt::NoPen);
             p->setBrush(c);
             switch(s)
             {
@@ -921,7 +921,7 @@ void RenderObject::drawBorder(TQPainter *p, int x1, int y1, int x2, int y2,
              (style == INSET && ( s == BSTop || s == BSLeft ) ) );
         /* nobreak; */
     case SOLID:
-        p->setPen(Qt::NoPen);
+        p->setPen(TQt::NoPen);
         p->setBrush(c);
         Q_ASSERT(x2>=x1);
         Q_ASSERT(y2>=y1);

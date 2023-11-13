@@ -210,7 +210,7 @@ void SourceDisplay::drawContents(TQPainter *p, int clipx, int clipy, int clipw, 
     p->fillRect(0,height*lineno,linenoWidth,height,palette().active().mid());
 
     p->setPen(palette().active().text());
-    p->drawText(0,height*lineno,linenoWidth,height,Qt::AlignRight,linenoStr);
+    p->drawText(0,height*lineno,linenoWidth,height,TQt::AlignRight,linenoStr);
 
     TQColor bgColor;
     TQColor textColor;
@@ -232,7 +232,7 @@ void SourceDisplay::drawContents(TQPainter *p, int clipx, int clipy, int clipw, 
     p->fillRect(linenoWidth,height*lineno,right-linenoWidth,height,bgColor);
     p->setPen(textColor);
     p->drawText(linenoWidth+4,height*lineno,contentsWidth()-linenoWidth-4,height,
-		Qt::AlignLeft,m_lines[lineno]);
+		TQt::AlignLeft,m_lines[lineno]);
   }
 
   int remainingTop = height*(lastLine+1);
@@ -333,7 +333,7 @@ EvalMultiLineEdit::EvalMultiLineEdit(TQWidget *parent)
 
 void EvalMultiLineEdit::keyPressEvent(TQKeyEvent * e)
 {
-    if (e->key() == Qt::Key_Return) {
+    if (e->key() == TQt::Key_Return) {
         if (hasSelectedText()) {
             m_code = selectedText();
         } else {
@@ -374,7 +374,7 @@ KJSDebugWin::KJSDebugWin(TQWidget *parent, const char *name)
   TQVBoxLayout *vl = new TQVBoxLayout(mainWidget,5);
 
   // frame list & code
-  TQSplitter *hsplitter = new TQSplitter(Qt::Vertical,mainWidget);
+  TQSplitter *hsplitter = new TQSplitter(TQt::Vertical,mainWidget);
   TQSplitter *vsplitter = new TQSplitter(hsplitter);
   TQFont font(TDEGlobalSettings::fixedFont());
 
@@ -443,20 +443,20 @@ KJSDebugWin::KJSDebugWin(TQWidget *parent, const char *name)
   m_actionCollection->setInstance(this);
 
   // Venkman use F12, KDevelop F10
-  TDEShortcut scNext = TDEShortcut(KKeySequence(KKey(Qt::Key_F12)));
-  scNext.append(KKeySequence(KKey(Qt::Key_F10)));
+  TDEShortcut scNext = TDEShortcut(KKeySequence(KKey(TQt::Key_F12)));
+  scNext.append(KKeySequence(KKey(TQt::Key_F10)));
   m_nextAction       = new TDEAction(i18n("Next breakpoint","&Next"),"dbgnext",scNext,TQT_TQOBJECT(this),TQT_SLOT(slotNext()),
 				   m_actionCollection,"next");
-  m_stepAction       = new TDEAction(i18n("&Step"),"dbgstep",TDEShortcut(Qt::Key_F11),TQT_TQOBJECT(this),TQT_SLOT(slotStep()),
+  m_stepAction       = new TDEAction(i18n("&Step"),"dbgstep",TDEShortcut(TQt::Key_F11),TQT_TQOBJECT(this),TQT_SLOT(slotStep()),
 				   m_actionCollection,"step");
   // Venkman use F5, Kdevelop F9
-  TDEShortcut scCont = TDEShortcut(KKeySequence(KKey(Qt::Key_F5)));
-  scCont.append(KKeySequence(KKey(Qt::Key_F9)));
+  TDEShortcut scCont = TDEShortcut(KKeySequence(KKey(TQt::Key_F5)));
+  scCont.append(KKeySequence(KKey(TQt::Key_F9)));
   m_continueAction   = new TDEAction(i18n("&Continue"),"dbgrun",scCont,TQT_TQOBJECT(this),TQT_SLOT(slotContinue()),
 				   m_actionCollection,"cont");
-  m_stopAction       = new TDEAction(i18n("St&op"),"process-stop",TDEShortcut(Qt::Key_F4),TQT_TQOBJECT(this),TQT_SLOT(slotStop()),
+  m_stopAction       = new TDEAction(i18n("St&op"),"process-stop",TDEShortcut(TQt::Key_F4),TQT_TQOBJECT(this),TQT_SLOT(slotStop()),
 				   m_actionCollection,"stop");
-  m_breakAction      = new TDEAction(i18n("&Break at Next Statement"),"dbgrunto",TDEShortcut(Qt::Key_F8),TQT_TQOBJECT(this),TQT_SLOT(slotBreakNext()),
+  m_breakAction      = new TDEAction(i18n("&Break at Next Statement"),"dbgrunto",TDEShortcut(TQt::Key_F8),TQT_TQOBJECT(this),TQT_SLOT(slotBreakNext()),
 				   m_actionCollection,"breaknext");
 
 

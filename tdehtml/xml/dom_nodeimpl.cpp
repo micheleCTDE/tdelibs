@@ -508,13 +508,13 @@ void NodeImpl::dispatchMouseEvent(TQMouseEvent *_mouse, int overrideId, int over
 
     int button = -1;
     switch (_mouse->button()) {
-        case Qt::LeftButton:
+        case TQt::LeftButton:
             button = 0;
             break;
-        case Qt::MidButton:
+        case TQt::MidButton:
             button = 1;
             break;
-        case Qt::RightButton:
+        case TQt::RightButton:
             button = 2;
             break;
         default:

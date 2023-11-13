@@ -62,9 +62,9 @@ CupsdJobsPage::CupsdJobsPage(TQWidget *parent, const char *name)
 	m1->addWidget(keepjobhistory_, 0, 1);
 	m1->addWidget(keepjobfiles_, 1, 1);
 	m1->addWidget(autopurgejobs_, 2, 1);
-	m1->addWidget(l1, 3, 0, Qt::AlignRight);
-	m1->addWidget(l2, 4, 0, Qt::AlignRight);
-	m1->addWidget(l3, 5, 0, Qt::AlignRight);
+	m1->addWidget(l1, 3, 0, TQt::AlignRight);
+	m1->addWidget(l2, 4, 0, TQt::AlignRight);
+	m1->addWidget(l3, 5, 0, TQt::AlignRight);
 	m1->addWidget(maxjobs_, 3, 1);
 	m1->addWidget(maxjobsperprinter_, 4, 1);
 	m1->addWidget(maxjobsperuser_, 5, 1);

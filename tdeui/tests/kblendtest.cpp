@@ -28,7 +28,7 @@ void KBlendWidget::paintEvent(TQPaintEvent */*ev*/)
     image = TQImage("testimage.png");
 
     TQPainter p(this);
-    p.setPen(Qt::black);
+    p.setPen(TQt::black);
 
     // you see here use of anti_dir param (blend from down to up, here)
     time.start();

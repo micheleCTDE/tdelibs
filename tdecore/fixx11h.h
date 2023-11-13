@@ -16,7 +16,7 @@
  symbols may now refer to different variables
  (e.g. if X11 #defined NoButton, after this file
  is included NoButton would no longer be X11's
- NoButton, but Qt::NoButton instead). At this time,
+ NoButton, but TQt::NoButton instead). At this time,
  there's no conflict known that could cause problems.
 
  The original X11 symbols are still accessible

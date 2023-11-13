@@ -183,7 +183,7 @@ void KButtonBox::layout() {
 
 void KButtonBox::placeButtons() {
 
-  if(data->orientation == Qt::Horizontal) {
+  if(data->orientation == TQt::Horizontal) {
     // calculate free size and stretches
     int fs = width() - 2 * data->border;
     int stretch = 0;
@@ -323,7 +323,7 @@ TQSize KButtonBox::sizeHint() const {
 	else
 	  s = bs;
 
-	if(data->orientation == Qt::Horizontal)
+	if(data->orientation == TQt::Horizontal)
 	  dw += s.width();
 	else
 	  dw += s.height();
@@ -335,7 +335,7 @@ TQSize KButtonBox::sizeHint() const {
       ++itr;
     }
 
-    if(data->orientation == Qt::Horizontal)
+    if(data->orientation == TQt::Horizontal)
 	return TQSize(dw, bs.height() + 2 * data->border);
     else
 	return TQSize(bs.width() + 2 * data->border, dw);
@@ -344,7 +344,7 @@ TQSize KButtonBox::sizeHint() const {
 
 TQSizePolicy KButtonBox::sizePolicy() const
 {
-    return data->orientation == Qt::Horizontal?
+    return data->orientation == TQt::Horizontal?
         TQSizePolicy( TQSizePolicy::Minimum, TQSizePolicy::Fixed ) :
         TQSizePolicy( TQSizePolicy::Fixed, TQSizePolicy::Minimum );
 }

@@ -43,7 +43,7 @@ KImageFilePreview::KImageFilePreview( TQWidget *parent )
 
     imageLabel = new TQLabel( this );
     imageLabel->setFrameStyle( TQFrame::NoFrame );
-    imageLabel->setAlignment( Qt::AlignHCenter | Qt::AlignVCenter );
+    imageLabel->setAlignment( TQt::AlignHCenter | TQt::AlignVCenter );
     imageLabel->setSizePolicy( TQSizePolicy( TQSizePolicy::Expanding, TQSizePolicy::Expanding) );
     vb->addWidget( imageLabel );
 

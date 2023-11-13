@@ -4654,7 +4654,7 @@ void KateDocument::readVariableLine( TQString t, bool onlyViewAndRenderer )
     bool found = false;
     for (TQStringList::size_type i = 0; !found && i < wildcards.size(); ++i)
     {
-      TQRegExp wildcard (wildcards[i], true/*Qt::CaseSensitive*/, true/*TQRegExp::Wildcard*/);
+      TQRegExp wildcard (wildcards[i], true/*TQt::CaseSensitive*/, true/*TQRegExp::Wildcard*/);
 
       found = wildcard.exactMatch (nameOfFile);
     }

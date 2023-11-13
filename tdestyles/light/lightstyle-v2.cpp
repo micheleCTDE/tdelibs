@@ -948,10 +948,10 @@ void LightStyleV2::drawControl( TQ_ControlElement control,
 	    } else if (mi->pixmap()) {
 		TQPixmap pixmap = *mi->pixmap();
 		if (pixmap.depth() == 1)
-		    p->setBackgroundMode(Qt::OpaqueMode);
+		    p->setBackgroundMode(TQt::OpaqueMode);
 		p->drawPixmap(ir.x(), ir.y() + (ir.height() - pixmap.height()) / 2, pixmap);
 		if (pixmap.depth() == 1)
-		    p->setBackgroundMode(Qt::TransparentMode);
+		    p->setBackgroundMode(TQt::TransparentMode);
 	    }
 
 	    if (mi->popup())
