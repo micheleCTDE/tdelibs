@@ -470,7 +470,7 @@ TDEListViewSearchLine *TDEListViewSearchLineWidget::searchLine() const
 
 void TDEListViewSearchLineWidget::positionInToolBar()
 {
-    TDEToolBar *toolBar = tqt_dynamic_cast<TDEToolBar *>(parent());
+    TDEToolBar *toolBar = dynamic_cast<TDEToolBar *>(parent());
 
     if(toolBar) {
 
