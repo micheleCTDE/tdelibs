@@ -357,7 +357,7 @@ bool KPixmap::checkColorTable( const TQImage &image )
 	
     }
 
-    TQRgb* ctable = image.tqcolorTable();
+    TQRgb* ctable = image.colorTable();
 
     int ncols = image.numColors();
     int j;

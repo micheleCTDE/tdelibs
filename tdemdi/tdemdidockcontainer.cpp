@@ -252,7 +252,7 @@ bool KMdiDockContainer::eventFilter( TQObject *obj, TQEvent *event )
 	{
 	case TQEvent::MouseButtonPress:
 	{
-		KMultiTabBarTab* kmtbTab = tqt_dynamic_cast<KMultiTabBarTab*>( obj );
+		KMultiTabBarTab* kmtbTab = dynamic_cast<KMultiTabBarTab*>( obj );
 		if ( !kmtbTab )
 		{
 			kdDebug(760) << k_funcinfo << "Got a mouse button press but we have no tab" << endl;
@@ -332,7 +332,7 @@ void KMdiDockContainer::showWidget( KDockWidget *w )
 
 void KMdiDockContainer::changeOverlapMode()
 {
-	const KDockButton_Private * btn = tqt_dynamic_cast<const KDockButton_Private*>( sender() );
+	const KDockButton_Private * btn = dynamic_cast<const KDockButton_Private*>( sender() );
 
 	if ( !btn )
 		return ;
@@ -794,7 +794,7 @@ void KMdiDockContainer::toggle()
 		kdDebug( 760 ) << k_funcinfo << "lowering tab" << endl;
 		m_tb->setTab( oldtab, false );
 		tabClicked( oldtab );
-		KMdiMainFrm *mainFrm = tqt_dynamic_cast<KMdiMainFrm*>( m_mainWin );
+		KMdiMainFrm *mainFrm = dynamic_cast<KMdiMainFrm*>( m_mainWin );
 		if ( mainFrm && mainFrm->activeWindow() )
 			mainFrm->activeWindow()->setFocus();
 	}

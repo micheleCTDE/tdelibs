@@ -1048,7 +1048,7 @@ void TDEApplication::init(bool GUIenabled)
   //   kdialog itself.
   // * Don't warn if we run with a read-only $HOME
   TQCString readOnly = getenv("TDE_HOME_READONLY");
-  if (readOnly.isEmpty() && (tqstrcmp(name(), "kdialog") != 0))
+  if (readOnly.isEmpty() && (qstrcmp(name(), "kdialog") != 0))
   {
     TDEConfigGroupSaver saver(config, "KDE Action Restrictions");
     if (config->readBoolEntry("warn_unwritable_config",true))

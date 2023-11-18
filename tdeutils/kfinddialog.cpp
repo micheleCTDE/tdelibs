@@ -445,7 +445,7 @@ void KFindDialog::showPatterns()
 
     if ( d->m_regexpDialog )
     {
-        KRegExpEditorInterface *iface = tqt_dynamic_cast<KRegExpEditorInterface *>( d->m_regexpDialog );
+        KRegExpEditorInterface *iface = dynamic_cast<KRegExpEditorInterface *>( d->m_regexpDialog );
         assert( iface );
 
         iface->setRegExp( pattern() );

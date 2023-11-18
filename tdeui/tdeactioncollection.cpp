@@ -110,7 +110,7 @@ TDEActionCollection::TDEActionCollection( TQObject *parent, const char *name,
   kdWarning(129) << "TDEActionCollection::TDEActionCollection( TQObject *parent, const char *name, TDEInstance *instance )" << endl; //ellis
   kdDebug(129) << kdBacktrace() << endl;
   d = new TDEActionCollectionPrivate;
-  TQWidget* w = tqt_dynamic_cast<TQWidget*>( parent );
+  TQWidget* w = dynamic_cast<TQWidget*>( parent );
   if( w )
     setWidget( w );
   //d->m_bOneTDEAccelOnly = (d->m_tdeaccelList.count() > 0);
