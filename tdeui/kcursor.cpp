@@ -145,72 +145,72 @@ TQCursor KCursor::workingCursor()
  */
 TQCursor KCursor::arrowCursor()
 {
-    return tqarrowCursor;
+    return TQt::arrowCursor;
 }
 
 
 TQCursor KCursor::upArrowCursor()
 {
-    return tqupArrowCursor;
+    return TQt::upArrowCursor;
 }
 
 
 TQCursor KCursor::crossCursor()
 {
-    return tqcrossCursor;
+    return TQt::crossCursor;
 }
 
 
 TQCursor KCursor::waitCursor()
 {
-    return tqwaitCursor;
+    return TQt::waitCursor;
 }
 
 
 TQCursor KCursor::ibeamCursor()
 {
-    return tqibeamCursor;
+    return TQt::ibeamCursor;
 }
 
 
 TQCursor KCursor::sizeVerCursor()
 {
-    return tqsizeVerCursor;
+    return TQt::sizeVerCursor;
 }
 
 
 TQCursor KCursor::sizeHorCursor()
 {
-    return tqsizeHorCursor;
+    return TQt::sizeHorCursor;
 }
 
 
 TQCursor KCursor::sizeBDiagCursor()
 {
-    return tqsizeBDiagCursor;
+    return TQt::sizeBDiagCursor;
 }
 
 
 TQCursor KCursor::sizeFDiagCursor()
 {
-    return tqsizeFDiagCursor;
+    return TQt::sizeFDiagCursor;
 }
 
 
 TQCursor KCursor::sizeAllCursor()
 {
-    return tqsizeAllCursor;
+    return TQt::sizeAllCursor;
 }
 
 
 TQCursor KCursor::blankCursor()
 {
-    return tqblankCursor;
+    return TQt::blankCursor;
 }
 
 TQCursor KCursor::whatsThisCursor()
 {
-    return tqwhatsThisCursor;
+    return TQt::whatsThisCursor;
 }
 
 // auto-hide cursor stuff

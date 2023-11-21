@@ -144,7 +144,7 @@ void KTabBar::mouseMoveEvent( TQMouseEvent *e )
                 TQTab *tab = selectTab( e->pos() );
                 if( tab && mTabReorderingEnabled ) {
                     mReorderStartTab = indexOf( tab->identifier() );
-                    grabMouse( tqsizeAllCursor );
+                    grabMouse( TQt::sizeAllCursor );
                     return;
                 }
             }
@@ -240,7 +240,7 @@ void KTabBar::mouseReleaseEvent( TQMouseEvent *e )
         }
         else {
             releaseMouse();
-            setCursor( tqarrowCursor );
+            setCursor( TQt::arrowCursor );
             mReorderStartTab=-1;
             mReorderPreviousTab=-1;
         }

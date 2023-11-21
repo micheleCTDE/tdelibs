@@ -1584,7 +1584,7 @@ void TDEApplication::startKdeinit()
   if (srv.isEmpty())
      return;
   if (kapp && (Tty != kapp->type()))
-    setOverrideCursor( tqwaitCursor );
+    setOverrideCursor( TQt::waitCursor );
   my_system(TQFile::encodeName(srv)+" --suicide"+" --new-startup");
   if (kapp && (Tty != kapp->type()))
     restoreOverrideCursor();

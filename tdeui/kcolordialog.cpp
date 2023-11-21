@@ -1507,7 +1507,7 @@ KColorDialog::slotColorPicker()
     d->oldfilter = tqt_set_x11_event_filter(kde_color_dlg_handler);
 #endif
     kde_color_dlg_widget = this;
-    grabMouse( tqcrossCursor );
+    grabMouse( TQt::crossCursor );
     grabKeyboard();
 }
 
