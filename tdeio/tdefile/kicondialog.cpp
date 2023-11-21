@@ -119,7 +119,7 @@ void TDEIconCanvas::loadFiles(const TQStringList& files)
 void TDEIconCanvas::slotLoadFiles()
 {
     setResizeMode(Fixed);
-    TQApplication::setOverrideCursor(tqwaitCursor);
+    TQApplication::setOverrideCursor(TQt::waitCursor);
 
     // disable updates to not trigger paint events when adding child items
     setUpdatesEnabled( false );

@@ -5733,7 +5733,7 @@ void TDEHTMLPart::setZoomFactor (int percent)
   d->m_zoomFactor = percent;
 
   if(d->m_doc) {
-      TQApplication::setOverrideCursor( tqwaitCursor );
+      TQApplication::setOverrideCursor( TQt::waitCursor );
     if (d->m_doc->styleSelector())
       d->m_doc->styleSelector()->computeFontSizes(d->m_doc->paintDeviceMetrics(), d->m_zoomFactor);
     d->m_doc->recalcStyle( NodeImpl::Force );
@@ -5879,7 +5879,7 @@ void TDEHTMLPart::reparseConfiguration()
   delete d->m_settings;
   d->m_settings = new TDEHTMLSettings(*TDEHTMLFactory::defaultHTMLSettings());
 
-  TQApplication::setOverrideCursor( tqwaitCursor );
+  TQApplication::setOverrideCursor( TQt::waitCursor );
   tdehtml::CSSStyleSelector::reparseConfiguration();
   if(d->m_doc) d->m_doc->updateStyleSelector();
   TQApplication::restoreOverrideCursor();

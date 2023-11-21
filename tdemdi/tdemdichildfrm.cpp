@@ -238,19 +238,19 @@ void KMdiChildFrm::setResizeCursor( int resizeCorner )
 		break;
 	case KMDI_RESIZE_LEFT:
 	case KMDI_RESIZE_RIGHT:
-		TQApplication::setOverrideCursor( tqsizeHorCursor, true );
+		TQApplication::setOverrideCursor( TQt::sizeHorCursor, true );
 		break;
 	case KMDI_RESIZE_TOP:
 	case KMDI_RESIZE_BOTTOM:
-		TQApplication::setOverrideCursor( tqsizeVerCursor, true );
+		TQApplication::setOverrideCursor( TQt::sizeVerCursor, true );
 		break;
 	case KMDI_RESIZE_TOPLEFT:
 	case KMDI_RESIZE_BOTTOMRIGHT:
-		TQApplication::setOverrideCursor( tqsizeFDiagCursor, true );
+		TQApplication::setOverrideCursor( TQt::sizeFDiagCursor, true );
 		break;
 	case KMDI_RESIZE_BOTTOMLEFT:
 	case KMDI_RESIZE_TOPRIGHT:
-		TQApplication::setOverrideCursor( tqsizeBDiagCursor, true );
+		TQApplication::setOverrideCursor( TQt::sizeBDiagCursor, true );
 		break;
 	}
 }

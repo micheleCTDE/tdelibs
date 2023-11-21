@@ -719,7 +719,7 @@ void KDirOperator::pathChanged()
     TQApplication::restoreOverrideCursor();
 
     // when TDEIO::Job emits finished, the slot will restore the cursor
-    TQApplication::setOverrideCursor( tqwaitCursor );
+    TQApplication::setOverrideCursor( TQt::waitCursor );
 
     if ( !isReadable( currUrl )) {
         KMessageBox::error(viewWidget(),
@@ -1071,7 +1071,7 @@ void KDirOperator::connectView(KFileView *view)
     m_fileView->widget()->show();
 
     if ( listDir ) {
-        TQApplication::setOverrideCursor( tqwaitCursor );
+        TQApplication::setOverrideCursor( TQt::waitCursor );
         openURL( currUrl );
     }
     else

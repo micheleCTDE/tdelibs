@@ -62,9 +62,9 @@ void KDockSplitter::activate(TQWidget *c0, TQWidget *c1)
   divider->raise();
 
   if (m_orientation == TQt::Horizontal)
-    divider->setCursor(TQCursor(tqsizeVerCursor));
+    divider->setCursor(TQCursor(TQt::sizeVerCursor));
   else
-    divider->setCursor(TQCursor(tqsizeHorCursor));
+    divider->setCursor(TQCursor(TQt::sizeHorCursor));
   divider->installEventFilter(this);
 
   initialised= true;

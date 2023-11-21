@@ -1957,7 +1957,7 @@ void KDockManager::startDrag( KDockWidget* w )
   curPos = KDockWidget::DockDesktop;
   dragging = true;
 
-  TQApplication::setOverrideCursor(TQCursor(tqsizeAllCursor));
+  TQApplication::setOverrideCursor(TQCursor(TQt::sizeAllCursor));
 }
 
 void KDockManager::dragMove( KDockWidget* dw, TQPoint pos )
