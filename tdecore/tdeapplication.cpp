@@ -2441,13 +2441,13 @@ TQPalette TDEApplication::createApplicationPalette( TDEConfig *config, int contr
     TQColor trinity4VisitedLink( 82, 24, 139 );
 
     TQColor background = config->readColorEntry( "background", &trinity4Background );
-    TQColor foreground = config->readColorEntry( "foreground", tqblackptr );
+    TQColor foreground = config->readColorEntry( "foreground", &TQt::black );
     TQColor button = config->readColorEntry( "buttonBackground", &trinity4Button );
-    TQColor buttonText = config->readColorEntry( "buttonForeground", tqblackptr );
+    TQColor buttonText = config->readColorEntry( "buttonForeground", &TQt::black );
     TQColor highlight = config->readColorEntry( "selectBackground", &trinity4Blue );
-    TQColor highlightedText = config->readColorEntry( "selectForeground", tqwhiteptr );
-    TQColor base = config->readColorEntry( "windowBackground", tqwhiteptr );
-    TQColor baseText = config->readColorEntry( "windowForeground", tqblackptr );
+    TQColor highlightedText = config->readColorEntry( "selectForeground", &TQt::white );
+    TQColor base = config->readColorEntry( "windowBackground", &TQt::white );
+    TQColor baseText = config->readColorEntry( "windowForeground", &TQt::black );
     TQColor link = config->readColorEntry( "linkColor", &trinity4Link );
     TQColor visitedLink = config->readColorEntry( "visitedLinkColor", &trinity4VisitedLink );
 
