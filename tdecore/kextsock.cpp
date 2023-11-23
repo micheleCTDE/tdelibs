@@ -1431,7 +1431,7 @@ void KExtendedSocket::flush()
 }
 
 
-TQT_TQIO_LONG KExtendedSocket::tqreadBlock(char *data, TQT_TQIO_ULONG maxlen)
+TQ_LONG KExtendedSocket::readBlock(char *data, TQ_ULONG maxlen)
 {
   cleanError();
   if (d->status < connected || d->flags & passiveSocket)
@@ -1476,7 +1476,7 @@ TQT_TQIO_LONG KExtendedSocket::tqreadBlock(char *data, TQT_TQIO_ULONG maxlen)
   return retval;
 }
 
-TQT_TQIO_LONG KExtendedSocket::tqwriteBlock(const char *data, TQT_TQIO_ULONG len)
+TQ_LONG KExtendedSocket::writeBlock(const char *data, TQ_ULONG len)
 {
   cleanError();
   if (d->status < connected || d->status >= closing || d->flags & passiveSocket)
@@ -1596,7 +1596,7 @@ int KExtendedSocket::getch()
 {
   unsigned char c;
   int retval;
-  retval = tqreadBlock((char*)&c, sizeof(c));
+  retval = readBlock((char*)&c, sizeof(c));
 
   if (retval < 0)
     return retval;
@@ -1606,7 +1606,7 @@ int KExtendedSocket::getch()
 int KExtendedSocket::putch(int ch)
 {
   unsigned char c = (char)ch;
-  return tqwriteBlock((char*)&c, sizeof(c));
+  return writeBlock((char*)&c, sizeof(c));
 }
 
 // sets the emission of the readyRead signal

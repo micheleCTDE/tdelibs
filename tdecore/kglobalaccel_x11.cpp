@@ -423,16 +423,16 @@ void TDEGlobalAccelPrivate::activate( TDEAccelAction* pAction, const KKeySequenc
                 int slot_id = pAction->objSlotPtr()->metaObject()->findSlot( normalizeSignalSlot( pAction->methodSlotPtr() ).data() + 1, true );
                 if( slot_id >= 0 ) {
                     TQUObject o[2];
-                    static_TQUType_int.set(o+1,n);
+                    static_QUType_int.set(o+1,n);
                     const_cast< TQObject* >( pAction->objSlotPtr())->tqt_invoke( slot_id, o );
                 }
 	} else if( rexPassInfo.search( pAction->methodSlotPtr() ) ) {
                 int slot_id = pAction->objSlotPtr()->metaObject()->findSlot( normalizeSignalSlot( pAction->methodSlotPtr() ).data() + 1, true );
                 if( slot_id >= 0 ) {
                     TQUObject o[4];
-                    static_TQUType_TQString.set(o+1,pAction->name());
-                    static_TQUType_TQString.set(o+2,pAction->label());
-                    static_TQUType_ptr.set(o+3,&seq);
+                    static_QUType_TQString.set(o+1,pAction->name());
+                    static_QUType_TQString.set(o+2,pAction->label());
+                    static_QUType_ptr.set(o+3,&seq);
                     const_cast< TQObject* >( pAction->objSlotPtr())->tqt_invoke( slot_id, o );
                 }
 	} else {

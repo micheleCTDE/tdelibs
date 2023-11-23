@@ -35,7 +35,7 @@ namespace TDEABC {
  *  \code
  *    KTempFile tmp;
  *    if(sound.isIntern()) {
- *      tmp.file()->tqwriteBlock( sound.data() );
+ *      tmp.file()->writeBlock( sound.data() );
  *      tmp.close();
  *      KAudioPlayer::play( tmp.name() );
  *    } else if(!sound.url().isEmpty()) {
