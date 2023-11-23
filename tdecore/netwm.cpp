@@ -1602,7 +1602,7 @@ void NETRootInfo::updateSupportedProperties( Atom atom )
 }
 
 void NETRootInfo::setActiveWindow(Window window) {
-    setActiveWindow( window, FromUnknown, GET_QT_X_USER_TIME(), None );
+    setActiveWindow( window, FromUnknown, get_tqt_x_user_time(), None );
 }
 
 void NETRootInfo::setActiveWindow(Window window, NET::RequestSource src,
@@ -1811,7 +1811,7 @@ void NETRootInfo::moveResizeWindowRequest(Window window, int flags, int x, int y
 
 void NETRootInfo::restackRequest(Window window, Window above, int detail)
 {
-    restackRequest( window, FromTool, above, detail, GET_QT_X_USER_TIME() );
+    restackRequest( window, FromTool, above, detail, get_tqt_x_user_time() );
 }
 
 void NETRootInfo::restackRequest(Window window, RequestSource src, Window above, int detail, Time timestamp )

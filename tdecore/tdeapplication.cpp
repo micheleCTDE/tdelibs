@@ -2281,16 +2281,16 @@ void TDEApplication::updateUserTimestamp( unsigned long time )
         time = ev.xproperty.time;
         XDestroyWindow( display, w );
     }
-    if( GET_QT_X_USER_TIME() == 0
-        || NET::timestampCompare( time, GET_QT_X_USER_TIME() ) > 0 ) // check time > tqt_x_user_time
-        SET_QT_X_USER_TIME(time);
+    if( get_tqt_x_user_time() == 0
+        || NET::timestampCompare( time, get_tqt_x_user_time() ) > 0 ) // check time > tqt_x_user_time
+        set_tqt_x_user_time(time);
 #endif
 }
 
 unsigned long TDEApplication::userTimestamp() const
 {
 #if defined Q_WS_X11
-    return GET_QT_X_USER_TIME();
+    return get_tqt_x_user_time();
 #else
     return 0;
 #endif
@@ -2300,7 +2300,7 @@ void TDEApplication::updateRemoteUserTimestamp( const TQCString& dcopId, unsigne
 {
 #if defined Q_WS_X11
     if( time == 0 )
-        time = GET_QT_X_USER_TIME();
+        time = get_tqt_x_user_time();
     DCOPRef( dcopId, "MainApplication-Interface" ).call( "updateUserTimestamp", time );
 #endif
 }
