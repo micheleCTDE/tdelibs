@@ -170,7 +170,7 @@ void TDEToolBarSeparator::drawContents( TQPainter* p )
         if ( orientation() == TQt::Horizontal )
             flags = flags | TQStyle::Style_Horizontal;
 
-        style().tqdrawPrimitive(TQStyle::PE_DockWindowSeparator, p,
+        style().drawPrimitive(TQStyle::PE_DockWindowSeparator, p,
                               contentsRect(), colorGroup(), flags);
     } else {
         TQFrame::drawContents(p);

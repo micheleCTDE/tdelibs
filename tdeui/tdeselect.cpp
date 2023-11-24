@@ -122,7 +122,7 @@ void KXYSelector::paintEvent( TQPaintEvent *ev )
 	TQPainter painter;
 	painter.begin( this );
 
-	style().tqdrawPrimitive(TQStyle::PE_Panel, &painter, 
+	style().drawPrimitive(TQStyle::PE_Panel, &painter, 
 			      borderRect, colorGroup(), 
 			      TQStyle::Style_Sunken);
 
@@ -281,7 +281,7 @@ void TDESelector::paintEvent( TQPaintEvent * )
 			r.addCoords(0, iw - w, -iw, w - iw);
 		else
 			r.addCoords(iw - w, 0, w - iw, -iw);
-		style().tqdrawPrimitive(TQStyle::PE_Panel, &painter, 
+		style().drawPrimitive(TQStyle::PE_Panel, &painter, 
 			r, colorGroup(), 
 			TQStyle::Style_Sunken);
 	}

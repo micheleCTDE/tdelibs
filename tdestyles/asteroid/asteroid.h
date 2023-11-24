@@ -58,7 +58,7 @@ public:
 	                   SFlags = Style_Default,
 	                   const TQStyleOption & = TQStyleOption::Default) const;
 
-	void drawControl(TQ_ControlElement,
+	void drawControl(ControlElement,
 	                 TQPainter *,
 	                 const TQStyleControlElementData &ceData,
 	                 ControlElementFlags elementFlags,
@@ -68,7 +68,7 @@ public:
 	                 const TQStyleOption & = TQStyleOption::Default,
 	                 const TQWidget * = 0) const;
 
-	void drawControlMask(TQ_ControlElement,
+	void drawControlMask(ControlElement,
 	                     TQPainter *,
 	                     const TQStyleControlElementData &ceData,
 	                     ControlElementFlags elementFlags,
@@ -76,7 +76,7 @@ public:
 	                     const TQStyleOption &,
 	                     const TQWidget * = 0) const;
 
-	void drawComplexControl(TQ_ComplexControl,
+	void drawComplexControl(ComplexControl,
 	                        TQPainter *,
 	                        const TQStyleControlElementData &ceData,
 	                        ControlElementFlags elementFlags,
@@ -88,7 +88,7 @@ public:
 	                        const TQStyleOption & = TQStyleOption::Default,
 	                        const TQWidget * = 0) const;
 
-	void drawComplexControlMask(TQ_ComplexControl,
+	void drawComplexControlMask(ComplexControl,
 	                            TQPainter *,
 	                            const TQStyleControlElementData &ceData,
 	                            const ControlElementFlags elementFlags,
@@ -102,7 +102,7 @@ public:
 
 	TQRect subRect(SubRect, const TQStyleControlElementData &ceData, const ControlElementFlags elementFlags, const TQWidget *) const;
 
-	TQRect querySubControlMetrics(TQ_ComplexControl,
+	TQRect querySubControlMetrics(ComplexControl,
 	                             const TQStyleControlElementData &ceData,
 	                             ControlElementFlags elementFlags,
 	                             SubControl,

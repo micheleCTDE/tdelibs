@@ -248,12 +248,12 @@ class TDEFX_EXPORT TDEStyle: public TQCommonStyle
 					const TQStyleOption& = TQStyleOption::Default ) const;
 
 		/**
-		 * This function is identical to Qt's TQStyle::tqdrawPrimitive(), except that 
+		 * This function is identical to Qt's TQStyle::drawPrimitive(), except that 
 		 * it adds one further parameter, 'widget', that can be used to determine 
 		 * the widget state of the TDEStylePrimitive in question.
 		 *
 		 * @see TDEStyle::TDEStylePrimitive
-		 * @see TQStyle::tqdrawPrimitive
+		 * @see TQStyle::drawPrimitive
 		 * @see TQStyle::drawComplexControl
 		 */
 		virtual void drawTDEStylePrimitive( TDEStylePrimitive kpe,
@@ -296,7 +296,7 @@ class TDEFX_EXPORT TDEStyle: public TQCommonStyle
 					SFlags flags = Style_Default,
 					const TQStyleOption& = TQStyleOption::Default ) const;
 
-		void drawControl( TQ_ControlElement element,
+		void drawControl( ControlElement element,
 					TQPainter* p,
 					const TQStyleControlElementData &ceData,
 					ControlElementFlags elementFlags,
@@ -306,7 +306,7 @@ class TDEFX_EXPORT TDEStyle: public TQCommonStyle
 					const TQStyleOption& = TQStyleOption::Default,
 					const TQWidget* widget = 0 ) const;
 
-		void drawComplexControl( TQ_ComplexControl control,
+		void drawComplexControl( ComplexControl control,
 					TQPainter *p,
 					const TQStyleControlElementData &ceData,
 					ControlElementFlags elementFlags,
@@ -318,14 +318,14 @@ class TDEFX_EXPORT TDEStyle: public TQCommonStyle
 					const TQStyleOption& = TQStyleOption::Default,
 					const TQWidget* widget = 0 ) const;
 
-		SubControl querySubControl( TQ_ComplexControl control,
+		SubControl querySubControl( ComplexControl control,
 					const TQStyleControlElementData &ceData,
 					ControlElementFlags elementFlags,
 					const TQPoint &pos,
 					const TQStyleOption& = TQStyleOption::Default,
 					const TQWidget* widget = 0 ) const;
 
-		TQRect querySubControlMetrics( TQ_ComplexControl control,
+		TQRect querySubControlMetrics( ComplexControl control,
 					const TQStyleControlElementData &ceData,
 					ControlElementFlags elementFlags,
 					SubControl sc,

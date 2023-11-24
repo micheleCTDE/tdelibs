@@ -517,12 +517,12 @@ protected:
                                  SFlags flags = Style_Default,
                                  const TQStyleOption& option = TQStyleOption::Default ) const
     {
-        TDEStyle::tqdrawPrimitive ( pe, p, ceData, elementFlags, r, cg,
+        TDEStyle::drawPrimitive ( pe, p, ceData, elementFlags, r, cg,
                                 flags, option );
     }
 
 
-    virtual void drawControl( TQ_ControlElement element,
+    virtual void drawControl( ControlElement element,
                               TQPainter *p,
                               const TQStyleControlElementData &ceData,
                               ControlElementFlags elementFlags,
@@ -536,7 +536,7 @@ protected:
                              r, cg, how, opt, widget );
     }
 
-    virtual void drawControlMask( TQ_ControlElement element,
+    virtual void drawControlMask( ControlElement element,
                                   TQPainter *p,
                                   const TQStyleControlElementData &ceData,
                                   ControlElementFlags elementFlags,
@@ -548,7 +548,7 @@ protected:
     }
 
 
-    virtual void drawComplexControl( TQ_ComplexControl control,
+    virtual void drawComplexControl( ComplexControl control,
                                      TQPainter *p,
                                      const TQStyleControlElementData &ceData,
                                      ControlElementFlags elementFlags,

@@ -90,7 +90,7 @@ class HighColorStyle : public TDEStyle
 					SFlags flags = Style_Default,
 					const TQStyleOption& = TQStyleOption::Default ) const;
 
-		void drawControl( TQ_ControlElement element,
+		void drawControl( ControlElement element,
 					TQPainter *p,
 					const TQStyleControlElementData &ceData,
 					ControlElementFlags elementFlags,
@@ -100,7 +100,7 @@ class HighColorStyle : public TDEStyle
 					const TQStyleOption& = TQStyleOption::Default,
 					const TQWidget *widget = 0 ) const;
 
-		void drawControlMask( TQ_ControlElement element,
+		void drawControlMask( ControlElement element,
 					TQPainter *p,
 					const TQStyleControlElementData &ceData,
 					ControlElementFlags elementFlags,
@@ -108,7 +108,7 @@ class HighColorStyle : public TDEStyle
 					const TQStyleOption& = TQStyleOption::Default,
 					const TQWidget *widget = 0 ) const;
 		
-		void drawComplexControl( TQ_ComplexControl control,
+		void drawComplexControl( ComplexControl control,
 					TQPainter *p,
 					const TQStyleControlElementData &ceData,
 					ControlElementFlags elementFlags,
@@ -120,7 +120,7 @@ class HighColorStyle : public TDEStyle
 					const TQStyleOption& = TQStyleOption::Default,
 					const TQWidget *widget = 0 ) const;
 
-		void drawComplexControlMask( TQ_ComplexControl control,
+		void drawComplexControlMask( ComplexControl control,
 					TQPainter *p,
 					const TQStyleControlElementData &ceData,
 					const ControlElementFlags elementFlags,

@@ -251,7 +251,7 @@ void TDEToolBarButton::modeChange()
     break;
   }
 
-  mysize = style().tqsizeFromContents(TQStyle::CT_ToolButton, this, mysize).
+  mysize = style().sizeFromContents(TQStyle::CT_ToolButton, this, mysize).
                expandedTo(TQApplication::globalStrut());
 
   // make sure that this isn't taller then it is wide
@@ -628,7 +628,7 @@ void TDEToolBarButton::drawButton( TQPainter *_painter )
     if (isDown())	arrowFlags |= TQStyle::Style_Down;
     if (isEnabled()) 	arrowFlags |= TQStyle::Style_Enabled;
 
-      style().tqdrawPrimitive(TQStyle::PE_ArrowDown, _painter,
+      style().drawPrimitive(TQStyle::PE_ArrowDown, _painter,
           TQRect(width()-7, height()-7, 7, 7), colorGroup(),
 	  arrowFlags, TQStyleOption() );
   }
