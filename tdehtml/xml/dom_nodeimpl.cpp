@@ -1659,7 +1659,7 @@ NodeImpl *NodeListImpl::item( unsigned long index ) const
     bool      usedCache = false;
     if (m_cache->current.node) {
         //Compute distance from the requested index to the cache node
-        long cacheDist = QABS(long(index) - long(m_cache->position));
+        long cacheDist = TQABS(long(index) - long(m_cache->position));
 
         if (cacheDist < (long)index) { //Closer to the cached position
             usedCache = true;

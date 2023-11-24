@@ -104,7 +104,7 @@ public:
                                   const TQWidget *widget = 0 ) const;
 
 
-    virtual void drawComplexControl( TQ_ComplexControl control,
+    virtual void drawComplexControl( ComplexControl control,
                                      TQPainter *p,
                                      const TQStyleControlElementData &ceData,
                                      ControlElementFlags elementFlags,

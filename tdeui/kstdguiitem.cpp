@@ -199,7 +199,7 @@ KGuiItem KStdGuiItem::forward( BidiMode useBidi )
 
 TQPair<KGuiItem, KGuiItem> KStdGuiItem::backAndForward()
 {
-    return tqMakePair( back( UseRTL ), forward( UseRTL ) );
+    return qMakePair( back( UseRTL ), forward( UseRTL ) );
 }
 
 KGuiItem KStdGuiItem::print()

@@ -420,7 +420,7 @@ void KateViewInternal::scrollPos(KateTextCursor& c, bool force, bool calledExter
 
     Q_ASSERT(lines >= 0);
 
-    if (!calledExternally && QABS(viewLinesScrolled) < lines)
+    if (!calledExternally && TQABS(viewLinesScrolled) < lines)
     {
       updateView(false, viewLinesScrolled);
 
@@ -456,7 +456,7 @@ void KateViewInternal::scrollColumns ( int x )
   int dx = m_startX - x;
   m_startX = x;
 
-  if (QABS(dx) < width())
+  if (TQABS(dx) < width())
     scroll(dx, 0);
   else
     update();
