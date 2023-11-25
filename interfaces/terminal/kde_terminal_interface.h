@@ -59,7 +59,7 @@ class TQStrList;
  *  setCentralWidget( p->widget() );
  *
  *  // cast the part to the TerminalInterface..
- *  TerminalInterface* t = ::tqqt_cast<TerminalInterface*>( p );
+ *  TerminalInterface* t = ::tqt_cast<TerminalInterface*>( p );
  *  if( ! t )
  *  {
  *    // This probably happens because the konsole that is installed

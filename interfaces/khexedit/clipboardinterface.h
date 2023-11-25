@@ -78,7 +78,7 @@ ClipboardInterface *clipboardInterface( T *t )
   if( !t )
     return 0;
 
-  return ::tqqt_cast<KHE::ClipboardInterface*>( t );
+  return ::tqt_cast<KHE::ClipboardInterface*>( t );
 }
 
 }

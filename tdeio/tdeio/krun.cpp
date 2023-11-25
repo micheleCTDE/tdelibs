@@ -1348,7 +1348,7 @@ void KRun::foundMimeType( const TQString& type )
     return;
   }
 */
-  TDEIO::TransferJob *job = ::tqqt_cast<TDEIO::TransferJob *>( m_job );
+  TDEIO::TransferJob *job = ::tqt_cast<TDEIO::TransferJob *>( m_job );
   if ( job )
   {
      job->putOnHold();

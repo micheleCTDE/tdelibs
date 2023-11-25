@@ -414,7 +414,7 @@ DocumentImpl* HTMLFrameElementImpl::contentDocument() const
 
     RenderPart* render = static_cast<RenderPart*>( m_render );
 
-    if(render->widget() && ::tqqt_cast<TDEHTMLView*>( render->widget()) )
+    if(render->widget() && ::tqt_cast<TDEHTMLView*>( render->widget()) )
         return static_cast<TDEHTMLView*>( render->widget() )->part()->xmlDocImpl();
 
     return 0;
@@ -426,7 +426,7 @@ TDEHTMLPart*   HTMLFrameElementImpl::contentPart() const
 
     RenderPart* render = static_cast<RenderPart*>( m_render );
 
-    if(render->widget() && ::tqqt_cast<TDEHTMLView*>( render->widget()) )
+    if(render->widget() && ::tqt_cast<TDEHTMLView*>( render->widget()) )
         return static_cast<TDEHTMLView*>( render->widget() )->part();
 
     return 0;

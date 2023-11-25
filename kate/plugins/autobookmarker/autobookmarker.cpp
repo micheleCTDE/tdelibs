@@ -113,7 +113,7 @@ void AutoBookmarker::slotCompleted()
 {
   // get the document info
   KTextEditor::DocumentInfoInterface *di =
-      ::tqqt_cast<KTextEditor::DocumentInfoInterface*>(document());
+      ::tqt_cast<KTextEditor::DocumentInfoInterface*>(document());
   TQString mt;
   if ( di ) // we can still try match the URL otherwise
     mt = di->mimeType();

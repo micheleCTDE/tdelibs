@@ -267,7 +267,7 @@ void TDEStyle::polish( const TQStyleControlElementData &ceData, ControlElementFl
 		TQWidget* widget = reinterpret_cast<TQWidget*>(ptr);
 		if ( d->useFilledFrameWorkaround )
 		{
-			if ( TQFrame *frame = ::tqqt_cast< TQFrame* >( widget ) ) {
+			if ( TQFrame *frame = ::tqt_cast< TQFrame* >( widget ) ) {
 				TQFrame::Shape shape = frame->frameShape();
 				if (shape == TQFrame::ToolBarPanel || shape == TQFrame::MenuBarPanel)
 					widget->installEventFilter(this);
@@ -291,7 +291,7 @@ void TDEStyle::unPolish( const TQStyleControlElementData &ceData, ControlElement
 		TQWidget* widget = reinterpret_cast<TQWidget*>(ptr);
 		if ( d->useFilledFrameWorkaround )
 		{
-			if ( TQFrame *frame = ::tqqt_cast< TQFrame* >( widget ) ) {
+			if ( TQFrame *frame = ::tqt_cast< TQFrame* >( widget ) ) {
 				TQFrame::Shape shape = frame->frameShape();
 				if (shape == TQFrame::ToolBarPanel || shape == TQFrame::MenuBarPanel)
 					widget->removeEventFilter(this);
@@ -1927,14 +1927,14 @@ bool TDEStyle::objectEventHandler( const TQStyleControlElementData &ceData, Cont
 			// -- Karol.
 			TQFrame *frame = 0;
 			if ( event->type() == TQEvent::Paint
-					&& (frame = ::tqqt_cast<TQFrame*>(object)) )
+					&& (frame = ::tqt_cast<TQFrame*>(object)) )
 			{
 				if (frame->frameShape() != TQFrame::ToolBarPanel && frame->frameShape() != TQFrame::MenuBarPanel)
 					return false;
 
 				bool horizontal = true;
 				TQPaintEvent* pe = (TQPaintEvent*)event;
-				TQToolBar *toolbar = ::tqqt_cast< TQToolBar *>( frame );
+				TQToolBar *toolbar = ::tqt_cast< TQToolBar *>( frame );
 				TQRect r = pe->rect();
 
 				if (toolbar && toolbar->orientation() == TQt::Vertical)
@@ -2317,8 +2317,8 @@ void TransparencyHandler::blendToPixmap(const TQColorGroup &cg, const TQWidget* 
 		return;
 
 	// Allow styles to define the blend pixmap - allows for some interesting effects.
-	if (::tqqt_cast<TQPopupMenu*>(p))
-		tdestyle->renderMenuBlendPixmap( blendPix, cg, ::tqqt_cast<TQPopupMenu*>(p) );
+	if (::tqt_cast<TQPopupMenu*>(p))
+		tdestyle->renderMenuBlendPixmap( blendPix, cg, ::tqt_cast<TQPopupMenu*>(p) );
 	else
 		blendPix.fill(cg.button());	// Just tint as the default behavior
 
@@ -2339,9 +2339,9 @@ void TransparencyHandler::XRenderBlendToPixmap(const TQWidget* p)
 	renderPix.resize( pix.width(), pix.height() );
 
 	// Allow styles to define the blend pixmap - allows for some interesting effects.
-	if (::tqqt_cast<TQPopupMenu*>(p))
+	if (::tqt_cast<TQPopupMenu*>(p))
 	   tdestyle->renderMenuBlendPixmap( renderPix, p->colorGroup(),
-			   ::tqqt_cast<TQPopupMenu*>(p) );
+			   ::tqt_cast<TQPopupMenu*>(p) );
 	else
 		renderPix.fill(p->colorGroup().button());	// Just tint as the default behavior
 

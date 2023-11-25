@@ -368,7 +368,7 @@ void KCMultiDialog::slotAboutToShow(TQWidget *page)
     if( ! obj )
         return;
 
-    TDECModuleProxy * module = ::tqqt_cast<TDECModuleProxy*>(obj);
+    TDECModuleProxy * module = ::tqt_cast<TDECModuleProxy*>(obj);
     if( ! module )
         return;
     d->currentModule = module;

@@ -343,9 +343,9 @@ void TDEHTMLPartBrowserExtension::updateEditActions()
     bool hasSelection = false;
 
     if( m_editableFormWidget) {
-        if ( ::tqqt_cast<TQLineEdit*>(m_editableFormWidget))
+        if ( ::tqt_cast<TQLineEdit*>(m_editableFormWidget))
             hasSelection = static_cast<TQLineEdit *>( &(*m_editableFormWidget) )->hasSelectedText();
-        else if(::tqqt_cast<TQTextEdit*>(m_editableFormWidget))
+        else if(::tqt_cast<TQTextEdit*>(m_editableFormWidget))
             hasSelection = static_cast<TQTextEdit *>( &(*m_editableFormWidget) )->hasSelectedText();
     }
 
