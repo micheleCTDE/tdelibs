@@ -567,7 +567,7 @@ bool TDEApplication::notify(TQObject *receiver, TQEvent *event)
     if ((t == TQEvent::AccelOverride) || (t == TQEvent::KeyPress))
     {
        static const TDEShortcut& _selectAll = TDEStdAccel::selectAll();
-       TQLineEdit *edit = ::tqqt_cast<TQLineEdit *>(receiver);
+       TQLineEdit *edit = ::tqt_cast<TQLineEdit *>(receiver);
        if (edit)
        {
           // We have a keypress for a lineedit...
@@ -605,7 +605,7 @@ bool TDEApplication::notify(TQObject *receiver, TQEvent *event)
 
           }
        }
-       TQTextEdit *medit = ::tqqt_cast<TQTextEdit *>(receiver);
+       TQTextEdit *medit = ::tqt_cast<TQTextEdit *>(receiver);
        if (medit)
        {
           // We have a keypress for a multilineedit...

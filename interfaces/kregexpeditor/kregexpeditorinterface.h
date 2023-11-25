@@ -25,7 +25,7 @@
  * TQDialog *editorDialog = KParts::ComponentFactory::createInstanceFromQuery<TQDialog>( "KRegExpEditor/KRegExpEditor" );
  * if ( editorDialog ) {
  *   // tdeutils was installed, so the dialog was found fetch the editor interface
- *   KRegExpEditorInterface *editor = ::tqqt_cast<KRegExpEditorInterface *>( editorDialog );
+ *   KRegExpEditorInterface *editor = ::tqt_cast<KRegExpEditorInterface *>( editorDialog );
  *   Q_ASSERT( editor ); // This should not fail!
  *   
  *   // now use the editor.
@@ -53,7 +53,7 @@
  *     "KRegExpEditor/KRegExpEditor", TQString::null, parent );
  * if ( editorWidget ) {
  *   // tdeutils was installed, so the widget was found fetch the editor interface
- *   KRegExpEditorInterface *editor = ::tqqt_cast<KRegExpEditorInterface *>( editorWidget );
+ *   KRegExpEditorInterface *editor = ::tqt_cast<KRegExpEditorInterface *>( editorWidget );
  *   Q_ASSERT( editor ); // This should not fail!
  *   
  *   // now use the editor.

@@ -696,7 +696,7 @@ void KPluginSelector::defaults()
     // tabwidget - defaults() will be called for all of them)
 
     TQWidget * pluginconfig = d->widgetstack->visibleWidget();
-    TDECModuleProxy * kcm = ::tqqt_cast<TDECModuleProxy*>(pluginconfig);
+    TDECModuleProxy * kcm = ::tqt_cast<TDECModuleProxy*>(pluginconfig);
     if( kcm )
     {
         kdDebug( 702 ) << "call TDECModule::defaults() for the plugins KCM"

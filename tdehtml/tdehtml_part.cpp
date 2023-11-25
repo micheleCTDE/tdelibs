@@ -177,7 +177,7 @@ void tdehtml::ChildFrame::liveConnectEvent(const unsigned long, const TQString &
     script += ")";
     kdDebug(6050) << "tdehtml::ChildFrame::liveConnectEvent " << script << endl;
 
-    TDEHTMLPart * part = ::tqqt_cast<TDEHTMLPart *>(m_part->parent());
+    TDEHTMLPart * part = ::tqt_cast<TDEHTMLPart *>(m_part->parent());
     if (!part)
         return;
     if (!m_jscript)
@@ -1844,7 +1844,7 @@ void TDEHTMLPart::slotFinished( TDEIO::Job * job )
 
     return;
   }
-  TDEIO::TransferJob *tjob = ::tqqt_cast<TDEIO::TransferJob*>(job);
+  TDEIO::TransferJob *tjob = ::tqt_cast<TDEIO::TransferJob*>(job);
   if (tjob && tjob->isErrorPage()) {
     tdehtml::RenderPart *renderPart = d->m_frame ? static_cast<tdehtml::RenderPart *>(d->m_frame->m_frame) : 0;
     if (renderPart) {
@@ -4489,7 +4489,7 @@ bool TDEHTMLPart::processObjectRequest( tdehtml::ChildFrame *child, const KURL &
     //CRITICAL STUFF
     if ( child->m_part )
     {
-      if (!::tqqt_cast<TDEHTMLPart*>(child->m_part) && child->m_jscript)
+      if (!::tqt_cast<TDEHTMLPart*>(child->m_part) && child->m_jscript)
           child->m_jscript->clear();
       partManager()->removePart( (KParts::ReadOnlyPart *)child->m_part );
       delete (KParts::ReadOnlyPart *)child->m_part;
@@ -4510,7 +4510,7 @@ bool TDEHTMLPart::processObjectRequest( tdehtml::ChildFrame *child, const KURL &
 
     child->m_part = part;
 
-    if (::tqqt_cast<TDEHTMLPart*>(part)) {
+    if (::tqt_cast<TDEHTMLPart*>(part)) {
       static_cast<TDEHTMLPart*>(part)->d->m_frame = child;
     } else if (child->m_frame) {
       child->m_liveconnect = KParts::LiveConnectExtension::childObject(part);
@@ -5302,7 +5302,7 @@ bool TDEHTMLPart::frameExists( const TQString &frameName )
 
 KJSProxy *TDEHTMLPart::framejScript(KParts::ReadOnlyPart *framePart)
 {
-  TDEHTMLPart* const kp = ::tqqt_cast<TDEHTMLPart*>(framePart);
+  TDEHTMLPart* const kp = ::tqt_cast<TDEHTMLPart*>(framePart);
   if (kp)
     return kp->jScript();
 
@@ -5320,7 +5320,7 @@ KJSProxy *TDEHTMLPart::framejScript(KParts::ReadOnlyPart *framePart)
 
 TDEHTMLPart *TDEHTMLPart::parentPart()
 {
-  return ::tqqt_cast<TDEHTMLPart *>( parent() );
+  return ::tqt_cast<TDEHTMLPart *>( parent() );
 }
 
 tdehtml::ChildFrame *TDEHTMLPart::recursiveFrameRequest( TDEHTMLPart *callingHtmlPart, const KURL &url,

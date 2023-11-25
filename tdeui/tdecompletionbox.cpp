@@ -234,7 +234,7 @@ bool TDECompletionBox::eventFilter( TQObject *o, TQEvent *e )
         if ( !rect().contains( ev->pos() )) // this widget
             hide();
 
-        if ( !d->emitSelected && currentItem() && !::tqqt_cast<TQScrollBar*>(o) )
+        if ( !d->emitSelected && currentItem() && !::tqt_cast<TQScrollBar*>(o) )
         {
           emit highlighted( currentText() );
           hide();

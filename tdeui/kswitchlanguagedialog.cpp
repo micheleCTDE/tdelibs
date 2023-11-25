@@ -150,7 +150,7 @@ void KSwitchLanguageDialog::removeButtonClicked()
         return;
     }
     
-    KPushButton *removeButton = const_cast<KPushButton*>(::tqqt_cast<const KPushButton*>(signalSender));
+    KPushButton *removeButton = const_cast<KPushButton*>(::tqt_cast<const KPushButton*>(signalSender));
     
     if (removeButton == NULL)
     {

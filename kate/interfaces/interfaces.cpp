@@ -100,7 +100,7 @@ Document *document (KTextEditor::Document *doc)
   if (!doc)
     return 0;
 
-  return ::tqqt_cast<Kate::Document*>(doc);
+  return ::tqt_cast<Kate::Document*>(doc);
 }
 
 DocumentExt *documentExt (KTextEditor::Document *doc)
@@ -121,7 +121,7 @@ View *view (KTextEditor::View *view)
   if (!view)
     return 0;
 
-  return ::tqqt_cast<Kate::View*>(view);
+  return ::tqt_cast<Kate::View*>(view);
 }
 
 }

@@ -713,7 +713,7 @@ void DownloadDialog::slotInstalled(TDEIO::Job *job)
   bool ret = job && (job->error() == 0);
   if(ret)
   {
-    TDEIO::FileCopyJob *cjob = ::tqqt_cast<TDEIO::FileCopyJob*>(job);
+    TDEIO::FileCopyJob *cjob = ::tqt_cast<TDEIO::FileCopyJob*>(job);
     if(cjob)
     {
       ret = m_s->install(cjob->destURL().path());

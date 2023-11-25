@@ -71,7 +71,7 @@ ZoomInterface *zoomInterface( T *t )
   if( !t )
     return 0;
 
-  return ::tqqt_cast<KHE::ZoomInterface*>( t );
+  return ::tqt_cast<KHE::ZoomInterface*>( t );
 }
 
 }

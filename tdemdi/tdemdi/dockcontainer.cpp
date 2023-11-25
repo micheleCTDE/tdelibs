@@ -119,7 +119,7 @@ DockContainer::~DockContainer()
     it = m_map.begin();
     KDockWidget *w=it.key();
       if (m_overlapButtons.contains(w)) {
-        (::tqqt_cast<KDockWidgetHeader*>(w->getHeader()))->removeButton(m_overlapButtons[w]);
+        (::tqt_cast<KDockWidgetHeader*>(w->getHeader()))->removeButton(m_overlapButtons[w]);
         m_overlapButtons.remove(w);
       }
     m_map.remove(w);
@@ -148,7 +148,7 @@ void DockContainer::init()
   // try to restore splitter size
   if ( parentDockWidget() && parentDockWidget()->parent() )
   {
-    KDockSplitter *sp= ::tqqt_cast<KDockSplitter*>(parentDockWidget()->
+    KDockSplitter *sp= ::tqt_cast<KDockSplitter*>(parentDockWidget()->
                 parent());
     if ( sp )
       sp->setSeparatorPosX( m_separatorPos );
@@ -184,11 +184,11 @@ void DockContainer::insertWidget (KDockWidget *dwdg, TQPixmap pixmap, const TQSt
     if (((KDockWidget*)parentWidget())->mayBeShow())
       ((KDockWidget*)parentWidget())->dockBack();
 
-    if (::tqqt_cast<KDockWidgetHeader*>(w->getHeader()))
+    if (::tqt_cast<KDockWidgetHeader*>(w->getHeader()))
     {
       kdDebug(760)<<"*** KDockWidgetHeader has been found"<<endl;
 
-      KDockWidgetHeader *hdr=::tqqt_cast<KDockWidgetHeader*>(w->getHeader());
+      KDockWidgetHeader *hdr=::tqt_cast<KDockWidgetHeader*>(w->getHeader());
 
       KDockButton_Private *btn = new KDockButton_Private( hdr, "OverlapButton" );
 
@@ -255,7 +255,7 @@ bool DockContainer::eventFilter( TQObject *obj, TQEvent *event )
 				kdDebug()<<"NO HEADER"<<endl;
 				break;
 			}
-		      KDockWidgetHeader *hdr=::tqqt_cast<KDockWidgetHeader*>(w->getHeader());
+		      KDockWidgetHeader *hdr=::tqt_cast<KDockWidgetHeader*>(w->getHeader());
 			if (!hdr) {
 				kdDebug()<<"Wrong header type in DockContainer::eventFilter"<<endl;
 				break;
@@ -355,7 +355,7 @@ void DockContainer::removeWidget(KDockWidget* dwdg)
   m_map.remove(w);
   m_revMap.remove(id);
   if (m_overlapButtons.contains(w)) {
-    (::tqqt_cast<KDockWidgetHeader*>(w->getHeader()))->removeButton(m_overlapButtons[w]);
+    (::tqt_cast<KDockWidgetHeader*>(w->getHeader()))->removeButton(m_overlapButtons[w]);
     m_overlapButtons.remove(w);
   }
   KDockContainer::removeWidget(w);
@@ -403,7 +403,7 @@ void DockContainer::tabClicked(int t)
     }
     m_ws->raiseWidget(t);
     if (m_ws->widget(t)) {
-      KDockWidget *tmpDw=::tqqt_cast<KDockWidget*>(m_ws->widget(t));
+      KDockWidget *tmpDw=::tqt_cast<KDockWidget*>(m_ws->widget(t));
       if (tmpDw) {
         if (tmpDw->getWidget()) tmpDw->getWidget()->setFocus();
       } else kdDebug(760)<<"Something really weird is going on"<<endl;
@@ -420,7 +420,7 @@ void DockContainer::tabClicked(int t)
        // try save splitter position
       if ( parentDockWidget() && parentDockWidget()->parent() )
       {
-        KDockSplitter *sp= ::tqqt_cast<KDockSplitter*>(parentDockWidget()->
+        KDockSplitter *sp= ::tqt_cast<KDockSplitter*>(parentDockWidget()->
                     parent());
         if ( sp )
           m_separatorPos = sp->separatorPos();
@@ -473,7 +473,7 @@ void DockContainer::save(TDEConfig* cfg,const TQString& group_or_prefix)
   // try to save the splitter position
   if ( parentDockWidget() && parentDockWidget()->parent() )
   {
-    KDockSplitter *sp= ::tqqt_cast<KDockSplitter*>(parentDockWidget()->
+    KDockSplitter *sp= ::tqt_cast<KDockSplitter*>(parentDockWidget()->
                 parent());
     if ( sp )
       cfg->writeEntry( "separatorPosition", m_separatorPos );

@@ -83,7 +83,7 @@ void ToggleToolViewAction::anDWChanged()
 	else if ( ( !isChecked() ) && m_dw->mayBeHide() )
 		setChecked( true );
 	else if ( isChecked() && ( m_dw->parentDockTabGroup() &&
-	                           ( ( ::tqqt_cast<KDockWidget*>( m_dw->parentDockTabGroup() ->
+	                           ( ( ::tqt_cast<KDockWidget*>( m_dw->parentDockTabGroup() ->
 	                                                          parent() ) ) ->mayBeShow() ) ) )
 		setChecked( false );
 }

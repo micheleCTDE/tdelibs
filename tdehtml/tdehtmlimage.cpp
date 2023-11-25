@@ -62,7 +62,7 @@ TDEHTMLImage::TDEHTMLImage( TQWidget *parentWidget, const char *widgetName,
                         TQObject *parent, const char *name, TDEHTMLPart::GUIProfile prof )
     : KParts::ReadOnlyPart( parent, name ), m_image( 0 )
 {
-    TDEHTMLPart* parentPart = ::tqqt_cast<TDEHTMLPart *>( parent );
+    TDEHTMLPart* parentPart = ::tqt_cast<TDEHTMLPart *>( parent );
     setInstance( TDEHTMLImageFactory::instance(), prof == TDEHTMLPart::BrowserViewGUI && !parentPart );
 
     TQVBox *box = new TQVBox( parentWidget, widgetName );
@@ -103,7 +103,7 @@ TDEHTMLImage::TDEHTMLImage( TQWidget *parentWidget, const char *widgetName,
     // forward important signals from the tdehtml part
 
     // forward opening requests to parent frame (if existing)
-    TDEHTMLPart *p = ::tqqt_cast<TDEHTMLPart *>(parent);
+    TDEHTMLPart *p = ::tqt_cast<TDEHTMLPart *>(parent);
     KParts::BrowserExtension *be = p ? p->browserExtension() : m_ext;
     connect(m_tdehtml->browserExtension(), TQT_SIGNAL(openURLRequestDelayed(const KURL &, const KParts::URLArgs &)),
     		be, TQT_SIGNAL(openURLRequestDelayed(const KURL &, const KParts::URLArgs &)));
@@ -304,7 +304,7 @@ bool TDEHTMLImage::eventFilter(TQObject *, TQEvent *e) {
       case TQEvent::Drop: {
         // find out if this part is embedded in a frame, and send the
 	// event to its outside widget
-	TDEHTMLPart *p = ::tqqt_cast<TDEHTMLPart *>(parent());
+	TDEHTMLPart *p = ::tqt_cast<TDEHTMLPart *>(parent());
 	if (p)
 	    return TQApplication::sendEvent(p->widget(), e);
         // otherwise simply forward all dnd events to the part widget,

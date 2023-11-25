@@ -422,7 +422,7 @@ DocumentImpl* HTMLObjectElementImpl::contentDocument() const
     if ( !m_render ) return 0;
     if ( !m_render->isWidget() ) return 0;
     TQWidget* widget = static_cast<RenderWidget*>( m_render )->widget();
-    if( widget && ::tqqt_cast<TDEHTMLView*>( widget ) )
+    if( widget && ::tqt_cast<TDEHTMLView*>( widget ) )
         return static_cast<TDEHTMLView*>( widget )->part()->xmlDocImpl();
     return 0;
 }
