@@ -1114,9 +1114,9 @@ static inline void forwardPeripheralEvent(tdehtml::RenderWidget* r, TQMouseEvent
     TQWidget* w = r->widget();
     TQScrollView* sc = ::tqt_cast<TQScrollView*>(w);
     if (sc && !::tqt_cast<TQListBox*>(w))
-        static_cast<tdehtml::RenderWidget::ScrollViewEventPropagator*>(sc)->sendEvent(TQT_TQEVENT(&fw));
+        static_cast<tdehtml::RenderWidget::ScrollViewEventPropagator*>(sc)->sendEvent(static_cast<TQEvent*>(&fw));
     else if(w)
-        static_cast<tdehtml::RenderWidget::EventPropagator*>(w)->sendEvent(TQT_TQEVENT(&fw));
+        static_cast<tdehtml::RenderWidget::EventPropagator*>(w)->sendEvent(static_cast<TQEvent*>(&fw));
 }
 
 
@@ -1899,7 +1899,7 @@ bool TDEHTMLView::eventFilter(TQObject *o, TQEvent *e)
 	// we need to install an event filter on all children of the viewport to
 	// be able to get correct stacking of children within the document.
 	if(e->type() == TQEvent::ChildInserted) {
-	    TQObject *c = TQT_TQOBJECT(TQT_TQCHILDEVENT(e)->child());
+	    TQObject *c = TQT_TQOBJECT(static_cast<TQChildEvent*>(e)->child());
 	    if (c->isWidgetType()) {
 		TQWidget *w = TQT_TQWIDGET(c);
 		// don't install the event filter on toplevels
@@ -1951,7 +1951,7 @@ bool TDEHTMLView::eventFilter(TQObject *o, TQEvent *e)
 			v = v->parentWidget();
 		    }
 		    viewportToContents( x, y, x, y );
-		    TQPaintEvent *pe = TQT_TQPAINTEVENT(e);
+		    TQPaintEvent *pe = static_cast<TQPaintEvent*>(e);
 		    bool asap = !d->contentsMoving && ::tqt_cast<TQScrollView *>(c);
 
 		    // TQScrollView needs fast repaints
@@ -1970,7 +1970,7 @@ bool TDEHTMLView::eventFilter(TQObject *o, TQEvent *e)
 	    case TQEvent::MouseButtonRelease:
 	    case TQEvent::MouseButtonDblClick: {
 		if ( (w->parentWidget() == view || ::tqt_cast<TQScrollView*>(c)) && !::tqt_cast<TQScrollBar *>(w)) {
-		    TQMouseEvent *me = TQT_TQMOUSEEVENT(e);
+		    TQMouseEvent *me = static_cast<TQMouseEvent*>(e);
 		    TQPoint pt = w->mapTo( view, me->pos());
 		    TQMouseEvent me2(me->type(), pt, me->button(), me->state());
 
@@ -1989,7 +1989,7 @@ bool TDEHTMLView::eventFilter(TQObject *o, TQEvent *e)
 	    case TQEvent::KeyPress:
 	    case TQEvent::KeyRelease:
 		if (w->parentWidget() == view && !::tqt_cast<TQScrollBar *>(w)) {
-		    TQKeyEvent *ke = TQT_TQKEYEVENT(e);
+		    TQKeyEvent *ke = static_cast<TQKeyEvent*>(e);
 		    if (e->type() == TQEvent::KeyPress)
 			keyPressEvent(ke);
 		    else

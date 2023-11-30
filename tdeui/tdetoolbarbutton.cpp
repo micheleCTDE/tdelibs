@@ -419,12 +419,12 @@ bool TDEToolBarButton::eventFilter(TQObject *o, TQEvent *ev)
     {
       if (ev->type() == TQEvent::MouseButtonPress)
       {
-        TQMouseEvent* mev = TQT_TQMOUSEEVENT(ev);
+        TQMouseEvent* mev = static_cast<TQMouseEvent*>(ev);
         d->m_mousePressPos = mev->pos();
       }
       else if (ev->type() == TQEvent::MouseMove)
       {
-        TQMouseEvent* mev = TQT_TQMOUSEEVENT(ev);
+        TQMouseEvent* mev = static_cast<TQMouseEvent*>(ev);
         if ((mev->pos() - d->m_mousePressPos).manhattanLength()
               > TDEGlobalSettings::dndEventDelay())
         {

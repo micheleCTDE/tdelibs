@@ -308,7 +308,7 @@ void KURLLabel::enterEvent (TQEvent* e)
   TQLabel::enterEvent (e);
 
   TQRect r( activeRect() );
-  if (!r.contains( TQT_TQMOUSEEVENT(e)->pos() ))
+  if (!r.contains( static_cast<TQMouseEvent*>(e)->pos() ))
     return;
 
   if (!d->AltPixmap.isNull() && pixmap())
@@ -372,7 +372,7 @@ bool KURLLabel::event (TQEvent *e)
     return result;
   }
   else if (e->type() == TQEvent::KeyPress) {
-    TQKeyEvent* ke = TQT_TQKEYEVENT(e);
+    TQKeyEvent* ke = static_cast<TQKeyEvent*>(e);
     if (ke->key() == TQt::Key_Enter || ke->key() == TQt::Key_Return) {
       setLinkColor (d->HighlightedLinkColor);
       d->Timer->start (300);
@@ -384,12 +384,12 @@ bool KURLLabel::event (TQEvent *e)
   }
   else if (e->type() == TQEvent::MouseButtonPress) {
     TQRect r( activeRect() );
-    d->MousePressed = r.contains(TQT_TQMOUSEEVENT(e)->pos());
+    d->MousePressed = r.contains(static_cast<TQMouseEvent*>(e)->pos());
   }
   else if (e->type() == TQEvent::MouseMove) {
     if (d->Cursor) {
       TQRect r( activeRect() );
-      bool inside = r.contains(TQT_TQMOUSEEVENT(e)->pos());
+      bool inside = r.contains(static_cast<TQMouseEvent*>(e)->pos());
       if (d->WasInsideRect != inside) {
         if (inside)
           TQLabel::setCursor(*d->Cursor);

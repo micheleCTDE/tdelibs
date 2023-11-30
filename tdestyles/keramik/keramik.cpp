@@ -2808,7 +2808,7 @@ bool KeramikStyle::objectEventHandler( const TQStyleControlElementData &ceData, 
 				return false;
 	
 			recursion = true;
-			object->event( TQT_TQPAINTEVENT( event ) );
+			object->event( static_cast<TQPaintEvent*>( event ) );
 			TQWidget* widget = TQT_TQWIDGET( object );
 			TQPainter p( widget );
 			Keramik::RectTilePainter( keramik_frame_shadow, false, false, 2, 2 ).draw( &p, ceData.rect,
@@ -2827,7 +2827,7 @@ bool KeramikStyle::objectEventHandler( const TQStyleControlElementData &ceData, 
 				case TQEvent::Resize:
 				{
 					TQListBox* listbox = static_cast<TQListBox*>(TQT_TQWIDGET(object));
-					TQResizeEvent* resize = TQT_TQRESIZEEVENT(event);
+					TQResizeEvent* resize = static_cast<TQResizeEvent*>(event);
 					if (resize->size().height() < 6)
 						return false;
 			
@@ -2891,7 +2891,7 @@ bool KeramikStyle::objectEventHandler( const TQStyleControlElementData &ceData, 
 					{
 						firstComboPopupRelease = false;
 	
-						TQMouseEvent* mev = TQT_TQMOUSEEVENT(event);
+						TQMouseEvent* mev = static_cast<TQMouseEvent*>(event);
 						TQListBox*    box = static_cast<TQListBox*>(TQT_TQWIDGET(object));
 						
 						TQWidget* parent = box->parentWidget();

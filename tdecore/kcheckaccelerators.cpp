@@ -99,11 +99,11 @@ bool KCheckAccelerators::eventFilter( TQObject * , TQEvent * e)
 
     switch ( e->type() ) { // just simplify debuggin
     case TQEvent::Accel:
-        if ( key && (TQT_TQKEYEVENT(e)->key() == key) ) {
+        if ( key && (static_cast<TQKeyEvent*>(e)->key() == key) ) {
     	    block = true;
 	    checkAccelerators( false );
 	    block = false;
-	    TQT_TQKEYEVENT(e)->accept();
+	    static_cast<TQKeyEvent*>(e)->accept();
 	    return true;
 	}
         break;
