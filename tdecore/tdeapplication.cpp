@@ -557,7 +557,7 @@ bool TDEApplication::notify(TQObject *receiver, TQEvent *event)
        // Indicate that the accelerator has been overridden.
        if (t == TQEvent::AccelOverride)
        {
-          TQT_TQKEYEVENT(event)->accept();
+          static_cast<TQKeyEvent*>(event)->accept();
           return true;
        }
        else
@@ -571,7 +571,7 @@ bool TDEApplication::notify(TQObject *receiver, TQEvent *event)
        if (edit)
        {
           // We have a keypress for a lineedit...
-          TQKeyEvent *kevent = TQT_TQKEYEVENT(event);
+          TQKeyEvent *kevent = static_cast<TQKeyEvent*>(event);
           KKey key(kevent);
           if (_selectAll.contains(key))
           {
@@ -609,7 +609,7 @@ bool TDEApplication::notify(TQObject *receiver, TQEvent *event)
        if (medit)
        {
           // We have a keypress for a multilineedit...
-          TQKeyEvent *kevent = TQT_TQKEYEVENT(event);
+          TQKeyEvent *kevent = static_cast<TQKeyEvent*>(event);
           if (_selectAll.contains(KKey(kevent)))
           {
              if (t == TQEvent::KeyPress)
@@ -628,7 +628,7 @@ bool TDEApplication::notify(TQObject *receiver, TQEvent *event)
     {
         TQWidget* w = TQT_TQWIDGET( receiver );
 #if defined Q_WS_X11
-        if( w->isTopLevel() && !startupId().isEmpty() && !TQT_TQSHOWEVENT(event)->spontaneous()) // TODO better done using window group leader?
+        if( w->isTopLevel() && !startupId().isEmpty() && !static_cast<TQShowEvent*>(event)->spontaneous()) // TODO better done using window group leader?
             TDEStartupInfo::setWindowStartupId( w->winId(), startupId());
 #endif
         if( w->isTopLevel() && !w->testWFlags( WX11BypassWM ) && !w->isPopup() && !event->spontaneous())

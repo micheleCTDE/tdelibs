@@ -890,7 +890,7 @@ bool ComboBoxWidget::event(TQEvent *e)
 	return true;
     if (e->type()==TQEvent::KeyPress)
     {
-	TQKeyEvent *ke = TQT_TQKEYEVENT(e);
+	TQKeyEvent *ke = static_cast<TQKeyEvent*>(e);
 	switch(ke->key())
 	{
 	case Key_Return:
@@ -909,7 +909,7 @@ bool ComboBoxWidget::eventFilter(TQObject *dest, TQEvent *e)
 {
     if (dest==listBox() &&  e->type()==TQEvent::KeyPress)
     {
-	TQKeyEvent *ke = TQT_TQKEYEVENT(e);
+	TQKeyEvent *ke = static_cast<TQKeyEvent*>(e);
 	bool forward = false;
 	switch(ke->key())
 	{

@@ -620,7 +620,7 @@ bool KDictSpellingHighlighter::eventFilter( TQObject *o, TQEvent *e)
     }
 
     if (o == textEdit() && (e->type() == TQEvent::KeyPress)) {
-	TQKeyEvent *k = TQT_TQKEYEVENT(e);
+	TQKeyEvent *k = static_cast<TQKeyEvent*>(e);
 	d->autoReady = true;
 	if (d->rehighlightRequest->isActive()) // try to stay out of the users way
 	    d->rehighlightRequest->changeInterval( 500 );
