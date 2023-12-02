@@ -100,7 +100,7 @@ KSwitchLanguageDialog::KSwitchLanguageDialog(
     topLayout->addLayout(languageHorizontalLayout);
     
     d->languagesLayout = new TQGridLayout(0 , 2);
-    languageHorizontalLayout->addLayout(TQT_TQLAYOUT(d->languagesLayout));
+    languageHorizontalLayout->addLayout(d->languagesLayout);
     languageHorizontalLayout->addStretch();
     
     TQStringList defaultLanguages = d->applicationLanguageList();

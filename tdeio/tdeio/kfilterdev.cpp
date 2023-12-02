@@ -70,9 +70,9 @@ TQIODevice* KFilterDev::createFilterDevice(KFilterBase* base, TQFile* file)
 
    //we don't need a filter
    if (base==0)
-       return TQT_TQIODEVICE(new TQFile(file->name())); // A bit strange IMHO. We ask for a TQFile but we create another one !?! (DF)
+       return new TQFile(file->name()); // A bit strange IMHO. We ask for a TQFile but we create another one !?! (DF)
 
-   base->setDevice(TQT_TQIODEVICE(file));
+   base->setDevice(file);
    return new KFilterDev(base);
 }
 #endif
@@ -86,11 +86,11 @@ TQIODevice * KFilterDev::deviceForFile( const TQString & fileName, const TQStrin
                          : KFilterBase::findFilterByMimeType( mimetype );
     if ( base )
     {
-        base->setDevice(TQT_TQIODEVICE(f), true);
+        base->setDevice(f, true);
         return new KFilterDev(base, true);
     }
     if(!forceFilter)
-        return TQT_TQIODEVICE(f);
+        return f;
     else
     {
         delete f;

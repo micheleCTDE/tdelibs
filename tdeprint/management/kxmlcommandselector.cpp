@@ -99,7 +99,7 @@ KXmlCommandSelector::KXmlCommandSelector(bool canBeNull, TQWidget *parent, const
 
 	TQGridLayout	*l2 = new TQGridLayout(0, 2, (m_usefilter?3:2), 0, 5);
 	int	c(0);
-	l0->addLayout(TQT_TQLAYOUT(l2));
+	l0->addLayout(l2);
 	if (m_usefilter)
 	{
 		l2->addWidget(m_usefilter, 0, c++);

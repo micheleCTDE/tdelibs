@@ -981,7 +981,7 @@ KColorDialog::KColorDialog( TQWidget *parent, const char *name, bool modal )
   l_left->addSpacing(10);
 
   TQGridLayout *l_lbot = new TQGridLayout(3, 6);
-  l_left->addLayout(TQT_TQLAYOUT(l_lbot));
+  l_left->addLayout(l_lbot);
 
   //
   // the palette and value selector go into the H-box

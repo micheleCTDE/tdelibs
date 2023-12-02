@@ -141,7 +141,7 @@ void KDialog::resizeLayout( TQWidget *w, int margin, int spacing )
 {
   if( w->layout() )
   {
-    resizeLayout( TQT_TQLAYOUTITEM(w->layout()), margin, spacing );
+    resizeLayout( w->layout(), margin, spacing );
   }
 
   if( !w->childrenListObject().isEmpty() )

@@ -186,7 +186,7 @@ void KMLpdUnixManager::parseEtcPrintcap()
 	TQFile	f(getPrintcapFileName());
 	if (f.exists() && f.open(IO_ReadOnly))
 	{
-		KTextBuffer	t(TQT_TQIODEVICE(&f));
+		KTextBuffer	t(&f);
 		TQMap<TQString,TQString>	entry;
 
 		while (!t.eof())
@@ -247,7 +247,7 @@ void KMLpdUnixManager::parseEtcPrintersConf()
 	TQFile	f(getEtcPrintersConfName());
 	if (f.exists() && f.open(IO_ReadOnly))
 	{
-		KTextBuffer	t(TQT_TQIODEVICE(&f));
+		KTextBuffer	t(&f);
 		TQMap<TQString,TQString>	entry;
 		TQString		default_printer;
 
@@ -297,7 +297,7 @@ void KMLpdUnixManager::parseEtcLpPrinters()
 		TQFile	f(it.current()->absFilePath() + "/configuration");
 		if (f.exists() && f.open(IO_ReadOnly))
 		{
-			KTextBuffer	t(TQT_TQIODEVICE(&f));
+			KTextBuffer	t(&f);
 			TQString		line, remote;
 			while (!t.eof())
 			{
@@ -358,7 +358,7 @@ void KMLpdUnixManager::parseSpoolInterface()
 		TQFile	f(it.current()->absFilePath());
 		if (f.exists() && f.open(IO_ReadOnly))
 		{
-			KTextBuffer	t(TQT_TQIODEVICE(&f));
+			KTextBuffer	t(&f);
 			TQString		line, remote;
 
 			while (!t.eof())

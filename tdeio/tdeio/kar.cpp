@@ -45,7 +45,7 @@ KAr::KAr( const TQString& filename )
     //kdDebug(7042) << "KAr(filename) reached." << endl;
     m_filename = filename;
     d = new KArPrivate;
-    setDevice( TQT_TQIODEVICE(new TQFile( filename )) );
+    setDevice( new TQFile( filename ) );
 }
 
 KAr::KAr( TQIODevice * dev )

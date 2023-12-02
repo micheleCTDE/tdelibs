@@ -1093,7 +1093,7 @@ void KFileDialog::initGUI()
 
     lafBox->setColStretch(1, 4);
 
-    vbox->addLayout(TQT_TQLAYOUT(lafBox), 0);
+    vbox->addLayout(lafBox, 0);
     vbox->addSpacing(3);
 
     // add the Automatically Select Extension checkbox
