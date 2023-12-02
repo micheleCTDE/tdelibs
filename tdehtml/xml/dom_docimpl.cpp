@@ -308,7 +308,7 @@ DocumentImpl::DocumentImpl(DOMImplementationImpl *_implementation, TDEHTMLView *
 
     if ( v ) {
         m_docLoader = new DocLoader(v->part(), this );
-        setPaintDevice( TQT_TQPAINTDEVICE(m_view) );
+        setPaintDevice( m_view );
     }
     else
         m_docLoader = new DocLoader( 0, this );
@@ -1231,7 +1231,7 @@ void DocumentImpl::attach()
     assert(!attached());
 
     if ( m_view )
-        setPaintDevice( TQT_TQPAINTDEVICE(m_view) );
+        setPaintDevice( m_view );
 
     if (!m_renderArena)
 	m_renderArena.reset(new RenderArena());

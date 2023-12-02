@@ -2951,7 +2951,7 @@ void TDEHTMLView::print(bool quick)
         d->paged = false;
         tdehtml::setPrintPainter( 0 );
         setMediaType( oldMediaType );
-        m_part->xmlDocImpl()->setPaintDevice( TQT_TQPAINTDEVICE(this) );
+        m_part->xmlDocImpl()->setPaintDevice( this );
         m_part->xmlDocImpl()->styleSelector()->computeFontSizes(m_part->xmlDocImpl()->paintDeviceMetrics(), m_part->zoomFactor());
         m_part->xmlDocImpl()->updateStyleSelector();
         viewport()->unsetCursor();
@@ -3002,7 +3002,7 @@ void TDEHTMLView::paint(TQPainter *p, const TQRect &rc, int yOff, bool *more)
 
     root->setPagedMode(false);
     root->setStaticMode(false);
-    m_part->xmlDocImpl()->setPaintDevice( TQT_TQPAINTDEVICE(this) );
+    m_part->xmlDocImpl()->setPaintDevice( this );
 }
 
 

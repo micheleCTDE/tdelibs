@@ -98,7 +98,7 @@ void DefaultProgress::init()
   topLayout->addStrut( 360 );   // makes dlg at least that wide
 
   TQGridLayout *grid = new TQGridLayout( 2, 3 );
-  topLayout->addLayout(TQT_TQLAYOUT(grid));
+  topLayout->addLayout(grid);
   grid->addColSpacing(1, KDialog::spacingHint());
   // filenames or action name
   grid->addWidget(new TQLabel(i18n("Source:"), this), 0, 0);

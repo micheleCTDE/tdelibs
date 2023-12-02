@@ -27,7 +27,7 @@ void PrintcapReader::setPrintcapFile(TQFile *f)
 {
     if (f->isOpen())
     {
-        m_stream.setDevice(TQT_TQIODEVICE(f));
+        m_stream.setDevice(f);
         m_buffer = TQString::null;
     }
 }

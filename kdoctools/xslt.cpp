@@ -205,7 +205,7 @@ static TQIODevice *getBZip2device(const TQString &fileName )
 
     if ( base )
     {
-        base->setDevice(TQT_TQIODEVICE(f), true);
+        base->setDevice(f, true);
         return new KFilterDev(base, true);
     }
     return 0;

@@ -385,7 +385,7 @@ bool KZip::openArchive( int mode )
                 return false;
             }
             Q_ASSERT( d->m_saveFile->file() );
-            setDevice( TQT_TQIODEVICE(d->m_saveFile->file()) );
+            setDevice( d->m_saveFile->file() );
         }
         return true;
     case IO_ReadOnly:
@@ -393,7 +393,7 @@ bool KZip::openArchive( int mode )
     {
         // ReadWrite mode still uses TQFile for now; we'd need to copy to the tempfile, in fact.
         if ( !m_filename.isEmpty() ) {
-            setDevice( TQT_TQIODEVICE(new TQFile( m_filename )) );
+            setDevice( new TQFile( m_filename ) );
             if ( !device()->open( mode ) )
                 return false;
         }

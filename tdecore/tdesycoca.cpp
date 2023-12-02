@@ -246,7 +246,7 @@ void KSycoca::closeDatabase()
    delete m_str;
    m_str = 0;
    delete device;
-   if (TQT_TQIODEVICE(d->database) != device)
+   if (d->database != device)
       delete d->database;
    if (m_barray) delete m_barray;
    m_barray = 0;

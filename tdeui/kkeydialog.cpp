@@ -340,7 +340,7 @@ void KKeyChooser::initGUI( ActionType type, bool bAllowLetterShortcuts )
   // fill up the split list box with the action/key pairs.
   //
   TQGridLayout *stackLayout = new TQGridLayout(2, 2, 2);
-  topLayout->addLayout( TQT_TQLAYOUT(stackLayout), 10 );
+  topLayout->addLayout( stackLayout, 10 );
   stackLayout->setRowStretch( 1, 10 ); // Only list will stretch
 
   d->pList = new TDEListView( this );

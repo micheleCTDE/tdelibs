@@ -890,7 +890,7 @@ void KEditToolbarWidget::setupLayout()
   changeIcon_layout->addStretch( 1 );
 
   list_layout->addLayout(inactive_layout);
-  list_layout->addLayout(TQT_TQLAYOUT(button_layout));
+  list_layout->addLayout(button_layout);
   list_layout->addLayout(active_layout);
 
   top_layout->addLayout(name_layout);
