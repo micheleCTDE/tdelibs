@@ -22,6 +22,7 @@
 
 #include "tdegenericdevice.h"
 #include "tqvariant.h"
+#include "kdemacros.h"
 
 struct crypt_device;
 
@@ -107,7 +108,7 @@ enum TDEDiskDeviceStatus {
 	UsedByDevice       = 0x00000010,
 	UsesDevice         = 0x00000020,
 	ContainsFilesystem = 0x00000040,
-	Hotpluggable       = 0x00000080,
+	Hotpluggable KDE_DEPRECATED = 0x00000080 , //< @deprecated; use Removable instead
 	Hidden             = 0x00000100,
 	Other              = 0x80000000
 };
