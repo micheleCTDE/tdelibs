@@ -389,7 +389,7 @@ void ProviderLoader::slotJobData( TDEIO::Job *, const TQByteArray &data )
 void ProviderLoader::slotJobResult( TDEIO::Job *job )
 {
   if ( job->error() ) {
-    job->showErrorDialog( TQT_TQWIDGET(parent()) );
+    job->showErrorDialog( static_cast<TQWidget*>(parent()) );
     emit error();
     return;
   }
@@ -399,7 +399,7 @@ void ProviderLoader::slotJobResult( TDEIO::Job *job )
 
   TQDomDocument doc;
   if ( !doc.setContent( mJobData ) ) {
-    KMessageBox::error( TQT_TQWIDGET(parent()), i18n("Error parsing providers list.") );
+    KMessageBox::error( static_cast<TQWidget*>(parent()), i18n("Error parsing providers list.") );
     emit error();
     return;
   }
@@ -417,7 +417,7 @@ void ProviderLoader::slotJobResult( TDEIO::Job *job )
     TQDomElement p = n.toElement();
  
     if ( p.tagName() == "provider" ) {
-      Provider* prov = new Provider( p, mContentType, TQT_TQWIDGET(parent()) );
+      Provider* prov = new Provider( p, mContentType, static_cast<TQWidget*>(parent()) );
       mProviders.append( prov );
       connect( prov, TQT_SIGNAL( providerLoaded() ), this, TQT_SLOT( providerLoaded() ) );
     }

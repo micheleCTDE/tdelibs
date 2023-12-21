@@ -107,7 +107,7 @@ void AsteroidStyle::polish(const TQStyleControlElementData &ceData, ControlEleme
 		wp.setColor(TQColorGroup::Mid, wp.active().color(TQColorGroup::Button).dark(150));	// Which GUI element(s) does this correspond to?
 	
 		bool isProtectedObject = false;
-		TQObject *curparent = TQT_TQOBJECT(w);
+		TQObject *curparent = w;
 		while (curparent) {
 			if (curparent->inherits("KonqFileTip") || curparent->inherits("AppletItem")
 				|| curparent->inherits("KJanusWidget")

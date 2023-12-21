@@ -40,7 +40,7 @@ public:
 HistoryProvider * HistoryProvider::self()
 {
     if ( !s_self )
-	s_self = new HistoryProvider( TQT_TQOBJECT(kapp), "history provider" );
+	s_self = new HistoryProvider( kapp, "history provider" );
     return s_self;
 }
 

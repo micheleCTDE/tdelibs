@@ -204,7 +204,6 @@
       <item> TQ_UNUSED </item>
       <item> TQT_SIGNAL </item>
       <item> TQT_SLOT </item>
-      <item> TQT_TQOBJECT </item>
       <item> connect </item>
       <item> disconnect </item>
       <item> emit </item>

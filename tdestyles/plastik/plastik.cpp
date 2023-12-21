@@ -316,12 +316,12 @@ void PlastikStyle::unPolish(const TQStyleControlElementData &ceData, ControlElem
 
 void PlastikStyle::tdehtmlWidgetDestroyed(TQObject* obj)
 {
-    tdehtmlWidgets.remove(TQT_TQWIDGET(obj));
+    tdehtmlWidgets.remove(static_cast<TQWidget*>(obj));
 }
 
 void PlastikStyle::progressBarDestroyed(TQObject* obj)
 {
-    progAnimWidgets.remove(TQT_TQWIDGET(obj));
+    progAnimWidgets.remove(static_cast<TQWidget*>(obj));
 }
 
 void PlastikStyle::renderContour(TQPainter *p,
@@ -894,7 +894,7 @@ void PlastikStyle::renderPanel(TQPainter *p,
 
     if (kickerMode &&
             p->device() && p->device()->devType() == TQInternal::Widget &&
-            TQCString(TQT_TQWIDGET(p->device())->className()) == "FittsLawFrame") {
+            TQCString(static_cast<TQWidget*>(p->device())->className()) == "FittsLawFrame") {
     //  Stolen wholesale from Keramik. I don't like it, but oh well.
         if (sunken) {
             const TQCOORD corners[] = { x2, y, x2, y2, x, y2, x, y };
@@ -3512,7 +3512,7 @@ bool PlastikStyle::objectEventHandler( const TQStyleControlElementData &ceData, 
 	}
 	if ( !qstrcmp(obj->name(), "tde toolbar widget") )
 	{
-		TQWidget* lb = TQT_TQWIDGET(obj);
+		TQWidget* lb = static_cast<TQWidget*>(obj);
 		if (lb->backgroundMode() == TQt::PaletteButton)
 		lb->setBackgroundMode(TQt::PaletteBackground);
 		removeObjectEventHandler(ceData, elementFlags, source, this);

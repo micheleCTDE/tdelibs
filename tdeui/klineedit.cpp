@@ -1008,7 +1008,7 @@ bool KLineEdit::eventFilter( TQObject* o, TQEvent* ev )
 {
     if( o == this )
     {
-        KCursor::autoHideEventFilter( TQT_TQOBJECT(this), ev );
+        KCursor::autoHideEventFilter( this, ev );
         if ( ev->type() == TQEvent::AccelOverride )
         {
             TQKeyEvent *e = static_cast<TQKeyEvent*>( ev );

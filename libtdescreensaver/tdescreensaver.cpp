@@ -50,7 +50,7 @@ KScreenSaver::KScreenSaver( WId id ) : TQWidget()
     XSync(tqt_xdisplay(), false);
 
     d = new KScreenSaverPrivate;
-    d->owner = TQT_TQWIDGET(find( id ));
+    d->owner = find( id );
     if ( d->owner )
 	installEventFilter( this );
 

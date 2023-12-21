@@ -61,21 +61,21 @@ MainWindow::MainWindow( TQWidget* parent,  const char *name, WFlags f )
     : TDEMainWindow( parent, name, f )
 {
   d = new MainWindowPrivate();
-  PartBase::setPartObject( TQT_TQOBJECT(this) );
+  PartBase::setPartObject( this );
 }
 
 MainWindow::MainWindow( const char *name, WFlags f )
   : TDEMainWindow( 0L, name, f )
 {
   d = new MainWindowPrivate();
-  PartBase::setPartObject( TQT_TQOBJECT(this) );
+  PartBase::setPartObject( this );
 }
 
 MainWindow::MainWindow( int cflags, TQWidget* parent,  const char *name, WFlags f )
     : TDEMainWindow( cflags, parent, name, f )
 {
   d = new MainWindowPrivate();
-  PartBase::setPartObject( TQT_TQOBJECT(this) );
+  PartBase::setPartObject( this );
 }
 
 MainWindow::~MainWindow()
@@ -115,7 +115,7 @@ void MainWindow::createGUI( Part * part )
 
   if ( !d->m_bShellGUIActivated )
   {
-    loadPlugins( TQT_TQOBJECT(this), this, TDEGlobal::instance() );
+    loadPlugins( this, this, TDEGlobal::instance() );
     createShellGUI();
     d->m_bShellGUIActivated = true;
   }

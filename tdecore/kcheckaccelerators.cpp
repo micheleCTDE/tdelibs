@@ -173,7 +173,7 @@ void KCheckAccelerators::slotDisableCheck(bool on)
 
 void KCheckAccelerators::checkAccelerators( bool automatic )
 {
-    TQWidget* actWin = TQT_TQWIDGET(tqApp->activeWindow());
+    TQWidget* actWin = tqApp->activeWindow();
     if ( !actWin )
         return;
 

@@ -351,7 +351,7 @@ void KTextEdit::checkSpelling()
 {
     delete d->spell;
     d->spell = new KSpell( this, i18n( "Spell Checking" ),
-                          TQT_TQOBJECT(this), TQT_SLOT( slotSpellCheckReady( KSpell *) ), 0, true, true);
+                          this, TQT_SLOT( slotSpellCheckReady( KSpell *) ), 0, true, true);
 
     connect( d->spell, TQT_SIGNAL( death() ),
              this, TQT_SLOT( spellCheckerFinished() ) );

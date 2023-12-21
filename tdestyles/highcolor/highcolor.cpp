@@ -2032,14 +2032,14 @@ bool HighColorStyle::objectEventHandler( const TQStyleControlElementData &ceData
 
 				// Find the top-level toolbar of this widget, since it may be nested in other
 				// widgets that are on the toolbar.
-				TQWidget *widget = TQT_TQWIDGET(object);
-				TQWidget *parent = TQT_TQWIDGET(object->parent());
+				TQWidget *widget = static_cast<TQWidget*>(object);
+				TQWidget *parent = static_cast<TQWidget*>(object->parent());
 				int x_offset = ceData.rect.x(), y_offset = ceData.rect.y();
 				while (parent && parent->parent() && !qstrcmp( parent->name(), kdeToolbarWidget ) )
 				{
 					x_offset += parent->x();
 					y_offset += parent->y();
-					parent = TQT_TQWIDGET(parent->parent());
+					parent = static_cast<TQWidget*>(parent->parent());
 				}
 	
 				TQRect r  = ceData.rect;
@@ -2067,7 +2067,7 @@ bool HighColorStyle::objectEventHandler( const TQStyleControlElementData &ceData
 	
 			if ( event->type() == TQEvent::Paint ) {
 
-				TQWidget *widget = TQT_TQWIDGET(object);
+				TQWidget *widget = static_cast<TQWidget*>(object);
 				TQRect wr = ceData.rect, tr = ceData.parentWidgetData.rect;
 				TQPainter p( widget );
 				renderGradient(&p, wr, toolbar->colorGroup().button(),

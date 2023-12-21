@@ -77,6 +77,6 @@ Part *Factory::createPartObject( TQWidget *, const char *, TQObject *, const cha
 TQObject *Factory::createObject( TQObject *parent, const char *name, const char *classname, const TQStringList &args )
 {
   assert( !parent || parent->isWidgetType() );
-  return createPart( TQT_TQWIDGET( parent ), name, parent, name, classname, args );
+  return createPart( static_cast<TQWidget*>( parent ), name, parent, name, classname, args );
 }
 #include "factory.moc"

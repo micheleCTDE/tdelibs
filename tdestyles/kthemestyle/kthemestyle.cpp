@@ -486,7 +486,7 @@ bool KThemeStyle::objectEventHandler( const TQStyleControlElementData &ceData, C
             if(event->type() == TQEvent::Move || event->type() == TQEvent::Resize ||
                 event->type() == TQEvent::Show)
             {
-                TQWidget *w = TQT_TQWIDGET(object);
+                TQWidget *w = static_cast<TQWidget*>(object);
                 TQPoint pos(0, 0);
                 pos = w->mapTo(w->topLevelWidget(), pos);
                 TQPixmap pix(uncached( Background )->size());
@@ -508,7 +508,7 @@ bool KThemeStyle::objectEventHandler( const TQStyleControlElementData &ceData, C
         }
         if (!qstrcmp(object->name(), "tde toolbar widget") && object->inherits("TQLabel"))
         {
-            TQWidget* lb = TQT_TQWIDGET(object);
+            TQWidget* lb = static_cast<TQWidget*>(object);
             if (lb->backgroundMode() == TQt::PaletteButton)
                 lb->setBackgroundMode(TQt::PaletteBackground);
             removeObjectEventHandler(ceData, elementFlags, source, this);

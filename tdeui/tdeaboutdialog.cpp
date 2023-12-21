@@ -227,8 +227,8 @@ void TDEAboutContributor::updateLayout( void )
       {
 	if( mShowHeader )
 	{
-	  gbox->addWidget( TQT_TQWIDGET(mLabel[i]), r, 0, (TQt::AlignmentFlags)AlignLeft );
-	  gbox->addWidget( TQT_TQWIDGET(mText[i]), r, 1, (TQt::AlignmentFlags)AlignLeft  );
+	  gbox->addWidget( mLabel[i], r, 0, (TQt::AlignmentFlags)AlignLeft );
+	  gbox->addWidget( mText[i], r, 1, (TQt::AlignmentFlags)AlignLeft  );
 	  mLabel[i]->show();
 	  mText[i]->show();
 	}
@@ -237,11 +237,11 @@ void TDEAboutContributor::updateLayout( void )
 	  mLabel[i]->hide();
 	  if( !i )
 	  {
-	    gbox->addMultiCellWidget( TQT_TQWIDGET(mText[i]), r, r, 0, 1, (TQt::AlignmentFlags)AlignLeft );
+	    gbox->addMultiCellWidget( mText[i], r, r, 0, 1, (TQt::AlignmentFlags)AlignLeft );
 	  }
 	  else
 	  {
-	    gbox->addWidget( TQT_TQWIDGET(mText[i]), r, 1, (TQt::AlignmentFlags)AlignLeft  );
+	    gbox->addWidget( mText[i], r, 1, (TQt::AlignmentFlags)AlignLeft  );
 	  }
 	  mText[i]->show();
 	}
@@ -800,7 +800,7 @@ void TDEAboutContainer::childEvent( TQChildEvent *e )
     ++itr;
     if( o->isWidgetType() )
     {
-        TQT_TQWIDGET(o)->setMinimumWidth( s.width() );
+        static_cast<TQWidget*>(o)->setMinimumWidth( s.width() );
     }
   }
 }
@@ -826,7 +826,7 @@ TQSize TDEAboutContainer::sizeHint( void ) const
     if( o->isWidgetType() )
     {
       ++numChild;
-      TQWidget* const w= TQT_TQWIDGET(o);
+      TQWidget* const w= static_cast<TQWidget*>(o);
 
       TQSize s = w->minimumSize();
       if( s.isEmpty() )
