@@ -111,7 +111,7 @@ TDEAccelEventHandler::TDEAccelEventHandler()
 {
 #	ifdef Q_WS_X11
 	if ( kapp )
-		kapp->installX11EventFilter( TQT_TQWIDGET(this) );
+		kapp->installX11EventFilter( this );
 #	endif
 }
 

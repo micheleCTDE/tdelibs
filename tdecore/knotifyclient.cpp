@@ -97,7 +97,7 @@ static int sendNotifyEvent(const TQString &message, const TQString &text,
   int uniqueId = kMax( 1, kapp->random() ); // must not be 0 -- means failure!
 
   // knotify daemon needs toplevel window
-  TQWidget* widget = TQT_TQWIDGET(TQWidget::find( (WId)winId ));
+  TQWidget* widget = TQWidget::find( (WId)winId );
   if( widget )
     winId = (int)widget->topLevelWidget()->winId();
 

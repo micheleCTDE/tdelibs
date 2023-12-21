@@ -112,9 +112,9 @@ public:
     void connectSignals( TQObject *receiver ) {
 	TQObject *sender;
 	if ( combo )
-	    sender = TQT_TQOBJECT(combo);
+	    sender = combo;
 	else
-	    sender = TQT_TQOBJECT(edit);
+	    sender = edit;
 
 	connect( sender, TQT_SIGNAL( textChanged( const TQString& )),
 		 receiver, TQT_SIGNAL( textChanged( const TQString& )));
@@ -220,14 +220,14 @@ void KURLRequester::init()
     widget->installEventFilter( this );
     setFocusProxy( widget );
 
-    d->connectSignals( TQT_TQOBJECT(this) );
+    d->connectSignals( this );
     connect( myButton, TQT_SIGNAL( clicked() ), this, TQT_SLOT( slotOpenDialog() ));
 
     myCompletion = new KURLCompletion();
     d->setCompletionObject( myCompletion );
 
     TDEAccel *accel = new TDEAccel( this );
-    accel->insert( TDEStdAccel::Open, TQT_TQOBJECT(this), TQT_SLOT( slotOpenDialog() ));
+    accel->insert( TDEStdAccel::Open, this, TQT_SLOT( slotOpenDialog() ));
     accel->readSettings();
 }
 

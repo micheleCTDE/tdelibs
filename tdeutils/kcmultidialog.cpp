@@ -338,7 +338,7 @@ void KCMultiDialog::removeAllModules()
     {
         kdDebug( 710 ) << "remove 2" << endl;
         TDECModuleProxy * kcm = ( *it ).kcm;
-        TQObject * page = TQT_TQOBJECT(kcm->parent());
+        TQObject * page = kcm->parent();
         kcm->hide();
         if( page )
         {

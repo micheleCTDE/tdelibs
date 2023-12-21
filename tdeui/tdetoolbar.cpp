@@ -1350,7 +1350,7 @@ TQSize TDEToolBar::sizeHint() const
 
     ncThis->polish();
 
-    int margin = static_cast<TQWidget*>(ncThis)->layout()->margin() + frameWidth();
+    int margin = ncThis->layout()->margin() + frameWidth();
     switch( barPos() )
     {
      case TDEToolBar::Top:

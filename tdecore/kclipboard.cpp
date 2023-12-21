@@ -97,7 +97,7 @@ bool TDEClipboardSynchronizer::s_blocked = false;
 TDEClipboardSynchronizer * TDEClipboardSynchronizer::self()
 {
     if ( !s_self )
-        s_self = new TDEClipboardSynchronizer( TQT_TQOBJECT(kapp), "KDE Clipboard" );
+        s_self = new TDEClipboardSynchronizer( kapp, "KDE Clipboard" );
 
     return s_self;
 }

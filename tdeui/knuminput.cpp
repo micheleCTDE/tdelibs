@@ -901,7 +901,7 @@ class KDoubleSpinBoxValidator : public KDoubleValidator
 {
 public:
     KDoubleSpinBoxValidator( double bottom, double top, int decimals, KDoubleSpinBox* sb, const char *name )
-        : KDoubleValidator( bottom, top, decimals, TQT_TQOBJECT(sb), name ), spinBox( sb ) { }
+        : KDoubleValidator( bottom, top, decimals, sb, name ), spinBox( sb ) { }
 
     virtual State validate( TQString& str, int& pos ) const;
 
