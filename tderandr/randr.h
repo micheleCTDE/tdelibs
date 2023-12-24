@@ -21,6 +21,7 @@
 
 #include <tqobject.h>
 #include <tqstringlist.h>
+#include <tqvaluevector.h>
 #include <tqptrlist.h>
 
 #include <tdecmodule.h>
@@ -152,6 +153,7 @@ public:
 	/**
 	 * Refresh rate functions.
 	 */
+	TQValueVector<int> refreshRatesValues(int size) const;
 	TQStringList refreshRates(int size) const;
 
 	TQString		refreshRateDirectDescription(int rate) const;
