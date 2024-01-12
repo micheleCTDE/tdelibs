@@ -137,15 +137,15 @@ KMenuBar::KMenuBar(TQWidget *parent, const char *name)
     QXEmbed::initialize();
 #endif
     d = new KMenuBarPrivate;
-    connect( &d->selection_timer, TQT_SIGNAL( timeout()),
-        this, TQT_SLOT( selectionTimeout()));
+    connect( &d->selection_timer, TQ_SIGNAL( timeout()),
+        this, TQ_SLOT( selectionTimeout()));
 
-    connect( tqApp->desktop(), TQT_SIGNAL( resized( int )), TQT_SLOT( updateFallbackSize()));
+    connect( tqApp->desktop(), TQ_SIGNAL( resized( int )), TQ_SLOT( updateFallbackSize()));
 
     if ( kapp )
         // toolbarAppearanceChanged(int) is sent when changing macstyle
-        connect( kapp, TQT_SIGNAL(toolbarAppearanceChanged(int)),
-            this, TQT_SLOT(slotReadConfig()));
+        connect( kapp, TQ_SIGNAL(toolbarAppearanceChanged(int)),
+            this, TQ_SLOT(slotReadConfig()));
 
     slotReadConfig();
 }
@@ -179,10 +179,10 @@ void KMenuBar::setTopLevelMenuInternal(bool top_level)
 #ifdef Q_WS_X11
       d->selection = new TDESelectionWatcher( KMenuBarPrivate::makeSelectionAtom(),
           DefaultScreen( tqt_xdisplay()));
-      connect( d->selection, TQT_SIGNAL( newOwner( Window )),
-          this, TQT_SLOT( updateFallbackSize()));
-      connect( d->selection, TQT_SIGNAL( lostOwner()),
-          this, TQT_SLOT( updateFallbackSize()));
+      connect( d->selection, TQ_SIGNAL( newOwner( Window )),
+          this, TQ_SLOT( updateFallbackSize()));
+      connect( d->selection, TQ_SIGNAL( lostOwner()),
+          this, TQ_SLOT( updateFallbackSize()));
 #endif
       d->frameStyle = frameStyle();
       d->lineWidth = lineWidth();

@@ -56,15 +56,15 @@ SkipDlg::SkipDlg(TQWidget *parent, bool _multi, const TQString& _error_text, boo
   setCaption( i18n( "Information" ) );
 
   b0 = new KPushButton( KStdGuiItem::cancel(), this );
-  connect(b0, TQT_SIGNAL(clicked()), this, TQT_SLOT(b0Pressed()));
+  connect(b0, TQ_SIGNAL(clicked()), this, TQ_SLOT(b0Pressed()));
 
   if ( _multi )
   {
     b1 = new TQPushButton( i18n( "Skip" ), this );
-    connect(b1, TQT_SIGNAL(clicked()), this, TQT_SLOT(b1Pressed()));
+    connect(b1, TQ_SIGNAL(clicked()), this, TQ_SLOT(b1Pressed()));
 
     b2 = new TQPushButton( i18n( "Auto Skip" ), this );
-    connect(b2, TQT_SIGNAL(clicked()), this, TQT_SLOT(b2Pressed()));
+    connect(b2, TQ_SIGNAL(clicked()), this, TQ_SLOT(b2Pressed()));
   }
 
   TQVBoxLayout *vlayout = new TQVBoxLayout( this, 10, 0 );

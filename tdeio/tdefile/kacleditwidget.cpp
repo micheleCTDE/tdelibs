@@ -74,16 +74,16 @@ KACLEditWidget::KACLEditWidget( TQWidget *parent, const char *name )
     TQHBox *hbox = new TQHBox( parent );
     hbox->setSpacing(  KDialog::spacingHint() );
     m_listView = new KACLListView( hbox, "acl_listview" );
-    connect( m_listView, TQT_SIGNAL( selectionChanged() ),
-            this, TQT_SLOT( slotUpdateButtons() ) );
+    connect( m_listView, TQ_SIGNAL( selectionChanged() ),
+            this, TQ_SLOT( slotUpdateButtons() ) );
     TQVBox *vbox = new TQVBox( hbox );
     vbox->setSpacing(  KDialog::spacingHint() );
     m_AddBtn = new TQPushButton( i18n( "Add Entry..." ), vbox, "add_entry_button" );
-    connect( m_AddBtn, TQT_SIGNAL( clicked() ), m_listView, TQT_SLOT( slotAddEntry() ) );
+    connect( m_AddBtn, TQ_SIGNAL( clicked() ), m_listView, TQ_SLOT( slotAddEntry() ) );
     m_EditBtn = new TQPushButton( i18n( "Edit Entry..." ), vbox, "edit_entry_button" );
-    connect( m_EditBtn, TQT_SIGNAL( clicked() ), m_listView, TQT_SLOT( slotEditEntry() ) );
+    connect( m_EditBtn, TQ_SIGNAL( clicked() ), m_listView, TQ_SLOT( slotEditEntry() ) );
     m_DelBtn = new TQPushButton( i18n( "Delete Entry" ), vbox, "delete_entry_button" );
-    connect( m_DelBtn, TQT_SIGNAL( clicked() ), m_listView, TQT_SLOT( slotRemoveEntry() ) );
+    connect( m_DelBtn, TQ_SIGNAL( clicked() ), m_listView, TQ_SLOT( slotRemoveEntry() ) );
     TQWidget *spacer = new TQWidget( vbox );
     spacer->setSizePolicy( TQSizePolicy::Minimum, TQSizePolicy::Expanding );
     slotUpdateButtons();
@@ -409,10 +409,10 @@ EditACLEntryDialog::EditACLEntryDialog( KACLListView *listView, KACLListViewItem
     if ( allowDefaults ) {
         m_defaultCB = new TQCheckBox( i18n("Default for new files in this folder"), page, "defaultCB" );
         mainLayout->addWidget( m_defaultCB );
-        connect( m_defaultCB, TQT_SIGNAL( toggled( bool ) ),
-                 this, TQT_SLOT( slotUpdateAllowedUsersAndGroups() ) );
-        connect( m_defaultCB, TQT_SIGNAL( toggled( bool ) ),
-                 this, TQT_SLOT( slotUpdateAllowedTypes() ) );
+        connect( m_defaultCB, TQ_SIGNAL( toggled( bool ) ),
+                 this, TQ_SLOT( slotUpdateAllowedUsersAndGroups() ) );
+        connect( m_defaultCB, TQ_SIGNAL( toggled( bool ) ),
+                 this, TQ_SLOT( slotUpdateAllowedTypes() ) );
 
     }
 
@@ -431,8 +431,8 @@ EditACLEntryDialog::EditACLEntryDialog( KACLListView *listView, KACLListViewItem
     TQRadioButton *namedGroupType = new TQRadioButton( i18n("Named Group"), m_buttonGroup, "namedGroupType" );
     m_buttonGroup->insert( namedGroupType, KACLListView::NamedGroup );
 
-    connect( m_buttonGroup, TQT_SIGNAL( clicked( int ) ),
-             this, TQT_SLOT( slotSelectionChanged( int ) ) );
+    connect( m_buttonGroup, TQ_SIGNAL( clicked( int ) ),
+             this, TQ_SLOT( slotSelectionChanged( int ) ) );
 
     m_widgetStack = new TQWidgetStack( page );
     mainLayout->addWidget( m_widgetStack );

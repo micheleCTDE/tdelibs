@@ -83,7 +83,7 @@ TQ_EXPORT_PLUGIN(AsteroidStylePlugin);
 AsteroidStyle::AsteroidStyle() : TDEStyle(AllowMenuTransparency)
 {
 	if (tqApp->inherits("TDEApplication")) {
-		connect(tqApp, TQT_SIGNAL(tdedisplayPaletteChanged()), TQT_SLOT(paletteChanged()));
+		connect(tqApp, TQ_SIGNAL(tdedisplayPaletteChanged()), TQ_SLOT(paletteChanged()));
 	}
 
 	backwards = TQApplication::reverseLayout();

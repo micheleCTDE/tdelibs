@@ -88,10 +88,10 @@ CupsdNetworkPage::CupsdNetworkPage(TQWidget *parent, const char *name)
 	m1->addWidget(clienttimeout_, 5, 1);
 	m1->addWidget(listen_, 6, 1);
 
-	connect(listen_, TQT_SIGNAL(add()), TQT_SLOT(slotAdd()));
-	connect(listen_, TQT_SIGNAL(edit(int)), TQT_SLOT(slotEdit(int)));
-	connect(listen_, TQT_SIGNAL(defaultList()), TQT_SLOT(slotDefaultList()));
-	connect(keepalive_, TQT_SIGNAL(toggled(bool)), keepalivetimeout_, TQT_SLOT(setEnabled(bool)));
+	connect(listen_, TQ_SIGNAL(add()), TQ_SLOT(slotAdd()));
+	connect(listen_, TQ_SIGNAL(edit(int)), TQ_SLOT(slotEdit(int)));
+	connect(listen_, TQ_SIGNAL(defaultList()), TQ_SLOT(slotDefaultList()));
+	connect(keepalive_, TQ_SIGNAL(toggled(bool)), keepalivetimeout_, TQ_SLOT(setEnabled(bool)));
 	keepalive_->setChecked(true);
 }
 

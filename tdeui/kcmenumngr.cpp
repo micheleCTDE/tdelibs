@@ -59,7 +59,7 @@ void KContextMenuManager::insert( TQWidget* widget, TQPopupMenu* popup )
     if ( !manager )
 	manager = new KContextMenuManager;
     
-    manager->connect( widget, TQT_SIGNAL( destroyed() ), manager, TQT_SLOT( widgetDestroyed() ) );
+    manager->connect( widget, TQ_SIGNAL( destroyed() ), manager, TQ_SLOT( widgetDestroyed() ) );
     manager->menus.insert( widget, popup );
     widget->installEventFilter( manager );
 }

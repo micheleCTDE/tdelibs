@@ -77,11 +77,11 @@ LockWidget::LockWidget( const TQString &identifier )
 
     TQPushButton *button = new TQPushButton( "Lock", this );
     topLayout->addWidget( button );
-    connect( button, TQT_SIGNAL( clicked() ), TQT_SLOT( lock() ) );
+    connect( button, TQ_SIGNAL( clicked() ), TQ_SLOT( lock() ) );
 
     button = new TQPushButton( "Unlock", this );
     topLayout->addWidget( button );
-    connect( button, TQT_SIGNAL( clicked() ), TQT_SLOT( unlock() ) );
+    connect( button, TQ_SIGNAL( clicked() ), TQ_SLOT( unlock() ) );
   }
 
   mLockView = new TQListView( this );
@@ -94,15 +94,15 @@ LockWidget::LockWidget( const TQString &identifier )
 
   TQPushButton *quitButton = new TQPushButton( "Quit", this );
   topLayout->addWidget( quitButton );
-  connect( quitButton, TQT_SIGNAL( clicked() ), TQT_SLOT( close() ) );
+  connect( quitButton, TQ_SIGNAL( clicked() ), TQ_SLOT( close() ) );
   
   KDirWatch *watch = KDirWatch::self();
-  connect( watch, TQT_SIGNAL( dirty( const TQString & ) ),
-           TQT_SLOT( updateLockView() ) );
-  connect( watch, TQT_SIGNAL( created( const TQString & ) ),
-           TQT_SLOT( updateLockView() ) );
-  connect( watch, TQT_SIGNAL( deleted( const TQString & ) ),
-           TQT_SLOT( updateLockView() ) );
+  connect( watch, TQ_SIGNAL( dirty( const TQString & ) ),
+           TQ_SLOT( updateLockView() ) );
+  connect( watch, TQ_SIGNAL( created( const TQString & ) ),
+           TQ_SLOT( updateLockView() ) );
+  connect( watch, TQ_SIGNAL( deleted( const TQString & ) ),
+           TQ_SLOT( updateLockView() ) );
   watch->addDir( Lock::locksDir() );
   watch->startScan();
 }

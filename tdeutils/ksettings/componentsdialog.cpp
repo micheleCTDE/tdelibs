@@ -71,14 +71,14 @@ ComponentsDialog::ComponentsDialog( TQWidget * parent, const char * name )
     d->listview->setSelectionModeExt( TDEListView::Single );
     d->listview->setAllColumnsShowFocus( true );
 
-    connect( d->listview, TQT_SIGNAL( pressed( TQListViewItem * ) ), this,
-            TQT_SLOT( executed( TQListViewItem * ) ) );
-    connect( d->listview, TQT_SIGNAL( spacePressed( TQListViewItem * ) ), this,
-            TQT_SLOT( executed( TQListViewItem * ) ) );
-    connect( d->listview, TQT_SIGNAL( returnPressed( TQListViewItem * ) ), this,
-            TQT_SLOT( executed( TQListViewItem * ) ) );
-    connect( d->listview, TQT_SIGNAL( selectionChanged( TQListViewItem * ) ), this,
-            TQT_SLOT( executed( TQListViewItem * ) ) );
+    connect( d->listview, TQ_SIGNAL( pressed( TQListViewItem * ) ), this,
+            TQ_SLOT( executed( TQListViewItem * ) ) );
+    connect( d->listview, TQ_SIGNAL( spacePressed( TQListViewItem * ) ), this,
+            TQ_SLOT( executed( TQListViewItem * ) ) );
+    connect( d->listview, TQ_SIGNAL( returnPressed( TQListViewItem * ) ), this,
+            TQ_SLOT( executed( TQListViewItem * ) ) );
+    connect( d->listview, TQ_SIGNAL( selectionChanged( TQListViewItem * ) ), this,
+            TQ_SLOT( executed( TQListViewItem * ) ) );
 }
 
 ComponentsDialog::~ComponentsDialog()

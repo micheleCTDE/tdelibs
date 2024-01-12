@@ -636,7 +636,7 @@ void RenderPart::setWidget( TQWidget *widget )
     setQWidget( widget );
     widget->setFocusPolicy(TQWidget::WheelFocus);
     if(widget->inherits("TDEHTMLView"))
-        connect( widget, TQT_SIGNAL( cleared() ), this, TQT_SLOT( slotViewCleared() ) );
+        connect( widget, TQ_SIGNAL( cleared() ), this, TQ_SLOT( slotViewCleared() ) );
 
     setNeedsLayoutAndMinMaxRecalc();
 
@@ -888,7 +888,7 @@ bool RenderPartObject::partLoadingErrorNotify( tdehtml::ChildFrame *childFrame, 
     }
     // Dissociate ourselves from the current event loop (to prevent crashes
     // due to the message box staying up)
-    TQTimer::singleShot( 0, this, TQT_SLOT( slotPartLoadingErrorNotify() ) );
+    TQTimer::singleShot( 0, this, TQ_SLOT( slotPartLoadingErrorNotify() ) );
 #if 0
     Tokenizer *tokenizer = static_cast<DOM::DocumentImpl *>(part->document().handle())->tokenizer();
     if (tokenizer) tokenizer->setOnHold( true );

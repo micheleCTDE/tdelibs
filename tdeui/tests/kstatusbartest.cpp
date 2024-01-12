@@ -23,7 +23,7 @@ testWindow::testWindow (TQWidget *, const char *name)
     fileMenu = new TQPopupMenu;
     menuBar->insertItem ("&File", fileMenu);
     fileMenu->insertItem ("&Exit", TDEApplication::kApplication(),
-                          TQT_SLOT( quit() ), ALT + Key_Q );
+                          TQ_SLOT( quit() ), ALT + Key_Q );
     statusbar = new KStatusBar (this);
     statusbar->insertItem("Zoom: XXXX", 0);
     statusbar->insertItem("XXX", 1);
@@ -34,8 +34,8 @@ testWindow::testWindow (TQWidget *, const char *name)
     insert = true;
     statusbar->changeItem("Line: 13567", 2);
 
-    connect (statusbar, TQT_SIGNAL(pressed(int)), this, TQT_SLOT(slotPress(int)));
-    connect (statusbar, TQT_SIGNAL(released(int)), this, TQT_SLOT(slotClick(int)));
+    connect (statusbar, TQ_SIGNAL(pressed(int)), this, TQ_SLOT(slotPress(int)));
+    connect (statusbar, TQ_SIGNAL(released(int)), this, TQ_SLOT(slotClick(int)));
 
     widget = new TQMultiLineEdit (this);
 
@@ -53,7 +53,7 @@ testWindow::testWindow (TQWidget *, const char *name)
     smenu->insertItem("400%");
     smenu->insertItem("oo%");
 
-    connect (smenu, TQT_SIGNAL(activated(int)), this, TQT_SLOT(slotMenu(int)));
+    connect (smenu, TQ_SIGNAL(activated(int)), this, TQ_SLOT(slotMenu(int)));
 }
 
 void testWindow::slotClick(int id)

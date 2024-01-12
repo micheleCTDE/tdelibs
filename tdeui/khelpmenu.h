@@ -60,7 +60,7 @@ class KHelpMenuPrivate;
  *
  * \code
  * mHelpMenu = new KHelpMenu( this, <someText> );
- * connect( this, TQT_SIGNAL(someSignal()), mHelpMenu,TQT_SLOT(mHelpMenu->aboutKDE()));
+ * connect( this, TQ_SIGNAL(someSignal()), mHelpMenu,TQ_SLOT(mHelpMenu->aboutKDE()));
  * \endcode
  *
  * IMPORTANT:
@@ -97,8 +97,8 @@ class KHelpMenuPrivate;
  * {
  *   ..
  *   KHelpMenu *helpMenu = new KHelpMenu( this );
- *   connect( helpMenu, TQT_SIGNAL(showAboutApplication()),
- *          this, TQT_SLOT(myDialogSlot()));
+ *   connect( helpMenu, TQ_SIGNAL(showAboutApplication()),
+ *          this, TQ_SLOT(myDialogSlot()));
  *   ..
  * }
  *
@@ -116,7 +116,7 @@ class KHelpMenuPrivate;
  * {
  *   KHelpMenu *helpMenu = new KHelpMenu( this );
  *   TDEPopupMenu *help = mHelpMenu->menu();
- *   help->connectItem( KHelpMenu::menuAboutApp, this, TQT_SLOT(myDialogSlot()) );
+ *   help->connectItem( KHelpMenu::menuAboutApp, this, TQ_SLOT(myDialogSlot()) );
  * }
  *
  * void MyClass::myDialogSlot()

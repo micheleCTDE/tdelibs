@@ -76,8 +76,8 @@ KPasswdServer::KPasswdServer(const TQCString &name)
     m_authPending.setAutoDelete(true);
     m_seqNr = 0;
     m_wallet = 0;
-    connect(this, TQT_SIGNAL(windowUnregistered(long)),
-            this, TQT_SLOT(removeAuthForWindowId(long)));
+    connect(this, TQ_SIGNAL(windowUnregistered(long)),
+            this, TQ_SLOT(removeAuthForWindowId(long)));
 }
 
 KPasswdServer::~KPasswdServer()
@@ -279,7 +279,7 @@ KPasswdServer::queryAuthInfo(TDEIO::AuthInfo info, TQString errorMsg, long windo
     m_authPending.append(request);
 
     if (m_authPending.count() == 1)
-       TQTimer::singleShot(0, this, TQT_SLOT(processRequest()));
+       TQTimer::singleShot(0, this, TQ_SLOT(processRequest()));
 
     return info;
 }
@@ -493,7 +493,7 @@ KPasswdServer::processRequest()
     }
 
     if (m_authPending.count())
-       TQTimer::singleShot(0, this, TQT_SLOT(processRequest()));
+       TQTimer::singleShot(0, this, TQ_SLOT(processRequest()));
 
 }
 

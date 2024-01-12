@@ -182,7 +182,7 @@ class KABC_EXPORT DistributionListManager
   \code
   TDEABC::DistributionListWatcher *watchdog = TDEABC::DistributionListWatcher::self()
 
-  connect( watchdog, TQT_SIGNAL( changed() ), TQT_SLOT( doSomething() ) );
+  connect( watchdog, TQ_SIGNAL( changed() ), TQ_SLOT( doSomething() ) );
   \endcode
 */
 

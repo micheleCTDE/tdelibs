@@ -39,8 +39,8 @@ DefaultDictionary::DefaultDictionary( const TQString& lang, Broker *broker )
     d = new Private;
     d->dict = broker->dictionary();
     d->broker = broker;
-    connect( broker, TQT_SIGNAL(configurationChanged()),
-             TQT_SLOT(defaultConfigurationChanged()) );
+    connect( broker, TQ_SIGNAL(configurationChanged()),
+             TQ_SLOT(defaultConfigurationChanged()) );
 }
 
 DefaultDictionary::~DefaultDictionary()

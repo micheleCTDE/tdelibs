@@ -177,8 +177,8 @@ void ToolBarHandler::setupActions()
     /*
     for (  TQPtrListIterator<TDEToolBar> toolBarIt( m_toolBars );
            toolBarIt.current(); ++toolBarIt )
-        connect( toolBarIt.current(), TQT_SIGNAL( destroyed() ),
-                 this, TQT_SLOT( setupActions() ) );
+        connect( toolBarIt.current(), TQ_SIGNAL( destroyed() ),
+                 this, TQ_SLOT( setupActions() ) );
                  */
 
     if (kapp && kapp->authorizeTDEAction("options_show_toolbar"))
@@ -198,8 +198,8 @@ void ToolBarHandler::init( TDEMainWindow *mainWindow )
     d = 0;
     m_mainWindow = mainWindow;
 
-    connect( m_mainWindow->guiFactory(), TQT_SIGNAL( clientAdded( KXMLGUIClient * ) ),
-             this, TQT_SLOT( clientAdded( KXMLGUIClient * ) ) );
+    connect( m_mainWindow->guiFactory(), TQ_SIGNAL( clientAdded( KXMLGUIClient * ) ),
+             this, TQ_SLOT( clientAdded( KXMLGUIClient * ) ) );
 
     /* re-use an existing resource file if it exists. can happen if the user launches the
      * toolbar editor */
@@ -236,8 +236,8 @@ void ToolBarHandler::connectToActionContainer( TQWidget *container )
     if ( !popupMenu )
         return;
 
-    connect( popupMenu, TQT_SIGNAL( aboutToShow() ),
-             this, TQT_SLOT( setupActions() ) );
+    connect( popupMenu, TQ_SIGNAL( aboutToShow() ),
+             this, TQ_SLOT( setupActions() ) );
 }
 
 #include "tdetoolbarhandler.moc"

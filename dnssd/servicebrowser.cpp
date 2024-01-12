@@ -69,9 +69,9 @@ void ServiceBrowser::init(const TQStringList& type,DomainBrowser* domains,int fl
 	d->m_types=type;
 	d->m_flags=flags;
 	d->m_domains = domains;
-	connect(d->m_domains,TQT_SIGNAL(domainAdded(const TQString& )),this,TQT_SLOT(addDomain(const TQString& )));
-	connect(d->m_domains,TQT_SIGNAL(domainRemoved(const TQString& )),this,
-		TQT_SLOT(removeDomain(const TQString& )));
+	connect(d->m_domains,TQ_SIGNAL(domainAdded(const TQString& )),this,TQ_SLOT(addDomain(const TQString& )));
+	connect(d->m_domains,TQ_SIGNAL(domainRemoved(const TQString& )),this,
+		TQ_SLOT(removeDomain(const TQString& )));
 }
 ServiceBrowser::ServiceBrowser(const TQString& type,const TQString& domain,bool autoResolve)
 {
@@ -110,7 +110,7 @@ void ServiceBrowser::serviceResolved(bool success)
 {
 	TQObject* sender_obj = const_cast<TQObject*>(sender());
 	RemoteService* svr = static_cast<RemoteService*>(sender_obj);
-	disconnect(svr,TQT_SIGNAL(resolved(bool)),this,TQT_SLOT(serviceResolved(bool)));
+	disconnect(svr,TQ_SIGNAL(resolved(bool)),this,TQ_SLOT(serviceResolved(bool)));
 	TQValueList<RemoteService::Ptr>::Iterator it = d->m_duringResolve.begin();
 	TQValueList<RemoteService::Ptr>::Iterator itEnd = d->m_duringResolve.end();
 	while ( it!= itEnd && svr!= (*it)) ++it;
@@ -140,7 +140,7 @@ void ServiceBrowser::gotNewService(RemoteService::Ptr svr)
 {
 	if (findDuplicate(svr)==(d->m_services.end()))  {
 		if (d->m_flags & AutoResolve) {
-			connect(svr,TQT_SIGNAL(resolved(bool )),this,TQT_SLOT(serviceResolved(bool )));
+			connect(svr,TQ_SIGNAL(resolved(bool )),this,TQ_SLOT(serviceResolved(bool )));
 			d->m_duringResolve+=svr;
 			svr->resolveAsync();
 		} else	{
@@ -179,11 +179,11 @@ void ServiceBrowser::addDomain(const TQString& domain)
 		TQStringList::ConstIterator itEnd = d->m_types.end();
 		for (TQStringList::ConstIterator it=d->m_types.begin(); it!=itEnd; ++it) {
 			Query* b = new Query((*it),domain);
-			connect(b,TQT_SIGNAL(serviceAdded(DNSSD::RemoteService::Ptr)),this,
-				TQT_SLOT(gotNewService(DNSSD::RemoteService::Ptr)));
-			connect(b,TQT_SIGNAL(serviceRemoved(DNSSD::RemoteService::Ptr )),this,
-				TQT_SLOT(gotRemoveService(DNSSD::RemoteService::Ptr)));
-			connect(b,TQT_SIGNAL(finished()),this,TQT_SLOT(queryFinished()));
+			connect(b,TQ_SIGNAL(serviceAdded(DNSSD::RemoteService::Ptr)),this,
+				TQ_SLOT(gotNewService(DNSSD::RemoteService::Ptr)));
+			connect(b,TQ_SIGNAL(serviceRemoved(DNSSD::RemoteService::Ptr )),this,
+				TQ_SLOT(gotRemoveService(DNSSD::RemoteService::Ptr)));
+			connect(b,TQ_SIGNAL(finished()),this,TQ_SLOT(queryFinished()));
 			b->startQuery();
 			d->resolvers.insert(domain,b);
 		}

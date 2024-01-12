@@ -74,12 +74,12 @@ ConfigDialog::ConfigDialog( TQWidget *parent, const TQString& resourceFamily,
     mConfigWidget->setInEditMode( false );
     mConfigWidget->loadSettings( mResource );
     mConfigWidget->show();
-    connect( mConfigWidget, TQT_SIGNAL( setReadOnly( bool ) ),
-        TQT_SLOT( setReadOnly( bool ) ) );
+    connect( mConfigWidget, TQ_SIGNAL( setReadOnly( bool ) ),
+        TQ_SLOT( setReadOnly( bool ) ) );
   }
 
-  connect( mName, TQT_SIGNAL( textChanged(const TQString &)),
-      TQT_SLOT( slotNameChanged(const TQString &)));
+  connect( mName, TQ_SIGNAL( textChanged(const TQString &)),
+      TQ_SLOT( slotNameChanged(const TQString &)));
 
   slotNameChanged( mName->text() );
   setMinimumSize( sizeHint() );

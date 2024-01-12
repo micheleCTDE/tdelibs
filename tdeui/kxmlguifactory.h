@@ -183,7 +183,7 @@ class TDEUI_EXPORT KXMLGUIFactory : public TQObject
    * This slot can be connected dirrectly to the action to configure shortcuts. This is very simple to
    * do that by adding a single line
    * \code
-   * KStdAction::keyBindings( guiFactory(), TQT_SLOT( configureShortcuts() ), actionCollection() );
+   * KStdAction::keyBindings( guiFactory(), TQ_SLOT( configureShortcuts() ), actionCollection() );
    * \endcode
    *
    * @param bAllowLetterShortcuts Set to false if unmodified alphanumeric

@@ -74,10 +74,10 @@ KMWizard::KMWizard(TQWidget *parent, const char *name)
 	KSeparator* sep2 = new KSeparator( KSeparator::HLine, this);
 	TQPushButton	*m_help = new KPushButton(KStdGuiItem::help(), this);
 
-	connect(m_cancel,TQT_SIGNAL(clicked()),TQT_SLOT(reject()));
-	connect(m_next,TQT_SIGNAL(clicked()),TQT_SLOT(slotNext()));
-	connect(m_prev,TQT_SIGNAL(clicked()),TQT_SLOT(slotPrev()));
-	connect(m_help, TQT_SIGNAL(clicked()), TQT_SLOT(slotHelp()));
+	connect(m_cancel,TQ_SIGNAL(clicked()),TQ_SLOT(reject()));
+	connect(m_next,TQ_SIGNAL(clicked()),TQ_SLOT(slotNext()));
+	connect(m_prev,TQ_SIGNAL(clicked()),TQ_SLOT(slotPrev()));
+	connect(m_help, TQ_SIGNAL(clicked()), TQ_SLOT(slotHelp()));
 
 	m_side = new SidePixmap(this);
 	if (!m_side->isValid())

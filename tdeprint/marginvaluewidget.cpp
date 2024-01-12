@@ -31,7 +31,7 @@ MarginValueWidget::MarginValueWidget(KNumInput *below, double value, TQWidget *p
 	m_margin = ( float )value;
 	setMode(m_mode);
 	setRange(0, 999, 1, false);
-	connect(this, TQT_SIGNAL(valueChanged(double)), TQT_SLOT(slotValueChanged(double)));
+	connect(this, TQ_SIGNAL(valueChanged(double)), TQ_SLOT(slotValueChanged(double)));
 }
 
 float MarginValueWidget::margin()

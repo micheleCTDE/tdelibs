@@ -918,7 +918,7 @@ void KRun::init ( const KURL& url, TQWidget* window, const TQCString& asn, mode_
   // loop and do initialization afterwards.
   // Reason: We must complete the constructor before we do anything else.
   m_bInit = true;
-  connect( &m_timer, TQT_SIGNAL( timeout() ), this, TQT_SLOT( slotTimeout() ) );
+  connect( &m_timer, TQ_SIGNAL( timeout() ), this, TQ_SLOT( slotTimeout() ) );
   m_timer.start( 0, true );
   kdDebug(7010) << " new KRun " << this << " " << url.prettyURL() << " timer=" << &m_timer << endl;
 
@@ -1109,8 +1109,8 @@ void KRun::init()
   // It may be a directory or a file, let's stat
   TDEIO::StatJob *job = TDEIO::stat( m_strURL, true, 0 /* no details */, m_bProgressInfo );
   job->setWindow (d->m_window);
-  connect( job, TQT_SIGNAL( result( TDEIO::Job * ) ),
-           this, TQT_SLOT( slotStatResult( TDEIO::Job * ) ) );
+  connect( job, TQ_SIGNAL( result( TDEIO::Job * ) ),
+           this, TQ_SLOT( slotStatResult( TDEIO::Job * ) ) );
   m_job = job;
   kdDebug(7010) << " Job " << job << " is about stating " << m_strURL.url() << endl;
 }
@@ -1158,10 +1158,10 @@ void KRun::scanFile()
 
   TDEIO::TransferJob *job = TDEIO::get( m_strURL, false /*reload*/, m_bProgressInfo );
   job->setWindow (d->m_window);
-  connect(job, TQT_SIGNAL( result(TDEIO::Job *)),
-          this, TQT_SLOT( slotScanFinished(TDEIO::Job *)));
-  connect(job, TQT_SIGNAL( mimetype(TDEIO::Job *, const TQString &)),
-          this, TQT_SLOT( slotScanMimeType(TDEIO::Job *, const TQString &)));
+  connect(job, TQ_SIGNAL( result(TDEIO::Job *)),
+          this, TQ_SLOT( slotScanFinished(TDEIO::Job *)));
+  connect(job, TQ_SIGNAL( mimetype(TDEIO::Job *, const TQString &)),
+          this, TQ_SLOT( slotScanMimeType(TDEIO::Job *, const TQString &)));
   m_job = job;
   kdDebug(7010) << " Job " << job << " is about getting from " << m_strURL.url() << endl;
 }
@@ -1341,8 +1341,8 @@ void KRun::foundMimeType( const TQString& type )
     // (For instance a tar.gz is a directory contained inside a file)
     // It may be a directory or a file, let's stat
     TDEIO::StatJob *job = TDEIO::stat( m_strURL, m_bProgressInfo );
-    connect( job, TQT_SIGNAL( result( TDEIO::Job * ) ),
-             this, TQT_SLOT( slotStatResult( TDEIO::Job * ) ) );
+    connect( job, TQ_SIGNAL( result( TDEIO::Job * ) ),
+             this, TQ_SLOT( slotStatResult( TDEIO::Job * ) ) );
     m_job = job;
 
     return;
@@ -1485,8 +1485,8 @@ TDEProcessRunner::TDEProcessRunner(TDEProcess * p, const TQString & _binName )
     binName( _binName )
 {
   TQObject::connect(
-      process_, TQT_SIGNAL(processExited(TDEProcess *)),
-      this,     TQT_SLOT(slotProcessExited(TDEProcess *)));
+      process_, TQ_SIGNAL(processExited(TDEProcess *)),
+      this,     TQ_SLOT(slotProcessExited(TDEProcess *)));
 
   process_->start();
   if ( !process_->pid() )
@@ -1501,8 +1501,8 @@ TDEProcessRunner::TDEProcessRunner(TDEProcess * p, const TQString & _binName, co
     id_( id )
 {
   TQObject::connect(
-      process_, TQT_SIGNAL(processExited(TDEProcess *)),
-      this,     TQT_SLOT(slotProcessExited(TDEProcess *)));
+      process_, TQ_SIGNAL(processExited(TDEProcess *)),
+      this,     TQ_SLOT(slotProcessExited(TDEProcess *)));
 
   process_->start();
   if ( !process_->pid() )

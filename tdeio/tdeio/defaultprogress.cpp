@@ -147,7 +147,7 @@ void DefaultProgress::init()
   topLayout->addWidget( line );
 
   d->keepOpen = new TQCheckBox( i18n("&Keep this window open after transfer is complete"), this);
-  connect( d->keepOpen, TQT_SIGNAL( toggled(bool) ), TQT_SLOT( slotKeepOpenToggled(bool) ) );
+  connect( d->keepOpen, TQ_SIGNAL( toggled(bool) ), TQ_SLOT( slotKeepOpenToggled(bool) ) );
   topLayout->addWidget(d->keepOpen);
   d->keepOpen->hide();
 
@@ -155,20 +155,20 @@ void DefaultProgress::init()
   topLayout->addLayout(hBox);
 
   d->openFile = new KPushButton( i18n("Open &File"), this );
-  connect( d->openFile, TQT_SIGNAL( clicked() ), TQT_SLOT( slotOpenFile() ) );
+  connect( d->openFile, TQ_SIGNAL( clicked() ), TQ_SLOT( slotOpenFile() ) );
   hBox->addWidget( d->openFile );
   d->openFile->setEnabled(false);
   d->openFile->hide();
 
   d->openLocation = new KPushButton( i18n("Open &Destination"), this );
-  connect( d->openLocation, TQT_SIGNAL( clicked() ), TQT_SLOT( slotOpenLocation() ) );
+  connect( d->openLocation, TQ_SIGNAL( clicked() ), TQ_SLOT( slotOpenLocation() ) );
   hBox->addWidget( d->openLocation );
   d->openLocation->hide();
 
   hBox->addStretch(1);
 
   d->cancelClose = new KPushButton( KStdGuiItem::cancel(), this );
-  connect( d->cancelClose, TQT_SIGNAL( clicked() ), TQT_SLOT( slotStop() ) );
+  connect( d->cancelClose, TQ_SIGNAL( clicked() ), TQ_SLOT( slotStop() ) );
   hBox->addWidget( d->cancelClose );
 
   resize( sizeHint() );

@@ -290,7 +290,7 @@ KeramikStyle::KeramikStyle()
 	if (animateProgressBar)
 	{
 		animationTimer = new TQTimer( this );
-		connect( animationTimer, TQT_SIGNAL(timeout()), this, TQT_SLOT(updateProgressPos()) );
+		connect( animationTimer, TQ_SIGNAL(timeout()), this, TQ_SLOT(updateProgressPos()) );
 	}
 	
 	firstComboPopupRelease = false;
@@ -373,7 +373,7 @@ void KeramikStyle::polish(const TQStyleControlElementData &ceData, ControlElemen
 		{
 			installObjectEventHandler(ceData, elementFlags, ptr, this);
 			progAnimWidgets[static_cast<TQProgressBar*>(widget)] = 0;
-			connect(widget, TQT_SIGNAL(destroyed(TQObject*)), this, TQT_SLOT(progressBarDestroyed(TQObject*)));
+			connect(widget, TQ_SIGNAL(destroyed(TQObject*)), this, TQ_SLOT(progressBarDestroyed(TQObject*)));
 			if (!animationTimer->isActive())
 				animationTimer->start( 50, false );
 		}

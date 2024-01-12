@@ -59,10 +59,10 @@ void KFindTest::find(const TQString &pattern, long options)
 	delete m_find;
 	m_find = new KFind(pattern, options, 0);
 
-	connect(m_find, TQT_SIGNAL(highlight(const TQString &, int, int)),
-	                TQT_SLOT(slotHighlight(const TQString &, int, int)));
-	connect(m_find, TQT_SIGNAL(highlight(int, int, int)),
-	                TQT_SLOT(slotHighlight(int, int, int)));
+	connect(m_find, TQ_SIGNAL(highlight(const TQString &, int, int)),
+	                TQ_SLOT(slotHighlight(const TQString &, int, int)));
+	connect(m_find, TQ_SIGNAL(highlight(int, int, int)),
+	                TQ_SLOT(slotHighlight(int, int, int)));
 
 	m_line = 0;
 	KFind::Result result = KFind::NoMatch;

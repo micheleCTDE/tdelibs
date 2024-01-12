@@ -31,28 +31,28 @@ KLineEditTest::KLineEditTest (TQWidget* widget, const char* name )
     m_lineedit->completionObject()->setItems( list );
     m_lineedit->setFixedSize(500,30);
     m_lineedit->setEnableSqueezedText( true );
-    connect( m_lineedit, TQT_SIGNAL( returnPressed() ), TQT_SLOT( slotReturnPressed() ) );
-    connect( m_lineedit, TQT_SIGNAL( returnPressed(const TQString&) ), 
-             TQT_SLOT( slotReturnPressed(const TQString&) ) );
+    connect( m_lineedit, TQ_SIGNAL( returnPressed() ), TQ_SLOT( slotReturnPressed() ) );
+    connect( m_lineedit, TQ_SIGNAL( returnPressed(const TQString&) ), 
+             TQ_SLOT( slotReturnPressed(const TQString&) ) );
 
     TQHBox *hbox = new TQHBox (this);
     m_btnExit = new TQPushButton( "E&xit", hbox );
     m_btnExit->setFixedSize(100,30);
-    connect( m_btnExit, TQT_SIGNAL( clicked() ), TQT_SLOT( quitApp() ) );
+    connect( m_btnExit, TQ_SIGNAL( clicked() ), TQ_SLOT( quitApp() ) );
     
     m_btnReadOnly = new TQPushButton( "&Read Only", hbox );
     m_btnReadOnly->setToggleButton (true);
     m_btnReadOnly->setFixedSize(100,30);
-    connect( m_btnReadOnly, TQT_SIGNAL( toggled(bool) ), TQT_SLOT( slotReadOnly(bool) ) );
+    connect( m_btnReadOnly, TQ_SIGNAL( toggled(bool) ), TQ_SLOT( slotReadOnly(bool) ) );
     
     m_btnEnable = new TQPushButton( "Dis&able", hbox );
     m_btnEnable->setToggleButton (true);
     m_btnEnable->setFixedSize(100,30);
-    connect( m_btnEnable, TQT_SIGNAL( toggled(bool) ), TQT_SLOT( slotEnable(bool) ) );
+    connect( m_btnEnable, TQ_SIGNAL( toggled(bool) ), TQ_SLOT( slotEnable(bool) ) );
     
     m_btnHide = new TQPushButton( "Hi&de", hbox );
      m_btnHide->setFixedSize(100,30);
-    connect( m_btnHide, TQT_SIGNAL( clicked() ), TQT_SLOT( slotHide() ) );
+    connect( m_btnHide, TQ_SIGNAL( clicked() ), TQ_SLOT( slotHide() ) );
 
     layout->addWidget( m_lineedit );
     layout->addWidget( hbox );
@@ -113,7 +113,7 @@ void KLineEditTest::slotHide()
     m_btnHide->setEnabled( false );      
     m_lineedit->setText( "My dog ate the homework, whaaaaaaaaaaaaaaaaaaaaaaa"
                           "aaaaaaaaaaaaaaaaaaaaaaaaa! I want my mommy!" );
-    TQTimer::singleShot( 1000, this, TQT_SLOT(show()) );
+    TQTimer::singleShot( 1000, this, TQ_SLOT(show()) );
 }
 
 int main ( int argc, char **argv)

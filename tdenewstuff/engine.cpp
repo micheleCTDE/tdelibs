@@ -84,8 +84,8 @@ void Engine::download()
   kdDebug() << "Engine::download()" << endl;
 
   connect( mProviderLoader,
-           TQT_SIGNAL( providersLoaded( Provider::List * ) ),
-           TQT_SLOT( getMetaInformation( Provider::List * ) ) );
+           TQ_SIGNAL( providersLoaded( Provider::List * ) ),
+           TQ_SLOT( getMetaInformation( Provider::List * ) ) );
   mProviderLoader->load( mType, mProviderList );
 }
 
@@ -106,10 +106,10 @@ void Engine::getMetaInformation( Provider::List *providers )
     if ( p->downloadUrl().isEmpty() ) continue;
 
     TDEIO::TransferJob *job = TDEIO::get( p->downloadUrl(), false, false );
-    connect( job, TQT_SIGNAL( result( TDEIO::Job * ) ),
-             TQT_SLOT( slotNewStuffJobResult( TDEIO::Job * ) ) );
-    connect( job, TQT_SIGNAL( data( TDEIO::Job *, const TQByteArray & ) ),
-             TQT_SLOT( slotNewStuffJobData( TDEIO::Job *, const TQByteArray & ) ) );
+    connect( job, TQ_SIGNAL( result( TDEIO::Job * ) ),
+             TQ_SLOT( slotNewStuffJobResult( TDEIO::Job * ) ) );
+    connect( job, TQ_SIGNAL( data( TDEIO::Job *, const TQByteArray & ) ),
+             TQ_SLOT( slotNewStuffJobData( TDEIO::Job *, const TQByteArray & ) ) );
 
     mNewStuffJobData.insert( job, "" );
     mProviderJobs[ job ] = p;
@@ -218,8 +218,8 @@ void Engine::download( Entry *entry )
   kdDebug() << "  DESTINATION: " << destination.url() << endl;
 
   TDEIO::FileCopyJob *job = TDEIO::file_copy( source, destination, -1, true );
-  connect( job, TQT_SIGNAL( result( TDEIO::Job * ) ),
-           TQT_SLOT( slotDownloadJobResult( TDEIO::Job * ) ) );
+  connect( job, TQ_SIGNAL( result( TDEIO::Job * ) ),
+           TQ_SLOT( slotDownloadJobResult( TDEIO::Job * ) ) );
 }
 
 void Engine::slotDownloadJobResult( TDEIO::Job *job )
@@ -248,8 +248,8 @@ void Engine::upload(const TQString &fileName, const TQString &previewName )
   mPreviewFile = previewName;
 
   connect( mProviderLoader,
-           TQT_SIGNAL( providersLoaded( Provider::List * ) ),
-           TQT_SLOT( selectUploadProvider( Provider::List * ) ) );
+           TQ_SIGNAL( providersLoaded( Provider::List * ) ),
+           TQ_SLOT( selectUploadProvider( Provider::List * ) ) );
   mProviderLoader->load( mType );
 }
 
@@ -340,8 +340,8 @@ void Engine::upload( Entry *entry )
       destination.setFileName( fi.fileName() );
 
       TDEIO::FileCopyJob *job = TDEIO::file_copy( KURL::fromPathOrURL( mUploadFile ), destination );
-      connect( job, TQT_SIGNAL( result( TDEIO::Job * ) ),
-               TQT_SLOT( slotUploadPayloadJobResult( TDEIO::Job * ) ) );
+      connect( job, TQ_SIGNAL( result( TDEIO::Job * ) ),
+               TQ_SLOT( slotUploadPayloadJobResult( TDEIO::Job * ) ) );
     } else {
       emit uploadFinished( false );
     }
@@ -402,8 +402,8 @@ void Engine::slotUploadPayloadJobResult( TDEIO::Job *job )
   previewDestination.setFileName( fi.fileName() );
 
   TDEIO::FileCopyJob *newJob = TDEIO::file_copy( KURL::fromPathOrURL( mPreviewFile ), previewDestination );
-  connect( newJob, TQT_SIGNAL( result( TDEIO::Job * ) ),
-           TQT_SLOT( slotUploadPreviewJobResult( TDEIO::Job * ) ) );
+  connect( newJob, TQ_SIGNAL( result( TDEIO::Job * ) ),
+           TQ_SLOT( slotUploadPreviewJobResult( TDEIO::Job * ) ) );
 }
 
 void Engine::slotUploadPreviewJobResult( TDEIO::Job *job )
@@ -421,8 +421,8 @@ void Engine::slotUploadPreviewJobResult( TDEIO::Job *job )
   metaDestination.setFileName( fi.fileName() );
 
   TDEIO::FileCopyJob *newJob = TDEIO::file_copy( KURL::fromPathOrURL( mUploadMetaFile ), metaDestination );
-  connect( newJob, TQT_SIGNAL( result( TDEIO::Job * ) ),
-           TQT_SLOT( slotUploadMetaJobResult( TDEIO::Job * ) ) );
+  connect( newJob, TQ_SIGNAL( result( TDEIO::Job * ) ),
+           TQ_SLOT( slotUploadMetaJobResult( TDEIO::Job * ) ) );
 }
 
 void Engine::slotUploadMetaJobResult( TDEIO::Job *job )

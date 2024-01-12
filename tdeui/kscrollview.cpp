@@ -44,7 +44,7 @@ KScrollView::KScrollView( TQWidget *parent, const char *name, TQt::WFlags f )
     : TQScrollView( parent, name, f )
 {
     d = new KScrollViewPrivate;
-    connect(&d->timer, TQT_SIGNAL(timeout()), this, TQT_SLOT(scrollTick()));
+    connect(&d->timer, TQ_SIGNAL(timeout()), this, TQ_SLOT(scrollTick()));
 }
 
 KScrollView::~KScrollView()

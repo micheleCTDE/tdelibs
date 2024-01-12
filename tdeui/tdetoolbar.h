@@ -466,8 +466,8 @@ public:
    * You will insert a normal button with connection (or use signals from
    * toolbar):
    * \code
-   * bar->insertButton(icon, id, TQT_SIGNAL(clicked ()), this,
-   *                   TQT_SLOT (slotClick()), true, "click or wait for popup");
+   * bar->insertButton(icon, id, TQ_SIGNAL(clicked ()), this,
+   *                   TQ_SLOT (slotClick()), true, "click or wait for popup");
    * \endcode
    * And then add a delayed popup:
    * \code

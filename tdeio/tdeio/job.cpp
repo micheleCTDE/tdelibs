@@ -137,16 +137,16 @@ Job::Job(bool showProgressInfo) : TQObject(__getJobRoot(), "job"), m_error(0), m
         addMetaData("progress-id", TQString::number(m_progressId));
         //kdDebug(7007) << "Created job " << this << " with progress info -- m_progressId=" << m_progressId << endl;
         // Connect global progress info signals
-        connect( this, TQT_SIGNAL( percent( TDEIO::Job*, unsigned long ) ),
-                 Observer::self(), TQT_SLOT( slotPercent( TDEIO::Job*, unsigned long ) ) );
-        connect( this, TQT_SIGNAL( infoMessage( TDEIO::Job*, const TQString & ) ),
-                 Observer::self(), TQT_SLOT( slotInfoMessage( TDEIO::Job*, const TQString & ) ) );
-        connect( this, TQT_SIGNAL( totalSize( TDEIO::Job*, TDEIO::filesize_t ) ),
-                 Observer::self(), TQT_SLOT( slotTotalSize( TDEIO::Job*, TDEIO::filesize_t ) ) );
-        connect( this, TQT_SIGNAL( processedSize( TDEIO::Job*, TDEIO::filesize_t ) ),
-                 Observer::self(), TQT_SLOT( slotProcessedSize( TDEIO::Job*, TDEIO::filesize_t ) ) );
-        connect( this, TQT_SIGNAL( speed( TDEIO::Job*, unsigned long ) ),
-                 Observer::self(), TQT_SLOT( slotSpeed( TDEIO::Job*, unsigned long ) ) );
+        connect( this, TQ_SIGNAL( percent( TDEIO::Job*, unsigned long ) ),
+                 Observer::self(), TQ_SLOT( slotPercent( TDEIO::Job*, unsigned long ) ) );
+        connect( this, TQ_SIGNAL( infoMessage( TDEIO::Job*, const TQString & ) ),
+                 Observer::self(), TQ_SLOT( slotInfoMessage( TDEIO::Job*, const TQString & ) ) );
+        connect( this, TQ_SIGNAL( totalSize( TDEIO::Job*, TDEIO::filesize_t ) ),
+                 Observer::self(), TQ_SLOT( slotTotalSize( TDEIO::Job*, TDEIO::filesize_t ) ) );
+        connect( this, TQ_SIGNAL( processedSize( TDEIO::Job*, TDEIO::filesize_t ) ),
+                 Observer::self(), TQ_SLOT( slotProcessedSize( TDEIO::Job*, TDEIO::filesize_t ) ) );
+        connect( this, TQ_SIGNAL( speed( TDEIO::Job*, unsigned long ) ),
+                 Observer::self(), TQ_SLOT( slotSpeed( TDEIO::Job*, unsigned long ) ) );
     }
     // Don't exit while this job is running
     if (kapp)
@@ -185,15 +185,15 @@ void Job::addSubjob(Job *job, bool inheritMetaData)
     //kdDebug(7007) << "addSubjob(" << job << ") this = " << this << endl;
     subjobs.append(job);
 
-    connect( job, TQT_SIGNAL(result(TDEIO::Job*)),
-             TQT_SLOT(slotResult(TDEIO::Job*)) );
+    connect( job, TQ_SIGNAL(result(TDEIO::Job*)),
+             TQ_SLOT(slotResult(TDEIO::Job*)) );
 
     // Forward information from that subjob.
-    connect( job, TQT_SIGNAL(speed( TDEIO::Job*, unsigned long )),
-             TQT_SLOT(slotSpeed(TDEIO::Job*, unsigned long)) );
+    connect( job, TQ_SIGNAL(speed( TDEIO::Job*, unsigned long )),
+             TQ_SLOT(slotSpeed(TDEIO::Job*, unsigned long)) );
 
-    connect( job, TQT_SIGNAL(infoMessage( TDEIO::Job*, const TQString & )),
-             TQT_SLOT(slotInfoMessage(TDEIO::Job*, const TQString &)) );
+    connect( job, TQ_SIGNAL(infoMessage( TDEIO::Job*, const TQString & )),
+             TQ_SLOT(slotInfoMessage(TDEIO::Job*, const TQString &)) );
 
     if (inheritMetaData)
        job->mergeMetaData(m_outgoingMetaData);
@@ -240,7 +240,7 @@ void Job::emitSpeed( unsigned long bytes_per_second )
   if ( !m_speedTimer )
   {
     m_speedTimer = new TQTimer();
-    connect( m_speedTimer, TQT_SIGNAL( timeout() ), TQT_SLOT( slotSpeedTimeout() ) );
+    connect( m_speedTimer, TQ_SIGNAL( timeout() ), TQ_SLOT( slotSpeedTimeout() ) );
   }
   emit speed( this, bytes_per_second );
   m_speedTimer->start( 5000 );   // 5 seconds interval should be enough
@@ -478,7 +478,7 @@ SimpleJob::SimpleJob(const KURL& url, int command, const TQByteArray &packedArgs
         kdDebug() << "ERR_MALFORMED_URL" << endl;
         m_error = ERR_MALFORMED_URL;
         m_errorText = m_url.url();
-        TQTimer::singleShot(0, this, TQT_SLOT(slotFinished()) );
+        TQTimer::singleShot(0, this, TQ_SLOT(slotFinished()) );
         return;
     }
 }
@@ -524,38 +524,38 @@ void SimpleJob::start(Slave *slave)
 {
     m_slave = slave;
 
-    connect( m_slave, TQT_SIGNAL( error( int , const TQString & ) ),
-             TQT_SLOT( slotError( int , const TQString & ) ) );
+    connect( m_slave, TQ_SIGNAL( error( int , const TQString & ) ),
+             TQ_SLOT( slotError( int , const TQString & ) ) );
 
-    connect( m_slave, TQT_SIGNAL( warning( const TQString & ) ),
-             TQT_SLOT( slotWarning( const TQString & ) ) );
+    connect( m_slave, TQ_SIGNAL( warning( const TQString & ) ),
+             TQ_SLOT( slotWarning( const TQString & ) ) );
 
-    connect( m_slave, TQT_SIGNAL( infoMessage( const TQString & ) ),
-             TQT_SLOT( slotInfoMessage( const TQString & ) ) );
+    connect( m_slave, TQ_SIGNAL( infoMessage( const TQString & ) ),
+             TQ_SLOT( slotInfoMessage( const TQString & ) ) );
 
-    connect( m_slave, TQT_SIGNAL( connected() ),
-             TQT_SLOT( slotConnected() ) );
+    connect( m_slave, TQ_SIGNAL( connected() ),
+             TQ_SLOT( slotConnected() ) );
 
-    connect( m_slave, TQT_SIGNAL( finished() ),
-             TQT_SLOT( slotFinished() ) );
+    connect( m_slave, TQ_SIGNAL( finished() ),
+             TQ_SLOT( slotFinished() ) );
 
     if ((extraFlags() & EF_TransferJobDataSent) == 0)
     {
-        connect( m_slave, TQT_SIGNAL( totalSize( TDEIO::filesize_t ) ),
-                 TQT_SLOT( slotTotalSize( TDEIO::filesize_t ) ) );
+        connect( m_slave, TQ_SIGNAL( totalSize( TDEIO::filesize_t ) ),
+                 TQ_SLOT( slotTotalSize( TDEIO::filesize_t ) ) );
 
-        connect( m_slave, TQT_SIGNAL( processedSize( TDEIO::filesize_t ) ),
-                 TQT_SLOT( slotProcessedSize( TDEIO::filesize_t ) ) );
+        connect( m_slave, TQ_SIGNAL( processedSize( TDEIO::filesize_t ) ),
+                 TQ_SLOT( slotProcessedSize( TDEIO::filesize_t ) ) );
 
-        connect( m_slave, TQT_SIGNAL( speed( unsigned long ) ),
-                 TQT_SLOT( slotSpeed( unsigned long ) ) );
+        connect( m_slave, TQ_SIGNAL( speed( unsigned long ) ),
+                 TQ_SLOT( slotSpeed( unsigned long ) ) );
     }
 
-    connect( slave, TQT_SIGNAL( needProgressId() ),
-             TQT_SLOT( slotNeedProgressId() ) );
+    connect( slave, TQ_SIGNAL( needProgressId() ),
+             TQ_SLOT( slotNeedProgressId() ) );
 
-    connect( slave, TQT_SIGNAL(metaData( const TDEIO::MetaData& ) ),
-             TQT_SLOT( slotMetaData( const TDEIO::MetaData& ) ) );
+    connect( slave, TQ_SIGNAL(metaData( const TDEIO::MetaData& ) ),
+             TQ_SLOT( slotMetaData( const TDEIO::MetaData& ) ) );
 
     if (m_window)
     {
@@ -726,8 +726,8 @@ MkdirJob::MkdirJob( const KURL& url, int command,
 
 void MkdirJob::start(Slave *slave)
 {
-    connect( slave, TQT_SIGNAL( redirection(const KURL &) ),
-             TQT_SLOT( slotRedirection(const KURL &) ) );
+    connect( slave, TQ_SIGNAL( redirection(const KURL &) ),
+             TQ_SLOT( slotRedirection(const KURL &) ) );
 
     SimpleJob::start(slave);
 }
@@ -847,8 +847,8 @@ LocalURLJob::LocalURLJob( const KURL& url, int command,
 
 void LocalURLJob::start(Slave *slave)
 {
-    connect( slave, TQT_SIGNAL( localURL(const KURL &, bool) ),
-             TQT_SLOT( slotLocalURL(const KURL &, bool) ) );
+    connect( slave, TQ_SIGNAL( localURL(const KURL &, bool) ),
+             TQ_SLOT( slotLocalURL(const KURL &, bool) ) );
 
     SimpleJob::start(slave);
 }
@@ -888,10 +888,10 @@ void StatJob::start(Slave *slave)
     m_outgoingMetaData.replace( "statSide", m_bSource ? "source" : "dest" );
     m_outgoingMetaData.replace( "details", TQString::number(m_details) );
 
-    connect( slave, TQT_SIGNAL( statEntry( const TDEIO::UDSEntry& ) ),
-             TQT_SLOT( slotStatEntry( const TDEIO::UDSEntry & ) ) );
-    connect( slave, TQT_SIGNAL( redirection(const KURL &) ),
-             TQT_SLOT( slotRedirection(const KURL &) ) );
+    connect( slave, TQ_SIGNAL( statEntry( const TDEIO::UDSEntry& ) ),
+             TQ_SLOT( slotStatEntry( const TDEIO::UDSEntry & ) ) );
+    connect( slave, TQ_SIGNAL( redirection(const KURL &) ),
+             TQ_SLOT( slotRedirection(const KURL &) ) );
 
     SimpleJob::start(slave);
 }
@@ -1193,26 +1193,26 @@ void TransferJob::resume()
 void TransferJob::start(Slave *slave)
 {
     assert(slave);
-    connect( slave, TQT_SIGNAL( data( const TQByteArray & ) ),
-             TQT_SLOT( slotData( const TQByteArray & ) ) );
+    connect( slave, TQ_SIGNAL( data( const TQByteArray & ) ),
+             TQ_SLOT( slotData( const TQByteArray & ) ) );
 
-    connect( slave, TQT_SIGNAL( dataReq() ),
-             TQT_SLOT( slotDataReq() ) );
+    connect( slave, TQ_SIGNAL( dataReq() ),
+             TQ_SLOT( slotDataReq() ) );
 
-    connect( slave, TQT_SIGNAL( redirection(const KURL &) ),
-             TQT_SLOT( slotRedirection(const KURL &) ) );
+    connect( slave, TQ_SIGNAL( redirection(const KURL &) ),
+             TQ_SLOT( slotRedirection(const KURL &) ) );
 
-    connect( slave, TQT_SIGNAL(mimeType( const TQString& ) ),
-             TQT_SLOT( slotMimetype( const TQString& ) ) );
+    connect( slave, TQ_SIGNAL(mimeType( const TQString& ) ),
+             TQ_SLOT( slotMimetype( const TQString& ) ) );
 
-    connect( slave, TQT_SIGNAL(errorPage() ),
-             TQT_SLOT( slotErrorPage() ) );
+    connect( slave, TQ_SIGNAL(errorPage() ),
+             TQ_SLOT( slotErrorPage() ) );
 
-    connect( slave, TQT_SIGNAL( needSubURLData() ),
-             TQT_SLOT( slotNeedSubURLData() ) );
+    connect( slave, TQ_SIGNAL( needSubURLData() ),
+             TQ_SLOT( slotNeedSubURLData() ) );
 
-    connect( slave, TQT_SIGNAL(canResume( TDEIO::filesize_t ) ),
-             TQT_SLOT( slotCanResume( TDEIO::filesize_t ) ) );
+    connect( slave, TQ_SIGNAL(canResume( TDEIO::filesize_t ) ),
+             TQ_SLOT( slotCanResume( TDEIO::filesize_t ) ) );
 
     if (slave->suspended())
     {
@@ -1231,8 +1231,8 @@ void TransferJob::slotNeedSubURLData()
     // Job needs data from subURL.
     m_subJob = TDEIO::get( m_subUrl, false, false);
     suspend(); // Put job on hold until we have some data.
-    connect(m_subJob, TQT_SIGNAL( data(TDEIO::Job*,const TQByteArray &)),
-            TQT_SLOT( slotSubURLData(TDEIO::Job*,const TQByteArray &)));
+    connect(m_subJob, TQ_SIGNAL( data(TDEIO::Job*,const TQByteArray &)),
+            TQ_SLOT( slotSubURLData(TDEIO::Job*,const TQByteArray &)));
     addSubjob(m_subJob);
 }
 
@@ -1425,7 +1425,7 @@ TransferJob *TDEIO::http_post( const KURL& url, const TQByteArray &postData, boo
                                          packedArgs, postData, showProgressInfo );
 
     if (redirection)
-      TQTimer::singleShot(0, job, TQT_SLOT(slotPostRedirection()) );
+      TQTimer::singleShot(0, job, TQ_SLOT(slotPostRedirection()) );
 
     return job;
 }
@@ -1458,10 +1458,10 @@ StoredTransferJob::StoredTransferJob(const KURL& url, int command,
     : TransferJob( url, command, packedArgs, _staticData, showProgressInfo ),
       m_uploadOffset( 0 )
 {
-    connect( this, TQT_SIGNAL( data( TDEIO::Job *, const TQByteArray & ) ),
-             TQT_SLOT( slotStoredData( TDEIO::Job *, const TQByteArray & ) ) );
-    connect( this, TQT_SIGNAL( dataReq( TDEIO::Job *, TQByteArray & ) ),
-             TQT_SLOT( slotStoredDataReq( TDEIO::Job *, TQByteArray & ) ) );
+    connect( this, TQ_SIGNAL( data( TDEIO::Job *, const TQByteArray & ) ),
+             TQ_SLOT( slotStoredData( TDEIO::Job *, const TQByteArray & ) ) );
+    connect( this, TQ_SIGNAL( dataReq( TDEIO::Job *, TQByteArray & ) ),
+             TQ_SLOT( slotStoredDataReq( TDEIO::Job *, TQByteArray & ) ) );
 }
 
 void StoredTransferJob::setData( const TQByteArray& arr )
@@ -1589,8 +1589,8 @@ DirectCopyJob::DirectCopyJob( const KURL& url, int command,
 
 void DirectCopyJob::start( Slave* slave )
 {
-    connect( slave, TQT_SIGNAL(canResume( TDEIO::filesize_t ) ),
-             TQT_SLOT( slotCanResume( TDEIO::filesize_t ) ) );
+    connect( slave, TQ_SIGNAL(canResume( TDEIO::filesize_t ) ),
+             TQ_SLOT( slotCanResume( TDEIO::filesize_t ) ) );
     SimpleJob::start(slave);
 }
 
@@ -1637,7 +1637,7 @@ FileCopyJob::FileCopyJob( const KURL& src, const KURL& dest, int permissions,
     d->m_delJob = 0;
     d->m_sourceSize = (TDEIO::filesize_t) -1;
     d->m_modificationTime = static_cast<time_t>( -1 );
-    TQTimer::singleShot(0, this, TQT_SLOT(slotStart()));
+    TQTimer::singleShot(0, this, TQ_SLOT(slotStart()));
 }
 
 void FileCopyJob::slotStart()
@@ -1731,8 +1731,8 @@ void FileCopyJob::startCopyJob(const KURL &slave_url)
     m_copyJob = new DirectCopyJob(slave_url, CMD_COPY, packedArgs, false);
     addSubjob( m_copyJob );
     connectSubjob( m_copyJob );
-    connect( m_copyJob, TQT_SIGNAL(canResume(TDEIO::Job *, TDEIO::filesize_t)),
-             TQT_SLOT( slotCanResume(TDEIO::Job *, TDEIO::filesize_t)));
+    connect( m_copyJob, TQ_SIGNAL(canResume(TDEIO::Job *, TDEIO::filesize_t)),
+             TQ_SLOT( slotCanResume(TDEIO::Job *, TDEIO::filesize_t)));
 }
 
 void FileCopyJob::startRenameJob(const KURL &slave_url)
@@ -1745,14 +1745,14 @@ void FileCopyJob::startRenameJob(const KURL &slave_url)
 
 void FileCopyJob::connectSubjob( SimpleJob * job )
 {
-    connect( job, TQT_SIGNAL(totalSize( TDEIO::Job*, TDEIO::filesize_t )),
-             this, TQT_SLOT( slotTotalSize(TDEIO::Job*, TDEIO::filesize_t)) );
+    connect( job, TQ_SIGNAL(totalSize( TDEIO::Job*, TDEIO::filesize_t )),
+             this, TQ_SLOT( slotTotalSize(TDEIO::Job*, TDEIO::filesize_t)) );
 
-    connect( job, TQT_SIGNAL(processedSize( TDEIO::Job*, TDEIO::filesize_t )),
-             this, TQT_SLOT( slotProcessedSize(TDEIO::Job*, TDEIO::filesize_t)) );
+    connect( job, TQ_SIGNAL(processedSize( TDEIO::Job*, TDEIO::filesize_t )),
+             this, TQ_SLOT( slotProcessedSize(TDEIO::Job*, TDEIO::filesize_t)) );
 
-    connect( job, TQT_SIGNAL(percent( TDEIO::Job*, unsigned long )),
-             this, TQT_SLOT( slotPercent(TDEIO::Job*, unsigned long)) );
+    connect( job, TQ_SIGNAL(percent( TDEIO::Job*, unsigned long )),
+             this, TQ_SLOT( slotPercent(TDEIO::Job*, unsigned long)) );
 
 }
 
@@ -1800,10 +1800,10 @@ void FileCopyJob::startDataPump()
 
     // The first thing the put job will tell us is whether we can
     // resume or not (this is always emitted)
-    connect( m_putJob, TQT_SIGNAL(canResume(TDEIO::Job *, TDEIO::filesize_t)),
-             TQT_SLOT( slotCanResume(TDEIO::Job *, TDEIO::filesize_t)));
-    connect( m_putJob, TQT_SIGNAL(dataReq(TDEIO::Job *, TQByteArray&)),
-             TQT_SLOT( slotDataReq(TDEIO::Job *, TQByteArray&)));
+    connect( m_putJob, TQ_SIGNAL(canResume(TDEIO::Job *, TDEIO::filesize_t)),
+             TQ_SLOT( slotCanResume(TDEIO::Job *, TDEIO::filesize_t)));
+    connect( m_putJob, TQ_SIGNAL(dataReq(TDEIO::Job *, TQByteArray&)),
+             TQ_SLOT( slotDataReq(TDEIO::Job *, TQByteArray&)));
     addSubjob( m_putJob );
 }
 
@@ -1862,8 +1862,8 @@ void FileCopyJob::slotCanResume( TDEIO::Job* job, TDEIO::filesize_t offset )
                 m_getJob->addMetaData( "resume", TDEIO::number(offset) );
 
                 // Might or might not get emitted
-                connect( m_getJob, TQT_SIGNAL(canResume(TDEIO::Job *, TDEIO::filesize_t)),
-                         TQT_SLOT( slotCanResume(TDEIO::Job *, TDEIO::filesize_t)));
+                connect( m_getJob, TQ_SIGNAL(canResume(TDEIO::Job *, TDEIO::filesize_t)),
+                         TQ_SLOT( slotCanResume(TDEIO::Job *, TDEIO::filesize_t)));
             }
             m_putJob->slave()->setOffset( offset );
 
@@ -1872,10 +1872,10 @@ void FileCopyJob::slotCanResume( TDEIO::Job* job, TDEIO::filesize_t offset )
             connectSubjob( m_getJob ); // Progress info depends on get
             m_getJob->resume(); // Order a beer
 
-            connect( m_getJob, TQT_SIGNAL(data(TDEIO::Job*,const TQByteArray&)),
-                     TQT_SLOT( slotData(TDEIO::Job*,const TQByteArray&)) );
-            connect( m_getJob, TQT_SIGNAL(mimetype(TDEIO::Job*,const TQString&) ),
-                     TQT_SLOT(slotMimetype(TDEIO::Job*,const TQString&)) );
+            connect( m_getJob, TQ_SIGNAL(data(TDEIO::Job*,const TQByteArray&)),
+                     TQ_SLOT( slotData(TDEIO::Job*,const TQByteArray&)) );
+            connect( m_getJob, TQ_SIGNAL(mimetype(TDEIO::Job*,const TQString&) ),
+                     TQ_SLOT(slotMimetype(TDEIO::Job*,const TQString&)) );
         }
         else // copyjob
         {
@@ -2104,9 +2104,9 @@ void ListJob::slotListEntries( const TDEIO::UDSEntryList& list )
                                                prefix + filename + "/",
                                                includeHidden);
                     Scheduler::scheduleJob(job);
-                    connect(job, TQT_SIGNAL(entries( TDEIO::Job *,
+                    connect(job, TQ_SIGNAL(entries( TDEIO::Job *,
                                                  const TDEIO::UDSEntryList& )),
-                            TQT_SLOT( gotEntries( TDEIO::Job*,
+                            TQ_SLOT( gotEntries( TDEIO::Job*,
                                               const TDEIO::UDSEntryList& )));
                     addSubjob(job);
                 }
@@ -2239,15 +2239,15 @@ void ListJob::start(Slave *slave)
     {
         m_error = ERR_ACCESS_DENIED;
         m_errorText = m_url.url();
-        TQTimer::singleShot(0, this, TQT_SLOT(slotFinished()) );
+        TQTimer::singleShot(0, this, TQ_SLOT(slotFinished()) );
         return;
     }
-    connect( slave, TQT_SIGNAL( listEntries( const TDEIO::UDSEntryList& )),
-             TQT_SLOT( slotListEntries( const TDEIO::UDSEntryList& )));
-    connect( slave, TQT_SIGNAL( totalSize( TDEIO::filesize_t ) ),
-             TQT_SLOT( slotTotalSize( TDEIO::filesize_t ) ) );
-    connect( slave, TQT_SIGNAL( redirection(const KURL &) ),
-             TQT_SLOT( slotRedirection(const KURL &) ) );
+    connect( slave, TQ_SIGNAL( listEntries( const TDEIO::UDSEntryList& )),
+             TQ_SLOT( slotListEntries( const TDEIO::UDSEntryList& )));
+    connect( slave, TQ_SIGNAL( totalSize( TDEIO::filesize_t ) ),
+             TQ_SLOT( slotTotalSize( TDEIO::filesize_t ) ) );
+    connect( slave, TQ_SIGNAL( redirection(const KURL &) ),
+             TQ_SLOT( slotRedirection(const KURL &) ) );
 
     SimpleJob::start(slave);
 }
@@ -2290,13 +2290,13 @@ CopyJob::CopyJob( const KURL::List& src, const KURL& dest, CopyMode mode, bool a
     d->m_globalDestinationState = destinationState;
 
     if ( showProgressInfo ) {
-        connect( this, TQT_SIGNAL( totalFiles( TDEIO::Job*, unsigned long ) ),
-                 Observer::self(), TQT_SLOT( slotTotalFiles( TDEIO::Job*, unsigned long ) ) );
+        connect( this, TQ_SIGNAL( totalFiles( TDEIO::Job*, unsigned long ) ),
+                 Observer::self(), TQ_SLOT( slotTotalFiles( TDEIO::Job*, unsigned long ) ) );
 
-        connect( this, TQT_SIGNAL( totalDirs( TDEIO::Job*, unsigned long ) ),
-                 Observer::self(), TQT_SLOT( slotTotalDirs( TDEIO::Job*, unsigned long ) ) );
+        connect( this, TQ_SIGNAL( totalDirs( TDEIO::Job*, unsigned long ) ),
+                 Observer::self(), TQ_SLOT( slotTotalDirs( TDEIO::Job*, unsigned long ) ) );
     }
-    TQTimer::singleShot(0, this, TQT_SLOT(slotStart()));
+    TQTimer::singleShot(0, this, TQ_SLOT(slotStart()));
     /**
        States:
        STATE_STATING for the dest
@@ -2327,7 +2327,7 @@ void CopyJob::slotStart()
     */
     m_reportTimer = new TQTimer(this);
 
-    connect(m_reportTimer,TQT_SIGNAL(timeout()),this,TQT_SLOT(slotReport()));
+    connect(m_reportTimer,TQ_SIGNAL(timeout()),this,TQ_SLOT(slotReport()));
     m_reportTimer->start(REPORT_TIMEOUT,false);
 
     // Stat the dest
@@ -2841,9 +2841,9 @@ void CopyJob::startListing( const KURL & src )
     d->m_bURLDirty = true;
     ListJob * newjob = listRecursive( src, false );
     newjob->setUnrestricted(true);
-    connect(newjob, TQT_SIGNAL(entries( TDEIO::Job *,
+    connect(newjob, TQ_SIGNAL(entries( TDEIO::Job *,
                                     const TDEIO::UDSEntryList& )),
-            TQT_SLOT( slotEntries( TDEIO::Job*,
+            TQ_SLOT( slotEntries( TDEIO::Job*,
                                const TDEIO::UDSEntryList& )));
     addSubjob( newjob );
 }
@@ -3548,10 +3548,10 @@ void CopyJob::copyNextFile()
             d->m_bURLDirty = true;
         }
         addSubjob(newjob);
-        connect( newjob, TQT_SIGNAL( processedSize( TDEIO::Job*, TDEIO::filesize_t ) ),
-                 this, TQT_SLOT( slotProcessedSize( TDEIO::Job*, TDEIO::filesize_t ) ) );
-        connect( newjob, TQT_SIGNAL( totalSize( TDEIO::Job*, TDEIO::filesize_t ) ),
-                 this, TQT_SLOT( slotTotalSize( TDEIO::Job*, TDEIO::filesize_t ) ) );
+        connect( newjob, TQ_SIGNAL( processedSize( TDEIO::Job*, TDEIO::filesize_t ) ),
+                 this, TQ_SLOT( slotProcessedSize( TDEIO::Job*, TDEIO::filesize_t ) ) );
+        connect( newjob, TQ_SIGNAL( totalSize( TDEIO::Job*, TDEIO::filesize_t ) ),
+                 this, TQ_SLOT( slotTotalSize( TDEIO::Job*, TDEIO::filesize_t ) ) );
     }
     else
     {
@@ -4031,29 +4031,29 @@ DeleteJob::DeleteJob( const KURL::List& src, bool /*shred*/, bool showProgressIn
 {
   if ( showProgressInfo ) {
 
-     connect( this, TQT_SIGNAL( totalFiles( TDEIO::Job*, unsigned long ) ),
-              Observer::self(), TQT_SLOT( slotTotalFiles( TDEIO::Job*, unsigned long ) ) );
+     connect( this, TQ_SIGNAL( totalFiles( TDEIO::Job*, unsigned long ) ),
+              Observer::self(), TQ_SLOT( slotTotalFiles( TDEIO::Job*, unsigned long ) ) );
 
-     connect( this, TQT_SIGNAL( totalDirs( TDEIO::Job*, unsigned long ) ),
-              Observer::self(), TQT_SLOT( slotTotalDirs( TDEIO::Job*, unsigned long ) ) );
+     connect( this, TQ_SIGNAL( totalDirs( TDEIO::Job*, unsigned long ) ),
+              Observer::self(), TQ_SLOT( slotTotalDirs( TDEIO::Job*, unsigned long ) ) );
 
      // See slotReport
-     /*connect( this, TQT_SIGNAL( processedFiles( TDEIO::Job*, unsigned long ) ),
-      m_observer, TQT_SLOT( slotProcessedFiles( TDEIO::Job*, unsigned long ) ) );
+     /*connect( this, TQ_SIGNAL( processedFiles( TDEIO::Job*, unsigned long ) ),
+      m_observer, TQ_SLOT( slotProcessedFiles( TDEIO::Job*, unsigned long ) ) );
 
-      connect( this, TQT_SIGNAL( processedDirs( TDEIO::Job*, unsigned long ) ),
-      m_observer, TQT_SLOT( slotProcessedDirs( TDEIO::Job*, unsigned long ) ) );
+      connect( this, TQ_SIGNAL( processedDirs( TDEIO::Job*, unsigned long ) ),
+      m_observer, TQ_SLOT( slotProcessedDirs( TDEIO::Job*, unsigned long ) ) );
 
-      connect( this, TQT_SIGNAL( deleting( TDEIO::Job*, const KURL& ) ),
-      m_observer, TQT_SLOT( slotDeleting( TDEIO::Job*, const KURL& ) ) );*/
+      connect( this, TQ_SIGNAL( deleting( TDEIO::Job*, const KURL& ) ),
+      m_observer, TQ_SLOT( slotDeleting( TDEIO::Job*, const KURL& ) ) );*/
 
      m_reportTimer=new TQTimer(this);
-     connect(m_reportTimer,TQT_SIGNAL(timeout()),this,TQT_SLOT(slotReport()));
+     connect(m_reportTimer,TQ_SIGNAL(timeout()),this,TQ_SLOT(slotReport()));
      //this will update the report dialog with 5 Hz, I think this is fast enough, aleXXX
      m_reportTimer->start(REPORT_TIMEOUT,false);
   }
 
-  TQTimer::singleShot(0, this, TQT_SLOT(slotStart()));
+  TQTimer::singleShot(0, this, TQ_SLOT(slotStart()));
 }
 
 void DeleteJob::slotStart()
@@ -4379,9 +4379,9 @@ void DeleteJob::slotResult( Job *job )
                 ListJob *newjob = listRecursive( url, false );
                 newjob->setUnrestricted(true); // No KIOSK restrictions
                 Scheduler::scheduleJob(newjob);
-                connect(newjob, TQT_SIGNAL(entries( TDEIO::Job *,
+                connect(newjob, TQ_SIGNAL(entries( TDEIO::Job *,
                                                 const TDEIO::UDSEntryList& )),
-                        TQT_SLOT( slotEntries( TDEIO::Job*,
+                        TQ_SLOT( slotEntries( TDEIO::Job*,
                                            const TDEIO::UDSEntryList& )));
                 addSubjob(newjob);
             } else {

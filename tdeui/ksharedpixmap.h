@@ -41,7 +41,7 @@ class TDESharedPixmapPrivate;
  * An example: copy from a shared pixmap:
  * \code
  *   TDESharedPixmap *pm = new TDESharedPixmap;
- *   connect(pm, TQT_SIGNAL(done(bool)), TQT_SLOT(slotDone(bool)));
+ *   connect(pm, TQ_SIGNAL(done(bool)), TQ_SLOT(slotDone(bool)));
  *   pm->loadFromShared("My Pixmap");
  * \endcode
  *

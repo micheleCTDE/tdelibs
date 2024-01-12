@@ -365,8 +365,8 @@ changed. So to make your application aware of changes use the following code:
 
      #include <tdeabc/distributionlist.h>
 
- 1:  connect( TDEABC::DistributionListWatcher::self(), SIGNAL( changed() ),
- 2:           this, SLOT( slotDistributionListChanged() ) );
+ 1:  connect( TDEABC::DistributionListWatcher::self(), TQ_SIGNAL( changed() ),
+ 2:           this, TQ_SLOT( slotDistributionListChanged() ) );
 
 You see, as usual, easy ;)
 

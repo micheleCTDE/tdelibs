@@ -67,8 +67,8 @@ KPrintAction::~KPrintAction()
 
 void KPrintAction::initialize(PrinterType type, TQWidget *parentWidget)
 {
-	connect(popupMenu(), TQT_SIGNAL(aboutToShow()), TQT_SLOT(slotAboutToShow()));
-	connect(popupMenu(), TQT_SIGNAL(activated(int)), TQT_SLOT(slotActivated(int)));
+	connect(popupMenu(), TQ_SIGNAL(aboutToShow()), TQ_SLOT(slotAboutToShow()));
+	connect(popupMenu(), TQ_SIGNAL(activated(int)), TQ_SLOT(slotActivated(int)));
 
 	d->type = type;
 	d->parentWidget = parentWidget;

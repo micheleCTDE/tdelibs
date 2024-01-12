@@ -49,7 +49,7 @@ Asynchronous publishing is better for responsiveness. Example:
  
 \code
 DNSSD::PublicService *service = new DNSSD::PublicService("My files","_http._tcp",80);
-connect(service,TQT_SIGNAL(published(bool)),this,TQT_SLOT(wasPublished(bool)));
+connect(service,TQ_SIGNAL(published(bool)),this,TQ_SLOT(wasPublished(bool)));
 service->publishAsync();
 \endcode
  

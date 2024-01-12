@@ -119,8 +119,8 @@ PartManager::~PartManager()
 {
   for ( TQPtrListIterator<TQWidget> it( d->m_managedTopLevelWidgets );
         it.current(); ++it )
-    disconnect( it.current(), TQT_SIGNAL( destroyed() ),
-                this, TQT_SLOT( slotManagedTopLevelWidgetDestroyed() ) );
+    disconnect( it.current(), TQ_SIGNAL( destroyed() ),
+                this, TQ_SLOT( slotManagedTopLevelWidgetDestroyed() ) );
 
   for ( TQPtrListIterator<Part> it( d->m_parts ); it.current(); ++it )
   {
@@ -455,8 +455,8 @@ void PartManager::setActivePart( Part *part, TQWidget *widget )
     TQApplication::sendEvent( oldActivePart, &ev );
     if ( oldActiveWidget )
     {
-      disconnect( oldActiveWidget, TQT_SIGNAL( destroyed() ),
-                  this, TQT_SLOT( slotWidgetDestroyed() ) );
+      disconnect( oldActiveWidget, TQ_SIGNAL( destroyed() ),
+                  this, TQ_SLOT( slotWidgetDestroyed() ) );
       TQApplication::sendEvent( oldActiveWidget, &ev );
     }
 
@@ -473,8 +473,8 @@ void PartManager::setActivePart( Part *part, TQWidget *widget )
     TQApplication::sendEvent( d->m_activePart, &ev );
     if ( d->m_activeWidget )
     {
-      connect( d->m_activeWidget, TQT_SIGNAL( destroyed() ),
-               this, TQT_SLOT( slotWidgetDestroyed() ) );
+      connect( d->m_activeWidget, TQ_SIGNAL( destroyed() ),
+               this, TQ_SLOT( slotWidgetDestroyed() ) );
       TQApplication::sendEvent( d->m_activeWidget, &ev );
     }
   }
@@ -568,8 +568,8 @@ void PartManager::addManagedTopLevelWidget( const TQWidget *topLevel )
     return;
 
   d->m_managedTopLevelWidgets.append( topLevel );
-  connect( topLevel, TQT_SIGNAL( destroyed() ),
-           this, TQT_SLOT( slotManagedTopLevelWidgetDestroyed() ) );
+  connect( topLevel, TQ_SIGNAL( destroyed() ),
+           this, TQ_SLOT( slotManagedTopLevelWidgetDestroyed() ) );
 }
 
 void PartManager::removeManagedTopLevelWidget( const TQWidget *topLevel )

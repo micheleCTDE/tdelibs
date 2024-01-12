@@ -99,18 +99,18 @@ TDEActionSelector::TDEActionSelector( TQWidget *parent, const char *name )
 
   loadIcons();
 
-  connect( d->btnAdd, TQT_SIGNAL(clicked()), this, TQT_SLOT(buttonAddClicked()) );
-  connect( d->btnRemove, TQT_SIGNAL(clicked()), this, TQT_SLOT(buttonRemoveClicked()) );
-  connect( d->btnUp, TQT_SIGNAL(clicked()), this, TQT_SLOT(buttonUpClicked()) );
-  connect( d->btnDown, TQT_SIGNAL(clicked()), this, TQT_SLOT(buttonDownClicked()) );
-  connect( d->availableListBox, TQT_SIGNAL(doubleClicked(TQListBoxItem*)),
-           this, TQT_SLOT(itemDoubleClicked(TQListBoxItem*)) );
-  connect( d->selectedListBox, TQT_SIGNAL(doubleClicked(TQListBoxItem*)),
-           this, TQT_SLOT(itemDoubleClicked(TQListBoxItem*)) );
-  connect( d->availableListBox, TQT_SIGNAL(currentChanged(TQListBoxItem*)),
-           this, TQT_SLOT(slotCurrentChanged(TQListBoxItem *)) );
-  connect( d->selectedListBox, TQT_SIGNAL(currentChanged(TQListBoxItem*)),
-           this, TQT_SLOT(slotCurrentChanged(TQListBoxItem *)) );
+  connect( d->btnAdd, TQ_SIGNAL(clicked()), this, TQ_SLOT(buttonAddClicked()) );
+  connect( d->btnRemove, TQ_SIGNAL(clicked()), this, TQ_SLOT(buttonRemoveClicked()) );
+  connect( d->btnUp, TQ_SIGNAL(clicked()), this, TQ_SLOT(buttonUpClicked()) );
+  connect( d->btnDown, TQ_SIGNAL(clicked()), this, TQ_SLOT(buttonDownClicked()) );
+  connect( d->availableListBox, TQ_SIGNAL(doubleClicked(TQListBoxItem*)),
+           this, TQ_SLOT(itemDoubleClicked(TQListBoxItem*)) );
+  connect( d->selectedListBox, TQ_SIGNAL(doubleClicked(TQListBoxItem*)),
+           this, TQ_SLOT(itemDoubleClicked(TQListBoxItem*)) );
+  connect( d->availableListBox, TQ_SIGNAL(currentChanged(TQListBoxItem*)),
+           this, TQ_SLOT(slotCurrentChanged(TQListBoxItem *)) );
+  connect( d->selectedListBox, TQ_SIGNAL(currentChanged(TQListBoxItem*)),
+           this, TQ_SLOT(slotCurrentChanged(TQListBoxItem *)) );
 
   d->availableListBox->installEventFilter( this );
   d->selectedListBox->installEventFilter( this );

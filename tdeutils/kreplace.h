@@ -50,14 +50,14 @@ class KReplaceNextDialog;
  *
  *  // Connect signals to code which handles highlighting
  *  // of found text, and on-the-fly replacement.
- *  connect( m_replace, TQT_SIGNAL( highlight( const TQString &, int, int ) ),
- *          this, TQT_SLOT( slotHighlight( const TQString &, int, int ) ) );
+ *  connect( m_replace, TQ_SIGNAL( highlight( const TQString &, int, int ) ),
+ *          this, TQ_SLOT( slotHighlight( const TQString &, int, int ) ) );
  *  // Connect findNext signal - called when pressing the button in the dialog
- *  connect( m_replace, TQT_SIGNAL( findNext() ),
- *          this, TQT_SLOT( slotReplaceNext() ) );
+ *  connect( m_replace, TQ_SIGNAL( findNext() ),
+ *          this, TQ_SLOT( slotReplaceNext() ) );
  *  // Connect replace signal - called when doing a replacement
- *  connect( m_replace, TQT_SIGNAL( replace(const TQString &, int, int, int) ),
- *          this, TQT_SLOT( slotReplace(const TQString &, int, int, int) ) );
+ *  connect( m_replace, TQ_SIGNAL( replace(const TQString &, int, int, int) ),
+ *          this, TQ_SLOT( slotReplace(const TQString &, int, int, int) ) );
  * \endcode
  *  Then initialize the variables determining the "current position"
  *  (to the cursor, if the option FromCursor is set,

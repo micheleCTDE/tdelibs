@@ -134,10 +134,10 @@ BackgroundTest::BackgroundTest()
     : TQObject( 0 )
 {
     m_checker = new BackgroundChecker( Broker::openBroker(), this );
-    connect( m_checker, TQT_SIGNAL(done()),
-             TQT_SLOT(slotDone()) );
-    connect( m_checker, TQT_SIGNAL(misspelling(const TQString&, int)),
-             TQT_SLOT(slotMisspelling(const TQString&, int)) );
+    connect( m_checker, TQ_SIGNAL(done()),
+             TQ_SLOT(slotDone()) );
+    connect( m_checker, TQ_SIGNAL(misspelling(const TQString&, int)),
+             TQ_SLOT(slotMisspelling(const TQString&, int)) );
     m_len = strlen( text );
     m_checker->checkText( text );
     m_timer.start();

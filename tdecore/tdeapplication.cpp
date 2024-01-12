@@ -522,7 +522,7 @@ void TDEApplication::installX11EventFilter( TQWidget* filter )
         return;
     if (!x11Filter)
         x11Filter = new TQPtrList<TQWidget>;
-    connect ( filter, TQT_SIGNAL( destroyed() ), this, TQT_SLOT( x11FilterDestroyed() ) );
+    connect ( filter, TQ_SIGNAL( destroyed() ), this, TQ_SLOT( x11FilterDestroyed() ) );
     x11Filter->append( filter );
 }
 
@@ -636,7 +636,7 @@ bool TDEApplication::notify(TQObject *receiver, TQEvent *event)
             if( d->app_started_timer == NULL )
             {
                 d->app_started_timer = new TQTimer( this, "app_started_timer" );
-                connect( d->app_started_timer, TQT_SIGNAL( timeout()), TQT_SLOT( checkAppStartedSlot()));
+                connect( d->app_started_timer, TQ_SIGNAL( timeout()), TQ_SLOT( checkAppStartedSlot()));
             }
             if( !d->app_started_timer->isActive())
                 d->app_started_timer->start( 0, true );
@@ -1065,7 +1065,7 @@ void TDEApplication::init(bool GUIenabled)
     d->oldXIOErrorHandler = XSetIOErrorHandler( kde_xio_errhandler );
 #endif
 
-    connect( this, TQT_SIGNAL( aboutToQuit() ), this, TQT_SIGNAL( shutDown() ) );
+    connect( this, TQ_SIGNAL( aboutToQuit() ), this, TQ_SIGNAL( shutDown() ) );
 
 #ifdef Q_WS_X11 //FIXME(E)
     display = desktop()->x11Display();
@@ -1196,10 +1196,10 @@ DCOPClient *TDEApplication::dcopClient()
     s_DCOPClient->setServerAddress( args->getOption("dcopserver"));
   }
   if( kapp ) {
-    connect(s_DCOPClient, TQT_SIGNAL(attachFailed(const TQString &)),
-            kapp, TQT_SLOT(dcopFailure(const TQString &)));
-    connect(s_DCOPClient, TQT_SIGNAL(blockUserInput(bool) ),
-            kapp, TQT_SLOT(dcopBlockUserInput(bool)) );
+    connect(s_DCOPClient, TQ_SIGNAL(attachFailed(const TQString &)),
+            kapp, TQ_SLOT(dcopFailure(const TQString &)));
+    connect(s_DCOPClient, TQ_SIGNAL(blockUserInput(bool) ),
+            kapp, TQ_SLOT(dcopBlockUserInput(bool)) );
   }
   else
     s_dcopClientNeedsPostInit = true;
@@ -1213,8 +1213,8 @@ void TDEApplication::dcopClientPostInit()
   if( s_dcopClientNeedsPostInit )
     {
     s_dcopClientNeedsPostInit = false;
-    connect(s_DCOPClient, TQT_SIGNAL(blockUserInput(bool) ),
-            TQT_SLOT(dcopBlockUserInput(bool)) );
+    connect(s_DCOPClient, TQ_SIGNAL(blockUserInput(bool) ),
+            TQ_SLOT(dcopBlockUserInput(bool)) );
     s_DCOPClient->bindToApp(); // Make sure we get events from the DCOPClient.
     }
 }
@@ -3021,27 +3021,27 @@ void TDEApplication::invokeBrowser( const TQString &url, const TQCString& startu
 
 void TDEApplication::cut()
 {
-  invokeEditSlot( TQT_SLOT( cut() ) );
+  invokeEditSlot( TQ_SLOT( cut() ) );
 }
 
 void TDEApplication::copy()
 {
-  invokeEditSlot( TQT_SLOT( copy() ) );
+  invokeEditSlot( TQ_SLOT( copy() ) );
 }
 
 void TDEApplication::paste()
 {
-  invokeEditSlot( TQT_SLOT( paste() ) );
+  invokeEditSlot( TQ_SLOT( paste() ) );
 }
 
 void TDEApplication::clear()
 {
-  invokeEditSlot( TQT_SLOT( clear() ) );
+  invokeEditSlot( TQ_SLOT( clear() ) );
 }
 
 void TDEApplication::selectAll()
 {
-  invokeEditSlot( TQT_SLOT( selectAll() ) );
+  invokeEditSlot( TQ_SLOT( selectAll() ) );
 }
 
 void TDEApplication::broadcastKeyCode(unsigned int keyCode)

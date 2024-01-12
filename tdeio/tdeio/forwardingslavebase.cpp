@@ -318,52 +318,52 @@ void ForwardingSlaveBase::connectJob(TDEIO::Job *job)
         kdDebug() << it.key() << " = " << it.data() << endl;
 #endif
 
-    connect( job, TQT_SIGNAL( result(TDEIO::Job *) ),
-             this, TQT_SLOT( slotResult(TDEIO::Job *) ) );
-    connect( job, TQT_SIGNAL( warning(TDEIO::Job *, const TQString &) ),
-             this, TQT_SLOT( slotWarning(TDEIO::Job *, const TQString &) ) );
-    connect( job, TQT_SIGNAL( infoMessage(TDEIO::Job *, const TQString &) ),
-             this, TQT_SLOT( slotInfoMessage(TDEIO::Job *, const TQString &) ) );
-    connect( job, TQT_SIGNAL( totalSize(TDEIO::Job *, TDEIO::filesize_t) ),
-             this, TQT_SLOT( slotTotalSize(TDEIO::Job *, TDEIO::filesize_t) ) );
-    connect( job, TQT_SIGNAL( processedSize(TDEIO::Job *, TDEIO::filesize_t) ),
-             this, TQT_SLOT( slotProcessedSize(TDEIO::Job *, TDEIO::filesize_t) ) );
-    connect( job, TQT_SIGNAL( speed(TDEIO::Job *, unsigned long) ),
-             this, TQT_SLOT( slotSpeed(TDEIO::Job *, unsigned long) ) );
+    connect( job, TQ_SIGNAL( result(TDEIO::Job *) ),
+             this, TQ_SLOT( slotResult(TDEIO::Job *) ) );
+    connect( job, TQ_SIGNAL( warning(TDEIO::Job *, const TQString &) ),
+             this, TQ_SLOT( slotWarning(TDEIO::Job *, const TQString &) ) );
+    connect( job, TQ_SIGNAL( infoMessage(TDEIO::Job *, const TQString &) ),
+             this, TQ_SLOT( slotInfoMessage(TDEIO::Job *, const TQString &) ) );
+    connect( job, TQ_SIGNAL( totalSize(TDEIO::Job *, TDEIO::filesize_t) ),
+             this, TQ_SLOT( slotTotalSize(TDEIO::Job *, TDEIO::filesize_t) ) );
+    connect( job, TQ_SIGNAL( processedSize(TDEIO::Job *, TDEIO::filesize_t) ),
+             this, TQ_SLOT( slotProcessedSize(TDEIO::Job *, TDEIO::filesize_t) ) );
+    connect( job, TQ_SIGNAL( speed(TDEIO::Job *, unsigned long) ),
+             this, TQ_SLOT( slotSpeed(TDEIO::Job *, unsigned long) ) );
 }
 
 void ForwardingSlaveBase::connectSimpleJob(TDEIO::SimpleJob *job)
 {
     connectJob(job);
-    connect( job, TQT_SIGNAL( redirection(TDEIO::Job *, const KURL &) ),
-             this, TQT_SLOT( slotRedirection(TDEIO::Job *, const KURL &) ) );
+    connect( job, TQ_SIGNAL( redirection(TDEIO::Job *, const KURL &) ),
+             this, TQ_SLOT( slotRedirection(TDEIO::Job *, const KURL &) ) );
 }
 
 void ForwardingSlaveBase::connectListJob(TDEIO::ListJob *job)
 {
     connectSimpleJob(job);
-    connect( job, TQT_SIGNAL( entries(TDEIO::Job *, const TDEIO::UDSEntryList &) ),
-             this, TQT_SLOT( slotEntries(TDEIO::Job *, const TDEIO::UDSEntryList &) ) );
+    connect( job, TQ_SIGNAL( entries(TDEIO::Job *, const TDEIO::UDSEntryList &) ),
+             this, TQ_SLOT( slotEntries(TDEIO::Job *, const TDEIO::UDSEntryList &) ) );
 }
 
 void ForwardingSlaveBase::connectTransferJob(TDEIO::TransferJob *job)
 {
     connectSimpleJob(job);
-    connect( job, TQT_SIGNAL( data(TDEIO::Job *, const TQByteArray &) ),
-             this, TQT_SLOT( slotData(TDEIO::Job *, const TQByteArray &) ) );
-    connect( job, TQT_SIGNAL( dataReq(TDEIO::Job *, TQByteArray &) ),
-             this, TQT_SLOT( slotDataReq(TDEIO::Job *, TQByteArray &) ) );
-    connect( job, TQT_SIGNAL( mimetype(TDEIO::Job *, const TQString &) ),
-             this, TQT_SLOT( slotMimetype(TDEIO::Job *, const TQString &) ) );
-    connect( job, TQT_SIGNAL( canResume(TDEIO::Job *, TDEIO::filesize_t) ),
-             this, TQT_SLOT( slotCanResume(TDEIO::Job *, TDEIO::filesize_t) ) );
+    connect( job, TQ_SIGNAL( data(TDEIO::Job *, const TQByteArray &) ),
+             this, TQ_SLOT( slotData(TDEIO::Job *, const TQByteArray &) ) );
+    connect( job, TQ_SIGNAL( dataReq(TDEIO::Job *, TQByteArray &) ),
+             this, TQ_SLOT( slotDataReq(TDEIO::Job *, TQByteArray &) ) );
+    connect( job, TQ_SIGNAL( mimetype(TDEIO::Job *, const TQString &) ),
+             this, TQ_SLOT( slotMimetype(TDEIO::Job *, const TQString &) ) );
+    connect( job, TQ_SIGNAL( canResume(TDEIO::Job *, TDEIO::filesize_t) ),
+             this, TQ_SLOT( slotCanResume(TDEIO::Job *, TDEIO::filesize_t) ) );
 }
 
 void ForwardingSlaveBase::connectLocalURLJob(TDEIO::LocalURLJob *job)
 {
     connectJob(job);
-    connect( job, TQT_SIGNAL( localURL(TDEIO::LocalURLJob *, const KURL&, bool) ),
-             this, TQT_SLOT( slotLocalURL(TDEIO::LocalURLJob *, const KURL&, bool) ) );
+    connect( job, TQ_SIGNAL( localURL(TDEIO::LocalURLJob *, const KURL&, bool) ),
+             this, TQ_SLOT( slotLocalURL(TDEIO::LocalURLJob *, const KURL&, bool) ) );
 }
 
 //////////////////////////////////////////////////////////////////////////////

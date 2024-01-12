@@ -214,8 +214,8 @@ int KMessageBox::createKMessageBox(KDialogBase *dialog, TQPixmap icon,
     KActiveLabel *label2 = new KActiveLabel( qt_text, contents );
     if (!(options & KMessageBox::AllowLink))
     {
-       TQObject::disconnect(label2, TQT_SIGNAL(linkClicked(const TQString &)),
-                  label2, TQT_SLOT(openLink(const TQString &)));
+       TQObject::disconnect(label2, TQ_SIGNAL(linkClicked(const TQString &)),
+                  label2, TQ_SLOT(openLink(const TQString &)));
     }
 
     // We add 10 pixels extra to compensate for some KActiveLabel margins.
@@ -250,8 +250,8 @@ int KMessageBox::createKMessageBox(KDialogBase *dialog, TQPixmap icon,
          label3->setMinimumSize(label3->sizeHint());
          if (!(options & KMessageBox::AllowLink))
          {
-           TQObject::disconnect(label3, TQT_SIGNAL(linkClicked(const TQString &)),
-                               label3, TQT_SLOT(openLink(const TQString &)));
+           TQObject::disconnect(label3, TQ_SIGNAL(linkClicked(const TQString &)),
+                               label3, TQ_SLOT(openLink(const TQString &)));
          }
        } else {
          TQTextEdit* te = new TQTextEdit(details, TQString::null, detailsGroup);

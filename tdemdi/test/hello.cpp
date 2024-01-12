@@ -22,7 +22,7 @@ Hello::Hello( const char *title, const char *text, TQWidget *parentWidget )
     : KMdiChildView(title, parentWidget), t(text), b(0)
 {
     TQTimer *timer = new TQTimer(this);
-    TQObject::connect( timer, TQT_SIGNAL(timeout()), TQT_SLOT(animate()) );
+    TQObject::connect( timer, TQ_SIGNAL(timeout()), TQ_SLOT(animate()) );
     timer->start( 40 );
 
     resize( 260, 130 );

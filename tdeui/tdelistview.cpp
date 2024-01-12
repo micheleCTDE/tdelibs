@@ -109,9 +109,9 @@ public:
       initialFileManagerItem(0)
   {
       renameable.append(0);
-      connect(editor, TQT_SIGNAL(done(TQListViewItem*,int)), listview, TQT_SLOT(doneEditing(TQListViewItem*,int)));
-      connect(editor, TQT_SIGNAL(renameNext(TQListViewItem*,int)), listview, TQT_SLOT(renameNextProxy(TQListViewItem*,int)));
-      connect(editor, TQT_SIGNAL(renamePrev(TQListViewItem*,int)), listview, TQT_SLOT(renamePrevProxy(TQListViewItem*,int)));
+      connect(editor, TQ_SIGNAL(done(TQListViewItem*,int)), listview, TQ_SLOT(doneEditing(TQListViewItem*,int)));
+      connect(editor, TQ_SIGNAL(renameNext(TQListViewItem*,int)), listview, TQ_SLOT(renameNextProxy(TQListViewItem*,int)));
+      connect(editor, TQ_SIGNAL(renamePrev(TQListViewItem*,int)), listview, TQ_SLOT(renamePrevProxy(TQListViewItem*,int)));
   }
 
   ~TDEListViewPrivate ()
@@ -189,9 +189,9 @@ TDEListViewLineEdit::TDEListViewLineEdit(TDEListView *parent)
 {
   setFrame( false );
   hide();
-  connect( parent, TQT_SIGNAL( selectionChanged() ), TQT_SLOT( slotSelectionChanged() ));
-  connect( parent, TQT_SIGNAL( itemRemoved( TQListViewItem * ) ),
-                    TQT_SLOT( slotItemRemoved( TQListViewItem * ) ));
+  connect( parent, TQ_SIGNAL( selectionChanged() ), TQ_SLOT( slotSelectionChanged() ));
+  connect( parent, TQ_SIGNAL( itemRemoved( TQListViewItem * ) ),
+                    TQ_SLOT( slotItemRemoved( TQListViewItem * ) ));
 }
 
 TDEListViewLineEdit::~TDEListViewLineEdit()
@@ -459,42 +459,42 @@ TDEListView::TDEListView( TQWidget *parent, const char *name )
 {
   setDragAutoScroll(true);
 
-  connect( this, TQT_SIGNAL( onViewport() ),
-                   this, TQT_SLOT( slotOnViewport() ) );
-  connect( this, TQT_SIGNAL( onItem( TQListViewItem * ) ),
-                   this, TQT_SLOT( slotOnItem( TQListViewItem * ) ) );
+  connect( this, TQ_SIGNAL( onViewport() ),
+                   this, TQ_SLOT( slotOnViewport() ) );
+  connect( this, TQ_SIGNAL( onItem( TQListViewItem * ) ),
+                   this, TQ_SLOT( slotOnItem( TQListViewItem * ) ) );
 
-  connect (this, TQT_SIGNAL(contentsMoving(int,int)),
-                   this, TQT_SLOT(cleanDropVisualizer()));
-  connect (this, TQT_SIGNAL(contentsMoving(int,int)),
-                   this, TQT_SLOT(cleanItemHighlighter()));
+  connect (this, TQ_SIGNAL(contentsMoving(int,int)),
+                   this, TQ_SLOT(cleanDropVisualizer()));
+  connect (this, TQ_SIGNAL(contentsMoving(int,int)),
+                   this, TQ_SLOT(cleanItemHighlighter()));
 
   slotSettingsChanged(TDEApplication::SETTINGS_MOUSE);
   if (kapp)
   {
-    connect( kapp, TQT_SIGNAL( settingsChanged(int) ), TQT_SLOT( slotSettingsChanged(int) ) );
+    connect( kapp, TQ_SIGNAL( settingsChanged(int) ), TQ_SLOT( slotSettingsChanged(int) ) );
     kapp->addKipcEventMask( KIPC::SettingsChanged );
   }
 
-  connect(&d->autoSelect, TQT_SIGNAL( timeout() ),
-                  this, TQT_SLOT( slotAutoSelect() ) );
-  connect(&d->dragExpand, TQT_SIGNAL( timeout() ),
-                  this, TQT_SLOT( slotDragExpand() ) );
+  connect(&d->autoSelect, TQ_SIGNAL( timeout() ),
+                  this, TQ_SLOT( slotAutoSelect() ) );
+  connect(&d->dragExpand, TQ_SIGNAL( timeout() ),
+                  this, TQ_SLOT( slotDragExpand() ) );
 
   // context menu handling
   if (d->showContextMenusOnPress)
         {
-          connect (this, TQT_SIGNAL (rightButtonPressed (TQListViewItem*, const TQPoint&, int)),
-                           this, TQT_SLOT (emitContextMenu (TQListViewItem*, const TQPoint&, int)));
+          connect (this, TQ_SIGNAL (rightButtonPressed (TQListViewItem*, const TQPoint&, int)),
+                           this, TQ_SLOT (emitContextMenu (TQListViewItem*, const TQPoint&, int)));
         }
   else
         {
-          connect (this, TQT_SIGNAL (rightButtonClicked (TQListViewItem*, const TQPoint&, int)),
-                           this, TQT_SLOT (emitContextMenu (TQListViewItem*, const TQPoint&, int)));
+          connect (this, TQ_SIGNAL (rightButtonClicked (TQListViewItem*, const TQPoint&, int)),
+                           this, TQ_SLOT (emitContextMenu (TQListViewItem*, const TQPoint&, int)));
         }
 
-  connect (this, TQT_SIGNAL (menuShortCutPressed (TDEListView*, TQListViewItem*)),
-                   this, TQT_SLOT (emitContextMenu (TDEListView*, TQListViewItem*)));
+  connect (this, TQ_SIGNAL (menuShortCutPressed (TDEListView*, TQListViewItem*)),
+                   this, TQ_SLOT (emitContextMenu (TDEListView*, TQListViewItem*)));
   d->alternateBackground = TDEGlobalSettings::alternateBackgroundColor();
 }
 
@@ -585,12 +585,12 @@ void TDEListView::slotSettingsChanged(int category)
     d->dragDelay =  TDEGlobalSettings::dndEventDelay();
     d->bUseSingle = TDEGlobalSettings::singleClick();
 
-    disconnect(this, TQT_SIGNAL (mouseButtonClicked (int, TQListViewItem*, const TQPoint &, int)),
-               this, TQT_SLOT (slotMouseButtonClicked (int, TQListViewItem*, const TQPoint &, int)));
+    disconnect(this, TQ_SIGNAL (mouseButtonClicked (int, TQListViewItem*, const TQPoint &, int)),
+               this, TQ_SLOT (slotMouseButtonClicked (int, TQListViewItem*, const TQPoint &, int)));
 
     if( d->bUseSingle )
-      connect (this, TQT_SIGNAL (mouseButtonClicked (int, TQListViewItem*, const TQPoint &, int)),
-               this, TQT_SLOT (slotMouseButtonClicked( int, TQListViewItem*, const TQPoint &, int)));
+      connect (this, TQ_SIGNAL (mouseButtonClicked (int, TQListViewItem*, const TQPoint &, int)),
+               this, TQ_SLOT (slotMouseButtonClicked( int, TQListViewItem*, const TQPoint &, int)));
 
     d->bChangeCursorOverItem = TDEGlobalSettings::changeCursorOverIcon();
     if ( !d->disableAutoSelection )
@@ -607,17 +607,17 @@ void TDEListView::slotSettingsChanged(int category)
 
     if (d->showContextMenusOnPress)
     {
-      disconnect (0L, 0L, this, TQT_SLOT (emitContextMenu (TQListViewItem*, const TQPoint&, int)));
+      disconnect (0L, 0L, this, TQ_SLOT (emitContextMenu (TQListViewItem*, const TQPoint&, int)));
 
-      connect(this, TQT_SIGNAL (rightButtonPressed (TQListViewItem*, const TQPoint&, int)),
-              this, TQT_SLOT (emitContextMenu (TQListViewItem*, const TQPoint&, int)));
+      connect(this, TQ_SIGNAL (rightButtonPressed (TQListViewItem*, const TQPoint&, int)),
+              this, TQ_SLOT (emitContextMenu (TQListViewItem*, const TQPoint&, int)));
     }
     else
     {
-      disconnect (0L, 0L, this, TQT_SLOT (emitContextMenu (TQListViewItem*, const TQPoint&, int)));
+      disconnect (0L, 0L, this, TQ_SLOT (emitContextMenu (TQListViewItem*, const TQPoint&, int)));
 
-      connect(this, TQT_SIGNAL (rightButtonClicked (TQListViewItem*, const TQPoint&, int)),
-              this, TQT_SLOT (emitContextMenu (TQListViewItem*, const TQPoint&, int)));
+      connect(this, TQ_SIGNAL (rightButtonClicked (TQListViewItem*, const TQPoint&, int)),
+              this, TQ_SLOT (emitContextMenu (TQListViewItem*, const TQPoint&, int)));
     }
     break;
 

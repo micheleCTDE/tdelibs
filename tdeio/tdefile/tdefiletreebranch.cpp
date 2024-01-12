@@ -64,32 +64,32 @@ KFileTreeBranch::KFileTreeBranch( KFileTreeView *parent, const KURL& url,
 
     setShowingDotFiles( showHidden );
 
-    connect( this, TQT_SIGNAL( refreshItems(const KFileItemList&)),
-             this, TQT_SLOT  ( slotRefreshItems( const KFileItemList& )));
+    connect( this, TQ_SIGNAL( refreshItems(const KFileItemList&)),
+             this, TQ_SLOT  ( slotRefreshItems( const KFileItemList& )));
 
-    connect( this, TQT_SIGNAL( newItems(const KFileItemList&)),
-             this, TQT_SLOT  ( addItems( const KFileItemList& )));
+    connect( this, TQ_SIGNAL( newItems(const KFileItemList&)),
+             this, TQ_SLOT  ( addItems( const KFileItemList& )));
 
-    connect( this, TQT_SIGNAL( completed(const KURL& )),
-             this,   TQT_SLOT(slCompleted(const KURL&)));
+    connect( this, TQ_SIGNAL( completed(const KURL& )),
+             this,   TQ_SLOT(slCompleted(const KURL&)));
 
-    connect( this, TQT_SIGNAL( started( const KURL& )),
-             this,   TQT_SLOT( slotListerStarted( const KURL& )));
+    connect( this, TQ_SIGNAL( started( const KURL& )),
+             this,   TQ_SLOT( slotListerStarted( const KURL& )));
 
-    connect( this, TQT_SIGNAL( deleteItem( KFileItem* )),
-             this,   TQT_SLOT( slotDeleteItem( KFileItem* )));
+    connect( this, TQ_SIGNAL( deleteItem( KFileItem* )),
+             this,   TQ_SLOT( slotDeleteItem( KFileItem* )));
 
-    connect( this, TQT_SIGNAL( canceled(const KURL&) ),
-             this,   TQT_SLOT( slotCanceled(const KURL&) ));
+    connect( this, TQ_SIGNAL( canceled(const KURL&) ),
+             this,   TQ_SLOT( slotCanceled(const KURL&) ));
 
-    connect( this, TQT_SIGNAL( clear()),
-             this, TQT_SLOT( slotDirlisterClear()));
+    connect( this, TQ_SIGNAL( clear()),
+             this, TQ_SLOT( slotDirlisterClear()));
 
-    connect( this, TQT_SIGNAL( clear(const KURL&)),
-             this, TQT_SLOT( slotDirlisterClearURL(const KURL&)));
+    connect( this, TQ_SIGNAL( clear(const KURL&)),
+             this, TQ_SLOT( slotDirlisterClearURL(const KURL&)));
 
-    connect( this, TQT_SIGNAL( redirection( const KURL& , const KURL& ) ),
-             this, TQT_SLOT( slotRedirect( const KURL&, const KURL& )));
+    connect( this, TQ_SIGNAL( redirection( const KURL& , const KURL& ) ),
+             this, TQ_SLOT( slotRedirect( const KURL&, const KURL& )));
 
     m_openChildrenURLs.append( url );
 }

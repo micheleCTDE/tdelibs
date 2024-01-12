@@ -639,7 +639,7 @@ bool KExtendedSocket::setBufferSize(int rsize, int wsize)
   if (d->qsnIn == NULL)
     {
       d->qsnIn = new TQSocketNotifier(sockfd, TQSocketNotifier::Read);
-      TQObject::connect(d->qsnIn, TQT_SIGNAL(activated(int)), this, TQT_SLOT(socketActivityRead()));
+      TQObject::connect(d->qsnIn, TQ_SIGNAL(activated(int)), this, TQ_SLOT(socketActivityRead()));
       d->qsnIn->setEnabled(true);
     }
 
@@ -687,7 +687,7 @@ bool KExtendedSocket::setBufferSize(int rsize, int wsize)
       if (d->qsnOut == NULL)
 	{
 	  d->qsnOut = new TQSocketNotifier(sockfd, TQSocketNotifier::Write);
-	  TQObject::connect(d->qsnOut, TQT_SIGNAL(activated(int)), this, TQT_SLOT(socketActivityWrite()));
+	  TQObject::connect(d->qsnOut, TQ_SIGNAL(activated(int)), this, TQ_SLOT(socketActivityWrite()));
 	  // if the class is being created now, there's nothing to write yet
 	  // so socketActivityWrite() will get called once and disable
 	  // the notifier
@@ -702,7 +702,7 @@ bool KExtendedSocket::setBufferSize(int rsize, int wsize)
   if (d->emitWrite && d->qsnOut == NULL)
     {
       d->qsnOut = new TQSocketNotifier(sockfd, TQSocketNotifier::Write);
-      TQObject::connect(d->qsnOut, TQT_SIGNAL(activated(int)), this, TQT_SLOT(socketActivityWrite()));
+      TQObject::connect(d->qsnOut, TQ_SIGNAL(activated(int)), this, TQ_SLOT(socketActivityWrite()));
     }
 
   return true;
@@ -783,8 +783,8 @@ int KExtendedSocket::startAsyncLookup()
       d->resRemote.setFlags(flags);
       d->resRemote.setFamily(familyMask);
       d->resRemote.setSocketType(socktype);
-      TQObject::connect(&d->resRemote, TQT_SIGNAL(finished(KResolverResults)), 
-		       this, TQT_SLOT(dnsResultsReady()));
+      TQObject::connect(&d->resRemote, TQ_SIGNAL(finished(KResolverResults)), 
+		       this, TQ_SLOT(dnsResultsReady()));
 
       if (!d->resRemote.start())
 	{
@@ -800,8 +800,8 @@ int KExtendedSocket::startAsyncLookup()
       d->resLocal.setFlags(flags);
       d->resLocal.setFamily(familyMask);
       d->resLocal.setSocketType(socktype);
-      TQObject::connect(&d->resLocal, TQT_SIGNAL(finished(KResolverResults)), 
-		       this, TQT_SLOT(dnsResultsReady()));
+      TQObject::connect(&d->resLocal, TQ_SIGNAL(finished(KResolverResults)), 
+		       this, TQ_SLOT(dnsResultsReady()));
 
       if (!d->resLocal.start())
 	{
@@ -896,7 +896,7 @@ int KExtendedSocket::listen(int N)
     {
       d->status = listening;
       d->qsnIn = new TQSocketNotifier(sockfd, TQSocketNotifier::Read);
-      TQObject::connect(d->qsnIn, TQT_SIGNAL(activated(int)), this, TQT_SLOT(socketActivityRead()));
+      TQObject::connect(d->qsnIn, TQ_SIGNAL(activated(int)), this, TQ_SLOT(socketActivityRead()));
     }
   return retval == -1 ? -1 : 0;
 }
@@ -1218,7 +1218,7 @@ int KExtendedSocket::startAsyncConnect()
   // signal lookupFinished to do connection
   if (d->status < lookupDone)
     {
-      TQObject::connect(this, TQT_SIGNAL(lookupFinished(int)), this, TQT_SLOT(startAsyncConnectSlot()));
+      TQObject::connect(this, TQ_SIGNAL(lookupFinished(int)), this, TQ_SLOT(startAsyncConnectSlot()));
       if (d->status < lookupInProgress)
 	return startAsyncLookup();
       else
@@ -1909,9 +1909,9 @@ void KExtendedSocket::connectionEvent()
 	  // error here is either EWOULDBLOCK or EINPROGRESS
 	  // so, it is a good condition
 	  d->qsnIn = new TQSocketNotifier(sockfd, TQSocketNotifier::Read);
-	  TQObject::connect(d->qsnIn, TQT_SIGNAL(activated(int)), this, TQT_SLOT(socketActivityRead()));
+	  TQObject::connect(d->qsnIn, TQ_SIGNAL(activated(int)), this, TQ_SLOT(socketActivityRead()));
 	  d->qsnOut = new TQSocketNotifier(sockfd, TQSocketNotifier::Write);
-	  TQObject::connect(d->qsnOut, TQT_SIGNAL(activated(int)), this, TQT_SLOT(socketActivityWrite()));
+	  TQObject::connect(d->qsnOut, TQ_SIGNAL(activated(int)), this, TQ_SLOT(socketActivityWrite()));
 
 	  // ok, let the Qt event loop do the selecting for us
 	  return;
@@ -1969,7 +1969,7 @@ void KExtendedSocket::dnsResultsReady()
 
 void KExtendedSocket::startAsyncConnectSlot()
 {
-  TQObject::disconnect(this, TQT_SIGNAL(lookupFinished(int)), this, TQT_SLOT(startAsyncConnectSlot()));
+  TQObject::disconnect(this, TQ_SIGNAL(lookupFinished(int)), this, TQ_SLOT(startAsyncConnectSlot()));
 
   if (d->status == lookupDone)
     startAsyncConnect();

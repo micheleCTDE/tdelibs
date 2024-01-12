@@ -71,7 +71,7 @@ KKeyButton::KKeyButton(TQWidget *parent, const char *name)
 	d = new KKeyButtonPrivate;
 	setFocusPolicy( TQWidget::StrongFocus );
 	m_bEditing = false;
-	connect( this, TQT_SIGNAL(clicked()), this, TQT_SLOT(captureShortcut()) );
+	connect( this, TQ_SIGNAL(clicked()), this, TQ_SLOT(captureShortcut()) );
 	setShortcut( TDEShortcut(), true );
 }
 

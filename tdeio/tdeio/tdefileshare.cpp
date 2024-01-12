@@ -54,12 +54,12 @@ bool KFileShare::s_sharingEnabled;
 KFileSharePrivate::KFileSharePrivate()
 {
   KDirWatch::self()->addFile(FILESHARECONF);
-  connect(KDirWatch::self(), TQT_SIGNAL(dirty (const TQString&)),this,
-          TQT_SLOT(slotFileChange(const TQString &)));
-  connect(KDirWatch::self(), TQT_SIGNAL(created(const TQString&)),this,
-          TQT_SLOT(slotFileChange(const TQString &)));
-  connect(KDirWatch::self(), TQT_SIGNAL(deleted(const TQString&)),this,
-          TQT_SLOT(slotFileChange(const TQString &)));
+  connect(KDirWatch::self(), TQ_SIGNAL(dirty (const TQString&)),this,
+          TQ_SLOT(slotFileChange(const TQString &)));
+  connect(KDirWatch::self(), TQ_SIGNAL(created(const TQString&)),this,
+          TQ_SLOT(slotFileChange(const TQString &)));
+  connect(KDirWatch::self(), TQ_SIGNAL(deleted(const TQString&)),this,
+          TQ_SLOT(slotFileChange(const TQString &)));
 }
 
 KFileSharePrivate::~KFileSharePrivate()

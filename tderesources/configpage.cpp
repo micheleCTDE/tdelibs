@@ -121,14 +121,14 @@ ConfigPage::ConfigPage( TQWidget *parent, const char *name )
   mListView->addColumn( i18n( "Standard" ) );
 
   groupBoxLayout->addWidget( mListView, 1, 0 );
-  connect(  mListView, TQT_SIGNAL( doubleClicked( TQListViewItem *, const TQPoint &, int ) ), this, TQT_SLOT( slotEdit() ) );
+  connect(  mListView, TQ_SIGNAL( doubleClicked( TQListViewItem *, const TQPoint &, int ) ), this, TQ_SLOT( slotEdit() ) );
   KButtonBox *buttonBox = new KButtonBox( groupBox, TQt::Vertical );
-  mAddButton = buttonBox->addButton( i18n( "&Add..." ), this, TQT_SLOT(slotAdd()) );
-  mRemoveButton = buttonBox->addButton( i18n( "&Remove" ), this, TQT_SLOT(slotRemove()) );
+  mAddButton = buttonBox->addButton( i18n( "&Add..." ), this, TQ_SLOT(slotAdd()) );
+  mRemoveButton = buttonBox->addButton( i18n( "&Remove" ), this, TQ_SLOT(slotRemove()) );
   mRemoveButton->setEnabled( false );
-  mEditButton = buttonBox->addButton( i18n( "&Edit..." ), this, TQT_SLOT(slotEdit()) );
+  mEditButton = buttonBox->addButton( i18n( "&Edit..." ), this, TQ_SLOT(slotEdit()) );
   mEditButton->setEnabled( false );
-  mStandardButton = buttonBox->addButton( i18n( "&Use as Standard" ), this, TQT_SLOT(slotStandard()) );
+  mStandardButton = buttonBox->addButton( i18n( "&Use as Standard" ), this, TQ_SLOT(slotStandard()) );
   mStandardButton->setEnabled( false );
   buttonBox->layout();
 
@@ -136,12 +136,12 @@ ConfigPage::ConfigPage( TQWidget *parent, const char *name )
 
   mainLayout->addWidget( groupBox );
 
-  connect( mFamilyCombo, TQT_SIGNAL( activated( int ) ),
-           TQT_SLOT( slotFamilyChanged( int ) ) );
-  connect( mListView, TQT_SIGNAL( selectionChanged() ),
-           TQT_SLOT( slotSelectionChanged() ) );
-  connect( mListView, TQT_SIGNAL( clicked( TQListViewItem * ) ),
-           TQT_SLOT( slotItemClicked( TQListViewItem * ) ) );
+  connect( mFamilyCombo, TQ_SIGNAL( activated( int ) ),
+           TQ_SLOT( slotFamilyChanged( int ) ) );
+  connect( mListView, TQ_SIGNAL( selectionChanged() ),
+           TQ_SLOT( slotSelectionChanged() ) );
+  connect( mListView, TQ_SIGNAL( clicked( TQListViewItem * ) ),
+           TQ_SLOT( slotItemClicked( TQListViewItem * ) ) );
 
   mLastItem = 0;
 

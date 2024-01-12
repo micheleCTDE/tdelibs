@@ -69,10 +69,10 @@ typedef TQValueList<TDEAction *> TDEActionPtrList;
  *
  * \code
  * actionCollection()->setHighlightingEnabled(true);  
- * connect(actionCollection(), TQT_SIGNAL( actionStatusText( const TQString & ) ),
- *           statusBar(), TQT_SLOT( message( const TQString & ) ) );
- * connect(actionCollection(), TQT_SIGNAL( clearStatusText() ),
- *           statusBar(), TQT_SLOT( clear() ) );
+ * connect(actionCollection(), TQ_SIGNAL( actionStatusText( const TQString & ) ),
+ *           statusBar(), TQ_SLOT( message( const TQString & ) ) );
+ * connect(actionCollection(), TQ_SIGNAL( clearStatusText() ),
+ *           statusBar(), TQ_SLOT( clear() ) );
  * \endcode
  */
 class TDEUI_EXPORT TDEActionCollection : public TQObject

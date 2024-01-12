@@ -26,8 +26,8 @@ Win::Win()
 //     l.append( "python" );
 //     t->startProgram( TQString::fromUtf8( "/usr/bin/python" ), l );
 
-    connect( p, TQT_SIGNAL( processExited( int ) ),
-             this, TQT_SLOT( pythonExited( int ) ) );
+    connect( p, TQ_SIGNAL( processExited( int ) ),
+             this, TQ_SLOT( pythonExited( int ) ) );
 }
 
 
@@ -48,8 +48,8 @@ void Win::pythonExited()
     std::cerr << "hee, " << p << std::endl;
     std::cerr << ( ::tqt_cast<TerminalInterface>(p) ) << std::endl;
     // KMessageBox::sorry( this, TQString::fromUtf8( "Exited, status was %1" ).arg( status ) );
-    disconnect(p, TQT_SIGNAL( processExited() ),
-            this, TQT_SLOT( pythonExited() ));
+    disconnect(p, TQ_SIGNAL( processExited() ),
+            this, TQ_SLOT( pythonExited() ));
     TerminalInterface* t = ::tqt_cast<TerminalInterface*>( p );
     TQStrList l;
     l.append( "echo" );

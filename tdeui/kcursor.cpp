@@ -250,8 +250,8 @@ KCursorPrivateAutoHideEventFilter::KCursorPrivateAutoHideEventFilter( TQWidget* 
     , m_isOwnCursor( false )
 {
     m_widget->setMouseTracking( true );
-    connect( &m_autoHideTimer, TQT_SIGNAL( timeout() ),
-             this, TQT_SLOT( hideCursor() ) );
+    connect( &m_autoHideTimer, TQ_SIGNAL( timeout() ),
+             this, TQ_SLOT( hideCursor() ) );
 }
 
 KCursorPrivateAutoHideEventFilter::~KCursorPrivateAutoHideEventFilter()
@@ -392,8 +392,8 @@ void KCursorPrivate::setAutoHideCursor( TQWidget *w, bool enable, bool customEve
         m_eventFilters.insert( w, filter );
         if ( !customEventFilter )
             w->installEventFilter( filter );
-        connect( w, TQT_SIGNAL( destroyed(TQObject*) ),
-                 this, TQT_SLOT( slotWidgetDestroyed(TQObject*) ) );
+        connect( w, TQ_SIGNAL( destroyed(TQObject*) ),
+                 this, TQ_SLOT( slotWidgetDestroyed(TQObject*) ) );
     }
     else
     {
@@ -402,8 +402,8 @@ void KCursorPrivate::setAutoHideCursor( TQWidget *w, bool enable, bool customEve
             return;
         w->removeEventFilter( filter );
         delete filter;
-        disconnect( w, TQT_SIGNAL( destroyed(TQObject*) ),
-                    this, TQT_SLOT( slotWidgetDestroyed(TQObject*) ) );
+        disconnect( w, TQ_SIGNAL( destroyed(TQObject*) ),
+                    this, TQ_SLOT( slotWidgetDestroyed(TQObject*) ) );
     }
 }
 

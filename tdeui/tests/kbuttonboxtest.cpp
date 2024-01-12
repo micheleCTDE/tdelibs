@@ -43,10 +43,10 @@ int main(int argc, char **argv) {
     KButtonBox *bbox = new KButtonBox(w);
     TQPushButton *b = bbox->addButton("OK");
     b->setDefault(true);
-    w->connect(b, TQT_SIGNAL(clicked()),
-	       w, TQT_SLOT(accept()));
-    w->connect(bbox->addButton("Cancel"), TQT_SIGNAL(clicked()),
-	       w, TQT_SLOT(accept()));
+    w->connect(b, TQ_SIGNAL(clicked()),
+	       w, TQ_SLOT(accept()));
+    w->connect(bbox->addButton("Cancel"), TQ_SIGNAL(clicked()),
+	       w, TQ_SLOT(accept()));
     
     bbox->addStretch(1);
     bbox->addButton("Help");
@@ -72,10 +72,10 @@ int main(int argc, char **argv) {
     bbox->addStretch(1);
     TQPushButton *b = bbox->addButton("OK");
     b->setDefault(true);
-    w->connect(b, TQT_SIGNAL(clicked()),
-	       w, TQT_SLOT(accept()));
-    w->connect(bbox->addButton("Cancel"), TQT_SIGNAL(clicked()),
-	       w, TQT_SLOT(accept()));
+    w->connect(b, TQ_SIGNAL(clicked()),
+	       w, TQ_SLOT(accept()));
+    w->connect(bbox->addButton("Cancel"), TQ_SIGNAL(clicked()),
+	       w, TQ_SLOT(accept()));
     bbox->layout();
     tl->addWidget(bbox,0);
     tl->activate();  
@@ -98,10 +98,10 @@ int main(int argc, char **argv) {
     bbox->addStretch(1);
     TQPushButton *b = bbox->addButton("OK");
     b->setDefault(true);
-    w->connect(b, TQT_SIGNAL(clicked()),
-	       w, TQT_SLOT(accept()));
-    w->connect(bbox->addButton("Cancel"), TQT_SIGNAL(clicked()),
-	       w, TQT_SLOT(accept()));
+    w->connect(b, TQ_SIGNAL(clicked()),
+	       w, TQ_SLOT(accept()));
+    w->connect(bbox->addButton("Cancel"), TQ_SIGNAL(clicked()),
+	       w, TQ_SLOT(accept()));
     bbox->addStretch(1);
     bbox->layout();
     tl->addWidget(bbox,0);
@@ -127,10 +127,10 @@ int main(int argc, char **argv) {
     bbox->addStretch(1);
     TQPushButton *b = bbox->addButton("OK");
     b->setDefault(true);
-    w->connect(b, TQT_SIGNAL(clicked()),
-	       w, TQT_SLOT(accept()));
-    w->connect(bbox->addButton("Cancel"), TQT_SIGNAL(clicked()),
-	       w, TQT_SLOT(accept()));
+    w->connect(b, TQ_SIGNAL(clicked()),
+	       w, TQ_SLOT(accept()));
+    w->connect(bbox->addButton("Cancel"), TQ_SIGNAL(clicked()),
+	       w, TQ_SLOT(accept()));
 
     bbox->addButton("Push me and I give you a banana");
     bbox->addStretch(1);
@@ -159,10 +159,10 @@ int main(int argc, char **argv) {
     bbox->addStretch(1);
     TQPushButton *b = bbox->addButton("OK");
     b->setDefault(true);
-    w->connect(b, TQT_SIGNAL(clicked()),
-	       w, TQT_SLOT(accept()));
-    w->connect(bbox->addButton("Cancel"), TQT_SIGNAL(clicked()),
-	       w, TQT_SLOT(accept()));
+    w->connect(b, TQ_SIGNAL(clicked()),
+	       w, TQ_SLOT(accept()));
+    w->connect(bbox->addButton("Cancel"), TQ_SIGNAL(clicked()),
+	       w, TQ_SLOT(accept()));
 
     bbox->addButton("Push me and I give you a banana", true);
     bbox->addStretch(1);
@@ -188,10 +188,10 @@ int main(int argc, char **argv) {
     KButtonBox *bbox = new KButtonBox(w, KButtonBox::Vertical);
     TQPushButton *b = bbox->addButton("OK");
     b->setDefault(true);
-    w->connect(b, TQT_SIGNAL(clicked()),
-	       w, TQT_SLOT(accept()));
-    w->connect(bbox->addButton("Cancel"), TQT_SIGNAL(clicked()),
-	       w, TQT_SLOT(accept()));
+    w->connect(b, TQ_SIGNAL(clicked()),
+	       w, TQ_SLOT(accept()));
+    w->connect(bbox->addButton("Cancel"), TQ_SIGNAL(clicked()),
+	       w, TQ_SLOT(accept()));
 
     bbox->addStretch(1);
     bbox->layout();

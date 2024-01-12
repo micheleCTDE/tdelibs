@@ -114,7 +114,7 @@ class KURL;
  * KComboBox *combo = new KComboBox( true, this, "mywidget" );
  * TDECompletion *comp = combo->completionObject();
  * // Connect to the return pressed signal - optional
- * connect(combo,TQT_SIGNAL(returnPressed(const TQString&)),comp,TQT_SLOT(addItem(const TQString&)));
+ * connect(combo,TQ_SIGNAL(returnPressed(const TQString&)),comp,TQ_SLOT(addItem(const TQString&)));
  *
  * // Provide the to be completed strings. Note that those are separate from the combo's
  * // contents.
@@ -128,7 +128,7 @@ class KURL;
  * KURLCompletion *comp = new KURLCompletion();
  * combo->setCompletionObject( comp );
  * // Connect to the return pressed signal - optional
- * connect(combo,TQT_SIGNAL(returnPressed(const TQString&)),comp,TQT_SLOT(addItem(const TQString&)));
+ * connect(combo,TQ_SIGNAL(returnPressed(const TQString&)),comp,TQ_SLOT(addItem(const TQString&)));
  * \endcode
  *
  * Note that you have to either delete the allocated completion object
@@ -553,8 +553,8 @@ public:
      * use
      *
      * \code
-     * connect( combo, TQT_SIGNAL( activated( const TQString& )),
-     *          combo, TQT_SLOT( addToHistory( const TQString& )));
+     * connect( combo, TQ_SIGNAL( activated( const TQString& )),
+     *          combo, TQ_SLOT( addToHistory( const TQString& )));
      * \endcode
      *
      * Use TQComboBox::setMaxCount() to limit the history.

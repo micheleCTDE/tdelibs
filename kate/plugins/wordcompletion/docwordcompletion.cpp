@@ -146,15 +146,15 @@ DocWordCompletionPluginView::DocWordCompletionPluginView( uint treshold, bool au
   setInstance( KGenericFactory<DocWordCompletionPlugin>::instance() );
 
   (void) new TDEAction( i18n("Reuse Word Above"), CTRL+Key_8, this,
-    TQT_SLOT(completeBackwards()), actionCollection(), "doccomplete_bw" );
+    TQ_SLOT(completeBackwards()), actionCollection(), "doccomplete_bw" );
   (void) new TDEAction( i18n("Reuse Word Below"), CTRL+Key_9, this,
-    TQT_SLOT(completeForwards()), actionCollection(), "doccomplete_fw" );
+    TQ_SLOT(completeForwards()), actionCollection(), "doccomplete_fw" );
   (void) new TDEAction( i18n("Pop Up Completion List"), 0, this,
-    TQT_SLOT(popupCompletionList()), actionCollection(), "doccomplete_pu" );
+    TQ_SLOT(popupCompletionList()), actionCollection(), "doccomplete_pu" );
   (void) new TDEAction( i18n("Shell Completion"), 0, this,
-    TQT_SLOT(shellComplete()), actionCollection(), "doccomplete_sh" );
+    TQ_SLOT(shellComplete()), actionCollection(), "doccomplete_sh" );
   d->autopopup = new TDEToggleAction( i18n("Automatic Completion Popup"), 0, this,
-    TQT_SLOT(toggleAutoPopup()), actionCollection(), "enable_autopopup" );
+    TQ_SLOT(toggleAutoPopup()), actionCollection(), "enable_autopopup" );
 
   d->autopopup->setChecked( autopopup );
   toggleAutoPopup();
@@ -168,8 +168,8 @@ DocWordCompletionPluginView::DocWordCompletionPluginView( uint treshold, bool au
     if ( ! e.isEmpty() )
       d->autopopup->setEnabled( e == "true" );
 
-    connect( view->document(), TQT_SIGNAL(variableChanged(const TQString &, const TQString &)),
-             this, TQT_SLOT(slotVariableChanged(const TQString &, const TQString &)) );
+    connect( view->document(), TQ_SIGNAL(variableChanged(const TQString &, const TQString &)),
+             this, TQ_SLOT(slotVariableChanged(const TQString &, const TQString &)) );
   }
 }
 
@@ -203,15 +203,15 @@ void DocWordCompletionPluginView::popupCompletionList( TQString w )
 void DocWordCompletionPluginView::toggleAutoPopup()
 {
   if ( d->autopopup->isChecked() ) {
-    if ( ! connect( m_view->document(), TQT_SIGNAL(charactersInteractivelyInserted(int ,int ,const TQString&)),
-         this, TQT_SLOT(autoPopupCompletionList()) ))
+    if ( ! connect( m_view->document(), TQ_SIGNAL(charactersInteractivelyInserted(int ,int ,const TQString&)),
+         this, TQ_SLOT(autoPopupCompletionList()) ))
     {
-      connect( m_view->document(), TQT_SIGNAL(textChanged()), this, TQT_SLOT(autoPopupCompletionList()) );
+      connect( m_view->document(), TQ_SIGNAL(textChanged()), this, TQ_SLOT(autoPopupCompletionList()) );
     }
   } else {
-    disconnect( m_view->document(), TQT_SIGNAL(textChanged()), this, TQT_SLOT(autoPopupCompletionList()) );
-    disconnect( m_view->document(), TQT_SIGNAL(charactersInteractivelyInserted(int ,int ,const TQString&)),
-                this, TQT_SLOT(autoPopupCompletionList()) );
+    disconnect( m_view->document(), TQ_SIGNAL(textChanged()), this, TQ_SLOT(autoPopupCompletionList()) );
+    disconnect( m_view->document(), TQ_SIGNAL(charactersInteractivelyInserted(int ,int ,const TQString&)),
+                this, TQ_SLOT(autoPopupCompletionList()) );
 
   }
 }

@@ -44,7 +44,7 @@ bool KDE::PlayObjectCreator::create(const KURL& url, bool createBUS, const TQObj
 	if (m_server.isNull() || url.isEmpty() )
 		return false;
 
-	connect( this, TQT_SIGNAL( playObjectCreated( Arts::PlayObject ) ),
+	connect( this, TQ_SIGNAL( playObjectCreated( Arts::PlayObject ) ),
 			receiver, slot );
 
 	// check if the URL is a local file
@@ -57,8 +57,8 @@ bool KDE::PlayObjectCreator::create(const KURL& url, bool createBUS, const TQObj
 		m_instream = Arts::TDEIOInputStream::_from_base(instream_impl);
 
 		// signal will be called once the ioslave knows the mime-type of the stream
-		connect(instream_impl, TQT_SIGNAL(mimeTypeFound(const TQString &)),
-				 this, TQT_SLOT(slotMimeType(const TQString &)));
+		connect(instream_impl, TQ_SIGNAL(mimeTypeFound(const TQString &)),
+				 this, TQ_SLOT(slotMimeType(const TQString &)));
 
 		// GO!
 		m_instream.openURL(url.url().latin1());

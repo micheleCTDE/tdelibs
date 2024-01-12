@@ -179,7 +179,7 @@ KDE::PlayObject *KDE::PlayObjectFactory::createPlayObject(const KURL& _url, cons
 		d->helper->po = d->playObj;
 		d->helper->ap = d->amanPlay;
 		if( d->playObj->object().isNull() && d->amanPlay )
-			TQObject::connect( d->playObj, TQT_SIGNAL( playObjectCreated() ), d->helper, TQT_SLOT( connectAmanPlay() ) );
+			TQObject::connect( d->playObj, TQ_SIGNAL( playObjectCreated() ), d->helper, TQ_SLOT( connectAmanPlay() ) );
 		else
 			d->helper->connectAmanPlay();
 	}

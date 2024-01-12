@@ -40,14 +40,14 @@ TestService::TestService(const TQString &exec)
 
    proc.start();
 
-   connect(kapp->dcopClient(), TQT_SIGNAL( applicationRegistered(const TQCString&)),
-           this, TQT_SLOT(newApp(const TQCString&)));
-   connect(kapp->dcopClient(), TQT_SIGNAL( applicationRemoved(const TQCString&)),
-           this, TQT_SLOT(endApp(const TQCString&)));
-   connect(&proc, TQT_SIGNAL(processExited(TDEProcess *)),
-           this, TQT_SLOT(appExit()));
+   connect(kapp->dcopClient(), TQ_SIGNAL( applicationRegistered(const TQCString&)),
+           this, TQ_SLOT(newApp(const TQCString&)));
+   connect(kapp->dcopClient(), TQ_SIGNAL( applicationRemoved(const TQCString&)),
+           this, TQ_SLOT(endApp(const TQCString&)));
+   connect(&proc, TQ_SIGNAL(processExited(TDEProcess *)),
+           this, TQ_SLOT(appExit()));
 
-   TQTimer::singleShot(20*1000, this, TQT_SLOT(stop()));
+   TQTimer::singleShot(20*1000, this, TQ_SLOT(stop()));
    result = KService::DCOP_None;
 }
 

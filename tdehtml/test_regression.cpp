@@ -118,7 +118,7 @@ PartMonitor::PartMonitor(TDEHTMLPart *_part)
 {
     m_part = _part;
     m_completed = false;
-    connect(m_part,TQT_SIGNAL(completed()),this,TQT_SLOT(partCompleted()));
+    connect(m_part,TQ_SIGNAL(completed()),this,TQ_SLOT(partCompleted()));
     m_timer_waits = 200;
     m_timeout_timer = new TQTimer(this);
 }
@@ -141,12 +141,12 @@ void PartMonitor::waitForCompletion()
 
         kapp->enter_loop();
 
-        //connect(m_timeout_timer, TQT_SIGNAL(timeout()), this, TQT_SLOT( timeout() ) );
+        //connect(m_timeout_timer, TQ_SIGNAL(timeout()), this, TQ_SLOT( timeout() ) );
         //m_timeout_timer->stop();
 	//m_timeout_timer->start( visual ? 100 : 2, true );
     }
 
-    TQTimer::singleShot( 0, this, TQT_SLOT( finishTimers() ) );
+    TQTimer::singleShot( 0, this, TQ_SLOT( finishTimers() ) );
     kapp->enter_loop();
 }
 
@@ -161,7 +161,7 @@ void PartMonitor::finishTimers()
     --m_timer_waits;
     if ( m_timer_waits && (w && w->winq->hasTimers()) || m_part->inProgress()) {
         // wait a bit
-        TQTimer::singleShot( 10, this, TQT_SLOT(finishTimers() ) );
+        TQTimer::singleShot( 10, this, TQ_SLOT(finishTimers() ) );
         return;
     }
     kapp->exit_loop();
@@ -172,9 +172,9 @@ void PartMonitor::partCompleted()
     m_completed = true;
     RenderWidget::flushWidgetResizes();
     m_timeout_timer->stop();
-    connect(m_timeout_timer, TQT_SIGNAL(timeout()),this, TQT_SLOT( timeout() ) );
+    connect(m_timeout_timer, TQ_SIGNAL(timeout()),this, TQ_SLOT( timeout() ) );
     m_timeout_timer->start( visual ? 100 : 2, true );
-    disconnect(m_part,TQT_SIGNAL(completed()),this,TQT_SLOT(partCompleted()));
+    disconnect(m_part,TQ_SIGNAL(completed()),this,TQ_SLOT(partCompleted()));
 }
 
 static void signal_handler( int )
@@ -593,10 +593,10 @@ int main(int argc, char *argv[])
                                                         args->isSet("genoutput"),
                                                         !args->isSet( "html" ),
                                                         !args->isSet( "js" ));
-    TQObject::connect(part->browserExtension(), TQT_SIGNAL(openURLRequest(const KURL &, const KParts::URLArgs &)),
-		     regressionTest, TQT_SLOT(slotOpenURL(const KURL&, const KParts::URLArgs &)));
-    TQObject::connect(part->browserExtension(), TQT_SIGNAL(resizeTopLevelWidget( int, int )),
-		     regressionTest, TQT_SLOT(resizeTopLevelWidget( int, int )));
+    TQObject::connect(part->browserExtension(), TQ_SIGNAL(openURLRequest(const KURL &, const KParts::URLArgs &)),
+		     regressionTest, TQ_SLOT(slotOpenURL(const KURL&, const KParts::URLArgs &)));
+    TQObject::connect(part->browserExtension(), TQ_SIGNAL(resizeTopLevelWidget( int, int )),
+		     regressionTest, TQ_SLOT(resizeTopLevelWidget( int, int )));
 
     bool result = false;
     QCStringList tests = args->getOptionList("test");

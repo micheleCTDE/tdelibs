@@ -63,7 +63,7 @@ KioslaveTest::KioslaveTest( TQString src, TQString dest, uint op, uint pr )
   // Operation groupbox & buttons
   opButtons = new TQButtonGroup( "Operation", main_widget );
   topLayout->addWidget( opButtons, 10 );
-  connect( opButtons, TQT_SIGNAL(clicked(int)), TQT_SLOT(changeOperation(int)) );
+  connect( opButtons, TQ_SIGNAL(clicked(int)), TQ_SLOT(changeOperation(int)) );
 
   TQBoxLayout *hbLayout = new TQHBoxLayout( opButtons, 15 );
 
@@ -117,7 +117,7 @@ KioslaveTest::KioslaveTest( TQString src, TQString dest, uint op, uint pr )
   // Progress groupbox & buttons
   progressButtons = new TQButtonGroup( "Progress dialog mode", main_widget );
   topLayout->addWidget( progressButtons, 10 );
-  connect( progressButtons, TQT_SIGNAL(clicked(int)), TQT_SLOT(changeProgressMode(int)) );
+  connect( progressButtons, TQ_SIGNAL(clicked(int)), TQ_SLOT(changeProgressMode(int)) );
 
   hbLayout = new TQHBoxLayout( progressButtons, 15 );
 
@@ -145,19 +145,19 @@ KioslaveTest::KioslaveTest( TQString src, TQString dest, uint op, uint pr )
 
   pbStart = new TQPushButton( "&Start", main_widget );
   pbStart->setFixedSize( pbStart->sizeHint() );
-  connect( pbStart, TQT_SIGNAL(clicked()), TQT_SLOT(startJob()) );
+  connect( pbStart, TQ_SIGNAL(clicked()), TQ_SLOT(startJob()) );
   hbLayout->addWidget( pbStart, 5 );
 
   pbStop = new TQPushButton( "Sto&p", main_widget );
   pbStop->setFixedSize( pbStop->sizeHint() );
   pbStop->setEnabled( false );
-  connect( pbStop, TQT_SIGNAL(clicked()), TQT_SLOT(stopJob()) );
+  connect( pbStop, TQ_SIGNAL(clicked()), TQ_SLOT(stopJob()) );
   hbLayout->addWidget( pbStop, 5 );
 
   // close button
   close = new TQPushButton( "&Close", main_widget );
   close->setFixedSize( close->sizeHint() );
-  connect(close, TQT_SIGNAL(clicked()), this, TQT_SLOT(slotQuit()));
+  connect(close, TQ_SIGNAL(clicked()), this, TQ_SLOT(slotQuit()));
 
   topLayout->addWidget( close, 5 );
 
@@ -166,10 +166,10 @@ KioslaveTest::KioslaveTest( TQString src, TQString dest, uint op, uint pr )
 
   slave = 0;
 //  slave = TDEIO::Scheduler::getConnectedSlave(KURL("ftp://ftp.kde.org"));
-  TDEIO::Scheduler::connect(TQT_SIGNAL(slaveConnected(TDEIO::Slave*)),
-	this, TQT_SLOT(slotSlaveConnected()));
-  TDEIO::Scheduler::connect(TQT_SIGNAL(slaveError(TDEIO::Slave*,int,const TQString&)),
-	this, TQT_SLOT(slotSlaveError()));
+  TDEIO::Scheduler::connect(TQ_SIGNAL(slaveConnected(TDEIO::Slave*)),
+	this, TQ_SLOT(slotSlaveConnected()));
+  TDEIO::Scheduler::connect(TQ_SIGNAL(slaveError(TDEIO::Slave*,int,const TQString&)),
+	this, TQ_SLOT(slotSlaveError()));
 }
 
 
@@ -242,14 +242,14 @@ void KioslaveTest::startJob() {
   switch ( selectedOperation ) {
   case List:
     myJob = TDEIO::listDir( src );
-    connect(myJob, TQT_SIGNAL( entries( TDEIO::Job*, const TDEIO::UDSEntryList&)),
-            TQT_SLOT( slotEntries( TDEIO::Job*, const TDEIO::UDSEntryList&)));
+    connect(myJob, TQ_SIGNAL( entries( TDEIO::Job*, const TDEIO::UDSEntryList&)),
+            TQ_SLOT( slotEntries( TDEIO::Job*, const TDEIO::UDSEntryList&)));
     break;
 
   case ListRecursive:
     myJob = TDEIO::listRecursive( src );
-    connect(myJob, TQT_SIGNAL( entries( TDEIO::Job*, const TDEIO::UDSEntryList&)),
-            TQT_SLOT( slotEntries( TDEIO::Job*, const TDEIO::UDSEntryList&)));
+    connect(myJob, TQ_SIGNAL( entries( TDEIO::Job*, const TDEIO::UDSEntryList&)),
+            TQ_SLOT( slotEntries( TDEIO::Job*, const TDEIO::UDSEntryList&)));
     break;
 
   case Stat:
@@ -258,15 +258,15 @@ void KioslaveTest::startJob() {
 
   case Get:
     myJob = TDEIO::get( src, true );
-    connect(myJob, TQT_SIGNAL( data( TDEIO::Job*, const TQByteArray &)),
-            TQT_SLOT( slotData( TDEIO::Job*, const TQByteArray &)));
+    connect(myJob, TQ_SIGNAL( data( TDEIO::Job*, const TQByteArray &)),
+            TQ_SLOT( slotData( TDEIO::Job*, const TQByteArray &)));
     break;
 
   case Put:
     putBuffer = 0;
     myJob = TDEIO::put( src, -1, true, false);
-    connect(myJob, TQT_SIGNAL( dataReq( TDEIO::Job*, TQByteArray &)),
-            TQT_SLOT( slotDataReq( TDEIO::Job*, TQByteArray &)));
+    connect(myJob, TQ_SIGNAL( dataReq( TDEIO::Job*, TQByteArray &)),
+            TQ_SLOT( slotDataReq( TDEIO::Job*, TQByteArray &)));
     break;
 
   case Copy:
@@ -300,11 +300,11 @@ void KioslaveTest::startJob() {
     job = myJob;
   }
 
-  connect( job, TQT_SIGNAL( result( TDEIO::Job * ) ),
-           TQT_SLOT( slotResult( TDEIO::Job * ) ) );
+  connect( job, TQ_SIGNAL( result( TDEIO::Job * ) ),
+           TQ_SLOT( slotResult( TDEIO::Job * ) ) );
 
-  connect( job, TQT_SIGNAL( canceled( TDEIO::Job * ) ),
-           TQT_SLOT( slotResult( TDEIO::Job * ) ) );
+  connect( job, TQ_SIGNAL( canceled( TDEIO::Job * ) ),
+           TQ_SLOT( slotResult( TDEIO::Job * ) ) );
 
   if (progressMode == ProgressStatus) {
     statusProgress->setJob( job );

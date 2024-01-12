@@ -136,7 +136,7 @@ void HTMLObjectBaseElementImpl::recalcStyle( StyleChange ch )
 void HTMLObjectBaseElementImpl::renderAlternative()
 {
     if ( m_renderAlternative ) return;
-    TQTimer::singleShot( 0, this, TQT_SLOT( slotRenderAlternative() ) );
+    TQTimer::singleShot( 0, this, TQ_SLOT( slotRenderAlternative() ) );
 }
 
 void HTMLObjectBaseElementImpl::slotRenderAlternative()

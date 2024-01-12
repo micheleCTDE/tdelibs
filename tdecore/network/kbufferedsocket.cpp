@@ -208,7 +208,7 @@ void TDEBufferedSocket::enableRead(bool enable)
   if (enable && state() != Connected && d->input && !d->input->isEmpty())
     // this means the buffer is still dirty
     // allow the signal to be emitted
-    TQTimer::singleShot(0, this, TQT_SLOT(slotReadActivity()));
+    TQTimer::singleShot(0, this, TQ_SLOT(slotReadActivity()));
 }
 
 void TDEBufferedSocket::enableWrite(bool enable)
@@ -358,7 +358,7 @@ void TDEBufferedSocket::slotReadActivity()
 	{
 	  // buffer isn't empty
 	  // keep emitting signals till it is
-	  TQTimer::singleShot(0, this, TQT_SLOT(slotReadActivity()));
+	  TQTimer::singleShot(0, this, TQ_SLOT(slotReadActivity()));
 	  emit readyRead();
 	}
     }

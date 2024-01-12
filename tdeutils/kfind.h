@@ -50,11 +50,11 @@
  *
  *  // Connect highlight signal to code which handles highlighting
  *  // of found text.
- *  connect( m_find, TQT_SIGNAL( highlight( const TQString &, int, int ) ),
- *          this, TQT_SLOT( slotHighlight( const TQString &, int, int ) ) );
+ *  connect( m_find, TQ_SIGNAL( highlight( const TQString &, int, int ) ),
+ *          this, TQ_SLOT( slotHighlight( const TQString &, int, int ) ) );
  *  // Connect findNext signal - called when pressing the button in the dialog
- *  connect( m_find, TQT_SIGNAL( findNext() ),
- *          this, TQT_SLOT( slotFindNext() ) );
+ *  connect( m_find, TQ_SIGNAL( findNext() ),
+ *          this, TQ_SLOT( slotFindNext() ) );
  * \endcode
  *
  * If you are using a non-modal find dialog (the recommended new way

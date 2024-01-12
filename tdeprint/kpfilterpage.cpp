@@ -133,7 +133,7 @@ KPFilterPage::KPFilterPage(TQWidget *parent, const char *name)
 	m_view->setLineWidth(1);
 	m_view->setSorting(-1);
 	m_view->header()->hide();
-	connect(m_view,TQT_SIGNAL(selectionChanged(TQListViewItem*)),TQT_SLOT(slotItemSelected(TQListViewItem*)));
+	connect(m_view,TQ_SIGNAL(selectionChanged(TQListViewItem*)),TQ_SLOT(slotItemSelected(TQListViewItem*)));
 
 	m_add = new TQToolButton(this);
 	  TQWhatsThis::add(m_add, whatsThisAddFilterButton);
@@ -160,12 +160,12 @@ KPFilterPage::KPFilterPage(TQWidget *parent, const char *name)
 	m_configure->setIconSet(BarIconSet("configure"));
 	TQToolTip::add(m_configure, i18n("Configure filter"));
 
-	connect(m_add,TQT_SIGNAL(clicked()),TQT_SLOT(slotAddClicked()));
-	connect(m_remove,TQT_SIGNAL(clicked()),TQT_SLOT(slotRemoveClicked()));
-	connect(m_up,TQT_SIGNAL(clicked()),TQT_SLOT(slotUpClicked()));
-	connect(m_down,TQT_SIGNAL(clicked()),TQT_SLOT(slotDownClicked()));
-	connect(m_configure,TQT_SIGNAL(clicked()),TQT_SLOT(slotConfigureClicked()));
-	connect(m_view,TQT_SIGNAL(doubleClicked(TQListViewItem*)),TQT_SLOT(slotConfigureClicked()));
+	connect(m_add,TQ_SIGNAL(clicked()),TQ_SLOT(slotAddClicked()));
+	connect(m_remove,TQ_SIGNAL(clicked()),TQ_SLOT(slotRemoveClicked()));
+	connect(m_up,TQ_SIGNAL(clicked()),TQ_SLOT(slotUpClicked()));
+	connect(m_down,TQ_SIGNAL(clicked()),TQ_SLOT(slotDownClicked()));
+	connect(m_configure,TQ_SIGNAL(clicked()),TQ_SLOT(slotConfigureClicked()));
+	connect(m_view,TQ_SIGNAL(doubleClicked(TQListViewItem*)),TQ_SLOT(slotConfigureClicked()));
 
 	m_info = new KActiveLabel(this);
 	  TQWhatsThis::add(m_info, whatsThisFilterInfoPane);

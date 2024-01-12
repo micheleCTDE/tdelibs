@@ -155,7 +155,7 @@ TDEHardwareDevices::TDEHardwareDevices() {
 		int udevmonitorfd = udev_monitor_get_fd(m_udevMonitorStruct);
 		if (udevmonitorfd >= 0) {
 			m_devScanNotifier = new TQSocketNotifier(udevmonitorfd, TQSocketNotifier::Read, this);
-			connect( m_devScanNotifier, TQT_SIGNAL(activated(int)), this, TQT_SLOT(processHotPluggedHardware()) );
+			connect( m_devScanNotifier, TQ_SIGNAL(activated(int)), this, TQ_SLOT(processHotPluggedHardware()) );
 		}
 
 		// Read in the current mount table
@@ -177,7 +177,7 @@ TDEHardwareDevices::TDEHardwareDevices() {
 		m_procMountsFd = open("/proc/mounts", O_RDONLY, 0);
 		if (m_procMountsFd >= 0) {
 			m_mountScanNotifier = new TQSocketNotifier(m_procMountsFd, TQSocketNotifier::Exception, this);
-			connect( m_mountScanNotifier, TQT_SIGNAL(activated(int)), this, TQT_SLOT(processModifiedMounts()) );
+			connect( m_mountScanNotifier, TQ_SIGNAL(activated(int)), this, TQ_SLOT(processModifiedMounts()) );
 		}
 
 		// Read in the current cpu information
@@ -199,20 +199,20 @@ TDEHardwareDevices::TDEHardwareDevices() {
 		// Monitor for changed cpu information
 		// Watched directories are set up during the initial CPU scan
 		m_cpuWatch = new KSimpleDirWatch(this);
-		connect( m_cpuWatch, TQT_SIGNAL(dirty(const TQString &)), this, TQT_SLOT(processModifiedCPUs()) );
+		connect( m_cpuWatch, TQ_SIGNAL(dirty(const TQString &)), this, TQ_SLOT(processModifiedCPUs()) );
 #else
 		m_cpuWatchTimer = new TQTimer(this);
-		connect( m_cpuWatchTimer, SIGNAL(timeout()), this, SLOT(processModifiedCPUs()) );
+		connect( m_cpuWatchTimer, TQ_SIGNAL(timeout()), this, TQ_SLOT(processModifiedCPUs()) );
 #endif
 
 		// Some devices do not receive update signals from udev
 		// These devices must be polled, and a good polling interval is 1 second
 		m_deviceWatchTimer = new TQTimer(this);
-		connect( m_deviceWatchTimer, SIGNAL(timeout()), this, SLOT(processStatelessDevices()) );
+		connect( m_deviceWatchTimer, TQ_SIGNAL(timeout()), this, TQ_SLOT(processStatelessDevices()) );
 
 		// Special case for battery and power supply polling (longer delay, 5 seconds)
 		m_batteryWatchTimer = new TQTimer(this);
-		connect( m_batteryWatchTimer, SIGNAL(timeout()), this, SLOT(processBatteryDevices()) );
+		connect( m_batteryWatchTimer, TQ_SIGNAL(timeout()), this, TQ_SLOT(processBatteryDevices()) );
 
 		// Update internal device information.
 		queryHardwareInformation();

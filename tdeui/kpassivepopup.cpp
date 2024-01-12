@@ -96,8 +96,8 @@ void KPassivePopup::init( int popupStyle )
         setPalette(TQToolTip::palette());
         setAutoMask(TRUE);
     }
-    connect( hideTimer, TQT_SIGNAL( timeout() ), TQT_SLOT( hide() ) );
-    connect( this, TQT_SIGNAL( clicked() ), TQT_SLOT( hide() ) );
+    connect( hideTimer, TQ_SIGNAL( timeout() ), TQ_SLOT( hide() ) );
+    connect( this, TQ_SIGNAL( clicked() ), TQ_SLOT( hide() ) );
 }
 
 KPassivePopup::~KPassivePopup()

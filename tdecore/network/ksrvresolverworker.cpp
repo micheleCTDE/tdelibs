@@ -226,7 +226,7 @@ bool KSrvResolverWorker::postprocess()
 void KSrvResolverWorker::customEvent(TQCustomEvent*)
 {
   dns = new TQDns(TQString::fromLatin1(encodedName), TQDns::Srv);
-  TQObject::connect(dns, TQT_SIGNAL(resultsReady()), this, TQT_SLOT(dnsResultsReady()));
+  TQObject::connect(dns, TQ_SIGNAL(resultsReady()), this, TQ_SLOT(dnsResultsReady()));
 }
 
 void KSrvResolverWorker::dnsResultsReady()

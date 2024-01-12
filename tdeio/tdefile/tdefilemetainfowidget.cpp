@@ -185,7 +185,7 @@ TQWidget* KFileMetaInfoWidget::makeBoolWidget()
 {
     TQCheckBox* cb = new TQCheckBox(this, "metainfo bool widget");
     cb->setChecked(m_item.value().toBool());
-    connect(cb, TQT_SIGNAL(toggled(bool)), this, TQT_SLOT(slotChanged(bool)));
+    connect(cb, TQ_SIGNAL(toggled(bool)), this, TQ_SLOT(slotChanged(bool)));
     return cb;
 }
 
@@ -209,7 +209,7 @@ TQWidget* KFileMetaInfoWidget::makeIntWidget()
     if (m_item.type() == TQVariant::UInt)
         sb->setMinValue(TQMAX(sb->minValue(), 0));
 
-    connect(sb, TQT_SIGNAL(valueChanged(int)), this, TQT_SLOT(slotChanged(int)));
+    connect(sb, TQ_SIGNAL(valueChanged(int)), this, TQ_SLOT(slotChanged(int)));
     return sb;
 }
 
@@ -229,7 +229,7 @@ TQWidget* KFileMetaInfoWidget::makeDoubleWidget()
         reparentValidator(dni, m_validator);
     }
 
-    connect(dni, TQT_SIGNAL(valueChanged(double)), this, TQT_SLOT(slotChanged(double)));
+    connect(dni, TQ_SIGNAL(valueChanged(double)), this, TQ_SLOT(slotChanged(double)));
     return dni;
 }
 
@@ -242,7 +242,7 @@ TQWidget* KFileMetaInfoWidget::makeStringWidget()
                                                     (m_validator);
         b->insertStringList(val->stringList());
         b->setCurrentText(m_item.value().toString());
-        connect(b, TQT_SIGNAL(activated(const TQString &)), this, TQT_SLOT(slotComboChanged(const TQString &)));
+        connect(b, TQ_SIGNAL(activated(const TQString &)), this, TQ_SLOT(slotComboChanged(const TQString &)));
         b->setValidator(val);
         reparentValidator(b, val);
         return b;
@@ -251,8 +251,8 @@ TQWidget* KFileMetaInfoWidget::makeStringWidget()
     if ( m_item.attributes() & KFileMimeTypeInfo::MultiLine ) {
         KEdit *edit = new KEdit( this );
         edit->setText( m_item.value().toString() );
-        connect( edit, TQT_SIGNAL( textChanged() ),
-                 this, TQT_SLOT( slotMultiLineEditChanged() ));
+        connect( edit, TQ_SIGNAL( textChanged() ),
+                 this, TQ_SLOT( slotMultiLineEditChanged() ));
         // can't use a validator with a TQTextEdit, but we may need to delete it
         if ( m_validator )
             reparentValidator( edit, m_validator );
@@ -265,16 +265,16 @@ TQWidget* KFileMetaInfoWidget::makeStringWidget()
         e->setValidator(m_validator);
         reparentValidator(e, m_validator);
     }
-    connect(e,    TQT_SIGNAL(textChanged(const TQString&)),
-            this, TQT_SLOT(slotLineEditChanged(const TQString&)));
+    connect(e,    TQ_SIGNAL(textChanged(const TQString&)),
+            this, TQ_SLOT(slotLineEditChanged(const TQString&)));
     return e;
 }
 
 TQWidget* KFileMetaInfoWidget::makeDateWidget()
 {
   TQWidget *e = new TQDateEdit(m_item.value().toDate(), this);
-  connect(e,    TQT_SIGNAL(valueChanged(const TQDate&)),
-          this, TQT_SLOT(slotDateChanged(const TQDate&)));
+  connect(e,    TQ_SIGNAL(valueChanged(const TQDate&)),
+          this, TQ_SLOT(slotDateChanged(const TQDate&)));
   return e;
 }
 

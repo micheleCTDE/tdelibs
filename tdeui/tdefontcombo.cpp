@@ -283,7 +283,7 @@ void TDEFontCombo::init()
     setInsertionPolicy(NoInsertion);
     setAutoCompletion(true);
     setSize(12);
-    connect( this, TQT_SIGNAL(highlighted(int)), TQT_SLOT(slotModified(int)));
+    connect( this, TQ_SIGNAL(highlighted(int)), TQ_SLOT(slotModified(int)));
 }
 
 TDEFontCombo::~TDEFontCombo()

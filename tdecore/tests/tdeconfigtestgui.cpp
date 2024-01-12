@@ -76,8 +76,8 @@ TDEConfigTestView::TDEConfigTestView( TQWidget *parent, const char *name )
 
   pAppFileEdit = new TQLineEdit( this, "appconfigedit" );
   pAppFileEdit->setGeometry( 240, 20, 160, 20 );
-  connect( pAppFileEdit, TQT_SIGNAL(returnPressed()),
-	   TQT_SLOT(appConfigEditReturnPressed()));
+  connect( pAppFileEdit, TQ_SIGNAL(returnPressed()),
+	   TQ_SLOT(appConfigEditReturnPressed()));
 
   // Label and edit for the group
   pGroupLabel = new TQLabel( this, "grouplabel" );
@@ -86,14 +86,14 @@ TDEConfigTestView::TDEConfigTestView( TQWidget *parent, const char *name )
 
   pGroupEdit = new TQLineEdit( this, "groupedit" );
   pGroupEdit->setGeometry( 120, 60, 100, 20 );
-  connect( pGroupEdit, TQT_SIGNAL(returnPressed()),
-	   TQT_SLOT(groupEditReturnPressed()));
+  connect( pGroupEdit, TQ_SIGNAL(returnPressed()),
+	   TQ_SLOT(groupEditReturnPressed()));
 
   // Edit and label for the key/value pair
   pKeyEdit = new TQLineEdit( this, "keyedit" );
   pKeyEdit->setGeometry( 20, 100, 80, 20 );
-  connect( pKeyEdit, TQT_SIGNAL( returnPressed()),
-	   TQT_SLOT(keyEditReturnPressed()));
+  connect( pKeyEdit, TQ_SIGNAL( returnPressed()),
+	   TQ_SLOT(keyEditReturnPressed()));
 
   pEqualsLabel = new TQLabel( this, "equalslabel" );
   pEqualsLabel->setGeometry( 105, 100, 20, 20 );
@@ -106,7 +106,7 @@ TDEConfigTestView::TDEConfigTestView( TQWidget *parent, const char *name )
   pWriteButton = new TQPushButton( this, "writebutton" );
   pWriteButton->setGeometry( 20,140, 80, 20 );
   pWriteButton->setText( "Write entry" );
-  connect( pWriteButton, TQT_SIGNAL(clicked()), TQT_SLOT( writeButtonClicked() ) );
+  connect( pWriteButton, TQ_SIGNAL(clicked()), TQ_SLOT( writeButtonClicked() ) );
 
   // Labels for the info line
   pInfoLabel1 = new TQLabel( this, "infolabel1" );
@@ -121,7 +121,7 @@ TDEConfigTestView::TDEConfigTestView( TQWidget *parent, const char *name )
   pQuitButton = new TQPushButton( this, "quitbutton" );
   pQuitButton->setText( "Quit" );
   pQuitButton->setGeometry( 340, 60, 60, 60 );
-  connect( pQuitButton, TQT_SIGNAL(clicked()), tqApp, TQT_SLOT(quit()) );
+  connect( pQuitButton, TQ_SIGNAL(clicked()), tqApp, TQ_SLOT(quit()) );
 
   // create a default TDEConfig object in order to be able to start right away
   pConfig = new TDEConfig( TQString::null );

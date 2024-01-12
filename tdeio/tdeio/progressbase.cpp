@@ -37,14 +37,14 @@ ProgressBase::ProgressBase( TQWidget *parent )
 void ProgressBase::setJob( TDEIO::Job *job )
 {
   // first connect all slots
-  connect( job, TQT_SIGNAL( percent( TDEIO::Job*, unsigned long ) ),
-	   TQT_SLOT( slotPercent( TDEIO::Job*, unsigned long ) ) );
+  connect( job, TQ_SIGNAL( percent( TDEIO::Job*, unsigned long ) ),
+	   TQ_SLOT( slotPercent( TDEIO::Job*, unsigned long ) ) );
 
-  connect( job, TQT_SIGNAL( result( TDEIO::Job* ) ),
-	   TQT_SLOT( slotFinished( TDEIO::Job* ) ) );
+  connect( job, TQ_SIGNAL( result( TDEIO::Job* ) ),
+	   TQ_SLOT( slotFinished( TDEIO::Job* ) ) );
 
-  connect( job, TQT_SIGNAL( canceled( TDEIO::Job* ) ),
-	   TQT_SLOT( slotFinished( TDEIO::Job* ) ) );
+  connect( job, TQ_SIGNAL( canceled( TDEIO::Job* ) ),
+	   TQ_SLOT( slotFinished( TDEIO::Job* ) ) );
 
   // then assign job
   m_pJob = job;
@@ -54,37 +54,37 @@ void ProgressBase::setJob( TDEIO::Job *job )
 void ProgressBase::setJob( TDEIO::CopyJob *job )
 {
   // first connect all slots
-  connect( job, TQT_SIGNAL( totalSize( TDEIO::Job*, TDEIO::filesize_t ) ),
-	   TQT_SLOT( slotTotalSize( TDEIO::Job*, TDEIO::filesize_t ) ) );
-  connect( job, TQT_SIGNAL( totalFiles( TDEIO::Job*, unsigned long ) ),
-	   TQT_SLOT( slotTotalFiles( TDEIO::Job*, unsigned long ) ) );
-  connect( job, TQT_SIGNAL( totalDirs( TDEIO::Job*, unsigned long ) ),
-	   TQT_SLOT( slotTotalDirs( TDEIO::Job*, unsigned long ) ) );
+  connect( job, TQ_SIGNAL( totalSize( TDEIO::Job*, TDEIO::filesize_t ) ),
+	   TQ_SLOT( slotTotalSize( TDEIO::Job*, TDEIO::filesize_t ) ) );
+  connect( job, TQ_SIGNAL( totalFiles( TDEIO::Job*, unsigned long ) ),
+	   TQ_SLOT( slotTotalFiles( TDEIO::Job*, unsigned long ) ) );
+  connect( job, TQ_SIGNAL( totalDirs( TDEIO::Job*, unsigned long ) ),
+	   TQ_SLOT( slotTotalDirs( TDEIO::Job*, unsigned long ) ) );
 
-  connect( job, TQT_SIGNAL( processedSize( TDEIO::Job*, TDEIO::filesize_t ) ),
-	   TQT_SLOT( slotProcessedSize( TDEIO::Job*, TDEIO::filesize_t ) ) );
-  connect( job, TQT_SIGNAL( processedFiles( TDEIO::Job*, unsigned long ) ),
-	   TQT_SLOT( slotProcessedFiles( TDEIO::Job*, unsigned long ) ) );
-  connect( job, TQT_SIGNAL( processedDirs( TDEIO::Job*, unsigned long ) ),
-	   TQT_SLOT( slotProcessedDirs( TDEIO::Job*, unsigned long ) ) );
+  connect( job, TQ_SIGNAL( processedSize( TDEIO::Job*, TDEIO::filesize_t ) ),
+	   TQ_SLOT( slotProcessedSize( TDEIO::Job*, TDEIO::filesize_t ) ) );
+  connect( job, TQ_SIGNAL( processedFiles( TDEIO::Job*, unsigned long ) ),
+	   TQ_SLOT( slotProcessedFiles( TDEIO::Job*, unsigned long ) ) );
+  connect( job, TQ_SIGNAL( processedDirs( TDEIO::Job*, unsigned long ) ),
+	   TQ_SLOT( slotProcessedDirs( TDEIO::Job*, unsigned long ) ) );
 
-  connect( job, TQT_SIGNAL( speed( TDEIO::Job*, unsigned long ) ),
-	   TQT_SLOT( slotSpeed( TDEIO::Job*, unsigned long ) ) );
-  connect( job, TQT_SIGNAL( percent( TDEIO::Job*, unsigned long ) ),
-	   TQT_SLOT( slotPercent( TDEIO::Job*, unsigned long ) ) );
+  connect( job, TQ_SIGNAL( speed( TDEIO::Job*, unsigned long ) ),
+	   TQ_SLOT( slotSpeed( TDEIO::Job*, unsigned long ) ) );
+  connect( job, TQ_SIGNAL( percent( TDEIO::Job*, unsigned long ) ),
+	   TQ_SLOT( slotPercent( TDEIO::Job*, unsigned long ) ) );
 
-  connect( job, TQT_SIGNAL( copying( TDEIO::Job*, const KURL& , const KURL& ) ),
-	   TQT_SLOT( slotCopying( TDEIO::Job*, const KURL&, const KURL& ) ) );
-  connect( job, TQT_SIGNAL( moving( TDEIO::Job*, const KURL& , const KURL& ) ),
-	   TQT_SLOT( slotMoving( TDEIO::Job*, const KURL&, const KURL& ) ) );
-  connect( job, TQT_SIGNAL( creatingDir( TDEIO::Job*, const KURL& ) ),
- 	   TQT_SLOT( slotCreatingDir( TDEIO::Job*, const KURL& ) ) );
+  connect( job, TQ_SIGNAL( copying( TDEIO::Job*, const KURL& , const KURL& ) ),
+	   TQ_SLOT( slotCopying( TDEIO::Job*, const KURL&, const KURL& ) ) );
+  connect( job, TQ_SIGNAL( moving( TDEIO::Job*, const KURL& , const KURL& ) ),
+	   TQ_SLOT( slotMoving( TDEIO::Job*, const KURL&, const KURL& ) ) );
+  connect( job, TQ_SIGNAL( creatingDir( TDEIO::Job*, const KURL& ) ),
+ 	   TQ_SLOT( slotCreatingDir( TDEIO::Job*, const KURL& ) ) );
 
-  connect( job, TQT_SIGNAL( result( TDEIO::Job* ) ),
-	   TQT_SLOT( slotFinished( TDEIO::Job* ) ) );
+  connect( job, TQ_SIGNAL( result( TDEIO::Job* ) ),
+	   TQ_SLOT( slotFinished( TDEIO::Job* ) ) );
 
-  connect( job, TQT_SIGNAL( canceled( TDEIO::Job* ) ),
-	   TQT_SLOT( slotFinished( TDEIO::Job* ) ) );
+  connect( job, TQ_SIGNAL( canceled( TDEIO::Job* ) ),
+	   TQ_SLOT( slotFinished( TDEIO::Job* ) ) );
 
   // then assign job
   m_pJob = job;
@@ -94,33 +94,33 @@ void ProgressBase::setJob( TDEIO::CopyJob *job )
 void ProgressBase::setJob( TDEIO::DeleteJob *job )
 {
   // first connect all slots
-  connect( job, TQT_SIGNAL( totalSize( TDEIO::Job*, TDEIO::filesize_t ) ),
-	   TQT_SLOT( slotTotalSize( TDEIO::Job*, TDEIO::filesize_t ) ) );
-  connect( job, TQT_SIGNAL( totalFiles( TDEIO::Job*, unsigned long ) ),
-	   TQT_SLOT( slotTotalFiles( TDEIO::Job*, unsigned long ) ) );
-  connect( job, TQT_SIGNAL( totalDirs( TDEIO::Job*, unsigned long ) ),
-	   TQT_SLOT( slotTotalDirs( TDEIO::Job*, unsigned long ) ) );
+  connect( job, TQ_SIGNAL( totalSize( TDEIO::Job*, TDEIO::filesize_t ) ),
+	   TQ_SLOT( slotTotalSize( TDEIO::Job*, TDEIO::filesize_t ) ) );
+  connect( job, TQ_SIGNAL( totalFiles( TDEIO::Job*, unsigned long ) ),
+	   TQ_SLOT( slotTotalFiles( TDEIO::Job*, unsigned long ) ) );
+  connect( job, TQ_SIGNAL( totalDirs( TDEIO::Job*, unsigned long ) ),
+	   TQ_SLOT( slotTotalDirs( TDEIO::Job*, unsigned long ) ) );
 
-  connect( job, TQT_SIGNAL( processedSize( TDEIO::Job*, TDEIO::filesize_t ) ),
-	   TQT_SLOT( slotProcessedSize( TDEIO::Job*, TDEIO::filesize_t ) ) );
-  connect( job, TQT_SIGNAL( processedFiles( TDEIO::Job*, unsigned long ) ),
-	   TQT_SLOT( slotProcessedFiles( TDEIO::Job*, unsigned long ) ) );
-  connect( job, TQT_SIGNAL( processedDirs( TDEIO::Job*, unsigned long ) ),
-	   TQT_SLOT( slotProcessedDirs( TDEIO::Job*, unsigned long ) ) );
+  connect( job, TQ_SIGNAL( processedSize( TDEIO::Job*, TDEIO::filesize_t ) ),
+	   TQ_SLOT( slotProcessedSize( TDEIO::Job*, TDEIO::filesize_t ) ) );
+  connect( job, TQ_SIGNAL( processedFiles( TDEIO::Job*, unsigned long ) ),
+	   TQ_SLOT( slotProcessedFiles( TDEIO::Job*, unsigned long ) ) );
+  connect( job, TQ_SIGNAL( processedDirs( TDEIO::Job*, unsigned long ) ),
+	   TQ_SLOT( slotProcessedDirs( TDEIO::Job*, unsigned long ) ) );
 
-  connect( job, TQT_SIGNAL( speed( TDEIO::Job*, unsigned long ) ),
-	   TQT_SLOT( slotSpeed( TDEIO::Job*, unsigned long ) ) );
-  connect( job, TQT_SIGNAL( percent( TDEIO::Job*, unsigned long ) ),
-	   TQT_SLOT( slotPercent( TDEIO::Job*, unsigned long ) ) );
+  connect( job, TQ_SIGNAL( speed( TDEIO::Job*, unsigned long ) ),
+	   TQ_SLOT( slotSpeed( TDEIO::Job*, unsigned long ) ) );
+  connect( job, TQ_SIGNAL( percent( TDEIO::Job*, unsigned long ) ),
+	   TQ_SLOT( slotPercent( TDEIO::Job*, unsigned long ) ) );
 
-  connect( job, TQT_SIGNAL( deleting( TDEIO::Job*, const KURL& ) ),
-	   TQT_SLOT( slotDeleting( TDEIO::Job*, const KURL& ) ) );
+  connect( job, TQ_SIGNAL( deleting( TDEIO::Job*, const KURL& ) ),
+	   TQ_SLOT( slotDeleting( TDEIO::Job*, const KURL& ) ) );
 
-  connect( job, TQT_SIGNAL( result( TDEIO::Job* ) ),
-	   TQT_SLOT( slotFinished( TDEIO::Job* ) ) );
+  connect( job, TQ_SIGNAL( result( TDEIO::Job* ) ),
+	   TQ_SLOT( slotFinished( TDEIO::Job* ) ) );
 
-  connect( job, TQT_SIGNAL( canceled( TDEIO::Job* ) ),
-	   TQT_SLOT( slotFinished( TDEIO::Job* ) ) );
+  connect( job, TQ_SIGNAL( canceled( TDEIO::Job* ) ),
+	   TQ_SLOT( slotFinished( TDEIO::Job* ) ) );
 
   // then assign job
   m_pJob = job;

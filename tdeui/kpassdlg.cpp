@@ -277,7 +277,7 @@ void KPasswordDialog::init()
 	    m_Keep = 0;
 	    m_keepWarnLbl->hide();
 	}
-	connect(cb, TQT_SIGNAL(toggled(bool)), TQT_SLOT(slotKeep(bool)));
+	connect(cb, TQ_SIGNAL(toggled(bool)), TQ_SLOT(slotKeep(bool)));
 	m_pGrid->addWidget(cb, 9, 2, TQt::AlignLeft|TQt::AlignVCenter);
 //	m_pGrid->addWidget(m_keepWarnLbl, 13, 2, TQt::AlignLeft|TQt::AlignVCenter);
 	m_pGrid->addMultiCellWidget(m_keepWarnLbl, 13, 13, 0, 3);
@@ -330,8 +330,8 @@ void KPasswordDialog::init()
         d->m_MatchLabel->setText(i18n("Passwords do not match"));
 
 
-        connect( m_pEdit, TQT_SIGNAL(textChanged(const TQString&)), TQT_SLOT(enableOkBtn()) );
-        connect( m_pEdit2, TQT_SIGNAL(textChanged(const TQString&)), TQT_SLOT(enableOkBtn()) );
+        connect( m_pEdit, TQ_SIGNAL(textChanged(const TQString&)), TQ_SLOT(enableOkBtn()) );
+        connect( m_pEdit2, TQ_SIGNAL(textChanged(const TQString&)), TQ_SLOT(enableOkBtn()) );
         enableOkBtn();
     }
 
@@ -446,7 +446,7 @@ void KPasswordDialog::slotKeep(bool keep)
         else {
             m_keepWarnLbl->hide();
         }
-        TQTimer::singleShot(0, this, SLOT(slotLayout()));
+        TQTimer::singleShot(0, this, TQ_SLOT(slotLayout()));
     }
 
     m_Keep = keep;

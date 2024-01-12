@@ -372,8 +372,8 @@ KPropertiesDialog::~KPropertiesDialog()
 
 void KPropertiesDialog::insertPlugin (KPropsDlgPlugin* plugin)
 {
-  connect (plugin, TQT_SIGNAL (changed ()),
-           plugin, TQT_SLOT (setDirty ()));
+  connect (plugin, TQ_SIGNAL (changed ()),
+           plugin, TQ_SLOT (setDirty ()));
 
   m_pageList.append (plugin);
 }
@@ -890,8 +890,8 @@ KFilePropsPlugin::KFilePropsPlugin( KPropertiesDialog *_props )
     }
     iconButton->setIcon(iconStr);
     iconArea = iconButton;
-    connect( iconButton, TQT_SIGNAL( iconChanged(TQString) ),
-             this, TQT_SLOT( slotIconChanged() ) );
+    connect( iconButton, TQ_SIGNAL( iconChanged(TQString) ),
+             this, TQ_SLOT( slotIconChanged() ) );
   } else {
     TQLabel *iconLabel = new TQLabel( d->m_frame );
     int bsize = 66 + 2 * iconLabel->style().pixelMetric(TQStyle::PM_ButtonMargin);
@@ -935,8 +935,8 @@ KFilePropsPlugin::KFilePropsPlugin( KPropertiesDialog *_props )
         d->m_lined->setSelection(0, lastDot);
     }
 
-    connect( d->m_lined, TQT_SIGNAL( textChanged( const TQString & ) ),
-             this, TQT_SLOT( nameFileChanged(const TQString & ) ) );
+    connect( d->m_lined, TQ_SIGNAL( textChanged( const TQString & ) ),
+             this, TQ_SLOT( nameFileChanged(const TQString & ) ) );
   }
 
   grid->addWidget(nameArea, curRow++, 2);
@@ -969,7 +969,7 @@ KFilePropsPlugin::KFilePropsPlugin( KPropertiesDialog *_props )
     else
        TQToolTip::add(button, i18n("Edit file type"));
 
-    connect( button, TQT_SIGNAL( clicked() ), TQT_SLOT( slotEditFileType() ));
+    connect( button, TQ_SIGNAL( clicked() ), TQ_SLOT( slotEditFileType() ));
 
     if (!kapp->authorizeTDEAction("editfiletype"))
        button->hide();
@@ -1024,8 +1024,8 @@ KFilePropsPlugin::KFilePropsPlugin( KPropertiesDialog *_props )
     // buttons
     m_sizeDetermineButton = new TQPushButton( i18n("Calculate"), d->m_frame );
     m_sizeStopButton = new TQPushButton( i18n("Stop"), d->m_frame );
-    connect( m_sizeDetermineButton, TQT_SIGNAL( clicked() ), this, TQT_SLOT( slotSizeDetermine() ) );
-    connect( m_sizeStopButton, TQT_SIGNAL( clicked() ), this, TQT_SLOT( slotSizeStop() ) );
+    connect( m_sizeDetermineButton, TQ_SIGNAL( clicked() ), this, TQ_SLOT( slotSizeDetermine() ) );
+    connect( m_sizeStopButton, TQ_SIGNAL( clicked() ), this, TQ_SLOT( slotSizeStop() ) );
     sizelay->addWidget(m_sizeDetermineButton, 0);
     sizelay->addWidget(m_sizeStopButton, 0);
     sizelay->addStretch(10); // so that the buttons don't grow horizontally
@@ -1110,9 +1110,9 @@ KFilePropsPlugin::KFilePropsPlugin( KPropertiesDialog *_props )
     grid->addWidget( d->m_freeSpaceLabel, curRow++, 2 );
 
     KDiskFreeSp * job = new KDiskFreeSp;
-    connect( job, TQT_SIGNAL( foundMountPoint( const unsigned long&, const unsigned long&,
+    connect( job, TQ_SIGNAL( foundMountPoint( const unsigned long&, const unsigned long&,
              const unsigned long&, const TQString& ) ),
-             this, TQT_SLOT( slotFoundMountPoint( const unsigned long&, const unsigned long&,
+             this, TQ_SLOT( slotFoundMountPoint( const unsigned long&, const unsigned long&,
           const unsigned long&, const TQString& ) ) );
     job->readDF( mountPoint );
   }
@@ -1274,11 +1274,11 @@ void KFilePropsPlugin::slotSizeDetermine()
   kdDebug(250) << " URL=" << properties->item()->url().url() << endl;
   d->dirSizeJob = KDirSize::dirSizeJob( properties->items() );
   d->dirSizeUpdateTimer = new TQTimer(this);
-  connect( d->dirSizeUpdateTimer, TQT_SIGNAL( timeout() ),
-           TQT_SLOT( slotDirSizeUpdate() ) );
+  connect( d->dirSizeUpdateTimer, TQ_SIGNAL( timeout() ),
+           TQ_SLOT( slotDirSizeUpdate() ) );
   d->dirSizeUpdateTimer->start(500);
-  connect( d->dirSizeJob, TQT_SIGNAL( result( TDEIO::Job * ) ),
-           TQT_SLOT( slotDirSizeFinished( TDEIO::Job * ) ) );
+  connect( d->dirSizeJob, TQ_SIGNAL( result( TDEIO::Job * ) ),
+           TQ_SLOT( slotDirSizeFinished( TDEIO::Job * ) ) );
   m_sizeStopButton->setEnabled(true);
   m_sizeDetermineButton->setEnabled(false);
 
@@ -1291,9 +1291,9 @@ void KFilePropsPlugin::slotSizeDetermine()
     TQString mountPoint = TDEIO::findPathMountPoint( url.path() );
 
     KDiskFreeSp * job = new KDiskFreeSp;
-    connect( job, TQT_SIGNAL( foundMountPoint( const unsigned long&, const unsigned long&,
+    connect( job, TQ_SIGNAL( foundMountPoint( const unsigned long&, const unsigned long&,
              const unsigned long&, const TQString& ) ),
-             this, TQT_SLOT( slotFoundMountPoint( const unsigned long&, const unsigned long&,
+             this, TQ_SLOT( slotFoundMountPoint( const unsigned long&, const unsigned long&,
           const unsigned long&, const TQString& ) ) );
     job->readDF( mountPoint );
   }
@@ -1379,10 +1379,10 @@ void KFilePropsPlugin::applyChanges()
         job = TDEIO::copy( oldurl, properties->kurl() );
       }
 
-      connect( job, TQT_SIGNAL( result( TDEIO::Job * ) ),
-               TQT_SLOT( slotCopyFinished( TDEIO::Job * ) ) );
-      connect( job, TQT_SIGNAL( renamed( TDEIO::Job *, const KURL &, const KURL & ) ),
-               TQT_SLOT( slotFileRenamed( TDEIO::Job *, const KURL &, const KURL & ) ) );
+      connect( job, TQ_SIGNAL( result( TDEIO::Job * ) ),
+               TQ_SLOT( slotCopyFinished( TDEIO::Job * ) ) );
+      connect( job, TQ_SIGNAL( renamed( TDEIO::Job *, const KURL &, const KURL & ) ),
+               TQ_SLOT( slotFileRenamed( TDEIO::Job *, const KURL &, const KURL & ) ) );
       // wait for job
       TQWidget dummy(0,0,(WFlags)(WType_Dialog|WShowModal));
       tqt_enter_modal(&dummy);
@@ -1698,7 +1698,7 @@ KFilePermissionsPropsPlugin::KFilePermissionsPropsPlugin( KPropertiesDialog *_pr
   l = d->ownerPermCombo = new TQComboBox(gb);
   lbl->setBuddy(l);
   gl->addWidget(l, 1, 1);
-  connect(l, TQT_SIGNAL( highlighted(int) ), this, TQT_SIGNAL( changed() ));
+  connect(l, TQ_SIGNAL( highlighted(int) ), this, TQ_SIGNAL( changed() ));
   TQWhatsThis::add(l, i18n("Specifies the actions that the owner is allowed to do."));
 
   lbl = new TQLabel( i18n("Gro&up:"), gb);
@@ -1706,7 +1706,7 @@ KFilePermissionsPropsPlugin::KFilePermissionsPropsPlugin( KPropertiesDialog *_pr
   l = d->groupPermCombo = new TQComboBox(gb);
   lbl->setBuddy(l);
   gl->addWidget(l, 2, 1);
-  connect(l, TQT_SIGNAL( highlighted(int) ), this, TQT_SIGNAL( changed() ));
+  connect(l, TQ_SIGNAL( highlighted(int) ), this, TQ_SIGNAL( changed() ));
   TQWhatsThis::add(l, i18n("Specifies the actions that the members of the group are allowed to do."));
 
   lbl = new TQLabel( i18n("O&thers:"), gb);
@@ -1714,7 +1714,7 @@ KFilePermissionsPropsPlugin::KFilePermissionsPropsPlugin( KPropertiesDialog *_pr
   l = d->othersPermCombo = new TQComboBox(gb);
   lbl->setBuddy(l);
   gl->addWidget(l, 3, 1);
-  connect(l, TQT_SIGNAL( highlighted(int) ), this, TQT_SIGNAL( changed() ));
+  connect(l, TQ_SIGNAL( highlighted(int) ), this, TQ_SIGNAL( changed() ));
   TQWhatsThis::add(l, i18n("Specifies the actions that all users, who are neither "
 			  "owner nor in the group, are allowed to do."));
 
@@ -1723,7 +1723,7 @@ KFilePermissionsPropsPlugin::KFilePermissionsPropsPlugin( KPropertiesDialog *_pr
 					 i18n("Only own&er can rename and delete folder content") :
 					 i18n("Is &executable"),
 					 gb );
-    connect( d->extraCheckbox, TQT_SIGNAL( clicked() ), this, TQT_SIGNAL( changed() ) );
+    connect( d->extraCheckbox, TQ_SIGNAL( clicked() ), this, TQ_SIGNAL( changed() ) );
     gl->addWidget(l, 4, 1);
     TQWhatsThis::add(l, hasDir ? i18n("Enable this option to allow only the folder's owner to "
 				     "delete or rename the contained files and folders. Other "
@@ -1738,7 +1738,7 @@ KFilePermissionsPropsPlugin::KFilePermissionsPropsPlugin( KPropertiesDialog *_pr
 
     pbAdvancedPerm = new TQPushButton(i18n("A&dvanced Permissions"), gb);
     gl->addMultiCellWidget(pbAdvancedPerm, 6, 6, 0, 1, TQt::AlignRight);
-    connect(pbAdvancedPerm, TQT_SIGNAL( clicked() ), this, TQT_SLOT( slotShowAdvancedPermissions() ));
+    connect(pbAdvancedPerm, TQ_SIGNAL( clicked() ), this, TQ_SLOT( slotShowAdvancedPermissions() ));
   }
   else
     d->extraCheckbox = 0;
@@ -1781,8 +1781,8 @@ KFilePermissionsPropsPlugin::KFilePermissionsPropsPlugin( KPropertiesDialog *_pr
                                TDEGlobalSettings::CompletionNone);
     usrEdit->setText(strOwner);
     gl->addWidget(usrEdit, 1, 1);
-    connect( usrEdit, TQT_SIGNAL( textChanged( const TQString & ) ),
-             this, TQT_SIGNAL( changed() ) );
+    connect( usrEdit, TQ_SIGNAL( textChanged( const TQString & ) ),
+             this, TQ_SIGNAL( changed() ) );
   }
   else
   {
@@ -1863,8 +1863,8 @@ KFilePermissionsPropsPlugin::KFilePermissionsPropsPlugin( KPropertiesDialog *_pr
     grpEdit->setCompletionMode(TDEGlobalSettings::CompletionAuto);
     grpEdit->setText(strGroup);
     gl->addWidget(grpEdit, 2, 1);
-    connect( grpEdit, TQT_SIGNAL( textChanged( const TQString & ) ),
-             this, TQT_SIGNAL( changed() ) );
+    connect( grpEdit, TQ_SIGNAL( textChanged( const TQString & ) ),
+             this, TQ_SIGNAL( changed() ) );
   }
   else if ((groupList.count() > 1) && isMyFile && isLocal)
   {
@@ -1872,8 +1872,8 @@ KFilePermissionsPropsPlugin::KFilePermissionsPropsPlugin( KPropertiesDialog *_pr
     grpCombo->insertStringList(groupList);
     grpCombo->setCurrentItem(groupList.findIndex(strGroup));
     gl->addWidget(grpCombo, 2, 1);
-    connect( grpCombo, TQT_SIGNAL( activated( int ) ),
-             this, TQT_SIGNAL( changed() ) );
+    connect( grpCombo, TQ_SIGNAL( activated( int ) ),
+             this, TQ_SIGNAL( changed() ) );
   }
   else
   {
@@ -1887,7 +1887,7 @@ KFilePermissionsPropsPlugin::KFilePermissionsPropsPlugin( KPropertiesDialog *_pr
   if ( hasDir && !isLink && !isTrash  )
   {
       d->cbRecursive = new TQCheckBox( i18n("Apply changes to all subfolders and their contents"), d->m_frame );
-      connect( d->cbRecursive, TQT_SIGNAL( clicked() ), this, TQT_SIGNAL( changed() ) );
+      connect( d->cbRecursive, TQ_SIGNAL( clicked() ), this, TQ_SIGNAL( changed() ) );
       box->addWidget( d->cbRecursive );
   }
 
@@ -2553,8 +2553,8 @@ void KFilePermissionsPropsPlugin::applyChanges()
     if ( defaultACLChange && d->fileSystemSupportsACLs )
       job->addMetaData( "DEFAULT_ACL_STRING", d->defaultACL.isValid()?d->defaultACL.asString():"ACL_DELETE" );
 
-    connect( job, TQT_SIGNAL( result( TDEIO::Job * ) ),
-        TQT_SLOT( slotChmodResult( TDEIO::Job * ) ) );
+    connect( job, TQ_SIGNAL( result( TDEIO::Job * ) ),
+        TQ_SLOT( slotChmodResult( TDEIO::Job * ) ) );
     // Wait for job
     TQWidget dummy(0,0,(WFlags)(WType_Dialog|WShowModal));
     tqt_enter_modal(&dummy);
@@ -2569,8 +2569,8 @@ void KFilePermissionsPropsPlugin::applyChanges()
     if ( defaultACLChange && d->fileSystemSupportsACLs )
       job->addMetaData( "DEFAULT_ACL_STRING", d->defaultACL.isValid()?d->defaultACL.asString():"ACL_DELETE" );
 
-    connect( job, TQT_SIGNAL( result( TDEIO::Job * ) ),
-        TQT_SLOT( slotChmodResult( TDEIO::Job * ) ) );
+    connect( job, TQ_SIGNAL( result( TDEIO::Job * ) ),
+        TQ_SLOT( slotChmodResult( TDEIO::Job * ) ) );
     // Wait for job
     TQWidget dummy(0,0,(WFlags)(WType_Dialog|WShowModal));
     tqt_enter_modal(&dummy);
@@ -2641,8 +2641,8 @@ KURLPropsPlugin::KURLPropsPlugin( KPropertiesDialog *_props )
     URLEdit->setURL( URLStr );
   }
 
-  connect( URLEdit, TQT_SIGNAL( textChanged( const TQString & ) ),
-           this, TQT_SIGNAL( changed() ) );
+  connect( URLEdit, TQ_SIGNAL( textChanged( const TQString & ) ),
+           this, TQ_SIGNAL( changed() ) );
 
   layout->addStretch (1);
 }
@@ -2798,14 +2798,14 @@ KBindingPropsPlugin::KBindingPropsPlugin( KPropertiesDialog *_props ) : KPropsDl
   else
       cbAutoEmbed->setNoChange();
 
-  connect( patternEdit, TQT_SIGNAL( textChanged( const TQString & ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( commentEdit, TQT_SIGNAL( textChanged( const TQString & ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( mimeEdit, TQT_SIGNAL( textChanged( const TQString & ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( cbAutoEmbed, TQT_SIGNAL( toggled( bool ) ),
-           this, TQT_SIGNAL( changed() ) );
+  connect( patternEdit, TQ_SIGNAL( textChanged( const TQString & ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( commentEdit, TQ_SIGNAL( textChanged( const TQString & ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( mimeEdit, TQ_SIGNAL( textChanged( const TQString & ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( cbAutoEmbed, TQ_SIGNAL( toggled( bool ) ),
+           this, TQ_SIGNAL( changed() ) );
 }
 
 KBindingPropsPlugin::~KBindingPropsPlugin()
@@ -2924,8 +2924,8 @@ KDevicePropsPlugin::KDevicePropsPlugin( KPropertiesDialog *_props ) : KPropsDlgP
   device = new TQComboBox( true, d->m_frame, "ComboBox_device" );
   device->insertStringList( devices );
   layout->addWidget(device, 0, 1);
-  connect( device, TQT_SIGNAL( activated( int ) ),
-           this, TQT_SLOT( slotActivated( int ) ) );
+  connect( device, TQ_SIGNAL( activated( int ) ),
+           this, TQ_SLOT( slotActivated( int ) ) );
 
   readonly = new TQCheckBox( d->m_frame, "CheckBox_readonly" );
   readonly->setText(  i18n("Read only") );
@@ -3018,17 +3018,17 @@ KDevicePropsPlugin::KDevicePropsPlugin( KPropertiesDialog *_props ) : KPropsDlgP
 
   unmounted->setIcon( unmountedStr );
 
-  connect( device, TQT_SIGNAL( activated( int ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( device, TQT_SIGNAL( textChanged( const TQString & ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( readonly, TQT_SIGNAL( toggled( bool ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( unmounted, TQT_SIGNAL( iconChanged( TQString ) ),
-           this, TQT_SIGNAL( changed() ) );
+  connect( device, TQ_SIGNAL( activated( int ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( device, TQ_SIGNAL( textChanged( const TQString & ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( readonly, TQ_SIGNAL( toggled( bool ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( unmounted, TQ_SIGNAL( iconChanged( TQString ) ),
+           this, TQ_SIGNAL( changed() ) );
 
-  connect( device, TQT_SIGNAL( textChanged( const TQString & ) ),
-           this, TQT_SLOT( slotDeviceChanged() ) );
+  connect( device, TQ_SIGNAL( textChanged( const TQString & ) ),
+           this, TQ_SLOT( slotDeviceChanged() ) );
 
   processLockouts();
 }
@@ -3065,9 +3065,9 @@ void KDevicePropsPlugin::updateInfo()
   if ( !mountpoint->text().isEmpty() )
   {
     KDiskFreeSp * job = new KDiskFreeSp;
-    connect( job, TQT_SIGNAL( foundMountPoint( const unsigned long&, const unsigned long&,
+    connect( job, TQ_SIGNAL( foundMountPoint( const unsigned long&, const unsigned long&,
                                            const unsigned long&, const TQString& ) ),
-             this, TQT_SLOT( slotFoundMountPoint( const unsigned long&, const unsigned long&,
+             this, TQ_SLOT( slotFoundMountPoint( const unsigned long&, const unsigned long&,
                                               const unsigned long&, const TQString& ) ) );
 
     job->readDF( mountpoint->text() );
@@ -3187,16 +3187,16 @@ KDesktopPropsPlugin::KDesktopPropsPlugin( KPropertiesDialog *_props )
   w->pathEdit->setMode(KFile::Directory | KFile::LocalOnly);
   w->pathEdit->lineEdit()->setAcceptDrops(false);
 
-  connect( w->nameEdit, TQT_SIGNAL( textChanged( const TQString & ) ), this, TQT_SIGNAL( changed() ) );
-  connect( w->genNameEdit, TQT_SIGNAL( textChanged( const TQString & ) ), this, TQT_SIGNAL( changed() ) );
-  connect( w->commentEdit, TQT_SIGNAL( textChanged( const TQString & ) ), this, TQT_SIGNAL( changed() ) );
-  connect( w->commandEdit, TQT_SIGNAL( textChanged( const TQString & ) ), this, TQT_SIGNAL( changed() ) );
-  connect( w->pathEdit, TQT_SIGNAL( textChanged( const TQString & ) ), this, TQT_SIGNAL( changed() ) );
+  connect( w->nameEdit, TQ_SIGNAL( textChanged( const TQString & ) ), this, TQ_SIGNAL( changed() ) );
+  connect( w->genNameEdit, TQ_SIGNAL( textChanged( const TQString & ) ), this, TQ_SIGNAL( changed() ) );
+  connect( w->commentEdit, TQ_SIGNAL( textChanged( const TQString & ) ), this, TQ_SIGNAL( changed() ) );
+  connect( w->commandEdit, TQ_SIGNAL( textChanged( const TQString & ) ), this, TQ_SIGNAL( changed() ) );
+  connect( w->pathEdit, TQ_SIGNAL( textChanged( const TQString & ) ), this, TQ_SIGNAL( changed() ) );
 
-  connect( w->browseButton, TQT_SIGNAL( clicked() ), this, TQT_SLOT( slotBrowseExec() ) );
-  connect( w->addFiletypeButton, TQT_SIGNAL( clicked() ), this, TQT_SLOT( slotAddFiletype() ) );
-  connect( w->delFiletypeButton, TQT_SIGNAL( clicked() ), this, TQT_SLOT( slotDelFiletype() ) );
-  connect( w->advancedButton, TQT_SIGNAL( clicked() ), this, TQT_SLOT( slotAdvanced() ) );
+  connect( w->browseButton, TQ_SIGNAL( clicked() ), this, TQ_SLOT( slotBrowseExec() ) );
+  connect( w->addFiletypeButton, TQ_SIGNAL( clicked() ), this, TQ_SLOT( slotAddFiletype() ) );
+  connect( w->delFiletypeButton, TQ_SIGNAL( clicked() ), this, TQ_SLOT( slotDelFiletype() ) );
+  connect( w->advancedButton, TQ_SIGNAL( clicked() ), this, TQ_SLOT( slotAdvanced() ) );
 
   // now populate the page
   TQString path = _props->kurl().path();
@@ -3313,10 +3313,10 @@ void KDesktopPropsPlugin::slotAddFiletype()
      mw->listView->setFullWidth(true);
      mw->listView->setMinimumSize(500,400);
 
-     connect(mw->listView, TQT_SIGNAL(selectionChanged()),
-             this, TQT_SLOT(slotSelectMimetype()));
-     connect(mw->listView, TQT_SIGNAL(doubleClicked( TQListViewItem *, const TQPoint &, int )),
-             &dlg, TQT_SLOT( slotOk()));
+     connect(mw->listView, TQ_SIGNAL(selectionChanged()),
+             this, TQ_SLOT(slotSelectMimetype()));
+     connect(mw->listView, TQ_SIGNAL(doubleClicked( TQListViewItem *, const TQPoint &, int )),
+             &dlg, TQ_SLOT( slotOk()));
 
      TQMap<TQString,TQListViewItem*> majorMap;
      TQListViewItem *majorGroup;
@@ -3577,22 +3577,22 @@ void KDesktopPropsPlugin::slotAdvanced()
     delete kcom;
   }
 
-  connect( w->terminalEdit, TQT_SIGNAL( textChanged( const TQString & ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( w->terminalCloseCheck, TQT_SIGNAL( toggled( bool ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( w->terminalCheck, TQT_SIGNAL( toggled( bool ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( w->suidCheck, TQT_SIGNAL( toggled( bool ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( w->suidEdit, TQT_SIGNAL( textChanged( const TQString & ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( w->startupInfoCheck, TQT_SIGNAL( toggled( bool ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( w->systrayCheck, TQT_SIGNAL( toggled( bool ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( w->dcopCombo, TQT_SIGNAL( highlighted( int ) ),
-           this, TQT_SIGNAL( changed() ) );
+  connect( w->terminalEdit, TQ_SIGNAL( textChanged( const TQString & ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( w->terminalCloseCheck, TQ_SIGNAL( toggled( bool ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( w->terminalCheck, TQ_SIGNAL( toggled( bool ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( w->suidCheck, TQ_SIGNAL( toggled( bool ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( w->suidEdit, TQ_SIGNAL( textChanged( const TQString & ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( w->startupInfoCheck, TQ_SIGNAL( toggled( bool ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( w->systrayCheck, TQ_SIGNAL( toggled( bool ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( w->dcopCombo, TQ_SIGNAL( highlighted( int ) ),
+           this, TQ_SIGNAL( changed() ) );
 
   if ( dlg.exec() == TQDialog::Accepted )
   {
@@ -3851,27 +3851,27 @@ KExecPropsPlugin::KExecPropsPlugin( KPropertiesDialog *_props )
     delete kcom;
   }
 
-  connect( swallowExecEdit, TQT_SIGNAL( textChanged( const TQString & ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( swallowTitleEdit, TQT_SIGNAL( textChanged( const TQString & ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( execEdit, TQT_SIGNAL( textChanged( const TQString & ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( terminalEdit, TQT_SIGNAL( textChanged( const TQString & ) ),
-           this, TQT_SIGNAL( changed() ) );
+  connect( swallowExecEdit, TQ_SIGNAL( textChanged( const TQString & ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( swallowTitleEdit, TQ_SIGNAL( textChanged( const TQString & ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( execEdit, TQ_SIGNAL( textChanged( const TQString & ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( terminalEdit, TQ_SIGNAL( textChanged( const TQString & ) ),
+           this, TQ_SIGNAL( changed() ) );
   if (d->nocloseonexitCheck)
-    connect( d->nocloseonexitCheck, TQT_SIGNAL( toggled( bool ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( terminalCheck, TQT_SIGNAL( toggled( bool ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( suidCheck, TQT_SIGNAL( toggled( bool ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( suidEdit, TQT_SIGNAL( textChanged( const TQString & ) ),
-           this, TQT_SIGNAL( changed() ) );
+    connect( d->nocloseonexitCheck, TQ_SIGNAL( toggled( bool ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( terminalCheck, TQ_SIGNAL( toggled( bool ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( suidCheck, TQ_SIGNAL( toggled( bool ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( suidEdit, TQ_SIGNAL( textChanged( const TQString & ) ),
+           this, TQ_SIGNAL( changed() ) );
 
-  connect( execBrowse, TQT_SIGNAL( clicked() ), this, TQT_SLOT( slotBrowseExec() ) );
-  connect( terminalCheck, TQT_SIGNAL( clicked() ), this,  TQT_SLOT( enableCheckedEdit() ) );
-  connect( suidCheck, TQT_SIGNAL( clicked() ), this,  TQT_SLOT( enableSuidEdit() ) );
+  connect( execBrowse, TQ_SIGNAL( clicked() ), this, TQ_SLOT( slotBrowseExec() ) );
+  connect( terminalCheck, TQ_SIGNAL( clicked() ), this,  TQ_SLOT( enableCheckedEdit() ) );
+  connect( suidCheck, TQ_SIGNAL( clicked() ), this,  TQ_SLOT( enableSuidEdit() ) );
 
 }
 
@@ -3988,15 +3988,15 @@ TDEApplicationPropsPlugin::TDEApplicationPropsPlugin( KPropertiesDialog *_props 
   addExtensionButton->setIconSet( iconSet );
   pixMap = iconSet.pixmap( TQIconSet::Small, TQIconSet::Normal );
   addExtensionButton->setFixedSize( pixMap.width()+8, pixMap.height()+8 );
-  connect( addExtensionButton, TQT_SIGNAL( clicked() ),
-            TQT_SLOT( slotAddExtension() ) );
+  connect( addExtensionButton, TQ_SIGNAL( clicked() ),
+            TQ_SLOT( slotAddExtension() ) );
 
   delExtensionButton = new TQPushButton( TQString::null, d->m_frame );
   iconSet = SmallIconSet( "forward" );
   delExtensionButton->setIconSet( iconSet );
   delExtensionButton->setFixedSize( pixMap.width()+8, pixMap.height()+8 );
-  connect( delExtensionButton, TQT_SIGNAL( clicked() ),
-            TQT_SLOT( slotDelExtension() ) );
+  connect( delExtensionButton, TQ_SIGNAL( clicked() ),
+            TQ_SLOT( slotDelExtension() ) );
 
   TQLabel *l;
 
@@ -4092,26 +4092,26 @@ TDEApplicationPropsPlugin::TDEApplicationPropsPlugin( KPropertiesDialog *_props 
 
   updateButton();
 
-  connect( extensionsList, TQT_SIGNAL( highlighted( int ) ),
-           this, TQT_SLOT( updateButton() ) );
-  connect( availableExtensionsList, TQT_SIGNAL( highlighted( int ) ),
-           this, TQT_SLOT( updateButton() ) );
+  connect( extensionsList, TQ_SIGNAL( highlighted( int ) ),
+           this, TQ_SLOT( updateButton() ) );
+  connect( availableExtensionsList, TQ_SIGNAL( highlighted( int ) ),
+           this, TQ_SLOT( updateButton() ) );
 
-  connect( addExtensionButton, TQT_SIGNAL( clicked() ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( delExtensionButton, TQT_SIGNAL( clicked() ),
-           this, TQT_SIGNAL( changed() ) );
+  connect( addExtensionButton, TQ_SIGNAL( clicked() ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( delExtensionButton, TQ_SIGNAL( clicked() ),
+           this, TQ_SIGNAL( changed() ) );
   if ( nameEdit )
-      connect( nameEdit, TQT_SIGNAL( textChanged( const TQString & ) ),
-               this, TQT_SIGNAL( changed() ) );
-  connect( commentEdit, TQT_SIGNAL( textChanged( const TQString & ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( genNameEdit, TQT_SIGNAL( textChanged( const TQString & ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( availableExtensionsList, TQT_SIGNAL( selected( int ) ),
-           this, TQT_SIGNAL( changed() ) );
-  connect( extensionsList, TQT_SIGNAL( selected( int ) ),
-           this, TQT_SIGNAL( changed() ) );
+      connect( nameEdit, TQ_SIGNAL( textChanged( const TQString & ) ),
+               this, TQ_SIGNAL( changed() ) );
+  connect( commentEdit, TQ_SIGNAL( textChanged( const TQString & ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( genNameEdit, TQ_SIGNAL( textChanged( const TQString & ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( availableExtensionsList, TQ_SIGNAL( selected( int ) ),
+           this, TQ_SIGNAL( changed() ) );
+  connect( extensionsList, TQ_SIGNAL( selected( int ) ),
+           this, TQ_SIGNAL( changed() ) );
 }
 
 TDEApplicationPropsPlugin::~TDEApplicationPropsPlugin()

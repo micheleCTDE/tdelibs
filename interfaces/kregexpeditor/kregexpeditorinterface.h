@@ -41,7 +41,7 @@
  *
  * Note: signals and slots must be connected to the editorDialog object, not to the editor object:
  * \code
- * connect( editorDialog, TQT_SIGNAL( canUndo( bool ) ), undoBut, TQT_SLOT( setEnabled( bool ) ) );
+ * connect( editorDialog, TQ_SIGNAL( canUndo( bool ) ), undoBut, TQ_SLOT( setEnabled( bool ) ) );
  * \endcode
  *
  * If you want to create an instance of the editor widget, i.e. not the

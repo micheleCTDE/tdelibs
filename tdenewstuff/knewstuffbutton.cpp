@@ -53,7 +53,7 @@ Button::Button(TQWidget* parent, const char* name)
 void Button::init()
 {
     setIconSet(SmallIconSet("knewstuff"));
-    connect(this, TQT_SIGNAL(clicked()), TQT_SLOT(showDialog()));
+    connect(this, TQ_SIGNAL(clicked()), TQ_SLOT(showDialog()));
 }
 
 void Button::setButtonText(const TQString& what)

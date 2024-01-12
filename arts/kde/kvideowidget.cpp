@@ -102,16 +102,16 @@ void KVideoWidget::init(void)
 
     // Setup actions
     new TDEToggleAction( i18n("Fullscreen &Mode"), "view-fullscreen",
-		       CTRL+SHIFT+Key_F, this, TQT_SLOT(fullscreenActivated()),
+		       CTRL+SHIFT+Key_F, this, TQ_SLOT(fullscreenActivated()),
 		       actionCollection(), "fullscreen_mode" );
     new TDERadioAction( i18n("&Half Size"), ALT+Key_0,
-		      this, TQT_SLOT(halfSizeActivated()),
+		      this, TQ_SLOT(halfSizeActivated()),
 		      actionCollection(), "half_size" );
     new TDERadioAction( i18n("&Normal Size"), ALT+Key_1,
-		      this, TQT_SLOT(normalSizeActivated()),
+		      this, TQ_SLOT(normalSizeActivated()),
 		      actionCollection(), "normal_size" );
     new TDERadioAction( i18n("&Double Size"), ALT+Key_2,
-		      this, TQT_SLOT(doubleSizeActivated()),
+		      this, TQ_SLOT(doubleSizeActivated()),
 		      actionCollection(), "double_size" );
 
     ((TDEToggleAction *)action( "half_size" ))->setExclusiveGroup( "KVideoWidget::zoom" );
@@ -379,20 +379,20 @@ void KVideoWidget::fullscreenActivated()
 	fullscreenWidget = new KFullscreenVideoWidget( this );
 
 	// Interconnect mouse button signals
-	connect( fullscreenWidget, TQT_SIGNAL(mouseButtonPressed( int, const TQPoint &, int )),
-		 this, TQT_SIGNAL(mouseButtonPressed( int, const TQPoint &, int)) );
+	connect( fullscreenWidget, TQ_SIGNAL(mouseButtonPressed( int, const TQPoint &, int )),
+		 this, TQ_SIGNAL(mouseButtonPressed( int, const TQPoint &, int)) );
 
-	connect( fullscreenWidget, TQT_SIGNAL(mouseButtonDoubleClick( const TQPoint &, int )),
-		 this, TQT_SIGNAL(mouseButtonDoubleClick( const TQPoint &, int )) );
+	connect( fullscreenWidget, TQ_SIGNAL(mouseButtonDoubleClick( const TQPoint &, int )),
+		 this, TQ_SIGNAL(mouseButtonDoubleClick( const TQPoint &, int )) );
 
 	// ### Remove in KDE4
-	 connect( fullscreenWidget, TQT_SIGNAL(rightButtonPressed(const TQPoint &)),
-		this, TQT_SIGNAL(rightButtonPressed(const TQPoint &)) );
+	 connect( fullscreenWidget, TQ_SIGNAL(rightButtonPressed(const TQPoint &)),
+		this, TQ_SIGNAL(rightButtonPressed(const TQPoint &)) );
 		 
 	// Leave fullscreen mode with <Escape> key
 	TQAccel *a = new TQAccel( fullscreenWidget );
 	a->connectItem( a->insertItem( Key_Escape ),
-			this, TQT_SLOT(setWindowed()) );
+			this, TQ_SLOT(setWindowed()) );
 
 	fullscreenWidget->setFocus();
 	fullscreenWidget->showFullScreen();

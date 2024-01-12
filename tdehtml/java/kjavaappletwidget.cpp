@@ -66,8 +66,8 @@ KJavaAppletWidget::~KJavaAppletWidget()
 
 void KJavaAppletWidget::showApplet()
 {
-    connect( m_kwm, TQT_SIGNAL( windowAdded( WId ) ),
-	         this,  TQT_SLOT( setWindow( WId ) ) );
+    connect( m_kwm, TQ_SIGNAL( windowAdded( WId ) ),
+	         this,  TQ_SLOT( setWindow( WId ) ) );
 
     m_kwm->doNotManage( m_swallowTitle );
 
@@ -89,8 +89,8 @@ void KJavaAppletWidget::setWindow( WId w )
         d->tmplabel = 0;
 
         // disconnect from KWM events
-        disconnect( m_kwm, TQT_SIGNAL( windowAdded( WId ) ),
-                    this,  TQT_SLOT( setWindow( WId ) ) );
+        disconnect( m_kwm, TQ_SIGNAL( windowAdded( WId ) ),
+                    this,  TQ_SLOT( setWindow( WId ) ) );
 
 
         embed( w );

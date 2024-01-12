@@ -43,11 +43,11 @@ EditList::EditList(TQWidget *parent, const char *name)
 	m1->addWidget(delbtn_, 2, 1);
 	m1->addWidget(defbtn_, 3, 1);
 
-	connect(addbtn_, TQT_SIGNAL(clicked()), TQT_SIGNAL(add()));
-	connect(editbtn_, TQT_SIGNAL(clicked()), TQT_SLOT(slotEdit()));
-	connect(delbtn_, TQT_SIGNAL(clicked()), TQT_SLOT(slotDelete()));
-	connect(defbtn_, TQT_SIGNAL(clicked()), TQT_SIGNAL(defaultList()));
-	connect(list_, TQT_SIGNAL(highlighted(int)), TQT_SLOT(slotSelected(int)));
+	connect(addbtn_, TQ_SIGNAL(clicked()), TQ_SIGNAL(add()));
+	connect(editbtn_, TQ_SIGNAL(clicked()), TQ_SLOT(slotEdit()));
+	connect(delbtn_, TQ_SIGNAL(clicked()), TQ_SLOT(slotDelete()));
+	connect(defbtn_, TQ_SIGNAL(clicked()), TQ_SIGNAL(defaultList()));
+	connect(list_, TQ_SIGNAL(highlighted(int)), TQ_SLOT(slotSelected(int)));
 	slotSelected(-1);
 }
 

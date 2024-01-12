@@ -43,7 +43,7 @@ TDEFontRequester::TDEFontRequester( TQWidget *parent, const char *name,
   layout->addWidget( m_sampleLabel, 1 );
   layout->addWidget( m_button );
 
-  connect( m_button, TQT_SIGNAL( clicked() ), TQT_SLOT( buttonClicked() ) );
+  connect( m_button, TQ_SIGNAL( clicked() ), TQ_SLOT( buttonClicked() ) );
 
   displaySampleText();
   setToolTip();

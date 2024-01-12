@@ -18,7 +18,7 @@ int main(int argc, char** argv)
   TQCheckBox* cb2 = new TQCheckBox( "a", page2 );
 
   janus->show();
-  TQObject::connect( &app, TQT_SIGNAL( lastWindowClosed() ), &app, TQT_SLOT( quit() ) );
+  TQObject::connect( &app, TQ_SIGNAL( lastWindowClosed() ), &app, TQ_SLOT( quit() ) );
 
   return app.exec();
 }

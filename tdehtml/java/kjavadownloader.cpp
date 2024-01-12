@@ -81,14 +81,14 @@ KJavaDownloader::KJavaDownloader( int ID, const TQString& url )
 
     d->job = TDEIO::get( *d->url, false, false );
     d->job->addMetaData("PropagateHttpHeader", "true");
-    connect( d->job,  TQT_SIGNAL(data( TDEIO::Job*, const TQByteArray& )),
-             this,    TQT_SLOT(slotData( TDEIO::Job*, const TQByteArray& )) );
-    connect( d->job, TQT_SIGNAL(connected(TDEIO::Job*)),
-             this, TQT_SLOT(slotConnected(TDEIO::Job*)));
-    connect( d->job, TQT_SIGNAL(mimetype(TDEIO::Job*, const TQString&)),
-             this, TQT_SLOT(slotMimetype(TDEIO::Job*, const TQString&)));
-    connect( d->job, TQT_SIGNAL(result(TDEIO::Job*)),
-             this,   TQT_SLOT(slotResult(TDEIO::Job*)) );
+    connect( d->job,  TQ_SIGNAL(data( TDEIO::Job*, const TQByteArray& )),
+             this,    TQ_SLOT(slotData( TDEIO::Job*, const TQByteArray& )) );
+    connect( d->job, TQ_SIGNAL(connected(TDEIO::Job*)),
+             this, TQ_SLOT(slotConnected(TDEIO::Job*)));
+    connect( d->job, TQ_SIGNAL(mimetype(TDEIO::Job*, const TQString&)),
+             this, TQ_SLOT(slotMimetype(TDEIO::Job*, const TQString&)));
+    connect( d->job, TQ_SIGNAL(result(TDEIO::Job*)),
+             this,   TQ_SLOT(slotResult(TDEIO::Job*)) );
 }
 
 KJavaDownloader::~KJavaDownloader()
@@ -215,10 +215,10 @@ void KJavaUploader::start()
     // create a suspended job
     d->job = TDEIO::put( *d->url, -1, false, false, false );
     d->job->suspend();
-    connect( d->job, TQT_SIGNAL(dataReq( TDEIO::Job*, TQByteArray& )),
-            this,   TQT_SLOT(slotDataRequest( TDEIO::Job*, TQByteArray& )) );
-    connect( d->job, TQT_SIGNAL(result(TDEIO::Job*)),
-            this,   TQT_SLOT(slotResult(TDEIO::Job*)) );
+    connect( d->job, TQ_SIGNAL(dataReq( TDEIO::Job*, TQByteArray& )),
+            this,   TQ_SLOT(slotDataRequest( TDEIO::Job*, TQByteArray& )) );
+    connect( d->job, TQ_SIGNAL(result(TDEIO::Job*)),
+            this,   TQ_SLOT(slotResult(TDEIO::Job*)) );
     server->sendURLData( d->loaderID, CONNECTED, d->file );
     KJavaAppletServer::freeJavaServer();
 }

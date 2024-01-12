@@ -56,8 +56,8 @@ KCombiView::KCombiView( TQWidget *parent, const char *name)
     left->setAcceptDrops(false);
     left->installEventFilter( this );
     
-    connect( sig, TQT_SIGNAL( sortingChanged( TQDir::SortSpec ) ),
-             TQT_SLOT( slotSortingChanged( TQDir::SortSpec ) ));
+    connect( sig, TQ_SIGNAL( sortingChanged( TQDir::SortSpec ) ),
+             TQ_SLOT( slotSortingChanged( TQDir::SortSpec ) ));
 }
 
 KCombiView::~KCombiView()

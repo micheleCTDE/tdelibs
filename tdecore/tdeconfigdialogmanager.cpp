@@ -69,52 +69,52 @@ void TDEConfigDialogManager::init(bool trackChanges)
   if(trackChanges)
   {
     // QT
-    changedMap.insert("TQButton", TQT_SIGNAL(stateChanged(int)));
-    changedMap.insert("TQCheckBox", TQT_SIGNAL(stateChanged(int)));
-    changedMap.insert("TQPushButton", TQT_SIGNAL(stateChanged(int)));
-    changedMap.insert("TQRadioButton", TQT_SIGNAL(stateChanged(int)));
+    changedMap.insert("TQButton", TQ_SIGNAL(stateChanged(int)));
+    changedMap.insert("TQCheckBox", TQ_SIGNAL(stateChanged(int)));
+    changedMap.insert("TQPushButton", TQ_SIGNAL(stateChanged(int)));
+    changedMap.insert("TQRadioButton", TQ_SIGNAL(stateChanged(int)));
     // We can only store one thing, so you can't have
     // a ButtonGroup that is checkable.
-    changedMap.insert("TQButtonGroup", TQT_SIGNAL(clicked(int)));
-    changedMap.insert("TQGroupBox", TQT_SIGNAL(toggled(bool)));
-    changedMap.insert("TQComboBox", TQT_SIGNAL(activated (int)));
+    changedMap.insert("TQButtonGroup", TQ_SIGNAL(clicked(int)));
+    changedMap.insert("TQGroupBox", TQ_SIGNAL(toggled(bool)));
+    changedMap.insert("TQComboBox", TQ_SIGNAL(activated (int)));
     //qsqlproperty map doesn't store the text, but the value!
-    //changedMap.insert("TQComboBox", TQT_SIGNAL(textChanged(const TQString &)));
-    changedMap.insert("TQDateEdit", TQT_SIGNAL(valueChanged(const TQDate &)));
-    changedMap.insert("TQDateTimeEdit", TQT_SIGNAL(valueChanged(const TQDateTime &)));
-    changedMap.insert("TQDial", TQT_SIGNAL(valueChanged (int)));
-    changedMap.insert("TQLineEdit", TQT_SIGNAL(textChanged(const TQString &)));
-    changedMap.insert("TQSlider", TQT_SIGNAL(valueChanged(int)));
-    changedMap.insert("TQSpinBox", TQT_SIGNAL(valueChanged(int)));
-    changedMap.insert("TQTimeEdit", TQT_SIGNAL(valueChanged(const TQTime &)));
-    changedMap.insert("TQTextEdit", TQT_SIGNAL(textChanged()));
-    changedMap.insert("TQTextBrowser", TQT_SIGNAL(sourceChanged(const TQString &)));
-    changedMap.insert("TQMultiLineEdit", TQT_SIGNAL(textChanged()));
-    changedMap.insert("TQListBox", TQT_SIGNAL(selectionChanged()));
-    changedMap.insert("TQTabWidget", TQT_SIGNAL(currentChanged(TQWidget *)));
+    //changedMap.insert("TQComboBox", TQ_SIGNAL(textChanged(const TQString &)));
+    changedMap.insert("TQDateEdit", TQ_SIGNAL(valueChanged(const TQDate &)));
+    changedMap.insert("TQDateTimeEdit", TQ_SIGNAL(valueChanged(const TQDateTime &)));
+    changedMap.insert("TQDial", TQ_SIGNAL(valueChanged (int)));
+    changedMap.insert("TQLineEdit", TQ_SIGNAL(textChanged(const TQString &)));
+    changedMap.insert("TQSlider", TQ_SIGNAL(valueChanged(int)));
+    changedMap.insert("TQSpinBox", TQ_SIGNAL(valueChanged(int)));
+    changedMap.insert("TQTimeEdit", TQ_SIGNAL(valueChanged(const TQTime &)));
+    changedMap.insert("TQTextEdit", TQ_SIGNAL(textChanged()));
+    changedMap.insert("TQTextBrowser", TQ_SIGNAL(sourceChanged(const TQString &)));
+    changedMap.insert("TQMultiLineEdit", TQ_SIGNAL(textChanged()));
+    changedMap.insert("TQListBox", TQ_SIGNAL(selectionChanged()));
+    changedMap.insert("TQTabWidget", TQ_SIGNAL(currentChanged(TQWidget *)));
 
     // KDE
-    changedMap.insert( "KComboBox", TQT_SIGNAL(activated (int)));
-    changedMap.insert( "TDEFontCombo", TQT_SIGNAL(activated (int)));
-    changedMap.insert( "TDEFontRequester", TQT_SIGNAL(fontSelected(const TQFont &)));
-    changedMap.insert( "TDEFontChooser",  TQT_SIGNAL(fontSelected(const TQFont &)));
-    changedMap.insert( "KHistoryCombo", TQT_SIGNAL(activated (int)));
+    changedMap.insert( "KComboBox", TQ_SIGNAL(activated (int)));
+    changedMap.insert( "TDEFontCombo", TQ_SIGNAL(activated (int)));
+    changedMap.insert( "TDEFontRequester", TQ_SIGNAL(fontSelected(const TQFont &)));
+    changedMap.insert( "TDEFontChooser",  TQ_SIGNAL(fontSelected(const TQFont &)));
+    changedMap.insert( "KHistoryCombo", TQ_SIGNAL(activated (int)));
 
-    changedMap.insert( "KColorButton", TQT_SIGNAL(changed(const TQColor &)));
-    changedMap.insert( "KDatePicker", TQT_SIGNAL(dateSelected (TQDate)));
-    changedMap.insert( "KDateWidget", TQT_SIGNAL(changed (TQDate)));
-    changedMap.insert( "KDateTimeWidget", TQT_SIGNAL(valueChanged (const TQDateTime &)));
-    changedMap.insert( "KEditListBox", TQT_SIGNAL(changed()));
-    changedMap.insert( "TDEListBox", TQT_SIGNAL(selectionChanged()));
-    changedMap.insert( "KLineEdit", TQT_SIGNAL(textChanged(const TQString &)));
-    changedMap.insert( "KPasswordEdit", TQT_SIGNAL(textChanged(const TQString &)));
-    changedMap.insert( "KRestrictedLine", TQT_SIGNAL(textChanged(const TQString &)));
-    changedMap.insert( "KTextBrowser", TQT_SIGNAL(sourceChanged(const TQString &)));
-    changedMap.insert( "KTextEdit", TQT_SIGNAL(textChanged()));
-    changedMap.insert( "KURLRequester",  TQT_SIGNAL(textChanged (const TQString& )));
-    changedMap.insert( "KIntNumInput", TQT_SIGNAL(valueChanged (int)));
-    changedMap.insert( "KIntSpinBox", TQT_SIGNAL(valueChanged (int)));
-    changedMap.insert( "KDoubleNumInput", TQT_SIGNAL(valueChanged (double)));
+    changedMap.insert( "KColorButton", TQ_SIGNAL(changed(const TQColor &)));
+    changedMap.insert( "KDatePicker", TQ_SIGNAL(dateSelected (TQDate)));
+    changedMap.insert( "KDateWidget", TQ_SIGNAL(changed (TQDate)));
+    changedMap.insert( "KDateTimeWidget", TQ_SIGNAL(valueChanged (const TQDateTime &)));
+    changedMap.insert( "KEditListBox", TQ_SIGNAL(changed()));
+    changedMap.insert( "TDEListBox", TQ_SIGNAL(selectionChanged()));
+    changedMap.insert( "KLineEdit", TQ_SIGNAL(textChanged(const TQString &)));
+    changedMap.insert( "KPasswordEdit", TQ_SIGNAL(textChanged(const TQString &)));
+    changedMap.insert( "KRestrictedLine", TQ_SIGNAL(textChanged(const TQString &)));
+    changedMap.insert( "KTextBrowser", TQ_SIGNAL(sourceChanged(const TQString &)));
+    changedMap.insert( "KTextEdit", TQ_SIGNAL(textChanged()));
+    changedMap.insert( "KURLRequester",  TQ_SIGNAL(textChanged (const TQString& )));
+    changedMap.insert( "KIntNumInput", TQ_SIGNAL(valueChanged (int)));
+    changedMap.insert( "KIntSpinBox", TQ_SIGNAL(valueChanged (int)));
+    changedMap.insert( "KDoubleNumInput", TQ_SIGNAL(valueChanged (double)));
   }
 
   // Go through all of the children of the widgets and find all known widgets
@@ -199,7 +199,7 @@ bool TDEConfigDialogManager::parseChildren(const TQWidget *widget, bool trackCha
         else
         {
           connect(childWidget, *changedIt,
-                  this, TQT_SIGNAL(widgetModified()));
+                  this, TQ_SIGNAL(widgetModified()));
 
           TQGroupBox *gb = dynamic_cast<TQGroupBox *>(childWidget);
           if (!gb)
@@ -209,8 +209,8 @@ bool TDEConfigDialogManager::parseChildren(const TQWidget *widget, bool trackCha
 
           TQComboBox *cb = dynamic_cast<TQComboBox *>(childWidget);
           if (cb && cb->editable())
-            connect(cb, TQT_SIGNAL(textChanged(const TQString &)),
-                    this, TQT_SIGNAL(widgetModified()));
+            connect(cb, TQ_SIGNAL(textChanged(const TQString &)),
+                    this, TQ_SIGNAL(widgetModified()));
         }
       }
       else
@@ -291,7 +291,7 @@ void TDEConfigDialogManager::updateWidgets()
   blockSignals(bSignalsBlocked);
 
   if (changed)
-    TQTimer::singleShot(0, this, TQT_SIGNAL(widgetModified()));
+    TQTimer::singleShot(0, this, TQ_SIGNAL(widgetModified()));
 }
 
 void TDEConfigDialogManager::updateWidgetsDefault()

@@ -420,17 +420,17 @@ void XMLHttpRequest::send(const TQString& _body)
     return;
   }
 
-  qObject->connect( job, TQT_SIGNAL( result( TDEIO::Job* ) ),
-		    TQT_SLOT( slotFinished( TDEIO::Job* ) ) );
+  qObject->connect( job, TQ_SIGNAL( result( TDEIO::Job* ) ),
+		    TQ_SLOT( slotFinished( TDEIO::Job* ) ) );
 #ifdef APPLE_CHANGES
-  qObject->connect( job, TQT_SIGNAL( data( TDEIO::Job*, const char*, int ) ),
-		    TQT_SLOT( slotData( TDEIO::Job*, const char*, int ) ) );
+  qObject->connect( job, TQ_SIGNAL( data( TDEIO::Job*, const char*, int ) ),
+		    TQ_SLOT( slotData( TDEIO::Job*, const char*, int ) ) );
 #else
-  qObject->connect( job, TQT_SIGNAL( data( TDEIO::Job*, const TQByteArray& ) ),
-		    TQT_SLOT( slotData( TDEIO::Job*, const TQByteArray& ) ) );
+  qObject->connect( job, TQ_SIGNAL( data( TDEIO::Job*, const TQByteArray& ) ),
+		    TQ_SLOT( slotData( TDEIO::Job*, const TQByteArray& ) ) );
 #endif
-  qObject->connect( job, TQT_SIGNAL(redirection(TDEIO::Job*, const KURL& ) ),
-		    TQT_SLOT( slotRedirection(TDEIO::Job*, const KURL&) ) );
+  qObject->connect( job, TQ_SIGNAL(redirection(TDEIO::Job*, const KURL& ) ),
+		    TQ_SLOT( slotRedirection(TDEIO::Job*, const KURL&) ) );
 
 #ifdef APPLE_CHANGES
   KWQServeRequest(tdehtml::Cache::loader(), doc->docLoader(), job);

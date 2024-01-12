@@ -1334,7 +1334,7 @@ void DocumentImpl::open( bool clearEventListeners )
 
     m_tokenizer = createTokenizer();
     m_decoderMibEnum = 0;
-    connect(m_tokenizer,TQT_SIGNAL(finishedParsing()),this,TQT_SIGNAL(finishedParsing()));
+    connect(m_tokenizer,TQ_SIGNAL(finishedParsing()),this,TQ_SIGNAL(finishedParsing()));
     m_tokenizer->begin();
 }
 

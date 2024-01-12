@@ -107,12 +107,12 @@ KSSLInfoDlg::KSSLInfoDlg(bool secureConnection, TQWidget *parent, const char *na
 
         if (KSSL::doesSSLWork()) {
             button = new KPushButton(KGuiItem(i18n("C&ryptography Configuration..."),"configure"), this);
-            connect(button, TQT_SIGNAL(clicked()), TQT_SLOT(launchConfig()));
+            connect(button, TQ_SIGNAL(clicked()), TQ_SLOT(launchConfig()));
             buttonLayout->addWidget( button );
         }
 
         button = new KPushButton(KStdGuiItem::close(), this);
-        connect(button, TQT_SIGNAL(clicked()), TQT_SLOT(close()));
+        connect(button, TQ_SIGNAL(clicked()), TQ_SLOT(close()));
         buttonLayout->addWidget( button );
 
         button->setFocus();
@@ -188,7 +188,7 @@ void KSSLInfoDlg::setup(KSSLCertificate *cert,
     layout->addWidget(new TQLabel(i18n("Chain:"), this), 0, 0);
     d->_chain = new KComboBox(this);
     layout->addMultiCellWidget(d->_chain, 1, 1, 0, 1);
-    connect(d->_chain, TQT_SIGNAL(activated(int)), this, TQT_SLOT(slotChain(int)));
+    connect(d->_chain, TQ_SIGNAL(activated(int)), this, TQ_SLOT(slotChain(int)));
 
     d->_chain->clear();
 
@@ -444,7 +444,7 @@ void KSSLCertBox::setValues(TQString certName, TQWidget *mailCatcher) {
         label->setAlignment(TQt::AlignLeft | TQt::AlignTop);
         if (mailCatcher) {
             KURLLabel *mail = new KURLLabel(tmp, tmp, _frame);
-            connect(mail, TQT_SIGNAL(leftClickedURL(const TQString &)), mailCatcher, TQT_SLOT(mailClicked(const TQString &)));
+            connect(mail, TQ_SIGNAL(leftClickedURL(const TQString &)), mailCatcher, TQ_SLOT(mailClicked(const TQString &)));
         } else {
             label = new TQLabel(tmp, _frame);
             label->setTextFormat(TQt::PlainText);

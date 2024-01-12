@@ -48,7 +48,7 @@ class KAudioPlayerPrivate;
  *
  * \code
  *   KAudioPlayer player("/var/share/foo.wav");
- *   connect(&button, TQT_SIGNAL(clicked()), &player, TQT_SLOT(play()));
+ *   connect(&button, TQ_SIGNAL(clicked()), &player, TQ_SLOT(play()));
  * \endcode
  *
  */

@@ -74,7 +74,7 @@ void KURLComboBox::init( Mode mode )
 
     opendirPix = SmallIcon(TQString::fromLatin1("folder_open"));
 
-    connect( this, TQT_SIGNAL( activated( int )), TQT_SLOT( slotActivated( int )));
+    connect( this, TQ_SIGNAL( activated( int )), TQ_SLOT( slotActivated( int )));
 }
 
 

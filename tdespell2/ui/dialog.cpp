@@ -79,35 +79,35 @@ Dialog::~Dialog()
 
 void Dialog::initConnections()
 {
-    connect( d->ui->m_addBtn, TQT_SIGNAL(clicked()),
-             TQT_SLOT(slotAddWord()) );
-    connect( d->ui->m_replaceBtn, TQT_SIGNAL(clicked()),
-             TQT_SLOT(slotReplaceWord()) );
-    connect( d->ui->m_replaceAllBtn, TQT_SIGNAL(clicked()),
-             TQT_SLOT(slotReplaceAll()) );
-    connect( d->ui->m_skipBtn, TQT_SIGNAL(clicked()),
-             TQT_SLOT(slotSkip()) );
-    connect( d->ui->m_skipAllBtn, TQT_SIGNAL(clicked()),
-             TQT_SLOT(slotSkipAll()) );
-    connect( d->ui->m_suggestBtn, TQT_SIGNAL(clicked()),
-             TQT_SLOT(slotSuggest()) );
-    connect( d->ui->m_language, TQT_SIGNAL(activated(const TQString&)),
-             TQT_SLOT(slotChangeLanguage(const TQString&)) );
-    connect( d->ui->m_suggestions, TQT_SIGNAL(selectionChanged(TQListViewItem*)),
-             TQT_SLOT(slotSelectionChanged(TQListViewItem*)) );
-    connect( d->checker, TQT_SIGNAL(misspelling(const TQString&, int)),
-             TQT_SIGNAL(misspelling(const TQString&, int)) );
-    connect( d->checker, TQT_SIGNAL(misspelling(const TQString&, int)),
-             TQT_SLOT(slotMisspelling(const TQString&, int)) );
-    connect( d->checker, TQT_SIGNAL(done()),
-             TQT_SLOT(slotDone()) );
-    connect( d->ui->m_suggestions, TQT_SIGNAL(doubleClicked(TQListViewItem*, const TQPoint&, int)),
-             TQT_SLOT( slotReplaceWord() ) );
-    connect( this, TQT_SIGNAL(user1Clicked()), this, TQT_SLOT(slotFinished()) );
-    connect( this, TQT_SIGNAL(cancelClicked()),this, TQT_SLOT(slotCancel()) );
-    connect( d->ui->m_replacement, TQT_SIGNAL(returnPressed()), this, TQT_SLOT(slotReplaceWord()) );
-    connect( d->ui->m_autoCorrect, TQT_SIGNAL(clicked()),
-             TQT_SLOT(slotAutocorrect()) );
+    connect( d->ui->m_addBtn, TQ_SIGNAL(clicked()),
+             TQ_SLOT(slotAddWord()) );
+    connect( d->ui->m_replaceBtn, TQ_SIGNAL(clicked()),
+             TQ_SLOT(slotReplaceWord()) );
+    connect( d->ui->m_replaceAllBtn, TQ_SIGNAL(clicked()),
+             TQ_SLOT(slotReplaceAll()) );
+    connect( d->ui->m_skipBtn, TQ_SIGNAL(clicked()),
+             TQ_SLOT(slotSkip()) );
+    connect( d->ui->m_skipAllBtn, TQ_SIGNAL(clicked()),
+             TQ_SLOT(slotSkipAll()) );
+    connect( d->ui->m_suggestBtn, TQ_SIGNAL(clicked()),
+             TQ_SLOT(slotSuggest()) );
+    connect( d->ui->m_language, TQ_SIGNAL(activated(const TQString&)),
+             TQ_SLOT(slotChangeLanguage(const TQString&)) );
+    connect( d->ui->m_suggestions, TQ_SIGNAL(selectionChanged(TQListViewItem*)),
+             TQ_SLOT(slotSelectionChanged(TQListViewItem*)) );
+    connect( d->checker, TQ_SIGNAL(misspelling(const TQString&, int)),
+             TQ_SIGNAL(misspelling(const TQString&, int)) );
+    connect( d->checker, TQ_SIGNAL(misspelling(const TQString&, int)),
+             TQ_SLOT(slotMisspelling(const TQString&, int)) );
+    connect( d->checker, TQ_SIGNAL(done()),
+             TQ_SLOT(slotDone()) );
+    connect( d->ui->m_suggestions, TQ_SIGNAL(doubleClicked(TQListViewItem*, const TQPoint&, int)),
+             TQ_SLOT( slotReplaceWord() ) );
+    connect( this, TQ_SIGNAL(user1Clicked()), this, TQ_SLOT(slotFinished()) );
+    connect( this, TQ_SIGNAL(cancelClicked()),this, TQ_SLOT(slotCancel()) );
+    connect( d->ui->m_replacement, TQ_SIGNAL(returnPressed()), this, TQ_SLOT(slotReplaceWord()) );
+    connect( d->ui->m_autoCorrect, TQ_SIGNAL(clicked()),
+             TQ_SLOT(slotAutocorrect()) );
     // button use by kword/kpresenter
     // hide by default
     d->ui->m_autoCorrect->hide();

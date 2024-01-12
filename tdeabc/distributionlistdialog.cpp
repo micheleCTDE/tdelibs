@@ -46,7 +46,7 @@ DistributionListDialog::DistributionListDialog( AddressBook *addressBook, TQWidg
   mEditor = new DistributionListEditorWidget( addressBook, this );
   setMainWidget( mEditor );
 
-  connect( this, TQT_SIGNAL( okClicked() ), mEditor, TQT_SLOT( save() ) );
+  connect( this, TQ_SIGNAL( okClicked() ), mEditor, TQ_SLOT( save() ) );
 }
 
 DistributionListDialog::~DistributionListDialog()
@@ -147,19 +147,19 @@ DistributionListEditorWidget::DistributionListEditorWidget( AddressBook *address
 
   mNameCombo = new TQComboBox( this );
   nameLayout->addWidget( mNameCombo );
-  connect( mNameCombo, TQT_SIGNAL( activated( int ) ), TQT_SLOT( updateEntryView() ) );
+  connect( mNameCombo, TQ_SIGNAL( activated( int ) ), TQ_SLOT( updateEntryView() ) );
 
   mNewButton = new TQPushButton( i18n("New List..."), this );
   nameLayout->addWidget( mNewButton );
-  connect( mNewButton, TQT_SIGNAL( clicked() ), TQT_SLOT( newList() ) );
+  connect( mNewButton, TQ_SIGNAL( clicked() ), TQ_SLOT( newList() ) );
 
   mEditButton = new TQPushButton( i18n("Rename List..."), this );
   nameLayout->addWidget( mEditButton );
-  connect( mEditButton, TQT_SIGNAL( clicked() ), TQT_SLOT( editList() ) );
+  connect( mEditButton, TQ_SIGNAL( clicked() ), TQ_SLOT( editList() ) );
 
   mRemoveButton = new TQPushButton( i18n("Remove List"), this );
   nameLayout->addWidget( mRemoveButton );
-  connect( mRemoveButton, TQT_SIGNAL( clicked() ), TQT_SLOT( removeList() ) );
+  connect( mRemoveButton, TQ_SIGNAL( clicked() ), TQ_SLOT( removeList() ) );
 
   TQGridLayout *gridLayout = new TQGridLayout( topLayout, 3, 3 );
   gridLayout->setColStretch(1, 1);
@@ -175,15 +175,15 @@ DistributionListEditorWidget::DistributionListEditorWidget( AddressBook *address
   mAddresseeView->addColumn( i18n("Preferred Email") );
   mAddresseeView->setAllColumnsShowFocus( true );
   gridLayout->addWidget( mAddresseeView, 1, 0 );
-  connect( mAddresseeView, TQT_SIGNAL( selectionChanged() ),
-           TQT_SLOT( slotSelectionAddresseeViewChanged() ) );
-  connect( mAddresseeView, TQT_SIGNAL( doubleClicked( TQListViewItem * ) ),
-           TQT_SLOT( addEntry() ) );
+  connect( mAddresseeView, TQ_SIGNAL( selectionChanged() ),
+           TQ_SLOT( slotSelectionAddresseeViewChanged() ) );
+  connect( mAddresseeView, TQ_SIGNAL( doubleClicked( TQListViewItem * ) ),
+           TQ_SLOT( addEntry() ) );
 
   mAddEntryButton = new TQPushButton( i18n("Add Entry"), this );
   mAddEntryButton->setEnabled(false);
   gridLayout->addWidget( mAddEntryButton, 2, 0 );
-  connect( mAddEntryButton, TQT_SIGNAL( clicked() ), TQT_SLOT( addEntry() ) );
+  connect( mAddEntryButton, TQ_SIGNAL( clicked() ), TQ_SLOT( addEntry() ) );
 
   mEntryView = new TQListView( this );
   mEntryView->addColumn( i18n("Name") );
@@ -192,16 +192,16 @@ DistributionListEditorWidget::DistributionListEditorWidget( AddressBook *address
   mEntryView->setEnabled(false);
   mEntryView->setAllColumnsShowFocus( true );
   gridLayout->addMultiCellWidget( mEntryView, 1, 1, 1, 2 );
-  connect( mEntryView, TQT_SIGNAL( selectionChanged() ),
-           TQT_SLOT( slotSelectionEntryViewChanged() ) );
+  connect( mEntryView, TQ_SIGNAL( selectionChanged() ),
+           TQ_SLOT( slotSelectionEntryViewChanged() ) );
 
   mChangeEmailButton = new TQPushButton( i18n("Change Email..."), this );
   gridLayout->addWidget( mChangeEmailButton, 2, 1 );
-  connect( mChangeEmailButton, TQT_SIGNAL( clicked() ), TQT_SLOT( changeEmail() ) );
+  connect( mChangeEmailButton, TQ_SIGNAL( clicked() ), TQ_SLOT( changeEmail() ) );
 
   mRemoveEntryButton = new TQPushButton( i18n("Remove Entry"), this );
   gridLayout->addWidget( mRemoveEntryButton, 2, 2 );
-  connect( mRemoveEntryButton, TQT_SIGNAL( clicked() ), TQT_SLOT( removeEntry() ) );
+  connect( mRemoveEntryButton, TQ_SIGNAL( clicked() ), TQ_SLOT( removeEntry() ) );
 
   mManager = new DistributionListManager( mAddressBook );
   mManager->load();

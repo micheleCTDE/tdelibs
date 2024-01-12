@@ -87,7 +87,7 @@ void BackgroundEngine::setFilter( Filter *filter )
 
 void BackgroundEngine::start()
 {
-    TQTimer::singleShot( 0, this, TQT_SLOT(checkNext()) );
+    TQTimer::singleShot( 0, this, TQ_SLOT(checkNext()) );
 }
 
 void BackgroundEngine::stop()
@@ -96,7 +96,7 @@ void BackgroundEngine::stop()
 
 void BackgroundEngine::continueChecking()
 {
-    TQTimer::singleShot( 0, this, TQT_SLOT(checkNext()) );
+    TQTimer::singleShot( 0, this, TQ_SLOT(checkNext()) );
 }
 
 void BackgroundEngine::checkNext()

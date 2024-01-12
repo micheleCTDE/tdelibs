@@ -86,8 +86,8 @@ DomainBrowser::DomainBrowser(TQObject *parent) : TQObject(parent)
 		d->m_domains+="local.";
 		d->m_browseLAN=true;
 	}
- 	connect(TDEApplication::kApplication(),TQT_SIGNAL(kipcMessage(int,int)),this,
- 	        TQT_SLOT(domainListChanged(int,int)));
+ 	connect(TDEApplication::kApplication(),TQ_SIGNAL(kipcMessage(int,int)),this,
+ 	        TQ_SLOT(domainListChanged(int,int)));
 }
 
 DomainBrowser::DomainBrowser(const TQStringList& domains, bool recursive, TQObject *parent) : TQObject(parent)

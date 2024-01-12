@@ -32,8 +32,8 @@ KTextBrowser::KTextBrowser( TQWidget *parent, const char *name,
 {
   //
   //1999-10-04 Espen Sand: Not required anymore ?
-  //connect( this, TQT_SIGNAL(highlighted(const TQString &)),
-  //   this, TQT_SLOT(refChanged(const TQString &)));
+  //connect( this, TQ_SIGNAL(highlighted(const TQString &)),
+  //   this, TQ_SLOT(refChanged(const TQString &)));
 }
 
 KTextBrowser::~KTextBrowser( void )

@@ -50,7 +50,7 @@ public:
       MarginAltered(false),
       Timer (new TQTimer (label))
   {
-    connect (Timer, TQT_SIGNAL (timeout ()), label, TQT_SLOT (updateColor ()));
+    connect (Timer, TQ_SIGNAL (timeout ()), label, TQ_SLOT (updateColor ()));
   }
 
   ~Private ()

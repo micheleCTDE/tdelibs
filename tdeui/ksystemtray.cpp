@@ -77,12 +77,12 @@ KSystemTray::KSystemTray( TQWidget* parent, const char* name )
     menu = new TDEPopupMenu( this );
     menu->insertTitle( kapp->miniIcon(), kapp->caption() );
     move( -1000, -1000 );
-    KStdAction::quit(this, TQT_SLOT(maybeQuit()), d->actionCollection);
+    KStdAction::quit(this, TQ_SLOT(maybeQuit()), d->actionCollection);
 
     if (parentWidget())
     {
         new TDEAction(i18n("Minimize"), "view-restore", TDEShortcut(),
-                    this, TQT_SLOT( minimizeRestoreAction() ),
+                    this, TQ_SLOT( minimizeRestoreAction() ),
                     d->actionCollection, "minimizeRestore");
 #ifdef Q_WS_X11
 	KWin::WindowInfo info = KWin::windowInfo( parentWidget()->winId() );

@@ -67,7 +67,7 @@ void KWindowInfo::message( const TQString &text, const TQPixmap &pix, int timeou
     if ( timeout < 0 )
 	timeout = DEFAULT_MESSAGE_TIMEOUT;
     if ( timeout != 0 )
-	TQTimer::singleShot( timeout, this, TQT_SLOT( restore() ) );
+	TQTimer::singleShot( timeout, this, TQ_SLOT( restore() ) );
 }
 
 void KWindowInfo::permanent( const TQString &text )

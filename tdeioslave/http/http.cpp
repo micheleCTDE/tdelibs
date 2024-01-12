@@ -4444,10 +4444,10 @@ bool HTTPProtocol::readBody( bool dataInternal /* = false */ )
 
   HTTPFilterChain chain;
 
-  TQObject::connect(&chain, TQT_SIGNAL(output(const TQByteArray &)),
-          this, TQT_SLOT(slotData(const TQByteArray &)));
-  TQObject::connect(&chain, TQT_SIGNAL(error(int, const TQString &)),
-          this, TQT_SLOT(error(int, const TQString &)));
+  TQObject::connect(&chain, TQ_SIGNAL(output(const TQByteArray &)),
+          this, TQ_SLOT(slotData(const TQByteArray &)));
+  TQObject::connect(&chain, TQ_SIGNAL(error(int, const TQString &)),
+          this, TQ_SLOT(error(int, const TQString &)));
 
    // decode all of the transfer encodings
   while (!m_qTransferEncodings.isEmpty())

@@ -50,7 +50,7 @@ MessageWindow::MessageWindow( const TQString& txt, int delay, TQWidget *parent, 
 	if ( delay == 0 )
 		slotTimer();
 	else
-		TQTimer::singleShot( delay, this, TQT_SLOT( slotTimer() ) );
+		TQTimer::singleShot( delay, this, TQ_SLOT( slotTimer() ) );
 }
 
 MessageWindow::~MessageWindow()

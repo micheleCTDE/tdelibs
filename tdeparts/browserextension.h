@@ -435,7 +435,7 @@ public:
   typedef TQMap<TQCString,TQCString> ActionSlotMap;
   /**
    * Returns a map containing the action names as keys and corresponding
-   * TQT_SLOT()'ified method names as data entries.
+   * TQ_SLOT()'ified method names as data entries.
    *
    * This is very useful for
    * the host component, when connecting the own signals with the
@@ -455,7 +455,7 @@ public:
    * Connecting to the slot can be done like this:
    *
    * \code
-   *   connect( yourObject, TQT_SIGNAL( yourSignal() ),
+   *   connect( yourObject, TQ_SIGNAL( yourSignal() ),
    *            extension, mapIterator.data() )
    * \endcode
    *

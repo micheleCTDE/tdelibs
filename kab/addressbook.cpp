@@ -420,10 +420,10 @@ AddressBook::AddressBook(TQWidget* parent, const char* name, bool loadit)
 	 i18n("Out of Memory"));
       kapp->quit(); // It is critical, but will possibly never happen.
     }
-  connect(data, TQT_SIGNAL(fileChanged()), TQT_SLOT(dataFileChanged()));
-  connect(data, TQT_SIGNAL(changed(QConfigDB*)),
-	  TQT_SLOT(reloaded(QConfigDB*)));
-  connect(config, TQT_SIGNAL(fileChanged()), TQT_SLOT(configFileChanged()));
+  connect(data, TQ_SIGNAL(fileChanged()), TQ_SLOT(dataFileChanged()));
+  connect(data, TQ_SIGNAL(changed(QConfigDB*)),
+	  TQ_SLOT(reloaded(QConfigDB*)));
+  connect(config, TQ_SIGNAL(fileChanged()), TQ_SLOT(configFileChanged()));
   // ----- set style:
 
   filename = locate( "data", STD_CONFIGFILENAME);

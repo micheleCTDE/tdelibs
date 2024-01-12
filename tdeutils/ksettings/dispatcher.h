@@ -42,7 +42,7 @@ namespace KSettings
  * into the TDEConfigureDialog you need a way to get notified. This is what you
  * do:
  * \code
- * Dispatcher::self()->registerInstance( instance(), this, TQT_SLOT( loadSettings() ) );
+ * Dispatcher::self()->registerInstance( instance(), this, TQ_SLOT( loadSettings() ) );
  * \endcode
  *
  * @author Matthias Kretz <kretz@kde.org>
@@ -69,7 +69,7 @@ class TDEUTILS_EXPORT Dispatcher : public TQObject
          *
          * @param instance     The TDEInstance object
          * @param recv         The object that should receive the signal
-         * @param slot         The slot to be called: TQT_SLOT( slotName() )
+         * @param slot         The slot to be called: TQ_SLOT( slotName() )
          */
         void registerInstance( TDEInstance * instance, TQObject * recv, const char * slot );
 

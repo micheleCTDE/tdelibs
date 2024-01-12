@@ -37,7 +37,7 @@ KMTimer* KMTimer::self()
 KMTimer::KMTimer(TQObject *parent, const char *name)
 : TQTimer(parent, name), m_count(0)
 {
-	connect(this, TQT_SIGNAL(timeout()), TQT_SLOT(slotTimeout()));
+	connect(this, TQ_SIGNAL(timeout()), TQ_SLOT(slotTimeout()));
 }
 
 KMTimer::~KMTimer()

@@ -66,10 +66,10 @@ CupsdSecurityPage::CupsdSecurityPage(TQWidget *parent, const char *name)
 	m1->addWidget(encryptkey_, 3, 1);
 	m1->addWidget(locations_, 4, 1);
 
-	connect(locations_, TQT_SIGNAL(add()), TQT_SLOT(slotAdd()));
-	connect(locations_, TQT_SIGNAL(edit(int)), TQT_SLOT(slotEdit(int)));
-	connect(locations_, TQT_SIGNAL(defaultList()), TQT_SLOT(slotDefaultList()));
-	connect(locations_, TQT_SIGNAL(deleted(int)), TQT_SLOT(slotDeleted(int)));
+	connect(locations_, TQ_SIGNAL(add()), TQ_SLOT(slotAdd()));
+	connect(locations_, TQ_SIGNAL(edit(int)), TQ_SLOT(slotEdit(int)));
+	connect(locations_, TQ_SIGNAL(defaultList()), TQ_SLOT(slotDefaultList()));
+	connect(locations_, TQ_SIGNAL(deleted(int)), TQ_SLOT(slotDeleted(int)));
 }
 
 bool CupsdSecurityPage::loadConfig(CupsdConf *conf, TQString&)

@@ -247,7 +247,7 @@ KNotify::KNotify( bool useArts )
 	d->playObjects.setAutoDelete(true);
 	d->audioManager = 0;
 	if( useArts ) {
-		connect( soundServer, TQT_SIGNAL( restartedServer() ), this, TQT_SLOT( restartedArtsd() ) );
+		connect( soundServer, TQ_SIGNAL( restartedServer() ), this, TQ_SLOT( restartedArtsd() ) );
 		restartedArtsd(); //started allready need to initialize d->audioManager
 	}
 #endif
@@ -530,7 +530,7 @@ bool KNotify::notifyBySound( const TQString &sound, const TQString &appname, int
 	
 		if ( !d->playTimer ) {
 			d->playTimer = new TQTimer( this );
-			connect( d->playTimer, TQT_SIGNAL( timeout() ), TQT_SLOT( playTimeout() ) );
+			connect( d->playTimer, TQ_SIGNAL( timeout() ), TQ_SLOT( playTimeout() ) );
 		}
 		if ( !d->playTimer->isActive() ) {
 			d->playTimer->start( 1000 );
@@ -543,7 +543,7 @@ bool KNotify::notifyBySound( const TQString &sound, const TQString &appname, int
 		TDEProcess *proc = d->externalPlayerProc;
 		if (!proc) {
 			proc = d->externalPlayerProc = new TDEProcess;
-			connect( proc, TQT_SIGNAL( processExited( TDEProcess * )), TQT_SLOT( slotPlayerProcessExited( TDEProcess * )));
+			connect( proc, TQ_SIGNAL( processExited( TDEProcess * )), TQ_SLOT( slotPlayerProcessExited( TDEProcess * )));
 		}
 		if (proc->isRunning()) {
 			soundFinished( eventId, PlayerBusy );

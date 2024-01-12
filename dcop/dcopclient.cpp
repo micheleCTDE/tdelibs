@@ -334,10 +334,10 @@ void DCOPClient::handleAsyncReply(ReplyStruct *replyStruct)
 {
     if (replyStruct->replyObject)
     {
-        TQObject::connect(this, TQT_SIGNAL(callBack(int, const TQCString&, const TQByteArray &)),
+        TQObject::connect(this, TQ_SIGNAL(callBack(int, const TQCString&, const TQByteArray &)),
                replyStruct->replyObject, replyStruct->replySlot);
         emit callBack(replyStruct->replyId, *(replyStruct->replyType), *(replyStruct->replyData));
-        TQObject::disconnect(this, TQT_SIGNAL(callBack(int, const TQCString&, const TQByteArray &)),
+        TQObject::disconnect(this, TQ_SIGNAL(callBack(int, const TQCString&, const TQByteArray &)),
                replyStruct->replyObject, replyStruct->replySlot);
     }
     delete replyStruct;
@@ -625,8 +625,8 @@ DCOPClient::DCOPClient()
     d->qt_bridge_enabled = true;
     d->transactionList = 0L;
     d->transactionId = 0;
-    TQObject::connect( &d->postMessageTimer, TQT_SIGNAL( timeout() ), this, TQT_SLOT( processPostedMessagesInternal() ) );
-    TQObject::connect( &d->eventLoopTimer, TQT_SIGNAL( timeout() ), this, TQT_SLOT( eventLoopTimeout() ) );
+    TQObject::connect( &d->postMessageTimer, TQ_SIGNAL( timeout() ), this, TQ_SLOT( processPostedMessagesInternal() ) );
+    TQObject::connect( &d->eventLoopTimer, TQ_SIGNAL( timeout() ), this, TQ_SLOT( eventLoopTimeout() ) );
 
     if ( !mainClient() )
         setMainClient( this );
@@ -693,8 +693,8 @@ void DCOPClient::bindToApp()
             delete d->notifier;
         d->notifier = new TQSocketNotifier(socket(),
                                           TQSocketNotifier::Read, 0, 0);
-        TQObject::connect(d->notifier, TQT_SIGNAL(activated(int)),
-                TQT_SLOT(processSocketData(int)));
+        TQObject::connect(d->notifier, TQ_SIGNAL(activated(int)),
+                TQ_SLOT(processSocketData(int)));
     }
 }
 
@@ -1856,7 +1856,7 @@ int DCOPClient::callAsync(const TQCString &remApp, const TQCString &remObjId,
     if (replyStruct->transactionId == 0)
     {
         // Call is finished already
-        TQTimer::singleShot(0, this, TQT_SLOT(asyncReplyReady()));
+        TQTimer::singleShot(0, this, TQ_SLOT(asyncReplyReady()));
         d->asyncReplyQueue.append(replyStruct);
     }
 

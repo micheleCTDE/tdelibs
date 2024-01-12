@@ -53,12 +53,12 @@ namespace KPAC
         : Downloader( parent ),
           m_helper( new KProcIO )
     {
-        connect( m_helper, TQT_SIGNAL( readReady( KProcIO* ) ), TQT_SLOT( helperOutput() ) );
-        connect( m_helper, TQT_SIGNAL( processExited( TDEProcess* ) ), TQT_SLOT( failed() ) );
+        connect( m_helper, TQ_SIGNAL( readReady( KProcIO* ) ), TQ_SLOT( helperOutput() ) );
+        connect( m_helper, TQ_SIGNAL( processExited( TDEProcess* ) ), TQ_SLOT( failed() ) );
         *m_helper << "kpac_dhcp_helper";
 
         if ( !m_helper->start() )
-            TQTimer::singleShot( 0, this, TQT_SLOT( failed() ) );
+            TQTimer::singleShot( 0, this, TQ_SLOT( failed() ) );
     }
 
     bool Discovery::initHostName()

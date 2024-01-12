@@ -172,10 +172,10 @@ void KLanguageButton::insertSubmenu( const TQIconSet & icon,
   checkInsertPos( pi, text, index );
   pi->insertItem( icon, text, p, count(), index );
   m_ids->append( id );
-  connect( p, TQT_SIGNAL( activated( int ) ),
-           TQT_SLOT( slotActivated( int ) ) );
-  connect( p, TQT_SIGNAL( highlighted( int ) ), this,
-           TQT_SLOT( slotHighlighted( int ) ) );
+  connect( p, TQ_SIGNAL( activated( int ) ),
+           TQ_SLOT( slotActivated( int ) ) );
+  connect( p, TQ_SIGNAL( highlighted( int ) ), this,
+           TQ_SLOT( slotHighlighted( int ) ) );
 }
 
 void KLanguageButton::insertSubmenu( const TQString &text, const TQString &id,
@@ -218,10 +218,10 @@ void KLanguageButton::clear()
 
   d->button->setPopup( m_popup );
 
-  connect( m_popup, TQT_SIGNAL( activated( int ) ),
-           TQT_SLOT( slotActivated( int ) ) );
-  connect( m_popup, TQT_SIGNAL( highlighted( int ) ),
-           TQT_SLOT( slotHighlighted( int ) ) );
+  connect( m_popup, TQ_SIGNAL( activated( int ) ),
+           TQ_SLOT( slotActivated( int ) ) );
+  connect( m_popup, TQ_SIGNAL( highlighted( int ) ),
+           TQ_SLOT( slotHighlighted( int ) ) );
 
   if ( !d->staticText )
   {

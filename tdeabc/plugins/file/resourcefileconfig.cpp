@@ -51,8 +51,8 @@ ResourceFileConfig::ResourceFileConfig( TQWidget* parent,  const char* name )
   label = new TQLabel( i18n( "Location:" ), this );
   mFileNameEdit = new KURLRequester( this );
 
-  connect( mFileNameEdit, TQT_SIGNAL( textChanged( const TQString & ) ),
-           TQT_SLOT( checkFilePermissions( const TQString & ) ) );
+  connect( mFileNameEdit, TQ_SIGNAL( textChanged( const TQString & ) ),
+           TQ_SLOT( checkFilePermissions( const TQString & ) ) );
 
   mainLayout->addWidget( label, 1, 0 );
   mainLayout->addWidget( mFileNameEdit, 1, 1 );

@@ -122,7 +122,7 @@ KBlankEffect::KBlankEffect( TQObject *parent ) : TQObject( parent )
     d->currentEffect = &KBlankEffect::blankNormal;
     d->effectProgress = 0;
     d->timer = new TQTimer( this );
-    connect( d->timer, TQT_SIGNAL(timeout()), this, TQT_SLOT(timeout()) );
+    connect( d->timer, TQ_SIGNAL(timeout()), this, TQ_SLOT(timeout()) );
 }
 
 

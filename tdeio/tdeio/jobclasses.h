@@ -50,8 +50,8 @@ namespace TDEIO {
      *
      * \code
      *   TDEIO::Job * job = TDEIO::someoperation( some parameters );
-     *   connect( job, TQT_SIGNAL( result( TDEIO::Job * ) ),
-     *            this, TQT_SLOT( slotResult( TDEIO::Job * ) ) );
+     *   connect( job, TQ_SIGNAL( result( TDEIO::Job * ) ),
+     *            this, TQ_SLOT( slotResult( TDEIO::Job * ) ) );
      * \endcode
      *   (other connects, specific to the job)
      *

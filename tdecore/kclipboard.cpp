@@ -126,11 +126,11 @@ void TDEClipboardSynchronizer::setupSignals()
     TQClipboard *clip = TQApplication::clipboard();
     disconnect( clip, NULL, this, NULL );
     if( s_sync )
-        connect( clip, TQT_SIGNAL( selectionChanged() ),
-                 TQT_SLOT( slotSelectionChanged() ));
+        connect( clip, TQ_SIGNAL( selectionChanged() ),
+                 TQ_SLOT( slotSelectionChanged() ));
     if( s_reverse_sync )
-        connect( clip, TQT_SIGNAL( dataChanged() ),
-                 TQT_SLOT( slotClipboardChanged() ));
+        connect( clip, TQ_SIGNAL( dataChanged() ),
+                 TQ_SLOT( slotClipboardChanged() ));
 }
 
 void TDEClipboardSynchronizer::slotSelectionChanged()

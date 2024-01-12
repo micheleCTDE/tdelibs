@@ -49,7 +49,7 @@ StatusbarProgress::StatusbarProgress( TQWidget* parent, bool button )
   box->addWidget( m_pButton  );
   stack = new TQWidgetStack( this );
   box->addWidget( stack );
-  connect( m_pButton, TQT_SIGNAL( clicked() ), this, TQT_SLOT( slotStop() ) );
+  connect( m_pButton, TQ_SIGNAL( clicked() ), this, TQ_SLOT( slotStop() ) );
 
   m_pProgressBar = new KProgress( this );
   m_pProgressBar->setFrameStyle( TQFrame::Box | TQFrame::Raised );

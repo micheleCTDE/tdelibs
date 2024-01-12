@@ -146,10 +146,10 @@ void BrowserRun::scanFile()
 
   job->addMetaData( m_args.metaData() );
   job->setWindow( m_window );
-  connect( job, TQT_SIGNAL( result( TDEIO::Job *)),
-           this, TQT_SLOT( slotBrowserScanFinished(TDEIO::Job *)));
-  connect( job, TQT_SIGNAL( mimetype( TDEIO::Job *, const TQString &)),
-           this, TQT_SLOT( slotBrowserMimetype(TDEIO::Job *, const TQString &)));
+  connect( job, TQ_SIGNAL( result( TDEIO::Job *)),
+           this, TQ_SLOT( slotBrowserScanFinished(TDEIO::Job *)));
+  connect( job, TQ_SIGNAL( mimetype( TDEIO::Job *, const TQString &)),
+           this, TQ_SLOT( slotBrowserMimetype(TDEIO::Job *, const TQString &)));
   m_job = job;
 }
 
@@ -244,8 +244,8 @@ BrowserRun::NonEmbeddableResult BrowserRun::handleNonEmbeddable( const TQString&
                 destURL.setPath( tempFile.name() );
                 TDEIO::Job *job = TDEIO::file_copy( m_strURL, destURL, 0600, true /*overwrite*/, false /*no resume*/, true /*progress info*/ );
                 job->setWindow (m_window);
-                connect( job, TQT_SIGNAL( result( TDEIO::Job *)),
-                         this, TQT_SLOT( slotCopyToTempFileResult(TDEIO::Job *)) );
+                connect( job, TQ_SIGNAL( result( TDEIO::Job *)),
+                         this, TQ_SLOT( slotCopyToTempFileResult(TDEIO::Job *)) );
                 return Delayed; // We'll continue after the job has finished
             }
         }

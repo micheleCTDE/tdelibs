@@ -72,17 +72,17 @@ MyWidget::MyWidget()
   
   TQPushButton *downloadButton = new TQPushButton( "Download", this );
   topLayout->addWidget( downloadButton );
-  connect( downloadButton, TQT_SIGNAL( clicked() ), TQT_SLOT( download() ) );
+  connect( downloadButton, TQ_SIGNAL( clicked() ), TQ_SLOT( download() ) );
 
   TQPushButton *uploadButton = new TQPushButton( "Upload", this );
   topLayout->addWidget( uploadButton );
-  connect( uploadButton, TQT_SIGNAL( clicked() ), TQT_SLOT( upload() ) );
+  connect( uploadButton, TQ_SIGNAL( clicked() ), TQ_SLOT( upload() ) );
 
   topLayout->addSpacing( 5 );
 
   TQPushButton *closeButton = new TQPushButton( "Close", this );
   topLayout->addWidget( closeButton );
-  connect( closeButton, TQT_SIGNAL( clicked() ), kapp, TQT_SLOT( quit() ) );
+  connect( closeButton, TQ_SIGNAL( clicked() ), kapp, TQ_SLOT( quit() ) );
 }
 
 MyWidget::~MyWidget()

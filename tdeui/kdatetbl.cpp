@@ -158,12 +158,12 @@ KDateTable::~KDateTable()
 void KDateTable::initAccels()
 {
   TDEAccel* accel = new TDEAccel(this, "date table accel");
-  accel->insert(TDEStdAccel::Next, this, TQT_SLOT(nextMonth()));
-  accel->insert(TDEStdAccel::Prior, this, TQT_SLOT(previousMonth()));
-  accel->insert(TDEStdAccel::Home, this, TQT_SLOT(beginningOfMonth()));
-  accel->insert(TDEStdAccel::End, this, TQT_SLOT(endOfMonth()));
-  accel->insert(TDEStdAccel::BeginningOfLine, this, TQT_SLOT(beginningOfWeek()));
-  accel->insert(TDEStdAccel::EndOfLine, this, TQT_SLOT(endOfWeek()));
+  accel->insert(TDEStdAccel::Next, this, TQ_SLOT(nextMonth()));
+  accel->insert(TDEStdAccel::Prior, this, TQ_SLOT(previousMonth()));
+  accel->insert(TDEStdAccel::Home, this, TQ_SLOT(beginningOfMonth()));
+  accel->insert(TDEStdAccel::End, this, TQ_SLOT(endOfMonth()));
+  accel->insert(TDEStdAccel::BeginningOfLine, this, TQ_SLOT(beginningOfWeek()));
+  accel->insert(TDEStdAccel::EndOfLine, this, TQ_SLOT(endOfWeek()));
   accel->readSettings();
 }
 
@@ -618,7 +618,7 @@ KDateInternalWeekSelector::KDateInternalWeekSelector
   setFont(font);
   setFrameStyle(TQFrame::NoFrame);
   setValidator(val);
-  connect(this, TQT_SIGNAL(returnPressed()), TQT_SLOT(weekEnteredSlot()));
+  connect(this, TQ_SIGNAL(returnPressed()), TQ_SLOT(weekEnteredSlot()));
 }
 
 void
@@ -861,7 +861,7 @@ KDateInternalYearSelector::KDateInternalYearSelector
   // we have to respect the limits of TQDate here, I fear:
   val->setRange(0, 8000);
   setValidator(val);
-  connect(this, TQT_SIGNAL(returnPressed()), TQT_SLOT(yearEnteredSlot()));
+  connect(this, TQ_SIGNAL(returnPressed()), TQ_SLOT(yearEnteredSlot()));
 }
 
 void

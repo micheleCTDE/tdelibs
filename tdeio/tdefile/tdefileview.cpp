@@ -90,20 +90,20 @@ KFileView::~KFileView()
 void KFileView::setParentView(KFileView *parent)
 {
     if ( parent ) { // pass all signals right to our parent
-        TQObject::connect(sig, TQT_SIGNAL( activatedMenu(const KFileItem *,
+        TQObject::connect(sig, TQ_SIGNAL( activatedMenu(const KFileItem *,
                                                         const TQPoint& ) ),
-                parent->sig, TQT_SIGNAL( activatedMenu(const KFileItem *,
+                parent->sig, TQ_SIGNAL( activatedMenu(const KFileItem *,
                                                         const TQPoint& )));
-        TQObject::connect(sig, TQT_SIGNAL( dirActivated(const KFileItem *)),
-                parent->sig, TQT_SIGNAL( dirActivated(const KFileItem*)));
-        TQObject::connect(sig, TQT_SIGNAL( fileSelected(const KFileItem *)),
-                parent->sig, TQT_SIGNAL( fileSelected(const KFileItem*)));
-        TQObject::connect(sig, TQT_SIGNAL( fileHighlighted(const KFileItem *) ),
-                            parent->sig,TQT_SIGNAL(fileHighlighted(const KFileItem*)));
-        TQObject::connect(sig, TQT_SIGNAL( sortingChanged( TQDir::SortSpec ) ),
-                            parent->sig, TQT_SIGNAL(sortingChanged( TQDir::SortSpec)));
-        TQObject::connect(sig, TQT_SIGNAL( dropped(const KFileItem *, TQDropEvent*, const KURL::List&) ),
-                            parent->sig, TQT_SIGNAL(dropped(const KFileItem *, TQDropEvent*, const KURL::List&)));
+        TQObject::connect(sig, TQ_SIGNAL( dirActivated(const KFileItem *)),
+                parent->sig, TQ_SIGNAL( dirActivated(const KFileItem*)));
+        TQObject::connect(sig, TQ_SIGNAL( fileSelected(const KFileItem *)),
+                parent->sig, TQ_SIGNAL( fileSelected(const KFileItem*)));
+        TQObject::connect(sig, TQ_SIGNAL( fileHighlighted(const KFileItem *) ),
+                            parent->sig,TQ_SIGNAL(fileHighlighted(const KFileItem*)));
+        TQObject::connect(sig, TQ_SIGNAL( sortingChanged( TQDir::SortSpec ) ),
+                            parent->sig, TQ_SIGNAL(sortingChanged( TQDir::SortSpec)));
+        TQObject::connect(sig, TQ_SIGNAL( dropped(const KFileItem *, TQDropEvent*, const KURL::List&) ),
+                            parent->sig, TQ_SIGNAL(dropped(const KFileItem *, TQDropEvent*, const KURL::List&)));
     }
 }
 

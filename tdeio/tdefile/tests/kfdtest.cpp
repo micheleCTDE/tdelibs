@@ -10,7 +10,7 @@ KFDTest::KFDTest( const TQString& startDir, TQObject *parent, const char *name )
     : TQObject( parent, name ),
       m_startDir( startDir )
 {
-    TQTimer::singleShot( 1000, this, TQT_SLOT( doit() ));
+    TQTimer::singleShot( 1000, this, TQ_SLOT( doit() ));
 }
 
 void KFDTest::doit()

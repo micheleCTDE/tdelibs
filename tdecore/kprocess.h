@@ -96,8 +96,8 @@ class KPty;
  *
  *   *proc << "my_executable";
  *   *proc << "These" << "are" << "the" << "command" << "line" << "args";
- *   TQApplication::connect(proc, TQT_SIGNAL(processExited(TDEProcess *)),
- *                         pointer_to_my_object, TQT_SLOT(my_objects_slot(TDEProcess *)));
+ *   TQApplication::connect(proc, TQ_SIGNAL(processExited(TDEProcess *)),
+ *                         pointer_to_my_object, TQ_SLOT(my_objects_slot(TDEProcess *)));
  *   proc->start();
  * \endcode
  *

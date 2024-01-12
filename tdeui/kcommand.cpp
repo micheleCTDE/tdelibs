@@ -84,25 +84,25 @@ KCommandHistory::KCommandHistory(TDEActionCollection * actionCollection, bool wi
     if (withMenus)
     {
         TDEToolBarPopupAction * undo = new TDEToolBarPopupAction( i18n("&Undo"), "edit-undo",
-                                          TDEStdAccel::shortcut(TDEStdAccel::Undo), this, TQT_SLOT( undo() ),
+                                          TDEStdAccel::shortcut(TDEStdAccel::Undo), this, TQ_SLOT( undo() ),
                                           actionCollection, KStdAction::stdName( KStdAction::Undo ) );
-        connect( undo->popupMenu(), TQT_SIGNAL( aboutToShow() ), this, TQT_SLOT( slotUndoAboutToShow() ) );
-        connect( undo->popupMenu(), TQT_SIGNAL( activated( int ) ), this, TQT_SLOT( slotUndoActivated( int ) ) );
+        connect( undo->popupMenu(), TQ_SIGNAL( aboutToShow() ), this, TQ_SLOT( slotUndoAboutToShow() ) );
+        connect( undo->popupMenu(), TQ_SIGNAL( activated( int ) ), this, TQ_SLOT( slotUndoActivated( int ) ) );
         m_undo = undo;
         m_undoPopup = undo->popupMenu();
 
         TDEToolBarPopupAction * redo = new TDEToolBarPopupAction( i18n("&Redo"), "edit-redo",
-                                          TDEStdAccel::shortcut(TDEStdAccel::Redo), this, TQT_SLOT( redo() ),
+                                          TDEStdAccel::shortcut(TDEStdAccel::Redo), this, TQ_SLOT( redo() ),
                                           actionCollection, KStdAction::stdName( KStdAction::Redo ) );
-        connect( redo->popupMenu(), TQT_SIGNAL( aboutToShow() ), this, TQT_SLOT( slotRedoAboutToShow() ) );
-        connect( redo->popupMenu(), TQT_SIGNAL( activated( int ) ), this, TQT_SLOT( slotRedoActivated( int ) ) );
+        connect( redo->popupMenu(), TQ_SIGNAL( aboutToShow() ), this, TQ_SLOT( slotRedoAboutToShow() ) );
+        connect( redo->popupMenu(), TQ_SIGNAL( activated( int ) ), this, TQ_SLOT( slotRedoActivated( int ) ) );
         m_redo = redo;
         m_redoPopup = redo->popupMenu();
     }
     else
     {
-        m_undo = KStdAction::undo( this, TQT_SLOT( undo() ), actionCollection );
-        m_redo = KStdAction::redo( this, TQT_SLOT( redo() ), actionCollection );
+        m_undo = KStdAction::undo( this, TQ_SLOT( undo() ), actionCollection );
+        m_redo = KStdAction::redo( this, TQ_SLOT( redo() ), actionCollection );
         m_undoPopup = 0L;
         m_redoPopup = 0L;
     }

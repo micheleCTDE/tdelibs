@@ -116,14 +116,14 @@ KateViewInternal::KateViewInternal(KateView *view, KateDocument *doc)
   m_lineLayout->addWidget(m_dummy);
 
   // Hijack the line scroller's controls, so we can scroll nicely for word-wrap
-  connect(m_lineScroll, TQT_SIGNAL(prevPage()), TQT_SLOT(scrollPrevPage()));
-  connect(m_lineScroll, TQT_SIGNAL(nextPage()), TQT_SLOT(scrollNextPage()));
+  connect(m_lineScroll, TQ_SIGNAL(prevPage()), TQ_SLOT(scrollPrevPage()));
+  connect(m_lineScroll, TQ_SIGNAL(nextPage()), TQ_SLOT(scrollNextPage()));
 
-  connect(m_lineScroll, TQT_SIGNAL(prevLine()), TQT_SLOT(scrollPrevLine()));
-  connect(m_lineScroll, TQT_SIGNAL(nextLine()), TQT_SLOT(scrollNextLine()));
+  connect(m_lineScroll, TQ_SIGNAL(prevLine()), TQ_SLOT(scrollPrevLine()));
+  connect(m_lineScroll, TQ_SIGNAL(nextLine()), TQ_SLOT(scrollNextLine()));
 
-  connect(m_lineScroll, TQT_SIGNAL(sliderMoved(int)), TQT_SLOT(scrollLines(int)));
-  connect(m_lineScroll, TQT_SIGNAL(sliderMMBMoved(int)), TQT_SLOT(scrollLines(int)));
+  connect(m_lineScroll, TQ_SIGNAL(sliderMoved(int)), TQ_SLOT(scrollLines(int)));
+  connect(m_lineScroll, TQ_SIGNAL(sliderMMBMoved(int)), TQ_SLOT(scrollLines(int)));
 
   // catch wheel events, completing the hijack
   m_lineScroll->installEventFilter(this);
@@ -142,8 +142,8 @@ KateViewInternal::KateViewInternal(KateView *view, KateDocument *doc)
   m_columnScroll->setTracking(true);
   m_startX = 0;
 
-  connect( m_columnScroll, TQT_SIGNAL( valueChanged (int) ),
-           this, TQT_SLOT( scrollColumns (int) ) );
+  connect( m_columnScroll, TQ_SIGNAL( valueChanged (int) ),
+           this, TQ_SLOT( scrollColumns (int) ) );
 
   //
   // iconborder ;)
@@ -151,13 +151,13 @@ KateViewInternal::KateViewInternal(KateView *view, KateDocument *doc)
   leftBorder = new KateIconBorder( this, m_view );
   leftBorder->show ();
 
-  connect( leftBorder, TQT_SIGNAL(toggleRegionVisibility(unsigned int)),
-           m_doc->foldingTree(), TQT_SLOT(toggleRegionVisibility(unsigned int)));
+  connect( leftBorder, TQ_SIGNAL(toggleRegionVisibility(unsigned int)),
+           m_doc->foldingTree(), TQ_SLOT(toggleRegionVisibility(unsigned int)));
 
-  connect( doc->foldingTree(), TQT_SIGNAL(regionVisibilityChangedAt(unsigned int)),
-           this, TQT_SLOT(slotRegionVisibilityChangedAt(unsigned int)));
-  connect( doc, TQT_SIGNAL(codeFoldingUpdated()),
-           this, TQT_SLOT(slotCodeFoldingChanged()) );
+  connect( doc->foldingTree(), TQ_SIGNAL(regionVisibilityChangedAt(unsigned int)),
+           this, TQ_SLOT(slotRegionVisibilityChangedAt(unsigned int)));
+  connect( doc, TQ_SIGNAL(codeFoldingUpdated()),
+           this, TQ_SLOT(slotCodeFoldingChanged()) );
 
   displayCursor.setPos(0, 0);
   cursor.setPos(0, 0);
@@ -182,21 +182,21 @@ KateViewInternal::KateViewInternal(KateView *view, KateDocument *doc)
   dragInfo.state = diNone;
 
   // timers
-  connect( &m_dragScrollTimer, TQT_SIGNAL( timeout() ),
-             this, TQT_SLOT( doDragScroll() ) );
+  connect( &m_dragScrollTimer, TQ_SIGNAL( timeout() ),
+             this, TQ_SLOT( doDragScroll() ) );
 
-  connect( &m_scrollTimer, TQT_SIGNAL( timeout() ),
-             this, TQT_SLOT( scrollTimeout() ) );
+  connect( &m_scrollTimer, TQ_SIGNAL( timeout() ),
+             this, TQ_SLOT( scrollTimeout() ) );
 
-  connect( &m_cursorTimer, TQT_SIGNAL( timeout() ),
-             this, TQT_SLOT( cursorTimeout() ) );
+  connect( &m_cursorTimer, TQ_SIGNAL( timeout() ),
+             this, TQ_SLOT( cursorTimeout() ) );
 
-  connect( &m_textHintTimer, TQT_SIGNAL( timeout() ),
-             this, TQT_SLOT( textHintTimeout() ) );
+  connect( &m_textHintTimer, TQ_SIGNAL( timeout() ),
+             this, TQ_SLOT( textHintTimeout() ) );
 
   // selection changed to set anchor
-  connect( m_view, TQT_SIGNAL( selectionChanged() ),
-             this, TQT_SLOT( viewSelectionChanged() ) );
+  connect( m_view, TQ_SIGNAL( selectionChanged() ),
+             this, TQ_SLOT( viewSelectionChanged() ) );
 
 
 // this is a work arround for RTL desktops
@@ -2902,7 +2902,7 @@ void KateViewInternal::mouseDoubleClickEvent(TQMouseEvent *e)
       }
 
       possibleTripleClick = true;
-      TQTimer::singleShot ( TQApplication::doubleClickInterval(), this, TQT_SLOT(tripleClickTimeout()) );
+      TQTimer::singleShot ( TQApplication::doubleClickInterval(), this, TQ_SLOT(tripleClickTimeout()) );
 
       scrollX = 0;
       scrollY = 0;

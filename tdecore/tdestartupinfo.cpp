@@ -134,15 +134,15 @@ void TDEStartupInfo::init( int flags_P )
     if( !( d->flags & DisableKWinModule ))
         {
         d->wm_module = new KWinModule( this );
-        connect( d->wm_module, TQT_SIGNAL( windowAdded( WId )), TQT_SLOT( slot_window_added( WId )));
-        connect( d->wm_module, TQT_SIGNAL( systemTrayWindowAdded( WId )), TQT_SLOT( slot_window_added( WId )));
+        connect( d->wm_module, TQ_SIGNAL( windowAdded( WId )), TQ_SLOT( slot_window_added( WId )));
+        connect( d->wm_module, TQ_SIGNAL( systemTrayWindowAdded( WId )), TQ_SLOT( slot_window_added( WId )));
         }
     else
         d->wm_module = NULL;
-    connect( &d->msgs, TQT_SIGNAL( gotMessage( const TQString& )), TQT_SLOT( got_message( const TQString& )));
+    connect( &d->msgs, TQ_SIGNAL( gotMessage( const TQString& )), TQ_SLOT( got_message( const TQString& )));
 #endif
     d->cleanup = new TQTimer( this, "cleanup" );
-    connect( d->cleanup, TQT_SIGNAL( timeout()), TQT_SLOT( startups_cleanup()));
+    connect( d->cleanup, TQ_SIGNAL( timeout()), TQ_SLOT( startups_cleanup()));
     }
 
 TDEStartupInfo::~TDEStartupInfo()
@@ -815,7 +815,7 @@ void TDEStartupInfo::setTimeout( unsigned int secs_P )
     {
     timeout = secs_P;
  // schedule removing entries that are older than the new timeout
-    TQTimer::singleShot( 0, this, TQT_SLOT( startups_cleanup_no_age()));
+    TQTimer::singleShot( 0, this, TQ_SLOT( startups_cleanup_no_age()));
     }
 
 void TDEStartupInfo::startups_cleanup_no_age()

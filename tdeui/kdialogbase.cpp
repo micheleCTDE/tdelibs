@@ -109,7 +109,7 @@ KDialogBase::KDialogBase( TQWidget *parent, const char *name, bool modal,
   setCaption( caption );
 
   makeRelay();
-  connect( this, TQT_SIGNAL(layoutHintChanged()), TQT_SLOT(updateGeometry()) );
+  connect( this, TQ_SIGNAL(layoutHintChanged()), TQ_SLOT(updateGeometry()) );
 
   enableButtonSeparator( separator );
   makeButtonBox( buttonMask, defaultButton, user1, user2, user3 );
@@ -131,11 +131,11 @@ KDialogBase::KDialogBase( int dialogFace, const TQString &caption,
   setCaption( caption );
 
   makeRelay();
-  connect( this, TQT_SIGNAL(layoutHintChanged()), TQT_SLOT(updateGeometry()) );
+  connect( this, TQ_SIGNAL(layoutHintChanged()), TQ_SLOT(updateGeometry()) );
 
   mJanus = new KJanusWidget( this, "janus", dialogFace );
-  connect(mJanus, TQT_SIGNAL(aboutToShowPage(TQWidget *)),
-          this, TQT_SIGNAL(aboutToShowPage(TQWidget *)));
+  connect(mJanus, TQ_SIGNAL(aboutToShowPage(TQWidget *)),
+          this, TQ_SIGNAL(aboutToShowPage(TQWidget *)));
 
   if( !mJanus || !mJanus->isValid() ) { return; }
 
@@ -160,11 +160,11 @@ KDialogBase::KDialogBase(  KDialogBase::DialogType dialogFace, WFlags f, TQWidge
   setCaption( caption );
 
   makeRelay();
-  connect( this, TQT_SIGNAL(layoutHintChanged()), TQT_SLOT(updateGeometry()) );
+  connect( this, TQ_SIGNAL(layoutHintChanged()), TQ_SLOT(updateGeometry()) );
 
   mJanus = new KJanusWidget( this, "janus", dialogFace );
-  connect(mJanus, TQT_SIGNAL(aboutToShowPage(TQWidget *)),
-          this, TQT_SIGNAL(aboutToShowPage(TQWidget *)));
+  connect(mJanus, TQ_SIGNAL(aboutToShowPage(TQWidget *)),
+          this, TQ_SIGNAL(aboutToShowPage(TQWidget *)));
 
   if( !mJanus || !mJanus->isValid() ) { return; }
 
@@ -189,7 +189,7 @@ KDialogBase::KDialogBase( const TQString &caption, int buttonMask,
   setCaption( caption );
 
   makeRelay();
-  connect( this, TQT_SIGNAL(layoutHintChanged()), TQT_SLOT(updateGeometry()) );
+  connect( this, TQ_SIGNAL(layoutHintChanged()), TQ_SLOT(updateGeometry()) );
 
   enableButtonSeparator( separator );
 
@@ -281,7 +281,7 @@ KDialogBase::delayedDestruct()
 {
    if (isVisible())
       hide();
-   TQTimer::singleShot( 0, this, TQT_SLOT(slotDelayedDestruct()));
+   TQTimer::singleShot( 0, this, TQ_SLOT(slotDelayedDestruct()));
 }
 
 void
@@ -373,15 +373,15 @@ void KDialogBase::makeRelay()
 {
   if( mTile )
   {
-    connect( mTile, TQT_SIGNAL(pixmapChanged()), TQT_SLOT(updateBackground()) );
+    connect( mTile, TQ_SIGNAL(pixmapChanged()), TQ_SLOT(updateBackground()) );
     return;
   }
 
   mTile = new KDialogBaseTile;
   if( mTile )
   {
-    connect( mTile, TQT_SIGNAL(pixmapChanged()), TQT_SLOT(updateBackground()) );
-    connect( tqApp, TQT_SIGNAL(aboutToQuit()), mTile, TQT_SLOT(cleanup()) );
+    connect( mTile, TQ_SIGNAL(pixmapChanged()), TQ_SLOT(updateBackground()) );
+    connect( tqApp, TQ_SIGNAL(aboutToQuit()), mTile, TQ_SLOT(cleanup()) );
   }
 }
 
@@ -576,35 +576,35 @@ void KDialogBase::makeButtonBox( int buttonMask, ButtonCode defaultButton,
   {
     KPushButton *pb = d->mButton.append( Help, KStdGuiItem::help() );
 
-    connect( pb, TQT_SIGNAL(clicked()), TQT_SLOT(slotHelp()) );
+    connect( pb, TQ_SIGNAL(clicked()), TQ_SLOT(slotHelp()) );
   }
   if( d->mButton.mask & Default )
   {
     KPushButton *pb = d->mButton.append( Default, KStdGuiItem::defaults() );
 
-    connect( pb, TQT_SIGNAL(clicked()), TQT_SLOT(slotDefault()) );
+    connect( pb, TQ_SIGNAL(clicked()), TQ_SLOT(slotDefault()) );
   }
   if( d->mButton.mask & Details )
   {
     KPushButton *pb = d->mButton.append( Details, TQString() );
-    connect( pb, TQT_SIGNAL(clicked()), TQT_SLOT(slotDetails()) );
+    connect( pb, TQ_SIGNAL(clicked()), TQ_SLOT(slotDetails()) );
     setDetails(false);
   }
   if( d->mButton.mask & User3 )
   {
     KPushButton *pb = d->mButton.append( User3, user3 );
-    connect( pb, TQT_SIGNAL(clicked()), TQT_SLOT(slotUser3()) );
+    connect( pb, TQ_SIGNAL(clicked()), TQ_SLOT(slotUser3()) );
   }
   if( d->mButton.mask & User2 )
   {
     KPushButton *pb = d->mButton.append( User2, user2 );
     if( mMessageBoxMode )
     {
-      connect( pb, TQT_SIGNAL(clicked()), TQT_SLOT(slotYes()) );
+      connect( pb, TQ_SIGNAL(clicked()), TQ_SLOT(slotYes()) );
     }
     else
     {
-      connect( pb, TQT_SIGNAL(clicked()), this, TQT_SLOT(slotUser2()) );
+      connect( pb, TQ_SIGNAL(clicked()), this, TQ_SLOT(slotUser2()) );
     }
   }
   if( d->mButton.mask & User1 )
@@ -612,39 +612,39 @@ void KDialogBase::makeButtonBox( int buttonMask, ButtonCode defaultButton,
     KPushButton *pb = d->mButton.append( User1, user1 );
     if( mMessageBoxMode )
     {
-      connect( pb, TQT_SIGNAL(clicked()), this, TQT_SLOT(slotNo()) );
+      connect( pb, TQ_SIGNAL(clicked()), this, TQ_SLOT(slotNo()) );
     }
     else
     {
-      connect( pb, TQT_SIGNAL(clicked()), TQT_SLOT(slotUser1()) );
+      connect( pb, TQ_SIGNAL(clicked()), TQ_SLOT(slotUser1()) );
     }
   }
   if( d->mButton.mask & Ok )
   {
     KPushButton *pb = d->mButton.append( Ok, KStdGuiItem::ok() );
-    connect( pb, TQT_SIGNAL(clicked()), TQT_SLOT(slotOk()) );
+    connect( pb, TQ_SIGNAL(clicked()), TQ_SLOT(slotOk()) );
   }
   if( d->mButton.mask & Apply )
   {
     KPushButton *pb = d->mButton.append( Apply, KStdGuiItem::apply() );
-    connect( pb, TQT_SIGNAL(clicked()), TQT_SLOT(slotApply()) );
-    connect( pb, TQT_SIGNAL(clicked()), TQT_SLOT(applyPressed()) );
+    connect( pb, TQ_SIGNAL(clicked()), TQ_SLOT(slotApply()) );
+    connect( pb, TQ_SIGNAL(clicked()), TQ_SLOT(applyPressed()) );
   }
   if( d->mButton.mask & Try )
   {
     KPushButton *pb = d->mButton.append( Try,
                            i18n( "&Try" ) );
-    connect( pb, TQT_SIGNAL(clicked()), TQT_SLOT(slotTry()) );
+    connect( pb, TQ_SIGNAL(clicked()), TQ_SLOT(slotTry()) );
   }
   if( d->mButton.mask & Cancel )
   {
     KPushButton *pb = d->mButton.append( Cancel, KStdGuiItem::cancel() );
-    connect( pb, TQT_SIGNAL(clicked()), TQT_SLOT(slotCancel()) );
+    connect( pb, TQ_SIGNAL(clicked()), TQ_SLOT(slotCancel()) );
   }
   if( d->mButton.mask & Close )
   {
     KPushButton *pb = d->mButton.append( Close, KStdGuiItem::close() );
-    connect( pb, TQT_SIGNAL(clicked()), TQT_SLOT(slotClose()) );
+    connect( pb, TQ_SIGNAL(clicked()), TQ_SLOT(slotClose()) );
   }
 
   if( defaultButton != NoDefault )
@@ -1256,8 +1256,8 @@ void KDialogBase::enableLinkedHelp( bool state )
       mUrlHelp->setBackgroundPixmap(*mTile->get());
     }
     mUrlHelp->setMinimumHeight( fontMetrics().height() + marginHint() );
-    connect(mUrlHelp,TQT_SIGNAL(leftClickedURL(const TQString &)),
-	    TQT_SLOT(helpClickedSlot(const TQString &)));
+    connect(mUrlHelp,TQ_SIGNAL(leftClickedURL(const TQString &)),
+	    TQ_SLOT(helpClickedSlot(const TQString &)));
     mUrlHelp->show();
   }
   else

@@ -78,20 +78,20 @@ void KMInstancePage::addButton(const TQString& txt, const TQString& pixmap, cons
 	btn->setText(txt);
 	btn->setIconSet(BarIconSet(pixmap));
 	btn->setFlat(true);
-	connect(btn, TQT_SIGNAL(clicked()), receiver);
+	connect(btn, TQ_SIGNAL(clicked()), receiver);
 	m_buttons.append(btn);
 }
 
 void KMInstancePage::initActions()
 {
-	addButton(i18n("New..."), "document-new", TQT_SLOT(slotNew()));
-	addButton(i18n("Copy..."), "edit-copy", TQT_SLOT(slotCopy()));
-	addButton(i18n("Remove"), "edittrash", TQT_SLOT(slotRemove()));
+	addButton(i18n("New..."), "document-new", TQ_SLOT(slotNew()));
+	addButton(i18n("Copy..."), "edit-copy", TQ_SLOT(slotCopy()));
+	addButton(i18n("Remove"), "edittrash", TQ_SLOT(slotRemove()));
 	m_buttons.append(0);
-	addButton(i18n("Set as Default"), "application-x-executable", TQT_SLOT(slotDefault()));
-	addButton(i18n("Settings"), "configure", TQT_SLOT(slotSettings()));
+	addButton(i18n("Set as Default"), "application-x-executable", TQ_SLOT(slotDefault()));
+	addButton(i18n("Settings"), "configure", TQ_SLOT(slotSettings()));
 	m_buttons.append(0);
-	addButton(i18n("Test..."), "document-print", TQT_SLOT(slotTest()));
+	addButton(i18n("Test..."), "document-print", TQ_SLOT(slotTest()));
 }
 
 void KMInstancePage::setPrinter(KMPrinter *p)

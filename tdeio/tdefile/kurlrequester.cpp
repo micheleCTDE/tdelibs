@@ -116,12 +116,12 @@ public:
 	else
 	    sender = edit;
 
-	connect( sender, TQT_SIGNAL( textChanged( const TQString& )),
-		 receiver, TQT_SIGNAL( textChanged( const TQString& )));
-	connect( sender, TQT_SIGNAL( returnPressed() ),
-		 receiver, TQT_SIGNAL( returnPressed() ));
-	connect( sender, TQT_SIGNAL( returnPressed( const TQString& ) ),
-		 receiver, TQT_SIGNAL( returnPressed( const TQString& ) ));
+	connect( sender, TQ_SIGNAL( textChanged( const TQString& )),
+		 receiver, TQ_SIGNAL( textChanged( const TQString& )));
+	connect( sender, TQ_SIGNAL( returnPressed() ),
+		 receiver, TQ_SIGNAL( returnPressed() ));
+	connect( sender, TQ_SIGNAL( returnPressed( const TQString& ) ),
+		 receiver, TQ_SIGNAL( returnPressed( const TQString& ) ));
     }
 
     void setCompletionObject( TDECompletion *comp ) {
@@ -212,7 +212,7 @@ void KURLRequester::init()
     myButton->setFixedSize( pixMap.width()+8, pixMap.height()+8 );
     TQToolTip::add(myButton, i18n("Open file dialog"));
 
-    connect( myButton, TQT_SIGNAL( pressed() ), TQT_SLOT( slotUpdateURL() ));
+    connect( myButton, TQ_SIGNAL( pressed() ), TQ_SLOT( slotUpdateURL() ));
 
     setSpacing( KDialog::spacingHint() );
 
@@ -221,13 +221,13 @@ void KURLRequester::init()
     setFocusProxy( widget );
 
     d->connectSignals( this );
-    connect( myButton, TQT_SIGNAL( clicked() ), this, TQT_SLOT( slotOpenDialog() ));
+    connect( myButton, TQ_SIGNAL( clicked() ), this, TQ_SLOT( slotOpenDialog() ));
 
     myCompletion = new KURLCompletion();
     d->setCompletionObject( myCompletion );
 
     TDEAccel *accel = new TDEAccel( this );
-    accel->insert( TDEStdAccel::Open, this, TQT_SLOT( slotOpenDialog() ));
+    accel->insert( TDEStdAccel::Open, this, TQ_SLOT( slotOpenDialog() ));
     accel->readSettings();
 }
 

@@ -148,13 +148,13 @@ void PasswordDialog::init( const TQString& prompt, const TQString& user,
         d->keepCheckBox->setFixedSize( d->keepCheckBox->sizeHint() );
         d->keep = cfg->readBoolEntry("Keep", false );
         d->keepCheckBox->setChecked( d->keep );
-        connect(d->keepCheckBox, TQT_SIGNAL(toggled( bool )), TQT_SLOT(slotKeep( bool )));
+        connect(d->keepCheckBox, TQ_SIGNAL(toggled( bool )), TQ_SLOT(slotKeep( bool )));
         d->layout->addWidget( hbox, 8, 2 );
     }
 
     // Configure necessary key-bindings and connect necessar slots and signals
-    connect( d->userEdit, TQT_SIGNAL(returnPressed()), d->passEdit, TQT_SLOT(setFocus()) );
-    connect( d->passEdit, TQT_SIGNAL(returnPressed()), TQT_SLOT(slotOk()) );
+    connect( d->userEdit, TQ_SIGNAL(returnPressed()), d->passEdit, TQ_SLOT(setFocus()) );
+    connect( d->passEdit, TQ_SIGNAL(returnPressed()), TQ_SLOT(slotOk()) );
 
     if ( !user.isEmpty() )
     {
@@ -315,8 +315,8 @@ void PasswordDialog::setKnownLogins( const TQMap<TQString, TQString>& knownLogin
     d->userEditCombo->insertStringList( knownLogins.keys() );
     d->userEditCombo->setFocus();
 
-    connect( d->userEditCombo, TQT_SIGNAL( activated( const TQString& ) ),
-             this, TQT_SLOT( slotActivated( const TQString& ) ) );
+    connect( d->userEditCombo, TQ_SIGNAL( activated( const TQString& ) ),
+             this, TQ_SLOT( slotActivated( const TQString& ) ) );
 }
 
 void PasswordDialog::slotActivated( const TQString& userName )

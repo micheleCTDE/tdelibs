@@ -31,8 +31,8 @@ KateBrowserExtension::KateBrowserExtension( KateDocument* doc )
 : KParts::BrowserExtension( doc, "katepartbrowserextension" ),
   m_doc (doc)
 {
-  connect( doc, TQT_SIGNAL( selectionChanged() ),
-           this, TQT_SLOT( slotSelectionChanged() ) );
+  connect( doc, TQ_SIGNAL( selectionChanged() ),
+           this, TQ_SLOT( slotSelectionChanged() ) );
   emit enableAction( "print", true );
 }
 

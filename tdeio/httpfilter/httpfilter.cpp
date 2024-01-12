@@ -37,8 +37,8 @@ void
 HTTPFilterBase::chain(HTTPFilterBase *previous)
 {
    last = previous;
-   connect(last, TQT_SIGNAL(output(const TQByteArray &)),
-           this, TQT_SLOT(slotInput(const TQByteArray &)));
+   connect(last, TQ_SIGNAL(output(const TQByteArray &)),
+           this, TQ_SLOT(slotInput(const TQByteArray &)));
 }
 
 HTTPFilterChain::HTTPFilterChain()
@@ -55,14 +55,14 @@ HTTPFilterChain::addFilter(HTTPFilterBase *filter)
    }
    else
    {
-      disconnect(last, TQT_SIGNAL(output(const TQByteArray &)), 0, 0);
+      disconnect(last, TQ_SIGNAL(output(const TQByteArray &)), 0, 0);
       filter->chain(last);
    }
    last = filter;
-   connect(filter, TQT_SIGNAL(output(const TQByteArray &)),
-           this, TQT_SIGNAL(output(const TQByteArray &)));
-   connect(filter, TQT_SIGNAL(error(int, const TQString &)),
-           this, TQT_SIGNAL(error(int, const TQString &)));
+   connect(filter, TQ_SIGNAL(output(const TQByteArray &)),
+           this, TQ_SIGNAL(output(const TQByteArray &)));
+   connect(filter, TQ_SIGNAL(error(int, const TQString &)),
+           this, TQ_SIGNAL(error(int, const TQString &)));
 }
 
 void

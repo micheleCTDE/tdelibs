@@ -63,12 +63,12 @@ KDirListerCache::KDirListerCache( int maxCount )
   urlsCurrentlyHeld.setAutoDelete( true );
   pendingUpdates.setAutoDelete( true );
 
-  connect( kdirwatch, TQT_SIGNAL( dirty( const KURL& ) ),
-           this, TQT_SLOT( slotFileDirty( const KURL& ) ) );
-  connect( kdirwatch, TQT_SIGNAL( created( const TQString& ) ),
-           this, TQT_SLOT( slotFileCreated( const TQString& ) ) );
-  connect( kdirwatch, TQT_SIGNAL( deleted( const TQString& ) ),
-           this, TQT_SLOT( slotFileDeleted( const TQString& ) ) );
+  connect( kdirwatch, TQ_SIGNAL( dirty( const KURL& ) ),
+           this, TQ_SLOT( slotFileDirty( const KURL& ) ) );
+  connect( kdirwatch, TQ_SIGNAL( created( const TQString& ) ),
+           this, TQ_SLOT( slotFileCreated( const TQString& ) ) );
+  connect( kdirwatch, TQ_SIGNAL( deleted( const TQString& ) ),
+           this, TQ_SLOT( slotFileDeleted( const TQString& ) ) );
 }
 
 KDirListerCache::~KDirListerCache()
@@ -243,12 +243,12 @@ bool KDirListerCache::listDir( KDirLister *lister, const KURL& _u,
         job->setWindow( lister->d->window );
       }
 
-      connect( job, TQT_SIGNAL( entries( TDEIO::Job *, const TDEIO::UDSEntryList & ) ),
-               this, TQT_SLOT( slotEntries( TDEIO::Job *, const TDEIO::UDSEntryList & ) ) );
-      connect( job, TQT_SIGNAL( result( TDEIO::Job * ) ),
-               this, TQT_SLOT( slotResult( TDEIO::Job * ) ) );
-      connect( job, TQT_SIGNAL( redirection( TDEIO::Job *, const KURL & ) ),
-               this, TQT_SLOT( slotRedirection( TDEIO::Job *, const KURL & ) ) );
+      connect( job, TQ_SIGNAL( entries( TDEIO::Job *, const TDEIO::UDSEntryList & ) ),
+               this, TQ_SLOT( slotEntries( TDEIO::Job *, const TDEIO::UDSEntryList & ) ) );
+      connect( job, TQ_SIGNAL( result( TDEIO::Job * ) ),
+               this, TQ_SLOT( slotResult( TDEIO::Job * ) ) );
+      connect( job, TQ_SIGNAL( redirection( TDEIO::Job *, const KURL & ) ),
+               this, TQ_SLOT( slotRedirection( TDEIO::Job *, const KURL & ) ) );
 
       emit lister->started( _url );
 
@@ -608,10 +608,10 @@ void KDirListerCache::updateDirectory( const KURL& _dir )
   job = TDEIO::listDir( _dir, false /* no default GUI */ );
   jobs.insert( job, TQValueList<TDEIO::UDSEntry>() );
 
-  connect( job, TQT_SIGNAL(entries( TDEIO::Job *, const TDEIO::UDSEntryList & )),
-           this, TQT_SLOT(slotUpdateEntries( TDEIO::Job *, const TDEIO::UDSEntryList & )) );
-  connect( job, TQT_SIGNAL(result( TDEIO::Job * )),
-           this, TQT_SLOT(slotUpdateResult( TDEIO::Job * )) );
+  connect( job, TQ_SIGNAL(entries( TDEIO::Job *, const TDEIO::UDSEntryList & )),
+           this, TQ_SLOT(slotUpdateEntries( TDEIO::Job *, const TDEIO::UDSEntryList & )) );
+  connect( job, TQ_SIGNAL(result( TDEIO::Job * )),
+           this, TQ_SLOT(slotUpdateResult( TDEIO::Job * )) );
 
   kdDebug(7004) << k_funcinfo << "update started in " << _dir << endl;
 
@@ -925,7 +925,7 @@ void KDirListerCache::slotFileDirty( const KURL& _url )
     {
       // Nice hack to save memory: use the qt object name to store the filename
       TQTimer *timer = new TQTimer( this, _url.path().utf8() );
-      connect( timer, TQT_SIGNAL(timeout()), this, TQT_SLOT(slotFileDirtyDelayed()) );
+      connect( timer, TQ_SIGNAL(timeout()), this, TQ_SLOT(slotFileDirtyDelayed()) );
       pendingUpdates.insert( _url.path(), timer );
       timer->start( 500, true );
     }
@@ -1357,10 +1357,10 @@ void KDirListerCache::slotRedirection( TDEIO::Job *j, const KURL& url )
   // make the job an update job
   job->disconnect( this );
     
-  connect( job, TQT_SIGNAL(entries( TDEIO::Job *, const TDEIO::UDSEntryList & )),
-           this, TQT_SLOT(slotUpdateEntries( TDEIO::Job *, const TDEIO::UDSEntryList & )) );
-  connect( job, TQT_SIGNAL(result( TDEIO::Job * )),
-           this, TQT_SLOT(slotUpdateResult( TDEIO::Job * )) );
+  connect( job, TQ_SIGNAL(entries( TDEIO::Job *, const TDEIO::UDSEntryList & )),
+           this, TQ_SLOT(slotUpdateEntries( TDEIO::Job *, const TDEIO::UDSEntryList & )) );
+  connect( job, TQ_SIGNAL(result( TDEIO::Job * )),
+           this, TQ_SLOT(slotUpdateResult( TDEIO::Job * )) );
 
   // FIXME: autoUpdate-Counts!!
 
@@ -1953,8 +1953,8 @@ bool KDirLister::openURL( const KURL& _url, bool _keep, bool _reload )
           d->openURL_url[localURLJob] = _url;
           d->openURL_keep[localURLJob] = _keep;
           d->openURL_reload[localURLJob] = _reload;
-          connect(localURLJob, TQT_SIGNAL(localURL(TDEIO::LocalURLJob*, const KURL&, bool)), this, TQT_SLOT(slotOpenURLGotLocalURL(TDEIO::LocalURLJob*, const KURL&, bool)));
-          connect(localURLJob, TQT_SIGNAL(destroyed()), this, TQT_SLOT(slotLocalURLKIODestroyed()));
+          connect(localURLJob, TQ_SIGNAL(localURL(TDEIO::LocalURLJob*, const KURL&, bool)), this, TQ_SLOT(slotOpenURLGotLocalURL(TDEIO::LocalURLJob*, const KURL&, bool)));
+          connect(localURLJob, TQ_SIGNAL(destroyed()), this, TQ_SLOT(slotLocalURLKIODestroyed()));
       }
       return true;
   }
@@ -2641,16 +2641,16 @@ void KDirLister::jobStarted( TDEIO::ListJob *job )
 
 void KDirLister::connectJob( TDEIO::ListJob *job )
 {
-  connect( job, TQT_SIGNAL(infoMessage( TDEIO::Job *, const TQString& )),
-           this, TQT_SLOT(slotInfoMessage( TDEIO::Job *, const TQString& )) );
-  connect( job, TQT_SIGNAL(percent( TDEIO::Job *, unsigned long )),
-           this, TQT_SLOT(slotPercent( TDEIO::Job *, unsigned long )) );
-  connect( job, TQT_SIGNAL(totalSize( TDEIO::Job *, TDEIO::filesize_t )),
-           this, TQT_SLOT(slotTotalSize( TDEIO::Job *, TDEIO::filesize_t )) );
-  connect( job, TQT_SIGNAL(processedSize( TDEIO::Job *, TDEIO::filesize_t )),
-           this, TQT_SLOT(slotProcessedSize( TDEIO::Job *, TDEIO::filesize_t )) );
-  connect( job, TQT_SIGNAL(speed( TDEIO::Job *, unsigned long )),
-           this, TQT_SLOT(slotSpeed( TDEIO::Job *, unsigned long )) );
+  connect( job, TQ_SIGNAL(infoMessage( TDEIO::Job *, const TQString& )),
+           this, TQ_SLOT(slotInfoMessage( TDEIO::Job *, const TQString& )) );
+  connect( job, TQ_SIGNAL(percent( TDEIO::Job *, unsigned long )),
+           this, TQ_SLOT(slotPercent( TDEIO::Job *, unsigned long )) );
+  connect( job, TQ_SIGNAL(totalSize( TDEIO::Job *, TDEIO::filesize_t )),
+           this, TQ_SLOT(slotTotalSize( TDEIO::Job *, TDEIO::filesize_t )) );
+  connect( job, TQ_SIGNAL(processedSize( TDEIO::Job *, TDEIO::filesize_t )),
+           this, TQ_SLOT(slotProcessedSize( TDEIO::Job *, TDEIO::filesize_t )) );
+  connect( job, TQ_SIGNAL(speed( TDEIO::Job *, unsigned long )),
+           this, TQ_SLOT(slotSpeed( TDEIO::Job *, unsigned long )) );
 }
 
 void KDirLister::emitCompleted( const KURL& _url )
