@@ -74,11 +74,11 @@ KSSLCertDlg::KSSLCertDlg(TQWidget *parent, const char *name, bool modal)
 
    _ok = new KPushButton(i18n("Send certificate"), this);
    h->addWidget(_ok);
-   connect(_ok, TQT_SIGNAL(clicked()), TQT_SLOT(slotSend()));
+   connect(_ok, TQ_SIGNAL(clicked()), TQ_SLOT(slotSend()));
 
    d->p_pb_dontsend = new KPushButton(i18n("Do not send a certificate"), this);
    h->addWidget(d->p_pb_dontsend);
-   connect(d->p_pb_dontsend, TQT_SIGNAL(clicked()), TQT_SLOT(slotDont()));
+   connect(d->p_pb_dontsend, TQ_SIGNAL(clicked()), TQ_SLOT(slotDont()));
 
 #ifndef TQT_NO_WIDGET_TOPEXTRA
    setCaption(i18n("TDE SSL Certificate Dialog"));

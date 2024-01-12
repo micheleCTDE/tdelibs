@@ -96,8 +96,8 @@ void TDEAboutApplication::buildDialog( const TDEAboutData *aboutData )
     url->setText(aboutData->homepage());
     url->setURL(aboutData->homepage());
     appPage->addWidget( url );
-    connect( url, TQT_SIGNAL(leftClickedURL(const TQString &)),
-             this, TQT_SLOT(openURLSlot(const TQString &)));
+    connect( url, TQ_SIGNAL(leftClickedURL(const TQString &)),
+             this, TQ_SLOT(openURLSlot(const TQString &)));
   }
 
   int authorCount = aboutData->authors().count();

@@ -70,8 +70,8 @@ void KURLRequesterDlg::initDialog(const TQString &text,const TQString &urlName)
     urlRequester_->setMinimumWidth( urlRequester_->sizeHint().width() * 3 );
     topLayout->addWidget( urlRequester_ );
     urlRequester_->setFocus();
-    connect( urlRequester_->lineEdit(), TQT_SIGNAL(textChanged(const TQString&)),
-             TQT_SLOT(slotTextChanged(const TQString&)) );
+    connect( urlRequester_->lineEdit(), TQ_SIGNAL(textChanged(const TQString&)),
+             TQ_SLOT(slotTextChanged(const TQString&)) );
     bool state = !urlName.isEmpty();
     enableButtonOK( state );
     enableButton( KDialogBase::User1, state );
@@ -80,7 +80,7 @@ void KURLRequesterDlg::initDialog(const TQString &text,const TQString &urlName)
             KFile::ExistingOnly );
 	urlRequester_->setMode( mode );
     */
-    connect( this, TQT_SIGNAL( user1Clicked() ), TQT_SLOT( slotClear() ) );
+    connect( this, TQ_SIGNAL( user1Clicked() ), TQ_SLOT( slotClear() ) );
 }
 
 void KURLRequesterDlg::slotTextChanged(const TQString & text)

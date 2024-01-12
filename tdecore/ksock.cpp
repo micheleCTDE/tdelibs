@@ -140,7 +140,7 @@ void TDESocket::enableRead( bool _state )
 	  if ( !d->readNotifier  )
 		{
 		  d->readNotifier = new TQSocketNotifier( sock, TQSocketNotifier::Read );
-		  TQObject::connect( d->readNotifier, TQT_SIGNAL( activated(int) ), this, TQT_SLOT( slotRead(int) ) );
+		  TQObject::connect( d->readNotifier, TQ_SIGNAL( activated(int) ), this, TQ_SLOT( slotRead(int) ) );
 		}
 	  else
 	    d->readNotifier->setEnabled( true );
@@ -156,8 +156,8 @@ void TDESocket::enableWrite( bool _state )
 	  if ( !d->writeNotifier )
 		{
 		  d->writeNotifier = new TQSocketNotifier( sock, TQSocketNotifier::Write );
-		  TQObject::connect( d->writeNotifier, TQT_SIGNAL( activated(int) ), this,
-							TQT_SLOT( slotWrite(int) ) );
+		  TQObject::connect( d->writeNotifier, TQ_SIGNAL( activated(int) ), this,
+							TQ_SLOT( slotWrite(int) ) );
 		}
 	  else
 	    d->writeNotifier->setEnabled( true );
@@ -357,7 +357,7 @@ bool TDEServerSocket::bindAndListen(bool suppressFailureMessages)
 
   sock = d->ks->fd();
 
-  connect( d->ks->readNotifier(), TQT_SIGNAL( activated(int) ), this, TQT_SLOT( slotAccept(int) ) );
+  connect( d->ks->readNotifier(), TQ_SIGNAL( activated(int) ), this, TQ_SLOT( slotAccept(int) ) );
   return true;
 }
 

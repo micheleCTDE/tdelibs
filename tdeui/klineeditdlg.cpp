@@ -46,12 +46,12 @@ KLineEditDlg::KLineEditDlg( const TQString&_text, const TQString& _value,
   edit = new KLineEdit( plainPage(), 0L );
   edit->setMinimumWidth(edit->sizeHint().width() * 3);
   label->setBuddy(edit);  // please "scheck" style
-  //  connect( edit, TQT_SIGNAL(returnPressed()), TQT_SLOT(accept()) );
-  connect( edit, TQT_SIGNAL(textChanged(const TQString&)),
-	   TQT_SLOT(slotTextChanged(const TQString&)) );
+  //  connect( edit, TQ_SIGNAL(returnPressed()), TQ_SLOT(accept()) );
+  connect( edit, TQ_SIGNAL(textChanged(const TQString&)),
+	   TQ_SLOT(slotTextChanged(const TQString&)) );
   topLayout->addWidget( edit, 1 );
 
-  connect( this, TQT_SIGNAL(user1Clicked()), this, TQT_SLOT(slotClear()) );
+  connect( this, TQ_SIGNAL(user1Clicked()), this, TQ_SLOT(slotClear()) );
   edit->setText( _value );
   if ( _value.isEmpty() )
   {
@@ -76,7 +76,7 @@ KLineEditDlg::KLineEditDlg( const TQString&_text, const TQString& _value,
 
   edit = new KLineEdit( this, 0L );
   edit->setMinimumWidth(edit->sizeHint().width() * 3);
-  connect( edit, TQT_SIGNAL(returnPressed()), TQT_SLOT(accept()) );
+  connect( edit, TQ_SIGNAL(returnPressed()), TQ_SLOT(accept()) );
 
   if ( _file_mode ) {
     completion = new KURLCompletion();
@@ -91,8 +91,8 @@ KLineEditDlg::KLineEditDlg( const TQString&_text, const TQString& _value,
   if (_file_mode) {
     TQPushButton *browse = new TQPushButton(i18n("&Browse..."), this);
     layout->addWidget(browse, 1, 2, AlignCenter);
-    connect(browse, TQT_SIGNAL(clicked()),
-	    TQT_SLOT(slotBrowse()));
+    connect(browse, TQ_SIGNAL(clicked()),
+	    TQ_SLOT(slotBrowse()));
   }
 
   TQFrame *hLine = new TQFrame(this);
@@ -104,17 +104,17 @@ KLineEditDlg::KLineEditDlg( const TQString&_text, const TQString& _value,
 
   TQPushButton *ok = bBox->addButton(KStdGuiItem::ok());
   ok->setDefault(true);
-  connect( ok, TQT_SIGNAL(clicked()), TQT_SLOT(accept()));
+  connect( ok, TQ_SIGNAL(clicked()), TQ_SLOT(accept()));
 
   bBox->addStretch(1);
 
   TQPushButton *clear = bBox->addButton(KStdGuiItem::clear());
-  connect( clear, TQT_SIGNAL(clicked()), TQT_SLOT(slotClear()));
+  connect( clear, TQ_SIGNAL(clicked()), TQ_SLOT(slotClear()));
 
   bBox->addStretch(1);
 
   TQPushButton *cancel = bBox->addButton(KStdGuiItem::cancel());
-  connect( cancel, TQT_SIGNAL(clicked()), TQT_SLOT(reject()));
+  connect( cancel, TQ_SIGNAL(clicked()), TQ_SLOT(reject()));
 
   bBox->layout();
 

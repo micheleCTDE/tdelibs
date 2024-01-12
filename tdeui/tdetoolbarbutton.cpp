@@ -125,19 +125,19 @@ TDEToolBarButton::TDEToolBarButton( const TQString& _icon, int _id,
 
   d->m_parent = dynamic_cast<TDEToolBar*>(_parent);
   if (d->m_parent) {
-    connect(d->m_parent, TQT_SIGNAL( modechange() ),
-            this,         TQT_SLOT( modeChange() ));
+    connect(d->m_parent, TQ_SIGNAL( modechange() ),
+            this,         TQ_SLOT( modeChange() ));
   }
 
   setFocusPolicy( TQWidget::NoFocus );
 
   // connect all of our slots and start trapping events
-  connect(this, TQT_SIGNAL( clicked() ),
-          this, TQT_SLOT( slotClicked() ) );
-  connect(this, TQT_SIGNAL( pressed() ),
-          this, TQT_SLOT( slotPressed() ) );
-  connect(this, TQT_SIGNAL( released() ),
-          this, TQT_SLOT( slotReleased() ) );
+  connect(this, TQ_SIGNAL( clicked() ),
+          this, TQ_SLOT( slotClicked() ) );
+  connect(this, TQ_SIGNAL( pressed() ),
+          this, TQ_SLOT( slotPressed() ) );
+  connect(this, TQ_SIGNAL( released() ),
+          this, TQ_SLOT( slotReleased() ) );
   installEventFilter(this);
 
   d->m_iconName = _icon;
@@ -158,19 +158,19 @@ TDEToolBarButton::TDEToolBarButton( const TQPixmap& pixmap, int _id,
 
   d->m_parent = dynamic_cast<TDEToolBar*>(_parent);
   if (d->m_parent) {
-    connect(d->m_parent, TQT_SIGNAL( modechange() ),
-            this,         TQT_SLOT( modeChange() ));
+    connect(d->m_parent, TQ_SIGNAL( modechange() ),
+            this,         TQ_SLOT( modeChange() ));
   }
 
   setFocusPolicy( TQWidget::NoFocus );
 
   // connect all of our slots and start trapping events
-  connect(this, TQT_SIGNAL( clicked() ),
-          this, TQT_SLOT( slotClicked() ));
-  connect(this, TQT_SIGNAL( pressed() ),
-          this, TQT_SLOT( slotPressed() ));
-  connect(this, TQT_SIGNAL( released() ),
-          this, TQT_SLOT( slotReleased() ));
+  connect(this, TQ_SIGNAL( clicked() ),
+          this, TQ_SLOT( slotClicked() ));
+  connect(this, TQ_SIGNAL( pressed() ),
+          this, TQ_SLOT( slotPressed() ));
+  connect(this, TQ_SIGNAL( released() ),
+          this, TQ_SLOT( slotReleased() ));
   installEventFilter(this);
 
   // set our pixmap and do our initial setup
@@ -734,9 +734,9 @@ void TDEToolBarButton::setToggle(bool flag)
 {
   setToggleButton(flag);
   if (flag)
-    connect(this, TQT_SIGNAL(toggled(bool)), this, TQT_SLOT(slotToggled()));
+    connect(this, TQ_SIGNAL(toggled(bool)), this, TQ_SLOT(slotToggled()));
   else
-    disconnect(this, TQT_SIGNAL(toggled(bool)), this, TQT_SLOT(slotToggled()));
+    disconnect(this, TQ_SIGNAL(toggled(bool)), this, TQ_SLOT(slotToggled()));
 }
 
 TQSize TDEToolBarButton::sizeHint() const

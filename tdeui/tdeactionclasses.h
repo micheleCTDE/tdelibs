@@ -88,8 +88,8 @@ public:
     /**
      *  @param text The text that will be displayed.
      *  @param cut The corresponding keyboard accelerator (shortcut).
-     *  @param receiver The SLOT's parent.
-     *  @param slot The TQT_SLOT to invoke to execute this action.
+     *  @param receiver The slot's parent.
+     *  @param slot The slot to invoke to execute this action.
      *  @param parent This action's parent.
      *  @param name An internal name for this action.
      */
@@ -120,8 +120,8 @@ public:
      *  @param text The text that will be displayed.
      *  @param pix The icons that go with this action.
      *  @param cut The corresponding keyboard accelerator (shortcut).
-     *  @param receiver The SLOT's parent.
-     *  @param slot The TQT_SLOT to invoke to execute this action.
+     *  @param receiver The slot's parent.
+     *  @param slot The slot to invoke to execute this action.
      *  @param parent This action's parent.
      *  @param name An internal name for this action.
      */
@@ -132,8 +132,8 @@ public:
      *  @param text The text that will be displayed.
      *  @param pix The dynamically loaded icon that goes with this action.
      *  @param cut The corresponding keyboard accelerator (shortcut).
-     *  @param receiver The SLOT's parent.
-     *  @param slot The TQT_SLOT to invoke to execute this action.
+     *  @param receiver The slot's parent.
+     *  @param slot The slot to invoke to execute this action.
      *  @param parent This action's parent.
      *  @param name An internal name for this action.
      */
@@ -248,8 +248,8 @@ public:
     /**
      *  @param text The text that will be displayed.
      *  @param cut The corresponding keyboard accelerator (shortcut).
-     *  @param receiver The SLOT's parent.
-     *  @param slot The TQT_SLOT to invoke to execute this action.
+     *  @param receiver The slot's parent.
+     *  @param slot The slot to invoke to execute this action.
      *  @param parent This action's parent.
      *  @param name An internal name for this action.
      */
@@ -280,8 +280,8 @@ public:
      *  @param text The text that will be displayed.
      *  @param pix The icons that go with this action.
      *  @param cut The corresponding keyboard accelerator (shortcut).
-     *  @param receiver The SLOT's parent.
-     *  @param slot The TQT_SLOT to invoke to execute this action.
+     *  @param receiver The slot's parent.
+     *  @param slot The slot to invoke to execute this action.
      *  @param parent This action's parent.
      *  @param name An internal name for this action.
      */
@@ -292,8 +292,8 @@ public:
      *  @param text The text that will be displayed.
      *  @param pix The dynamically loaded icon that goes with this action.
      *  @param cut The corresponding keyboard accelerator (shortcut).
-     *  @param receiver The SLOT's parent.
-     *  @param slot The TQT_SLOT to invoke to execute this action.
+     *  @param receiver The slot's parent.
+     *  @param slot The slot to invoke to execute this action.
      *  @param parent This action's parent.
      *  @param name An internal name for this action.
      */
@@ -355,8 +355,8 @@ public:
     /**
      *  @param text The text that will be displayed.
      *  @param cut The corresponding keyboard accelerator (shortcut).
-     *  @param receiver The SLOT's parent.
-     *  @param slot The TQT_SLOT to invoke to execute this action.
+     *  @param receiver The slot's parent.
+     *  @param slot The slot to invoke to execute this action.
      *  @param parent This action's parent.
      *  @param name An internal name for this action.
      */
@@ -387,8 +387,8 @@ public:
      *  @param text The text that will be displayed.
      *  @param pix The icons that go with this action.
      *  @param cut The corresponding keyboard accelerator (shortcut).
-     *  @param receiver The SLOT's parent.
-     *  @param slot The TQT_SLOT to invoke to execute this action.
+     *  @param receiver The slot's parent.
+     *  @param slot The slot to invoke to execute this action.
      *  @param parent This action's parent.
      *  @param name An internal name for this action.
      */
@@ -399,8 +399,8 @@ public:
      *  @param text The text that will be displayed.
      *  @param pix The dynamically loaded icon that goes with this action.
      *  @param cut The corresponding keyboard accelerator (shortcut).
-     *  @param receiver The SLOT's parent.
-     *  @param slot The TQT_SLOT to invoke to execute this action.
+     *  @param receiver The slot's parent.
+     *  @param slot The slot to invoke to execute this action.
      *  @param parent This action's parent.
      *  @param name An internal name for this action.
      */
@@ -602,8 +602,8 @@ public:
     /**
      *  @param text The text that will be displayed.
      *  @param cut The corresponding keyboard accelerator (shortcut).
-     *  @param receiver The SLOT's parent.
-     *  @param slot The TQT_SLOT to invoke to execute this action.
+     *  @param receiver The slot's parent.
+     *  @param slot The slot to invoke to execute this action.
      *  @param parent This action's parent.
      *  @param name An internal name for this action.
      */
@@ -634,8 +634,8 @@ public:
      *  @param text The text that will be displayed.
      *  @param pix The icons that go with this action.
      *  @param cut The corresponding keyboard accelerator (shortcut).
-     *  @param receiver The SLOT's parent.
-     *  @param slot The TQT_SLOT to invoke to execute this action.
+     *  @param receiver The slot's parent.
+     *  @param slot The slot to invoke to execute this action.
      *  @param parent This action's parent.
      *  @param name An internal name for this action.
      */
@@ -647,8 +647,8 @@ public:
      *  @param text The text that will be displayed.
      *  @param pix The dynamically loaded icon that goes with this action.
      *  @param cut The corresponding keyboard accelerator (shortcut).
-     *  @param receiver The SLOT's parent.
-     *  @param slot The TQT_SLOT to invoke to execute this action.
+     *  @param receiver The slot's parent.
+     *  @param slot The slot to invoke to execute this action.
      *  @param parent This action's parent.
      *  @param name An internal name for this action.
      */
@@ -717,8 +717,8 @@ public:
   /**
    *  @param text The text that will be displayed.
    *  @param cut The corresponding keyboard accelerator (shortcut).
-   *  @param receiver The SLOT's parent.
-   *  @param slot The TQT_SLOT to invoke when a URL is selected.
+   *  @param receiver The slot's parent.
+   *  @param slot The slot to invoke when a URL is selected.
    *  Its signature is of the form slotURLSelected( const KURL & ).
    *  @param parent This action's parent.
    *  @param name An internal name for this action.
@@ -757,8 +757,8 @@ public:
    *  @param text The text that will be displayed.
    *  @param pix The icons that go with this action.
    *  @param cut The corresponding keyboard accelerator (shortcut).
-   *  @param receiver The SLOT's parent.
-   *  @param slot The TQT_SLOT to invoke when a URL is selected.
+   *  @param receiver The slot's parent.
+   *  @param slot The slot to invoke when a URL is selected.
    *  Its signature is of the form slotURLSelected( const KURL & ).
    *  @param parent This action's parent.
    *  @param name An internal name for this action.
@@ -773,8 +773,8 @@ public:
    *  @param text The text that will be displayed.
    *  @param pix The dynamically loaded icon that goes with this action.
    *  @param cut The corresponding keyboard accelerator (shortcut).
-   *  @param receiver The SLOT's parent.
-   *  @param slot The TQT_SLOT to invoke when a URL is selected.
+   *  @param receiver The slot's parent.
+   *  @param slot The slot to invoke when a URL is selected.
    *  Its signature is of the form slotURLSelected( const KURL & ).
    *  @param parent This action's parent.
    *  @param name An internal name for this action.
@@ -1124,8 +1124,8 @@ public:
      * @param text The text that will be displayed.
      * @param icon The icon to display.
      * @param cut The corresponding keyboard accelerator (shortcut).
-     * @param receiver The SLOT's owner.
-     * @param slot The TQT_SLOT to invoke to execute this action.
+     * @param receiver The slot's owner.
+     * @param slot The slot to invoke to execute this action.
      * @param parent This action's parent.
      * @param name An internal name for this action.
      */
@@ -1143,8 +1143,8 @@ public:
      *
      * @param item The text and icon that will be displayed.
      * @param cut The corresponding keyboard accelerator (shortcut).
-     * @param receiver The SLOT's owner.
-     * @param slot The TQT_SLOT to invoke to execute this action.
+     * @param receiver The slot's owner.
+     * @param slot The slot to invoke to execute this action.
      * @param parent This action's parent.
      * @param name An internal name for this action.
      */
@@ -1269,8 +1269,8 @@ public:
     /**
      * Create a TDEToggleFullScreenAction
      *  @param cut The corresponding keyboard accelerator (shortcut).
-     *  @param receiver The SLOT's parent.
-     *  @param slot The TQT_SLOT to invoke to execute this action.
+     *  @param receiver The slot's parent.
+     *  @param slot The slot to invoke to execute this action.
      *  @param parent This action's parent.
      *  @param window the window that will switch to/from full screen mode
      *  @param name An internal name for this action.
@@ -1393,8 +1393,8 @@ public:
      * @param text The text that will be displayed.
      * @param icon The icon to display.
      * @param cut The corresponding keyboard accelerator (shortcut).
-     * @param receiver The SLOT's owner.
-     * @param slot The TQT_SLOT to invoke to execute this action.
+     * @param receiver The slot's owner.
+     * @param slot The slot to invoke to execute this action.
      * @param parent This action's parent.
      * @param name An internal name for this action.
      */

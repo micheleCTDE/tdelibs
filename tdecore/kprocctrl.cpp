@@ -71,8 +71,8 @@ TDEProcessController::TDEProcessController()
 
   notifier = new TQSocketNotifier( fd[0], TQSocketNotifier::Read );
   notifier->setEnabled( true );
-  TQObject::connect( notifier, TQT_SIGNAL(activated(int)),
-                    TQT_SLOT(slotDoHousekeeping()));
+  TQObject::connect( notifier, TQ_SIGNAL(activated(int)),
+                    TQ_SLOT(slotDoHousekeeping()));
 }
 
 TDEProcessController::~TDEProcessController()

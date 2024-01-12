@@ -54,12 +54,12 @@ KJavaProcess::KJavaProcess() : TDEProcess()
 
     javaProcess = this; //new TDEProcess();
 
-    connect( javaProcess, TQT_SIGNAL( wroteStdin( TDEProcess * ) ),
-             this, TQT_SLOT( slotWroteData() ) );
-    connect( javaProcess, TQT_SIGNAL( receivedStdout( int, int& ) ),
-             this, TQT_SLOT( slotReceivedData(int, int&) ) );
-    connect( javaProcess, TQT_SIGNAL( processExited (TDEProcess *) ),
-             this, TQT_SLOT( slotExited (TDEProcess *) ) );
+    connect( javaProcess, TQ_SIGNAL( wroteStdin( TDEProcess * ) ),
+             this, TQ_SLOT( slotWroteData() ) );
+    connect( javaProcess, TQ_SIGNAL( receivedStdout( int, int& ) ),
+             this, TQ_SLOT( slotReceivedData(int, int&) ) );
+    connect( javaProcess, TQ_SIGNAL( processExited (TDEProcess *) ),
+             this, TQ_SLOT( slotExited (TDEProcess *) ) );
 
     d->jvmPath = "java";
     d->mainClass = "-help";
@@ -319,8 +319,8 @@ bool KJavaProcess::invokeJVM()
 void KJavaProcess::killJVM()
 {
    d->processKilled = true;
-   disconnect( javaProcess, TQT_SIGNAL( receivedStdout( int, int& ) ),
-               this, TQT_SLOT( slotReceivedData(int, int&) ) );
+   disconnect( javaProcess, TQ_SIGNAL( receivedStdout( int, int& ) ),
+               this, TQ_SLOT( slotReceivedData(int, int&) ) );
    javaProcess->kill();
 }
 

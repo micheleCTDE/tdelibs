@@ -30,22 +30,22 @@
 TDEListBox::TDEListBox( TQWidget *parent, const char *name, WFlags f )
     : TQListBox( parent, name, f ), d(0)
 {
-    connect( this, TQT_SIGNAL( onViewport() ),
-	     this, TQT_SLOT( slotOnViewport() ) );
-    connect( this, TQT_SIGNAL( onItem( TQListBoxItem * ) ),
-	     this, TQT_SLOT( slotOnItem( TQListBoxItem * ) ) );
+    connect( this, TQ_SIGNAL( onViewport() ),
+	     this, TQ_SLOT( slotOnViewport() ) );
+    connect( this, TQ_SIGNAL( onItem( TQListBoxItem * ) ),
+	     this, TQ_SLOT( slotOnItem( TQListBoxItem * ) ) );
     slotSettingsChanged(TDEApplication::SETTINGS_MOUSE);
     if (kapp)
     {
-        connect( kapp, TQT_SIGNAL( settingsChanged(int) ), TQT_SLOT( slotSettingsChanged(int) ) );
+        connect( kapp, TQ_SIGNAL( settingsChanged(int) ), TQ_SLOT( slotSettingsChanged(int) ) );
         kapp->addKipcEventMask( KIPC::SettingsChanged );
     }
 
     m_pCurrentItem = 0L;
 
     m_pAutoSelect = new TQTimer( this );
-    connect( m_pAutoSelect, TQT_SIGNAL( timeout() ),
-    	     this, TQT_SLOT( slotAutoSelect() ) );
+    connect( m_pAutoSelect, TQ_SIGNAL( timeout() ),
+    	     this, TQ_SLOT( slotAutoSelect() ) );
 }
 
 void TDEListBox::slotOnItem( TQListBoxItem *item )
@@ -75,27 +75,27 @@ void TDEListBox::slotSettingsChanged(int category)
         return;
     m_bUseSingle = TDEGlobalSettings::singleClick();
 
-    disconnect( this, TQT_SIGNAL( mouseButtonClicked( int, TQListBoxItem *,
+    disconnect( this, TQ_SIGNAL( mouseButtonClicked( int, TQListBoxItem *,
 						  const TQPoint & ) ),
-		this, TQT_SLOT( slotMouseButtonClicked( int, TQListBoxItem *,
+		this, TQ_SLOT( slotMouseButtonClicked( int, TQListBoxItem *,
 						    const TQPoint & ) ) );
-//         disconnect( this, TQT_SIGNAL( doubleClicked( TQListBoxItem *, 
+//         disconnect( this, TQ_SIGNAL( doubleClicked( TQListBoxItem *, 
 // 						 const TQPoint & ) ),
-// 		    this, TQT_SLOT( slotExecute( TQListBoxItem *, 
+// 		    this, TQ_SLOT( slotExecute( TQListBoxItem *, 
 // 					     const TQPoint & ) ) );
 
     if( m_bUseSingle )
     {
-      connect( this, TQT_SIGNAL( mouseButtonClicked( int, TQListBoxItem *, 
+      connect( this, TQ_SIGNAL( mouseButtonClicked( int, TQListBoxItem *, 
 						 const TQPoint & ) ),
-	       this, TQT_SLOT( slotMouseButtonClicked( int, TQListBoxItem *,
+	       this, TQ_SLOT( slotMouseButtonClicked( int, TQListBoxItem *,
 						   const TQPoint & ) ) );
     }
     else
     {
-//         connect( this, TQT_SIGNAL( doubleClicked( TQListBoxItem *, 
+//         connect( this, TQ_SIGNAL( doubleClicked( TQListBoxItem *, 
 // 					      const TQPoint & ) ),
-//                  this, TQT_SLOT( slotExecute( TQListBoxItem *, 
+//                  this, TQ_SLOT( slotExecute( TQListBoxItem *, 
 // 					  const TQPoint & ) ) );
     }
 

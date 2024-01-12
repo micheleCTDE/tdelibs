@@ -36,7 +36,7 @@ TDEToolBarRadioGroup::TDEToolBarRadioGroup (TDEToolBar *_parent, const char *_na
 {
   buttons = new TDEToolBarButtonList();
   tb = _parent;
-  connect (tb, TQT_SIGNAL(toggled(int)), this, TQT_SLOT(slotToggled(int)));
+  connect (tb, TQ_SIGNAL(toggled(int)), this, TQ_SLOT(slotToggled(int)));
 }
 
 TDEToolBarRadioGroup::~TDEToolBarRadioGroup()

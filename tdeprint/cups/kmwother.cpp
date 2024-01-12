@@ -53,7 +53,7 @@ KMWOther::KMWOther(TQWidget *parent, const char *name)
 	m_uriview->addColumn( "" );
 	m_uriview->header()->hide();
 	m_uriview->setSorting( -1 );
-	connect( m_uriview, TQT_SIGNAL( pressed( TQListViewItem* ) ), TQT_SLOT( slotPressed( TQListViewItem* ) ) );
+	connect( m_uriview, TQ_SIGNAL( pressed( TQListViewItem* ) ), TQ_SLOT( slotPressed( TQListViewItem* ) ) );
 
 	TQVBoxLayout	*lay1 = new TQVBoxLayout(this, 0, 15);
 	TQVBoxLayout	*lay2 = new TQVBoxLayout(0, 0, 5);

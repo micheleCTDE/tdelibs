@@ -1336,10 +1336,10 @@ void FileProtocol::special( const TQByteArray &data)
       TQString filename;
       stream >> filename;
       KShred shred( filename );
-      connect( &shred, TQT_SIGNAL( processedSize( TDEIO::filesize_t ) ),
-               this, TQT_SLOT( slotProcessedSize( TDEIO::filesize_t ) ) );
-      connect( &shred, TQT_SIGNAL( infoMessage( const TQString & ) ),
-               this, TQT_SLOT( slotInfoMessage( const TQString & ) ) );
+      connect( &shred, TQ_SIGNAL( processedSize( TDEIO::filesize_t ) ),
+               this, TQ_SLOT( slotProcessedSize( TDEIO::filesize_t ) ) );
+      connect( &shred, TQ_SIGNAL( infoMessage( const TQString & ) ),
+               this, TQ_SLOT( slotInfoMessage( const TQString & ) ) );
       if (!shred.shred())
           error( TDEIO::ERR_CANNOT_DELETE, filename );
       else

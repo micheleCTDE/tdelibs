@@ -53,17 +53,17 @@ TDEIO::PasteDialog::PasteDialog( const TQString &caption, const TQString &label,
 
     layout->addStretch();
 
-    //connect( m_lineEdit, TQT_SIGNAL( textChanged( const TQString & ) ),
-    //    TQT_SLOT( slotEditTextChanged( const TQString & ) ) );
-    //connect( this, TQT_SIGNAL( user1Clicked() ), m_lineEdit, TQT_SLOT( clear() ) );
+    //connect( m_lineEdit, TQ_SIGNAL( textChanged( const TQString & ) ),
+    //    TQ_SLOT( slotEditTextChanged( const TQString & ) ) );
+    //connect( this, TQ_SIGNAL( user1Clicked() ), m_lineEdit, TQ_SLOT( clear() ) );
 
     //slotEditTextChanged( value );
     setMinimumWidth( 350 );
 
     m_clipboardChanged = false;
     if ( clipboard )
-        connect( TQApplication::clipboard(), TQT_SIGNAL( dataChanged() ),
-                 this, TQT_SLOT( slotClipboardDataChanged() ) );
+        connect( TQApplication::clipboard(), TQ_SIGNAL( dataChanged() ),
+                 this, TQ_SLOT( slotClipboardDataChanged() ) );
 }
 
 void TDEIO::PasteDialog::slotClipboardDataChanged()

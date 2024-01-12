@@ -40,7 +40,7 @@ ScriptLoader::ScriptLoader(TDEMainWindow *parent) : TQObject (parent)
 	m_theAction = new TDESelectAction ( i18n("TDE Scripts"),
 		0,
 		this,
-		TQT_SLOT(runAction()),
+		TQ_SLOT(runAction()),
 		m_parent->actionCollection(),
 		"scripts");
 }

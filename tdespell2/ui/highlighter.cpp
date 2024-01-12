@@ -87,7 +87,7 @@ int Highlighter::highlightParagraph( const TQString& text,
             w = d->filter->nextWord();
         }
     }
-    //TQTimer::singleShot( 0, this, TQT_SLOT(checkWords()) );
+    //TQTimer::singleShot( 0, this, TQ_SLOT(checkWords()) );
 
     return 0;
 }

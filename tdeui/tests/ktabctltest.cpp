@@ -43,10 +43,10 @@ TopLevel::TopLevel(TQWidget *parent, const char *name)
      */
     
     test = new KTabCtl(this, "test");
-    connect(test, TQT_SIGNAL(tabSelected(int)), this, TQT_SLOT(tabChanged(int)));
+    connect(test, TQ_SIGNAL(tabSelected(int)), this, TQ_SLOT(tabChanged(int)));
     TQWidget *w = new TQWidget(test, "_page1");
     TQPushButton *bt = new TQPushButton("Click me to quit", w, "_bt1");
-    connect(bt, TQT_SIGNAL(clicked()), this, TQT_SLOT(okPressed()));
+    connect(bt, TQ_SIGNAL(clicked()), this, TQ_SLOT(okPressed()));
     bt->adjustSize();
     bt->move(20, 20);
     test->addTab(w, "Seite 1");

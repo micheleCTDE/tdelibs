@@ -143,7 +143,7 @@ void Connection::init(TDESocket *sock)
 	if ( m_suspended ) {
             suspend();
 	}
-	TQObject::connect(notifier, TQT_SIGNAL(activated(int)), receiver, member);
+	TQObject::connect(notifier, TQ_SIGNAL(activated(int)), receiver, member);
     }
     dequeue();
 }
@@ -159,7 +159,7 @@ void Connection::init(int _fd_in, int fd_out)
 	if ( m_suspended ) {
             suspend();
 	}
-	TQObject::connect(notifier, TQT_SIGNAL(activated(int)), receiver, member);
+	TQObject::connect(notifier, TQ_SIGNAL(activated(int)), receiver, member);
     }
     dequeue();
 }
@@ -175,7 +175,7 @@ void Connection::connect(TQObject *_receiver, const char *_member)
 	notifier = new TQSocketNotifier(fd_in, TQSocketNotifier::Read);
         if ( m_suspended )
             suspend();
-	TQObject::connect(notifier, TQT_SIGNAL(activated(int)), receiver, member);
+	TQObject::connect(notifier, TQ_SIGNAL(activated(int)), receiver, member);
     }
 }
 

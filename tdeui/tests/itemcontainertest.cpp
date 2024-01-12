@@ -74,8 +74,8 @@ TopLevel::TopLevel(TQWidget *parent, const char *name)
     m_pbgMode->setExclusive( true );
     vBox->addWidget( m_pbgMode );
 
-    connect( m_pbgMode, TQT_SIGNAL( clicked( int ) ),
-	     this, TQT_SLOT( slotSwitchMode( int ) ) );
+    connect( m_pbgMode, TQ_SIGNAL( clicked( int ) ),
+	     this, TQ_SLOT( slotSwitchMode( int ) ) );
 
     //Signal labels
     TQGroupBox* gbWiget = new TQGroupBox( 1, TQt::Horizontal, "Widget", this);
@@ -91,8 +91,8 @@ TopLevel::TopLevel(TQWidget *parent, const char *name)
     TQButtonGroup* bgListView = new TQButtonGroup( 1, TQt::Horizontal, "TDEListView", this);
     TQCheckBox* cbListView = new TQCheckBox("Single Column", bgListView);
     vBox->addWidget( bgListView );
-    connect( cbListView, TQT_SIGNAL( toggled( bool ) ),
-	     this, TQT_SLOT( slotToggleSingleColumn( bool ) ) );
+    connect( cbListView, TQ_SIGNAL( toggled( bool ) ),
+	     this, TQ_SLOT( slotToggleSingleColumn( bool ) ) );
 
     TDEGlobal::config()->reparseConfiguration();
 
@@ -101,8 +101,8 @@ TopLevel::TopLevel(TQWidget *parent, const char *name)
     m_pIconView = new TDEIconView( gbIconView );
     hBox->addWidget( gbIconView );
     hBox->addSpacing( 5 );
-    connect( m_pIconView, TQT_SIGNAL( executed( TQIconViewItem* ) ),
-	     this, TQT_SLOT( slotIconViewExec( TQIconViewItem* ) ) );
+    connect( m_pIconView, TQ_SIGNAL( executed( TQIconViewItem* ) ),
+	     this, TQ_SLOT( slotIconViewExec( TQIconViewItem* ) ) );
 
     //Create ListView
     TQGroupBox* gbListView = new TQGroupBox( 1, TQt::Horizontal, "TDEListView", this);
@@ -111,15 +111,15 @@ TopLevel::TopLevel(TQWidget *parent, const char *name)
     m_pListView->addColumn("Text");
     hBox->addWidget( gbListView );
     hBox->addSpacing( 5 );
-    connect( m_pListView, TQT_SIGNAL( executed( TQListViewItem* ) ),
-	     this, TQT_SLOT( slotListViewExec( TQListViewItem* ) ) );
+    connect( m_pListView, TQ_SIGNAL( executed( TQListViewItem* ) ),
+	     this, TQ_SLOT( slotListViewExec( TQListViewItem* ) ) );
 
     //Create ListBox
     TQGroupBox* gbListBox = new TQGroupBox( 1, TQt::Horizontal, "TDEListBox", this);
     m_pListBox = new TDEListBox( gbListBox );
     hBox->addWidget( gbListBox );
-    connect( m_pListBox, TQT_SIGNAL( executed( TQListBoxItem* ) ),
-	     this, TQT_SLOT( slotListBoxExec( TQListBoxItem* ) ) );
+    connect( m_pListBox, TQ_SIGNAL( executed( TQListBoxItem* ) ),
+	     this, TQ_SLOT( slotListBoxExec( TQListBoxItem* ) ) );
 
     //Initialize buttons
     cbListView->setChecked( !m_pListView->allColumnsShowFocus() );
@@ -137,10 +137,10 @@ TopLevel::TopLevel(TQWidget *parent, const char *name)
       new TQListBoxPixmap( m_pListBox, TQPixmap(item_xpm), TQString("Item%1").arg(i));
     }
 
-    connect( m_pIconView, TQT_SIGNAL( clicked( TQIconViewItem* ) ),
-	     this, TQT_SLOT( slotClicked( TQIconViewItem* ) ) );
-    connect( m_pIconView, TQT_SIGNAL( doubleClicked( TQIconViewItem* ) ),
-	     this, TQT_SLOT( slotDoubleClicked( TQIconViewItem* ) ) );
+    connect( m_pIconView, TQ_SIGNAL( clicked( TQIconViewItem* ) ),
+	     this, TQ_SLOT( slotClicked( TQIconViewItem* ) ) );
+    connect( m_pIconView, TQ_SIGNAL( doubleClicked( TQIconViewItem* ) ),
+	     this, TQ_SLOT( slotDoubleClicked( TQIconViewItem* ) ) );
 }
 
 void TopLevel::slotSwitchMode( int id ) 

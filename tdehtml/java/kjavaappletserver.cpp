@@ -136,8 +136,8 @@ KJavaAppletServer::KJavaAppletServer()
     d = new KJavaAppletServerPrivate;
     process = new KJavaProcess();
 
-    connect( process, TQT_SIGNAL(received(const TQByteArray&)),
-             this,    TQT_SLOT(slotJavaRequest(const TQByteArray&)) );
+    connect( process, TQ_SIGNAL(received(const TQByteArray&)),
+             this,    TQ_SLOT(slotJavaRequest(const TQByteArray&)) );
 
     setupJava( process );
 
@@ -198,7 +198,7 @@ void KJavaAppletServer::freeJavaServer()
         if( config.readBoolEntry( "ShutdownAppletServer", true )  )
         {
             const int value = config.readNumEntry( "AppletServerTimeout", 60 );
-            TQTimer::singleShot( value*1000, self, TQT_SLOT( checkShutdown() ) );
+            TQTimer::singleShot( value*1000, self, TQ_SLOT( checkShutdown() ) );
         }
     }
 }
@@ -810,10 +810,10 @@ TQCString PermissionDialog::exec( const TQString & cert, const TQString & perm )
     dialog->resize( dialog->minimumSizeHint() );
     //clearWState( WState_Polished );
 
-    connect( no, TQT_SIGNAL( clicked() ), this, TQT_SLOT( clicked() ) );
-    connect( reject, TQT_SIGNAL( clicked() ), this, TQT_SLOT( clicked() ) );
-    connect( yes, TQT_SIGNAL( clicked() ), this, TQT_SLOT( clicked() ) );
-    connect( grant, TQT_SIGNAL( clicked() ), this, TQT_SLOT( clicked() ) );
+    connect( no, TQ_SIGNAL( clicked() ), this, TQ_SLOT( clicked() ) );
+    connect( reject, TQ_SIGNAL( clicked() ), this, TQ_SLOT( clicked() ) );
+    connect( yes, TQ_SIGNAL( clicked() ), this, TQ_SLOT( clicked() ) );
+    connect( grant, TQ_SIGNAL( clicked() ), this, TQ_SLOT( clicked() ) );
 
     dialog->exec();
     delete dialog;

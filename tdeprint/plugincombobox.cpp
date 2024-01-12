@@ -63,7 +63,7 @@ PluginComboBox::PluginComboBox(TQWidget *parent, const char *name)
 		m_pluginlist.append((*it).name);
 	}
 
-	connect(m_combo, TQT_SIGNAL(activated(int)), TQT_SLOT(slotActivated(int)));
+	connect(m_combo, TQ_SIGNAL(activated(int)), TQ_SLOT(slotActivated(int)));
 	configChanged();
 }
 

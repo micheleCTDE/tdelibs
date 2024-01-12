@@ -196,9 +196,9 @@ KProgressDialog::KProgressDialog(TQWidget* parent, const char* name,
     mProgressBar = new KProgress(mainWidget);
     layout->addWidget(mProgressBar);
 
-    connect(mProgressBar, TQT_SIGNAL(percentageChanged(int)),
-            this, TQT_SLOT(slotAutoActions(int)));
-    connect(mShowTimer, TQT_SIGNAL(timeout()), this, TQT_SLOT(slotAutoShow()));
+    connect(mProgressBar, TQ_SIGNAL(percentageChanged(int)),
+            this, TQ_SLOT(slotAutoActions(int)));
+    connect(mShowTimer, TQ_SIGNAL(timeout()), this, TQ_SLOT(slotAutoShow()));
     mShowTimer->start(mMinDuration, true);
 }
 

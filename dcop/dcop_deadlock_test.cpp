@@ -33,7 +33,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 MyDCOPObject::MyDCOPObject(const TQCString &name, const TQCString &remoteName) 
 : TQObject(0, name), DCOPObject(name), m_remoteName(remoteName)
 {
-  connect(&m_timer, TQT_SIGNAL(timeout()), this, TQT_SLOT(slotTimeout()));
+  connect(&m_timer, TQ_SIGNAL(timeout()), this, TQ_SLOT(slotTimeout()));
 }
 
 bool MyDCOPObject::process(const TQCString &fun, const TQByteArray &data,

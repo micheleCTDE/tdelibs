@@ -35,7 +35,7 @@ KTabCtl::KTabCtl(TQWidget *parent, const char *name)
     : TQWidget(parent, name)
 {
     tabs = new TQTabBar(this, "_tabbar");
-    connect(tabs, TQT_SIGNAL(selected(int)), this, TQT_SLOT(showTab(int)));
+    connect(tabs, TQ_SIGNAL(selected(int)), this, TQ_SLOT(showTab(int)));
     tabs->move(2, 1);
 
     blBorder = true;

@@ -40,8 +40,8 @@ void TestDialog::check( const TQString& buffer )
     KSpell2::Dialog *dlg = new KSpell2::Dialog(
         new BackgroundChecker( Broker::openBroker(), this, "checker" ),
         0, "my dialog" );
-    connect( dlg, TQT_SIGNAL(done(const TQString&)),
-             TQT_SLOT(doneChecking(const TQString&)) );
+    connect( dlg, TQ_SIGNAL(done(const TQString&)),
+             TQ_SLOT(doneChecking(const TQString&)) );
     dlg->setBuffer( buffer );
     dlg->show();
 }

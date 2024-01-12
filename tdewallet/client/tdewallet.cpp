@@ -79,9 +79,9 @@ Wallet::Wallet(int handle, const TQString& name)
 
 	_dcopRef->dcopClient()->setNotifications(true);
 	connect(_dcopRef->dcopClient(),
-			TQT_SIGNAL(applicationRemoved(const TQCString&)),
+			TQ_SIGNAL(applicationRemoved(const TQCString&)),
 			this,
-			TQT_SLOT(slotAppUnregistered(const TQCString&)));
+			TQ_SLOT(slotAppUnregistered(const TQCString&)));
 
 	connectDCOPSignal(_dcopRef->app(), _dcopRef->obj(), "walletClosed(int)", "slotWalletClosed(int)", false);
 	connectDCOPSignal(_dcopRef->app(), _dcopRef->obj(), "folderListUpdated(TQString)", "slotFolderListUpdated(TQString)", false);

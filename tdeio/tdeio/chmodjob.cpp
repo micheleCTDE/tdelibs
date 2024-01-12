@@ -48,7 +48,7 @@ ChmodJob::ChmodJob( const KFileItemList& lstItems, int permissions, int mask,
       m_newOwner( newOwner ), m_newGroup( newGroup ),
       m_recursive( recursive ), m_lstItems( lstItems )
 {
-    TQTimer::singleShot( 0, this, TQT_SLOT(processList()) );
+    TQTimer::singleShot( 0, this, TQ_SLOT(processList()) );
 }
 
 void ChmodJob::processList()
@@ -77,9 +77,9 @@ void ChmodJob::processList()
             {
                 //kdDebug(7007) << "ChmodJob::processList dir -> listing" << endl;
                 TDEIO::ListJob * listJob = TDEIO::listRecursive( item->url(), false /* no GUI */ );
-                connect( listJob, TQT_SIGNAL(entries( TDEIO::Job *,
+                connect( listJob, TQ_SIGNAL(entries( TDEIO::Job *,
                                                   const TDEIO::UDSEntryList& )),
-                         TQT_SLOT( slotEntries( TDEIO::Job*,
+                         TQ_SLOT( slotEntries( TDEIO::Job*,
                                             const TDEIO::UDSEntryList& )));
                 addSubjob( listJob );
                 return; // we'll come back later, when this one's finished

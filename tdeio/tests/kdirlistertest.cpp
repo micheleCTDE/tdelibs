@@ -49,48 +49,48 @@ KDirListerTest::KDirListerTest( TQWidget *parent, const char *name )
   layout->addWidget( test );
   resize( layout->sizeHint() );
 
-  connect( startR, TQT_SIGNAL( clicked() ), TQT_SLOT( startRoot() ) );
-  connect( startH, TQT_SIGNAL( clicked() ), TQT_SLOT( startHome() ) );
-  connect( startT, TQT_SIGNAL( clicked() ), TQT_SLOT( startTar() ) );
-  connect( test, TQT_SIGNAL( clicked() ), TQT_SLOT( test() ) );
+  connect( startR, TQ_SIGNAL( clicked() ), TQ_SLOT( startRoot() ) );
+  connect( startH, TQ_SIGNAL( clicked() ), TQ_SLOT( startHome() ) );
+  connect( startT, TQ_SIGNAL( clicked() ), TQ_SLOT( startTar() ) );
+  connect( test, TQ_SIGNAL( clicked() ), TQ_SLOT( test() ) );
 
-  connect( lister, TQT_SIGNAL( started( const KURL & ) ),
-           debug,  TQT_SLOT( started( const KURL & ) ) );
-  connect( lister, TQT_SIGNAL( completed() ),
-           debug,  TQT_SLOT( completed() ) );
-  connect( lister, TQT_SIGNAL( completed( const KURL & ) ),
-           debug,  TQT_SLOT( completed( const KURL & ) ) );
-  connect( lister, TQT_SIGNAL( canceled() ),
-           debug,  TQT_SLOT( canceled() ) );
-  connect( lister, TQT_SIGNAL( canceled( const KURL & ) ),
-           debug,  TQT_SLOT( canceled( const KURL & ) ) );
-  connect( lister, TQT_SIGNAL( redirection( const KURL & ) ),
-           debug,  TQT_SLOT( redirection( const KURL & ) ) );
-  connect( lister, TQT_SIGNAL( redirection( const KURL &, const KURL & ) ),
-           debug,  TQT_SLOT( redirection( const KURL &, const KURL & ) ) );
-  connect( lister, TQT_SIGNAL( clear() ),
-           debug,  TQT_SLOT( clear() ) );
-  connect( lister, TQT_SIGNAL( newItems( const KFileItemList & ) ),
-           debug,  TQT_SLOT( newItems( const KFileItemList & ) ) );
-  connect( lister, TQT_SIGNAL( itemsFilteredByMime( const KFileItemList & ) ),
-           debug,  TQT_SLOT( itemsFilteredByMime( const KFileItemList & ) ) );
-  connect( lister, TQT_SIGNAL( deleteItem( KFileItem * ) ),
-           debug,  TQT_SLOT( deleteItem( KFileItem * ) ) );
-  connect( lister, TQT_SIGNAL( refreshItems( const KFileItemList & ) ),
-           debug,  TQT_SLOT( refreshItems( const KFileItemList & ) ) );
-  connect( lister, TQT_SIGNAL( infoMessage( const TQString& ) ),
-           debug,  TQT_SLOT( infoMessage( const TQString& ) ) );
-  connect( lister, TQT_SIGNAL( percent( int ) ),
-           debug,  TQT_SLOT( percent( int ) ) );
-  connect( lister, TQT_SIGNAL( totalSize( TDEIO::filesize_t ) ),
-           debug,  TQT_SLOT( totalSize( TDEIO::filesize_t ) ) );
-  connect( lister, TQT_SIGNAL( processedSize( TDEIO::filesize_t ) ),
-           debug,  TQT_SLOT( processedSize( TDEIO::filesize_t ) ) );
-  connect( lister, TQT_SIGNAL( speed( int ) ),
-           debug,  TQT_SLOT( speed( int ) ) );
+  connect( lister, TQ_SIGNAL( started( const KURL & ) ),
+           debug,  TQ_SLOT( started( const KURL & ) ) );
+  connect( lister, TQ_SIGNAL( completed() ),
+           debug,  TQ_SLOT( completed() ) );
+  connect( lister, TQ_SIGNAL( completed( const KURL & ) ),
+           debug,  TQ_SLOT( completed( const KURL & ) ) );
+  connect( lister, TQ_SIGNAL( canceled() ),
+           debug,  TQ_SLOT( canceled() ) );
+  connect( lister, TQ_SIGNAL( canceled( const KURL & ) ),
+           debug,  TQ_SLOT( canceled( const KURL & ) ) );
+  connect( lister, TQ_SIGNAL( redirection( const KURL & ) ),
+           debug,  TQ_SLOT( redirection( const KURL & ) ) );
+  connect( lister, TQ_SIGNAL( redirection( const KURL &, const KURL & ) ),
+           debug,  TQ_SLOT( redirection( const KURL &, const KURL & ) ) );
+  connect( lister, TQ_SIGNAL( clear() ),
+           debug,  TQ_SLOT( clear() ) );
+  connect( lister, TQ_SIGNAL( newItems( const KFileItemList & ) ),
+           debug,  TQ_SLOT( newItems( const KFileItemList & ) ) );
+  connect( lister, TQ_SIGNAL( itemsFilteredByMime( const KFileItemList & ) ),
+           debug,  TQ_SLOT( itemsFilteredByMime( const KFileItemList & ) ) );
+  connect( lister, TQ_SIGNAL( deleteItem( KFileItem * ) ),
+           debug,  TQ_SLOT( deleteItem( KFileItem * ) ) );
+  connect( lister, TQ_SIGNAL( refreshItems( const KFileItemList & ) ),
+           debug,  TQ_SLOT( refreshItems( const KFileItemList & ) ) );
+  connect( lister, TQ_SIGNAL( infoMessage( const TQString& ) ),
+           debug,  TQ_SLOT( infoMessage( const TQString& ) ) );
+  connect( lister, TQ_SIGNAL( percent( int ) ),
+           debug,  TQ_SLOT( percent( int ) ) );
+  connect( lister, TQ_SIGNAL( totalSize( TDEIO::filesize_t ) ),
+           debug,  TQ_SLOT( totalSize( TDEIO::filesize_t ) ) );
+  connect( lister, TQ_SIGNAL( processedSize( TDEIO::filesize_t ) ),
+           debug,  TQ_SLOT( processedSize( TDEIO::filesize_t ) ) );
+  connect( lister, TQ_SIGNAL( speed( int ) ),
+           debug,  TQ_SLOT( speed( int ) ) );
 
-  connect( lister, TQT_SIGNAL( completed() ),
-           this,  TQT_SLOT( completed() ) );
+  connect( lister, TQ_SIGNAL( completed() ),
+           this,  TQ_SLOT( completed() ) );
 }
 
 KDirListerTest::~KDirListerTest()

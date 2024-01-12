@@ -41,7 +41,7 @@ KDEDModule::KDEDModule(const TQCString &name) : TQObject(), DCOPObject(name)
    d = new KDEDModulePrivate;
    d->objMap = 0;
    d->timeout = 0;
-   connect(&(d->timer), TQT_SIGNAL(timeout()), this, TQT_SLOT(idle()));
+   connect(&(d->timer), TQ_SIGNAL(timeout()), this, TQ_SLOT(idle()));
 }
   
 KDEDModule::~KDEDModule()

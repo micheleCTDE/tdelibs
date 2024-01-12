@@ -139,9 +139,9 @@ Scheduler::Scheduler()
     extraJobData = new ExtraJobData;
     sessionData = new SessionData;
     slaveConfig = SlaveConfig::self();
-    connect(&slaveTimer, TQT_SIGNAL(timeout()), TQT_SLOT(startStep()));
-    connect(&coSlaveTimer, TQT_SIGNAL(timeout()), TQT_SLOT(slotScheduleCoSlave()));
-    connect(&cleanupTimer, TQT_SIGNAL(timeout()), TQT_SLOT(slotCleanIdleSlaves()));
+    connect(&slaveTimer, TQ_SIGNAL(timeout()), TQ_SLOT(startStep()));
+    connect(&coSlaveTimer, TQ_SIGNAL(timeout()), TQ_SLOT(slotScheduleCoSlave()));
+    connect(&cleanupTimer, TQ_SIGNAL(timeout()), TQ_SLOT(slotCleanIdleSlaves()));
     busy = false;
 }
 
@@ -541,15 +541,15 @@ Slave *Scheduler::createSlave(ProtocolInfo *protInfo, SimpleJob *job, const KURL
    {
       slaveList->append(slave);
       idleSlaves->append(slave);
-      connect(slave, TQT_SIGNAL(slaveDied(TDEIO::Slave *)),
-                TQT_SLOT(slotSlaveDied(TDEIO::Slave *)));
-      connect(slave, TQT_SIGNAL(slaveStatus(pid_t,const TQCString &,const TQString &, bool)),
-                TQT_SLOT(slotSlaveStatus(pid_t,const TQCString &, const TQString &, bool)));
+      connect(slave, TQ_SIGNAL(slaveDied(TDEIO::Slave *)),
+                TQ_SLOT(slotSlaveDied(TDEIO::Slave *)));
+      connect(slave, TQ_SIGNAL(slaveStatus(pid_t,const TQCString &,const TQString &, bool)),
+                TQ_SLOT(slotSlaveStatus(pid_t,const TQCString &, const TQString &, bool)));
 
-      connect(slave,TQT_SIGNAL(authorizationKey(const TQCString&, const TQCString&, bool)),
-              sessionData,TQT_SLOT(slotAuthData(const TQCString&, const TQCString&, bool)));
-      connect(slave,TQT_SIGNAL(delAuthorization(const TQCString&)), sessionData,
-              TQT_SLOT(slotDelAuthData(const TQCString&)));
+      connect(slave,TQ_SIGNAL(authorizationKey(const TQCString&, const TQCString&, bool)),
+              sessionData,TQ_SLOT(slotAuthData(const TQCString&, const TQCString&, bool)));
+      connect(slave,TQ_SIGNAL(delAuthorization(const TQCString&)), sessionData,
+              TQ_SLOT(slotDelAuthData(const TQCString&)));
    }
    else
    {
@@ -713,10 +713,10 @@ Scheduler::_getConnectedSlave(const KURL &url, const TDEIO::MetaData &config )
     setupSlave(slave, url, protocol, proxy, true, &config);
 
     slave->send( CMD_CONNECT );
-    connect(slave, TQT_SIGNAL(connected()),
-                TQT_SLOT(slotSlaveConnected()));
-    connect(slave, TQT_SIGNAL(error(int, const TQString &)),
-                TQT_SLOT(slotSlaveError(int, const TQString &)));
+    connect(slave, TQ_SIGNAL(connected()),
+                TQ_SLOT(slotSlaveConnected()));
+    connect(slave, TQ_SIGNAL(error(int, const TQString &)),
+                TQ_SLOT(slotSlaveError(int, const TQString &)));
 
     coSlaves.insert(slave, new TQPtrList<SimpleJob>());
 //    kdDebug(7006) << "_getConnectedSlave( " << slave << ")" << endl;
@@ -772,8 +772,8 @@ Scheduler::slotSlaveConnected()
     Slave *slave = (Slave *)sender();
 //    kdDebug(7006) << "slotSlaveConnected( " << slave << ")" << endl;
     slave->setConnected(true);
-    disconnect(slave, TQT_SIGNAL(connected()),
-               this, TQT_SLOT(slotSlaveConnected()));
+    disconnect(slave, TQ_SIGNAL(connected()),
+               this, TQ_SLOT(slotSlaveConnected()));
     emit slaveConnected(slave);
     assert(!coIdleSlaves->contains(slave));
     coIdleSlaves->append(slave);
@@ -838,10 +838,10 @@ Scheduler::_disconnectSlave(TDEIO::Slave *slave)
     delete list;
     coIdleSlaves->removeRef(slave);
     assert(!coIdleSlaves->contains(slave));
-    disconnect(slave, TQT_SIGNAL(connected()),
-               this, TQT_SLOT(slotSlaveConnected()));
-    disconnect(slave, TQT_SIGNAL(error(int, const TQString &)),
-               this, TQT_SLOT(slotSlaveError(int, const TQString &)));
+    disconnect(slave, TQ_SIGNAL(connected()),
+               this, TQ_SLOT(slotSlaveConnected()));
+    disconnect(slave, TQ_SIGNAL(error(int, const TQString &)),
+               this, TQ_SLOT(slotSlaveError(int, const TQString &)));
     if (slave->isAlive())
     {
        idleSlaves->append(slave);
@@ -873,8 +873,8 @@ Scheduler::_registerWindow(TQWidget *wid)
       // access TQWidget::winId() (already destructed)
       WId windowId = wid->winId();
       m_windowList.insert(obj, windowId);
-      connect(wid, TQT_SIGNAL(destroyed(TQObject *)),
-              this, TQT_SLOT(slotUnregisterWindow(TQObject*)));
+      connect(wid, TQ_SIGNAL(destroyed(TQObject *)),
+              this, TQ_SLOT(slotUnregisterWindow(TQObject*)));
       TQByteArray params;
       TQDataStream stream(params, IO_WriteOnly);
       stream << windowId;
@@ -894,8 +894,8 @@ Scheduler::slotUnregisterWindow(TQObject *obj)
    if (it == m_windowList.end())
       return;
    WId windowId = it.data();
-   disconnect( it.key(), TQT_SIGNAL(destroyed(TQObject *)),
-              this, TQT_SLOT(slotUnregisterWindow(TQObject*)));
+   disconnect( it.key(), TQ_SIGNAL(destroyed(TQObject *)),
+              this, TQ_SLOT(slotUnregisterWindow(TQObject*)));
    m_windowList.remove( it );
    if (kapp)
    {

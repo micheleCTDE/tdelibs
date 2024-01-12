@@ -121,8 +121,8 @@ KLibrary::~KLibrary()
 	    for ( ; it.current() ; ++it )
 		{
 		    kdDebug(150) << "Factory still has object " << it.current() << " " << it.current()->name () << " Library = " << m_libname << endl;
-		    disconnect( it.current(), TQT_SIGNAL( destroyed() ),
-				this, TQT_SLOT( slotObjectDestroyed() ) );
+		    disconnect( it.current(), TQ_SIGNAL( destroyed() ),
+				this, TQ_SLOT( slotObjectDestroyed() ) );
 		}
 	    m_objs.setAutoDelete(true);
 	    m_objs.clear();
@@ -172,8 +172,8 @@ KLibFactory* KLibrary::factory()
         return 0;
     }
 
-    connect( m_factory, TQT_SIGNAL( objectCreated( TQObject * ) ),
-             this, TQT_SLOT( slotObjectCreated( TQObject * ) ) );
+    connect( m_factory, TQ_SIGNAL( objectCreated( TQObject * ) ),
+             this, TQ_SLOT( slotObjectCreated( TQObject * ) ) );
 
     return m_factory;
 }
@@ -214,8 +214,8 @@ void KLibrary::slotObjectCreated( TQObject *obj )
   if ( m_objs.containsRef( obj ) )
       return; // we know this object already
 
-  connect( obj, TQT_SIGNAL( destroyed() ),
-           this, TQT_SLOT( slotObjectDestroyed() ) );
+  connect( obj, TQ_SIGNAL( destroyed() ),
+           this, TQ_SLOT( slotObjectDestroyed() ) );
 
   m_objs.append( obj );
 }
@@ -232,8 +232,8 @@ void KLibrary::slotObjectDestroyed()
     if ( !m_timer )
     {
       m_timer = new TQTimer( this, "klibrary_shutdown_timer" );
-      connect( m_timer, TQT_SIGNAL( timeout() ),
-               this, TQT_SLOT( slotTimeout() ) );
+      connect( m_timer, TQ_SIGNAL( timeout() ),
+               this, TQ_SLOT( slotTimeout() ) );
     }
 
     // as long as it's not stable make the timeout short, for debugging
@@ -447,8 +447,8 @@ KLibrary* KLibLoader::library( const char *name )
     }
     m_libs.insert( name, wrap );
 
-    connect( wrap->lib, TQT_SIGNAL( destroyed() ),
-             this, TQT_SLOT( slotLibraryDestroyed() ) );
+    connect( wrap->lib, TQ_SIGNAL( destroyed() ),
+             this, TQ_SLOT( slotLibraryDestroyed() ) );
 
     return wrap->lib;
 }
@@ -470,8 +470,8 @@ void KLibLoader::unloadLibrary( const char *libname )
 
   m_libs.remove( libname );
 
-  disconnect( wrap->lib, TQT_SIGNAL( destroyed() ),
-              this, TQT_SLOT( slotLibraryDestroyed() ) );
+  disconnect( wrap->lib, TQ_SIGNAL( destroyed() ),
+              this, TQ_SLOT( slotLibraryDestroyed() ) );
   close_pending( wrap );
 }
 
@@ -511,8 +511,8 @@ void KLibLoader::close_pending(KLibWrapPrivate *wrap)
   for (; it.current(); ++it) {
     wrap = it.current();
     if (wrap->lib) {
-      disconnect( wrap->lib, TQT_SIGNAL( destroyed() ),
-                  this, TQT_SLOT( slotLibraryDestroyed() ) );
+      disconnect( wrap->lib, TQ_SIGNAL( destroyed() ),
+                  this, TQ_SLOT( slotLibraryDestroyed() ) );
       KLibrary* to_delete = wrap->lib;
       wrap->lib = 0L; // unset first, because KLibrary dtor can cause
       delete to_delete; // recursive call to close_pending()

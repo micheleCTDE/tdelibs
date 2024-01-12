@@ -66,14 +66,14 @@ TDECompletionBox::TDECompletionBox( TQWidget *parent, const char *name )
     setVScrollBarMode( Auto );
     setHScrollBarMode( AlwaysOff );
 
-    connect( this, TQT_SIGNAL( doubleClicked( TQListBoxItem * )),
-             TQT_SLOT( slotActivated( TQListBoxItem * )) );
+    connect( this, TQ_SIGNAL( doubleClicked( TQListBoxItem * )),
+             TQ_SLOT( slotActivated( TQListBoxItem * )) );
 
     // grmbl, just TQListBox workarounds :[ Thanks Volker.
-    connect( this, TQT_SIGNAL( currentChanged( TQListBoxItem * )),
-             TQT_SLOT( slotCurrentChanged() ));
-    connect( this, TQT_SIGNAL( clicked( TQListBoxItem * )),
-             TQT_SLOT( slotItemClicked( TQListBoxItem * )) );
+    connect( this, TQ_SIGNAL( currentChanged( TQListBoxItem * )),
+             TQ_SLOT( slotCurrentChanged() ));
+    connect( this, TQ_SIGNAL( clicked( TQListBoxItem * )),
+             TQ_SLOT( slotItemClicked( TQListBoxItem * )) );
 }
 
 TDECompletionBox::~TDECompletionBox()

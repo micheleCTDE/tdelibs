@@ -72,15 +72,15 @@ AddresseeDialog::AddresseeDialog( TQWidget *parent, bool multiple ) :
   mAddresseeList->setAllColumnsShowFocus( true );
   mAddresseeList->setFullWidth( true );
   listLayout->addWidget( mAddresseeList );
-  connect( mAddresseeList, TQT_SIGNAL( doubleClicked( TQListViewItem * ) ),
-           TQT_SLOT( slotOk() ) );
-  connect( mAddresseeList, TQT_SIGNAL( selectionChanged( TQListViewItem * ) ),
-           TQT_SLOT( updateEdit( TQListViewItem * ) ) );
+  connect( mAddresseeList, TQ_SIGNAL( doubleClicked( TQListViewItem * ) ),
+           TQ_SLOT( slotOk() ) );
+  connect( mAddresseeList, TQ_SIGNAL( selectionChanged( TQListViewItem * ) ),
+           TQ_SLOT( updateEdit( TQListViewItem * ) ) );
 
   mAddresseeEdit = new KLineEdit( topWidget );
   mAddresseeEdit->setCompletionMode( TDEGlobalSettings::CompletionAuto );
-  connect( mAddresseeEdit->completionObject(), TQT_SIGNAL( match( const TQString & ) ),
-           TQT_SLOT( selectItem( const TQString & ) ) );
+  connect( mAddresseeEdit->completionObject(), TQ_SIGNAL( match( const TQString & ) ),
+           TQ_SLOT( selectItem( const TQString & ) ) );
   mAddresseeEdit->setFocus();
   mAddresseeEdit->completionObject()->setIgnoreCase( true );
   listLayout->addWidget( mAddresseeEdit );
@@ -101,23 +101,23 @@ AddresseeDialog::AddresseeDialog( TQWidget *parent, bool multiple ) :
     mSelectedList->addColumn( i18n("Email") );
     mSelectedList->setAllColumnsShowFocus( true );
     mSelectedList->setFullWidth( true );
-    connect( mSelectedList, TQT_SIGNAL( doubleClicked( TQListViewItem * ) ),
-             TQT_SLOT( removeSelected() ) );
+    connect( mSelectedList, TQ_SIGNAL( doubleClicked( TQListViewItem * ) ),
+             TQ_SLOT( removeSelected() ) );
 
     TQPushButton *unselectButton = new TQPushButton( i18n("Unselect"), selectedGroup );
-    connect ( unselectButton, TQT_SIGNAL( clicked() ), TQT_SLOT( removeSelected() ) );
+    connect ( unselectButton, TQ_SIGNAL( clicked() ), TQ_SLOT( removeSelected() ) );
 
-    connect( mAddresseeList, TQT_SIGNAL( clicked( TQListViewItem * ) ),
-             TQT_SLOT( addSelected( TQListViewItem * ) ) );
+    connect( mAddresseeList, TQ_SIGNAL( clicked( TQListViewItem * ) ),
+             TQ_SLOT( addSelected( TQListViewItem * ) ) );
 
     setInitialSize( TQSize( 650, 350 ) );
   }
 
   mAddressBook = StdAddressBook::self( true );
-  connect( mAddressBook, TQT_SIGNAL( addressBookChanged( AddressBook* ) ),
-           TQT_SLOT( addressBookChanged() ) );
-  connect( mAddressBook, TQT_SIGNAL( loadingFinished( Resource* ) ),
-           TQT_SLOT( addressBookChanged() ) );
+  connect( mAddressBook, TQ_SIGNAL( addressBookChanged( AddressBook* ) ),
+           TQ_SLOT( addressBookChanged() ) );
+  connect( mAddressBook, TQ_SIGNAL( loadingFinished( Resource* ) ),
+           TQ_SLOT( addressBookChanged() ) );
 
   loadAddressBook();
 }

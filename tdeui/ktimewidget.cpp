@@ -41,8 +41,8 @@ void KTimeWidget::init()
 
   d->timeWidget = new TQTimeEdit(this);
 
-  connect(d->timeWidget, TQT_SIGNAL(valueChanged(const TQTime &)),
-          TQT_SIGNAL(valueChanged(const TQTime &)));
+  connect(d->timeWidget, TQ_SIGNAL(valueChanged(const TQTime &)),
+          TQ_SIGNAL(valueChanged(const TQTime &)));
 }
 
 void KTimeWidget::setTime(const TQTime & time)

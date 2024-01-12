@@ -60,44 +60,44 @@ KSpellDlg::KSpellDlg( TQWidget * parent, const char * name, bool _progressbar, b
   d->ui = new KSpellUI( this );
   setMainWidget( d->ui );
 
-  connect( d->ui->m_replaceBtn, TQT_SIGNAL(clicked()),
-           this, TQT_SLOT(replace()));
-  connect( this, TQT_SIGNAL(ready(bool)),
-           d->ui->m_replaceBtn, TQT_SLOT(setEnabled(bool)) );
+  connect( d->ui->m_replaceBtn, TQ_SIGNAL(clicked()),
+           this, TQ_SLOT(replace()));
+  connect( this, TQ_SIGNAL(ready(bool)),
+           d->ui->m_replaceBtn, TQ_SLOT(setEnabled(bool)) );
 
-  connect( d->ui->m_replaceAllBtn, TQT_SIGNAL(clicked()), this, TQT_SLOT(replaceAll()));
-  connect(this, TQT_SIGNAL(ready(bool)), d->ui->m_replaceAllBtn, TQT_SLOT(setEnabled(bool)));
+  connect( d->ui->m_replaceAllBtn, TQ_SIGNAL(clicked()), this, TQ_SLOT(replaceAll()));
+  connect(this, TQ_SIGNAL(ready(bool)), d->ui->m_replaceAllBtn, TQ_SLOT(setEnabled(bool)));
 
-  connect( d->ui->m_skipBtn, TQT_SIGNAL(clicked()), this, TQT_SLOT(ignore()));
-  connect( this, TQT_SIGNAL(ready(bool)), d->ui->m_skipBtn, TQT_SLOT(setEnabled(bool)));
+  connect( d->ui->m_skipBtn, TQ_SIGNAL(clicked()), this, TQ_SLOT(ignore()));
+  connect( this, TQ_SIGNAL(ready(bool)), d->ui->m_skipBtn, TQ_SLOT(setEnabled(bool)));
 
-  connect( d->ui->m_skipAllBtn, TQT_SIGNAL(clicked()), this, TQT_SLOT(ignoreAll()));
-  connect( this, TQT_SIGNAL(ready(bool)), d->ui->m_skipAllBtn, TQT_SLOT(setEnabled(bool)));
+  connect( d->ui->m_skipAllBtn, TQ_SIGNAL(clicked()), this, TQ_SLOT(ignoreAll()));
+  connect( this, TQ_SIGNAL(ready(bool)), d->ui->m_skipAllBtn, TQ_SLOT(setEnabled(bool)));
 
-  connect( d->ui->m_addBtn, TQT_SIGNAL(clicked()), this, TQT_SLOT(add()));
-  connect( this, TQT_SIGNAL(ready(bool)), d->ui->m_addBtn, TQT_SLOT(setEnabled(bool)));
+  connect( d->ui->m_addBtn, TQ_SIGNAL(clicked()), this, TQ_SLOT(add()));
+  connect( this, TQ_SIGNAL(ready(bool)), d->ui->m_addBtn, TQ_SLOT(setEnabled(bool)));
 
-  connect( d->ui->m_suggestBtn, TQT_SIGNAL(clicked()), this, TQT_SLOT(suggest()));
-  connect( this, TQT_SIGNAL(ready(bool)), d->ui->m_suggestBtn, TQT_SLOT(setEnabled(bool)) );
+  connect( d->ui->m_suggestBtn, TQ_SIGNAL(clicked()), this, TQ_SLOT(suggest()));
+  connect( this, TQ_SIGNAL(ready(bool)), d->ui->m_suggestBtn, TQ_SLOT(setEnabled(bool)) );
   d->ui->m_suggestBtn->hide();
 
-  connect(this, TQT_SIGNAL(user1Clicked()), this, TQT_SLOT(stop()));
+  connect(this, TQ_SIGNAL(user1Clicked()), this, TQ_SLOT(stop()));
 
-  connect( d->ui->m_replacement, TQT_SIGNAL(textChanged(const TQString &)),
-           TQT_SLOT(textChanged(const TQString &)) );
+  connect( d->ui->m_replacement, TQ_SIGNAL(textChanged(const TQString &)),
+           TQ_SLOT(textChanged(const TQString &)) );
 
-  connect( d->ui->m_replacement, TQT_SIGNAL(returnPressed()),   TQT_SLOT(replace()) );
-  connect( d->ui->m_suggestions, TQT_SIGNAL(selectionChanged(TQListViewItem*)),
-           TQT_SLOT(slotSelectionChanged(TQListViewItem*)) );
+  connect( d->ui->m_replacement, TQ_SIGNAL(returnPressed()),   TQ_SLOT(replace()) );
+  connect( d->ui->m_suggestions, TQ_SIGNAL(selectionChanged(TQListViewItem*)),
+           TQ_SLOT(slotSelectionChanged(TQListViewItem*)) );
 
-  connect( d->ui->m_suggestions, TQT_SIGNAL( doubleClicked ( TQListViewItem *, const TQPoint &, int ) ),
-           TQT_SLOT( replace() ) );
+  connect( d->ui->m_suggestions, TQ_SIGNAL( doubleClicked ( TQListViewItem *, const TQPoint &, int ) ),
+           TQ_SLOT( replace() ) );
   d->spellConfig = new KSpellConfig( 0, 0 ,0, false );
   d->spellConfig->fillDicts( d->ui->m_language );
-  connect( d->ui->m_language, TQT_SIGNAL(activated(int)),
-	   d->spellConfig, TQT_SLOT(sSetDictionary(int)) );
-  connect( d->spellConfig, TQT_SIGNAL(configChanged()),
-           TQT_SLOT(slotConfigChanged()) );
+  connect( d->ui->m_language, TQ_SIGNAL(activated(int)),
+	   d->spellConfig, TQ_SLOT(sSetDictionary(int)) );
+  connect( d->spellConfig, TQ_SIGNAL(configChanged()),
+           TQ_SLOT(slotConfigChanged()) );
 
   setHelp( "spelldlg", "tdespell" );
   setMinimumSize( sizeHint() );

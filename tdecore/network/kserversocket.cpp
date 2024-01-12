@@ -61,15 +61,15 @@ public:
 TDEServerSocket::TDEServerSocket(TQObject* parent, const char *name)
   : TQObject(parent, name), d(new TDEServerSocketPrivate)
 {
-  TQObject::connect(&d->resolver, TQT_SIGNAL(finished(KResolverResults)), 
-		   this, TQT_SLOT(lookupFinishedSlot()));
+  TQObject::connect(&d->resolver, TQ_SIGNAL(finished(KResolverResults)), 
+		   this, TQ_SLOT(lookupFinishedSlot()));
 }
 
 TDEServerSocket::TDEServerSocket(const TQString& service, TQObject* parent, const char *name)
   : TQObject(parent, name), d(new TDEServerSocketPrivate)
 {
-  TQObject::connect(&d->resolver, TQT_SIGNAL(finished(KResolverResults)), 
-		   this, TQT_SLOT(lookupFinishedSlot()));
+  TQObject::connect(&d->resolver, TQ_SIGNAL(finished(KResolverResults)), 
+		   this, TQ_SLOT(lookupFinishedSlot()));
   d->resolver.setServiceName(service);
 }
 
@@ -77,8 +77,8 @@ TDEServerSocket::TDEServerSocket(const TQString& node, const TQString& service,
 			     TQObject* parent, const char* name)
   : TQObject(parent, name), d(new TDEServerSocketPrivate)
 {
-  TQObject::connect(&d->resolver, TQT_SIGNAL(finished(KResolverResults)), 
-		   this, TQT_SLOT(lookupFinishedSlot()));
+  TQObject::connect(&d->resolver, TQ_SIGNAL(finished(KResolverResults)), 
+		   this, TQ_SLOT(lookupFinishedSlot()));
   setAddress(node, service);
 }
 
@@ -403,8 +403,8 @@ bool TDEServerSocket::doListen()
     }
   
   // set up ready accept signal
-  TQObject::connect(socketDevice()->readNotifier(), TQT_SIGNAL(activated(int)),
-		   this, TQT_SIGNAL(readyAccept()));
+  TQObject::connect(socketDevice()->readNotifier(), TQ_SIGNAL(activated(int)),
+		   this, TQ_SIGNAL(readyAccept()));
   d->state = TDEServerSocketPrivate::Listening;
   return true;
 }

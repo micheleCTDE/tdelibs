@@ -21,9 +21,9 @@ Shell::Shell()
   setXMLFile( "ghostviewtest_shell.rc" );
 
   TDEAction * paOpen = new TDEAction( "&Open file" , "document-open", 0, this,
-    TQT_SLOT( slotFileOpen() ), actionCollection(), "file_open" );
+    TQ_SLOT( slotFileOpen() ), actionCollection(), "file_open" );
 
-  TDEAction * paQuit = new TDEAction( "&Quit" , "system-log-out", 0, this, TQT_SLOT( close() ), actionCollection(), "file_quit" );
+  TDEAction * paQuit = new TDEAction( "&Quit" , "system-log-out", 0, this, TQ_SLOT( close() ), actionCollection(), "file_quit" );
 
   // Try to find a postscript component first
   TDETrader::OfferList offers = TDETrader::self()->query("application/postscript", "('KParts/ReadOnlyPart' in ServiceTypes) or ('Browser/View' in ServiceTypes)");

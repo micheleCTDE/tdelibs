@@ -184,7 +184,7 @@ void KFileMetaPropsPlugin::createLayout()
             if (!val) kdDebug(7033) << "didn't get a validator for " << *git << "/" << (*iit).key() << endl;
             w = new KFileMetaInfoWidget(*iit, val, groupBox);
             d->m_editWidgets.append( w );
-            connect(w, TQT_SIGNAL(valueChanged(const TQVariant&)), this, TQT_SIGNAL(changed()));
+            connect(w, TQ_SIGNAL(valueChanged(const TQVariant&)), this, TQ_SIGNAL(changed()));
         }
 
         // and then the read only items
@@ -203,7 +203,7 @@ void KFileMetaPropsPlugin::createLayout()
 /*    d->m_add = new TQPushButton(i18n("&Add"), topframe);
     d->m_add->setSizePolicy(TQSizePolicy(TQSizePolicy::Fixed,
                                         TQSizePolicy::Fixed));
-    connect(d->m_add, TQT_SIGNAL(clicked()), this, TQT_SLOT(slotAdd()));
+    connect(d->m_add, TQ_SIGNAL(clicked()), this, TQ_SLOT(slotAdd()));
     tmp->addWidget(d->m_add);
 
     // if nothing can be added, deactivate it

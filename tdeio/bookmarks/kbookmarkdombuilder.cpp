@@ -36,14 +36,14 @@ KBookmarkDomBuilder::~KBookmarkDomBuilder() {
 }
 
 void KBookmarkDomBuilder::connectImporter(const TQObject *importer) {
-   connect(importer, TQT_SIGNAL( newBookmark(const TQString &, const TQCString &, const TQString &) ),
-                     TQT_SLOT( newBookmark(const TQString &, const TQCString &, const TQString &) ));
-   connect(importer, TQT_SIGNAL( newFolder(const TQString &, bool, const TQString &) ),
-                     TQT_SLOT( newFolder(const TQString &, bool, const TQString &) ));
-   connect(importer, TQT_SIGNAL( newSeparator() ),
-                     TQT_SLOT( newSeparator() ) );
-   connect(importer, TQT_SIGNAL( endFolder() ),
-                     TQT_SLOT( endFolder() ) );
+   connect(importer, TQ_SIGNAL( newBookmark(const TQString &, const TQCString &, const TQString &) ),
+                     TQ_SLOT( newBookmark(const TQString &, const TQCString &, const TQString &) ));
+   connect(importer, TQ_SIGNAL( newFolder(const TQString &, bool, const TQString &) ),
+                     TQ_SLOT( newFolder(const TQString &, bool, const TQString &) ));
+   connect(importer, TQ_SIGNAL( newSeparator() ),
+                     TQ_SLOT( newSeparator() ) );
+   connect(importer, TQ_SIGNAL( endFolder() ),
+                     TQ_SLOT( endFolder() ) );
 }
 
 void KBookmarkDomBuilder::newBookmark(

@@ -70,14 +70,14 @@ class KStreamSocketPrivate;
  *    : socket(hostname, port)
  *  {
  *    // connect signals to our slots
- *    TQObject::connect(&socket, TQT_SIGNAL(connected(const KResolverEntry&)),
- *                     this, TQT_SLOT(slotSocketConnected()));
- *    TQObject::connect(&socket, TQT_SIGNAL(gotError(int)),
- *                     this, TQT_SLOT(slotSocketError(int)));
- *    TQObject::connect(&socket, TQT_SIGNAL(readyRead()),
- *                     this, TQT_SLOT(slotSocketReadyToRead()));
- *    TQObject::connect(&socket, TQT_SIGNAL(readyWrite()),
- *                     this, TQT_SLOT(slotSocketReadyToWrite()));
+ *    TQObject::connect(&socket, TQ_SIGNAL(connected(const KResolverEntry&)),
+ *                     this, TQ_SLOT(slotSocketConnected()));
+ *    TQObject::connect(&socket, TQ_SIGNAL(gotError(int)),
+ *                     this, TQ_SLOT(slotSocketError(int)));
+ *    TQObject::connect(&socket, TQ_SIGNAL(readyRead()),
+ *                     this, TQ_SLOT(slotSocketReadyToRead()));
+ *    TQObject::connect(&socket, TQ_SIGNAL(readyWrite()),
+ *                     this, TQ_SLOT(slotSocketReadyToWrite()));
  *
  *    // set non-blocking mode in order to work asynchronously
  *    socket.setBlocking(false);

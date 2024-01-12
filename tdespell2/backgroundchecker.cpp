@@ -46,10 +46,10 @@ BackgroundChecker::BackgroundChecker( const Broker::Ptr& broker, TQObject* paren
     //d->thread.setBroker( broker );
     d->engine = new BackgroundEngine( this );
     d->engine->setBroker( broker );
-    connect( d->engine, TQT_SIGNAL(misspelling( const TQString&, int )),
-             TQT_SIGNAL(misspelling( const TQString&, int )) );
-    connect( d->engine, TQT_SIGNAL(done()),
-             TQT_SLOT(slotEngineDone()) );
+    connect( d->engine, TQ_SIGNAL(misspelling( const TQString&, int )),
+             TQ_SIGNAL(misspelling( const TQString&, int )) );
+    connect( d->engine, TQ_SIGNAL(done()),
+             TQ_SLOT(slotEngineDone()) );
 }
 
 BackgroundChecker::~BackgroundChecker()

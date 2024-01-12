@@ -88,7 +88,7 @@ CupsdServerPage::CupsdServerPage(TQWidget *parent, const char *name)
 	TQLabel *l6 = new TQLabel(i18n("Printcap file:"), this);
 	TQLabel *l7 = new TQLabel(i18n("Printcap format:"), this);
 
-	connect(classification_, TQT_SIGNAL(activated(int)), TQT_SLOT(classChanged(int)));
+	connect(classification_, TQ_SIGNAL(activated(int)), TQ_SLOT(classChanged(int)));
 	classification_->setCurrentItem(0);
 	charset_->setCurrentItem(0);
 	printcapformat_->setCurrentItem(0);

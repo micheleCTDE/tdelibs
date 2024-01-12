@@ -18,7 +18,7 @@ KMdiDocumentViewTabWidget::KMdiDocumentViewTabWidget( TQWidget* parent, const ch
 	m_visibility = KMdi::ShowWhenMoreThanOneTab;
 	tabBar() ->hide();
 	setHoverCloseButton( true );
-	connect( this, TQT_SIGNAL( closeRequest( TQWidget* ) ), this, TQT_SLOT( closeTab( TQWidget* ) ) );
+	connect( this, TQ_SIGNAL( closeRequest( TQWidget* ) ), this, TQ_SLOT( closeTab( TQWidget* ) ) );
 }
 
 KMdiDocumentViewTabWidget::~KMdiDocumentViewTabWidget()
@@ -32,28 +32,28 @@ void KMdiDocumentViewTabWidget::addTab ( TQWidget * child, const TQString & labe
 {
 	KTabWidget::addTab( child, label );
 	showPage( child );
-	TQTimer::singleShot(0, this, TQT_SLOT(maybeShow()));
+	TQTimer::singleShot(0, this, TQ_SLOT(maybeShow()));
 }
 
 void KMdiDocumentViewTabWidget::addTab ( TQWidget * child, const TQIconSet & iconset, const TQString & label )
 {
 	KTabWidget::addTab( child, iconset, label );
 	showPage( child );
-	TQTimer::singleShot(0, this, TQT_SLOT(maybeShow()));
+	TQTimer::singleShot(0, this, TQ_SLOT(maybeShow()));
 }
 
 void KMdiDocumentViewTabWidget::addTab ( TQWidget * child, TQTab * tab )
 {
 	KTabWidget::addTab( child, tab );
 	showPage( child );
-	TQTimer::singleShot(0, this, TQT_SLOT(maybeShow()));
+	TQTimer::singleShot(0, this, TQ_SLOT(maybeShow()));
 }
 
 void KMdiDocumentViewTabWidget::insertTab ( TQWidget * child, const TQString & label, int index )
 {
 	KTabWidget::insertTab( child, label, index );
 	showPage( child );
-	TQTimer::singleShot(0, this, TQT_SLOT(maybeShow()));
+	TQTimer::singleShot(0, this, TQ_SLOT(maybeShow()));
 	tabBar() ->repaint();
 }
 
@@ -61,7 +61,7 @@ void KMdiDocumentViewTabWidget::insertTab ( TQWidget * child, const TQIconSet & 
 {
 	KTabWidget::insertTab( child, iconset, label, index );
 	showPage( child );
-	TQTimer::singleShot(0, this, TQT_SLOT(maybeShow()));
+	TQTimer::singleShot(0, this, TQ_SLOT(maybeShow()));
 	tabBar() ->repaint();
 }
 
@@ -69,14 +69,14 @@ void KMdiDocumentViewTabWidget::insertTab ( TQWidget * child, TQTab * tab, int i
 {
 	KTabWidget::insertTab( child, tab, index );
 	showPage( child );
-	TQTimer::singleShot(0, this, TQT_SLOT(maybeShow()));
+	TQTimer::singleShot(0, this, TQ_SLOT(maybeShow()));
 	tabBar() ->repaint();
 }
 
 void KMdiDocumentViewTabWidget::removePage ( TQWidget * w )
 {
 	KTabWidget::removePage( w );
-	TQTimer::singleShot(0, this, TQT_SLOT(maybeShow()));
+	TQTimer::singleShot(0, this, TQ_SLOT(maybeShow()));
 }
 
 void KMdiDocumentViewTabWidget::updateIconInView( TQWidget *w, TQPixmap icon )

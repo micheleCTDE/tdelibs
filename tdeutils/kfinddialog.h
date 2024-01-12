@@ -62,7 +62,7 @@ class TQCheckBox;
  *   else
  *   {
  *     m_findDia = new KFindDialog(false,...);
- *     connect( m_findDia, TQT_SIGNAL(okClicked()), this, TQT_SLOT(findTextNext()) );
+ *     connect( m_findDia, TQ_SIGNAL(okClicked()), this, TQ_SLOT(findTextNext()) );
  *   }
  * \endcode
  * Don't forget to delete and reset m_findDia when closed.

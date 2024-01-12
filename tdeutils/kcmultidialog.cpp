@@ -89,11 +89,11 @@ KCMultiDialog::KCMultiDialog( int dialogFace, const KGuiItem &user2,
 
 inline void KCMultiDialog::init()
 {
-    connect( this, TQT_SIGNAL( finished()), TQT_SLOT( dialogClosed()));
+    connect( this, TQ_SIGNAL( finished()), TQ_SLOT( dialogClosed()));
     showButton( User1, false );
     showButton( User2, false );
     enableButton(Apply, false);
-    connect(this, TQT_SIGNAL(aboutToShowPage(TQWidget *)), this, TQT_SLOT(slotAboutToShow(TQWidget *)));
+    connect(this, TQ_SIGNAL(aboutToShowPage(TQWidget *)), this, TQ_SLOT(slotAboutToShow(TQWidget *)));
     setInitialSize(TQSize(640,480));
     moduleParentComponents.setAutoDelete( true );
 
@@ -310,7 +310,7 @@ void KCMultiDialog::addModule(const TDECModuleInfo& moduleinfo,
         moduleParentComponents.insert( module,
                 new TQStringList( parentComponents ) );
 
-        connect(module, TQT_SIGNAL(changed(bool)), this, TQT_SLOT(clientChanged(bool)));
+        connect(module, TQ_SIGNAL(changed(bool)), this, TQ_SLOT(clientChanged(bool)));
 
         if( m_modules.count() == 0 )
             aboutToShowPage( page );
@@ -378,15 +378,15 @@ void KCMultiDialog::slotAboutToShow(TQWidget *page)
     enableButton( KDialogBase::Default,
             d->currentModule->buttons() & TDECModule::Default );
 
-    disconnect( this, TQT_SIGNAL(user2Clicked()), 0, 0 );
+    disconnect( this, TQ_SIGNAL(user2Clicked()), 0, 0 );
 
     if (d->currentModule->moduleInfo().needsRootPrivileges())
     {
         if ( !d->currentModule->rootMode() )
             { /* Enable the Admin Mode button */
             enableButton( User2, true );
-            connect( this, TQT_SIGNAL(user2Clicked()), d->currentModule, TQT_SLOT( runAsRoot() ));
-            connect( this, TQT_SIGNAL(user2Clicked()), TQT_SLOT( disableRModeButton() ));
+            connect( this, TQ_SIGNAL(user2Clicked()), d->currentModule, TQ_SLOT( runAsRoot() ));
+            connect( this, TQ_SIGNAL(user2Clicked()), TQ_SLOT( disableRModeButton() ));
         }
         else
             enableButton( User2, false);
@@ -401,7 +401,7 @@ void KCMultiDialog::rootExit()
 void KCMultiDialog::disableRModeButton()
 {
     enableButton( User2, false );
-    connect ( d->currentModule, TQT_SIGNAL( childClosed() ), TQT_SLOT( rootExit() ));
+    connect ( d->currentModule, TQ_SIGNAL( childClosed() ), TQ_SLOT( rootExit() ));
 }
 
 void KCMultiDialog::dialogClosed()

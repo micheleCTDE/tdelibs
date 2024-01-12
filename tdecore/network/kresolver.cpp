@@ -604,7 +604,7 @@ bool KResolver::resolveAsync(TQObject* userObj, const char *userSlot,
 			     int flags, int families)
 {
   KResolver* qres = new KResolver(host, service, tqApp, "asynchronous KResolver");
-  TQObject::connect(qres, TQT_SIGNAL(finished(KResolverResults)), userObj, userSlot);
+  TQObject::connect(qres, TQ_SIGNAL(finished(KResolverResults)), userObj, userSlot);
   qres->setFlags(flags);
   qres->setFamily(families);
   qres->d->deleteWhenDone = true; // this is the only difference from the example code

@@ -53,11 +53,11 @@ KateSpell::~KateSpell()
 
 void KateSpell::createActions( TDEActionCollection* ac )
 {
-   KStdAction::spelling( this, TQT_SLOT(spellcheck()), ac );
-   TDEAction *a = new TDEAction( i18n("Spelling (from cursor)..."), "tools-check-spelling", 0, this, TQT_SLOT(spellcheckFromCursor()), ac, "tools_spelling_from_cursor" );
+   KStdAction::spelling( this, TQ_SLOT(spellcheck()), ac );
+   TDEAction *a = new TDEAction( i18n("Spelling (from cursor)..."), "tools-check-spelling", 0, this, TQ_SLOT(spellcheckFromCursor()), ac, "tools_spelling_from_cursor" );
    a->setWhatsThis(i18n("Check the document's spelling from the cursor and forward"));
 
-   m_spellcheckSelection = new TDEAction( i18n("Spellcheck Selection..."), "tools-check-spelling", 0, this, TQT_SLOT(spellcheckSelection()), ac, "tools_spelling_selection" );
+   m_spellcheckSelection = new TDEAction( i18n("Spellcheck Selection..."), "tools-check-spelling", 0, this, TQ_SLOT(spellcheckSelection()), ac, "tools_spelling_selection" );
    m_spellcheckSelection->setWhatsThis(i18n("Check spelling of the selected text"));
 }
 
@@ -123,17 +123,17 @@ void KateSpell::spellcheck( const KateTextCursor &from, const KateTextCursor &to
     kdDebug(13020)<<"KateSpell::spellCheck(): using encoding: "<<enc<<" and KSpell::Type "<<type<<" (for '"<<mt<<"')"<<endl;
 
   m_tdespell = new KSpell( m_view, i18n("Spellcheck"),
-                         this, TQT_SLOT(ready(KSpell *)), ksc, true, true, type );
+                         this, TQ_SLOT(ready(KSpell *)), ksc, true, true, type );
 
-  connect( m_tdespell, TQT_SIGNAL(death()),
-           this, TQT_SLOT(spellCleanDone()) );
+  connect( m_tdespell, TQ_SIGNAL(death()),
+           this, TQ_SLOT(spellCleanDone()) );
 
-  connect( m_tdespell, TQT_SIGNAL(misspelling(const TQString&, const TQStringList&, unsigned int)),
-           this, TQT_SLOT(misspelling(const TQString&, const TQStringList&, unsigned int)) );
-  connect( m_tdespell, TQT_SIGNAL(corrected(const TQString&, const TQString&, unsigned int)),
-           this, TQT_SLOT(corrected(const TQString&, const TQString&, unsigned int)) );
-  connect( m_tdespell, TQT_SIGNAL(done(const TQString&)),
-           this, TQT_SLOT(spellResult(const TQString&)) );
+  connect( m_tdespell, TQ_SIGNAL(misspelling(const TQString&, const TQStringList&, unsigned int)),
+           this, TQ_SLOT(misspelling(const TQString&, const TQStringList&, unsigned int)) );
+  connect( m_tdespell, TQ_SIGNAL(corrected(const TQString&, const TQString&, unsigned int)),
+           this, TQ_SLOT(corrected(const TQString&, const TQString&, unsigned int)) );
+  connect( m_tdespell, TQ_SIGNAL(done(const TQString&)),
+           this, TQ_SLOT(spellResult(const TQString&)) );
 }
 
 void KateSpell::ready(KSpell *)

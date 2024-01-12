@@ -251,7 +251,7 @@ TQPtrList<TDEAction> KDataToolAction::dataToolActionList( const TQValueList<KDat
         {
             //kdDebug() << "creating action " << *uit << " " << *cit << endl;
             KDataToolAction * action = new KDataToolAction( *uit, *entry, *cit );
-            connect( action, TQT_SIGNAL( toolActivated( const KDataToolInfo &, const TQString & ) ),
+            connect( action, TQ_SIGNAL( toolActivated( const KDataToolInfo &, const TQString & ) ),
                      receiver, slot );
             actionList.append( action );
         }

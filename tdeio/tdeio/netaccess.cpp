@@ -316,8 +316,8 @@ bool NetAccess::filecopyInternal(const KURL& src, const KURL& target, int permis
                    ? TDEIO::file_move( src, target, permissions, overwrite, resume )
                    : TDEIO::file_copy( src, target, permissions, overwrite, resume );
   job->setWindow (window);
-  connect( job, TQT_SIGNAL( result (TDEIO::Job *) ),
-           this, TQT_SLOT( slotResult (TDEIO::Job *) ) );
+  connect( job, TQ_SIGNAL( result (TDEIO::Job *) ),
+           this, TQ_SLOT( slotResult (TDEIO::Job *) ) );
 
   enter_loop();
   return bJobOK;
@@ -332,8 +332,8 @@ bool NetAccess::dircopyInternal(const KURL::List& src, const KURL& target,
                    ? TDEIO::move( src, target )
                    : TDEIO::copy( src, target );
   job->setWindow (window);
-  connect( job, TQT_SIGNAL( result (TDEIO::Job *) ),
-           this, TQT_SLOT( slotResult (TDEIO::Job *) ) );
+  connect( job, TQ_SIGNAL( result (TDEIO::Job *) ),
+           this, TQ_SLOT( slotResult (TDEIO::Job *) ) );
 
   enter_loop();
   return bJobOK;
@@ -347,8 +347,8 @@ bool NetAccess::statInternal( const KURL & url, int details, bool source,
   job->setWindow (window);
   job->setDetails( details );
   job->setSide( source );
-  connect( job, TQT_SIGNAL( result (TDEIO::Job *) ),
-           this, TQT_SLOT( slotResult (TDEIO::Job *) ) );
+  connect( job, TQ_SIGNAL( result (TDEIO::Job *) ),
+           this, TQ_SLOT( slotResult (TDEIO::Job *) ) );
   enter_loop();
   return bJobOK;
 }
@@ -358,8 +358,8 @@ KURL NetAccess::localURLInternal( const KURL & url, TQWidget* window )
   m_localURL = url;
   TDEIO::LocalURLJob* job = TDEIO::localURL(url);
   job->setWindow (window);
-  connect(job, TQT_SIGNAL( localURL(TDEIO::Job*, const KURL&, bool) ),
-           this, TQT_SLOT( slotLocalURL(TDEIO::Job*, const KURL&, bool) ));
+  connect(job, TQ_SIGNAL( localURL(TDEIO::Job*, const KURL&, bool) ),
+           this, TQ_SLOT( slotLocalURL(TDEIO::Job*, const KURL&, bool) ));
   enter_loop();
   return m_localURL;
 }
@@ -369,8 +369,8 @@ bool NetAccess::delInternal( const KURL & url, TQWidget* window )
   bJobOK = true; // success unless further error occurs
   TDEIO::Job * job = TDEIO::del( url );
   job->setWindow (window);
-  connect( job, TQT_SIGNAL( result (TDEIO::Job *) ),
-           this, TQT_SLOT( slotResult (TDEIO::Job *) ) );
+  connect( job, TQ_SIGNAL( result (TDEIO::Job *) ),
+           this, TQ_SLOT( slotResult (TDEIO::Job *) ) );
   enter_loop();
   return bJobOK;
 }
@@ -381,8 +381,8 @@ bool NetAccess::mkdirInternal( const KURL & url, int permissions,
   bJobOK = true; // success unless further error occurs
   TDEIO::Job * job = TDEIO::mkdir( url, permissions );
   job->setWindow (window);
-  connect( job, TQT_SIGNAL( result (TDEIO::Job *) ),
-           this, TQT_SLOT( slotResult (TDEIO::Job *) ) );
+  connect( job, TQ_SIGNAL( result (TDEIO::Job *) ),
+           this, TQ_SLOT( slotResult (TDEIO::Job *) ) );
   enter_loop();
   return bJobOK;
 }
@@ -393,10 +393,10 @@ TQString NetAccess::mimetypeInternal( const KURL & url, TQWidget* window )
   m_mimetype = TQString::fromLatin1("unknown");
   TDEIO::Job * job = TDEIO::mimetype( url );
   job->setWindow (window);
-  connect( job, TQT_SIGNAL( result (TDEIO::Job *) ),
-           this, TQT_SLOT( slotResult (TDEIO::Job *) ) );
-  connect( job, TQT_SIGNAL( mimetype (TDEIO::Job *, const TQString &) ),
-           this, TQT_SLOT( slotMimetype (TDEIO::Job *, const TQString &) ) );
+  connect( job, TQ_SIGNAL( result (TDEIO::Job *) ),
+           this, TQ_SLOT( slotResult (TDEIO::Job *) ) );
+  connect( job, TQ_SIGNAL( mimetype (TDEIO::Job *, const TQString &) ),
+           this, TQ_SLOT( slotMimetype (TDEIO::Job *, const TQString &) ) );
   enter_loop();
   return m_mimetype;
 }
@@ -437,8 +437,8 @@ TQString NetAccess::fish_executeInternal(const KURL & url, const TQString comman
 
     TDEIO::Job * job = TDEIO::special( tempPathUrl, packedArgs, true );
     job->setWindow( window );
-    connect( job, TQT_SIGNAL( result (TDEIO::Job *) ),
-             this, TQT_SLOT( slotResult (TDEIO::Job *) ) );
+    connect( job, TQ_SIGNAL( result (TDEIO::Job *) ),
+             this, TQ_SLOT( slotResult (TDEIO::Job *) ) );
     enter_loop();
 
     // since the TDEIO::special does not provide feedback we need to download the result
@@ -482,21 +482,21 @@ bool NetAccess::synchronousRunInternal( Job* job, TQWidget* window, TQByteArray*
       }
   }
 
-  connect( job, TQT_SIGNAL( result (TDEIO::Job *) ),
-           this, TQT_SLOT( slotResult (TDEIO::Job *) ) );
+  connect( job, TQ_SIGNAL( result (TDEIO::Job *) ),
+           this, TQ_SLOT( slotResult (TDEIO::Job *) ) );
 
   TQMetaObject *meta = job->metaObject();
 
   static const char dataSignal[] = "data(TDEIO::Job*,const " "TQByteArray" "&)";
   if ( meta->findSignal( dataSignal ) != -1 ) {
-      connect( job, TQT_SIGNAL(data(TDEIO::Job*,const TQByteArray&)),
-               this, TQT_SLOT(slotData(TDEIO::Job*,const TQByteArray&)) );
+      connect( job, TQ_SIGNAL(data(TDEIO::Job*,const TQByteArray&)),
+               this, TQ_SLOT(slotData(TDEIO::Job*,const TQByteArray&)) );
   }
 
   static const char redirSignal[] = "redirection(TDEIO::Job*,const KURL&)";
   if ( meta->findSignal( redirSignal ) != -1 ) {
-      connect( job, TQT_SIGNAL(redirection(TDEIO::Job*,const KURL&)),
-               this, TQT_SLOT(slotRedirection(TDEIO::Job*, const KURL&)) );
+      connect( job, TQ_SIGNAL(redirection(TDEIO::Job*,const KURL&)),
+               this, TQ_SLOT(slotRedirection(TDEIO::Job*, const KURL&)) );
   }
 
   enter_loop();

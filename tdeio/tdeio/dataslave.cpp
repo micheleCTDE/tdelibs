@@ -62,7 +62,7 @@ DataSlave::DataSlave() :
   //kdDebug() << this << k_funcinfo << endl;
   _suspended = false;
   timer = new TQTimer(this);
-  connect(timer, TQT_SIGNAL(timeout()), TQT_SLOT(dispatchNext()));
+  connect(timer, TQ_SIGNAL(timeout()), TQ_SLOT(dispatchNext()));
 }
 
 DataSlave::~DataSlave() {

@@ -107,38 +107,38 @@ KFileList::KFileList(TQWidget *parent, const char *name)
 	m_files->setSelectionMode(TQListView::Extended);
 	m_files->header()->setStretchEnabled(true, 2);
 	TQWhatsThis::add(m_files, whatsThisFileSelectionListview);
-	connect(m_files, TQT_SIGNAL(selectionChanged()), TQT_SLOT(slotSelectionChanged()));
+	connect(m_files, TQ_SIGNAL(selectionChanged()), TQ_SLOT(slotSelectionChanged()));
 
 	m_add = new TQToolButton(this);
 	m_add->setIconSet(SmallIconSet("document-open"));
-	connect(m_add, TQT_SIGNAL(clicked()), TQT_SLOT(slotAddFile()));
+	connect(m_add, TQ_SIGNAL(clicked()), TQ_SLOT(slotAddFile()));
 	TQToolTip::add(m_add, i18n("Add file"));
 	TQWhatsThis::add(m_add, whatsThisAddFileButton);
 
 	m_remove = new TQToolButton(this);
 	m_remove->setIconSet(SmallIconSet("remove"));
-	connect(m_remove, TQT_SIGNAL(clicked()), TQT_SLOT(slotRemoveFile()));
+	connect(m_remove, TQ_SIGNAL(clicked()), TQ_SLOT(slotRemoveFile()));
 	TQToolTip::add(m_remove, i18n("Remove file"));
 	TQWhatsThis::add(m_remove, whatsThisRemoveFileButton);
 	m_remove->setEnabled(false);
 
 	m_open = new TQToolButton(this);
 	m_open->setIconSet(SmallIconSet("filefind"));
-	connect(m_open, TQT_SIGNAL(clicked()), TQT_SLOT(slotOpenFile()));
+	connect(m_open, TQ_SIGNAL(clicked()), TQ_SLOT(slotOpenFile()));
 	TQToolTip::add(m_open, i18n("Open file"));
 	TQWhatsThis::add(m_open, whatsThisOpenFileButton);
 	m_open->setEnabled(false);
 
 	m_up = new TQToolButton(this);
 	m_up->setIconSet(SmallIconSet("go-up"));
-	connect(m_up, TQT_SIGNAL(clicked()), TQT_SLOT(slotUp()));
+	connect(m_up, TQ_SIGNAL(clicked()), TQ_SLOT(slotUp()));
 	TQToolTip::add(m_up, i18n("Move up"));
 	TQWhatsThis::add(m_up, whatsThisMoveFileUpButton);
 	m_up->setEnabled(false);
 
 	m_down = new TQToolButton(this);
 	m_down->setIconSet(SmallIconSet("go-down"));
-	connect(m_down, TQT_SIGNAL(clicked()), TQT_SLOT(slotDown()));
+	connect(m_down, TQ_SIGNAL(clicked()), TQ_SLOT(slotDown()));
 	TQToolTip::add(m_down, i18n("Move down"));
 	TQWhatsThis::add(m_down, whatsThisMoveFileDownButton);
 	m_down->setEnabled(false);

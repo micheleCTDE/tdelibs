@@ -43,8 +43,8 @@ KabAPI::KabAPI(TQWidget* parent, const char* name)
   setMainWidget(listbox);
   showButtonApply(false);
   enableButtonSeparator(true);
-  connect(listbox, TQT_SIGNAL(highlighted(int)), TQT_SLOT(entrySelected(int)));
-  connect(listbox, TQT_SIGNAL(doubleClicked ( TQListBoxItem * )),TQT_SLOT(slotDoubleClicked ( TQListBoxItem * )));
+  connect(listbox, TQ_SIGNAL(highlighted(int)), TQ_SLOT(entrySelected(int)));
+  connect(listbox, TQ_SIGNAL(doubleClicked ( TQListBoxItem * )),TQ_SLOT(slotDoubleClicked ( TQListBoxItem * )));
 }
 
 
@@ -90,8 +90,8 @@ AddressBook::ErrorCode KabAPI::init()
   book=new AddressBook(0, "KABAPI::book", true);  //change parent from "this" to "0" //dsweet
   if(book->getState()==AddressBook::NoError)
     {
-      connect(book, TQT_SIGNAL(setStatus(const TQString&)),
-	      TQT_SLOT(setStatusSlot(const TQString&)));
+      connect(book, TQ_SIGNAL(setStatus(const TQString&)),
+	      TQ_SLOT(setStatusSlot(const TQString&)));
       return AddressBook::NoError;
     } else {
       return AddressBook::InternError;

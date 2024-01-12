@@ -79,11 +79,11 @@ class TQWidget;
  * a->insertItem( i18n("Scroll Up"), "Scroll Up", "Up" );
  * // Insert an action "Scroll Down" which is not associated with any key:
  * a->insertItem( i18n("Scroll Down"), "Scroll Down", 0);
- * a->connectItem( "Scroll up", myWindow, TQT_SLOT( scrollUp() ) );
+ * a->connectItem( "Scroll up", myWindow, TQ_SLOT( scrollUp() ) );
  * // a->insertStdItem( TDEStdAccel::Print ); //not necessary, since it
  *	// is done automatially with the
  *	// connect below!
- * a->connectItem(TDEStdAccel::Print, myWindow, TQT_SLOT( printDoc() ) );
+ * a->connectItem(TDEStdAccel::Print, myWindow, TQ_SLOT( printDoc() ) );
  *
  * a->readSettings();
  *\endcode
@@ -93,12 +93,12 @@ class TQWidget;
  *
  * \code
  * int id;
- * id = popup->insertItem("&Print",this, TQT_SLOT(printDoc()));
+ * id = popup->insertItem("&Print",this, TQ_SLOT(printDoc()));
  * a->changeMenuAccel(popup, id, TDEStdAccel::Print );
  * \endcode
  *
  * If you want a somewhat "exotic" name for your standard print action, like
- *   id = popup->insertItem(i18n("Print &Document"),this, TQT_SLOT(printDoc()));
+ *   id = popup->insertItem(i18n("Print &Document"),this, TQ_SLOT(printDoc()));
  * it might be a good idea to insert the standard action before as
  *          a->insertStdItem( TDEStdAccel::Print, i18n("Print Document") )
  * as well, so that the user can easily find the corresponding function.
@@ -107,7 +107,7 @@ class TQWidget;
  * in a menu could be done with
  *
  * \code
- *    id = popup->insertItem(i18n"Scroll &up",this, TQT_SLOT(scrollUp()));
+ *    id = popup->insertItem(i18n"Scroll &up",this, TQ_SLOT(scrollUp()));
  *    a->changeMenuAccel(popup, id, "Scroll Up" );
  * \endcode
  *

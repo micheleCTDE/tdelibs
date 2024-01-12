@@ -61,23 +61,23 @@ TDEIconView::TDEIconView( TQWidget *parent, const char *name, WFlags f )
 {
     d = new TDEIconViewPrivate;
 
-    connect( this, TQT_SIGNAL( onViewport() ),
-             this, TQT_SLOT( slotOnViewport() ) );
-    connect( this, TQT_SIGNAL( onItem( TQIconViewItem * ) ),
-             this, TQT_SLOT( slotOnItem( TQIconViewItem * ) ) );
+    connect( this, TQ_SIGNAL( onViewport() ),
+             this, TQ_SLOT( slotOnViewport() ) );
+    connect( this, TQ_SIGNAL( onItem( TQIconViewItem * ) ),
+             this, TQ_SLOT( slotOnItem( TQIconViewItem * ) ) );
     slotSettingsChanged( TDEApplication::SETTINGS_MOUSE );
     if ( kapp ) { // maybe null when used inside designer
-        connect( kapp, TQT_SIGNAL( settingsChanged(int) ), TQT_SLOT( slotSettingsChanged(int) ) );
+        connect( kapp, TQ_SIGNAL( settingsChanged(int) ), TQ_SLOT( slotSettingsChanged(int) ) );
         kapp->addKipcEventMask( KIPC::SettingsChanged );
     }
 
     m_pCurrentItem = 0L;
 
     m_pAutoSelect = new TQTimer( this );
-    connect( m_pAutoSelect, TQT_SIGNAL( timeout() ),
-             this, TQT_SLOT( slotAutoSelect() ) );
+    connect( m_pAutoSelect, TQ_SIGNAL( timeout() ),
+             this, TQ_SLOT( slotAutoSelect() ) );
 
-    connect( &d->dragHoldTimer, TQT_SIGNAL(timeout()), this, TQT_SLOT(slotDragHoldTimeout()) );
+    connect( &d->dragHoldTimer, TQ_SIGNAL(timeout()), this, TQ_SLOT(slotDragHoldTimeout()) );
 }
 
 TDEIconView::~TDEIconView()
@@ -128,25 +128,25 @@ void TDEIconView::slotSettingsChanged(int category)
     m_bUseSingle = TDEGlobalSettings::singleClick();
     //kdDebug() << "TDEIconView::slotSettingsChanged for mouse, usesingle=" << m_bUseSingle << endl;
 
-    disconnect( this, TQT_SIGNAL( mouseButtonClicked( int, TQIconViewItem *,
+    disconnect( this, TQ_SIGNAL( mouseButtonClicked( int, TQIconViewItem *,
 						  const TQPoint & ) ),
-		this, TQT_SLOT( slotMouseButtonClicked( int, TQIconViewItem *,
+		this, TQ_SLOT( slotMouseButtonClicked( int, TQIconViewItem *,
 						    const TQPoint & ) ) );
-//         disconnect( this, TQT_SIGNAL( doubleClicked( TQIconViewItem *,
+//         disconnect( this, TQ_SIGNAL( doubleClicked( TQIconViewItem *,
 // 						 const TQPoint & ) ),
-// 		    this, TQT_SLOT( slotExecute( TQIconViewItem *,
+// 		    this, TQ_SLOT( slotExecute( TQIconViewItem *,
 // 					     const TQPoint & ) ) );
 
     if( m_bUseSingle ) {
-      connect( this, TQT_SIGNAL( mouseButtonClicked( int, TQIconViewItem *,
+      connect( this, TQ_SIGNAL( mouseButtonClicked( int, TQIconViewItem *,
 						 const TQPoint & ) ),
-	       this, TQT_SLOT( slotMouseButtonClicked( int, TQIconViewItem *,
+	       this, TQ_SLOT( slotMouseButtonClicked( int, TQIconViewItem *,
 						   const TQPoint & ) ) );
     }
     else {
-//         connect( this, TQT_SIGNAL( doubleClicked( TQIconViewItem *,
+//         connect( this, TQ_SIGNAL( doubleClicked( TQIconViewItem *,
 // 					      const TQPoint & ) ),
-//                  this, TQT_SLOT( slotExecute( TQIconViewItem *,
+//                  this, TQ_SLOT( slotExecute( TQIconViewItem *,
 // 					  const TQPoint & ) ) );
     }
 

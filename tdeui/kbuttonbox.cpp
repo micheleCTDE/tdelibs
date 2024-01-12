@@ -130,7 +130,7 @@ KButtonBox::addButton(
   TQPushButton * pb = addButton(text, noexpand);
 
   if ((0 != receiver) && (0 != slot))
-    TQObject::connect(pb, TQT_SIGNAL(clicked()), receiver, slot);
+    TQObject::connect(pb, TQ_SIGNAL(clicked()), receiver, slot);
 
   return pb;
 }
@@ -146,7 +146,7 @@ KButtonBox::addButton(
   TQPushButton * pb = addButton(guiitem, noexpand);
 
   if ((0 != receiver) && (0 != slot))
-    TQObject::connect(pb, TQT_SIGNAL(clicked()), receiver, slot);
+    TQObject::connect(pb, TQ_SIGNAL(clicked()), receiver, slot);
 
   return pb;
 }

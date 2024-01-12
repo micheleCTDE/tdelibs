@@ -156,8 +156,8 @@
       <item> Q_SIGNALS </item>
       <item> Q_SLOTS </item>
       <item> Q_UNUSED </item>
-      <item> SIGNAL </item>
-      <item> SLOT </item>
+      <item> Q_SIGNAL </item>
+      <item> Q_SLOT </item>
       <item> TRUE </item>
       <item> FALSE </item>
       <item> TQ_ARG </item>
@@ -202,8 +202,6 @@
       <item> TQ_SLOT </item>
       <item> TQ_SLOTS </item>
       <item> TQ_UNUSED </item>
-      <item> TQT_SIGNAL </item>
-      <item> TQT_SLOT </item>
       <item> connect </item>
       <item> disconnect </item>
       <item> emit </item>

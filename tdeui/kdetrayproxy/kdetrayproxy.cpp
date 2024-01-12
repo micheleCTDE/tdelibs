@@ -32,8 +32,8 @@
 KDETrayProxy::KDETrayProxy()
     :   selection( makeSelectionAtom())
     {
-    connect( &selection, TQT_SIGNAL( newOwner( Window )), TQT_SLOT( newOwner( Window )));
-    connect( &module, TQT_SIGNAL( windowAdded( WId )), TQT_SLOT( windowAdded( WId )));
+    connect( &selection, TQ_SIGNAL( newOwner( Window )), TQ_SLOT( newOwner( Window )));
+    connect( &module, TQ_SIGNAL( windowAdded( WId )), TQ_SLOT( windowAdded( WId )));
     selection.owner();
     for( TQValueList< WId >::ConstIterator it = module.windows().begin();
          it != module.windows().end();

@@ -105,8 +105,8 @@ DriverView::DriverView(TQWidget *parent, const char *name)
 	m_optview = new DrOptionView(splitter);
 	  TQWhatsThis::add(m_optview, whatsThisOptionSettingsDriverPage);
 
-	connect(m_view,TQT_SIGNAL(selectionChanged(TQListViewItem*)),m_optview,TQT_SLOT(slotItemSelected(TQListViewItem*)));
-	connect(m_optview,TQT_SIGNAL(changed()),TQT_SLOT(slotChanged()));
+	connect(m_view,TQ_SIGNAL(selectionChanged(TQListViewItem*)),m_optview,TQ_SLOT(slotItemSelected(TQListViewItem*)));
+	connect(m_optview,TQ_SIGNAL(changed()),TQ_SLOT(slotChanged()));
 }
 
 DriverView::~DriverView()

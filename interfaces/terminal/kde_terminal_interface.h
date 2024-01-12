@@ -78,8 +78,8 @@ class TQStrList;
  *  // or connect to one of the signals.  Connect to the Part object,
  *  // not to the TerminalInterface, since the latter is no TQObject,
  *  // and as such cannot have signals..:
- *  //    connect( p, TQT_SIGNAL( processExited( int ) ),
- *  //             this, TQT_SLOT( shellExited( int ) ) );
+ *  //    connect( p, TQ_SIGNAL( processExited( int ) ),
+ *  //             this, TQ_SLOT( shellExited( int ) ) );
  *  // etc.
  *
  * \endcode

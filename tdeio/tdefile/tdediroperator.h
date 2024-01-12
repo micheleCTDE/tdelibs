@@ -72,14 +72,14 @@ namespace TDEIO {
  * \code
  *   KDirOperator *op = new KDirOperator( KURL( "file:/home/gis" ), this );
  *   // some signals you might be interested in
- *   connect(op, TQT_SIGNAL(urlEntered(const KURL&)),
- *           TQT_SLOT(urlEntered(const KURL&)));
- *   connect(op, TQT_SIGNAL(fileHighlighted(const KFileItem *)),
- *           TQT_SLOT(fileHighlighted(const KFileItem *)));
- *   connect(op, TQT_SIGNAL(fileSelected(const KFileItem *)),
- *           TQT_SLOT(fileSelected(const KFileItem *)));
- *   connect(op, TQT_SIGNAL(finishedLoading()),
- *           TQT_SLOT(slotLoadingFinished()));
+ *   connect(op, TQ_SIGNAL(urlEntered(const KURL&)),
+ *           TQ_SLOT(urlEntered(const KURL&)));
+ *   connect(op, TQ_SIGNAL(fileHighlighted(const KFileItem *)),
+ *           TQ_SLOT(fileHighlighted(const KFileItem *)));
+ *   connect(op, TQ_SIGNAL(fileSelected(const KFileItem *)),
+ *           TQ_SLOT(fileSelected(const KFileItem *)));
+ *   connect(op, TQ_SIGNAL(finishedLoading()),
+ *           TQ_SLOT(slotLoadingFinished()));
  *
  *   op->readConfig( TDEGlobal::config(), "Your KDiroperator ConfigGroup" );
  *   op->setView(KFile::Default);

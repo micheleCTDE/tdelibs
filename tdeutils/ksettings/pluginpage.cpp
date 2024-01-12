@@ -43,7 +43,7 @@ class PluginPage::PluginPagePrivate
 {
     ( new TQVBoxLayout( this, 0, KDialog::spacingHint() ) )->setAutoAdd( true );
     d->selwid = new KPluginSelector( this );
-    connect( d->selwid, TQT_SIGNAL( changed( bool ) ), this, TQT_SIGNAL( changed( bool ) ) );
+    connect( d->selwid, TQ_SIGNAL( changed( bool ) ), this, TQ_SIGNAL( changed( bool ) ) );
 }
 
     PluginPage::PluginPage( TDEInstance * instance, TQWidget * parent, const TQStringList & args )
@@ -52,9 +52,9 @@ class PluginPage::PluginPagePrivate
 {
     ( new TQVBoxLayout( this, 0, KDialog::spacingHint() ) )->setAutoAdd( true );
     d->selwid = new KPluginSelector( this );
-    connect( d->selwid, TQT_SIGNAL( changed( bool ) ), this, TQT_SIGNAL( changed( bool ) ) );
-    connect( d->selwid, TQT_SIGNAL( configCommitted( const TQCString & ) ),
-            Dispatcher::self(), TQT_SLOT( reparseConfiguration( const TQCString & ) ) );
+    connect( d->selwid, TQ_SIGNAL( changed( bool ) ), this, TQ_SIGNAL( changed( bool ) ) );
+    connect( d->selwid, TQ_SIGNAL( configCommitted( const TQCString & ) ),
+            Dispatcher::self(), TQ_SLOT( reparseConfiguration( const TQCString & ) ) );
 }
 
 PluginPage::~PluginPage()

@@ -170,8 +170,8 @@ void KCMShell::waitForExit()
 {
     kdDebug(780) << k_funcinfo << endl;
 
-    connect(dcopClient(), TQT_SIGNAL(applicationRemoved(const TQCString&)),
-            TQT_SLOT( appExit(const TQCString&) ));
+    connect(dcopClient(), TQ_SIGNAL(applicationRemoved(const TQCString&)),
+            TQ_SLOT( appExit(const TQCString&) ));
     exec();
 }
 

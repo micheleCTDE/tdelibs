@@ -503,19 +503,19 @@ void TDEActionCollection::connectHighlight( TQWidget *container, TDEAction *acti
 
     if ( ::tqt_cast<TQPopupMenu *>( container ) )
     {
-      connect( container, TQT_SIGNAL( highlighted( int ) ),
-               this, TQT_SLOT( slotMenuItemHighlighted( int ) ) );
-      connect( container, TQT_SIGNAL( aboutToHide() ),
-               this, TQT_SLOT( slotMenuAboutToHide() ) );
+      connect( container, TQ_SIGNAL( highlighted( int ) ),
+               this, TQ_SLOT( slotMenuItemHighlighted( int ) ) );
+      connect( container, TQ_SIGNAL( aboutToHide() ),
+               this, TQ_SLOT( slotMenuAboutToHide() ) );
     }
     else if ( ::tqt_cast<TDEToolBar *>( container ) )
     {
-      connect( container, TQT_SIGNAL( highlighted( int, bool ) ),
-               this, TQT_SLOT( slotToolBarButtonHighlighted( int, bool ) ) );
+      connect( container, TQ_SIGNAL( highlighted( int, bool ) ),
+               this, TQ_SLOT( slotToolBarButtonHighlighted( int, bool ) ) );
     }
 
-    connect( container, TQT_SIGNAL( destroyed() ),
-             this, TQT_SLOT( slotDestroyed() ) );
+    connect( container, TQ_SIGNAL( destroyed() ),
+             this, TQ_SLOT( slotDestroyed() ) );
 
     d->m_dctHighlightContainers.insert( container, actionList );
   }

@@ -46,8 +46,8 @@ KMWClass::KMWClass(TQWidget *parent, const char *name)
 	TQToolButton	*remove = new TQToolButton(this);
 	add->setIconSet(BarIcon("forward"));
 	remove->setIconSet(BarIcon("back"));
-	connect(add,TQT_SIGNAL(clicked()),TQT_SLOT(slotAdd()));
-	connect(remove,TQT_SIGNAL(clicked()),TQT_SLOT(slotRemove()));
+	connect(add,TQ_SIGNAL(clicked()),TQ_SLOT(slotAdd()));
+	connect(remove,TQ_SIGNAL(clicked()),TQ_SLOT(slotRemove()));
 
 	TQLabel	*l1 = new TQLabel(i18n("Available printers:"), this);
 	TQLabel	*l2 = new TQLabel(i18n("Class printers:"), this);

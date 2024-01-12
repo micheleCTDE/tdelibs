@@ -66,7 +66,7 @@ KAudioRecordStream::KAudioRecordStream( KArtsServer * kserver, const TQString & 
 	d->inqueue.setAutoDelete( true );
 	d->title = title;
 
-	connect( d->kserver, TQT_SIGNAL( restartedServer() ), TQT_SLOT( slotRestartedServer() ) );
+	connect( d->kserver, TQ_SIGNAL( restartedServer() ), TQ_SLOT( slotRestartedServer() ) );
 
 	d->in = Arts::DynamicCast( d->kserver->server().createObject( "Arts::Synth_AMAN_RECORD" ) );
 	d->effectStack = Arts::DynamicCast( d->kserver->server().createObject( "Arts::StereoEffectStack" ) );
@@ -196,8 +196,8 @@ void KAudioRecordStream::start( int samplingRate, int bits, int channels )
 
 			d->receiver_base = new KByteSoundReceiver( samplingRate, bits, channels, d->title.local8Bit() );
 			d->receiver = Arts::ByteSoundReceiver::_from_base( d->receiver_base );
-			connect( d->receiver_base, TQT_SIGNAL( data( const char *, unsigned int ) ),
-					TQT_SLOT( slotData( const char *, unsigned int ) ) );
+			connect( d->receiver_base, TQ_SIGNAL( data( const char *, unsigned int ) ),
+					TQ_SLOT( slotData( const char *, unsigned int ) ) );
 			Arts::connect( d->convert, "outdata", d->receiver, "indata" );
 
 			d->convert.start();

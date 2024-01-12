@@ -295,7 +295,7 @@ void KDialogQueue::queueDialog(TQDialog *dialog)
 {
    KDialogQueue *_this = self();
    _this->d->queue.append(dialog);
-   TQTimer::singleShot(0, _this, TQT_SLOT(slotShowQueuedDialog()));
+   TQTimer::singleShot(0, _this, TQ_SLOT(slotShowQueuedDialog()));
 }
 
 void KDialogQueue::slotShowQueuedDialog()
@@ -317,7 +317,7 @@ void KDialogQueue::slotShowQueuedDialog()
    delete dialog;
 
    if (!d->queue.isEmpty())
-      TQTimer::singleShot(20, this, TQT_SLOT(slotShowQueuedDialog()));
+      TQTimer::singleShot(20, this, TQ_SLOT(slotShowQueuedDialog()));
    else
       ksdkdq.destructObject(); // Suicide.
 }
@@ -461,7 +461,7 @@ void KSMModalDialog::keepMeOnTop()
 {
 	if (!m_keepOnTopTimer) {
 		m_keepOnTopTimer = new TQTimer();
-		connect(m_keepOnTopTimer, TQT_SIGNAL(timeout()), this, TQT_SLOT(keepMeOnTop()));
+		connect(m_keepOnTopTimer, TQ_SIGNAL(timeout()), this, TQ_SLOT(keepMeOnTop()));
 		m_keepOnTopTimer->start(100, FALSE);
 	}
 	setActiveWindow();

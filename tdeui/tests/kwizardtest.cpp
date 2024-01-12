@@ -27,10 +27,10 @@ int main(int argc, char **argv)
 {
   TDEApplication a(argc,argv,"kwizardtest");
   KWizard *wiz = new KWizard(0, "kwizardtest", false);
-  TQObject::connect((TQObject*) wiz->cancelButton(), TQT_SIGNAL(clicked()),
-		   &a, TQT_SLOT(quit()));
-  TQObject::connect((TQObject*) wiz->finishButton(), TQT_SIGNAL(clicked()),
-		   &a, TQT_SLOT(quit()));
+  TQObject::connect((TQObject*) wiz->cancelButton(), TQ_SIGNAL(clicked()),
+		   &a, TQ_SLOT(quit()));
+  TQObject::connect((TQObject*) wiz->finishButton(), TQ_SIGNAL(clicked()),
+		   &a, TQ_SLOT(quit()));
   for(int i = 1; i < 11; i++)
   {
     TQWidget *p = new TQWidget;

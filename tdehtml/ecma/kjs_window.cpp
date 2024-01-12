@@ -1231,7 +1231,7 @@ void Window::scheduleClose()
 {
   kdDebug(6070) << "Window::scheduleClose window.close() " << m_frame << endl;
   Q_ASSERT(winq);
-  TQTimer::singleShot( 0, winq, TQT_SLOT( timeoutClose() ) );
+  TQTimer::singleShot( 0, winq, TQ_SLOT( timeoutClose() ) );
 }
 
 void Window::closeNow()
@@ -2169,8 +2169,8 @@ WindowQObject::WindowQObject(Window *w)
   if ( !parent->m_frame )
       kdDebug(6070) << "WARNING: null part in " << k_funcinfo << endl;
   else
-      connect( parent->m_frame, TQT_SIGNAL( destroyed() ),
-               this, TQT_SLOT( parentDestroyed() ) );
+      connect( parent->m_frame, TQ_SIGNAL( destroyed() ),
+               this, TQ_SLOT( parentDestroyed() ) );
   pausedTime = 0;
   lastTimerId = 0;
   currentlyDispatching = false;

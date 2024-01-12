@@ -94,7 +94,7 @@ void Slave::accept(TDESocket *socket)
 #endif
     delete serv;
     serv = 0;
-    slaveconn.connect(this, TQT_SLOT(gotInput()));
+    slaveconn.connect(this, TQ_SLOT(gotInput()));
     unlinkSocket();
 }
 
@@ -116,7 +116,7 @@ void Slave::timeout()
       kdDebug(7002) << "slave is slow... pid=" << m_pid << " t=" << delta_t << endl;
       if (delta_t < SLAVE_CONNECTION_TIMEOUT_MAX)
       {
-         TQTimer::singleShot(1000*SLAVE_CONNECTION_TIMEOUT_MIN, this, TQT_SLOT(timeout()));
+         TQTimer::singleShot(1000*SLAVE_CONNECTION_TIMEOUT_MIN, this, TQ_SLOT(timeout()));
          return;
       }
    }
@@ -152,8 +152,8 @@ Slave::Slave(TDEServerSocket *socket, const TQString &protocol, const TQString &
     m_pid = 0;
     m_port = 0;
 #ifndef Q_WS_WIN
-    connect(serv, TQT_SIGNAL(accepted( TDESocket* )),
-	    TQT_SLOT(accept(TDESocket*) ) );
+    connect(serv, TQ_SIGNAL(accepted( TDESocket* )),
+	    TQ_SLOT(accept(TDESocket*) ) );
 #endif
 }
 
@@ -174,8 +174,8 @@ Slave::Slave(bool /*derived*/, TDEServerSocket *socket, const TQString &protocol
     m_port = 0;
     if (serv != 0) {
 #ifndef Q_WS_WIN
-      connect(serv, TQT_SIGNAL(accepted( TDESocket* )),
-        TQT_SLOT(accept(TDESocket*) ) );
+      connect(serv, TQ_SIGNAL(accepted( TDESocket* )),
+        TQ_SLOT(accept(TDESocket*) ) );
 #endif
     }
 }
@@ -420,7 +420,7 @@ Slave* Slave::createSlave( const TQString &protocol, const KURL& url, int& error
 
 #ifndef Q_WS_WIN
        slave->setPID(proc.pid());
-       TQTimer::singleShot(1000*SLAVE_CONNECTION_TIMEOUT_MIN, slave, TQT_SLOT(timeout()));
+       TQTimer::singleShot(1000*SLAVE_CONNECTION_TIMEOUT_MIN, slave, TQ_SLOT(timeout()));
 #endif
        return slave;
     }
@@ -452,7 +452,7 @@ Slave* Slave::createSlave( const TQString &protocol, const KURL& url, int& error
     }
 #ifndef Q_WS_WIN
     slave->setPID(pid);
-    TQTimer::singleShot(1000*SLAVE_CONNECTION_TIMEOUT_MIN, slave, TQT_SLOT(timeout()));
+    TQTimer::singleShot(1000*SLAVE_CONNECTION_TIMEOUT_MIN, slave, TQ_SLOT(timeout()));
 #endif
     return slave;
 }
@@ -507,7 +507,7 @@ Slave* Slave::holdSlave( const TQString &protocol, const KURL& url )
     }
 #ifndef Q_WS_WIN
     slave->setPID(pid);
-    TQTimer::singleShot(1000*SLAVE_CONNECTION_TIMEOUT_MIN, slave, TQT_SLOT(timeout()));
+    TQTimer::singleShot(1000*SLAVE_CONNECTION_TIMEOUT_MIN, slave, TQ_SLOT(timeout()));
 #endif
     return slave;
 }

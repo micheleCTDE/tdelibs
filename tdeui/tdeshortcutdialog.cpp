@@ -91,21 +91,21 @@ TDEShortcutDialog::TDEShortcutDialog( const TDEShortcut& shortcut, bool bQtShort
 	m_simple->m_btnClearShortcut->setPixmap( SmallIcon( "locationbar_erase" ) );
 	m_adv->m_btnClearPrimary->setPixmap( SmallIcon( "locationbar_erase" ) );
 	m_adv->m_btnClearAlternate->setPixmap( SmallIcon( "locationbar_erase" ) );
-	connect(m_simple->m_btnClearShortcut, TQT_SIGNAL(clicked()),
-	        this, TQT_SLOT(slotClearShortcut()));
-	connect(m_adv->m_btnClearPrimary, TQT_SIGNAL(clicked()),
-	        this, TQT_SLOT(slotClearPrimary()));
-	connect(m_adv->m_btnClearAlternate, TQT_SIGNAL(clicked()),
-	        this, TQT_SLOT(slotClearAlternate()));
+	connect(m_simple->m_btnClearShortcut, TQ_SIGNAL(clicked()),
+	        this, TQ_SLOT(slotClearShortcut()));
+	connect(m_adv->m_btnClearPrimary, TQ_SIGNAL(clicked()),
+	        this, TQ_SLOT(slotClearPrimary()));
+	connect(m_adv->m_btnClearAlternate, TQ_SIGNAL(clicked()),
+	        this, TQ_SLOT(slotClearAlternate()));
 
-	connect(m_adv->m_txtPrimary, TQT_SIGNAL(clicked()),
-		m_adv->m_btnPrimary, TQT_SLOT(animateClick()));
-	connect(m_adv->m_txtAlternate, TQT_SIGNAL(clicked()),
-		m_adv->m_btnAlternate, TQT_SLOT(animateClick()));
-	connect(m_adv->m_btnPrimary, TQT_SIGNAL(clicked()),
-		this, TQT_SLOT(slotSelectPrimary()));
-	connect(m_adv->m_btnAlternate, TQT_SIGNAL(clicked()),
-		this, TQT_SLOT(slotSelectAlternate()));
+	connect(m_adv->m_txtPrimary, TQ_SIGNAL(clicked()),
+		m_adv->m_btnPrimary, TQ_SLOT(animateClick()));
+	connect(m_adv->m_txtAlternate, TQ_SIGNAL(clicked()),
+		m_adv->m_btnAlternate, TQ_SLOT(animateClick()));
+	connect(m_adv->m_btnPrimary, TQ_SIGNAL(clicked()),
+		this, TQ_SLOT(slotSelectPrimary()));
+	connect(m_adv->m_btnAlternate, TQ_SIGNAL(clicked()),
+		this, TQ_SLOT(slotSelectAlternate()));
 
 	KGuiItem ok = KStdGuiItem::ok();
 	ok.setText( i18n( "OK" ) );
@@ -442,7 +442,7 @@ void TDEShortcutDialog::keyPressEvent( TQKeyEvent * e )
 				updateShortcutDisplay();
 
 				if( !m_adv->m_btnMultiKey->isChecked() )
-					TQTimer::singleShot(500, this, TQT_SLOT(accept()));
+					TQTimer::singleShot(500, this, TQ_SLOT(accept()));
 			}
 			return;
 	}
@@ -520,7 +520,7 @@ void TDEShortcutDialog::keyPressed( KKey key )
 	updateShortcutDisplay();
 
 	if( !m_adv->m_btnMultiKey->isChecked() )
-		TQTimer::singleShot(500, this, TQT_SLOT(accept()));
+		TQTimer::singleShot(500, this, TQ_SLOT(accept()));
 }
 
 #include "tdeshortcutdialog.moc"

@@ -51,7 +51,7 @@ GhnsWidget::GhnsWidget()
 
   TQPushButton *button = new TQPushButton( "Wallpapers", this );
   topLayout->addWidget( button );
-  connect( button, TQT_SIGNAL( clicked() ), TQT_SLOT( downloadWallpapers() ) );
+  connect( button, TQ_SIGNAL( clicked() ), TQ_SLOT( downloadWallpapers() ) );
 
   topLayout->addSpacing( 5 );
 
@@ -61,7 +61,7 @@ GhnsWidget::GhnsWidget()
 
   TQPushButton *closeButton = new TQPushButton( "Close", this );
   buttonLayout->addWidget( closeButton );
-  connect( closeButton, TQT_SIGNAL( clicked() ), kapp, TQT_SLOT( quit() ) );
+  connect( closeButton, TQ_SIGNAL( clicked() ), kapp, TQ_SLOT( quit() ) );
 }
 
 GhnsWidget::~GhnsWidget()

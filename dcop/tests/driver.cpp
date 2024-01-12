@@ -39,7 +39,7 @@ void Driver::test()
 	}
 
 	++count;
-	TQTimer::singleShot( 100, this, TQT_SLOT( test() ) );
+	TQTimer::singleShot( 100, this, TQ_SLOT( test() ) );
 }
 
 #include "driver.moc"
@@ -58,7 +58,7 @@ int main(int argc, char** argv)
 	app.dcopClient()->attach(  );
 	app.dcopClient()->registerAs( "TestAppDriver" );
 	Driver * object = new Driver( appname );
-	TQTimer::singleShot( 10, object, TQT_SLOT( test() ) );
+	TQTimer::singleShot( 10, object, TQ_SLOT( test() ) );
 	return app.exec();
 }
 	

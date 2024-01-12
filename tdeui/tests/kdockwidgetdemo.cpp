@@ -116,8 +116,8 @@ SFileDialog::SFileDialog( TQString initially, const TQStringList& filter, const 
   fd->reparent(d_fd, TQPoint(0,0));
   d_fd->setWidget( fd );
 
-  connect( dirView, TQT_SIGNAL( folderSelected( const TQString & ) ), fd, TQT_SLOT( setDir2( const TQString & ) ) );
-  connect( fd, TQT_SIGNAL( dirEntered( const TQString & ) ), dirView, TQT_SLOT( setDir( const TQString & ) ) );
+  connect( dirView, TQ_SIGNAL( folderSelected( const TQString & ) ), fd, TQ_SLOT( setDir2( const TQString & ) ) );
+  connect( fd, TQ_SIGNAL( dirEntered( const TQString & ) ), dirView, TQ_SLOT( setDir( const TQString & ) ) );
 
   d_fd->setDockSite( KDockWidget::DockTop|KDockWidget::DockLeft|KDockWidget::DockRight|KDockWidget::DockBottom );
   d_fd->setEnableDocking(KDockWidget::DockNone);
@@ -128,16 +128,16 @@ SFileDialog::SFileDialog( TQString initially, const TQStringList& filter, const 
   d_dirView->manualDock( d_fd, KDockWidget::DockLeft, 20 );
   d_preview->manualDock( d_fd, KDockWidget::DockBottom, 70 );
 
-  connect(fd, TQT_SIGNAL(fileHighlighted(const TQString&)), preview, TQT_SLOT(showPreview(const TQString&)));
-  connect(fd, TQT_SIGNAL(signalDone(int)), this, TQT_SLOT(done(int)));
+  connect(fd, TQ_SIGNAL(fileHighlighted(const TQString&)), preview, TQ_SLOT(showPreview(const TQString&)));
+  connect(fd, TQ_SIGNAL(signalDone(int)), this, TQ_SLOT(done(int)));
 
-  connect(fd, TQT_SIGNAL(dirEntered(const TQString&)), this, TQT_SLOT(changeDir(const TQString&)));
-  connect(dirView, TQT_SIGNAL(folderSelected(const TQString&)), this, TQT_SLOT(changeDir(const TQString&)));
+  connect(fd, TQ_SIGNAL(dirEntered(const TQString&)), this, TQ_SLOT(changeDir(const TQString&)));
+  connect(dirView, TQ_SIGNAL(folderSelected(const TQString&)), this, TQ_SLOT(changeDir(const TQString&)));
 
   b_tree = new TQToolButton( fd );
   TQToolTip::add( b_tree, "Show/Hide Tree" );
   b_tree->setPixmap( TQPixmap( dir_tree_xpm ) );
-  connect( b_tree, TQT_SIGNAL(clicked()), d_dirView, TQT_SLOT(changeHideShowState()) );
+  connect( b_tree, TQ_SIGNAL(clicked()), d_dirView, TQ_SLOT(changeHideShowState()) );
   b_tree->setToggleButton(true);
   b_tree->setOn(true);
   fd->addToolButton( b_tree, true );
@@ -145,13 +145,13 @@ SFileDialog::SFileDialog( TQString initially, const TQStringList& filter, const 
   b_preview = new TQToolButton( fd );
   TQToolTip::add( b_preview, "Show/Hide Preview" );
   b_preview->setPixmap( TQPixmap( preview_xpm ) );
-  connect( b_preview, TQT_SIGNAL(clicked()), d_preview, TQT_SLOT(changeHideShowState()) );
+  connect( b_preview, TQ_SIGNAL(clicked()), d_preview, TQ_SLOT(changeHideShowState()) );
   b_preview->setToggleButton(true);
   b_preview->setOn(true);
   fd->addToolButton( b_preview );
 
-  connect( dockManager, TQT_SIGNAL(change()), this, TQT_SLOT(dockChange()));
-  connect( dockManager, TQT_SIGNAL(setDockDefaultPos(KDockWidget*)), this, TQT_SLOT(setDockDefaultPos(KDockWidget*)));
+  connect( dockManager, TQ_SIGNAL(change()), this, TQ_SLOT(dockChange()));
+  connect( dockManager, TQ_SIGNAL(setDockDefaultPos(KDockWidget*)), this, TQ_SLOT(setDockDefaultPos(KDockWidget*)));
   setCaption("Open File");
   resize(550,450);
   tqDebug("read config");
@@ -403,7 +403,7 @@ CustomFileDialog::CustomFileDialog( TQWidget* parent )
   TQToolTip::add( p, tr( "Bookmarks" ) );
 
   bookmarkMenu = new TQPopupMenu( this );
-  connect( bookmarkMenu, TQT_SIGNAL( activated( int ) ), this, TQT_SLOT( bookmarkChosen( int ) ) );
+  connect( bookmarkMenu, TQ_SIGNAL( activated( int ) ), this, TQ_SLOT( bookmarkChosen( int ) ) );
   addId = bookmarkMenu->insertItem( "Add bookmark" );
   clearId = bookmarkMenu->insertItem( TQPixmap(folder_trash), "Clear bookmarks" );
   bookmarkMenu->insertSeparator();
@@ -416,7 +416,7 @@ CustomFileDialog::CustomFileDialog( TQWidget* parent )
   TQToolTip::add( b, tr( "Go Home!" ) );
 
   b->setPixmap( TQPixmap( homepage_xpm ) );
-  connect( b, TQT_SIGNAL( clicked() ), this, TQT_SLOT( goHome() ) );
+  connect( b, TQ_SIGNAL( clicked() ), this, TQ_SLOT( goHome() ) );
 
   addToolButton( b );
 }
@@ -695,12 +695,12 @@ TQString Directory::text( int column ) const
 DirectoryView::DirectoryView( TQWidget *parent, const char *name )
 :TQListView( parent, name )
 {
-  connect( this, TQT_SIGNAL( clicked( TQListViewItem * ) ),
-           this, TQT_SLOT( slotFolderSelected( TQListViewItem * ) ) );
-  connect( this, TQT_SIGNAL( doubleClicked( TQListViewItem * ) ),
-           this, TQT_SLOT( slotFolderSelected( TQListViewItem * ) ) );
-  connect( this, TQT_SIGNAL( returnPressed( TQListViewItem * ) ),
-           this, TQT_SLOT( slotFolderSelected( TQListViewItem * ) ) );
+  connect( this, TQ_SIGNAL( clicked( TQListViewItem * ) ),
+           this, TQ_SLOT( slotFolderSelected( TQListViewItem * ) ) );
+  connect( this, TQ_SIGNAL( doubleClicked( TQListViewItem * ) ),
+           this, TQ_SLOT( slotFolderSelected( TQListViewItem * ) ) );
+  connect( this, TQ_SIGNAL( returnPressed( TQListViewItem * ) ),
+           this, TQ_SLOT( slotFolderSelected( TQListViewItem * ) ) );
 
   setAcceptDrops( true );
   viewport()->setAcceptDrops( true );

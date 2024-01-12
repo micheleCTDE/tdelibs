@@ -759,7 +759,7 @@ public:
    *
    * \code
    *   KResolver* qres = new KResolver(host, service);
-   *   TQObject::connect(qres, TQT_SIGNAL(finished(KResolverResults)),
+   *   TQObject::connect(qres, TQ_SIGNAL(finished(KResolverResults)),
    *			  userObj, userSlot);
    *   qres->setFlags(flags);
    *   qres->setFamily(families);
@@ -768,7 +768,7 @@ public:
    *
    * You should use it like this in your code:
    * \code
-   *   KResolver::resolveAsync(myObj, TQT_SLOT(mySlot(KResolverResults)), host, service);
+   *   KResolver::resolveAsync(myObj, TQ_SLOT(mySlot(KResolverResults)), host, service);
    * \endcode
    *
    * @param userObj		the object whose slot @p userSlot we will connect

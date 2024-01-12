@@ -47,7 +47,7 @@ KColorButton::KColorButton( TQWidget *parent, const char *name )
   setAcceptDrops( true);
 
   // 2000-10-15 (putzer): fixes broken keyboard usage
-  connect (this, TQT_SIGNAL(clicked()), this, TQT_SLOT(chooseColor()));
+  connect (this, TQ_SIGNAL(clicked()), this, TQ_SLOT(chooseColor()));
 }
 
 KColorButton::KColorButton( const TQColor &c, TQWidget *parent,
@@ -60,7 +60,7 @@ KColorButton::KColorButton( const TQColor &c, TQWidget *parent,
   setAcceptDrops( true);
 
   // 2000-10-15 (putzer): fixes broken keyboard usage
-  connect (this, TQT_SIGNAL(clicked()), this, TQT_SLOT(chooseColor()));
+  connect (this, TQ_SIGNAL(clicked()), this, TQ_SLOT(chooseColor()));
 }
 
 KColorButton::KColorButton( const TQColor &c, const TQColor &defaultColor, TQWidget *parent,
@@ -73,7 +73,7 @@ KColorButton::KColorButton( const TQColor &c, const TQColor &defaultColor, TQWid
   setAcceptDrops( true);
 
   // 2000-10-15 (putzer): fixes broken keyboard usage
-  connect (this, TQT_SIGNAL(clicked()), this, TQT_SLOT(chooseColor()));
+  connect (this, TQ_SIGNAL(clicked()), this, TQ_SLOT(chooseColor()));
 }
 
 KColorButton::~KColorButton()

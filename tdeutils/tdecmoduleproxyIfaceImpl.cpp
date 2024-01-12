@@ -35,10 +35,10 @@ TDECModuleProxyIfaceImpl::TDECModuleProxyIfaceImpl( const TQCString& name,
 	: DCOPObject( name ), TQObject( 0, name ),
 		p( const_cast<TDECModuleProxy *>( client ))
 { 
-	connect( p, TQT_SIGNAL( changed(bool)), 
-			TQT_SLOT( changedRelay(bool)));
-	connect( p, TQT_SIGNAL( quickHelpChanged()), 
-			TQT_SLOT( quickHelpRelay()));
+	connect( p, TQ_SIGNAL( changed(bool)), 
+			TQ_SLOT( changedRelay(bool)));
+	connect( p, TQ_SIGNAL( quickHelpChanged()), 
+			TQ_SLOT( quickHelpRelay()));
 }
 
 void TDECModuleProxyIfaceImpl::save()

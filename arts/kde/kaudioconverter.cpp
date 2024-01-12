@@ -88,7 +88,7 @@ void KAudioConverter::requestPlayObject(const KURL &url)
 		Arts::TDEIOInputStream_impl *inputStreamImpl = new Arts::TDEIOInputStream_impl();
 		inputStream = Arts::TDEIOInputStream::_from_base(inputStreamImpl);
 
-		TQObject::connect(inputStreamImpl, TQT_SIGNAL(mimeTypeFound(const TQString &)), TQT_SLOT(slotMimeType(const TQString &)));
+		TQObject::connect(inputStreamImpl, TQ_SIGNAL(mimeTypeFound(const TQString &)), TQ_SLOT(slotMimeType(const TQString &)));
 
 		inputStream.openURL(url.url().latin1());
 		inputStream.streamStart();
@@ -161,9 +161,9 @@ void KAudioConverter::start()
 	Arts::connect(m_incoming->object(), "left", m_request, "left");
 	Arts::connect(m_incoming->object(), "right", m_request, "right");
 
-	TQObject::connect(requestImpl, TQT_SIGNAL(newBlockSize(long)), TQT_SIGNAL(newBlockSize(long)));
-	TQObject::connect(requestImpl, TQT_SIGNAL(newBlockPointer(long)), TQT_SIGNAL(newBlockPointer(long)));
-	TQObject::connect(requestImpl, TQT_SIGNAL(newData()), TQT_SIGNAL(newData()));
+	TQObject::connect(requestImpl, TQ_SIGNAL(newBlockSize(long)), TQ_SIGNAL(newBlockSize(long)));
+	TQObject::connect(requestImpl, TQ_SIGNAL(newBlockPointer(long)), TQ_SIGNAL(newBlockPointer(long)));
+	TQObject::connect(requestImpl, TQ_SIGNAL(newData()), TQ_SIGNAL(newData()));
 
 	// Special mpeglib case
 	// TODO: needed at all??

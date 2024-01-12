@@ -135,7 +135,7 @@ SlaveInterface::SlaveInterface( Connection * connection )
     m_progressId = 0;
 
     d = new SlaveInterfacePrivate;
-    connect(&d->speed_timer, TQT_SIGNAL(timeout()), TQT_SLOT(calcSpeed()));
+    connect(&d->speed_timer, TQ_SIGNAL(timeout()), TQ_SLOT(calcSpeed()));
 }
 
 SlaveInterface::~SlaveInterface()

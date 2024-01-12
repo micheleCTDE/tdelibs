@@ -89,7 +89,7 @@ KCheckAccelerators::KCheckAccelerators( TQObject* parent )
     }
     alwaysShow = TDEGlobal::config()->readBoolEntry( "AlwaysShowCheckAccelerators", false );
     autoCheck = TDEGlobal::config()->readBoolEntry( "AutoCheckAccelerators", true );
-    connect( &autoCheckTimer, TQT_SIGNAL( timeout()), TQT_SLOT( autoCheckSlot()));
+    connect( &autoCheckTimer, TQ_SIGNAL( timeout()), TQ_SLOT( autoCheckSlot()));
 }
 
 bool KCheckAccelerators::eventFilter( TQObject * , TQEvent * e)
@@ -153,11 +153,11 @@ void KCheckAccelerators::createDialog(TQWidget *actWin, bool automatic)
     TQCheckBox* disableAutoCheck = NULL;
     if( automatic )  {
         disableAutoCheck = new TQCheckBox( i18n( "&Disable automatic checking" ), drklash );
-        connect(disableAutoCheck, TQT_SIGNAL(toggled(bool)), TQT_SLOT(slotDisableCheck(bool)));
+        connect(disableAutoCheck, TQ_SIGNAL(toggled(bool)), TQ_SLOT(slotDisableCheck(bool)));
     }
     TQPushButton* btnClose = new TQPushButton( i18n( "&Close" ), drklash );
     btnClose->setDefault( true );
-    connect( btnClose, TQT_SIGNAL( clicked() ), drklash, TQT_SLOT( close() ) );
+    connect( btnClose, TQ_SIGNAL( clicked() ), drklash, TQ_SLOT( close() ) );
     if (disableAutoCheck)
         disableAutoCheck->setFocus();
     else

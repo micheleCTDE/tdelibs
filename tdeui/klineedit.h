@@ -99,7 +99,7 @@ class KURL;
  * KLineEdit *edit = new KLineEdit( this, "mywidget" );
  * TDECompletion *comp = edit->completionObject();
  * // Connect to the return pressed signal - optional
- * connect(edit,TQT_SIGNAL(returnPressed(const TQString&)),comp,TQT_SLOT(addItem(const TQString&)));
+ * connect(edit,TQ_SIGNAL(returnPressed(const TQString&)),comp,TQ_SLOT(addItem(const TQString&)));
  * \endcode
  *
  * To use a customized completion objects or your
@@ -110,7 +110,7 @@ class KURL;
  * KURLCompletion *comp = new KURLCompletion();
  * edit->setCompletionObject( comp );
  * // Connect to the return pressed signal - optional
- * connect(edit,TQT_SIGNAL(returnPressed(const TQString&)),comp,TQT_SLOT(addItem(const TQString&)));
+ * connect(edit,TQ_SIGNAL(returnPressed(const TQString&)),comp,TQ_SLOT(addItem(const TQString&)));
  * \endcode
  *
  * Note if you specify your own completion object you have to either delete

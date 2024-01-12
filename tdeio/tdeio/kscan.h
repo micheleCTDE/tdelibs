@@ -43,8 +43,8 @@ class TQImage;
  *     if ( !m_scanDialog ) // no scanning support installed?
  *         return;
  *
- *     connect( m_scanDialog, TQT_SIGNAL( finalImage( const TQImage&, int )),
- *              TQT_SLOT( slotScanned( const TQImage&, int ) ));
+ *     connect( m_scanDialog, TQ_SIGNAL( finalImage( const TQImage&, int )),
+ *              TQ_SLOT( slotScanned( const TQImage&, int ) ));
  * }
  *
  * if ( m_scanDialog->setup() ) // only if scanner configured/available

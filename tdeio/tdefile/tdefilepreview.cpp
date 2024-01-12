@@ -95,8 +95,8 @@ void KFilePreview::setFileView( KFileView *view )
     view->setSorting( sorting() );
     left = view;
 
-    connect( left->signaler(), TQT_SIGNAL( fileHighlighted(const KFileItem*) ),
-             TQT_SLOT( slotHighlighted( const KFileItem * )));
+    connect( left->signaler(), TQ_SIGNAL( fileHighlighted(const KFileItem*) ),
+             TQ_SLOT( slotHighlighted( const KFileItem * )));
 
     // Why copy the actions? --ellis, 13 Jan 02.
     //for ( uint i = 0; i < view->actionCollection()->count(); i++ )
@@ -110,10 +110,10 @@ void KFilePreview::setPreviewWidget(const TQWidget *w, const KURL &)
     left->setOnlyDoubleClickSelectsFiles( onlyDoubleClickSelectsFiles() );
 
     if (w) {
-        connect(this, TQT_SIGNAL( showPreview(const KURL &) ),
-                w, TQT_SLOT( showPreview(const KURL &) ));
-        connect( this, TQT_SIGNAL( clearPreview() ),
-                w, TQT_SLOT( clearPreview() ));
+        connect(this, TQ_SIGNAL( showPreview(const KURL &) ),
+                w, TQ_SLOT( showPreview(const KURL &) ));
+        connect( this, TQ_SIGNAL( clearPreview() ),
+                w, TQ_SLOT( clearPreview() ));
     }
     else {
         preview->hide();

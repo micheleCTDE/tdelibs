@@ -70,14 +70,14 @@ void KXBELBookmarkImporterImpl::visitLeave(const KBookmarkGroup &)
 
 void KBookmarkImporterBase::setupSignalForwards(TQObject *src, TQObject *dst)
 {
-  connect(src, TQT_SIGNAL( newBookmark( const TQString &, const TQCString &, const TQString & ) ),
-          dst, TQT_SIGNAL( newBookmark( const TQString &, const TQCString &, const TQString & ) ));
-  connect(src, TQT_SIGNAL( newFolder( const TQString &, bool, const TQString & ) ),
-          dst, TQT_SIGNAL( newFolder( const TQString &, bool, const TQString & ) ));
-  connect(src, TQT_SIGNAL( newSeparator() ),
-          dst, TQT_SIGNAL( newSeparator() ) );
-  connect(src, TQT_SIGNAL( endFolder() ),
-          dst, TQT_SIGNAL( endFolder() ) );
+  connect(src, TQ_SIGNAL( newBookmark( const TQString &, const TQCString &, const TQString & ) ),
+          dst, TQ_SIGNAL( newBookmark( const TQString &, const TQCString &, const TQString & ) ));
+  connect(src, TQ_SIGNAL( newFolder( const TQString &, bool, const TQString & ) ),
+          dst, TQ_SIGNAL( newFolder( const TQString &, bool, const TQString & ) ));
+  connect(src, TQ_SIGNAL( newSeparator() ),
+          dst, TQ_SIGNAL( newSeparator() ) );
+  connect(src, TQ_SIGNAL( endFolder() ),
+          dst, TQ_SIGNAL( endFolder() ) );
 }
 
 KBookmarkImporterBase* KBookmarkImporterBase::factory( const TQString &type )

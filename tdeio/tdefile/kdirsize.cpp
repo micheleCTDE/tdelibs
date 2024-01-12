@@ -35,7 +35,7 @@ KDirSize::KDirSize( const KURL & directory )
 KDirSize::KDirSize( const KFileItemList & lstItems )
     : TDEIO::Job(false /*No GUI*/), m_bAsync(true), m_totalSize(0L), m_totalFiles(0L), m_totalSubdirs(0L), m_lstItems(lstItems)
 {
-    TQTimer::singleShot( 0, this, TQT_SLOT(processList()) );
+    TQTimer::singleShot( 0, this, TQ_SLOT(processList()) );
 }
 
 void KDirSize::processList()
@@ -70,9 +70,9 @@ void KDirSize::processList()
 void KDirSize::startNextJob( const KURL & url )
 {
     TDEIO::ListJob * listJob = TDEIO::listRecursive( url, false /* no GUI */ );
-    connect( listJob, TQT_SIGNAL(entries( TDEIO::Job *,
+    connect( listJob, TQ_SIGNAL(entries( TDEIO::Job *,
                                       const TDEIO::UDSEntryList& )),
-             TQT_SLOT( slotEntries( TDEIO::Job*,
+             TQ_SLOT( slotEntries( TDEIO::Job*,
                                 const TDEIO::UDSEntryList& )));
     addSubjob( listJob );
 }

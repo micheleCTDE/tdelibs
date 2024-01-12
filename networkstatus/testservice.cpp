@@ -58,7 +58,7 @@ int TestService::establish( const TQString & network )
 	m_status = NetworkStatus::Establishing;
 	m_service->setNetworkStatus( "test_net", (int)m_status );
 	m_nextStatus = NetworkStatus::Online;
-	TQTimer::singleShot( 5000, this, TQT_SLOT( slotStatusChange() ) );
+	TQTimer::singleShot( 5000, this, TQ_SLOT( slotStatusChange() ) );
 	return (int)NetworkStatus::RequestAccepted;
 }
 
@@ -68,7 +68,7 @@ int TestService::shutdown( const TQString & network )
 	m_status = NetworkStatus::ShuttingDown;
 	m_service->setNetworkStatus( "test_net", (int)m_status );
 	m_nextStatus = NetworkStatus::Offline;
-	TQTimer::singleShot( 5000, this, TQT_SLOT( slotStatusChange() ) );
+	TQTimer::singleShot( 5000, this, TQ_SLOT( slotStatusChange() ) );
 	return (int)NetworkStatus::RequestAccepted;
 }
 

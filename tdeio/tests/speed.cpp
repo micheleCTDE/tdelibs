@@ -32,10 +32,10 @@ SpeedTest::SpeedTest( const KURL & url )
 {
     Job *job = listRecursive( url );
     //Job *job = del( KURL("file:" + TQDir::currentDirPath()) ); DANGEROUS !
-    connect(job, TQT_SIGNAL( result( TDEIO::Job*)),
-	    TQT_SLOT( finished( TDEIO::Job* ) ));
-    /*connect(job, TQT_SIGNAL( entries( TDEIO::Job*, const TDEIO::UDSEntryList&)),
-	    TQT_SLOT( entries( TDEIO::Job*, const TDEIO::UDSEntryList&)));
+    connect(job, TQ_SIGNAL( result( TDEIO::Job*)),
+	    TQ_SLOT( finished( TDEIO::Job* ) ));
+    /*connect(job, TQ_SIGNAL( entries( TDEIO::Job*, const TDEIO::UDSEntryList&)),
+	    TQ_SLOT( entries( TDEIO::Job*, const TDEIO::UDSEntryList&)));
     */
 }
 

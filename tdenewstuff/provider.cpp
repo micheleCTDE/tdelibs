@@ -213,10 +213,10 @@ void Provider::parseDomElement( const TQDomElement &element )
     kdDebug() << "Provider::parseDomElement(): contentTypeUrl: " << contentTypeUrl << endl;
 
     TDEIO::TransferJob *job = TDEIO::get( KURL( contentTypeUrl ), false, false );
-    connect( job, TQT_SIGNAL( result( TDEIO::Job * ) ),
-             TQT_SLOT( slotJobResult( TDEIO::Job * ) ) );
-    connect( job, TQT_SIGNAL( data( TDEIO::Job *, const TQByteArray & ) ),
-             TQT_SLOT( slotJobData( TDEIO::Job *, const TQByteArray & ) ) );
+    connect( job, TQ_SIGNAL( result( TDEIO::Job * ) ),
+             TQ_SLOT( slotJobResult( TDEIO::Job * ) ) );
+    connect( job, TQ_SIGNAL( data( TDEIO::Job *, const TQByteArray & ) ),
+             TQ_SLOT( slotJobData( TDEIO::Job *, const TQByteArray & ) ) );
   }
 }
 
@@ -365,12 +365,12 @@ void ProviderLoader::load( const TQString &type, const TQString &providersList )
   kdDebug() << "ProviderLoader::load(): providersUrl: " << providersUrl << endl;
 
   TDEIO::TransferJob *job = TDEIO::get( KURL( providersUrl ), false, false );
-  connect( job, TQT_SIGNAL( result( TDEIO::Job * ) ),
-           TQT_SLOT( slotJobResult( TDEIO::Job * ) ) );
-  connect( job, TQT_SIGNAL( data( TDEIO::Job *, const TQByteArray & ) ),
-           TQT_SLOT( slotJobData( TDEIO::Job *, const TQByteArray & ) ) );
-  connect( job, TQT_SIGNAL( percent (TDEIO::Job *, unsigned long) ),
-           TQT_SIGNAL( percent (TDEIO::Job *, unsigned long) ) );
+  connect( job, TQ_SIGNAL( result( TDEIO::Job * ) ),
+           TQ_SLOT( slotJobResult( TDEIO::Job * ) ) );
+  connect( job, TQ_SIGNAL( data( TDEIO::Job *, const TQByteArray & ) ),
+           TQ_SLOT( slotJobData( TDEIO::Job *, const TQByteArray & ) ) );
+  connect( job, TQ_SIGNAL( percent (TDEIO::Job *, unsigned long) ),
+           TQ_SIGNAL( percent (TDEIO::Job *, unsigned long) ) );
 
 //  job->dumpObjectInfo();
 }
@@ -419,7 +419,7 @@ void ProviderLoader::slotJobResult( TDEIO::Job *job )
     if ( p.tagName() == "provider" ) {
       Provider* prov = new Provider( p, mContentType, static_cast<TQWidget*>(parent()) );
       mProviders.append( prov );
-      connect( prov, TQT_SIGNAL( providerLoaded() ), this, TQT_SLOT( providerLoaded() ) );
+      connect( prov, TQ_SIGNAL( providerLoaded() ), this, TQ_SLOT( providerLoaded() ) );
     }
   }
 }

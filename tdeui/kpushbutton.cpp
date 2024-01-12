@@ -106,8 +106,8 @@ void KPushButton::init( const KGuiItem &item )
 
     if (kapp)
     {
-       connect( kapp, TQT_SIGNAL( settingsChanged(int) ),
-               TQT_SLOT( slotSettingsChanged(int) ) );
+       connect( kapp, TQ_SIGNAL( settingsChanged(int) ),
+               TQ_SLOT( slotSettingsChanged(int) ) );
        kapp->addKipcEventMask( KIPC::SettingsChanged );
     }
 }

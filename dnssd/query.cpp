@@ -74,7 +74,7 @@ public:
 Query::Query(const TQString& type, const TQString& domain)
 {
 	d = new QueryPrivate(type,domain);
-	connect(&d->timeout,TQT_SIGNAL(timeout()),this,TQT_SLOT(timeout()));
+	connect(&d->timeout,TQ_SIGNAL(timeout()),this,TQ_SLOT(timeout()));
 }
 
 

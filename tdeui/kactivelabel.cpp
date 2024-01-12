@@ -47,12 +47,12 @@ void KActiveLabel::init()
    setFocusPolicy( TQWidget::TabFocus );
    paletteChanged();
 
-   connect(this, TQT_SIGNAL(linkClicked(const TQString &)),
-           this, TQT_SLOT(openLink(const TQString &)));
+   connect(this, TQ_SIGNAL(linkClicked(const TQString &)),
+           this, TQ_SLOT(openLink(const TQString &)));
    if (kapp)
    {
-      connect(kapp, TQT_SIGNAL(tdedisplayPaletteChanged()),
-              this, TQT_SLOT(paletteChanged()));
+      connect(kapp, TQ_SIGNAL(tdedisplayPaletteChanged()),
+              this, TQ_SLOT(paletteChanged()));
    }
 }
 

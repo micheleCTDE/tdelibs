@@ -152,17 +152,17 @@ void KFileSharePropsPlugin::init()
             TQButtonGroup *rbGroup = new TQButtonGroup( m_widget );
             rbGroup->hide();
             m_rbUnShare = new TQRadioButton( i18n("Not shared"), m_widget );
-            connect( m_rbUnShare, TQT_SIGNAL( toggled(bool) ), TQT_SIGNAL( changed() ) );
+            connect( m_rbUnShare, TQ_SIGNAL( toggled(bool) ), TQ_SIGNAL( changed() ) );
             vbox->addWidget( m_rbUnShare, 0 );
             rbGroup->insert( m_rbUnShare );
 
             m_rbShare = new TQRadioButton( i18n("Shared - read only for others"), m_widget );
-            connect( m_rbShare, TQT_SIGNAL( toggled(bool) ), TQT_SIGNAL( changed() ) );
+            connect( m_rbShare, TQ_SIGNAL( toggled(bool) ), TQ_SIGNAL( changed() ) );
             vbox->addWidget( m_rbShare, 0 );
             rbGroup->insert( m_rbShare );
 
             m_rbSharerw = new TQRadioButton( i18n("Shared - writeable for others"), m_widget );
-            connect( m_rbSharerw, TQT_SIGNAL( toggled(bool) ), TQT_SIGNAL( changed() ) );
+            connect( m_rbSharerw, TQ_SIGNAL( toggled(bool) ), TQ_SIGNAL( changed() ) );
             vbox->addWidget( m_rbSharerw, 0 );
             rbGroup->insert( m_rbSharerw );
 
@@ -193,7 +193,7 @@ void KFileSharePropsPlugin::init()
             label->setAlignment( TQt::AlignAuto | TQt::AlignVCenter | TQt::WordBreak );
 	    vbox->addWidget( label, 0 );
 	    m_pbConfig = new TQPushButton( i18n("Configure File Sharing..."), m_widget );
-	    connect( m_pbConfig, TQT_SIGNAL( clicked() ), TQT_SLOT( slotConfigureFileSharing() ) );
+	    connect( m_pbConfig, TQ_SIGNAL( clicked() ), TQ_SLOT( slotConfigureFileSharing() ) );
 	    vbox->addWidget( m_pbConfig, 0, TQt::AlignHCenter );
 
             vbox->addStretch( 10 );
@@ -220,7 +220,7 @@ void KFileSharePropsPlugin::init()
         TQHBoxLayout* hBox = new TQHBoxLayout( (TQWidget *)0L );
         vbox->addLayout( hBox, 0 );
         m_pbConfig = new TQPushButton( i18n("Configure File Sharing..."), m_widget );
-        connect( m_pbConfig, TQT_SIGNAL( clicked() ), TQT_SLOT( slotConfigureFileSharing() ) );
+        connect( m_pbConfig, TQ_SIGNAL( clicked() ), TQ_SLOT( slotConfigureFileSharing() ) );
         hBox->addWidget( m_pbConfig, 0, TQt::AlignHCenter );
         vbox->addStretch( 10 ); // align items on top
         break;
@@ -244,8 +244,8 @@ void KFileSharePropsPlugin::slotConfigureFileSharing()
        d->m_configProc = 0;
        return;
     }
-    connect(d->m_configProc, TQT_SIGNAL(processExited(TDEProcess *)),
-            this, TQT_SLOT(slotConfigureFileSharingDone()));
+    connect(d->m_configProc, TQ_SIGNAL(processExited(TDEProcess *)),
+            this, TQ_SLOT(slotConfigureFileSharingDone()));
     m_pbConfig->setEnabled(false);
 }
 

@@ -192,8 +192,8 @@ bool ResourceNet::asyncLoad()
   TDEIO::Scheduler::checkSlaveOnHold( true );
   d->mLoadJob = TDEIO::file_copy( mUrl, dest, -1, true, false, false );
   d->mIsLoading = true;
-  connect( d->mLoadJob, TQT_SIGNAL( result( TDEIO::Job* ) ),
-           this, TQT_SLOT( downloadFinished( TDEIO::Job* ) ) );
+  connect( d->mLoadJob, TQ_SIGNAL( result( TDEIO::Job* ) ),
+           this, TQ_SLOT( downloadFinished( TDEIO::Job* ) ) );
 
   return true;
 }
@@ -286,8 +286,8 @@ bool ResourceNet::asyncSave( Ticket* )
   TDEIO::Scheduler::checkSlaveOnHold( true );
   d->mIsSaving = true;
   d->mSaveJob = TDEIO::file_copy( src, mUrl, -1, true, false, false );
-  connect( d->mSaveJob, TQT_SIGNAL( result( TDEIO::Job* ) ),
-           this, TQT_SLOT( uploadFinished( TDEIO::Job* ) ) );
+  connect( d->mSaveJob, TQ_SIGNAL( result( TDEIO::Job* ) ),
+           this, TQ_SLOT( uploadFinished( TDEIO::Job* ) ) );
 
   return true;
 }
@@ -352,7 +352,7 @@ void ResourceNet::downloadFinished( TDEIO::Job* )
 
   if ( !hasTempFile() || mTempFile->status() != 0 ) {
     d->mLastErrorString = i18n( "Download failed: Unable to create temporary file" );
-    TQTimer::singleShot( 0, this, TQT_SLOT( signalError() ) );
+    TQTimer::singleShot( 0, this, TQ_SLOT( signalError() ) );
     return;
   }
 

@@ -21,8 +21,8 @@ Shell::Shell()
   m_manager = new KParts::PartManager( this );
 
   // When the manager says the active part changes, the builder updates (recreates) the GUI
-  connect( m_manager, TQT_SIGNAL( activePartChanged( KParts::Part * ) ),
-           this, TQT_SLOT( createGUI( KParts::Part * ) ) );
+  connect( m_manager, TQ_SIGNAL( activePartChanged( KParts::Part * ) ),
+           this, TQ_SLOT( createGUI( KParts::Part * ) ) );
 
   // We can do this "switch active part" because we have a splitter with
   // two items in it.
@@ -34,13 +34,13 @@ Shell::Shell()
 
   TDEActionCollection *coll = actionCollection();
 
-  (void)new TDEAction( "&View local file", 0, this, TQT_SLOT( slotFileOpen() ), coll, "open_local_file" );
-  (void)new TDEAction( "&View remote file", 0, this, TQT_SLOT( slotFileOpenRemote() ), coll, "open_remote_file" );
+  (void)new TDEAction( "&View local file", 0, this, TQ_SLOT( slotFileOpen() ), coll, "open_local_file" );
+  (void)new TDEAction( "&View remote file", 0, this, TQ_SLOT( slotFileOpenRemote() ), coll, "open_remote_file" );
 
-  m_paEditFile = new TDEAction( "&Edit file", 0, this, TQT_SLOT( slotFileEdit() ), coll, "edit_file" );
-  m_paCloseEditor = new TDEAction( "&Close file editor", 0, this, TQT_SLOT( slotFileCloseEditor() ), coll, "close_editor" );
+  m_paEditFile = new TDEAction( "&Edit file", 0, this, TQ_SLOT( slotFileEdit() ), coll, "edit_file" );
+  m_paCloseEditor = new TDEAction( "&Close file editor", 0, this, TQ_SLOT( slotFileCloseEditor() ), coll, "close_editor" );
   m_paCloseEditor->setEnabled(false);
-  TDEAction * paQuit = new TDEAction( "&Quit", 0, this, TQT_SLOT( close() ), coll, "shell_quit" );
+  TDEAction * paQuit = new TDEAction( "&Quit", 0, this, TQ_SLOT( close() ), coll, "shell_quit" );
   paQuit->setIconSet(TQIconSet(BarIcon("system-log-out")));
 
   (void)new TDEAction( "Yet another menu item", 0, coll, "shell_yami" );

@@ -155,9 +155,9 @@ not be available.
 	<li> TDEAccel::insertItem() and TDEAccel::connectItem().
 <pre>
 	- tdeaccel-&gt;insertItem( i18n("Scroll Up"), "Scroll Up", "Up" );
-	- tdeaccel-&gt;connectItem( "Scroll Up", this, TQT_SLOT(scrollUp()) );
+	- tdeaccel-&gt;connectItem( "Scroll Up", this, TQ_SLOT(scrollUp()) );
 	+ tdeaccel-&gt;insert( "Scroll Up", i18n("Scroll Up"), TQString::null,
-		Key_Up, this, TQT_SLOT(scrollUp()) );
+		Key_Up, this, TQ_SLOT(scrollUp()) );
 </pre>
 	Note that a What's This parameter is now a part of the insert function.
 	You might replace the TQString::null parameter with
@@ -176,7 +176,7 @@ not be available.
 The preferred means of defining a shortcut, however, is to use <b>TDEAction</b>.
 <pre>
 	new TDEAction( i18n("Scroll Up"), Key_Up,
-		this, TQT_SLOT(scrollUp()), actionCollection(), "Scroll Up" );
+		this, TQ_SLOT(scrollUp()), actionCollection(), "Scroll Up" );
 </pre>
 
 <h5>TDEGlobalAccel</h5>

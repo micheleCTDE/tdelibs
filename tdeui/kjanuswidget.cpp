@@ -115,8 +115,8 @@ KJanusWidget::KJanusWidget( TQWidget *parent, const char *name, int face )
       mTreeList->header()->hide();
       mTreeList->setRootIsDecorated(true);
       mTreeList->setSorting( -1 );
-      connect( mTreeList, TQT_SIGNAL(selectionChanged()), TQT_SLOT(slotShowPage()) );
-      connect( mTreeList, TQT_SIGNAL(clicked(TQListViewItem *)), TQT_SLOT(slotItemClicked(TQListViewItem *)));
+      connect( mTreeList, TQ_SIGNAL(selectionChanged()), TQ_SLOT(slotShowPage()) );
+      connect( mTreeList, TQ_SIGNAL(clicked(TQListViewItem *)), TQ_SLOT(slotItemClicked(TQListViewItem *)));
 
       //
       // Page area. Title at top with a separator below and a pagestack using
@@ -143,8 +143,8 @@ KJanusWidget::KJanusWidget( TQWidget *parent, const char *name, int face )
       mIconList->setFont( listFont );
 
       mIconList->verticalScrollBar()->installEventFilter( this );
-      connect( mIconList, TQT_SIGNAL(selectionChanged()), TQT_SLOT(slotShowPage()));
-      connect( mIconList, TQT_SIGNAL(onItem(TQListBoxItem *)), TQT_SLOT(slotOnItem(TQListBoxItem *)));
+      connect( mIconList, TQ_SIGNAL(selectionChanged()), TQ_SLOT(slotShowPage()));
+      connect( mIconList, TQ_SIGNAL(onItem(TQListBoxItem *)), TQ_SLOT(slotOnItem(TQListBoxItem *)));
 
       hbox->addSpacing( KDialog::marginHint() );
       page = new TQFrame( this );
@@ -170,8 +170,8 @@ KJanusWidget::KJanusWidget( TQWidget *parent, const char *name, int face )
     vbox->addWidget( mTitleSep );
 
     mPageStack = new TQWidgetStack( page );
-    connect(mPageStack, TQT_SIGNAL(aboutToShow(TQWidget *)),
-            TQT_SIGNAL(aboutToShowPage(TQWidget *)));
+    connect(mPageStack, TQ_SIGNAL(aboutToShow(TQWidget *)),
+            TQ_SIGNAL(aboutToShowPage(TQWidget *)));
     vbox->addWidget( mPageStack, 10 );
   }
   else if( mFace == Tabbed )
@@ -180,8 +180,8 @@ KJanusWidget::KJanusWidget( TQWidget *parent, const char *name, int face )
 
     mTabControl = new TQTabWidget( this );
     mTabControl->setMargin (KDialog::marginHint());
-    connect(mTabControl, TQT_SIGNAL(currentChanged(TQWidget *)),
-            TQT_SIGNAL(aboutToShowPage(TQWidget *)));
+    connect(mTabControl, TQ_SIGNAL(currentChanged(TQWidget *)),
+            TQ_SIGNAL(aboutToShowPage(TQWidget *)));
     topLayout->addWidget( mTabControl, 10 );
   }
   else if( mFace == Swallow )
@@ -197,7 +197,7 @@ KJanusWidget::KJanusWidget( TQWidget *parent, const char *name, int face )
   }
 
   if ( kapp )
-    connect(kapp,TQT_SIGNAL(tdedisplayFontChanged()),TQT_SLOT(slotFontChanged()));
+    connect(kapp,TQ_SIGNAL(tdedisplayFontChanged()),TQ_SLOT(slotFontChanged()));
   mValid = true;
 
   setSwallowedWidget(0); // Set default size if 'mFace' is Swallow.
@@ -430,7 +430,7 @@ void KJanusWidget::InsertTreeListItem(const TQStringList &items, const TQPixmap 
 void KJanusWidget::addPageWidget( TQFrame *page, const TQStringList &items,
 				  const TQString &header,const TQPixmap &pixmap )
 {
-  connect(page, TQT_SIGNAL(destroyed(TQObject*)), TQT_SLOT(pageGone(TQObject*)));
+  connect(page, TQ_SIGNAL(destroyed(TQObject*)), TQ_SLOT(pageGone(TQObject*)));
 
   if( mFace == Tabbed )
   {
@@ -856,9 +856,9 @@ void KJanusWidget::unfoldTreeList( bool persist )
   if( mFace == TreeList )
   {
     if( persist )
-      connect( mTreeList, TQT_SIGNAL( collapsed( TQListViewItem * ) ), this, TQT_SLOT( slotReopen( TQListViewItem * ) ) );
+      connect( mTreeList, TQ_SIGNAL( collapsed( TQListViewItem * ) ), this, TQ_SLOT( slotReopen( TQListViewItem * ) ) );
     else
-      disconnect( mTreeList, TQT_SIGNAL( collapsed( TQListViewItem * ) ), this, TQT_SLOT( slotReopen( TQListViewItem * ) ) );
+      disconnect( mTreeList, TQ_SIGNAL( collapsed( TQListViewItem * ) ), this, TQ_SLOT( slotReopen( TQListViewItem * ) ) );
 
     for( TQListViewItem * item = mTreeList->firstChild(); item; item = item->itemBelow() )
       item->setOpen( true );
@@ -878,7 +878,7 @@ void KJanusWidget::addButtonBelowList( const TQString & text, TQObject * recv, c
   if( ( mFace == TreeList || mFace == IconList ) && d->mListFrame )
   {
     TQPushButton * button = new TQPushButton( text, d->mListFrame, "KJanusWidget::buttonBelowList" );
-    connect( button, TQT_SIGNAL( clicked() ), recv, slot );
+    connect( button, TQ_SIGNAL( clicked() ), recv, slot );
   }
 }
 
@@ -887,7 +887,7 @@ void KJanusWidget::addButtonBelowList( const KGuiItem & item, TQObject * recv, c
   if( ( mFace == TreeList || mFace == IconList ) && d->mListFrame )
   {
     KPushButton * button = new KPushButton( item, d->mListFrame, "KJanusWidget::buttonBelowList" );
-    connect( button, TQT_SIGNAL( clicked() ), recv, slot );
+    connect( button, TQ_SIGNAL( clicked() ), recv, slot );
   }
 }
 

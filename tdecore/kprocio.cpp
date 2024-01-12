@@ -67,14 +67,14 @@ KProcIO::resetAll ()
   rbi=0;
   readsignalon=writeready=true;
 
-  disconnect (this, TQT_SIGNAL (receivedStdout (TDEProcess *, char *, int)),
-	   this, TQT_SLOT (received (TDEProcess *, char *, int)));
+  disconnect (this, TQ_SIGNAL (receivedStdout (TDEProcess *, char *, int)),
+	   this, TQ_SLOT (received (TDEProcess *, char *, int)));
 
-  disconnect (this, TQT_SIGNAL (receivedStderr (TDEProcess *, char *, int)),
-	   this, TQT_SLOT (received (TDEProcess *, char *, int)));
+  disconnect (this, TQ_SIGNAL (receivedStderr (TDEProcess *, char *, int)),
+	   this, TQ_SLOT (received (TDEProcess *, char *, int)));
 
-  disconnect (this, TQT_SIGNAL (wroteStdin(TDEProcess *)),
-	   this, TQT_SLOT (sent (TDEProcess *)));
+  disconnect (this, TQ_SIGNAL (wroteStdin(TDEProcess *)),
+	   this, TQ_SLOT (sent (TDEProcess *)));
 
   outbuffer.clear();
 
@@ -87,17 +87,17 @@ void KProcIO::setComm (Communication comm)
 
 bool KProcIO::start (RunMode runmode, bool includeStderr)
 {
-  connect (this, TQT_SIGNAL (receivedStdout (TDEProcess *, char *, int)),
-	   this, TQT_SLOT (received (TDEProcess *, char *, int)));
+  connect (this, TQ_SIGNAL (receivedStdout (TDEProcess *, char *, int)),
+	   this, TQ_SLOT (received (TDEProcess *, char *, int)));
   
   if (includeStderr)
   {
-     connect (this, TQT_SIGNAL (receivedStderr (TDEProcess *, char *, int)),
-              this, TQT_SLOT (received (TDEProcess *, char *, int)));
+     connect (this, TQ_SIGNAL (receivedStderr (TDEProcess *, char *, int)),
+              this, TQ_SLOT (received (TDEProcess *, char *, int)));
   }
 
-  connect (this, TQT_SIGNAL (wroteStdin(TDEProcess *)),
-	   this, TQT_SLOT (sent (TDEProcess *)));
+  connect (this, TQ_SIGNAL (wroteStdin(TDEProcess *)),
+	   this, TQ_SLOT (sent (TDEProcess *)));
            
   return TDEProcess::start (runmode, d->comm);
 }

@@ -44,10 +44,10 @@ void KDateTimeWidget::init()
   d->dateWidget = new KDateWidget(this);
   d->timeWidget = new KTimeWidget(this);
 
-  connect(d->dateWidget, TQT_SIGNAL(changed(TQDate)),
-          TQT_SLOT(slotValueChanged()));
-  connect(d->timeWidget, TQT_SIGNAL(valueChanged(const TQTime &)),
-          TQT_SLOT(slotValueChanged()));
+  connect(d->dateWidget, TQ_SIGNAL(changed(TQDate)),
+          TQ_SLOT(slotValueChanged()));
+  connect(d->timeWidget, TQ_SIGNAL(valueChanged(const TQTime &)),
+          TQ_SLOT(slotValueChanged()));
 }
 
 void KDateTimeWidget::setDateTime(const TQDateTime & datetime)

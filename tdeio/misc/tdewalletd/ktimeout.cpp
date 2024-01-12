@@ -52,7 +52,7 @@ void KTimeout::addTimer(int id, int timeout) {
 	}
 
 	TQTimer *t = new TQTimer;
-	connect(t, TQT_SIGNAL(timeout()), this, TQT_SLOT(timeout()));
+	connect(t, TQ_SIGNAL(timeout()), this, TQ_SLOT(timeout()));
 	t->start(timeout);
 	_timers.insert(id, t);
 }

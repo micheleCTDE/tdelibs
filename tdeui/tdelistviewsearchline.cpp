@@ -63,15 +63,15 @@ TDEListViewSearchLine::TDEListViewSearchLine(TQWidget *parent, TDEListView *list
 
     d->listView = listView;
 
-    connect(this, TQT_SIGNAL(textChanged(const TQString &)),
-            this, TQT_SLOT(queueSearch(const TQString &)));
+    connect(this, TQ_SIGNAL(textChanged(const TQString &)),
+            this, TQ_SLOT(queueSearch(const TQString &)));
 
     if(listView) {
-        connect(listView, TQT_SIGNAL(destroyed()),
-                this, TQT_SLOT(listViewDeleted()));
+        connect(listView, TQ_SIGNAL(destroyed()),
+                this, TQ_SLOT(listViewDeleted()));
 
-        connect(listView, TQT_SIGNAL(itemAdded(TQListViewItem *)),
-                this, TQT_SLOT(itemAdded(TQListViewItem *)));
+        connect(listView, TQ_SIGNAL(itemAdded(TQListViewItem *)),
+                this, TQ_SLOT(itemAdded(TQListViewItem *)));
     }
     else
         setEnabled(false);
@@ -84,8 +84,8 @@ TDEListViewSearchLine::TDEListViewSearchLine(TQWidget *parent, const char *name)
 
     d->listView = 0;
 
-    connect(this, TQT_SIGNAL(textChanged(const TQString &)),
-            this, TQT_SLOT(queueSearch(const TQString &)));
+    connect(this, TQ_SIGNAL(textChanged(const TQString &)),
+            this, TQ_SLOT(queueSearch(const TQString &)));
 
     setEnabled(false);
 }
@@ -178,21 +178,21 @@ void TDEListViewSearchLine::setSearchColumns(const TQValueList<int> &columns)
 void TDEListViewSearchLine::setListView(TDEListView *lv)
 {
     if(d->listView) {
-        disconnect(d->listView, TQT_SIGNAL(destroyed()),
-                   this, TQT_SLOT(listViewDeleted()));
+        disconnect(d->listView, TQ_SIGNAL(destroyed()),
+                   this, TQ_SLOT(listViewDeleted()));
 
-        disconnect(d->listView, TQT_SIGNAL(itemAdded(TQListViewItem *)),
-                   this, TQT_SLOT(itemAdded(TQListViewItem *)));
+        disconnect(d->listView, TQ_SIGNAL(itemAdded(TQListViewItem *)),
+                   this, TQ_SLOT(itemAdded(TQListViewItem *)));
     }
 
     d->listView = lv;
 
     if(lv) {
-        connect(d->listView, TQT_SIGNAL(destroyed()),
-                this, TQT_SLOT(listViewDeleted()));
+        connect(d->listView, TQ_SIGNAL(destroyed()),
+                this, TQ_SLOT(listViewDeleted()));
 
-        connect(d->listView, TQT_SIGNAL(itemAdded(TQListViewItem *)),
-                this, TQT_SLOT(itemAdded(TQListViewItem *)));
+        connect(d->listView, TQ_SIGNAL(itemAdded(TQListViewItem *)),
+                this, TQ_SLOT(itemAdded(TQListViewItem *)));
     }
 
     setEnabled(bool(lv));
@@ -237,7 +237,7 @@ TQPopupMenu *TDEListViewSearchLine::createPopupMenu()
 
     if (d->listView->columns()>1) {
         TQPopupMenu *subMenu = new TQPopupMenu(popup);
-        connect(subMenu, TQT_SIGNAL(activated(int)), this, TQT_SLOT(searchColumnsMenuActivated(int)));
+        connect(subMenu, TQ_SIGNAL(activated(int)), this, TQ_SLOT(searchColumnsMenuActivated(int)));
 
         popup->insertSeparator();
         popup->insertItem(i18n("Search Columns"), subMenu);
@@ -285,7 +285,7 @@ void TDEListViewSearchLine::queueSearch(const TQString &search)
 {
     d->queuedSearches++;
     d->search = search;
-    TQTimer::singleShot(200, this, TQT_SLOT(activateSearch()));
+    TQTimer::singleShot(200, this, TQ_SLOT(activateSearch()));
 }
 
 void TDEListViewSearchLine::activateSearch()
@@ -425,7 +425,7 @@ TDEListViewSearchLineWidget::TDEListViewSearchLineWidget(TDEListView *listView,
 
     setSpacing(5);
 
-    TQTimer::singleShot(0, this, TQT_SLOT(createWidgets()));
+    TQTimer::singleShot(0, this, TQ_SLOT(createWidgets()));
 }
 
 TDEListViewSearchLineWidget::~TDEListViewSearchLineWidget()
@@ -460,7 +460,7 @@ void TDEListViewSearchLineWidget::createWidgets()
     label->setBuddy(d->searchLine);
     label->show();
 
-    connect(d->clearButton, TQT_SIGNAL(clicked()), d->searchLine, TQT_SLOT(clear()));
+    connect(d->clearButton, TQ_SIGNAL(clicked()), d->searchLine, TQ_SLOT(clear()));
 }
 
 TDEListViewSearchLine *TDEListViewSearchLineWidget::searchLine() const

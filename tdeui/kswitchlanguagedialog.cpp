@@ -122,7 +122,7 @@ KSwitchLanguageDialog::KSwitchLanguageDialog(
     
     KPushButton *addLangButton = new KPushButton(i18n("Add fallback language"), d->page, "addLangButton");
     TQToolTip::add(addLangButton, i18n("Adds one more language which will be used if other translations do not contain proper translation"));
-    connect(addLangButton, TQT_SIGNAL(clicked()), this, TQT_SLOT(slotAddLanguageButton()));
+    connect(addLangButton, TQ_SIGNAL(clicked()), this, TQ_SLOT(slotAddLanguageButton()));
     addButtonHorizontalLayout->addWidget(addLangButton);
     addButtonHorizontalLayout->addStretch();
     
@@ -291,9 +291,9 @@ void KSwitchLanguageDialogPrivate::addLanguageButton(const TQString & languageCo
     
     TQObject::connect(
         languageButton, 
-        TQT_SIGNAL(activated( const TQString &)), 
+        TQ_SIGNAL(activated( const TQString &)), 
         p,
-        TQT_SLOT(languageOnButtonChanged(const TQString &))
+        TQ_SLOT(languageOnButtonChanged(const TQString &))
         );
     
     LanguageRowData languageRowData;
@@ -305,9 +305,9 @@ void KSwitchLanguageDialogPrivate::addLanguageButton(const TQString & languageCo
         
         TQObject::connect(
             removeButton, 
-            TQT_SIGNAL(clicked()),
+            TQ_SIGNAL(clicked()),
             p,
-            TQT_SLOT(removeButtonClicked())
+            TQ_SLOT(removeButtonClicked())
             );
     }
         

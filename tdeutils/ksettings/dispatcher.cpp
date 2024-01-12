@@ -80,7 +80,7 @@ void Dispatcher::registerInstance( TDEInstance * instance, TQObject * recv, cons
     sig->connect( recv, slot );
 
     ++m_instanceInfo[ instanceName ].count;
-    connect( recv, TQT_SIGNAL( destroyed( TQObject * ) ), this, TQT_SLOT( unregisterInstance( TQObject * ) ) );
+    connect( recv, TQ_SIGNAL( destroyed( TQObject * ) ), this, TQ_SLOT( unregisterInstance( TQObject * ) ) );
 }
 
 TDEConfig * Dispatcher::configForInstanceName( const TQCString & instanceName )

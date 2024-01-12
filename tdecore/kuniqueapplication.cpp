@@ -324,11 +324,11 @@ KUniqueApplication::KUniqueApplication(bool allowStyles, bool GUIenabled, bool c
 
   if (s_nofork) {
     // Can't call newInstance directly from the constructor since it's virtual...
-    TQTimer::singleShot( 0, this, TQT_SLOT(newInstanceNoFork()) );
+    TQTimer::singleShot( 0, this, TQ_SLOT(newInstanceNoFork()) );
   }
   else {
     // Force to handle DCOP requests (newInstance call)
-    TQTimer::singleShot( 0, this, TQT_SLOT(processDelayed()));
+    TQTimer::singleShot( 0, this, TQ_SLOT(processDelayed()));
   }
 }
 
@@ -345,11 +345,11 @@ KUniqueApplication::KUniqueApplication(Display *display, TQt::HANDLE visual,
 
   if (s_nofork) {
     // Can't call newInstance directly from the constructor since it's virtual...
-    TQTimer::singleShot( 0, this, TQT_SLOT(newInstanceNoFork()) );
+    TQTimer::singleShot( 0, this, TQ_SLOT(newInstanceNoFork()) );
   }
   else {
     // Force to handle DCOP requests (newInstance call)
-    TQTimer::singleShot( 0, this, TQT_SLOT(processDelayed()));
+    TQTimer::singleShot( 0, this, TQ_SLOT(processDelayed()));
   }
 }
 #endif
@@ -380,7 +380,7 @@ void KUniqueApplication::newInstanceNoFork()
   if (dcopClient()->isSuspended())
   {
     // Try again later.
-    TQTimer::singleShot( 200, this, TQT_SLOT(newInstanceNoFork()) );
+    TQTimer::singleShot( 200, this, TQ_SLOT(newInstanceNoFork()) );
     return;
   }
   
@@ -421,7 +421,7 @@ KUniqueApplication::delayRequest(const TQCString &fun, const TQByteArray &data)
   d->requestList.append(request);
   if (!d->processingRequest)
   {
-     TQTimer::singleShot(0, this, TQT_SLOT(processDelayed()));
+     TQTimer::singleShot(0, this, TQ_SLOT(processDelayed()));
   }
 }
 
@@ -431,7 +431,7 @@ KUniqueApplication::processDelayed()
   if (dcopClient()->isSuspended())
   {
     // Try again later.
-    TQTimer::singleShot( 200, this, TQT_SLOT(processDelayed()));
+    TQTimer::singleShot( 200, this, TQ_SLOT(processDelayed()));
     return;
   }
   d->processingRequest = true;

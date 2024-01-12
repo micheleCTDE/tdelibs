@@ -57,7 +57,7 @@ HighContrastStyleConfig::HighContrastStyleConfig(
             "/highcontraststyle/Settings/wideLines", false);
     wideLinesBox->setChecked(originalWideLinesState);
 
-    connect(wideLinesBox, TQT_SIGNAL(toggled(bool)), TQT_SLOT(updateChanged()));
+    connect(wideLinesBox, TQ_SIGNAL(toggled(bool)), TQ_SLOT(updateChanged()));
 }
 
 HighContrastStyleConfig::~HighContrastStyleConfig()

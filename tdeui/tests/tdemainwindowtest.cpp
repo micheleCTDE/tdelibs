@@ -9,7 +9,7 @@
 
 MainWindow::MainWindow()
 {
-    TQTimer::singleShot( 2*1000, this, TQT_SLOT( showMessage() ) );
+    TQTimer::singleShot( 2*1000, this, TQ_SLOT( showMessage() ) );
 
     setCentralWidget( new TQLabel( "foo", this ) );
 

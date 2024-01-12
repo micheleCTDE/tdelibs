@@ -93,12 +93,12 @@ KMimeTypeChooser::KMimeTypeChooser( const TQString &text,
     ((TQBoxLayout*)btns->layout())->addStretch(1);
     d->btnEditMimeType = new TQPushButton( i18n("&Edit..."), btns );
 
-    connect( d->btnEditMimeType, TQT_SIGNAL(clicked()), this, TQT_SLOT(editMimeType()) );
+    connect( d->btnEditMimeType, TQ_SIGNAL(clicked()), this, TQ_SLOT(editMimeType()) );
     d->btnEditMimeType->setEnabled( false );
-    connect( d->lvMimeTypes, TQT_SIGNAL( doubleClicked ( TQListViewItem * )),
-             this, TQT_SLOT( editMimeType()));
-    connect( d->lvMimeTypes, TQT_SIGNAL(currentChanged(TQListViewItem*)),
-             this, TQT_SLOT(slotCurrentChanged(TQListViewItem*)) );
+    connect( d->lvMimeTypes, TQ_SIGNAL( doubleClicked ( TQListViewItem * )),
+             this, TQ_SLOT( editMimeType()));
+    connect( d->lvMimeTypes, TQ_SIGNAL(currentChanged(TQListViewItem*)),
+             this, TQ_SLOT(slotCurrentChanged(TQListViewItem*)) );
 
     TQWhatsThis::add( d->btnEditMimeType, i18n(
         "Click this button to display the familiar TDE mime type editor.") );
@@ -193,8 +193,8 @@ void KMimeTypeChooser::editMimeType()
     return;
   TQString mt = (d->lvMimeTypes->currentItem()->parent())->text( 0 ) + "/" + (d->lvMimeTypes->currentItem())->text( 0 );
   // thanks to libkonq/konq_operations.cpp
-  connect( KSycoca::self(), TQT_SIGNAL(databaseChanged()),
-           this, TQT_SLOT(slotSycocaDatabaseChanged()) );
+  connect( KSycoca::self(), TQ_SIGNAL(databaseChanged()),
+           this, TQ_SLOT(slotSycocaDatabaseChanged()) );
   TQString keditfiletype = TQString::fromLatin1("keditfiletype");
   KRun::runCommand( keditfiletype
                     + " --parent " + TQString::number( (ulong)topLevelWidget()->winId())

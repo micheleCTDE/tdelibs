@@ -616,7 +616,7 @@ RenderLayer::showScrollbar(TQt::Orientation o, bool show)
         sb->show();
         if (!m_scrollMediator)
             m_scrollMediator = new RenderScrollMediator(this);
-        m_scrollMediator->connect(sb, TQT_SIGNAL(valueChanged(int)), TQT_SLOT(slotValueChanged()));
+        m_scrollMediator->connect(sb, TQ_SIGNAL(valueChanged(int)), TQ_SLOT(slotValueChanged()));
     }
     else if (!show && sb) {
         delete sb;

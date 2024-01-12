@@ -65,11 +65,11 @@ TDEConfigDialog::TDEConfigDialog( TQWidget *parent, const char *name,
     setName(genericName);
   }
 
-  connect(this, TQT_SIGNAL(okClicked()), this, TQT_SLOT(updateSettings()));
-  connect(this, TQT_SIGNAL(applyClicked()), this, TQT_SLOT(updateSettings()));
-  connect(this, TQT_SIGNAL(applyClicked()), this, TQT_SLOT(updateButtons()));
-  connect(this, TQT_SIGNAL(defaultClicked()), this, TQT_SLOT(updateWidgetsDefault()));
-  connect(this, TQT_SIGNAL(defaultClicked()), this, TQT_SLOT(updateButtons()));
+  connect(this, TQ_SIGNAL(okClicked()), this, TQ_SLOT(updateSettings()));
+  connect(this, TQ_SIGNAL(applyClicked()), this, TQ_SLOT(updateSettings()));
+  connect(this, TQ_SIGNAL(applyClicked()), this, TQ_SLOT(updateButtons()));
+  connect(this, TQ_SIGNAL(defaultClicked()), this, TQ_SLOT(updateWidgetsDefault()));
+  connect(this, TQ_SIGNAL(defaultClicked()), this, TQ_SLOT(updateButtons()));
 
   d->manager = new TDEConfigDialogManager(this, config);
   setupManagerConnections(d->manager);
@@ -150,12 +150,12 @@ void TDEConfigDialog::addPageInternal(TQWidget *page,
 
 void TDEConfigDialog::setupManagerConnections(TDEConfigDialogManager *manager)
 {
-  connect(manager, TQT_SIGNAL(settingsChanged()), this, TQT_SLOT(settingsChangedSlot()));
-  connect(manager, TQT_SIGNAL(widgetModified()), this, TQT_SLOT(updateButtons()));
+  connect(manager, TQ_SIGNAL(settingsChanged()), this, TQ_SLOT(settingsChangedSlot()));
+  connect(manager, TQ_SIGNAL(widgetModified()), this, TQ_SLOT(updateButtons()));
 
-  connect(this, TQT_SIGNAL(okClicked()), manager, TQT_SLOT(updateSettings()));
-  connect(this, TQT_SIGNAL(applyClicked()), manager, TQT_SLOT(updateSettings()));
-  connect(this, TQT_SIGNAL(defaultClicked()), manager, TQT_SLOT(updateWidgetsDefault()));
+  connect(this, TQ_SIGNAL(okClicked()), manager, TQ_SLOT(updateSettings()));
+  connect(this, TQ_SIGNAL(applyClicked()), manager, TQ_SLOT(updateSettings()));
+  connect(this, TQ_SIGNAL(defaultClicked()), manager, TQ_SLOT(updateWidgetsDefault()));
 }
 
 TDEConfigDialog* TDEConfigDialog::exists(const char* name)

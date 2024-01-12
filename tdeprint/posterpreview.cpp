@@ -54,8 +54,8 @@ PosterPreview::~PosterPreview()
 void PosterPreview::init()
 {
 	m_process = new TDEProcess;
-	connect( m_process, TQT_SIGNAL( receivedStderr( TDEProcess*, char*, int ) ), TQT_SLOT( slotProcessStderr( TDEProcess*, char*, int ) ) );
-	connect( m_process, TQT_SIGNAL( processExited( TDEProcess* ) ), TQT_SLOT( slotProcessExited( TDEProcess* ) ) );
+	connect( m_process, TQ_SIGNAL( receivedStderr( TDEProcess*, char*, int ) ), TQ_SLOT( slotProcessStderr( TDEProcess*, char*, int ) ) );
+	connect( m_process, TQ_SIGNAL( processExited( TDEProcess* ) ), TQ_SLOT( slotProcessExited( TDEProcess* ) ) );
 
 	m_cols = m_rows = m_pw = m_ph = m_mw = m_mh = 0;
 	m_dirty = false;
@@ -83,7 +83,7 @@ void PosterPreview::setDirty()
 	if ( !m_dirty )
 	{
 		m_dirty = true;
-		TQTimer::singleShot( 1, this, TQT_SLOT( updatePoster() ) );
+		TQTimer::singleShot( 1, this, TQ_SLOT( updatePoster() ) );
 	}
 }
 

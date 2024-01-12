@@ -283,9 +283,9 @@ bool TDEGlobalAccelPrivate::x11KeyPress( const XEvent *pEvent )
                 if( !recursion_block ) {
                         recursion_block = true;
 		        TQPopupMenu* pMenu = createPopupMenu( 0, KKeySequence(key) );
-		        connect( pMenu, TQT_SIGNAL(activated(int)), this, TQT_SLOT(slotActivated(int)) );
+		        connect( pMenu, TQ_SIGNAL(activated(int)), this, TQ_SLOT(slotActivated(int)) );
 		        pMenu->exec( TQPoint( 0, 0 ) );
-		        disconnect( pMenu, TQT_SIGNAL(activated(int)), this, TQT_SLOT(slotActivated(int)));
+		        disconnect( pMenu, TQ_SIGNAL(activated(int)), this, TQ_SLOT(slotActivated(int)));
 		        delete pMenu;
                         recursion_block = false;
                 }

@@ -87,7 +87,7 @@ KCookieServer::KCookieServer(const TQCString &name)
    mRequestList = new RequestList;
    mAdvicePending = false;
    mTimer = new TQTimer();
-   connect( mTimer, TQT_SIGNAL( timeout()), TQT_SLOT( slotSave()));
+   connect( mTimer, TQ_SIGNAL( timeout()), TQ_SLOT( slotSave()));
    mConfig = new TDEConfig("kcookiejarrc");
    mCookieJar->loadConfig( mConfig );
 
@@ -107,8 +107,8 @@ KCookieServer::KCookieServer(const TQCString &name)
    {
       mCookieJar->loadCookies( filename);
    }
-   connect(this, TQT_SIGNAL(windowUnregistered(long)),
-           this, TQT_SLOT(slotDeleteSessionCookies(long)));
+   connect(this, TQ_SIGNAL(windowUnregistered(long)),
+           this, TQ_SLOT(slotDeleteSessionCookies(long)));
 }
 
 KCookieServer::~KCookieServer()

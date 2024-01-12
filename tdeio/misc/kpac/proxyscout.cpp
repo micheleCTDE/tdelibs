@@ -105,8 +105,8 @@ namespace KPAC
             default:
                 return false;
         }
-        connect( m_downloader, TQT_SIGNAL( result( bool ) ),
-                 TQT_SLOT( downloadResult( bool ) ) );
+        connect( m_downloader, TQ_SIGNAL( result( bool ) ),
+                 TQ_SLOT( downloadResult( bool ) ) );
         return true;
     }
 

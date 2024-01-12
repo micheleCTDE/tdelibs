@@ -162,8 +162,8 @@ KNFSShare::KNFSShare() {
   d = new KNFSSharePrivate();
   if (TQFile::exists(d->exportsFile)) {
     KDirWatch::self()->addFile(d->exportsFile);
-    connect(KDirWatch::self(), TQT_SIGNAL(dirty (const TQString&)),this,
-   	        TQT_SLOT(slotFileChange(const TQString&)));
+    connect(KDirWatch::self(), TQ_SIGNAL(dirty (const TQString&)),this,
+   	        TQ_SLOT(slotFileChange(const TQString&)));
   }
 }
 

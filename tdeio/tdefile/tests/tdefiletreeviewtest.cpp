@@ -45,14 +45,14 @@ testFrame::testFrame():TDEMainWindow(0,"Test FileTreeView"),
 
    /* Connect to see the status bar */
    KStatusBar* sta = statusBar();
-   connect( treeView, TQT_SIGNAL( onItem( const TQString& )),
-	    sta, TQT_SLOT( message( const TQString& )));
+   connect( treeView, TQ_SIGNAL( onItem( const TQString& )),
+	    sta, TQ_SLOT( message( const TQString& )));
 
-   connect( treeView, TQT_SIGNAL( dropped( TQWidget*, TQDropEvent*, KURL::List& )),
-	    this, TQT_SLOT( urlsDropped( TQWidget*, TQDropEvent*, KURL::List& )));
+   connect( treeView, TQ_SIGNAL( dropped( TQWidget*, TQDropEvent*, KURL::List& )),
+	    this, TQ_SLOT( urlsDropped( TQWidget*, TQDropEvent*, KURL::List& )));
 
-   connect( treeView, TQT_SIGNAL( dropped( KURL::List&, KURL& )), this,
-	    TQT_SLOT( copyURLs( KURL::List&, KURL& )));
+   connect( treeView, TQ_SIGNAL( dropped( KURL::List&, KURL& )), this,
+	    TQ_SLOT( copyURLs( KURL::List&, KURL& )));
 
    treeView->addColumn( "File" );
    treeView->addColumn( "ChildCount" );
@@ -77,10 +77,10 @@ void testFrame::showPath( const KURL &url )
       if( dirOnlyMode ) treeView->setDirOnlyMode( nb, true );
       nb->setOpenPixmap( pixOpen );
 
-      connect( nb, TQT_SIGNAL(populateFinished(KFileTreeViewItem*)),
-	       this, TQT_SLOT(slotPopulateFinished(KFileTreeViewItem*)));
-      connect( nb, TQT_SIGNAL( directoryChildCount( KFileTreeViewItem *, int )),
-	       this, TQT_SLOT( slotSetChildCount( KFileTreeViewItem*, int )));
+      connect( nb, TQ_SIGNAL(populateFinished(KFileTreeViewItem*)),
+	       this, TQ_SLOT(slotPopulateFinished(KFileTreeViewItem*)));
+      connect( nb, TQ_SIGNAL( directoryChildCount( KFileTreeViewItem *, int )),
+	       this, TQ_SLOT( slotSetChildCount( KFileTreeViewItem*, int )));
       // nb->setChildRecurse(false );
 
       nb->setOpen(true);

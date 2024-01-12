@@ -412,15 +412,15 @@ void KURLBar::setListBox( KURLBarListBox *view )
     paletteChange( palette() );
     m_listBox->setFocusPolicy( TQWidget::TabFocus );
 
-    connect( m_listBox, TQT_SIGNAL( mouseButtonClicked( int, TQListBoxItem *, const TQPoint & ) ),
-             TQT_SLOT( slotSelected( int, TQListBoxItem * )));
-    connect( m_listBox, TQT_SIGNAL( dropped( TQDropEvent * )),
-             this, TQT_SLOT( slotDropped( TQDropEvent * )));
-    connect( m_listBox, TQT_SIGNAL( contextMenuRequested( TQListBoxItem *,
+    connect( m_listBox, TQ_SIGNAL( mouseButtonClicked( int, TQListBoxItem *, const TQPoint & ) ),
+             TQ_SLOT( slotSelected( int, TQListBoxItem * )));
+    connect( m_listBox, TQ_SIGNAL( dropped( TQDropEvent * )),
+             this, TQ_SLOT( slotDropped( TQDropEvent * )));
+    connect( m_listBox, TQ_SIGNAL( contextMenuRequested( TQListBoxItem *,
                                                       const TQPoint& )),
-             TQT_SLOT( slotContextMenuRequested( TQListBoxItem *, const TQPoint& )));
-    connect( m_listBox, TQT_SIGNAL( returnPressed( TQListBoxItem * ) ),
-             TQT_SLOT( slotSelected( TQListBoxItem * ) ));
+             TQ_SLOT( slotContextMenuRequested( TQListBoxItem *, const TQPoint& )));
+    connect( m_listBox, TQ_SIGNAL( returnPressed( TQListBoxItem * ) ),
+             TQ_SLOT( slotSelected( TQListBoxItem * ) ));
 }
 
 void KURLBar::setIconSize( int size )
@@ -985,7 +985,7 @@ KURLBarItemDialog::KURLBarItemDialog( bool allowGlobal, const KURL& url,
     }
     else
         m_appLocal = 0L;
-    connect(m_urlEdit->lineEdit(),TQT_SIGNAL(textChanged ( const TQString & )),this,TQT_SLOT(urlChanged(const TQString & )));
+    connect(m_urlEdit->lineEdit(),TQ_SIGNAL(textChanged ( const TQString & )),this,TQ_SLOT(urlChanged(const TQString & )));
     m_edit->setFocus();
     setMainWidget( box );
 }

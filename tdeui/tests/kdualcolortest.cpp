@@ -12,12 +12,12 @@ KDualColorWidget::KDualColorWidget(TQWidget *parent, const char *name)
     KDualColorButton *colorBtn =
         new KDualColorButton(lbl->colorGroup().text(),
                              lbl->colorGroup().background(), this);
-    connect(colorBtn, TQT_SIGNAL(fgChanged(const TQColor &)),
-            TQT_SLOT(slotFgChanged(const TQColor &)));
-    connect(colorBtn, TQT_SIGNAL(bgChanged(const TQColor &)),
-            TQT_SLOT(slotBgChanged(const TQColor &)));
-    connect(colorBtn, TQT_SIGNAL(currentChanged(KDualColorButton::DualColor)),
-            TQT_SLOT(slotCurrentChanged(KDualColorButton::DualColor)));
+    connect(colorBtn, TQ_SIGNAL(fgChanged(const TQColor &)),
+            TQ_SLOT(slotFgChanged(const TQColor &)));
+    connect(colorBtn, TQ_SIGNAL(bgChanged(const TQColor &)),
+            TQ_SLOT(slotBgChanged(const TQColor &)));
+    connect(colorBtn, TQ_SIGNAL(currentChanged(KDualColorButton::DualColor)),
+            TQ_SLOT(slotCurrentChanged(KDualColorButton::DualColor)));
     
     TQHBoxLayout *layout = new TQHBoxLayout(this, 5);
     layout->addWidget(colorBtn, 0);

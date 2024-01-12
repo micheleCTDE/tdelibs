@@ -44,7 +44,7 @@ namespace Arts { class KFloatWatchProxy_impl; }
  * \code
  *   StereoVolumeControl stereoVolumeControl = ...;
  *   KArtsFloatWatch *w = new KArtsFloatWatch(stereoVolumeControl, "scaleFactor_changed", this);
- *   connect(w, TQT_SIGNAL(valueChanged(float)), this, TQT_SLOT(setValue(float)));
+ *   connect(w, TQ_SIGNAL(valueChanged(float)), this, TQ_SLOT(setValue(float)));
  * \endcode
  */
 class KArtsFloatWatch : public TQObject {

@@ -103,15 +103,15 @@ void StdAddressBook::init( bool asynchronous )
       error( TQString( "Unable to open resource '%1'!" ).arg( (*it)->resourceName() ) );
       continue;
     }
-    connect( *it, TQT_SIGNAL( loadingFinished( Resource* ) ),
-             this, TQT_SLOT( resourceLoadingFinished( Resource* ) ) );
-    connect( *it, TQT_SIGNAL( savingFinished( Resource* ) ),
-             this, TQT_SLOT( resourceSavingFinished( Resource* ) ) );
+    connect( *it, TQ_SIGNAL( loadingFinished( Resource* ) ),
+             this, TQ_SLOT( resourceLoadingFinished( Resource* ) ) );
+    connect( *it, TQ_SIGNAL( savingFinished( Resource* ) ),
+             this, TQ_SLOT( resourceSavingFinished( Resource* ) ) );
 
-    connect( *it, TQT_SIGNAL( loadingError( Resource*, const TQString& ) ),
-             this, TQT_SLOT( resourceLoadingError( Resource*, const TQString& ) ) );
-    connect( *it, TQT_SIGNAL( savingError( Resource*, const TQString& ) ),
-             this, TQT_SLOT( resourceSavingError( Resource*, const TQString& ) ) );
+    connect( *it, TQ_SIGNAL( loadingError( Resource*, const TQString& ) ),
+             this, TQ_SLOT( resourceLoadingError( Resource*, const TQString& ) ) );
+    connect( *it, TQ_SIGNAL( savingError( Resource*, const TQString& ) ),
+             this, TQ_SLOT( resourceSavingError( Resource*, const TQString& ) ) );
   }
 
   Resource *res = standardResource();

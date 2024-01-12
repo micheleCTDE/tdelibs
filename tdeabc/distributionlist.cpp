@@ -275,7 +275,7 @@ DistributionListWatcher::DistributionListWatcher()
   mDirWatch = new KDirWatch;
   mDirWatch->addFile( locateLocal( "data", "tdeabc/distlists" ) );
   
-  connect( mDirWatch, TQT_SIGNAL( dirty( const TQString& ) ), TQT_SIGNAL( changed() ) );
+  connect( mDirWatch, TQ_SIGNAL( dirty( const TQString& ) ), TQ_SIGNAL( changed() ) );
   mDirWatch->startScan();
 }
 

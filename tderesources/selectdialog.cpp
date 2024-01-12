@@ -57,8 +57,8 @@ SelectDialog::SelectDialog( TQPtrList<Resource> list, TQWidget *parent,
   KButtonBox *buttonBox = new KButtonBox( this );
 
   buttonBox->addStretch();
-  buttonBox->addButton( KStdGuiItem::ok(), this, TQT_SLOT( accept() ) );
-  buttonBox->addButton( KStdGuiItem::cancel(), this, TQT_SLOT( reject() ) );
+  buttonBox->addButton( KStdGuiItem::ok(), this, TQ_SLOT( accept() ) );
+  buttonBox->addButton( KStdGuiItem::cancel(), this, TQ_SLOT( reject() ) );
   buttonBox->layout();
 
   mainLayout->addWidget( buttonBox );
@@ -75,10 +75,10 @@ SelectDialog::SelectDialog( TQPtrList<Resource> list, TQWidget *parent,
   }
 
   mResourceId->setCurrentItem( 0 );
-  connect( mResourceId, TQT_SIGNAL(returnPressed(TQListBoxItem*)),
-           TQT_SLOT(accept()) );
-  connect( mResourceId, TQT_SIGNAL( executed( TQListBoxItem* ) ),
-           TQT_SLOT( accept() ) );
+  connect( mResourceId, TQ_SIGNAL(returnPressed(TQListBoxItem*)),
+           TQ_SLOT(accept()) );
+  connect( mResourceId, TQ_SIGNAL( executed( TQListBoxItem* ) ),
+           TQ_SLOT( accept() ) );
 }
 
 Resource *SelectDialog::resource()

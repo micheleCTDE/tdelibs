@@ -51,8 +51,8 @@ class TQPixmap;
  * KURLLabel *address = new KURLLabel(this);
  * address->setText("My homepage");
  * address->setURL("http://www.home.com/~me");
- * connect(address, TQT_SIGNAL(leftClickedURL(const TQString&)),
- *                  TQT_SLOT(processMyURL(const TQString&)));
+ * connect(address, TQ_SIGNAL(leftClickedURL(const TQString&)),
+ *                  TQ_SLOT(processMyURL(const TQString&)));
  * \endcode
  *
  * In this example, the text "My homepage" would be displayed

@@ -87,7 +87,7 @@ KWindowListMenu::KWindowListMenu(TQWidget *parent, const char *name)
 {
     twin_module = new KWinModule(this);
 
-    connect(this, TQT_SIGNAL(activated(int)), TQT_SLOT(slotExec(int)));
+    connect(this, TQ_SIGNAL(activated(int)), TQ_SLOT(slotExec(int)));
 }
 
 KWindowListMenu::~KWindowListMenu()
@@ -127,9 +127,9 @@ void KWindowListMenu::init()
     map.clear();
 
     int unclutter = insertItem( i18n("Unclutter Windows"),
-                                this, TQT_SLOT( slotUnclutterWindows() ) );
+                                this, TQ_SLOT( slotUnclutterWindows() ) );
     int cascade = insertItem( i18n("Cascade Windows"),
-                              this, TQT_SLOT( slotCascadeWindows() ) );
+                              this, TQ_SLOT( slotCascadeWindows() ) );
 
     // if we only have one desktop we won't be showing titles, so put a separator in
     if (nd == 1)

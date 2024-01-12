@@ -114,7 +114,7 @@ RestartWidget::RestartWidget():TDEMainWindow()
     TQLabel* l = new TQLabel("This is for the testing of\nKMdiMainFrm::read/writeDockConfig().\n", this);
     TQCheckBox* b1 = new TQCheckBox("KMdiMainFrm close/restart", this);
     b1->toggle();
-    TQObject::connect(b1, TQT_SIGNAL(stateChanged(int)), this, TQT_SLOT(onStateChanged(int)));
+    TQObject::connect(b1, TQ_SIGNAL(stateChanged(int)), this, TQ_SLOT(onStateChanged(int)));
     bl->add(l);
     bl->add(b1);
     bl->setMargin(10);

@@ -56,12 +56,12 @@ public:
         : m_resolver( resolver ),
           m_timer( new TQTimer( this ) )
     {
-        connect( m_timer, TQT_SIGNAL( timeout() ), TQT_SLOT( slotProcessMimeIcons() ));
+        connect( m_timer, TQ_SIGNAL( timeout() ), TQ_SLOT( slotProcessMimeIcons() ));
 
-        connect( view->horizontalScrollBar(), TQT_SIGNAL( sliderMoved(int) ),
-                 TQT_SLOT( slotAdjust() ) );
-        connect( view->verticalScrollBar(), TQT_SIGNAL( sliderMoved(int) ),
-                 TQT_SLOT( slotAdjust() ) );
+        connect( view->horizontalScrollBar(), TQ_SIGNAL( sliderMoved(int) ),
+                 TQ_SLOT( slotAdjust() ) );
+        connect( view->verticalScrollBar(), TQ_SIGNAL( sliderMoved(int) ),
+                 TQ_SLOT( slotAdjust() ) );
 
         view->viewport()->installEventFilter( this );
     }

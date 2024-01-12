@@ -157,10 +157,10 @@ TDEApplicationTree::TDEApplicationTree( TQWidget *parent )
     addDesktopGroup( TQString::null );
     cleanupTree();
 
-    connect( this, TQT_SIGNAL( currentChanged(TQListViewItem*) ),
-            TQT_SLOT( slotItemHighlighted(TQListViewItem*) ) );
-    connect( this, TQT_SIGNAL( selectionChanged(TQListViewItem*) ),
-            TQT_SLOT( slotSelectionChanged(TQListViewItem*) ) );
+    connect( this, TQ_SIGNAL( currentChanged(TQListViewItem*) ),
+            TQ_SLOT( slotItemHighlighted(TQListViewItem*) ) );
+    connect( this, TQ_SIGNAL( selectionChanged(TQListViewItem*) ),
+            TQ_SLOT( slotSelectionChanged(TQListViewItem*) ) );
 }
 
 // ----------------------------------------------------------------------
@@ -404,7 +404,7 @@ void KOpenWithDlg::init( const TQString& _text, const TQString& _value )
   TQToolButton *clearButton = new TQToolButton( this );
   clearButton->setIconSet( BarIcon( "locationbar_erase" ) );
   clearButton->setFixedSize( clearButton->sizeHint() );
-  connect( clearButton, TQT_SIGNAL( clicked() ), TQT_SLOT( slotClear() ) );
+  connect( clearButton, TQ_SIGNAL( clicked() ), TQ_SLOT( slotClear() ) );
   TQToolTip::add( clearButton, i18n( "Clear input field" ) );
 
   hbox->addWidget( clearButton );
@@ -455,23 +455,23 @@ void KOpenWithDlg::init( const TQString& _text, const TQString& _value )
     edit->comboBox()->setAutoDeleteCompletionObject( true );
   }
 
-  connect ( edit, TQT_SIGNAL(returnPressed()), TQT_SLOT(slotOK()) );
-  connect ( edit, TQT_SIGNAL(textChanged(const TQString&)), TQT_SLOT(slotTextChanged()) );
+  connect ( edit, TQ_SIGNAL(returnPressed()), TQ_SLOT(slotOK()) );
+  connect ( edit, TQ_SIGNAL(textChanged(const TQString&)), TQ_SLOT(slotTextChanged()) );
 
   m_pTree = new TDEApplicationTree( this );
   topLayout->addWidget(m_pTree);
 
-  connect( m_pTree, TQT_SIGNAL( selected( const TQString&, const TQString&, const TQString& ) ),
-           TQT_SLOT( slotSelected( const TQString&, const TQString&, const TQString& ) ) );
-  connect( m_pTree, TQT_SIGNAL( highlighted( const TQString&, const TQString&, const TQString& ) ),
-           TQT_SLOT( slotHighlighted( const TQString&, const TQString&, const TQString& ) ) );
-  connect( m_pTree, TQT_SIGNAL( doubleClicked(TQListViewItem*) ),
-           TQT_SLOT( slotDbClick() ) );
+  connect( m_pTree, TQ_SIGNAL( selected( const TQString&, const TQString&, const TQString& ) ),
+           TQ_SLOT( slotSelected( const TQString&, const TQString&, const TQString& ) ) );
+  connect( m_pTree, TQ_SIGNAL( highlighted( const TQString&, const TQString&, const TQString& ) ),
+           TQ_SLOT( slotHighlighted( const TQString&, const TQString&, const TQString& ) ) );
+  connect( m_pTree, TQ_SIGNAL( doubleClicked(TQListViewItem*) ),
+           TQ_SLOT( slotDbClick() ) );
 
   terminal = new TQCheckBox( i18n("Run in &terminal"), this );
   if (bReadOnly)
      terminal->hide();
-  connect(terminal, TQT_SIGNAL(toggled(bool)), TQT_SLOT(slotTerminalToggled(bool)));
+  connect(terminal, TQ_SIGNAL(toggled(bool)), TQ_SLOT(slotTerminalToggled(bool)));
 
   topLayout->addWidget(terminal);
 
@@ -509,10 +509,10 @@ void KOpenWithDlg::init( const TQString& _text, const TQString& _value )
 
   d->ok = b->addButton( KStdGuiItem::ok() );
   d->ok->setDefault( true );
-  connect(  d->ok, TQT_SIGNAL( clicked() ), TQT_SLOT( slotOK() ) );
+  connect(  d->ok, TQ_SIGNAL( clicked() ), TQ_SLOT( slotOK() ) );
 
   TQPushButton* cancel = b->addButton(  KStdGuiItem::cancel() );
-  connect(  cancel, TQT_SIGNAL( clicked() ), TQT_SLOT( reject() ) );
+  connect(  cancel, TQ_SIGNAL( clicked() ), TQ_SLOT( reject() ) );
 
   b->layout();
   topLayout->addWidget( b );

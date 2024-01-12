@@ -80,8 +80,8 @@ KMWDriverTest::KMWDriverTest(TQWidget *parent, const char *name)
 	lay3->addWidget(m_settings,0);
 	lay3->addStretch(1);
 
-	connect(m_test,TQT_SIGNAL(clicked()),TQT_SLOT(slotTest()));
-	connect(m_settings,TQT_SIGNAL(clicked()),TQT_SLOT(slotSettings()));
+	connect(m_test,TQ_SIGNAL(clicked()),TQ_SLOT(slotTest()));
+	connect(m_settings,TQ_SIGNAL(clicked()),TQ_SLOT(slotSettings()));
 }
 
 KMWDriverTest::~KMWDriverTest()

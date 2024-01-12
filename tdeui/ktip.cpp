@@ -304,10 +304,10 @@ KTipDialog::KTipDialog(KTipDatabase *db, TQWidget *parent, const char *name)
     TDEConfigGroup config(kapp->config(), "TipOfDay");
     mTipOnStart->setChecked(config.readBoolEntry("RunOnStart", true));
 
-    connect(next, TQT_SIGNAL(clicked()), this, TQT_SLOT(nextTip()));
-    connect(prev, TQT_SIGNAL(clicked()), this, TQT_SLOT(prevTip()));
-    connect(ok, TQT_SIGNAL(clicked()), this, TQT_SLOT(accept()));
-    connect(mTipOnStart, TQT_SIGNAL(toggled(bool)), this, TQT_SLOT(showOnStart(bool)));
+    connect(next, TQ_SIGNAL(clicked()), this, TQ_SLOT(nextTip()));
+    connect(prev, TQ_SIGNAL(clicked()), this, TQ_SLOT(prevTip()));
+    connect(ok, TQ_SIGNAL(clicked()), this, TQ_SLOT(accept()));
+    connect(mTipOnStart, TQ_SIGNAL(toggled(bool)), this, TQ_SLOT(showOnStart(bool)));
 
     ok->setFocus();
 

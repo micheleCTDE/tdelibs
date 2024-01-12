@@ -273,14 +273,14 @@ KateFileTypeConfigTab::KateFileTypeConfigTab( TQWidget *parent )
   TQLabel *lHl = new TQLabel( i18n("&Filetype:"), hbHl );
   typeCombo = new TQComboBox( false, hbHl );
   lHl->setBuddy( typeCombo );
-  connect( typeCombo, TQT_SIGNAL(activated(int)),
-           this, TQT_SLOT(typeChanged(int)) );
+  connect( typeCombo, TQ_SIGNAL(activated(int)),
+           this, TQ_SLOT(typeChanged(int)) );
 
   TQPushButton *btnnew = new TQPushButton( i18n("&New"), hbHl );
-  connect( btnnew, TQT_SIGNAL(clicked()), this, TQT_SLOT(newType()) );
+  connect( btnnew, TQ_SIGNAL(clicked()), this, TQ_SLOT(newType()) );
 
   btndel = new TQPushButton( i18n("&Delete"), hbHl );
-  connect( btndel, TQT_SIGNAL(clicked()), this, TQT_SLOT(deleteType()) );
+  connect( btndel, TQ_SIGNAL(clicked()), this, TQ_SLOT(deleteType()) );
 
   gbProps = new TQGroupBox( 2, TQt::Horizontal, i18n("Properties"), this );
   layout->add (gbProps);
@@ -312,7 +312,7 @@ KateFileTypeConfigTab::KateFileTypeConfigTab( TQWidget *parent )
 
   TQToolButton *btnMTW = new TQToolButton(hbMT);
   btnMTW->setIconSet(TQIconSet(SmallIcon("wizard")));
-  connect(btnMTW, TQT_SIGNAL(clicked()), this, TQT_SLOT(showMTDlg()));
+  connect(btnMTW, TQ_SIGNAL(clicked()), this, TQ_SLOT(showMTDlg()));
 
   TQLabel *lprio = new TQLabel( i18n("Prio&rity:"), gbProps);
   priority = new KIntNumInput( gbProps );
@@ -322,12 +322,12 @@ KateFileTypeConfigTab::KateFileTypeConfigTab( TQWidget *parent )
 
   reload();
 
-  connect( name, TQT_SIGNAL( textChanged ( const TQString & ) ), this, TQT_SLOT( slotChanged() ) );
-  connect( section, TQT_SIGNAL( textChanged ( const TQString & ) ), this, TQT_SLOT( slotChanged() ) );
-  connect( varLine, TQT_SIGNAL( textChanged ( const TQString & ) ), this, TQT_SLOT( slotChanged() ) );
-  connect( wildcards, TQT_SIGNAL( textChanged ( const TQString & ) ), this, TQT_SLOT( slotChanged() ) );
-  connect( mimetypes, TQT_SIGNAL( textChanged ( const TQString & ) ), this, TQT_SLOT( slotChanged() ) );
-  connect( priority, TQT_SIGNAL( valueChanged ( int ) ), this, TQT_SLOT( slotChanged() ) );
+  connect( name, TQ_SIGNAL( textChanged ( const TQString & ) ), this, TQ_SLOT( slotChanged() ) );
+  connect( section, TQ_SIGNAL( textChanged ( const TQString & ) ), this, TQ_SLOT( slotChanged() ) );
+  connect( varLine, TQ_SIGNAL( textChanged ( const TQString & ) ), this, TQ_SLOT( slotChanged() ) );
+  connect( wildcards, TQ_SIGNAL( textChanged ( const TQString & ) ), this, TQ_SLOT( slotChanged() ) );
+  connect( mimetypes, TQ_SIGNAL( textChanged ( const TQString & ) ), this, TQ_SLOT( slotChanged() ) );
+  connect( priority, TQ_SIGNAL( valueChanged ( int ) ), this, TQ_SLOT( slotChanged() ) );
 
   TQWhatsThis::add( btnnew, i18n("Create a new file type.") );
   TQWhatsThis::add( btndel, i18n("Delete the current file type.") );
@@ -519,9 +519,9 @@ void KateViewFileTypeAction::init()
   m_doc = 0;
   subMenus.setAutoDelete( true );
 
-  popupMenu()->insertItem ( i18n("None"), this, TQT_SLOT(setType(int)), 0,  0);
+  popupMenu()->insertItem ( i18n("None"), this, TQ_SLOT(setType(int)), 0,  0);
 
-  connect(popupMenu(),TQT_SIGNAL(aboutToShow()),this,TQT_SLOT(slotAboutToShow()));
+  connect(popupMenu(),TQ_SIGNAL(aboutToShow()),this,TQ_SLOT(slotAboutToShow()));
 }
 
 void KateViewFileTypeAction::updateMenu (Kate::Document *doc)
@@ -551,12 +551,12 @@ void KateViewFileTypeAction::slotAboutToShow()
 
       int m = subMenusName.findIndex (hlSection);
       names << hlName;
-      subMenus.at(m)->insertItem ( hlName, this, TQT_SLOT(setType(int)), 0,  z+1);
+      subMenus.at(m)->insertItem ( hlName, this, TQ_SLOT(setType(int)), 0,  z+1);
     }
     else if (names.contains(hlName) < 1)
     {
       names << hlName;
-      popupMenu()->insertItem ( hlName, this, TQT_SLOT(setType(int)), 0,  z+1);
+      popupMenu()->insertItem ( hlName, this, TQ_SLOT(setType(int)), 0,  z+1);
     }
   }
 

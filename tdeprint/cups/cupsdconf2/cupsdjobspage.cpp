@@ -69,7 +69,7 @@ CupsdJobsPage::CupsdJobsPage(TQWidget *parent, const char *name)
 	m1->addWidget(maxjobsperprinter_, 4, 1);
 	m1->addWidget(maxjobsperuser_, 5, 1);
 
-	connect(keepjobhistory_, TQT_SIGNAL(toggled(bool)), TQT_SLOT(historyChanged(bool)));
+	connect(keepjobhistory_, TQ_SIGNAL(toggled(bool)), TQ_SLOT(historyChanged(bool)));
 	keepjobhistory_->setChecked(true);
 }
 

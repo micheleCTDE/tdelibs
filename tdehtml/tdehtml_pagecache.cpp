@@ -108,7 +108,7 @@ TDEHTMLPageCacheEntry::fetchData(TQObject *recvObj, const char *recvSlot)
   int fd = dup(m_file->handle());
   lseek(fd, 0, SEEK_SET);
   TDEHTMLPageCacheDelivery *delivery = new TDEHTMLPageCacheDelivery(fd);
-  recvObj->connect(delivery, TQT_SIGNAL(emitData(const TQByteArray&)), recvSlot);
+  recvObj->connect(delivery, TQ_SIGNAL(emitData(const TQByteArray&)), recvSlot);
   delivery->recvObj = recvObj;
   return delivery;
 }
@@ -210,7 +210,7 @@ TDEHTMLPageCache::fetchData(long id, TQObject *recvObj, const char *recvSlot)
   if (!d->deliveryActive)
   {
      d->deliveryActive = true;
-     TQTimer::singleShot(20, this, TQT_SLOT(sendData()));
+     TQTimer::singleShot(20, this, TQ_SLOT(sendData()));
   }
 }
 
@@ -265,7 +265,7 @@ TDEHTMLPageCache::sendData()
      byteArray.resetRawData(buf, n);
      d->delivery.append( delivery );
   }
-  TQTimer::singleShot(0, this, TQT_SLOT(sendData()));
+  TQTimer::singleShot(0, this, TQ_SLOT(sendData()));
 }
 
 void

@@ -181,8 +181,8 @@ KSambaShare::KSambaShare() {
   if (TQFile::exists(d->smbConf)) {
     KDirWatch::self()->addFile(d->smbConf);
     KDirWatch::self()->addFile(FILESHARECONF);
-    connect(KDirWatch::self(), TQT_SIGNAL(dirty (const TQString&)),this,
-   	        TQT_SLOT(slotFileChange(const TQString&)));
+    connect(KDirWatch::self(), TQ_SIGNAL(dirty (const TQString&)),this,
+   	        TQ_SLOT(slotFileChange(const TQString&)));
   } 
 }
 

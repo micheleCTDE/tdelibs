@@ -53,14 +53,14 @@ KImageFilePreview::KImageFilePreview( TQWidget *parent )
     autoPreview = new TQCheckBox( i18n("&Automatic preview"), this );
     autoPreview->setChecked( autoMode );
     hb->addWidget( autoPreview );
-    connect( autoPreview, TQT_SIGNAL(toggled(bool)), TQT_SLOT(toggleAuto(bool)) );
+    connect( autoPreview, TQ_SIGNAL(toggled(bool)), TQ_SLOT(toggleAuto(bool)) );
 
     previewButton = new KPushButton( SmallIconSet("thumbnail"), i18n("&Preview"), this );
     hb->addWidget( previewButton );
-    connect( previewButton, TQT_SIGNAL(clicked()), TQT_SLOT(showPreview()) );
+    connect( previewButton, TQ_SIGNAL(clicked()), TQ_SLOT(showPreview()) );
 
     timer = new TQTimer( this );
-    connect( timer, TQT_SIGNAL(timeout()), TQT_SLOT(showPreview()) );
+    connect( timer, TQ_SIGNAL(timeout()), TQ_SLOT(showPreview()) );
 
     setSupportedMimeTypes( TDEIO::PreviewJob::supportedMimeTypes() );
 }
@@ -109,14 +109,14 @@ void KImageFilePreview::showPreview( const KURL &url, bool force )
             if ( force ) // explicitly requested previews shall always be generated!
                 m_job->setIgnoreMaximumSize( true );
             
-            connect( m_job, TQT_SIGNAL( result( TDEIO::Job * )),
-                     this, TQT_SLOT( slotResult( TDEIO::Job * )));
-            connect( m_job, TQT_SIGNAL( gotPreview( const KFileItem*,
+            connect( m_job, TQ_SIGNAL( result( TDEIO::Job * )),
+                     this, TQ_SLOT( slotResult( TDEIO::Job * )));
+            connect( m_job, TQ_SIGNAL( gotPreview( const KFileItem*,
                                                 const TQPixmap& )),
-                     TQT_SLOT( gotPreview( const KFileItem*, const TQPixmap& ) ));
+                     TQ_SLOT( gotPreview( const KFileItem*, const TQPixmap& ) ));
 
-            connect( m_job, TQT_SIGNAL( failed( const KFileItem* )),
-                     this, TQT_SLOT( slotFailed( const KFileItem* ) ));
+            connect( m_job, TQ_SIGNAL( failed( const KFileItem* )),
+                     this, TQ_SLOT( slotFailed( const KFileItem* ) ));
 	}
     }
 }

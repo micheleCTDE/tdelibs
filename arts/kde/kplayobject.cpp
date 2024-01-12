@@ -179,7 +179,7 @@ void KDE::PlayObject::play()
 			if ( d->creator )
 				delete d->creator;
 			d->creator = new KDE::PlayObjectCreator( d->server );
-			d->creator->create( d->url, d->createBUS, this, TQT_SLOT( attachPlayObject( Arts::PlayObject ) ) );
+			d->creator->create( d->url, d->createBUS, this, TQ_SLOT( attachPlayObject( Arts::PlayObject ) ) );
 			kdDebug( 400 ) << "KDE::PlayObject::play(): creator called" << endl;
 			d->internalState = Arts::posPlaying;
 		}

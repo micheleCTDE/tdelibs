@@ -43,10 +43,10 @@ KAnimWidget::KAnimWidget( const TQString& icons, int size, TQWidget *parent,
   : TQFrame( parent, name ),
     d( new KAnimWidgetPrivate )
 {
-  connect( &d->timer, TQT_SIGNAL(timeout()), this, TQT_SLOT(slotTimerUpdate()));
+  connect( &d->timer, TQ_SIGNAL(timeout()), this, TQ_SLOT(slotTimerUpdate()));
 
   if (parent && parent->inherits( "TDEToolBar" ))
-    connect(parent, TQT_SIGNAL(modechange()), this, TQT_SLOT(updateIcons()));
+    connect(parent, TQ_SIGNAL(modechange()), this, TQ_SLOT(updateIcons()));
 
   d->loadingCompleted = false;
   d->size = size;

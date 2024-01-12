@@ -129,11 +129,11 @@ KateCodeCompletion::KateCodeCompletion( KateView* view )
   m_completionPopup->setFocusProxy( m_view->m_viewInternal );
 
   m_pArgHint = new KateArgHint( m_view );
-  connect( m_pArgHint, TQT_SIGNAL(argHintHidden()),
-           this, TQT_SIGNAL(argHintHidden()) );
+  connect( m_pArgHint, TQ_SIGNAL(argHintHidden()),
+           this, TQ_SIGNAL(argHintHidden()) );
 
-  connect( m_view, TQT_SIGNAL(cursorPositionChanged()),
-           this, TQT_SLOT(slotCursorPosChanged()) );
+  connect( m_view, TQ_SIGNAL(cursorPositionChanged()),
+           this, TQ_SLOT(slotCursorPosChanged()) );
 }
 
 KateCodeCompletion::~KateCodeCompletion()
@@ -185,7 +185,7 @@ bool KateCodeCompletion::eventFilter( TQObject *o, TQEvent *e )
    }
 
    if ( e->type() == TQEvent::MouseButtonPress ) {
-    TQTimer::singleShot(0, this, TQT_SLOT(showComment()));
+    TQTimer::singleShot(0, this, TQ_SLOT(showComment()));
     return false;
    }
 
@@ -207,7 +207,7 @@ void KateCodeCompletion::handleKey (TQKeyEvent *e)
         (e->key() == Key_Home ) || (e->key() == Key_End)   ||
         (e->key() == Key_Prior) || (e->key() == Key_Next ))
   {
-    TQTimer::singleShot(0,this,TQT_SLOT(showComment()));
+    TQTimer::singleShot(0,this,TQ_SLOT(showComment()));
     TQApplication::sendEvent( m_completionListBox, (TQEvent*)e );
     return;
   }
@@ -324,7 +324,7 @@ void KateCodeCompletion::updateBox( bool )
   m_completionListBox->setFocus();
   m_completionPopup->show();
 
-  TQTimer::singleShot(0,this,TQT_SLOT(showComment()));
+  TQTimer::singleShot(0,this,TQ_SLOT(showComment()));
 }
 
 void KateCodeCompletion::showArgHint ( TQStringList functionList, const TQString& strWrapping, const TQString& strDelimiter )

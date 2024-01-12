@@ -34,8 +34,8 @@
     <item> slots </item>
     <item> foreach </item>
     <item> forever </item>
-    <item> SIGNAL </item>
-    <item> SLOT </item>
+    <item> Q_SIGNAL </item>
+    <item> Q_SLOT </item>
     <!-- http://qt-project.org/doc/qt-4.8/QApplication.html#macros -->
     <item> qApp </item>
     <!-- http://qt-project.org/doc/qt-4.8/qcoreapplication.html#macros -->
