@@ -120,12 +120,12 @@
     <include location="global" impldecl="in declaration">ksqueezedtextlabel.h</include>
     <include location="global" impldecl="in implementation">kactivelabel.h</include>
 </includes>
-<Q_SLOTS>
+<slots>
     <slot>init()</slot>
     <slot>addError( const TQString &amp; error )</slot>
     <slot>setURL( const TQString &amp; url )</slot>
     <slot>clear()</slot>
-</Q_SLOTS>
+</slots>
 <layoutdefaults spacing="6" margin="11"/>
 <layoutfunctions spacing="KDialog::spacingHint" margin="KDialog::marginHint"/>
 </UI>

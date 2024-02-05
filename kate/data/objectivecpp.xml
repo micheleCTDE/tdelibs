@@ -166,9 +166,7 @@
       <item> TQ_SCRIPTABLE </item>
       <item> TQ_SETS </item>
       <item> TQ_SIGNAL </item>
-      <item> TQ_SIGNALS </item>
       <item> TQ_SLOT </item>
-      <item> TQ_SLOTS </item>
       <item> TQ_UNUSED </item>
       <item> connect </item>
       <item> disconnect </item>
