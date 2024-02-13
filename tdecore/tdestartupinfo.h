@@ -28,7 +28,7 @@ DEALINGS IN THE SOFTWARE.
 #include <sys/types.h>
 #include <tqobject.h>
 
-#ifdef Q_WS_X11 // FIXME(E): Redo in a less X11-specific way
+#ifdef TQ_WS_X11 // FIXME(E): Redo in a less X11-specific way
 
 #include <tqcstring.h>
 #include <tqstring.h>
@@ -688,6 +688,6 @@ class TDECORE_EXPORT TDEStartupInfoData
         TDEStartupInfoDataPrivate* d;
     };
 
-#endif //Q_WS_X11
+#endif //TQ_WS_X11
 
 #endif

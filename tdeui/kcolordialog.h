@@ -25,7 +25,7 @@
 #ifndef KDELIBS_KCOLORDIALOG_H
 #define KDELIBS_KCOLORDIALOG_H
 
-#ifdef Q_WS_QWS
+#ifdef TQ_WS_QWS
 // FIXME(E): Do we need the KColorDialog extra functionality in Qt Embedded?
 #include <tqcolordialog.h>
 #define KColorDialog QColorDialog
@@ -491,6 +491,6 @@ class TDEUI_EXPORT KColorDialog : public KDialogBase
     KColorDialogPrivate *d;
 };
 
-#endif		// !Q_WS_QWS
+#endif		// !TQ_WS_QWS
 #endif		// KDELIBS_KCOLORDIALOG_H
 

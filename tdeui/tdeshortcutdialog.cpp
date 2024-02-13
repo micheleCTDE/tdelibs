@@ -21,7 +21,7 @@
 
 #include <tqvariant.h>
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 	#define XK_XKB_KEYS
 	#define XK_MISCELLANY
 	#include <X11/Xlib.h>	// For x11Event()
@@ -37,7 +37,7 @@
 		#undef FocusOut
 		#undef FocusIn
 	#endif
-#elif defined(Q_WS_WIN)
+#elif defined(TQ_WS_WIN)
 # include <kkeyserver.h>
 #endif
 
@@ -121,7 +121,7 @@ TDEShortcutDialog::TDEShortcutDialog( const TDEShortcut& shortcut, bool bQtShort
 	s_showMore = TDEConfigGroup(TDEGlobal::config(), "General").readBoolEntry("ShowAlternativeShortcutConfig", s_showMore);
 	updateDetails();
 
-	#ifdef Q_WS_X11
+	#ifdef TQ_WS_X11
 	kapp->installX11EventFilter( this );	// Allow button to capture X Key Events.
 	#endif
 }
@@ -276,7 +276,7 @@ void TDEShortcutDialog::slotMultiKeyMode( bool bOn )
 	}
 }
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 /* we don't use the generic Qt code on X11 because it allows us 
  to grab the keyboard so that all keypresses are seen
  */
@@ -387,7 +387,7 @@ void TDEShortcutDialog::x11KeyReleaseEvent( XEvent* pEvent )
 		updateShortcutDisplay();
 	}
 }
-#elif defined(Q_WS_WIN)
+#elif defined(TQ_WS_WIN)
 void TDEShortcutDialog::keyPressEvent( TQKeyEvent * e )
 {
 	kdDebug() << e->text() << " " << (int)e->text()[0].latin1()<<  " " << (int)e->ascii() << endl;

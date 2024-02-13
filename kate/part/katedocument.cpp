@@ -1986,7 +1986,7 @@ void KateDocument::configDialog()
                                       KDialogBase::Ok,
                                       kapp->mainWidget() );
 
-#ifndef Q_WS_WIN //TODO: reenable
+#ifndef TQ_WS_WIN //TODO: reenable
   KWin::setIcons( kd->winId(), kapp->icon(), kapp->miniIcon() );
 #endif
 

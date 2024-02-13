@@ -22,7 +22,7 @@
 */
 
 #include <tqwidget.h>
-#ifdef Q_WS_X11 //FIXME
+#ifdef TQ_WS_X11 //FIXME
 #include "twinmodule.h"
 #include "twin.h"
 #include <X11/Xatom.h>

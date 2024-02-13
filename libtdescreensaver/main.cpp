@@ -89,7 +89,7 @@ protected:
 
 
 //----------------------------------------------------------------------------
-#if defined(Q_WS_QWS) || defined(Q_WS_MACX)
+#if defined(TQ_WS_QWS) || defined(TQ_WS_MACX)
 typedef WId Window;
 #endif
 
@@ -131,7 +131,7 @@ KDE_EXPORT int main(int argc, char *argv[])
         saveWin = atol(args->getOption("window-id"));
     }
 
-#ifdef Q_WS_X11 //FIXME
+#ifdef TQ_WS_X11 //FIXME
     if (args->isSet("root"))
     {
         saveWin = RootWindow(tqt_xdisplay(), tqt_xscreen());

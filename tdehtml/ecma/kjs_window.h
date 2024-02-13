@@ -288,7 +288,7 @@ namespace KJS {
     TQGuardedPtr<tdehtml::ChildFrame> m_frame;
   };
 
-#ifdef Q_WS_QWS
+#ifdef TQ_WS_QWS
   class Konqueror : public ObjectImp {
     friend class KonquerorFunc;
   public:

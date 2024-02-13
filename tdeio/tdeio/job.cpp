@@ -73,7 +73,7 @@ extern "C" {
 #ifdef Q_OS_UNIX
 #include <utime.h>
 #endif
-#if defined Q_WS_X11
+#if defined TQ_WS_X11
 #include <netwm.h>
 #include <fixx11h.h>
 #endif
@@ -391,7 +391,7 @@ TQWidget *Job::window() const
 
 void Job::updateUserTimestamp( unsigned long time )
 {
-#if defined Q_WS_X11
+#if defined TQ_WS_X11
   if( d->m_userTimestamp == 0 || NET::timestampCompare( time, d->m_userTimestamp ) > 0 )
       d->m_userTimestamp = time;
 #endif
@@ -4695,7 +4695,7 @@ TQString CacheInfo::cachedFileName()
 
 TQFile *CacheInfo::cachedFile()
 {
-#ifdef Q_WS_WIN
+#ifdef TQ_WS_WIN
    const char *mode = (readWrite ? "rb+" : "rb");
 #else
    const char *mode = (readWrite ? "r+" : "r");

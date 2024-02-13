@@ -191,7 +191,7 @@ static void setIcon(TQWidget *w, const TQString &iconName)
     TQPixmap icon = DesktopIcon(iconName);
     TQPixmap miniIcon = SmallIcon(iconName);
     w->setIcon( icon ); //standard X11
-#if defined Q_WS_X11 && ! defined K_WS_QTONLY
+#if defined TQ_WS_X11 && ! defined K_WS_QTONLY
     KWin::setIcons(w->winId(), icon, miniIcon );
 #endif
 }

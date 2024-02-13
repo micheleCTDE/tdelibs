@@ -67,13 +67,13 @@ private:
 	void keyPressed( KKey key );
 	void updateDetails();
 
-	#ifdef Q_WS_X11
+	#ifdef TQ_WS_X11
 	virtual bool x11Event( XEvent *pEvent );
 	//void x11EventKeyPress( XEvent *pEvent );
 	void x11KeyPressEvent( XEvent* pEvent );
 	void x11KeyReleaseEvent( XEvent* pEvent );
 	#endif
-	#ifdef Q_WS_WIN
+	#ifdef TQ_WS_WIN
 	virtual void keyPressEvent( TQKeyEvent * e );
 	virtual bool event(TQEvent * e);
 	#endif

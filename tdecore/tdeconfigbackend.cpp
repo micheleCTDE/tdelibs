@@ -353,7 +353,7 @@ bool TDEConfigINIBackEnd::parseConfigFiles()
     TQStringList tdercs = TDEGlobal::dirs()->
       findAllResources("config", TQString::fromLatin1("kdeglobals"));
 
-#ifdef Q_WS_WIN
+#ifdef TQ_WS_WIN
     TQString etc_tderc = TQFile::decodeName( TQCString(getenv("WINDIR")) + "\\tderc" );
 #else
     TQString etc_tderc = TQString::fromLatin1("/etc/tderc");

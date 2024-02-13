@@ -150,7 +150,7 @@ bool KURLDrag::decode( const TQMimeSource *e, KURL::List &uris, TQMap<TQString,T
     return false; // Couldn't decode the URLs
 }
 
-#ifdef Q_WS_QWS
+#ifdef TQ_WS_QWS
 bool KURLDrag::decode( TQStringList const &e, KURL::List &uris )
 {
 	TQStringList::ConstIterator end(e.end());

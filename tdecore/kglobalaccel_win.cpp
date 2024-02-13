@@ -20,7 +20,7 @@
 #include "config.h"
 
 #include <tqwindowdefs.h>
-#ifdef Q_WS_WIN
+#ifdef TQ_WS_WIN
 
 #include "kglobalaccel_win.h"
 #include "kglobalaccel.h"
@@ -161,7 +161,7 @@ bool TDEGlobalAccelPrivate::grabKey( const KKeyServer::Key& key, bool bGrab, TDE
 
         bool failed = false;
         if( bGrab ) {
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
         	failed = handler.error( true ); // sync now
 #endif
         	// If grab failed, then ungrab any grabs that could possibly succeed
@@ -342,4 +342,4 @@ void TDEGlobalAccelPrivate::slotActivated( int iAction )
 
 #include "kglobalaccel_win.moc"
 
-#endif // !Q_WS_WIN
+#endif // !TQ_WS_WIN

@@ -27,7 +27,7 @@
 
 #include <tqwidget.h>
 #include <tqapplication.h>
-#ifdef Q_WS_X11 //FIXME
+#ifdef TQ_WS_X11 //FIXME
 
 #include "netwm.h"
 

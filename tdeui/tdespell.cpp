@@ -380,7 +380,7 @@ KSpell::setUpDialog( bool reallyuseprogressbar )
   connect( this, TQ_SIGNAL(progress(unsigned int)),
 	   ksdlg, TQ_SLOT(slotProgress(unsigned int)) );
 
-#ifdef Q_WS_X11 // FIXME(E): Implement for Qt/Embedded
+#ifdef TQ_WS_X11 // FIXME(E): Implement for Qt/Embedded
   KWin::setIcons( ksdlg->winId(), kapp->icon(), kapp->miniIcon() );
 #endif
   if ( modaldlg )

@@ -41,7 +41,7 @@
 #include <tdelocale.h>
 #include <iostream>
 
-#ifdef Q_WS_WIN 
+#ifdef TQ_WS_WIN 
 //TODO: one day gradient can be added for win98/winnt5+
 // ask system properties on windows
 #ifndef SPI_GETGRADIENTCAPTIONS

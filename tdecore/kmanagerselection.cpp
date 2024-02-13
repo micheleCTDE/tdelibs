@@ -41,7 +41,7 @@ DEALINGS IN THE SOFTWARE.
 #endif
 
 #include <tqobject.h>
-#ifdef Q_WS_X11 // FIXME(E)
+#ifdef TQ_WS_X11 // FIXME(E)
 
 #include "kmanagerselection.h"
 

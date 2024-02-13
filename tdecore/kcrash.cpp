@@ -53,7 +53,7 @@
 
 #include <../tdeinit/tdelauncher_cmds.h>
 
-#if defined Q_WS_X11
+#if defined TQ_WS_X11
 #include <X11/Xlib.h>
 #endif
 
@@ -160,14 +160,14 @@ TDECrash::defaultCrashHandler (int sig)
           // argument 0 has to be drkonqi
           argv[i++] = "drkonqi";
 
-#if defined Q_WS_X11
+#if defined TQ_WS_X11
           // start up on the correct display
           argv[i++] = "-display";
           if ( tqt_xdisplay() )
             argv[i++] = XDisplayString(tqt_xdisplay());
           else
             argv[i++] = getenv("DISPLAY");
-#elif defined(Q_WS_QWS)
+#elif defined(TQ_WS_QWS)
           // start up on the correct display
           argv[i++] = "-display";
           argv[i++] = getenv("QWS_DISPLAY");
@@ -351,9 +351,9 @@ static char *getDisplay()
 /*
  don't test for a value from tqglobal.h but instead distinguish
  Qt/X11 from Qt/Embedded by the fact that Qt/E apps have -DQWS
- on the commandline (which in tqglobal.h however triggers Q_WS_QWS,
+ on the commandline (which in tqglobal.h however triggers TQ_WS_QWS,
  but we don't want to include that here) (Simon)
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
  */
 #if !defined(QWS)
    display = getenv("DISPLAY");

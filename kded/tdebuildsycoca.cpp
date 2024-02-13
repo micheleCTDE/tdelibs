@@ -462,7 +462,7 @@ void KBuildSycoca::createMenu(TQString caption, TQString name, VFolderMenu::SubM
 bool KBuildSycoca::recreate()
 {
   TQString path(sycocaPath());
-#ifdef Q_WS_WIN
+#ifdef TQ_WS_WIN
   printf("tdebuildsycoca: path='%s'\n", (const char*)path);
 #endif
 

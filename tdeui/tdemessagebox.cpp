@@ -45,7 +45,7 @@
 #include <kiconloader.h>
 #include <tdeglobalsettings.h>
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 #include <X11/Xlib.h>
 #endif
 
@@ -432,7 +432,7 @@ KMessageBox::questionYesNoListWId(WId parent_id, const TQString &text,
                        buttonYes, buttonNo);
     if( options & PlainCaption )
         dialog->setPlainCaption( caption );
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     if( parent == NULL && parent_id )
         XSetTransientForHint( tqt_xdisplay(), dialog->winId(), parent_id );
 #endif
@@ -483,7 +483,7 @@ KMessageBox::questionYesNoCancelWId(WId parent_id,
                        buttonYes, buttonNo);
     if( options & PlainCaption )
         dialog->setPlainCaption( caption );
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     if( parent == NULL && parent_id )
         XSetTransientForHint( tqt_xdisplay(), dialog->winId(), parent_id );
 #endif
@@ -565,7 +565,7 @@ KMessageBox::warningYesNoListWId(WId parent_id, const TQString &text,
                        buttonYes, buttonNo);
     if( options & PlainCaption )
         dialog->setPlainCaption( caption );
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     if( parent == NULL && parent_id )
         XSetTransientForHint( tqt_xdisplay(), dialog->winId(), parent_id );
 #endif
@@ -637,7 +637,7 @@ KMessageBox::warningContinueCancelListWId(WId parent_id, const TQString &text,
                        buttonContinue, KStdGuiItem::cancel() );
     if( options & PlainCaption )
         dialog->setPlainCaption( caption );
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     if( parent == NULL && parent_id )
         XSetTransientForHint( tqt_xdisplay(), dialog->winId(), parent_id );
 #endif
@@ -713,7 +713,7 @@ KMessageBox::warningYesNoCancelListWId(WId parent_id, const TQString &text,
                        buttonYes, buttonNo);
     if( options & PlainCaption )
         dialog->setPlainCaption( caption );
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     if( parent == NULL && parent_id )
         XSetTransientForHint( tqt_xdisplay(), dialog->winId(), parent_id );
 #endif
@@ -764,7 +764,7 @@ KMessageBox::errorListWId(WId parent_id,  const TQString &text, const TQStringLi
                        KStdGuiItem::ok() );
     if( options & PlainCaption )
         dialog->setPlainCaption( caption );
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     if( parent == NULL && parent_id )
         XSetTransientForHint( tqt_xdisplay(), dialog->winId(), parent_id );
 #endif
@@ -794,7 +794,7 @@ KMessageBox::detailedErrorWId(WId parent_id,  const TQString &text,
                        KStdGuiItem::ok() );
     if( options & PlainCaption )
         dialog->setPlainCaption( caption );
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     if( parent == NULL && parent_id )
         XSetTransientForHint( tqt_xdisplay(), dialog->winId(), parent_id );
 #endif
@@ -841,7 +841,7 @@ KMessageBox::sorryWId(WId parent_id, const TQString &text,
                        KStdGuiItem::ok() );
     if( options & PlainCaption )
         dialog->setPlainCaption( caption );
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     if( parent == NULL && parent_id )
         XSetTransientForHint( tqt_xdisplay(), dialog->winId(), parent_id );
 #endif
@@ -871,7 +871,7 @@ KMessageBox::detailedSorryWId(WId parent_id, const TQString &text,
                        KStdGuiItem::ok() );
     if( options & PlainCaption )
         dialog->setPlainCaption( caption );
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     if( parent == NULL && parent_id )
         XSetTransientForHint( tqt_xdisplay(), dialog->winId(), parent_id );
 #endif
@@ -917,7 +917,7 @@ KMessageBox::informationListWId(WId parent_id,const TQString &text, const TQStri
                        KStdGuiItem::ok() );
     if( options & PlainCaption )
         dialog->setPlainCaption( caption );
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     if( parent == NULL && parent_id )
         XSetTransientForHint( tqt_xdisplay(), dialog->winId(), parent_id );
 #endif

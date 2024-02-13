@@ -16,7 +16,7 @@
 
 #include <kpixmap.h>
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 
 #include <tqstring.h>
 #include <tqpixmap.h>

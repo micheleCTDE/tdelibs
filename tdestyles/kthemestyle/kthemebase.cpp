@@ -439,7 +439,7 @@ void KThemeBase::readConfig( TQt::GUIStyle /*style*/ )
     {
         if ( config.entryList( configFileName + widgetEntries[ i ] ).size() )
             applyResourceGroup( &config, i );
-#ifndef Q_WS_QWS //FIXME
+#ifndef TQ_WS_QWS //FIXME
 
         else
         {
@@ -617,7 +617,7 @@ void KThemeBase::applyConfigFile( TQSettings& config )
         d->overrideWindowForeground = false;
 
 
-#ifndef Q_WS_QWS //FIXME
+#ifndef TQ_WS_QWS //FIXME
 
     for ( int input = 0; input < WIDGETS; ++input )
     {
@@ -1111,7 +1111,7 @@ TQColorGroup* KThemeBase::makeColorGroup( const TQColor &fg, const TQColor &bg,
 
 void KThemeBase::applyMiscResourceGroup( TQSettings *config )
 {
-#ifndef Q_WS_QWS //FIXME
+#ifndef TQ_WS_QWS //FIXME
     d->props.erase( "Misc" ); // clear the old property
 
     TQString base = configFileName + "Misc/";
@@ -1181,7 +1181,7 @@ static TQColor readColorEntry( Prop& prop, TQString setting, const TQColor& def 
 
 void KThemeBase::readMiscResourceGroup()
 {
-#ifndef Q_WS_QWS //FIXME
+#ifndef TQ_WS_QWS //FIXME
     Prop & prop = d->props[ "Misc" ];
 
     sbPlacement = ( SButton ) readNumEntry( prop, "SButtonPosition",
@@ -1198,7 +1198,7 @@ void KThemeBase::readMiscResourceGroup()
 
 void KThemeBase::applyResourceGroup( TQSettings *config, int i )
 {
-#ifndef Q_WS_QWS //FIXME
+#ifndef TQ_WS_QWS //FIXME
     TQString tmpStr;
     int tmpVal;
 
@@ -1357,7 +1357,7 @@ void KThemeBase::applyResourceGroup( TQSettings *config, int i )
 void KThemeBase::readResourceGroup( int i, TQString *pixnames, TQString *brdnames,
                                     bool *loadArray )
 {
-#ifndef Q_WS_QWS //FIXME
+#ifndef TQ_WS_QWS //FIXME
     if ( loadArray[ i ] == true )
     {
         return ; // already been preloaded.

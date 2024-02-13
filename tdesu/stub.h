@@ -98,7 +98,7 @@ protected:
      * desired. By default, it returns the value returned by KCookie.
      */
     virtual TQCString display() { return m_pCookie->display(); }
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     /**
      * See display.
      */

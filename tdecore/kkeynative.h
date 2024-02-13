@@ -25,7 +25,7 @@
 
 #include <tdeshortcut.h>
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 typedef union _XEvent XEvent;
 #endif
 
@@ -45,7 +45,7 @@ class TDECORE_EXPORT KKeyNative
 	 */
 	KKeyNative();
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 	/**
 	 * Extracts a new native key from the given xevent.
 	 * @param xevent the XEvent that contains the key
@@ -76,7 +76,7 @@ class TDECORE_EXPORT KKeyNative
 	 */
 	void clear();
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 	/**
 	 * Initializes the native key by extracting the information
 	 * from the given xevent.
@@ -205,7 +205,7 @@ class TDECORE_EXPORT KKeyNative
 	 */
 	static bool keyboardHasWinKey();
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 	/**
 	 * Returns the equivalent X modifier mask of the given modifier flag.
 	 * @param modFlag the mod flags to test

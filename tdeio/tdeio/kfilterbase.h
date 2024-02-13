@@ -24,7 +24,7 @@
 
 #include <tdelibs_export.h>
 
-#ifdef Q_WS_WIN
+#ifdef TQ_WS_WIN
 #undef ERROR //avoid conflicts
 #endif
 

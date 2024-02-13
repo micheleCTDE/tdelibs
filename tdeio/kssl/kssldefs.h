@@ -20,7 +20,7 @@
 #ifndef __kssldefs_h
 #define __kssldefs_h
 
-#ifdef Q_WS_WIN
+#ifdef TQ_WS_WIN
 #include "ksslconfig_win.h"
 #else
 #include "ksslconfig.h"

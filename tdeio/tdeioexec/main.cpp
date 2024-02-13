@@ -204,7 +204,7 @@ void KIOExec::slotRunApp()
 
     kdDebug() << "EXEC " << KShell::joinArgs( params ) << endl;
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     // propagate the startup indentification to the started process
     TDEStartupInfoId id;
     id.initId( kapp->startupId());
@@ -215,7 +215,7 @@ void KIOExec::slotRunApp()
     proc << params;
     proc.start( TDEProcess::Block );
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     TDEStartupInfo::resetStartupEnv();
 #endif
 

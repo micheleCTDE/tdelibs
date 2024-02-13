@@ -965,7 +965,7 @@ TQString KFileItem::getToolTipText(int maxcount)
   if(!timeStr.isEmpty())
     tip += start + i18n("Modified:") + mid +
            timeStr + end;
-#ifndef Q_WS_WIN //TODO: show win32-specific permissions
+#ifndef TQ_WS_WIN //TODO: show win32-specific permissions
   TQString userStr = user();
   TQString groupStr = group();
   if(!userStr.isEmpty() || !groupStr.isEmpty())

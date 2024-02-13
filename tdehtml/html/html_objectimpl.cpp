@@ -267,7 +267,7 @@ void HTMLAppletElementImpl::attach()
 {
     TDEHTMLView* w = getDocument()->view();
 
-#ifndef Q_WS_QWS // FIXME?
+#ifndef TQ_WS_QWS // FIXME?
     DOMString codeBase = getAttribute( ATTR_CODEBASE );
     DOMString code = getAttribute( ATTR_CODE );
     if ( !codeBase.isEmpty() )
