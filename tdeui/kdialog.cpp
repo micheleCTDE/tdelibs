@@ -41,7 +41,7 @@
 #include <tqpushbutton.h>
 
 #include "config.h"
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 #include <netwm.h>
 #endif
 
@@ -130,7 +130,7 @@ void KDialog::setPlainCaption( const TQString &caption )
 {
   TQDialog::setCaption( caption );
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
   NETWinInfo info( tqt_xdisplay(), winId(), tqt_xrootwin(), 0 );
   info.setName( caption.utf8().data() );
 #endif

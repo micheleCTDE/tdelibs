@@ -60,7 +60,7 @@ class KateTextCursor
       return stream;
     }
 
-#ifndef Q_WS_WIN //not needed
+#ifndef TQ_WS_WIN //not needed
     friend void tqSwap(KateTextCursor & c1, KateTextCursor & c2) {
       KateTextCursor tmp = c1;
       c1 = c2;

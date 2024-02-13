@@ -44,7 +44,7 @@ return list;
 void KSSLCertificateHome::setDefaultCertificate(TQString name, TQString host, bool send, bool prompt) {
 KSimpleConfig cfg("ksslauthmap", false);
 
-#ifdef Q_WS_WIN //temporary 
+#ifdef TQ_WS_WIN //temporary 
    cfg.setGroup(host);
 #else
    cfg.setGroup(KResolver::domainToAscii(host));
@@ -156,7 +156,7 @@ KSSLPKCS12* KSSLCertificateHome::getCertificateByHost(TQString host, TQString pa
 TQString KSSLCertificateHome::getDefaultCertificateName(TQString host, KSSLAuthAction *aa) {
 KSimpleConfig cfg("ksslauthmap", false);
 
-#ifdef Q_WS_WIN //temporary 
+#ifdef TQ_WS_WIN //temporary 
    if (!cfg.hasGroup(host)) {
 #else
    if (!cfg.hasGroup(KResolver::domainToAscii(host))) {
@@ -164,7 +164,7 @@ KSimpleConfig cfg("ksslauthmap", false);
       if (aa) *aa = AuthNone;
       return TQString::null;
    } else {
-#ifdef Q_WS_WIN //temporary 
+#ifdef TQ_WS_WIN //temporary 
       cfg.setGroup(host);
 #else
       cfg.setGroup(KResolver::domainToAscii(host));

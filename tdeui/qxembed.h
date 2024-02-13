@@ -25,7 +25,7 @@
 #include <tqwidget.h>
 #include <tdelibs_export.h>
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 
 class QXEmbedData;
 

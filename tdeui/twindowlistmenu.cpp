@@ -24,7 +24,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include <tqglobal.h>
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 
 #include "config.h"
 #include <tqpainter.h>
@@ -253,5 +253,5 @@ void KWindowListMenu::slotCascadeWindows()
 void KWindowListMenu::virtual_hook( int id, void* data )
 { TDEPopupMenu::virtual_hook( id, data ); }
 
-#endif // Q_WS_X11
+#endif // TQ_WS_X11
 

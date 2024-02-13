@@ -91,7 +91,7 @@ protected:
     virtual void showEvent( TQShowEvent* );
     virtual void resizeEvent( TQResizeEvent* );
     virtual bool eventFilter(TQObject *, TQEvent *);
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     virtual bool x11Event( XEvent* );
 #endif
     virtual void closeEvent( TQCloseEvent* );

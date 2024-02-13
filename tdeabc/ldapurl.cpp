@@ -36,7 +36,7 @@ LDAPUrl::LDAPUrl(const KURL &_url)
 {
   m_dn = path();
   if ( !TQDir::isRelativePath(m_dn) )
-#ifdef Q_WS_WIN
+#ifdef TQ_WS_WIN
     m_dn.remove(0,3); // e.g. "c:/"
 #else
     m_dn.remove(0,1);
@@ -48,7 +48,7 @@ void LDAPUrl::setDn( const TQString &dn)
 {
   m_dn = dn;
   if ( !TQDir::isRelativePath(m_dn) )
-#ifdef Q_WS_WIN
+#ifdef TQ_WS_WIN
     m_dn.remove(0,3); // e.g. "c:/"
 #else
     m_dn.remove(0,1);

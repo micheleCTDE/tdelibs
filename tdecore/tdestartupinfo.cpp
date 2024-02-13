@@ -33,8 +33,8 @@ DEALINGS IN THE SOFTWARE.
 #include <tqwidget.h>
 
 #include "config.h"
-#ifdef Q_WS_X11
-//#ifdef Q_WS_X11 // FIXME(E): Re-implement in a less X11 specific way
+#ifdef TQ_WS_X11
+//#ifdef TQ_WS_X11 // FIXME(E): Re-implement in a less X11 specific way
 #include <tqglobal.h>
 #ifdef HAVE_CONFIG_H
 #include <config.h>
@@ -46,13 +46,13 @@ DEALINGS IN THE SOFTWARE.
 #include <sys/time.h>
 #include <stdlib.h>
 #include <tqtimer.h>
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 #include <netwm.h>
 #endif
 #include <kdebug.h>
 #include <tdeapplication.h>
 #include <signal.h>
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 #include <twinmodule.h>
 #include <kxmessages.h>
 #include <twin.h>
@@ -93,7 +93,7 @@ struct TDEStartupInfoPrivate
         TQMap< TDEStartupInfoId, TDEStartupInfo::Data > silent_startups;
         // contains ASN's that had change: but no new: yet
         TQMap< TDEStartupInfoId, TDEStartupInfo::Data > uninited_startups;
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
         KWinModule* wm_module;
         KXMessages msgs;
 #endif
@@ -101,7 +101,7 @@ struct TDEStartupInfoPrivate
 	int flags;
 	TDEStartupInfoPrivate( int flags_P )
     	    :
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 	    msgs( NET_STARTUP_MSG, NULL, false ),
 #endif
 	      flags( flags_P ) {}
@@ -130,7 +130,7 @@ void TDEStartupInfo::init( int flags_P )
         return;
 
     d = new TDEStartupInfoPrivate( flags_P );
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     if( !( d->flags & DisableKWinModule ))
         {
         d->wm_module = new KWinModule( this );
@@ -505,7 +505,7 @@ void TDEStartupInfo::appStarted( const TQCString& startup_id )
         TDEStartupInfo::sendFinish( id );
     else if( getenv( "DISPLAY" ) != NULL ) // don't rely on tqt_xdisplay()
         {
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
         Display* disp = XOpenDisplay( NULL );
         if( disp != NULL )
             {
@@ -612,7 +612,7 @@ TDEStartupInfo::startup_t TDEStartupInfo::check_startup_internal( WId w_P, TDESt
             }
         return find_id( id, id_O, data_O ) ? Match : NoMatch;
         }
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     NETWinInfo info( tqt_xdisplay(),  w_P, tqt_xrootwin(),
         NET::WMWindowType | NET::WMPid | NET::WMState );
     pid_t pid = info.pid();
@@ -729,7 +729,7 @@ bool TDEStartupInfo::find_wclass( TQCString res_name, TQCString res_class,
     return false;
     }
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 static Atom net_startup_atom = None;
 
 static TQCString read_startup_id_property( WId w_P )
@@ -755,7 +755,7 @@ static TQCString read_startup_id_property( WId w_P )
 
 TQCString TDEStartupInfo::windowStartupId( WId w_P )
     {
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     if( net_startup_atom == None )
         net_startup_atom = XInternAtom( tqt_xdisplay(), NET_STARTUP_WINDOW, False );
     if( utf8_string_atom == None )
@@ -777,7 +777,7 @@ TQCString TDEStartupInfo::windowStartupId( WId w_P )
 
 void TDEStartupInfo::setWindowStartupId( WId w_P, const TQCString& id_P )
     {
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     if( id_P.isNull())
         return;
     if( net_startup_atom == None )
@@ -791,7 +791,7 @@ void TDEStartupInfo::setWindowStartupId( WId w_P, const TQCString& id_P )
 
 TQCString TDEStartupInfo::get_window_hostname( WId w_P )
     {
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     XTextProperty tp;
     char** hh;
     int cnt;

@@ -28,7 +28,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <tdepopupmenu.h>
 #include <tqmap.h>
 
-#ifdef Q_WS_X11 // not yet available for non-X11
+#ifdef TQ_WS_X11 // not yet available for non-X11
 
 class KWinModule;
 class KWindowListMenuPrivate;
@@ -65,6 +65,6 @@ private:
     KWindowListMenuPrivate *d;
 };
 
-#endif // Q_WS_X11
+#endif // TQ_WS_X11
 
 #endif

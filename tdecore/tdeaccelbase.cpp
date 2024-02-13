@@ -246,7 +246,7 @@ connect new key sequences
 }
 */
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 struct TDEAccelBase::X
 {
 	uint iAction, iSeq, iVari;
@@ -269,7 +269,7 @@ struct TDEAccelBase::X
 	bool operator >( const X& x )  { return compare( x ) > 0; }
 	bool operator <=( const X& x ) { return compare( x ) <= 0; }
 };
-#endif //Q_WS_X11
+#endif //TQ_WS_X11
 
 /*
 #1 Ctrl+A
@@ -315,7 +315,7 @@ struct TDEAccelBase::X
 
 bool TDEAccelBase::updateConnections()
 {
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 	kdDebug(125) << "TDEAccelBase::updateConnections()  this = " << this << endl;
 	// Retrieve the list of keys to be connected, sorted by priority.
 	//  (key, variation, seq)
@@ -414,11 +414,11 @@ bool TDEAccelBase::updateConnections()
 			<< (((*it).pAction) ? (*it).pAction->name() : TQString::null) << "'" << endl;
 	}
 #endif
-#endif //Q_WS_X11
+#endif //TQ_WS_X11
 	return true;
 }
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 // Construct a list of keys to be connected, sorted highest priority first.
 void TDEAccelBase::createKeyList( TQValueVector<struct X>& rgKeys )
 {
@@ -455,7 +455,7 @@ void TDEAccelBase::createKeyList( TQValueVector<struct X>& rgKeys )
 	// sort by priority: iVariation[of first key], iSequence, iAction
 	qHeapSort( rgKeys.begin(), rgKeys.end() );
 }
-#endif //Q_WS_X11
+#endif //TQ_WS_X11
 
 bool TDEAccelBase::insertConnection( TDEAccelAction* pAction )
 {

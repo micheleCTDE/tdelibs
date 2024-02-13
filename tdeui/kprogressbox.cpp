@@ -67,7 +67,7 @@ KProgressBoxDialog::KProgressBoxDialog(TQWidget* parent, const char* name,
       mMinDuration(2000),
       d(new KProgressBoxDialogPrivate)
 {
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     KWin::setIcons(winId(), kapp->icon(), kapp->miniIcon());
 #endif
     mShowTimer = new TQTimer(this);

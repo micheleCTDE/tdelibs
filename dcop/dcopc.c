@@ -24,7 +24,7 @@
 
 #include "config.h"
 #include <tqglobal.h>
-#if defined Q_WS_X11 && ! defined K_WS_QTONLY
+#if defined TQ_WS_X11 && ! defined K_WS_QTONLY
 #include <X11/Xlib.h>
 #include <X11/X.h>
 #include <X11/Xproto.h>

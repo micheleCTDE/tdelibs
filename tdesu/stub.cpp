@@ -95,7 +95,7 @@ int StubProcess::ConverseStub(int check)
 	} else if (line == "display") {
 	    writeLine(display());
 	} else if (line == "display_auth") {
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 	    writeLine(displayAuth());
 #else
 	    writeLine("");

@@ -72,7 +72,7 @@ void KWindowInfo::message( const TQString &text, const TQPixmap &pix, int timeou
 
 void KWindowInfo::permanent( const TQString &text )
 {
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     oldMiniIcon = KWin::icon( win->winId(), 16, 16, true );
     oldIcon = KWin::icon( win->winId(), 34, 34, false );
     if ( oldIcon.isNull() )
@@ -117,7 +117,7 @@ void KWindowInfo::display( const TQString &text, const TQPixmap &pix )
 
     win->setCaption( text );
     win->setIcon( icon );
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     KWin::setIcons( win->winId(), icon, icon );
 #endif
 }
@@ -135,7 +135,7 @@ void KWindowInfo::save()
     }
 
     oldText = win->caption();
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     oldMiniIcon = KWin::icon( win->winId(), 16, 16, true );
     oldIcon = KWin::icon( win->winId(), 34, 34, false );
     if ( oldIcon.isNull() )
@@ -162,7 +162,7 @@ void KWindowInfo::restore()
     }
 
     win->setIcon( oldIcon );
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     KWin::setIcons( win->winId(), oldIcon, oldMiniIcon );
 #endif
     win->setCaption( oldText );

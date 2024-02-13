@@ -68,7 +68,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <dcopclient.h>
 #include <dcopobject.h>
 
-#if defined Q_WS_X11 && ! defined K_WS_QTONLY
+#if defined TQ_WS_X11 && ! defined K_WS_QTONLY
 #include <X11/Xmd.h> 
 #endif
 extern "C" {
@@ -215,7 +215,7 @@ TQCString DCOPClient::iceauthPath()
 {
 #if defined(ICEAUTH_PATH)
     if (
-#       if defined(Q_WS_WIN)
+#       if defined(TQ_WS_WIN)
         access(ICEAUTH_PATH, 0) == 0
 #       else
         access(ICEAUTH_PATH, X_OK) == 0
@@ -266,9 +266,9 @@ static TQCString dcopServerFile(const TQCString &hostname, bool old)
         fprintf(stderr, "Aborting. $HOME is not set.\n");
         exit(1);
     }
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     TQCString disp = getenv("DISPLAY");
-#elif defined(Q_WS_QWS)
+#elif defined(TQ_WS_QWS)
     TQCString disp = getenv("QWS_DISPLAY");
 #else
     TQCString disp;
@@ -700,7 +700,7 @@ void DCOPClient::bindToApp()
 
 void DCOPClient::suspend()
 {
-#ifdef Q_WS_WIN //TODO: remove (win32 ports sometimes do not create notifiers)
+#ifdef TQ_WS_WIN //TODO: remove (win32 ports sometimes do not create notifiers)
     if (!d->notifier)
         return;
 #endif
@@ -710,7 +710,7 @@ void DCOPClient::suspend()
 
 void DCOPClient::resume()
 {
-#ifdef Q_WS_WIN //TODO: remove
+#ifdef TQ_WS_WIN //TODO: remove
     if (!d->notifier)
         return;
 #endif
@@ -720,7 +720,7 @@ void DCOPClient::resume()
 
 bool DCOPClient::isSuspended() const
 {
-#if defined(Q_WS_WIN) || defined(Q_WS_MAC) //TODO: REMOVE
+#if defined(TQ_WS_WIN) || defined(TQ_WS_MAC) //TODO: REMOVE
     if (!d->notifier)
         return false;
 #endif

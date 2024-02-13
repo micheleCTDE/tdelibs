@@ -68,7 +68,7 @@
 #include "config.h"
 #endif
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 #include <X11/Xlib.h> 
 
 // defined in qapplication_x11.cpp
@@ -930,7 +930,7 @@ public:
     TQCheckBox *cbDefaultColor;
     KColor defaultColor;
     KColor selColor;
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     QX11EventFilter oldfilter;
 #endif
 };
@@ -944,7 +944,7 @@ KColorDialog::KColorDialog( TQWidget *parent, const char *name, bool modal )
   d = new KColorDialogPrivate;
   d->bRecursion = true;
   d->bColorPicking = false;
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
   d->oldfilter = 0;
 #endif
   d->cbDefaultColor = 0L;
@@ -1177,7 +1177,7 @@ KColorDialog::KColorDialog( TQWidget *parent, const char *name, bool modal )
 
 KColorDialog::~KColorDialog()
 {
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     if (d->bColorPicking)
         tqt_set_x11_event_filter(d->oldfilter);
 #endif
@@ -1486,7 +1486,7 @@ void KColorDialog::showColor( const KColor &color, const TQString &name )
 
 static TQWidget *kde_color_dlg_widget = 0;
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 static int kde_color_dlg_handler(XEvent *event)
 {
     if (event->type == ButtonRelease)
@@ -1503,7 +1503,7 @@ void
 KColorDialog::slotColorPicker()
 {
     d->bColorPicking = true;
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     d->oldfilter = tqt_set_x11_event_filter(kde_color_dlg_handler);
 #endif
     kde_color_dlg_widget = this;
@@ -1517,7 +1517,7 @@ KColorDialog::mouseReleaseEvent( TQMouseEvent *e )
   if (d->bColorPicking)
   {
      d->bColorPicking = false;
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
      tqt_set_x11_event_filter(d->oldfilter);
      d->oldfilter = 0;
 #endif
@@ -1546,7 +1546,7 @@ KColorDialog::keyPressEvent( TQKeyEvent *e )
      if (e->key() == Key_Escape)
      {
         d->bColorPicking = false;
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
         tqt_set_x11_event_filter(d->oldfilter);
         d->oldfilter = 0;
 #endif

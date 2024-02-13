@@ -28,7 +28,7 @@
 #include "tdelocale.h"
 #include "tdeaboutdata.h"
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 #include <twin.h>
 #include <twinmodule.h>
 #include <qxembed.h>
@@ -61,14 +61,14 @@ public:
 KSystemTray::KSystemTray( TQWidget* parent, const char* name )
     : TQLabel( parent, name, (WFlags)WType_TopLevel )
 {
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     QXEmbed::initialize();
 #endif
 
     d = new KSystemTrayPrivate;
     d->actionCollection = new TDEActionCollection(this);
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     KWin::setSystemTrayWindowFor( winId(), parent?parent->topLevelWidget()->winId(): tqt_xrootwin() );
 #endif
     setBackgroundMode(X11ParentRelative);
@@ -84,7 +84,7 @@ KSystemTray::KSystemTray( TQWidget* parent, const char* name )
         new TDEAction(i18n("Minimize"), "view-restore", TDEShortcut(),
                     this, TQ_SLOT( minimizeRestoreAction() ),
                     d->actionCollection, "minimizeRestore");
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 	KWin::WindowInfo info = KWin::windowInfo( parentWidget()->winId() );
 	d->on_all_desktops = info.onAllDesktops();
 #else
@@ -244,7 +244,7 @@ void KSystemTray::activateOrHide()
     if ( !pw )
 	return;
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     KWin::WindowInfo info1 = KWin::windowInfo( pw->winId(), NET::XAWMState | NET::WMState );
     // mapped = visible (but possibly obscured)
     bool mapped = (info1.mappingState() == NET::Visible) && !info1.isMinimized();
@@ -288,7 +288,7 @@ void KSystemTray::minimizeRestore( bool restore )
     TQWidget* pw = parentWidget();
     if( !pw )
 	return;
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     KWin::WindowInfo info = KWin::windowInfo( pw->winId(), NET::WMGeometry | NET::WMDesktop );
     if ( restore )
     {
@@ -333,7 +333,7 @@ void KSystemTray::setPixmap( const TQPixmap& p )
 		iconPixmapToSet.convertFromImage(correctedImage);
 	}
 	TQLabel::setPixmap( iconPixmapToSet );
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 	KWin::setIcons( winId(), iconPixmapToSet, TQPixmap());
 #endif
 }

@@ -29,7 +29,7 @@
 
 #include <kipc.h>
 
-#ifdef Q_WS_WIN
+#ifdef TQ_WS_WIN
 #include <windows.h>
 #include "qt_windows.h"
 #include <win32_utils.h>
@@ -54,7 +54,7 @@ static TQRgb qt_colorref2qrgb(COLORREF col)
 #include <tqtextstream.h>
 #include <tqfile.h>
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 #include <X11/Xlib.h>
 #endif
 
@@ -315,7 +315,7 @@ TQColor TDEGlobalSettings::toolBarHighlightColor()
 
 TQColor TDEGlobalSettings::inactiveTitleColor()
 {
-#ifdef Q_WS_WIN
+#ifdef TQ_WS_WIN
     return qt_colorref2qrgb(GetSysColor(COLOR_INACTIVECAPTION));
 #else
     if (!_inactiveBackground)
@@ -327,7 +327,7 @@ TQColor TDEGlobalSettings::inactiveTitleColor()
 
 TQColor TDEGlobalSettings::inactiveTextColor()
 {
-#ifdef Q_WS_WIN
+#ifdef TQ_WS_WIN
     return qt_colorref2qrgb(GetSysColor(COLOR_INACTIVECAPTIONTEXT));
 #else
     if (!_inactiveForeground)
@@ -339,7 +339,7 @@ TQColor TDEGlobalSettings::inactiveTextColor()
 
 TQColor TDEGlobalSettings::activeTitleColor()
 {
-#ifdef Q_WS_WIN
+#ifdef TQ_WS_WIN
     return qt_colorref2qrgb(GetSysColor(COLOR_ACTIVECAPTION));
 #else
     initColors();
@@ -352,7 +352,7 @@ TQColor TDEGlobalSettings::activeTitleColor()
 
 TQColor TDEGlobalSettings::activeTextColor()
 {
-#ifdef Q_WS_WIN
+#ifdef TQ_WS_WIN
     return qt_colorref2qrgb(GetSysColor(COLOR_CAPTIONTEXT));
 #else
     TDEConfigGroup g( TDEGlobal::config(), "WM" );
@@ -788,7 +788,7 @@ TDEGlobalSettings::KMouseSettings & TDEGlobalSettings::mouseSettings()
         s_mouseSettings = new KMouseSettings;
         KMouseSettings & s = *s_mouseSettings; // for convenience
 
-#ifndef Q_WS_WIN
+#ifndef TQ_WS_WIN
         TDEConfigGroup g( TDEGlobal::config(), "Mouse" );
         TQString setting = g.readEntry("MouseButtonMapping");
         if (setting == "RightHanded")
@@ -797,7 +797,7 @@ TDEGlobalSettings::KMouseSettings & TDEGlobalSettings::mouseSettings()
             s.handed = KMouseSettings::LeftHanded;
         else
         {
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
             // get settings from X server
             // This is a simplified version of the code in input/mouse.cpp
             // Keep in sync !
@@ -822,9 +822,9 @@ TDEGlobalSettings::KMouseSettings & TDEGlobalSettings::mouseSettings()
         // FIXME(E): Implement in Qt Embedded
 #endif
         }
-#endif //Q_WS_WIN
+#endif //TQ_WS_WIN
     }
-#ifdef Q_WS_WIN
+#ifdef TQ_WS_WIN
     //not cached
     s_mouseSettings->handed = (GetSystemMetrics(SM_SWAPBUTTON) ? KMouseSettings::LeftHanded : KMouseSettings::RightHanded);
 #endif
@@ -833,7 +833,7 @@ TDEGlobalSettings::KMouseSettings & TDEGlobalSettings::mouseSettings()
 
 void TDEGlobalSettings::rereadMouseSettings()
 {
-#ifndef Q_WS_WIN
+#ifndef TQ_WS_WIN
     delete s_mouseSettings;
     s_mouseSettings = 0L;
 #endif
@@ -841,7 +841,7 @@ void TDEGlobalSettings::rereadMouseSettings()
 
 bool TDEGlobalSettings::isMultiHead()
 {
-#ifdef Q_WS_WIN
+#ifdef TQ_WS_WIN
     return GetSystemMetrics(SM_CMONITORS) > 1;
 #else
     TQCString multiHead = getenv("TDE_MULTIHEAD");

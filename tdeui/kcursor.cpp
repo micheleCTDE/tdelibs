@@ -49,7 +49,7 @@ TQCursor KCursor::handCursor()
                 TDEConfig *config = TDEGlobal::config();
                 TDEConfigGroupSaver saver( config, "General" );
 
-#ifndef Q_WS_WIN // this mask doesn't work too well on win32
+#ifndef TQ_WS_WIN // this mask doesn't work too well on win32
                 if ( config->readEntry("handCursorStyle", "Windows") == "Windows" )
                 {
                         static const unsigned char HAND_BITS[] = {
@@ -74,7 +74,7 @@ TQCursor KCursor::handCursor()
                         hand_cursor->handle();
                 }
                 else
-#endif //! Q_WS_WIN
+#endif //! TQ_WS_WIN
                         hand_cursor = new TQCursor(PointingHandCursor);
         }
 

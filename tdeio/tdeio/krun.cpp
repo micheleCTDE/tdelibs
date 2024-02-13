@@ -61,7 +61,7 @@
 #include <kde_file.h>
 #include <kstringhandler.h>
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 #include <twin.h>
 #endif
 
@@ -562,7 +562,7 @@ static pid_t runCommandInternal( TDEProcess* proc, const KService* service, cons
      return 0;
   }
   TQString bin = KRun::binaryName( binName, true );
-#ifdef Q_WS_X11 // Startup notification doesn't work with QT/E, service isn't needed without Startup notification
+#ifdef TQ_WS_X11 // Startup notification doesn't work with QT/E, service isn't needed without Startup notification
   bool silent;
   TQCString wmclass;
   TDEStartupInfoId id;
@@ -1471,7 +1471,7 @@ TDEProcessRunner::run(TDEProcess * p, const TQString & binName)
   return (new TDEProcessRunner(p, binName))->pid();
 }
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 pid_t
 TDEProcessRunner::run(TDEProcess * p, const TQString & binName, const TDEStartupInfoId& id )
 {
@@ -1493,7 +1493,7 @@ TDEProcessRunner::TDEProcessRunner(TDEProcess * p, const TQString & _binName )
       slotProcessExited( process_ );
 }
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 TDEProcessRunner::TDEProcessRunner(TDEProcess * p, const TQString & _binName, const TDEStartupInfoId& id )
   : TQObject(),
     process_(p),
@@ -1545,7 +1545,7 @@ TDEProcessRunner::slotProcessExited(TDEProcess * p)
       kapp->deref();
     }
   }
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
   if( !id_.none())
   {
       TDEStartupInfoData data;

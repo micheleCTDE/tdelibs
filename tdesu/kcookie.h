@@ -34,7 +34,7 @@ public:
      */
     TQCString display() { return m_Display; }
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     /**
      * Returns the X11 magic cookie, if available.
      */
@@ -74,7 +74,7 @@ private:
     bool m_bHaveICECookies;
 
     TQCString m_Display;
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     TQCString m_DisplayAuth;
 #endif
     TQCString m_DCOPSrv;

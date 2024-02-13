@@ -19,7 +19,7 @@
 #include <tqaccel.h>
 #include <tqcursor.h>
 
-#if defined Q_WS_X11 && ! defined K_WS_QTONLY
+#if defined TQ_WS_X11 && ! defined K_WS_QTONLY
 #include <X11/Xlib.h>
 #include <X11/Xutil.h>
 #else
@@ -62,7 +62,7 @@ void KFullscreenVideoWidget::windowActivationChange( bool )
 
 bool KFullscreenVideoWidget::x11Event( XEvent *event )
 {
-#if defined Q_WS_X11 && ! defined K_WS_QTONLY
+#if defined TQ_WS_X11 && ! defined K_WS_QTONLY
     if (event->type == ClientMessage &&
 	event->xclient.message_type ==
 		XInternAtom( tqt_xdisplay(), "VPO_RESIZE_NOTIFY", False ))
@@ -191,7 +191,7 @@ void KVideoWidget::embed( Arts::VideoPlayObject vpo )
 
 TQImage KVideoWidget::snapshot( Arts::VideoPlayObject vpo )
 {
-#if defined Q_WS_X11 && ! defined K_WS_QTONLY
+#if defined TQ_WS_X11 && ! defined K_WS_QTONLY
     Window root;
     Pixmap pixmap;
     XImage *xImage;
@@ -358,7 +358,7 @@ void KVideoWidget::resizeNotify( int width, int height )
 
 bool KVideoWidget::x11Event( XEvent *event )
 {
-#if defined Q_WS_X11 && ! defined K_WS_QTONLY
+#if defined TQ_WS_X11 && ! defined K_WS_QTONLY
     if (event->type == ClientMessage &&
 	event->xclient.message_type ==
 		XInternAtom( tqt_xdisplay(), "VPO_RESIZE_NOTIFY", False ))

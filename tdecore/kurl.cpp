@@ -47,7 +47,7 @@
 #include <tqtextcodec.h>
 #include <tqmutex.h>
 
-#ifdef Q_WS_WIN
+#ifdef TQ_WS_WIN
 # define KURL_ROOTDIR_PATH "C:/"
 #else
 # define KURL_ROOTDIR_PATH "/"
@@ -386,7 +386,7 @@ static TQString cleanpath(const TQString &_path, bool cleanDirSeparator, bool de
     orig_pos = pos;
   }
 
-#ifdef Q_WS_WIN // prepend drive letter if exists (js)
+#ifdef TQ_WS_WIN // prepend drive letter if exists (js)
   if (orig_pos >= 2 && isalpha(path[0].latin1()) && path[1]==':') {
     result.prepend(TQString(path[0])+":");
   }
@@ -670,7 +670,7 @@ void KURL::parse( const TQString& _url, int encoding_hint )
 
     // Node 1: Accept alpha or slash
     TQChar x = buf[pos++];
-#ifdef Q_WS_WIN
+#ifdef TQ_WS_WIN
     /* win32: accept <letter>: or <letter>:/ or <letter>:\ */
     const bool alpha = isalpha((int)x);
     if (alpha && len<2)
@@ -791,7 +791,7 @@ void KURL::parseURL( const TQString& _url, int encoding_hint )
 
   // Node 1: Accept alpha or slash
   TQChar x = buf[pos++];
-#ifdef Q_WS_WIN
+#ifdef TQ_WS_WIN
   /* win32: accept <letter>: or <letter>:/ or <letter>:\ */
   const bool alpha = isalpha((int)x);
   if (alpha && len<2)
@@ -1628,7 +1628,7 @@ TQString KURL::prettyURL( int _trailing, AdjustementFlags _flags) const
   TQString u = prettyURL(_trailing);
   if (_flags & StripFileProtocol && u.startsWith("file://")) {
     u.remove(0, 7);
-#ifdef Q_WS_WIN
+#ifdef TQ_WS_WIN
     return TQDir::convertSeparators(u);
 #endif
   }

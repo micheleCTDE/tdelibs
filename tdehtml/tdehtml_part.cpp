@@ -1251,7 +1251,7 @@ bool TDEHTMLPart::javaEnabled() const
 {
   if (onlyLocalReferences()) return false;
 
-#ifndef Q_WS_QWS
+#ifndef TQ_WS_QWS
   if( d->m_bJavaOverride )
       return d->m_bJavaForce;
   return d->m_bJavaEnabled;

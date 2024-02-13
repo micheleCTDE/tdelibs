@@ -53,7 +53,7 @@ public:
 TDEsuClient::TDEsuClient()
 {
     sockfd = -1;
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     TQCString display(getenv("DISPLAY"));
     if (display.isEmpty())
     {

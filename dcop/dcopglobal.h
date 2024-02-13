@@ -37,7 +37,7 @@
 #define DCOPReplyDelayed 6
 #define DCOPFind 7
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 #include <X11/Xlib.h>
 #include <X11/Xmd.h>
 #endif

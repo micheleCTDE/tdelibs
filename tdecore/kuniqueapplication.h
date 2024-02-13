@@ -68,7 +68,7 @@ public:
 		      bool GUIenabled=true,
 		      bool configUnique=false);
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
   /**
    * Constructor. Takes command line arguments from TDECmdLineArgs
    *

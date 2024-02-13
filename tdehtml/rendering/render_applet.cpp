@@ -32,7 +32,7 @@
 
 #include <tqlabel.h>
 
-#ifndef Q_WS_QWS // We don't have Java in Qt Embedded
+#ifndef TQ_WS_QWS // We don't have Java in Qt Embedded
 
 #include "java/kjavaappletwidget.h"
 #include "misc/htmltags.h"

@@ -220,7 +220,7 @@ public:
     m_jsedlg = 0;
     m_formNotification = TDEHTMLPart::NoNotification;
 
-#ifndef Q_WS_QWS
+#ifndef TQ_WS_QWS
     m_javaContext = 0;
 #endif
     m_cacheId = 0;
@@ -298,7 +298,7 @@ public:
 #ifndef TDEHTML_NO_WALLET
     delete m_wallet;
 #endif
-#ifndef Q_WS_QWS
+#ifndef TQ_WS_QWS
     //delete m_javaContext;
 #endif
   }
@@ -350,7 +350,7 @@ public:
   int m_dcop_counter;
   DCOPObject *m_dcopobject;
 
-#ifndef Q_WS_QWS
+#ifndef TQ_WS_QWS
   KJavaAppletContext *m_javaContext;
 #endif
 

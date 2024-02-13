@@ -88,7 +88,7 @@
 #include <tdefilespeedbar.h>
 #include <tdefilebookmarkhandler.h>
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 #include <X11/Xlib.h>
 #include <fixx11h.h>
 #endif
@@ -1338,7 +1338,7 @@ TQString KFileDialog::getOpenFileNameWId(const TQString& startDir,
 {
     TQWidget* parent = TQWidget::find( parent_id );
     KFileDialog dlg(startDir, filter, parent, "filedialog", true);
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     if( parent == NULL && parent_id != 0 )
         XSetTransientForHint( tqt_xdisplay(), dlg.winId(), parent_id );
 #else
@@ -1413,7 +1413,7 @@ TQString KFileDialog::getExistingDirectory(const TQString& startDir,
                                           TQWidget *parent,
                                           const TQString& caption)
 {
-#ifdef Q_WS_WIN
+#ifdef TQ_WS_WIN
     return TQFileDialog::getExistingDirectory(startDir, parent, "getExistingDirectory",
                                              caption, true, true);
 #else
@@ -1620,7 +1620,7 @@ TQString KFileDialog::getSaveFileNameWId(const TQString& dir, const TQString& fi
     bool specialDir = dir.at(0) == ':';
     TQWidget* parent = TQWidget::find( parent_id );
     KFileDialog dlg( specialDir ? dir : TQString::null, filter, parent, "filedialog", true);
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
     if( parent == NULL && parent_id != 0 )
         XSetTransientForHint(tqt_xdisplay(), dlg.winId(), parent_id);
 #else

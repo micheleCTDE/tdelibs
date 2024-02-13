@@ -38,7 +38,7 @@
 #include <kstandarddirs.h>
 #include <tdeaboutdata.h>
 
-#if defined Q_WS_X11
+#if defined TQ_WS_X11
 #include <twin.h> 
 #include <tdestartupinfo.h> 
 #endif
@@ -47,12 +47,12 @@
 #include "kdebug.h"
 #include "kuniqueapplication.h"
 
-#if defined Q_WS_X11
+#if defined TQ_WS_X11
 #include <netwm.h> 
 #include <X11/Xlib.h> 
 #define DISPLAY "DISPLAY"
 #else
-#  ifdef Q_WS_QWS
+#  ifdef TQ_WS_QWS
 #    define DISPLAY "QWS_DISPLAY"
 #  else
 #    define DISPLAY "DISPLAY"
@@ -96,7 +96,7 @@ KUniqueApplication::start()
     return true;
   s_uniqueTestDone = true;
   addCmdLineOptions(); // Make sure to add cmd line options
-#ifdef Q_WS_WIN
+#ifdef TQ_WS_WIN
   s_nofork = true;
 #else
   TDECmdLineArgs *args = TDECmdLineArgs::parsedArgs("kuniqueapp");
@@ -118,7 +118,7 @@ KUniqueApplication::start()
      // Check to make sure that we're actually able to register with the DCOP
      // server.
 
-#ifndef Q_WS_WIN //TODO
+#ifndef TQ_WS_WIN //TODO
      if(dcopClient()->registerAs(appName, false).isEmpty()) {
         startKdeinit();
         if(dcopClient()->registerAs(appName, false).isEmpty()) {
@@ -184,7 +184,7 @@ KUniqueApplication::start()
            ::write(fd[1], &result, 1);
            ::close(fd[1]);
 #if 0
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
            // say we're up and running ( probably no new window will appear )
            TDEStartupInfoId id;
            if( kapp != NULL ) // TDEApplication constructor unsets the env. variable
@@ -209,7 +209,7 @@ KUniqueApplication::start()
      }
 
      {
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
          TDEStartupInfoId id;
          if( kapp != NULL ) // TDEApplication constructor unsets the env. variable
              id.initId( kapp->startupId());
@@ -272,7 +272,7 @@ KUniqueApplication::start()
      }
 
      TQCString new_asn_id;
-#if defined Q_WS_X11
+#if defined TQ_WS_X11
      TDEStartupInfoId id;
      if( kapp != NULL ) // TDEApplication constructor unsets the env. variable
          id.initId( kapp->startupId());
@@ -333,7 +333,7 @@ KUniqueApplication::KUniqueApplication(bool allowStyles, bool GUIenabled, bool c
 }
 
 
-#ifdef Q_WS_X11
+#ifdef TQ_WS_X11
 KUniqueApplication::KUniqueApplication(Display *display, TQt::HANDLE visual,
 		TQt::HANDLE colormap, bool allowStyles, bool configUnique)
   : TDEApplication( display, visual, colormap, allowStyles, initHack( configUnique )),
@@ -387,7 +387,7 @@ void KUniqueApplication::newInstanceNoFork()
   s_handleAutoStarted = false;
   newInstance();
   d->firstInstance = false;
-#if defined Q_WS_X11
+#if defined TQ_WS_X11
   // KDE4 remove
   // A hack to make startup notification stop for apps which override newInstance()
   // and reuse an already existing window there, but use KWin::activateWindow()
@@ -453,7 +453,7 @@ KUniqueApplication::processDelayed()
        s_handleAutoStarted = false;
        int exitCode = newInstance();
        d->firstInstance = false;
-#if defined Q_WS_X11
+#if defined TQ_WS_X11
        if( s_handleAutoStarted )
            TDEStartupInfo::handleAutoAppStartedSending(); // KDE4 remove?
 #endif
@@ -481,7 +481,7 @@ int KUniqueApplication::newInstance()
     if ( mainWidget() )
     {
       mainWidget()->show();
-#if defined Q_WS_X11
+#if defined TQ_WS_X11
     // This is the line that handles window activation if necessary,
     // and what's important, it does it properly. If you reimplement newInstance(),
     // and don't call the inherited one, use this (but NOT when newInstance()

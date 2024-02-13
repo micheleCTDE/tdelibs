@@ -3,7 +3,7 @@
 # (c) 2003-2005, Jaroslaw Staniek, js@iidea.pl
 #
 
-# to avoid a need for using Q_WS_WIN in C source code
+# to avoid a need for using TQ_WS_WIN in C source code
 DEFINES += _WINDOWS WIN32_LEAN_AND_MEAN
 
 # custom definitions, options on which KDElibs do not depend
