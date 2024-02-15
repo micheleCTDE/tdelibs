@@ -111,9 +111,13 @@ public:
   TQStringList mimeFilter, oldMimeFilter;
   TQStringList mimeExcludeFilter, oldMimeExcludeFilter;
 
-  TQMap<TDEIO::Job*, KURL> openURL_url;
-  TQMap<TDEIO::Job*, bool> openURL_keep;
-  TQMap<TDEIO::Job*, bool> openURL_reload;
+  struct OpenURLContext {
+    KURL url;
+    bool keep;
+    bool reload;
+  };
+
+  TQMap<TDEIO::Job*, OpenURLContext> openURLContext;
 
   TQMap<TQString,TQString> m_referenceURLMap;
 };
