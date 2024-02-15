@@ -1960,12 +1960,11 @@ bool KDirLister::openURL( const KURL& _url, bool _keep, bool _reload )
               this, TQ_SLOT(slotOpenURLGotLocalURL(TDEIO::LocalURLJob*, const KURL&, bool)));
       connect(localURLJob, TQ_SIGNAL(destroyed()), this, TQ_SLOT(slotLocalURLKIODestroyed()));
       d->complete = false;
+      return true;
     }
-    return true;
   }
-  else {
-    return s_pCache->listDir( this, _url, _keep, _reload );
-  }
+
+  return s_pCache->listDir( this, _url, _keep, _reload );
 }
 
 void KDirLister::slotOpenURLGotLocalURL(TDEIO::LocalURLJob *job, const KURL& url, bool isLocal) {
