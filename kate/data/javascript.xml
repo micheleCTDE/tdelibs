@@ -101,6 +101,7 @@
 
         <DetectChar attribute="String" context="String" char="&quot;" />
         <DetectChar attribute="String" context="String SQ" char="'" />
+        <DetectChar attribute="String" context="Template String" char="`" />
 
         <IncludeRules context="##Doxygen" />
         <Detect2Chars attribute="Comment" context="Comment" char="/" char1="/" />
@@ -153,6 +154,11 @@
         <HlCStringChar attribute="Char" />
         <LineContinue/>
         <DetectChar attribute="String" context="#pop" char="'" />
+      </context>
+      <context attribute="String" lineEndContext="#pop" name="Template String">
+        <HlCStringChar attribute="Char" />
+        <LineContinue/>
+        <DetectChar attribute="String" context="#pop" char="`" />
       </context>
 
       <context attribute="Comment" lineEndContext="#pop" name="Comment">
