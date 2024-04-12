@@ -100,7 +100,7 @@ const int AddressBook::Entry::NoOfFields
 =sizeof(AddressBook::Entry::Fields)/sizeof(AddressBook::Entry::Fields[0]);
 
 struct QStringLess
-  : public binary_function<const TQString&, const TQString&, bool>
+  : public std::function<bool(const TQString&, const TQString&)>
 {
   /** The function operator, inline. */
   bool operator()(const TQString& x, const TQString& y) const

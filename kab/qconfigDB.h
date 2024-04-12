@@ -19,6 +19,7 @@
 namespace std { }
 using namespace std;
 
+#include <functional>
 #include <list>
 #include <map>
 #include <tqwidget.h>
@@ -43,7 +44,7 @@ class TQTextStream;
  * it is called with.
  */
 struct QCStringLess 
-  : public binary_function<const TQCString&, const TQCString&, bool> 
+  : public std::function<bool(const TQCString&, const TQCString&)>
 {
   /**
    * The function operator, inline.
