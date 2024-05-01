@@ -39,7 +39,7 @@ class TDEConfig;
  * \par Maintainer:
  * Josef Spillner (spillner@kde.org)
  */
-class KDE_EXPORT TDENewStuffGeneric : public TDENewStuff
+class TDE_EXPORT TDENewStuffGeneric : public TDENewStuff
 {
   public:
     /**

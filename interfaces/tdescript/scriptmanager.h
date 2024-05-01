@@ -36,7 +36,7 @@ class ScriptInfo;
 	*	@author Ian Reinhart Geiser <geiseri@kde.org>
 	*
 	**/
-	class KDE_EXPORT KScriptManager : public TQObject, public KScriptClientInterface
+	class TDE_EXPORT KScriptManager : public TQObject, public KScriptClientInterface
 	{
 	TQ_OBJECT
 	friend class KScriptInterface;

@@ -124,7 +124,7 @@ namespace tdehtml
 	~CSSStyleSelector();
 
 	void addSheet( DOM::CSSStyleSheetImpl *sheet );
-        KDE_EXPORT static void clear();
+        TDE_EXPORT static void clear();
         static void reparseConfiguration();
 
 	static void loadDefaultStyle(const TDEHTMLSettings *s, DOM::DocumentImpl *doc);

@@ -27,7 +27,7 @@ namespace KSpell2
 {
     class Filter;
     class BackgroundChecker;
-    class KDE_EXPORT Dialog : public KDialogBase
+    class TDE_EXPORT Dialog : public KDialogBase
     {
         TQ_OBJECT
     public:

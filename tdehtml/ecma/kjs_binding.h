@@ -89,7 +89,7 @@ namespace KJS {
    * that the interpreter runs for.
    * The interpreter also stores the DOM object - >KJS::DOMObject cache.
    */
-  class KDE_EXPORT ScriptInterpreter : public Interpreter
+  class TDE_EXPORT ScriptInterpreter : public Interpreter
   {
   public:
     ScriptInterpreter( const Object &global, tdehtml::ChildFrame* frame );

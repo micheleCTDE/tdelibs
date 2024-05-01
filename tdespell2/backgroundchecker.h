@@ -46,7 +46,7 @@ namespace KSpell2
      * @author Zack Rusin <zack@kde.org>
      * @short class used for spell checking in the background
      */
-    class KDE_EXPORT BackgroundChecker : public TQObject
+    class TDE_EXPORT BackgroundChecker : public TQObject
     {
         TQ_OBJECT
     public:

@@ -44,7 +44,7 @@ namespace KNS {
  * \par Maintainer:
  * Timothy Pearson (kb9vqf@pearsoncomputing.net)
  */
-class KDE_EXPORT Provider : public TQObject
+class TDE_EXPORT Provider : public TQObject
 {
     TQ_OBJECT
   public:
@@ -188,7 +188,7 @@ class KDE_EXPORT Provider : public TQObject
  * the main provider database for this specific application.
  * It should probably not be used directly by the application.
  */
-class KDE_EXPORT ProviderLoader : public TQObject
+class TDE_EXPORT ProviderLoader : public TQObject
 {
     TQ_OBJECT
   public:

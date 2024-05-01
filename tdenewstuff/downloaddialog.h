@@ -54,7 +54,7 @@ class Engine;
  * \par Maintainer:
  * Josef Spillner (spillner@kde.org)
  */
-class KDE_EXPORT DownloadDialog : public KDialogBase
+class TDE_EXPORT DownloadDialog : public KDialogBase
 {
     TQ_OBJECT
     struct Private;

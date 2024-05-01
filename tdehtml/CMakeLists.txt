@@ -108,8 +108,8 @@ set( ${target}_SRCS
 
 file( WRITE ${CMAKE_CURRENT_BINARY_DIR}/dummy.cpp
 "#include <tdelibs_export.h>
-extern \"C\" KDE_EXPORT void* init_libtdehtml();
-extern \"C\" KDE_EXPORT void* init_libtdehtmlpart() { return init_libtdehtml(); }
+extern \"C\" TDE_EXPORT void* init_libtdehtml();
+extern \"C\" TDE_EXPORT void* init_libtdehtmlpart() { return init_libtdehtml(); }
 " )
 
 tde_add_kpart( ${target}
@@ -130,8 +130,8 @@ set( ${target}_SRCS
 file( WRITE ${CMAKE_CURRENT_BINARY_DIR}/imgdummy.cpp
 "
 #include <tdelibs_export.h>
-extern \"C\"  KDE_EXPORT void* init_tdehtmlimagefactory();
-extern \"C\"  KDE_EXPORT void* init_tdehtmlimagepart() { return init_tdehtmlimagefactory(); }
+extern \"C\"  TDE_EXPORT void* init_tdehtmlimagefactory();
+extern \"C\"  TDE_EXPORT void* init_tdehtmlimagepart() { return init_tdehtmlimagefactory(); }
 " )
 
 tde_add_kpart( ${target}

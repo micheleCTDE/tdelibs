@@ -36,7 +36,7 @@ class MD5Digest;
 
 /* @internal
  */
-class KDE_EXPORT Backend {
+class TDE_EXPORT Backend {
 	public:
 		Backend(const TQString& name = "kdewallet", bool isPath = false);
 		~Backend();

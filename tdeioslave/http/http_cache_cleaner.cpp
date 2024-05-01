@@ -187,7 +187,7 @@ void scanDirectory(FileInfoList &fileEntries, const TQString &name, const TQStri
    }
 }
 
-extern "C" KDE_EXPORT int kdemain(int argc, char **argv)
+extern "C" TDE_EXPORT int kdemain(int argc, char **argv)
 {
    TDELocale::setMainCatalogue("tdelibs");
    TDECmdLineArgs::init( argc, argv, appName,

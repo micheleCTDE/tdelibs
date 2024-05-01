@@ -72,7 +72,7 @@ namespace KParts
 
 namespace tdehtml
 {
-  class KDE_EXPORT ChildFrame : public TQObject
+  class TDE_EXPORT ChildFrame : public TQObject
   {
       TQ_OBJECT
   public:
@@ -118,7 +118,7 @@ namespace tdehtml
 
 struct TDEHTMLFrameList : public TQValueList<tdehtml::ChildFrame*>
 {
-    Iterator find( const TQString &name ) KDE_NO_EXPORT;
+    Iterator find( const TQString &name ) TDE_NO_EXPORT;
 };
 
 typedef TDEHTMLFrameList::ConstIterator ConstFrameIt;

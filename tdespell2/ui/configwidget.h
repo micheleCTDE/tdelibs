@@ -27,7 +27,7 @@
 namespace KSpell2
 {
     class Broker;
-    class KDE_EXPORT ConfigWidget : public TQWidget
+    class TDE_EXPORT ConfigWidget : public TQWidget
     {
         TQ_OBJECT
     public:

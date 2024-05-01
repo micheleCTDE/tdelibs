@@ -843,7 +843,7 @@ class RenderStyle : public Shared<RenderStyle>
 {
     friend class CSSStyleSelector;
 public:
-    KDE_EXPORT static void cleanup();
+    TDE_EXPORT static void cleanup();
 
     // pseudo elements
     enum PseudoId {

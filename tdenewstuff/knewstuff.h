@@ -33,7 +33,7 @@ namespace KNS {
 class Engine;
 class Entry;
 
-KDE_EXPORT TDEAction* standardAction(const TQString& what,
+TDE_EXPORT TDEAction* standardAction(const TQString& what,
                         const TQObject *recvr,
                         const char *slot,
                         TDEActionCollection* parent,
@@ -66,7 +66,7 @@ KDE_EXPORT TDEAction* standardAction(const TQString& what,
  *
  * @since 3.3
  */
-class KDE_EXPORT TDENewStuff
+class TDE_EXPORT TDENewStuff
 {
   public:
     /**

@@ -52,11 +52,11 @@
 // See design notes at end
 
 extern "C" {
-	KDE_EXPORT KDEDModule *create_kssld(const TQCString &name) {
+	TDE_EXPORT KDEDModule *create_kssld(const TQCString &name) {
 		return new KSSLD(name);
 	}
 
-	KDE_EXPORT void *__kde_do_unload;
+	TDE_EXPORT void *__kde_do_unload;
 }
 
 

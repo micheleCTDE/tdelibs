@@ -680,7 +680,7 @@ static const unsigned short tagSList[] = {
    630, 635, 640, 646,    0
 };
 
-const char* KDE_NO_EXPORT getTagName(unsigned short id)
+const char* TDE_NO_EXPORT getTagName(unsigned short id)
 {
     if(id > ID_CLOSE_TAG*2) id = ID_CLOSE_TAG+1;
     return &tagStable[tagSList[id]];

@@ -25,7 +25,7 @@ using namespace TDEABC;
 
 extern "C"
 {
-  KDE_EXPORT void *init_tdeabc_file()
+  TDE_EXPORT void *init_tdeabc_file()
   {
     return new KRES::PluginFactory<ResourceFile, ResourceFileConfig>();
   }

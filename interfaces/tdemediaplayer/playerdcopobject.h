@@ -30,7 +30,7 @@
 namespace KMediaPlayer
 {
 
-class KDE_EXPORT PlayerDCOPObject : public DCOPObject
+class TDE_EXPORT PlayerDCOPObject : public DCOPObject
 {
 K_DCOP
 

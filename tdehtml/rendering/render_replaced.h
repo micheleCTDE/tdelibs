@@ -115,7 +115,7 @@ public:
 #endif
 
     // for ECMA to flush all pending resizes
-    KDE_EXPORT static void flushWidgetResizes();
+    TDE_EXPORT static void flushWidgetResizes();
 
 public slots:
     void slotWidgetDestructed();

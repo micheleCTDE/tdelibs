@@ -25,7 +25,7 @@ using namespace TDEABC;
 
 extern "C"
 {
-  KDE_EXPORT void *init_tdeabc_dir()
+  TDE_EXPORT void *init_tdeabc_dir()
   {
     return new KRES::PluginFactory<ResourceDir, ResourceDirConfig>();
   }

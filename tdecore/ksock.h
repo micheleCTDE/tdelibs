@@ -340,7 +340,7 @@ protected:
 private:
     // HACK
 #ifdef TDESOCKET_BINARY_COMPAT_HACK
-    KDE_EXPORT bool bindAndListen();
+    TDE_EXPORT bool bindAndListen();
 #endif // TDESOCKET_BINARY_COMPAT_HACK
 
     TDEServerSocket(const TDEServerSocket&);

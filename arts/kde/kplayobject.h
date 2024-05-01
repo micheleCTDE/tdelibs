@@ -27,7 +27,7 @@
 #include <kurl.h>
 #include <tqobject.h>
 
-class KDE_EXPORT KPlayObject : public TQObject
+class TDE_EXPORT KPlayObject : public TQObject
 {
 TQ_OBJECT
 public:
@@ -185,7 +185,7 @@ class PlayObjectFactory;
   * internal state until the real Arts::PlayObject got created, afterwards
   * the state of the Arts::PlayObject will be returned.
   */
-class KDE_EXPORT PlayObject : public TQObject
+class TDE_EXPORT PlayObject : public TQObject
 {
 TQ_OBJECT
 public:

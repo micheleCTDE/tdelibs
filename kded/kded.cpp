@@ -876,7 +876,7 @@ public:
   KDEDQtDCOPObject kdedQtDcopObject;
 };
 
-extern "C" KDE_EXPORT int kdemain(int argc, char *argv[])
+extern "C" TDE_EXPORT int kdemain(int argc, char *argv[])
 {
      TDEAboutData aboutData( "kded", I18N_NOOP("TDE Daemon"),
         "$Id$",

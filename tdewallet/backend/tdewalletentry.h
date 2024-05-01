@@ -31,7 +31,7 @@ namespace TDEWallet {
 
 /* @internal
  */
-class KDE_EXPORT Entry {
+class TDE_EXPORT Entry {
 	public:
 		Entry();
 		~Entry();

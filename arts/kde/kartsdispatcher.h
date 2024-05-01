@@ -61,7 +61,7 @@ namespace Arts
  * }
  * \endcode
  */
-class KDE_EXPORT KArtsDispatcher : public TQObject
+class TDE_EXPORT KArtsDispatcher : public TQObject
 {
 TQ_OBJECT
 public:

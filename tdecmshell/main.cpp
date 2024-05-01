@@ -196,7 +196,7 @@ static void setIcon(TQWidget *w, const TQString &iconName)
 #endif
 }
 
-extern "C" KDE_EXPORT int kdemain(int _argc, char *_argv[])
+extern "C" TDE_EXPORT int kdemain(int _argc, char *_argv[])
 {
     TDEAboutData aboutData( "tdecmshell", I18N_NOOP("TDE Control Module"),
                           0,

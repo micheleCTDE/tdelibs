@@ -50,7 +50,7 @@ static TDECmdLineOptions options[] =
   TDECmdLineLastOption
 };
 
-extern "C" KDE_EXPORT int kdemain( int argc, char**argv )
+extern "C" TDE_EXPORT int kdemain( int argc, char**argv )
 {
    // Started via tdeinit.
    if (fcntl(LAUNCHER_FD, F_GETFD) == -1)

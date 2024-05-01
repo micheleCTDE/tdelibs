@@ -38,7 +38,7 @@ using namespace TDEABC;
 
 extern "C"
 {
-  KDE_EXPORT FormatPlugin *format()
+  TDE_EXPORT FormatPlugin *format()
   {
     return new BinaryFormat;
   }

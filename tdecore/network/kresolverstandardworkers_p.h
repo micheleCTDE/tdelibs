@@ -39,7 +39,7 @@
 
 namespace KNetwork { namespace Internal
 {
-  extern void initStandardWorkers() KDE_NO_EXPORT;
+  extern void initStandardWorkers() TDE_NO_EXPORT;
 
   /**
    * @internal

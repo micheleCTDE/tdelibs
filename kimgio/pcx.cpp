@@ -262,7 +262,7 @@ static void readImage24( TQImage &img, TQDataStream &s, const PCXHEADER &header 
   }
 }
 
-KDE_EXPORT void kimgio_pcx_read( TQImageIO *io )
+TDE_EXPORT void kimgio_pcx_read( TQImageIO *io )
 {
   TQDataStream s( io->ioDevice() );
   s.setByteOrder( TQDataStream::LittleEndian );
@@ -479,7 +479,7 @@ static void writeImage24( TQImage &img, TQDataStream &s, PCXHEADER &header )
   }
 }
 
-KDE_EXPORT void kimgio_pcx_write( TQImageIO *io )
+TDE_EXPORT void kimgio_pcx_write( TQImageIO *io )
 {
   TQDataStream s( io->ioDevice() );
   s.setByteOrder( TQDataStream::LittleEndian );

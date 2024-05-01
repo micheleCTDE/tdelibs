@@ -31,7 +31,7 @@ namespace KSpell2
 {
     class Broker;
 
-    class KDE_EXPORT Settings
+    class TDE_EXPORT Settings
     {
     public:
         ~Settings();

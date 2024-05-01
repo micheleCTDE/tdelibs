@@ -187,7 +187,7 @@ namespace KPAC
         return "DIRECT";
     }
 
-    extern "C" KDE_EXPORT KDEDModule* create_proxyscout( const TQCString& name )
+    extern "C" TDE_EXPORT KDEDModule* create_proxyscout( const TQCString& name )
     {
         return new ProxyScout( name );
     }

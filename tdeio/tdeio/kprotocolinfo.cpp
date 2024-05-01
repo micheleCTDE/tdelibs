@@ -19,7 +19,7 @@
 
 #ifdef MAKE_TDECORE_LIB //needed for proper linkage (win32)
 #undef TDEIO_EXPORT
-#define TDEIO_EXPORT KDE_EXPORT
+#define TDEIO_EXPORT TDE_EXPORT
 #endif
 
 #include "kprotocolinfo.h"

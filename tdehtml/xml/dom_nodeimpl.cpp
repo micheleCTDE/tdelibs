@@ -47,7 +47,7 @@
 
 // from tdehtml_caret_p.h
 namespace tdehtml {
-void /*KDE_NO_EXPORT*/ mapDOMPosToRenderPos(DOM::NodeImpl *node, long offset,
+void /*TDE_NO_EXPORT*/ mapDOMPosToRenderPos(DOM::NodeImpl *node, long offset,
 		tdehtml::RenderObject *&r, long &r_ofs, bool &outside, bool &outsideEnd);
 }
 

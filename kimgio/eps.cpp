@@ -121,7 +121,7 @@ static bool bbox ( TQIODevice *io, int *x1, int *y1, int *x2, int *y2)
         return ret;
 }
 
-KDE_EXPORT void kimgio_eps_read (TQImageIO *image)
+TDE_EXPORT void kimgio_eps_read (TQImageIO *image)
 {
         kdDebug(399) << "kimgio EPS: starting..." << endl;
 
@@ -245,7 +245,7 @@ KDE_EXPORT void kimgio_eps_read (TQImageIO *image)
 }
 
 // Sven Wiegand <SWiegand@tfh-berlin.de> -- eps output filter (from KSnapshot)
-KDE_EXPORT void kimgio_eps_write( TQImageIO *imageio )
+TDE_EXPORT void kimgio_eps_write( TQImageIO *imageio )
 {
   TQPrinter psOut(TQPrinter::PrinterResolution);
   TQPainter p;

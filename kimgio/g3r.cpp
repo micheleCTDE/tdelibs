@@ -11,7 +11,7 @@
 
 #include "g3r.h"
 
-KDE_EXPORT void kimgio_g3_read( TQImageIO *io )
+TDE_EXPORT void kimgio_g3_read( TQImageIO *io )
 {
     // This won't work if io is not a TQFile !
   TIFF *tiff = TIFFOpen(TQFile::encodeName(io->fileName()), "r");  
@@ -44,7 +44,7 @@ KDE_EXPORT void kimgio_g3_read( TQImageIO *io )
 }
 
 
-KDE_EXPORT void kimgio_g3_write(TQImageIO *)
+TDE_EXPORT void kimgio_g3_write(TQImageIO *)
 {
 	// TODO: stub
 }
