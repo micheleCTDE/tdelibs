@@ -45,7 +45,7 @@ using namespace DOM;
 // 9 body frameset
 // 10 html
 
-const unsigned short KDE_NO_EXPORT DOM::tagPriority[] = {
+const unsigned short TDE_NO_EXPORT DOM::tagPriority[] = {
     0, // 0
     1, // ID_A == 1
     1, // ID_ABBR

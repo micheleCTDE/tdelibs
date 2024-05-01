@@ -42,7 +42,7 @@
 
 extern "C"
 {
-	KDE_EXPORT KDEDModule *create_tdeprintd(const TQCString& name)
+	TDE_EXPORT KDEDModule *create_tdeprintd(const TQCString& name)
 	{
 		return new KDEPrintd(name);
 	}

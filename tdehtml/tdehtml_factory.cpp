@@ -39,7 +39,7 @@
 
 template class TQPtrList<TDEHTMLPart>;
 
-extern "C" KDE_EXPORT void *init_libtdehtml()
+extern "C" TDE_EXPORT void *init_libtdehtml()
 {
     // We can't use a plain self() here, because that would
     // return the global factory, which might already exist

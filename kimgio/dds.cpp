@@ -953,7 +953,7 @@ namespace {	// Private.
 }
 
 
-KDE_EXPORT void kimgio_dds_read( TQImageIO *io )
+TDE_EXPORT void kimgio_dds_read( TQImageIO *io )
 {
 	TQDataStream s( io->ioDevice() );
 	s.setByteOrder( TQDataStream::LittleEndian );
@@ -1011,7 +1011,7 @@ KDE_EXPORT void kimgio_dds_read( TQImageIO *io )
 }
 
 
-KDE_EXPORT void kimgio_dds_write( TQImageIO * )
+TDE_EXPORT void kimgio_dds_write( TQImageIO * )
 {
 	// TODO Stub!
 }

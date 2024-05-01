@@ -31,7 +31,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 
 
-KDE_EXPORT void kimgio_rgb_read(TQImageIO *io)
+TDE_EXPORT void kimgio_rgb_read(TQImageIO *io)
 {
 	SGIImage sgi(io);
 	TQImage img;
@@ -47,7 +47,7 @@ KDE_EXPORT void kimgio_rgb_read(TQImageIO *io)
 }
 
 
-KDE_EXPORT void kimgio_rgb_write(TQImageIO *io)
+TDE_EXPORT void kimgio_rgb_write(TQImageIO *io)
 {
 	SGIImage sgi(io);
 	TQImage img = io->image();

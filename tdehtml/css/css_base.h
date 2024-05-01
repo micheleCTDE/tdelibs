@@ -264,7 +264,7 @@ namespace DOM {
 	TQPtrList<StyleBaseImpl> *m_lstChildren;
     };
 
-    KDE_NO_EXPORT int getPropertyID(const char *tagStr, int len);
+    TDE_NO_EXPORT int getPropertyID(const char *tagStr, int len);
 
 }
 

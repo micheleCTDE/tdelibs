@@ -313,7 +313,7 @@ namespace {	// Private.
 } // namespace
 
 
-KDE_EXPORT void kimgio_tga_read( TQImageIO *io )
+TDE_EXPORT void kimgio_tga_read( TQImageIO *io )
 {
 	//kdDebug(399) << "Loading TGA file!" << endl;
 	
@@ -359,7 +359,7 @@ KDE_EXPORT void kimgio_tga_read( TQImageIO *io )
 }
 
 
-KDE_EXPORT void kimgio_tga_write( TQImageIO *io )
+TDE_EXPORT void kimgio_tga_write( TQImageIO *io )
 {
     TQDataStream s( io->ioDevice() );
     s.setByteOrder( TQDataStream::LittleEndian );

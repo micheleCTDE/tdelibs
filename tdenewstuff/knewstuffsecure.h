@@ -37,7 +37,7 @@ to the standard TDENewStuff class.
 
 @author Andras Mantia <amantia@kde.org>
 */
-class KDE_EXPORT TDENewStuffSecure : public  TQObject, public TDENewStuff
+class TDE_EXPORT TDENewStuffSecure : public  TQObject, public TDENewStuff
 {
   TQ_OBJECT
 

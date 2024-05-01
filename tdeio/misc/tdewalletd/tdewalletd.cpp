@@ -51,7 +51,7 @@
 #include <assert.h>
 
 extern "C" {
-   KDE_EXPORT KDEDModule *create_tdewalletd(const TQCString &name) {
+   TDE_EXPORT KDEDModule *create_tdewalletd(const TQCString &name) {
 	   return new TDEWalletD(name);
    }
 }

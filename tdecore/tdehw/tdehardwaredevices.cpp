@@ -124,7 +124,7 @@ TQString readLineFile(TQString fname) {
 TQString decodeHexEncoding(TQString str);
 
 extern "C" {
-	KDE_EXPORT TDEHardwareDevices* create_tdeHardwareDevices()
+	TDE_EXPORT TDEHardwareDevices* create_tdeHardwareDevices()
 	{
 		return new TDEHardwareDevices();
 	}

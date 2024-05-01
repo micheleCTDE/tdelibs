@@ -49,7 +49,7 @@ class ProviderDialog;
  * \par Maintainer:
  * Josef Spillner (spillner@kde.org)
  */
-class KDE_EXPORT Engine : public TQObject
+class TDE_EXPORT Engine : public TQObject
 {
     TQ_OBJECT
     struct Private;

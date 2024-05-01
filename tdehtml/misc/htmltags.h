@@ -7,7 +7,7 @@
 #include "dom/dom_string.h"
 #include <tdeglobal.h>
 
-KDE_NO_EXPORT const char* getTagName(unsigned short id);
+TDE_NO_EXPORT const char* getTagName(unsigned short id);
 
 #define ID_A 1
 #define ID_ABBR 2

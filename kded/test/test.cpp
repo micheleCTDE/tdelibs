@@ -34,7 +34,7 @@ void TestModule::registerMe(const TQCString &app)
 }
 
 extern "C" { 
-  KDE_EXPORT KDEDModule *create_test(const TQCString &obj)
+  TDE_EXPORT KDEDModule *create_test(const TQCString &obj)
   {
      return new TestModule(obj);
   }

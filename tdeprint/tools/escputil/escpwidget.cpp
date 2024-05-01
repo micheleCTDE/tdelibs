@@ -55,7 +55,7 @@ protected:
 
 extern "C"
 {
-	void* init_tdeprint_tool_escputil() KDE_EXPORT;
+	void* init_tdeprint_tool_escputil() TDE_EXPORT;
 	void* init_tdeprint_tool_escputil()
 	{
 		return new EscpFactory;

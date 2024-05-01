@@ -30,7 +30,7 @@ class EvolutionFactory : public KRES::PluginFactoryBase
 
 extern "C"
 {
-  KDE_EXPORT void *init_tdeabc_evo()
+  TDE_EXPORT void *init_tdeabc_evo()
   {
     return ( new EvolutionFactory() );
   }

@@ -15,8 +15,8 @@
 class TQImageIO;
 
 extern "C" {
-KDE_EXPORT void kimgio_psd_read( TQImageIO * );
-KDE_EXPORT void kimgio_psd_write( TQImageIO * );
+TDE_EXPORT void kimgio_psd_read( TQImageIO * );
+TDE_EXPORT void kimgio_psd_write( TQImageIO * );
 }
 
 #endif

@@ -33,7 +33,7 @@ using namespace TDEABC;
 
 extern "C"
 {
-  KDE_EXPORT void *init_tdeabc_sql()
+  TDE_EXPORT void *init_tdeabc_sql()
   {
     return new KRES::PluginFactory<ResourceSql,ResourceSqlConfig>();
   }

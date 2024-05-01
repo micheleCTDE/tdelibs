@@ -63,7 +63,7 @@ protected:
     }
 };
 
-KDE_EXPORT int acl_cmp(acl_t acl1, acl_t acl2)
+TDE_EXPORT int acl_cmp(acl_t acl1, acl_t acl2)
 {
     if ( !acl1 || !acl2 )
         return -1;
@@ -129,7 +129,7 @@ KDE_EXPORT int acl_cmp(acl_t acl1, acl_t acl2)
     return 0;
 }
 
-KDE_EXPORT acl_t acl_from_mode(mode_t mode)
+TDE_EXPORT acl_t acl_from_mode(mode_t mode)
 {
     acl_t newACL = acl_init( 3 );
     acl_entry_t entry;
@@ -180,7 +180,7 @@ KDE_EXPORT acl_t acl_from_mode(mode_t mode)
     return newACL;
 }
 
-KDE_EXPORT int acl_equiv_mode(acl_t acl, mode_t *mode_p)
+TDE_EXPORT int acl_equiv_mode(acl_t acl, mode_t *mode_p)
 {
     acl_entry_t entry;
     acl_tag_t tag;

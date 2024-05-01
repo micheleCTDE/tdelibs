@@ -60,7 +60,7 @@ static void tiff_unmap( thandle_t, tdata_t, toff_t )
 {
 }
 
-KDE_EXPORT void kimgio_tiff_read( TQImageIO *io )
+TDE_EXPORT void kimgio_tiff_read( TQImageIO *io )
 {
 	TIFF *tiff;
 	uint32 width, height;
@@ -143,7 +143,7 @@ KDE_EXPORT void kimgio_tiff_read( TQImageIO *io )
 	io->setStatus ( 0 );
 }
 
-KDE_EXPORT void kimgio_tiff_write( TQImageIO * )
+TDE_EXPORT void kimgio_tiff_write( TQImageIO * )
 {
 	// TODO: stub
 }

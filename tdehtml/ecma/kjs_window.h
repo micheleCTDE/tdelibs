@@ -68,7 +68,7 @@ namespace KJS {
     static const ClassInfo info;
   };
 
-  class KDE_EXPORT Window : public ObjectImp {
+  class TDE_EXPORT Window : public ObjectImp {
     friend TQGuardedPtr<TDEHTMLPart> getInstance();
     friend class Location;
     friend class WindowFunc;
@@ -245,7 +245,7 @@ namespace KJS {
     int timerId;
   };
 
-  class KDE_EXPORT WindowQObject : public TQObject {
+  class TDE_EXPORT WindowQObject : public TQObject {
     TQ_OBJECT
   public:
     WindowQObject(Window *w);

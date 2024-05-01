@@ -31,7 +31,7 @@ namespace KMediaPlayer
 {
 
 /** View is part of the user interface of a Player. */
-class KDE_EXPORT View : public TQWidget
+class TDE_EXPORT View : public TQWidget
 {
 TQ_OBJECT
 

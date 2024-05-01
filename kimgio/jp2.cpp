@@ -149,7 +149,7 @@ render_view( gs_t& gs, TQImage& qti )
 } // render_view
 
 
-KDE_EXPORT void
+TDE_EXPORT void
 kimgio_jp2_read( TQImageIO* io )
 {
 	if( jas_init() ) return;
@@ -233,7 +233,7 @@ write_components( jas_image_t* ji, const TQImage& qi )
     return true;
 } // write_components
 
-KDE_EXPORT void
+TDE_EXPORT void
 kimgio_jp2_write( TQImageIO* io )
 {
 	if( jas_init() ) return;

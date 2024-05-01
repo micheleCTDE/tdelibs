@@ -56,7 +56,7 @@ class KBlankEffectPrivate;
 * @short Provides a TQWidget for a screensaver to draw into.
 * @author Martin R. Jones <mjones@kde.org>
 */
-class KDE_EXPORT KScreenSaver : public TQWidget
+class TDE_EXPORT KScreenSaver : public TQWidget
 {
 	TQ_OBJECT
 public:

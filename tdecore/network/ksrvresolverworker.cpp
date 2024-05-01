@@ -242,7 +242,7 @@ namespace KNetwork
   namespace Internal
   {
 
-    void initSrvWorker() KDE_NO_EXPORT;
+    void initSrvWorker() TDE_NO_EXPORT;
     void initSrvWorker()
     {
       if (getenv("TDE_NO_SRV") != NULL)

@@ -1013,7 +1013,7 @@ static const unsigned short attrList[] = {
     65535
 };
 
-const char* KDE_NO_EXPORT getAttrName(unsigned short id)
+const char* TDE_NO_EXPORT getAttrName(unsigned short id)
 {
     if (!id || id > TOTAL_KEYWORDS) return "";
     return spool_attr + wordlist_attr[attrList[id]].name;

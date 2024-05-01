@@ -241,7 +241,7 @@ namespace
     }
 }
 
-extern "C" KDE_EXPORT void kimgio_ico_read( TQImageIO* io )
+extern "C" TDE_EXPORT void kimgio_ico_read( TQImageIO* io )
 {
     TQIODevice::Offset offset = io->ioDevice()->at();
 

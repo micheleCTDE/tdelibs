@@ -19,7 +19,7 @@
 static const int b_255_3[]= {0,85,170,255},  // index*255/3
            rg_255_7[]={0,36,72,109,145,182,218,255}; // index *255/7
 
-KDE_EXPORT void kimgio_xv_read( TQImageIO *_imageio )
+TDE_EXPORT void kimgio_xv_read( TQImageIO *_imageio )
 {      
 	int x=-1;
 	int y=-1;
@@ -100,7 +100,7 @@ KDE_EXPORT void kimgio_xv_read( TQImageIO *_imageio )
 	return;
 }
 
-KDE_EXPORT void kimgio_xv_write( TQImageIO *imageio )
+TDE_EXPORT void kimgio_xv_write( TQImageIO *imageio )
 {
 	TQIODevice& f = *( imageio->ioDevice() );
 

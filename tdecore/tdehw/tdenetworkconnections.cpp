@@ -41,7 +41,7 @@
 /*================================================================================================*/
 
 extern "C" {
-	KDE_EXPORT TDEGlobalNetworkManager* create_tdeGlobalNetworkManager()
+	TDE_EXPORT TDEGlobalNetworkManager* create_tdeGlobalNetworkManager()
 	{
 		return new TDEGlobalNetworkManager();
 	}

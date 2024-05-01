@@ -114,7 +114,7 @@ TQRgb RgbaToQrgba(struct Rgba imagePixel)
 				  char (Imath::clamp ( a * 84.66f, 0.f, 255.f ) ) );
 }
 
-KDE_EXPORT void kimgio_exr_read( TQImageIO *io )
+TDE_EXPORT void kimgio_exr_read( TQImageIO *io )
 {
     try
     {
@@ -156,7 +156,7 @@ KDE_EXPORT void kimgio_exr_read( TQImageIO *io )
 }
 
 
-KDE_EXPORT void kimgio_exr_write(TQImageIO *)
+TDE_EXPORT void kimgio_exr_write(TQImageIO *)
 {
 	// TODO: stub
 }

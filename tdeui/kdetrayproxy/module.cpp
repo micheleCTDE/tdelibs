@@ -25,7 +25,7 @@ KDETrayModule::KDETrayModule( const TQCString& obj )
     }
 
 extern "C" 
-KDE_EXPORT KDEDModule *create_kdetrayproxy( const TQCString& obj )
+TDE_EXPORT KDEDModule *create_kdetrayproxy( const TQCString& obj )
     {
     return new KDETrayModule( obj );
     }

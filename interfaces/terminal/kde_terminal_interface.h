@@ -88,7 +88,7 @@ class TQStrList;
  *
  * @author Dominique Devriese <devriese@kde.org>
  */
-class KDE_EXPORT TerminalInterface
+class TDE_EXPORT TerminalInterface
 {
 public:
   /**
@@ -125,7 +125,7 @@ public:
    @since 3.5
 */
 
-class KDE_EXPORT ExtTerminalInterface
+class TDE_EXPORT ExtTerminalInterface
 {
 public:
   /**

@@ -40,7 +40,7 @@ static const TDECmdLineOptions options[] =
  TDECmdLineLastOption
 };
 
-extern "C" KDE_EXPORT int kdemain(int argc, char *argv[])
+extern "C" TDE_EXPORT int kdemain(int argc, char *argv[])
 {
    TDELocale::setMainCatalogue("tdelibs");
    TDECmdLineArgs::init(argc, argv, "kcookiejar", I18N_NOOP("HTTP cookie daemon"),

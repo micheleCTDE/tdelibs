@@ -40,7 +40,7 @@ class Kded;
  *
  * \code
  *   extern "C" {
- *     KDE_EXPORT KDEDModule *create_xyz(TQCString *name)
+ *     TDE_EXPORT KDEDModule *create_xyz(TQCString *name)
  *     {
  *       return new XYZ(name);
  *     }
@@ -52,7 +52,7 @@ class Kded;
  * @author Waldo Bastian <bastian@kde.org>
  */
 
-class KDE_EXPORT KDEDModule : public TQObject, public DCOPObject
+class TDE_EXPORT KDEDModule : public TQObject, public DCOPObject
 {
   TQ_OBJECT
 // For inclusion in KDE4 (since it's BIC) long-needed fix for allowing

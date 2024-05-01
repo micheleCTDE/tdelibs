@@ -28,7 +28,7 @@ using namespace TDEABC;
 
 extern "C"
 {
-  KDE_EXPORT void *init_tdeabc_ldaptdeio()
+  TDE_EXPORT void *init_tdeabc_ldaptdeio()
   {
     TDEGlobal::locale()->insertCatalogue("tdeabc_ldaptdeio");
     return new KRES::PluginFactory<ResourceLDAPTDEIO, ResourceLDAPTDEIOConfig>();

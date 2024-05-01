@@ -42,7 +42,7 @@ namespace KNS {
  * \par Maintainer:
  * Josef Spillner (spillner@kde.org)
  */
-class KDE_EXPORT Entry
+class TDE_EXPORT Entry
 {
   public:
     Entry();

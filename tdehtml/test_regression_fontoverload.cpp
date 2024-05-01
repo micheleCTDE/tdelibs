@@ -206,7 +206,7 @@ static TQString helv_pickxlfd( int pixelsize, bool italic, bool bold )
 
 }
 
-KDE_EXPORT QFontEngine *
+TDE_EXPORT QFontEngine *
 TQFontDatabase::findFont( TQFont::Script script, const QFontPrivate *fp,
 			 const QFontDef &request, int )
 {
@@ -253,13 +253,13 @@ TQFontDatabase::findFont( TQFont::Script script, const QFontPrivate *fp,
     return fe;
 }
 
-KDE_EXPORT bool TQFontDatabase::isBitmapScalable( const TQString &,
+TDE_EXPORT bool TQFontDatabase::isBitmapScalable( const TQString &,
 				      const TQString &) const
 {
     return true;
 }
 
-KDE_EXPORT bool  TQFontDatabase::isSmoothlyScalable( const TQString &,
+TDE_EXPORT bool  TQFontDatabase::isSmoothlyScalable( const TQString &,
                                          const TQString &) const
 {
     return true;
@@ -280,22 +280,22 @@ bool TDEHTMLSettings::unfinishedImageFrame() const
   return false;
 }
 
-KDE_EXPORT int TQPaintDevice::x11AppDpiY( int )
+TDE_EXPORT int TQPaintDevice::x11AppDpiY( int )
 {
     return 100;
 }
 
-KDE_EXPORT int TQPaintDevice::x11AppDpiX( int )
+TDE_EXPORT int TQPaintDevice::x11AppDpiX( int )
 {
     return 100;
 }
 
-KDE_EXPORT void TQFont::insertSubstitution(const TQString &,
+TDE_EXPORT void TQFont::insertSubstitution(const TQString &,
                                const TQString &)
 {
 }
 
-KDE_EXPORT void TQFont::insertSubstitutions(const TQString &,
+TDE_EXPORT void TQFont::insertSubstitutions(const TQString &,
                                 const TQStringList &)
 {
 }
@@ -339,7 +339,7 @@ void DCOPClient::processSocketData( int )
 #include <tqapplication.h>
 #include <tqpalette.h>
 
-KDE_EXPORT void TQApplication::setPalette( const TQPalette &, bool ,
+TDE_EXPORT void TQApplication::setPalette( const TQPalette &, bool ,
                                const char*  )
 {
     static bool done = false;
