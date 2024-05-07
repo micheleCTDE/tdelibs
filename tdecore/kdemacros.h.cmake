@@ -49,9 +49,6 @@
 #define TDE_EXPORT
 #endif
 
-#define KDE_NO_EXPORT TDE_NO_EXPORT
-#define KDE_EXPORT TDE_EXPORT
-
 /**
  * KDE_Q_EXPORT_PLUGIN is a workaround for Qt not being able to
  * cope with symbol visibility.
