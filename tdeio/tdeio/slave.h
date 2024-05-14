@@ -204,7 +204,7 @@ namespace TDEIO {
 	  * within TDEIO::Slave instead. Old code directly accessing connection()
 	  * will not be able to access special protocols.
 	  */
-        KDE_DEPRECATED Connection *connection() { return &slaveconn; }	// TODO(BIC): remove before KDE 4
+        TDE_DEPRECATED Connection *connection() { return &slaveconn; }	// TODO(BIC): remove before KDE 4
 
         void ref() { m_refCount++; }
         void deref() { m_refCount--; if (!m_refCount) delete this; }

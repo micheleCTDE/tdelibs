@@ -326,7 +326,7 @@ public:
 	 *
 	 * @see pageList()
 	 */
-	int fromPage() const KDE_DEPRECATED;
+	int fromPage() const TDE_DEPRECATED;
 	/**
 	 * Returns the last page to be printed.
          * @deprecated Applications

@@ -76,7 +76,7 @@ namespace TDEABC {
    * @param allowEncode Set to false if you wish no encoding of the value.
    * @since 3.2
    */
-  KABC_EXPORT TQString makeLDIFfieldString( TQString field, TQString value, bool allowEncode = true ) KDE_DEPRECATED;
+  KABC_EXPORT TQString makeLDIFfieldString( TQString field, TQString value, bool allowEncode = true ) TDE_DEPRECATED;
 
 
 

@@ -104,7 +104,7 @@ public:
    * Returns the selected date.
    * @deprecated
    **/
-  const TQDate& getDate() const KDE_DEPRECATED;
+  const TQDate& getDate() const TDE_DEPRECATED;
 
   /**
    * @returns the selected date.

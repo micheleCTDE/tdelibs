@@ -361,7 +361,7 @@ protected:
      * @deprecated Reimplement positionChange instead.
      **/
     // FIXME: Remove for KDE 4
-    virtual KDE_DEPRECATED void orientationChange( Orientation /* orientation*/) {}
+    virtual TDE_DEPRECATED void orientationChange( Orientation /* orientation*/) {}
 
     /**
      * A convenience method that translates the position of the applet into which
@@ -376,7 +376,7 @@ protected:
      * @deprecated Reimplement positionChange instead.
      **/
     // FIXME: Remove for KDE 4
-    virtual KDE_DEPRECATED void popupDirectionChange( Direction /*direction*/ ) {}
+    virtual TDE_DEPRECATED void popupDirectionChange( Direction /*direction*/ ) {}
 
     bool eventFilter(TQObject *, TQEvent *);
 

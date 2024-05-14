@@ -900,12 +900,12 @@ public:
      * @internal returns the index of a node
      */
     unsigned long index() const;
-    TQString toHTML() KDE_DEPRECATED;
+    TQString toHTML() TDE_DEPRECATED;
     void applyChanges();
     /**
      * @deprecated without substitution since 3.2
      */
-    void getCursor(int offset, int &_x, int &_y, int &height) KDE_DEPRECATED;
+    void getCursor(int offset, int &_x, int &_y, int &height) TDE_DEPRECATED;
     /**
      * not part of the DOM.
      * @returns the exact coordinates and size of this element.

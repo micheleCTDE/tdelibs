@@ -181,7 +181,7 @@ struct PlayerController
    * @deprecated
    * Not used
    */
-  volatile int message KDE_DEPRECATED; // set one of the following :
+  volatile int message TDE_DEPRECATED; // set one of the following :
 
 #define PLAYER_DOPAUSE	1
 #define PLAYER_DOSTOP	2

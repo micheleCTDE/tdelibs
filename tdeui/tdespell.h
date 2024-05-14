@@ -310,7 +310,7 @@ public:
    * Your application's GUI will still be updated, however.
    *
    */
-  static int modalCheck( TQString& text ) KDE_DEPRECATED;
+  static int modalCheck( TQString& text ) TDE_DEPRECATED;
 
   /**
    * Performs a synchronous spellcheck.

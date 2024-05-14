@@ -60,48 +60,48 @@ protected:
     /**
      * @deprecated Due to inconsistency with KDE naming convention.
      */
-    KDE_DEPRECATED ssize_t Write(const void *data, ssize_t len) { return write( data, len ); }
+    TDE_DEPRECATED ssize_t Write(const void *data, ssize_t len) { return write( data, len ); }
 
     /**
      * @deprecated Due to inconsistency with KDE naming convention.
      */
-    KDE_DEPRECATED ssize_t Read(void *data, ssize_t len) { return read( data, len ); }
+    TDE_DEPRECATED ssize_t Read(void *data, ssize_t len) { return read( data, len ); }
 
     /**
      * @deprecated Due to inconsistency with KDE naming convention.
      */
-    KDE_DEPRECATED ssize_t ReadLine(char *data, ssize_t len) { return readLine( data, len ); }
+    TDE_DEPRECATED ssize_t ReadLine(char *data, ssize_t len) { return readLine( data, len ); }
 
     /**
      * @deprecated Due to inconsistency with KDE naming convention.
      */
-    KDE_DEPRECATED unsigned short int GetPort(unsigned short int p) { return port(p); }
+    TDE_DEPRECATED unsigned short int GetPort(unsigned short int p) { return port(p); }
 
     /**
      * @deprecated Due to inconsistency with KDE naming convention.
      */
-    KDE_DEPRECATED bool ConnectToHost( const TQString &host, unsigned int port,
+    TDE_DEPRECATED bool ConnectToHost( const TQString &host, unsigned int port,
                         bool sendError ) { return connectToHost( host, port, sendError ); }
 
     /**
      * @deprecated Due to inconsistency with KDE naming convention.
      */
-    KDE_DEPRECATED void CloseDescriptor() { closeDescriptor(); }
+    TDE_DEPRECATED void CloseDescriptor() { closeDescriptor(); }
 
     /**
      * @deprecated Due to inconsistency with KDE naming convention.
      */
-    KDE_DEPRECATED bool AtEOF() { return atEnd(); }
+    TDE_DEPRECATED bool AtEOF() { return atEnd(); }
 
     /**
      * @deprecated Due to inconsistency with KDE naming convention.
      */
-    KDE_DEPRECATED bool InitializeSSL() { return initializeSSL(); }
+    TDE_DEPRECATED bool InitializeSSL() { return initializeSSL(); }
 
     /**
      * @deprecated Due to inconsistency with KDE naming convention.
      */
-    KDE_DEPRECATED void CleanSSL() { cleanSSL(); }
+    TDE_DEPRECATED void CleanSSL() { cleanSSL(); }
 #endif
 
     /**

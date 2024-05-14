@@ -65,7 +65,7 @@ public:
     /**
      * @deprecated This is equivalent with "new KColorDrag(color, dragsource)".
      */
-    static KColorDrag* makeDrag( const TQColor&,TQWidget *dragsource) KDE_DEPRECATED;
+    static KColorDrag* makeDrag( const TQColor&,TQWidget *dragsource) TDE_DEPRECATED;
 
 private:
      TQColor m_color; // unused

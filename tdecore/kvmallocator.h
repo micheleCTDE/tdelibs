@@ -80,7 +80,7 @@ public:
      * @deprecated
      * @see copyBlock
      */
-    void copy(void *dest, Block *src, int _offset = 0, size_t length = 0) KDE_DEPRECATED;
+    void copy(void *dest, Block *src, int _offset = 0, size_t length = 0) TDE_DEPRECATED;
      
     /**
      * Copy @p length bytes from normal memory at address @p src to 
@@ -98,7 +98,7 @@ public:
      * @deprecated
      * @see copyBlock
      */
-    void copy(Block *dest, void *src, int _offset = 0, size_t length = 0) KDE_DEPRECATED;  
+    void copy(Block *dest, void *src, int _offset = 0, size_t length = 0) TDE_DEPRECATED;  
 
     /**
      * Map a virtual memory block in memory

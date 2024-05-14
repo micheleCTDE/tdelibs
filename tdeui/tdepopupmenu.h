@@ -51,14 +51,14 @@ public:
      */
     TDEPopupTitle(KPixmapEffect::GradientType gradient, const TQColor &color,
                 const TQColor &textColor, TQWidget *parent=0,
-                const char *name=0) KDE_DEPRECATED;
+                const char *name=0) TDE_DEPRECATED;
     /**
      * @deprecated
      * Constructs a title widget with the specified pixmap and colors.
      */
     TDEPopupTitle(const KPixmap &background, const TQColor &color,
                 const TQColor &textColor, TQWidget *parent=0,
-                const char *name=0) KDE_DEPRECATED;
+                const char *name=0) TDE_DEPRECATED;
     /**
      * Sets the title string and optional icon for the title widget.
      *
@@ -191,14 +191,14 @@ public:
      * Obsolete method provided for backwards compatibility only. Use the
      * normal constructor and insertTitle instead.
      */
-    TDEPopupMenu(const TQString &title, TQWidget *parent=0, const char *name=0) KDE_DEPRECATED;
+    TDEPopupMenu(const TQString &title, TQWidget *parent=0, const char *name=0) TDE_DEPRECATED;
 
     /**
      * @deprecated
      * Obsolete method provided for backwards compatibility only. Use
      * insertTitle and changeTitle instead.
      */
-    void setTitle(const TQString &title) KDE_DEPRECATED;
+    void setTitle(const TQString &title) TDE_DEPRECATED;
 
     /**
      * Returns the context menu associated with this menu

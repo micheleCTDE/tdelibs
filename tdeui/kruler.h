@@ -275,19 +275,19 @@ public:
    * @deprecated
    * This method has no effect other than an update. Do not use.
    **/
-  void setValuePerLittleMark(int) KDE_DEPRECATED;
+  void setValuePerLittleMark(int) TDE_DEPRECATED;
 
   /**
    * @deprecated
    * This method has no effect other than an update. Do not use.
    **/
-  void setValuePerMediumMark(int) KDE_DEPRECATED;
+  void setValuePerMediumMark(int) TDE_DEPRECATED;
 
   /**
    * @deprecated
    * This method has no effect other than an update. Do not use.
    */
-  void setValuePerBigMark(int) KDE_DEPRECATED;
+  void setValuePerBigMark(int) TDE_DEPRECATED;
 
   /**
    * Show/hide number values of the little marks.

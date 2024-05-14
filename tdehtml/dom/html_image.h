@@ -256,12 +256,12 @@ public:
     /**
      * @deprecated
      */
-    long border() const KDE_DEPRECATED;
+    long border() const TDE_DEPRECATED;
 
     /**
      * @deprecated
      */
-    void setBorder( long ) KDE_DEPRECATED;
+    void setBorder( long ) TDE_DEPRECATED;
 
     /**
      * Override height. See the <a

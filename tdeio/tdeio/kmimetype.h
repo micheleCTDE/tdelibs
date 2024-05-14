@@ -580,7 +580,7 @@ public:
    * @param service the service to execute
    * @deprecated, see the other executeService
    */
-  static void executeService( const TQString& path, KDEDesktopMimeType::Service& service ) KDE_DEPRECATED;
+  static void executeService( const TQString& path, KDEDesktopMimeType::Service& service ) TDE_DEPRECATED;
 
   /**
    * Execute @p service on the list of @p urls.

@@ -67,7 +67,7 @@ public:
      * @deprecated, will be removed in KDE 4.0
      * Creates a password input widget using echoMode as "echo mode".
      */
-    KPasswordEdit(TQWidget *parent, const char *name, int echoMode) KDE_DEPRECATED;
+    KPasswordEdit(TQWidget *parent, const char *name, int echoMode) TDE_DEPRECATED;
 
     /**
      * Destructs the widget.
@@ -192,7 +192,7 @@ public:
      * possibility to specify a parent. Will be removed in KDE 4.0
      */
     KPasswordDialog(int type, TQString prompt, bool enableKeep=false,
-                    int extraBttn=0) KDE_DEPRECATED;
+                    int extraBttn=0) TDE_DEPRECATED;
     // note that this implicitly deprecates the 'prompt' variants of
     // getPassword() below. i guess the above constructor needs to be extended.
 

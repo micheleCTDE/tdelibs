@@ -83,12 +83,12 @@ class KABC_EXPORT StdAddressBook : public AddressBook
 
       @deprecated Use AddressBook::save( Ticket* ) instead
      */
-    static bool save() KDE_DEPRECATED;
+    static bool save() TDE_DEPRECATED;
 
     /**
       @deprecated There is no need to call this function anymore.
     */
-    static void handleCrash() KDE_DEPRECATED;
+    static void handleCrash() TDE_DEPRECATED;
 
     /**
       Returns the default file name for vcard-based addressbook

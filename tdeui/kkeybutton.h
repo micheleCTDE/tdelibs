@@ -52,7 +52,7 @@ class TDEUI_EXPORT KKeyButton: public TQPushButton
 	virtual ~KKeyButton();
 
 	/** @deprecated Use setShortcut( cut, false ) instead */
-	void setShortcut( const TDEShortcut& cut ) KDE_DEPRECATED;
+	void setShortcut( const TDEShortcut& cut ) TDE_DEPRECATED;
 	/// @since 3.1
 	void setShortcut( const TDEShortcut& cut, bool bQtShortcut );
 	const TDEShortcut& shortcut() const

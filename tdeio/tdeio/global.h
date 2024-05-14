@@ -103,7 +103,7 @@ namespace TDEIO
    * @param  speed          speed in bytes per second
    * @return calculated remaining time
    */
-  TDEIO_EXPORT TQTime calculateRemaining( TDEIO::filesize_t totalSize, TDEIO::filesize_t processedSize, TDEIO::filesize_t speed ) KDE_DEPRECATED;
+  TDEIO_EXPORT TQTime calculateRemaining( TDEIO::filesize_t totalSize, TDEIO::filesize_t processedSize, TDEIO::filesize_t speed ) TDE_DEPRECATED;
 
   /**
    * Helper for showing information about a set of files and directories

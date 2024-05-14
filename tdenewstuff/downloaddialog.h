@@ -188,7 +188,7 @@ class TDE_EXPORT DownloadDialog : public KDialogBase
       @param type a data type such as "korganizer/calendar"
       @deprecated use open( const TQString& type, const TQString& caption );
     */
-    static void open(TQString type) KDE_DEPRECATED; // ### KDE 4.0: remove and make caption/parent argument optional
+    static void open(TQString type) TDE_DEPRECATED; // ### KDE 4.0: remove and make caption/parent argument optional
 
     /**
       Returns the list of installed data entries.

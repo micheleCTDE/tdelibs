@@ -29,7 +29,7 @@
  * This class is obsolete, it is provided for compatibility only.
  * Use KSystemTray instead.
  */
-class KDE_DEPRECATED KDockWindow : public KSystemTray
+class TDE_DEPRECATED KDockWindow : public KSystemTray
 {
     TQ_OBJECT
 public:

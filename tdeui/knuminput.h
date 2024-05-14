@@ -460,7 +460,7 @@ public:
      * @param parent parent TQWidget
      * @param name   internal name for this widget
      */
-    KDoubleNumInput(double value, TQWidget *parent=0, const char *name=0) KDE_DEPRECATED;
+    KDoubleNumInput(double value, TQWidget *parent=0, const char *name=0) TDE_DEPRECATED;
 
     /**
      * Constructor
@@ -493,7 +493,7 @@ public:
      * @param  parent parent TQWidget
      * @param  name   internal name for this widget
      **/
-    KDoubleNumInput(KNumInput* below, double value, TQWidget* parent=0, const char* name=0) KDE_DEPRECATED;
+    KDoubleNumInput(KNumInput* below, double value, TQWidget* parent=0, const char* name=0) TDE_DEPRECATED;
 
     /**
      * Constructor

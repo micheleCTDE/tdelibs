@@ -219,7 +219,7 @@ public:
 	 @see operator<<()
 
   */
-  bool setExecutable(const TQString& proc) KDE_DEPRECATED;
+  bool setExecutable(const TQString& proc) TDE_DEPRECATED;
 
 
   /**
@@ -320,7 +320,7 @@ public:
    * @deprecated
    * Use pid() instead.
    */
-  KDE_DEPRECATED pid_t getPid() const { return pid(); }
+  TDE_DEPRECATED pid_t getPid() const { return pid(); }
 
   /**
    * Suspend processing of data from stdout of the child process.

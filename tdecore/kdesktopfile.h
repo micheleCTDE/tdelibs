@@ -230,7 +230,7 @@ private:
   /**
    * @deprecated Use fileName() instead.
    */
-    KDE_DEPRECATED TQString filename() const { return fileName(); };
+    TDE_DEPRECATED TQString filename() const { return fileName(); };
 
 private:
 

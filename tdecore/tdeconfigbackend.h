@@ -159,7 +159,7 @@ private:
   /**
    * @deprecated Use fileName() instead
    */
-  KDE_DEPRECATED TQString filename() const { return mfileName; }
+  TDE_DEPRECATED TQString filename() const { return mfileName; }
 
 protected:
   TDEConfigBase *pConfig;

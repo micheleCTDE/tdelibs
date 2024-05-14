@@ -82,13 +82,13 @@ public:
   /**
    * @deprecated Is equivalent with "new KURLDrag(urls, dragSource, name)".
    */
-  static KURLDrag * newDrag( const KURL::List &urls, TQWidget* dragSource = 0, const char * name = 0 ) KDE_DEPRECATED;
+  static KURLDrag * newDrag( const KURL::List &urls, TQWidget* dragSource = 0, const char * name = 0 ) TDE_DEPRECATED;
 
   /**
    * @deprecated Is equivalent with "new KURLDrag(urls, metaData, dragSource, name)".
    */
   static KURLDrag * newDrag( const KURL::List &urls, const TQMap<TQString, TQString>& metaData,
-                             TQWidget* dragSource = 0, const char * name = 0 ) KDE_DEPRECATED;
+                             TQWidget* dragSource = 0, const char * name = 0 ) TDE_DEPRECATED;
 
   /**
    * Meta-data to associate with those URLs.
@@ -152,7 +152,7 @@ protected:
    * @deprecated Use a KURLDrag constructor with a KURL::List
    */
   KURLDrag( const TQStrList & urls, const TQMap<TQString,TQString>& metaData,
-            TQWidget * dragSource, const char* name ) KDE_DEPRECATED;
+            TQWidget * dragSource, const char* name ) TDE_DEPRECATED;
 
 private:
   void init(const KURL::List &urls);

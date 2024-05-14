@@ -101,7 +101,7 @@ public:
    * @param pixmap The active pixmap
    */
   // this one is from TQButton, so #ifdef-ing it out doesn't break BC
-  virtual void setPixmap(const TQPixmap &pixmap) KDE_DEPRECATED;
+  virtual void setPixmap(const TQPixmap &pixmap) TDE_DEPRECATED;
 
   /**
    * @deprecated
@@ -110,7 +110,7 @@ public:
    *
    * @param pixmap The pixmap to use as the default (normal) one
    */
-  void setDefaultPixmap(const TQPixmap& pixmap) KDE_DEPRECATED;
+  void setDefaultPixmap(const TQPixmap& pixmap) TDE_DEPRECATED;
 
   /**
    * @deprecated
@@ -119,7 +119,7 @@ public:
    *
    * @param pixmap The pixmap to use when disabled
    */
-  void setDisabledPixmap(const TQPixmap& pixmap) KDE_DEPRECATED;
+  void setDisabledPixmap(const TQPixmap& pixmap) TDE_DEPRECATED;
 #endif
 
   /**
@@ -162,7 +162,7 @@ public:
    * @param generate If true, then the other icons are automagically
    *                 generated from this one
    */
-  KDE_DEPRECATED void setIcon(const TQString &icon, bool generate ) { Q_UNUSED(generate); setIcon( icon ); }
+  TDE_DEPRECATED void setIcon(const TQString &icon, bool generate ) { Q_UNUSED(generate); setIcon( icon ); }
 
   /**
    * @deprecated
@@ -171,7 +171,7 @@ public:
    *
    * @param icon The icon to use as the default (normal) one
    */
-  void setDefaultIcon(const TQString& icon) KDE_DEPRECATED;
+  void setDefaultIcon(const TQString& icon) TDE_DEPRECATED;
 
   /**
    * @deprecated
@@ -180,7 +180,7 @@ public:
    *
    * @param icon The icon to use when disabled
    */
-  void setDisabledIcon(const TQString& icon) KDE_DEPRECATED;
+  void setDisabledIcon(const TQString& icon) TDE_DEPRECATED;
 #endif
 
   /**

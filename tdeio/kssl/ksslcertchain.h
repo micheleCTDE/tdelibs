@@ -95,7 +95,7 @@ public:
 	 *  @param chain the certificate chain
 	 *  @deprecated
 	 */
-	void setChain(TQStringList chain) KDE_DEPRECATED;
+	void setChain(TQStringList chain) TDE_DEPRECATED;
 
 	/**
 	 *  Set the certificate chain as a list of base64 encoded X.509

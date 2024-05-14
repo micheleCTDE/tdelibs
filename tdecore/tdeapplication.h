@@ -268,7 +268,7 @@ public:
   // REMOVE FOR KDE 4.0 - using it only gives crashing applications because
   // TDECmdLineArgs::init isn't called
   TDEApplication(int& argc, char** argv,
-              const TQCString& rAppName, bool allowStyles=true, bool GUIenabled=true, bool SMenabled=true) KDE_DEPRECATED;
+              const TQCString& rAppName, bool allowStyles=true, bool GUIenabled=true, bool SMenabled=true) TDE_DEPRECATED;
 
 #ifdef Q_QDOC
 #else // Q_QDOC
@@ -277,7 +277,7 @@ public:
   // FOR BINARY COMPATIBILITY ONLY
   // REMOVE WHEN PRACTICAL!
   TDEApplication(int& argc, char** argv,
-              const TQCString& rAppName, bool allowStyles, bool GUIenabled) KDE_DEPRECATED;
+              const TQCString& rAppName, bool allowStyles, bool GUIenabled) TDE_DEPRECATED;
 #endif // TDEAPPLICATION_BINARY_COMPAT_HACK
 #endif // Q_QDOC
 
@@ -545,7 +545,7 @@ public:
    *                   value will be appended to the filename,
    *                   prefixed with a "#" (hash) character.
    */
-  void invokeHTMLHelp( const TQString& aFilename, const TQString& aTopic = TQString::null ) const KDE_DEPRECATED;
+  void invokeHTMLHelp( const TQString& aFilename, const TQString& aTopic = TQString::null ) const TDE_DEPRECATED;
 
   /**
    * Convenience method; invokes the standard email application.
@@ -893,7 +893,7 @@ public:
   /**
    * @deprecated
    */
-  KDE_DEPRECATED TDEStyle* tdestyle() const { return 0; }
+  TDE_DEPRECATED TDEStyle* tdestyle() const { return 0; }
 
   /**
    * Builds a caption that contains the application name along with the
@@ -1219,7 +1219,7 @@ public:
    * @deprecated Use keyboardMouseState()
    * @since 3.1
    */
-  static uint keyboardModifiers() KDE_DEPRECATED;
+  static uint keyboardModifiers() TDE_DEPRECATED;
 
   /** @deprecated Same values as Button1Mask etc. in X.h */
   enum { Button1Pressed = 1<<8,
@@ -1231,7 +1231,7 @@ public:
    * @deprecated Use keyboardMouseState()
    * @since 3.1
    */
-  static uint mouseState() KDE_DEPRECATED;
+  static uint mouseState() TDE_DEPRECATED;
 
    /**
    * Returns the VT that the current X server is running on, or -1 if this information is unavailable.

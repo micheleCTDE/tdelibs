@@ -110,7 +110,7 @@ public:
      * @deprecated Consider using activateWindow(), use forceActiveWindow()
      * only if necessary.
      */
-    static void setActiveWindow( WId win ) KDE_DEPRECATED;
+    static void setActiveWindow( WId win ) TDE_DEPRECATED;
 
     /**
      * When application finishes some operation and wants to notify
@@ -502,7 +502,7 @@ public:
      * @deprecated
      * Use windowInfo() .
      */
-    static Info info( WId win ) KDE_DEPRECATED;
+    static Info info( WId win ) TDE_DEPRECATED;
 
 #ifdef KDE_NO_COMPAT
 private:
@@ -511,7 +511,7 @@ private:
      * @deprecated
      * Use TDEStartupInfo::appStarted
      */
-    static void appStarted() KDE_DEPRECATED;
+    static void appStarted() TDE_DEPRECATED;
 };
 
 

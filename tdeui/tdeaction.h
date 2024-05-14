@@ -364,7 +364,7 @@ public:
      * the TDEAccel configuration dialog (this is somehow deprecated since
      * there is now a TDEAction key configuration dialog).
      */
-    virtual void plugAccel(TDEAccel *accel, bool configurable = true) KDE_DEPRECATED;
+    virtual void plugAccel(TDEAccel *accel, bool configurable = true) TDE_DEPRECATED;
 
     /**
      * "Unplug" or remove this action from a given widget.
@@ -384,7 +384,7 @@ public:
      * @deprecated.  Complement method to plugAccel().
      * Disconnect this action from the TDEAccel.
      */
-    virtual void unplugAccel() KDE_DEPRECATED;
+    virtual void unplugAccel() TDE_DEPRECATED;
 
     /**
      * returns whether the action is plugged into any container widget or not.
@@ -640,7 +640,7 @@ public:
      * @deprecated.  Use shortcut().
      * Get the keyboard accelerator associated with this action.
      */
-    int accel() const KDE_DEPRECATED;
+    int accel() const TDE_DEPRECATED;
 
     TQString statusText() const
         { return toolTip(); }
@@ -649,7 +649,7 @@ public:
      * @deprecated.  Use setShortcut().
      * Sets the keyboard accelerator associated with this action.
      */
-    void setAccel( int key ) KDE_DEPRECATED;
+    void setAccel( int key ) TDE_DEPRECATED;
 
     /**
      * @deprecated. Use setToolTip instead (they do the same thing now).

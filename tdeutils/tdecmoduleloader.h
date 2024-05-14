@@ -62,7 +62,7 @@ class TDEUTILS_EXPORT TDECModuleLoader
      */
     static TDECModule *loadModule(const TDECModuleInfo &module, bool withFallback=true, 
         TQWidget * parent = 0, const char * name = 0,
-        const TQStringList & args = TQStringList() ) KDE_DEPRECATED;
+        const TQStringList & args = TQStringList() ) TDE_DEPRECATED;
 
     /**
      * Loads a @ref TDECModule. If loading fails a zero pointer is returned.
@@ -76,7 +76,7 @@ class TDEUTILS_EXPORT TDECModuleLoader
      * method
      */
     static TDECModule *loadModule(const TQString &module, TQWidget *parent = 0,
-        const char *name = 0, const TQStringList & args = TQStringList()) KDE_DEPRECATED;
+        const char *name = 0, const TQStringList & args = TQStringList()) TDE_DEPRECATED;
 
     /**
      * Determines the way errors are reported
@@ -147,7 +147,7 @@ class TDEUTILS_EXPORT TDECModuleLoader
      * @deprecated Use a constructor with ErrorReporting set to Dialog to show a
      * message box like this function did.
      */
-    static void showLastLoaderError(TQWidget *parent) KDE_DEPRECATED;
+    static void showLastLoaderError(TQWidget *parent) TDE_DEPRECATED;
 
 
     /**

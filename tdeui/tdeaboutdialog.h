@@ -402,7 +402,7 @@ class TDEUI_EXPORT TDEAboutDialog : public KDialogBase
    *
    * @since 3.3
    */
-  void setIcon( const TQString &fileName ) KDE_DEPRECATED; // KDE4: remove
+  void setIcon( const TQString &fileName ) TDE_DEPRECATED; // KDE4: remove
 
   /**
    * Overloaded version of setProgramLogo(const TQPixmap& pixmap).
