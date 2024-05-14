@@ -57,7 +57,7 @@ public:
    * @param _value     Initial value of the inputline
    * @param parent     Parent widget for the line edit dialog
    */
-  KLineEditDlg( const TQString& _text, const TQString& _value, TQWidget *parent ) KDE_DEPRECATED;
+  KLineEditDlg( const TQString& _text, const TQString& _value, TQWidget *parent ) TDE_DEPRECATED;
   virtual ~KLineEditDlg();
 
   /**
@@ -80,7 +80,7 @@ public:
    * @param parent    The parent widget
    */
   static TQString getText(const TQString &text, const TQString& value,
-		 bool *ok, TQWidget *parent, TQValidator *validator=0 ) KDE_DEPRECATED;
+		 bool *ok, TQWidget *parent, TQValidator *validator=0 ) TDE_DEPRECATED;
 
   /**
    * Static convenience function to get a textual input from the user.
@@ -97,7 +97,7 @@ public:
   static TQString getText(const TQString &caption, const TQString &text,
                          const TQString& value=TQString::null,
                          bool *ok=0, TQWidget *parent=0,
-			 TQValidator *validator=0) KDE_DEPRECATED;
+			 TQValidator *validator=0) TDE_DEPRECATED;
 
 public slots:
   /**

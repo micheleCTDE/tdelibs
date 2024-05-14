@@ -185,7 +185,7 @@ namespace KNotifyClient
 	 *             the user connected the event to sound, only. Can be TQString::null.
 	 * @return a value > 0, unique for this event if successful, 0 otherwise
 	 */
-	TDECORE_EXPORT int event(const TQString &message, const TQString &text=TQString::null) KDE_DEPRECATED;
+	TDECORE_EXPORT int event(const TQString &message, const TQString &text=TQString::null) TDE_DEPRECATED;
 
 	/**
 	 * @deprecated
@@ -194,7 +194,7 @@ namespace KNotifyClient
 	 * @param text The text explaining the event you raise. Can be TQString::null.
 	 * @return a value > 0, unique for this event if successful, 0 otherwise
 	 */
-	TDECORE_EXPORT int event( StandardEvent event, const TQString& text=TQString::null ) KDE_DEPRECATED;
+	TDECORE_EXPORT int event( StandardEvent event, const TQString& text=TQString::null ) TDE_DEPRECATED;
 
 	/**
 	 * @deprecated
@@ -207,7 +207,7 @@ namespace KNotifyClient
 	 * @return a value > 0, unique for this event if successful, 0 otherwise
 	 */
 	TDECORE_EXPORT int userEvent(const TQString &text=TQString::null, int present=Default, int level=Default,
-	                             const TQString &sound=TQString::null, const TQString &file=TQString::null) KDE_DEPRECATED;
+	                             const TQString &sound=TQString::null, const TQString &file=TQString::null) TDE_DEPRECATED;
 	
 //#endif
 

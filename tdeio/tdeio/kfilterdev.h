@@ -114,7 +114,7 @@ private:
      * @deprecated. Use deviceForFile instead.
      * To be removed in KDE 3.0
      */
-    static TQIODevice* createFilterDevice(KFilterBase* base, TQFile* file) KDE_DEPRECATED;
+    static TQIODevice* createFilterDevice(KFilterBase* base, TQFile* file) TDE_DEPRECATED;
 public:
 
     /**

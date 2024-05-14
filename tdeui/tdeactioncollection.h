@@ -143,9 +143,9 @@ public:
   //bool ownsTDEAccel() const;
 
   /** @deprecated  Deprecated because of ambiguous name.  Use tdeaccel() */
-  virtual TDEAccel* accel() KDE_DEPRECATED;
+  virtual TDEAccel* accel() TDE_DEPRECATED;
   /** @deprecated  Deprecated because of ambiguous name.  Use tdeaccel() */
-  virtual const TDEAccel* accel() const KDE_DEPRECATED;
+  virtual const TDEAccel* accel() const TDE_DEPRECATED;
 
   /** Returns the TDEAccel object of the most recently set widget. */
   TDEAccel* tdeaccel();

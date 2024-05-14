@@ -120,19 +120,19 @@ public:
 	 *  Do not use this
 	 *  @deprecated
 	 */
-	bool warnOnSelfSigned() const KDE_DEPRECATED;
+	bool warnOnSelfSigned() const TDE_DEPRECATED;
 
 	/**
 	 *  Do not use this
 	 *  @deprecated
 	 */
-	bool warnOnRevoked() const KDE_DEPRECATED;
+	bool warnOnRevoked() const TDE_DEPRECATED;
 
 	/**
 	 *  Do not use this
 	 *  @deprecated
 	 */
-	bool warnOnExpired() const KDE_DEPRECATED;
+	bool warnOnExpired() const TDE_DEPRECATED;
 
 	/**
 	 *  Does the user want to use the Entropy Gathering Daemon?

@@ -109,7 +109,7 @@ public:
         to the first element of the properties array in the above constructor.
     **/
     NETRootInfo(Display *display, Window supportWindow, const char *wmName,
-		unsigned long properties, int screen = -1, bool doActivate = true) KDE_DEPRECATED;
+		unsigned long properties, int screen = -1, bool doActivate = true) TDE_DEPRECATED;
 
     /**
        Clients should use this constructor to create a NETRootInfo object, which
@@ -258,7 +258,7 @@ public:
 
        @see NET::Property
     **/
-    unsigned long supported() const KDE_DEPRECATED;
+    unsigned long supported() const TDE_DEPRECATED;
 
     /**
        Returns an array of Window id's, which contain all managed windows.
@@ -727,7 +727,7 @@ protected:
 
        @param window the id of the window to activate
     **/
-    virtual KDE_DEPRECATED void changeActiveWindow(Window window) { Q_UNUSED(window); }
+    virtual TDE_DEPRECATED void changeActiveWindow(Window window) { Q_UNUSED(window); }
 
     /**
        A Window Manager should subclass NETRootInfo and reimplement this function
@@ -1029,7 +1029,7 @@ public:
 
        @see NET::Property
     **/
-    unsigned long properties() const KDE_DEPRECATED;
+    unsigned long properties() const TDE_DEPRECATED;
 
     /**
        Returns the icon geometry.
@@ -1083,7 +1083,7 @@ public:
 
        @return the type of the window
     **/
-    WindowType windowType() const KDE_DEPRECATED;
+    WindowType windowType() const TDE_DEPRECATED;
 
     /**
        Returns the name of the window in UTF-8 format.

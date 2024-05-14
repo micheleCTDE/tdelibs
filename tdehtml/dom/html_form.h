@@ -534,12 +534,12 @@ public:
     /**
      * @deprecated
      */
-    DOMString size() const KDE_DEPRECATED;
+    DOMString size() const TDE_DEPRECATED;
 
     /**
      * @deprecated
      */
-    void setSize( const DOMString & ) KDE_DEPRECATED;
+    void setSize( const DOMString & ) TDE_DEPRECATED;
 
     /**
      * Size information. The precise meaning is specific to each type

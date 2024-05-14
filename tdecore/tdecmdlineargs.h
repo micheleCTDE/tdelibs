@@ -257,7 +257,7 @@ public:
     */
   static void init(int _argc, char **_argv,
                    const char *_appname, const char *_description,
-                   const char *_version, bool noKApp = false) KDE_DEPRECATED;
+                   const char *_version, bool noKApp = false) TDE_DEPRECATED;
 
   /**
    * Initialize class.

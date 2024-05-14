@@ -834,7 +834,7 @@ public:
    *
    * @see isValid()
    */
-  KDE_DEPRECATED bool isMalformed() const { return !isValid(); }
+  TDE_DEPRECATED bool isMalformed() const { return !isValid(); }
 
   /**
    * @brief Tests if the file is local
@@ -1468,7 +1468,7 @@ public:
    *
    * @deprecated Use equals() instead.
    */
-  bool cmp( const KURL &u, bool ignore_trailing = false ) const KDE_DEPRECATED;
+  bool cmp( const KURL &u, bool ignore_trailing = false ) const TDE_DEPRECATED;
 
   /**
    * @brief Compares this URL with another one

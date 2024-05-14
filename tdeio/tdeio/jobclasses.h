@@ -1285,7 +1285,7 @@ namespace TDEIO {
         /**
          * @deprecated
          */
-        void setSourceSize( off_t size ) KDE_DEPRECATED;
+        void setSourceSize( off_t size ) TDE_DEPRECATED;
 
 	/**
 	 * Returns the source URL.

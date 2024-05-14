@@ -195,7 +195,7 @@ public:
    * @short Toggles LED on->off / off->on.
    * @deprecated, use #toggle() instead.
    */
-  void toggleState() KDE_DEPRECATED;
+  void toggleState() TDE_DEPRECATED;
 
   /**
    * Set the color of the widget.

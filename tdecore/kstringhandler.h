@@ -77,7 +77,7 @@ public:
       * @return the word, or an empty string if not found
       * @deprecated use TQString::section instead
       */
-    static TQString        word( const TQString &text , uint pos ) KDE_DEPRECATED;
+    static TQString        word( const TQString &text , uint pos ) TDE_DEPRECATED;
 
     /** Returns a range of words from that string.
       * Ie:
@@ -183,7 +183,7 @@ public:
       * @return the resulting string
       * @deprecated use TQString::leftJustify instead
       */
-    static TQString        ljust( const TQString &text , uint width ) KDE_DEPRECATED;
+    static TQString        ljust( const TQString &text , uint width ) TDE_DEPRECATED;
 
     /** Right-justifies a string and returns a string at least 'width' characters
       * wide.
@@ -194,7 +194,7 @@ public:
       * @return the resulting string
       * @deprecated use TQString::rightJustify instead
       */
-    static TQString        rjust( const TQString &text , uint width ) KDE_DEPRECATED;
+    static TQString        rjust( const TQString &text , uint width ) TDE_DEPRECATED;
 
     /** Centers a string and returns a string at least 'width' characters
       * wide.
@@ -432,7 +432,7 @@ private:
     /**
      * @deprecated Use matchFileName () instead.
      */
-    static KDE_DEPRECATED bool matchFilename( const TQString& filename, const TQString& pattern )
+    static TDE_DEPRECATED bool matchFilename( const TQString& filename, const TQString& pattern )
     {
         return matchFileName (filename, pattern);
     }

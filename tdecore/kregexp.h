@@ -57,7 +57,7 @@ class KRegExpPrivate;
  *
  * @author Torben Weis <weis@kde.org>
  */
-class TDECORE_EXPORT KDE_DEPRECATED KRegExp
+class TDECORE_EXPORT TDE_DEPRECATED KRegExp
 {
 public:
 

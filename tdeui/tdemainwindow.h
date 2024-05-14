@@ -668,7 +668,7 @@ public:
      *
      */
     // KDE4 to be removed
-    TQSize sizeForCentralWidgetSize(TQSize size) KDE_DEPRECATED;
+    TQSize sizeForCentralWidgetSize(TQSize size) TDE_DEPRECATED;
 
     /**
      * @internal

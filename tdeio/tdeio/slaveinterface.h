@@ -210,12 +210,12 @@ protected:
     */
     void openPassDlg( const TQString& prompt, const TQString& user,
                       const TQString& caption, const TQString& comment,
-                      const TQString& label, bool readOnly ) KDE_DEPRECATED;
+                      const TQString& label, bool readOnly ) TDE_DEPRECATED;
 
    /**
     * @deprecated. Use openPassDlg( AuthInfo& ) instead.
     */
-    void openPassDlg( const TQString& prompt, const TQString& user, bool readOnly ) KDE_DEPRECATED;
+    void openPassDlg( const TQString& prompt, const TQString& user, bool readOnly ) TDE_DEPRECATED;
 
     void messageBox( int type, const TQString &text, const TQString &caption,
                      const TQString &buttonYes, const TQString &buttonNo );

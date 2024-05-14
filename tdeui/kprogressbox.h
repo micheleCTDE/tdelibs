@@ -115,7 +115,7 @@ class TDEUI_EXPORT KProgressBoxDialog : public KDialogBase
          * @deprecated
          */
         // ### Remove this KDE 4.0
-        TQString labelText() KDE_DEPRECATED;
+        TQString labelText() TDE_DEPRECATED;
 
         /**
          * Returns the current dialog text
@@ -145,7 +145,7 @@ class TDEUI_EXPORT KProgressBoxDialog : public KDialogBase
          * @deprecated
          */
         // ### Remove this KDE 4.0
-        bool allowCancel() KDE_DEPRECATED;
+        bool allowCancel() TDE_DEPRECATED;
 
         /**
          * Returns true if the dialog can be canceled, false otherwise
@@ -232,7 +232,7 @@ class TDEUI_EXPORT KProgressBoxDialog : public KDialogBase
          * @deprecated
          */
         // ### Remove this KDE 4.0
-        TQString buttonText() KDE_DEPRECATED;
+        TQString buttonText() TDE_DEPRECATED;
 
         /**
          * Returns the text on the cancel button
@@ -250,7 +250,7 @@ class TDEUI_EXPORT KProgressBoxDialog : public KDialogBase
          * @deprecated
          */
         // ### Remove this KDE 4.0
-        int  minimumDuration() KDE_DEPRECATED;
+        int  minimumDuration() TDE_DEPRECATED;
 
         /**
          * Returns the wait duration in milliseconds

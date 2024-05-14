@@ -120,7 +120,7 @@ public:
    * @return true if successful, false otherwise
    * @deprecated
    **/
-  KDE_DEPRECATED bool fputs (const TQString &line, bool AppendNewLine=true)
+  TDE_DEPRECATED bool fputs (const TQString &line, bool AppendNewLine=true)
     { return writeStdin(line, AppendNewLine); }
 
   /**
@@ -159,7 +159,7 @@ public:
    * @deprecated use readln. Note that it has an inverted autoAck default,
    *  though.
    **/
-  KDE_DEPRECATED int fgets (TQString &line, bool autoAck=false)
+  TDE_DEPRECATED int fgets (TQString &line, bool autoAck=false)
     { return readln (line, autoAck); }
 
   /**

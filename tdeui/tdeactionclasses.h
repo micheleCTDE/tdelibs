@@ -483,7 +483,7 @@ public:
      * @deprecated See setMenuAccelsEnabled .
      * @since 3.1
      */
-    void setRemoveAmpersandsInCombo( bool b ) KDE_DEPRECATED;
+    void setRemoveAmpersandsInCombo( bool b ) TDE_DEPRECATED;
     /// @since 3.1
     bool removeAmpersandsInCombo() const;
 

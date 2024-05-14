@@ -177,7 +177,7 @@ public:
 	 *  @param proxy is the IP or hostname of the proxy server
 	 *  @deprecated
 	 */
-	void setProxyUse(bool active, TQString realIP = TQString::null, int realPort = 0, TQString proxy = TQString::null) KDE_DEPRECATED;
+	void setProxyUse(bool active, TQString realIP = TQString::null, int realPort = 0, TQString proxy = TQString::null) TDE_DEPRECATED;
 
 	/**
 	 *  Set the peer hostname to be used for certificate verification.

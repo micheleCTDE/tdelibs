@@ -129,7 +129,7 @@ public:
    * @param autoShow tells the dialog whether it should show itself automatically.  */
   KPropertiesDialog( const KURL& _url, mode_t _mode,
                      TQWidget* parent = 0L, const char* name = 0L,
-                     bool modal = false, bool autoShow = true) KDE_DEPRECATED;
+                     bool modal = false, bool autoShow = true) TDE_DEPRECATED;
 #endif
 
   /**
@@ -270,12 +270,12 @@ public:
    * @return a pointer to the dialog
    * @deprecated KPropertiesDialog directly inherits from KDialogBase, so use \a this instead
    */
-  KDE_DEPRECATED KDialogBase* dialog() { return this; }
+  TDE_DEPRECATED KDialogBase* dialog() { return this; }
   /**
    * @return a pointer to the dialog
    * @deprecated KPropertiesDialog directly inherits from KDialogBase, so use \a this instead
    */
-  KDE_DEPRECATED const KDialogBase* dialog() const { return this; }
+  TDE_DEPRECATED const KDialogBase* dialog() const { return this; }
 
   /**
    * If the dialog is being built from a template, this method

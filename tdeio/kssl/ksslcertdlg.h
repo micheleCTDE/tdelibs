@@ -65,7 +65,7 @@ public:
 	 *  @param sendChecked send the checked item to the remote host
 	 *  @deprecated
 	 */
-	void setup(TQStringList certs, bool saveChecked = false, bool sendChecked = true) KDE_DEPRECATED;
+	void setup(TQStringList certs, bool saveChecked = false, bool sendChecked = true) TDE_DEPRECATED;
 
 	/**
 	 *  Setup the dialog. Call this before you display the dialog.
