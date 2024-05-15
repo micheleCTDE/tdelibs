@@ -9,22 +9,13 @@ source file has been closed and immediately before the source file is deleted
 (in the case that a move is being done).  This code is based on the sample 
 code[4] provided with libattr (examples/copyattr.c).
 
-This code has been in daily use by the author of this patch for just over five 
-years without any issues.  What's missing though is the addition of tests for 
-xattr and libattr support at configuration/compile time.  The code I've added 
-is enclosed by '#ifdef DO_USER_XATTR_COPYING' statements so a test should be 
-added that sets this macro[5] if configure-time tests show that xattrs/libattr 
-are working.  I've added a preliminary test to CMakeLists.txt but I'm not sure 
-it's correct.  Alternatively uncomment the '#define DO_USER_XATTR_COPYING 1' 
-statement at the top of the code to force my code to be enabled.  Ensuring that 
-the cmake test working correctly needs to be done before general release.
-
 This code has been tested on select Ubuntu Linux releases (natty, precise, 
 xenial, and jammy) using x86_64 Linux kernels 3.14.1, 4.18.3, and 5.15.0.
-Tested filesystems are ext4 and squashfs.
+Tested filesystems are ext4 and squashfs.  For ext2/3/4 filesytems the ext_attr 
+feature must be enabled and the filesystem mounted with the user_xattr option.
 
 As far as cross-platform availability goes this code is only known to work on 
-Linux[6][7].  That said, this code adds functionality that (as far as I'm aware) 
+Linux[5][6].  That said, this code adds functionality that (as far as I'm aware) 
 isn't currently present in TDE on any of the platforms it runs on.  In other 
 words, even if it only runs on Linux in its current state there is no loss of 
 functionality on any other platforms (just a lack of a gaining a feature).  In 
@@ -32,7 +23,7 @@ addition, determining the proper location to insert the library call was the
 hard part with the actual implementation being quite straightforward.  Adding 
 additional backends for other platforms should be pretty easy.
 
-To test the code build and install it[8] then run the following from the 
+To test the code build and install it[7] then run the following from the 
 commandline in e.g. Konsole:
 
   $ cd PATH_SUPPORTING_USER_XATTRS_AT_THE_FILESYSTEM_LEVEL
@@ -71,17 +62,16 @@ Enjoy!
 
 [4] The code that this patch is based on is licensed GPL v2 (or later).
 
-[5] One has to use '#define DO_USER_XATTR_COPYING 1'; specifying instead  
-   '#define DO_USER_XATTR_COPYING' doesn't enable the code (at least on my 
-   system).
+[5] I'm not sure which non-Linux platforms (if any) runs on.  It appears that 
+    Cygwin and GNU/Hurd are also supported but this has not been verified.
 
-[6] I'm not sure which non-Linux platforms (if any) libattr runs on.
-
-[7] Another known issue is namespaces.  Linux, FreeBSD, and NetBSD support 
+[6] One potential issue is namespaces.  Linux, FreeBSD, and NetBSD support 
     xattrs using the 'user' namespace.  Solaris and OSX support user xattrs 
-    but do not support namespaces.
+    but do not support namespaces.  When using libattr, attributes from all 
+    namespaces are copied except those whose names match the patterns listed 
+    in /etc/xattr.conf; other platforms may need special handling.
     (source: File::ExtAttr(3pm), personal testing)
 
-[8] Instead of doing a full install one can simply copy the updated library:
+[7] Instead of doing a full install one can simply copy the updated library:
     
     cp -va "BUILD_DIR/tdeio/libtdeio.so.14.0.0" /opt/trinity/lib/ && ldconfig

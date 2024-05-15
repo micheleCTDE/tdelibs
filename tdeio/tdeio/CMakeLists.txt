@@ -84,6 +84,13 @@ tde_add_library( ${target} STATIC_PIC AUTOMOC
   SOURCES ${${target}_SRCS}
 )
 
+if( DO_USER_XATTR_COPYING )
+  add_compile_definitions( DO_USER_XATTR_COPYING )
+  if ( HAVE_ATTR__ATTR_COPY_FILE )
+    add_compile_definitions( HAVE_ATTR__ATTR_COPY_FILE )
+  endif ( HAVE_ATTR__ATTR_COPY_FILE )
+endif( DO_USER_XATTR_COPYING )
+
 
 ##### tdesycoca ###################################
 
