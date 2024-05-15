@@ -128,8 +128,6 @@
  #endif
 #endif
 
-#define KDE_DEPRECATED TDE_DEPRECATED
-
 /**
  * The KDE_ISLIKELY macro tags a boolean expression as likely to evaluate to
  * 'true'. When used in an if ( ) statement, it gives a hint to the compiler
