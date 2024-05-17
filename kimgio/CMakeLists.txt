@@ -167,6 +167,19 @@ tde_add_kpart( ${target}
 )
 
 
+##### kimg_webp #################################
+
+if( HAVE_WEBP )
+  set( target kimg_webp )
+  tde_add_kpart( ${target}
+    SOURCES webp.cpp
+    LINK tdecore-shared ${WEBP_LIBRARIES}
+    DESTINATION ${PLUGIN_INSTALL_DIR}
+  )
+  install( FILES webp.kimgio DESTINATION ${SERVICES_INSTALL_DIR} )
+endif( HAVE_WEBP )
+
+
 ##### other data ################################
 
 install( FILES
