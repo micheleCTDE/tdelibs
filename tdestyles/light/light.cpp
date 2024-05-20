@@ -58,4 +58,4 @@ TQStyle *LightStylePlugin::create(const TQString &s)
     return 0;
 }
 
-KDE_Q_EXPORT_PLUGIN( LightStylePlugin )
+TDE_EXPORT_PLUGIN( LightStylePlugin )

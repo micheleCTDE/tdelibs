@@ -104,7 +104,7 @@ static const char widgetCreate[] = "         if (key == TQString::fromLatin1(\"%
                                     "                return new %ImplClass%ConstructorArgs;\n";
 static const char endCreate[] = "	return 0;\n"
                                  "}\n"
-                                 "KDE_Q_EXPORT_PLUGIN(%PluginName)\n";
+                                 "TDE_EXPORT_PLUGIN(%PluginName)\n";
 
 
 static TDECmdLineOptions options[] =
