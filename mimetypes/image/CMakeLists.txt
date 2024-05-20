@@ -22,7 +22,7 @@ tde_create_translated_desktop(
     x-vnd.trolltech.qpicture.desktop x-vnd.adobe.photoshop.desktop
     x-xcursor.desktop pjpeg.desktop x-exr.desktop
     x-rgb.desktop x-dds.desktop x-djvu.desktop x-djvu-2.desktop x-hdr.desktop
-    fits.desktop x-raw.desktop
+    fits.desktop x-raw.desktop webp.desktop
   DESTINATION ${MIME_INSTALL_DIR}/image
   PO_DIR mimetypes
 )
