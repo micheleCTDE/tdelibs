@@ -98,7 +98,7 @@ public:
    */
  static bool isKnownProtocol( const TQString& protocol )
 #ifdef KPROTOCOLINFO_TDECORE
-  KDE_WEAK_SYMBOL
+  TDE_WEAK_SYMBOL
 #endif
   ;
 
@@ -227,7 +227,7 @@ public:
    */
  static bool isHelperProtocol( const TQString& protocol )
 #ifdef KPROTOCOLINFO_TDECORE
-  KDE_WEAK_SYMBOL
+  TDE_WEAK_SYMBOL
 #endif
   ;
 
@@ -255,7 +255,7 @@ public:
    */
   static bool isFilterProtocol( const TQString& protocol )
 #ifdef KPROTOCOLINFO_TDECORE
-  KDE_WEAK_SYMBOL
+  TDE_WEAK_SYMBOL
 #endif
   ;
 

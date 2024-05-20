@@ -148,7 +148,7 @@ class PlastikStylePlugin : public TQStylePlugin
         }
 };
 
-KDE_Q_EXPORT_PLUGIN( PlastikStylePlugin )
+TDE_EXPORT_PLUGIN( PlastikStylePlugin )
 // -- end --
 
 PlastikStyle::PlastikStyle() : TDEStyle( AllowMenuTransparency, ThreeButtonScrollBar),

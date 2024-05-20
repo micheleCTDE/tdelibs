@@ -93,7 +93,7 @@ public:
 	}
 };
 
-KDE_Q_EXPORT_PLUGIN( KeramikStylePlugin )
+TDE_EXPORT_PLUGIN( KeramikStylePlugin )
 // ---------------------------------------------------
 
 

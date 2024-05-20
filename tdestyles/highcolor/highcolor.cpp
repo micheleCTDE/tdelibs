@@ -79,7 +79,7 @@ class HighColorStylePlugin : public TQStylePlugin
 		}
 };
 
-KDE_Q_EXPORT_PLUGIN( HighColorStylePlugin )
+TDE_EXPORT_PLUGIN( HighColorStylePlugin )
 // ---------------------------------------------------
 
 

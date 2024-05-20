@@ -50,24 +50,28 @@
 #endif
 
 /**
- * KDE_Q_EXPORT_PLUGIN is a workaround for Qt not being able to
+ * TDE_EXPORT_PLUGIN is a workaround for Qt not being able to
  * cope with symbol visibility.
  */
-#define KDE_Q_EXPORT_PLUGIN(PLUGIN) \
+#define TDE_EXPORT_PLUGIN(PLUGIN) \
   TQ_EXTERN_C TDE_EXPORT const char* qt_ucm_query_verification_data(); \
   TQ_EXTERN_C TDE_EXPORT TQUnknownInterface* ucm_instantiate(); \
   TQ_EXPORT_PLUGIN(PLUGIN)
 
+#define KDE_Q_EXPORT_PLUGIN TDE_EXPORT_PLUGIN
+
 /**
- * The KDE_PACKED can be used to hint the compiler that a particular
+ * The TDE_PACKED can be used to hint the compiler that a particular
  * structure or class should not contain unnecessary paddings. 
  */
 
 #ifdef __GNUC__
-#define KDE_PACKED __attribute__((__packed__))
+#define TDE_PACKED __attribute__((__packed__))
 #else
-#define KDE_PACKED
+#define TDE_PACKED
 #endif
+
+#define KDE_PACKED TDE_PACKED
 
 /**
  * The TDE_DEPRECATED macro can be used to trigger compile-time warnings
@@ -205,15 +209,17 @@
     RESERVE_VIRTUAL_9
 
 /**
- * The KDE_WEAK_SYMBOL macro can be used to tell the compiler that
+ * The TDE_WEAK_SYMBOL macro can be used to tell the compiler that
  * a particular function should be a weak symbol (that e.g. may be overriden
  * in another library, -Bdirect will not bind this symbol directly)
  */
 
 #ifdef __GNUC__
-#define KDE_WEAK_SYMBOL __attribute__((__weak__))
+#define TDE_WEAK_SYMBOL __attribute__((__weak__))
 #else
-#define KDE_WEAK_SYMBOL
+#define TDE_WEAK_SYMBOL
 #endif
+
+#define KDE_WEAK_SYMBOL TDE_WEAK_SYMBOL
 
 #endif /* _KDE_MACROS_H_ */

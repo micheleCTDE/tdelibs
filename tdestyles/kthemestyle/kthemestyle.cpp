@@ -158,7 +158,7 @@ public:
     }
 };
 
-KDE_Q_EXPORT_PLUGIN( KThemeStylePlugin )
+TDE_EXPORT_PLUGIN( KThemeStylePlugin )
 
 
 void kDrawWindowsArrow ( TQPainter *p, const TQStyleControlElementData &ceData, const TQStyle::ControlElementFlags elementFlags, const TQStyle* style, TQStyle::PrimitiveElement pe, bool down,
