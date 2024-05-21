@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-06-30 18:14+0000\n"
+"POT-Creation-Date: 2024-05-21 18:14+0000\n"
 "PO-Revision-Date: 2023-07-02 17:55+0000\n"
 "Last-Translator: Slávek Banko <slavek.banko@axis.cz>\n"
 "Language-Team: Czech <https://mirror.git.trinitydesktop.org/weblate/projects/"
@@ -1195,6 +1195,13 @@ msgstr "Škálovatelná vektorová grafika"
 #: image/tiff.desktop:6
 msgid "TIFF Image"
 msgstr "Obrázek ve formátu TIFF"
+
+#. Comment
+#: image/webp.desktop:6
+#, fuzzy
+#| msgid "BMP Image"
+msgid "WebP Image"
+msgstr "Obrázek ve formátu BMP"
 
 #. Comment
 #: image/x-bmp.desktop:6
