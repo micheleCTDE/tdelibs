@@ -58,8 +58,6 @@
   TQ_EXTERN_C TDE_EXPORT TQUnknownInterface* ucm_instantiate(); \
   TQ_EXPORT_PLUGIN(PLUGIN)
 
-#define KDE_Q_EXPORT_PLUGIN TDE_EXPORT_PLUGIN
-
 /**
  * The TDE_PACKED can be used to hint the compiler that a particular
  * structure or class should not contain unnecessary paddings. 
@@ -70,8 +68,6 @@
 #else
 #define TDE_PACKED
 #endif
-
-#define KDE_PACKED TDE_PACKED
 
 /**
  * The TDE_DEPRECATED macro can be used to trigger compile-time warnings
@@ -186,7 +182,5 @@
 #else
 #define TDE_WEAK_SYMBOL
 #endif
-
-#define KDE_WEAK_SYMBOL TDE_WEAK_SYMBOL
 
 #endif /* _KDE_MACROS_H_ */
