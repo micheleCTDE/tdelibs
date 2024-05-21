@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-06-30 20:14+0000\n"
+"POT-Creation-Date: 2024-05-21 20:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1195,6 +1195,12 @@ msgstr "Imagem SVG (Scalable Vector Graphics)"
 #: image/tiff.desktop:6
 msgid "TIFF Image"
 msgstr "Imagem TIFF"
+
+#. Comment
+#: image/webp.desktop:6
+#, fuzzy
+msgid "WebP Image"
+msgstr "Imagem BMP"
 
 #. Comment
 #: image/x-bmp.desktop:6

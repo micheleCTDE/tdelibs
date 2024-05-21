@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-06-30 18:14+0000\n"
+"POT-Creation-Date: 2024-05-21 20:13+0000\n"
 "PO-Revision-Date: 2023-11-01 14:13+0000\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: Ukrainian <https://mirror.git.trinitydesktop.org/weblate/"
@@ -1196,6 +1196,12 @@ msgstr "Масштабовна векторна графіка"
 #: image/tiff.desktop:6
 msgid "TIFF Image"
 msgstr "Зображення TIFF"
+
+#. Comment
+#: image/webp.desktop:6
+#, fuzzy
+msgid "WebP Image"
+msgstr "Зображення BMP"
 
 #. Comment
 #: image/x-bmp.desktop:6

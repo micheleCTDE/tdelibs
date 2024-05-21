@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-06-30 18:14+0000\n"
+"POT-Creation-Date: 2024-05-21 20:13+0000\n"
 "PO-Revision-Date: 2023-08-23 07:29+0000\n"
 "Last-Translator: Michele Calgaro <michele.calgaro@yahoo.it>\n"
 "Language-Team: Italian <https://mirror.git.trinitydesktop.org/weblate/"
@@ -1195,6 +1195,12 @@ msgstr "Grafica vettoriale riscalabile (SVG)"
 #: image/tiff.desktop:6
 msgid "TIFF Image"
 msgstr "Immagine TIFF"
+
+#. Comment
+#: image/webp.desktop:6
+#, fuzzy
+msgid "WebP Image"
+msgstr "Immagine BMP"
 
 #. Comment
 #: image/x-bmp.desktop:6
