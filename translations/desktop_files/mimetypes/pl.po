@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
-# Marek W <coronzon88@gmail.com>, 2023.
+# Marek W <coronzon88@gmail.com>, 2023, 2024.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-05-21 20:13+0000\n"
-"PO-Revision-Date: 2023-07-07 15:16+0000\n"
+"POT-Creation-Date: 2024-05-21 18:14+0000\n"
+"PO-Revision-Date: 2024-05-25 01:44+0000\n"
 "Last-Translator: Marek W <coronzon88@gmail.com>\n"
 "Language-Team: Polish <https://mirror.git.trinitydesktop.org/weblate/"
 "projects/tdelibs/mimetypes/pl/>\n"
@@ -1199,9 +1199,8 @@ msgstr "Obrazek TIFF"
 
 #. Comment
 #: image/webp.desktop:6
-#, fuzzy
 msgid "WebP Image"
-msgstr "Obrazek BMP"
+msgstr "Obrazek WebP"
 
 #. Comment
 #: image/x-bmp.desktop:6
