@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-05-21 18:14+0000\n"
+"POT-Creation-Date: 2024-05-26 20:48+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1208,7 +1208,8 @@ msgid "Computer Graphics Metafile"
 msgstr ""
 
 #. Comment
-#: image/fax-g3.desktop:6
+#. Name
+#: image/fax-g3.desktop:6 ../kimgio/g3.kimgio:4
 msgid "CCITT G3 Fax"
 msgstr ""
 
@@ -1219,24 +1220,28 @@ msgid "FITS Image"
 msgstr "Image TIFF"
 
 #. Comment
-#: image/gif.desktop:6
+#. Name
+#: image/gif.desktop:6 ../kimgio/gif.kimgio:4
 #, fuzzy
 msgid "GIF Image"
 msgstr "Image TIFF"
 
 #. Comment
-#: image/jp2.desktop:6
+#. Name
+#: image/jp2.desktop:6 ../kimgio/jp2.kimgio:4
 msgid "JPEG 2000 Image"
 msgstr ""
 
 #. Comment
-#: image/jpeg.desktop:6 image/pjpeg.desktop:7
+#. Name
+#: image/jpeg.desktop:6 image/pjpeg.desktop:7 ../kimgio/jpeg.kimgio:4
 #, fuzzy
 msgid "JPEG Image"
 msgstr "Image TIFF"
 
 #. Comment
-#: image/png.desktop:6
+#. Name
+#: image/png.desktop:6 ../kimgio/png.kimgio:4
 #, fuzzy
 msgid "PNG Image"
 msgstr "Image TIFF"
@@ -1247,18 +1252,21 @@ msgid "Scalable Vector Graphics"
 msgstr ""
 
 #. Comment
-#: image/tiff.desktop:6
+#. Name
+#: image/tiff.desktop:6 ../kimgio/tiff.kimgio:4
 msgid "TIFF Image"
 msgstr "Image TIFF"
 
 #. Comment
-#: image/webp.desktop:6
+#. Name
+#: image/webp.desktop:6 ../kimgio/webp.kimgio:4
 #, fuzzy
 msgid "WebP Image"
 msgstr "Image TIFF"
 
 #. Comment
-#: image/x-bmp.desktop:6
+#. Name
+#: image/x-bmp.desktop:6 ../kimgio/bmp.kimgio:4
 #, fuzzy
 msgid "BMP Image"
 msgstr "Image TIFF"
@@ -1274,7 +1282,8 @@ msgid "DjVu Document"
 msgstr ""
 
 #. Comment
-#: image/x-eps.desktop:6
+#. Name
+#: image/x-eps.desktop:6 ../kimgio/eps.kimgio:4
 msgid "Encapsulated PostScript Image"
 msgstr ""
 
@@ -1285,12 +1294,14 @@ msgid "ILM EXR Image"
 msgstr "Image TIFF"
 
 #. Comment
-#: image/x-hdr.desktop:6
+#. Name
+#: image/x-hdr.desktop:6 ../kimgio/hdr.kimgio:4
 msgid "High Dynamic Range Image"
 msgstr ""
 
 #. Comment
-#: image/x-ico.desktop:6
+#. Name
+#: image/x-ico.desktop:6 ../kimgio/ico.kimgio:4
 msgid "Windows Icon"
 msgstr ""
 
@@ -1306,7 +1317,8 @@ msgid "Microsoft Office Drawing"
 msgstr ""
 
 #. Comment
-#: image/x-pcx.desktop:6
+#. Name
+#: image/x-pcx.desktop:6 ../kimgio/pcx.kimgio:4
 #, fuzzy
 msgid "PCX Image"
 msgstr "Image TIFF"
@@ -1317,17 +1329,20 @@ msgid "PhotoCD Image"
 msgstr ""
 
 #. Comment
-#: image/x-portable-bitmap.desktop:6
+#. Name
+#: image/x-portable-bitmap.desktop:6 ../kimgio/pbm.kimgio:4
 msgid "Portable Bitmap Image"
 msgstr ""
 
 #. Comment
-#: image/x-portable-greymap.desktop:6
+#. Name
+#: image/x-portable-greymap.desktop:6 ../kimgio/pgm.kimgio:4
 msgid "Portable Graymap Image"
 msgstr ""
 
 #. Comment
-#: image/x-portable-pixmap.desktop:6
+#. Name
+#: image/x-portable-pixmap.desktop:6 ../kimgio/ppm.kimgio:4
 msgid "Portable Pixmap Image"
 msgstr ""
 
@@ -1337,17 +1352,20 @@ msgid "RAW Camera Image"
 msgstr ""
 
 #. Comment
-#: image/x-rgb.desktop:6
+#. Name
+#: image/x-rgb.desktop:6 ../kimgio/rgb.kimgio:4
 msgid "SGI Image (RGB)"
 msgstr ""
 
 #. Comment
-#: image/x-targa.desktop:6
+#. Name
+#: image/x-targa.desktop:6 ../kimgio/tga.kimgio:4
 msgid "Truevision Targa Image"
 msgstr ""
 
 #. Comment
-#: image/x-vnd.adobe.photoshop.desktop:6
+#. Name
+#: image/x-vnd.adobe.photoshop.desktop:6 ../kimgio/psd.kimgio:4
 msgid "Adobe Photoshop Image"
 msgstr ""
 
@@ -1362,7 +1380,8 @@ msgid "Windows MetaFile"
 msgstr ""
 
 #. Comment
-#: image/x-xbm.desktop:6
+#. Name
+#: image/x-xbm.desktop:6 ../kimgio/xbm.kimgio:4
 msgid "X BitMap Image"
 msgstr ""
 
@@ -1382,7 +1401,8 @@ msgid "XFig File"
 msgstr ""
 
 #. Comment
-#: image/x-xpm.desktop:6
+#. Name
+#: image/x-xpm.desktop:6 ../kimgio/xpm.kimgio:4
 msgid "X PixMap Image"
 msgstr ""
 
@@ -1718,7 +1738,8 @@ msgid "Matroska Video"
 msgstr "Video Microsoft AVI"
 
 #. Comment
-#: video/x-mng.desktop:6
+#. Name
+#: video/x-mng.desktop:6 ../kimgio/mng.kimgio:4
 #, fuzzy
 msgid "MNG Image"
 msgstr "Image TIFF"
@@ -1736,4 +1757,25 @@ msgstr ""
 #. Comment
 #: video/x-theora.desktop:6
 msgid "Theora Video"
+msgstr ""
+
+#. Name
+#: ../kimgio/dds.kimgio:4
+msgid "Direct Draw Surface"
+msgstr ""
+
+#. Name
+#: ../kimgio/exr.kimgio:4
+msgid "ILM EXR Image Kimgio"
+msgstr ""
+
+#. Name
+#: ../kimgio/xcf.kimgio:4
+#, fuzzy
+msgid "GIMP Image"
+msgstr "Image TIFF"
+
+#. Name
+#: ../kimgio/xv.kimgio:5
+msgid "XView Image"
 msgstr ""

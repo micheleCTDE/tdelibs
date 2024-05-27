@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-05-21 20:13+0000\n"
+"POT-Creation-Date: 2024-05-26 20:48+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1191,7 +1191,8 @@ msgid "Computer Graphics Metafile"
 msgstr "컴퓨터 그림 메타 파일"
 
 #. Comment
-#: image/fax-g3.desktop:6
+#. Name
+#: image/fax-g3.desktop:6 ../kimgio/g3.kimgio:4
 msgid "CCITT G3 Fax"
 msgstr "CCITT G3 팩스"
 
@@ -1202,22 +1203,26 @@ msgid "FITS Image"
 msgstr "GIF 그림"
 
 #. Comment
-#: image/gif.desktop:6
+#. Name
+#: image/gif.desktop:6 ../kimgio/gif.kimgio:4
 msgid "GIF Image"
 msgstr "GIF 그림"
 
 #. Comment
-#: image/jp2.desktop:6
+#. Name
+#: image/jp2.desktop:6 ../kimgio/jp2.kimgio:4
 msgid "JPEG 2000 Image"
 msgstr "JPEG 2000 그림"
 
 #. Comment
-#: image/jpeg.desktop:6 image/pjpeg.desktop:7
+#. Name
+#: image/jpeg.desktop:6 image/pjpeg.desktop:7 ../kimgio/jpeg.kimgio:4
 msgid "JPEG Image"
 msgstr "JPEG 그림"
 
 #. Comment
-#: image/png.desktop:6
+#. Name
+#: image/png.desktop:6 ../kimgio/png.kimgio:4
 msgid "PNG Image"
 msgstr "PNG 그림"
 
@@ -1227,18 +1232,20 @@ msgid "Scalable Vector Graphics"
 msgstr ""
 
 #. Comment
-#: image/tiff.desktop:6
+#. Name
+#: image/tiff.desktop:6 ../kimgio/tiff.kimgio:4
 msgid "TIFF Image"
 msgstr "TIFF 그림"
 
 #. Comment
-#: image/webp.desktop:6
-#, fuzzy
+#. Name
+#: image/webp.desktop:6 ../kimgio/webp.kimgio:4
 msgid "WebP Image"
-msgstr "BMP 그림"
+msgstr "WebP 그림"
 
 #. Comment
-#: image/x-bmp.desktop:6
+#. Name
+#: image/x-bmp.desktop:6 ../kimgio/bmp.kimgio:4
 msgid "BMP Image"
 msgstr "BMP 그림"
 
@@ -1253,7 +1260,8 @@ msgid "DjVu Document"
 msgstr "DjVu 문서"
 
 #. Comment
-#: image/x-eps.desktop:6
+#. Name
+#: image/x-eps.desktop:6 ../kimgio/eps.kimgio:4
 msgid "Encapsulated PostScript Image"
 msgstr "암호화된 포스트스크립트 그림"
 
@@ -1263,12 +1271,14 @@ msgid "ILM EXR Image"
 msgstr "ILM EXR 그림"
 
 #. Comment
-#: image/x-hdr.desktop:6
+#. Name
+#: image/x-hdr.desktop:6 ../kimgio/hdr.kimgio:4
 msgid "High Dynamic Range Image"
 msgstr ""
 
 #. Comment
-#: image/x-ico.desktop:6
+#. Name
+#: image/x-ico.desktop:6 ../kimgio/ico.kimgio:4
 msgid "Windows Icon"
 msgstr "윈도우즈 아이콘"
 
@@ -1283,7 +1293,8 @@ msgid "Microsoft Office Drawing"
 msgstr "마이크로소프트 오피스 그림"
 
 #. Comment
-#: image/x-pcx.desktop:6
+#. Name
+#: image/x-pcx.desktop:6 ../kimgio/pcx.kimgio:4
 msgid "PCX Image"
 msgstr "PCX 그림"
 
@@ -1293,18 +1304,21 @@ msgid "PhotoCD Image"
 msgstr "포토CD 그림"
 
 #. Comment
-#: image/x-portable-bitmap.desktop:6
+#. Name
+#: image/x-portable-bitmap.desktop:6 ../kimgio/pbm.kimgio:4
 msgid "Portable Bitmap Image"
 msgstr "포터블 비트맵 그림"
 
 #. Comment
-#: image/x-portable-greymap.desktop:6
+#. Name
+#: image/x-portable-greymap.desktop:6 ../kimgio/pgm.kimgio:4
 #, fuzzy
 msgid "Portable Graymap Image"
 msgstr "포터블 비트맵 그림"
 
 #. Comment
-#: image/x-portable-pixmap.desktop:6
+#. Name
+#: image/x-portable-pixmap.desktop:6 ../kimgio/ppm.kimgio:4
 msgid "Portable Pixmap Image"
 msgstr "포터블 픽스맵 그림"
 
@@ -1314,17 +1328,20 @@ msgid "RAW Camera Image"
 msgstr ""
 
 #. Comment
-#: image/x-rgb.desktop:6
+#. Name
+#: image/x-rgb.desktop:6 ../kimgio/rgb.kimgio:4
 msgid "SGI Image (RGB)"
 msgstr "SGI 그림 (RGB)"
 
 #. Comment
-#: image/x-targa.desktop:6
+#. Name
+#: image/x-targa.desktop:6 ../kimgio/tga.kimgio:4
 msgid "Truevision Targa Image"
 msgstr "트루비전 타가 그림"
 
 #. Comment
-#: image/x-vnd.adobe.photoshop.desktop:6
+#. Name
+#: image/x-vnd.adobe.photoshop.desktop:6 ../kimgio/psd.kimgio:4
 msgid "Adobe Photoshop Image"
 msgstr "어도비 포토샵 그림"
 
@@ -1339,7 +1356,8 @@ msgid "Windows MetaFile"
 msgstr "윈도우즈 메타 파일"
 
 #. Comment
-#: image/x-xbm.desktop:6
+#. Name
+#: image/x-xbm.desktop:6 ../kimgio/xbm.kimgio:4
 msgid "X BitMap Image"
 msgstr "X용 비트맵 그림"
 
@@ -1359,7 +1377,8 @@ msgid "XFig File"
 msgstr "XFig 파일"
 
 #. Comment
-#: image/x-xpm.desktop:6
+#. Name
+#: image/x-xpm.desktop:6 ../kimgio/xpm.kimgio:4
 msgid "X PixMap Image"
 msgstr "X용 픽스맵 그림"
 
@@ -1691,7 +1710,8 @@ msgid "Matroska Video"
 msgstr "마이크로소프트 AVI 비디오 파일"
 
 #. Comment
-#: video/x-mng.desktop:6
+#. Name
+#: video/x-mng.desktop:6 ../kimgio/mng.kimgio:4
 msgid "MNG Image"
 msgstr "MNG 그림 (움직이는 PNG)"
 
@@ -1709,3 +1729,25 @@ msgstr "Ogg/Ogm 비디오"
 #: video/x-theora.desktop:6
 msgid "Theora Video"
 msgstr ""
+
+#. Name
+#: ../kimgio/dds.kimgio:4
+msgid "Direct Draw Surface"
+msgstr ""
+
+#. Name
+#: ../kimgio/exr.kimgio:4
+#, fuzzy
+msgid "ILM EXR Image Kimgio"
+msgstr "ILM EXR 그림"
+
+#. Name
+#: ../kimgio/xcf.kimgio:4
+#, fuzzy
+msgid "GIMP Image"
+msgstr "BMP 그림"
+
+#. Name
+#: ../kimgio/xv.kimgio:5
+msgid "XView Image"
+msgstr "XView 그림"

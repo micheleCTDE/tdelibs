@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-05-21 20:13+0000\n"
+"POT-Creation-Date: 2024-05-26 20:48+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1165,7 +1165,8 @@ msgid "Computer Graphics Metafile"
 msgstr "கணினி சித்திரங்கள் மீக்கோப்பு"
 
 #. Comment
-#: image/fax-g3.desktop:6
+#. Name
+#: image/fax-g3.desktop:6 ../kimgio/g3.kimgio:4
 msgid "CCITT G3 Fax"
 msgstr "CCITT G3 பாக்ஸ்"
 
@@ -1176,22 +1177,26 @@ msgid "FITS Image"
 msgstr "GIF பிம்பம்"
 
 #. Comment
-#: image/gif.desktop:6
+#. Name
+#: image/gif.desktop:6 ../kimgio/gif.kimgio:4
 msgid "GIF Image"
 msgstr "GIF பிம்பம்"
 
 #. Comment
-#: image/jp2.desktop:6
+#. Name
+#: image/jp2.desktop:6 ../kimgio/jp2.kimgio:4
 msgid "JPEG 2000 Image"
 msgstr "JPEG 2000 பிம்பம்"
 
 #. Comment
-#: image/jpeg.desktop:6 image/pjpeg.desktop:7
+#. Name
+#: image/jpeg.desktop:6 image/pjpeg.desktop:7 ../kimgio/jpeg.kimgio:4
 msgid "JPEG Image"
 msgstr "JPEG பிம்பம்"
 
 #. Comment
-#: image/png.desktop:6
+#. Name
+#: image/png.desktop:6 ../kimgio/png.kimgio:4
 msgid "PNG Image"
 msgstr "PNG பிம்பம்"
 
@@ -1201,18 +1206,20 @@ msgid "Scalable Vector Graphics"
 msgstr "அளவிடக்கூடிய வெக்டார் சித்திரங்கள்"
 
 #. Comment
-#: image/tiff.desktop:6
+#. Name
+#: image/tiff.desktop:6 ../kimgio/tiff.kimgio:4
 msgid "TIFF Image"
 msgstr "TIFF பிம்பம்"
 
 #. Comment
-#: image/webp.desktop:6
-#, fuzzy
+#. Name
+#: image/webp.desktop:6 ../kimgio/webp.kimgio:4
 msgid "WebP Image"
-msgstr "BMP பிம்பம்"
+msgstr "WebP பிம்பம்"
 
 #. Comment
-#: image/x-bmp.desktop:6
+#. Name
+#: image/x-bmp.desktop:6 ../kimgio/bmp.kimgio:4
 msgid "BMP Image"
 msgstr "BMP பிம்பம்"
 
@@ -1228,7 +1235,8 @@ msgid "DjVu Document"
 msgstr "Pdf ஆவணம்"
 
 #. Comment
-#: image/x-eps.desktop:6
+#. Name
+#: image/x-eps.desktop:6 ../kimgio/eps.kimgio:4
 msgid "Encapsulated PostScript Image"
 msgstr "உள்ளடக்கிய போஸ்ட்ஸ்கிரிப்ட் பிம்பம்"
 
@@ -1238,12 +1246,14 @@ msgid "ILM EXR Image"
 msgstr "ILM EXR பிம்பம்"
 
 #. Comment
-#: image/x-hdr.desktop:6
+#. Name
+#: image/x-hdr.desktop:6 ../kimgio/hdr.kimgio:4
 msgid "High Dynamic Range Image"
 msgstr ""
 
 #. Comment
-#: image/x-ico.desktop:6
+#. Name
+#: image/x-ico.desktop:6 ../kimgio/ico.kimgio:4
 msgid "Windows Icon"
 msgstr "சாளரங்களின் சின்னம்"
 
@@ -1258,7 +1268,8 @@ msgid "Microsoft Office Drawing"
 msgstr "மைக்ரோசாப்ட்ஆபிஸ் சித்திரம்"
 
 #. Comment
-#: image/x-pcx.desktop:6
+#. Name
+#: image/x-pcx.desktop:6 ../kimgio/pcx.kimgio:4
 msgid "PCX Image"
 msgstr "PCX பிம்பம்"
 
@@ -1268,17 +1279,20 @@ msgid "PhotoCD Image"
 msgstr "ஃபோட்டோ குறுந்தகட்டு பிம்பம்"
 
 #. Comment
-#: image/x-portable-bitmap.desktop:6
+#. Name
+#: image/x-portable-bitmap.desktop:6 ../kimgio/pbm.kimgio:4
 msgid "Portable Bitmap Image"
 msgstr "எடுத்து செல்லத்தக்க பிட் வரைப்பட பிம்பம்"
 
 #. Comment
-#: image/x-portable-greymap.desktop:6
+#. Name
+#: image/x-portable-greymap.desktop:6 ../kimgio/pgm.kimgio:4
 msgid "Portable Graymap Image"
 msgstr "எடுத்து செல்லத்தக்க கருப்புவெள்ளை வரைப்பட பிம்பம்"
 
 #. Comment
-#: image/x-portable-pixmap.desktop:6
+#. Name
+#: image/x-portable-pixmap.desktop:6 ../kimgio/ppm.kimgio:4
 msgid "Portable Pixmap Image"
 msgstr "GIMP பிக்ஸ்வரைபட பிம்பம்"
 
@@ -1288,17 +1302,20 @@ msgid "RAW Camera Image"
 msgstr ""
 
 #. Comment
-#: image/x-rgb.desktop:6
+#. Name
+#: image/x-rgb.desktop:6 ../kimgio/rgb.kimgio:4
 msgid "SGI Image (RGB)"
 msgstr "GIF பிம்பம்"
 
 #. Comment
-#: image/x-targa.desktop:6
+#. Name
+#: image/x-targa.desktop:6 ../kimgio/tga.kimgio:4
 msgid "Truevision Targa Image"
 msgstr "சரியான பார்வை டார்கா பிம்பம்"
 
 #. Comment
-#: image/x-vnd.adobe.photoshop.desktop:6
+#. Name
+#: image/x-vnd.adobe.photoshop.desktop:6 ../kimgio/psd.kimgio:4
 msgid "Adobe Photoshop Image"
 msgstr "அடோப் ஃபோட்டோஷாப் பிம்பம்"
 
@@ -1313,7 +1330,8 @@ msgid "Windows MetaFile"
 msgstr "சாளரங்கள் மெடாகோப்பு"
 
 #. Comment
-#: image/x-xbm.desktop:6
+#. Name
+#: image/x-xbm.desktop:6 ../kimgio/xbm.kimgio:4
 msgid "X BitMap Image"
 msgstr "X பிட்வரைப்பட பிம்பம்"
 
@@ -1333,7 +1351,8 @@ msgid "XFig File"
 msgstr "XFig கோப்பு"
 
 #. Comment
-#: image/x-xpm.desktop:6
+#. Name
+#: image/x-xpm.desktop:6 ../kimgio/xpm.kimgio:4
 msgid "X PixMap Image"
 msgstr "X படத்துணுக்கு வரைப்பட பிம்பம்"
 
@@ -1660,7 +1679,8 @@ msgid "Matroska Video"
 msgstr "Matroska வீடியோ"
 
 #. Comment
-#: video/x-mng.desktop:6
+#. Name
+#: video/x-mng.desktop:6 ../kimgio/mng.kimgio:4
 msgid "MNG Image"
 msgstr "MNG பிம்பம்"
 
@@ -1678,3 +1698,23 @@ msgstr "Ogg/Ogm வீடியோ"
 #: video/x-theora.desktop:6
 msgid "Theora Video"
 msgstr "தியோரா வீடியோ"
+
+#. Name
+#: ../kimgio/dds.kimgio:4
+msgid "Direct Draw Surface"
+msgstr "நேரடியாக வரையும் சூழல்"
+
+#. Name
+#: ../kimgio/exr.kimgio:4
+msgid "ILM EXR Image Kimgio"
+msgstr "ILM EXR பிம்ப கிம்ஜியோ"
+
+#. Name
+#: ../kimgio/xcf.kimgio:4
+msgid "GIMP Image"
+msgstr "GIMP பிம்பம்"
+
+#. Name
+#: ../kimgio/xv.kimgio:5
+msgid "XView Image"
+msgstr "XView பிம்பம்"

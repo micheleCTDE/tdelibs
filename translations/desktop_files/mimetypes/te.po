@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-05-21 20:13+0000\n"
+"POT-Creation-Date: 2024-05-26 20:48+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1157,7 +1157,8 @@ msgid "Computer Graphics Metafile"
 msgstr "కంప్యుటర్ గ్రాఫిక్స్ మెటాదస్త్రం"
 
 #. Comment
-#: image/fax-g3.desktop:6
+#. Name
+#: image/fax-g3.desktop:6 ../kimgio/g3.kimgio:4
 msgid "CCITT G3 Fax"
 msgstr "CCITT G3 ఫేక్స్"
 
@@ -1167,22 +1168,26 @@ msgid "FITS Image"
 msgstr "FITS ప్రతిబింబం"
 
 #. Comment
-#: image/gif.desktop:6
+#. Name
+#: image/gif.desktop:6 ../kimgio/gif.kimgio:4
 msgid "GIF Image"
 msgstr "GIF ప్రతిబింబం"
 
 #. Comment
-#: image/jp2.desktop:6
+#. Name
+#: image/jp2.desktop:6 ../kimgio/jp2.kimgio:4
 msgid "JPEG 2000 Image"
 msgstr "JPEG 2000 ప్రతిబింబం"
 
 #. Comment
-#: image/jpeg.desktop:6 image/pjpeg.desktop:7
+#. Name
+#: image/jpeg.desktop:6 image/pjpeg.desktop:7 ../kimgio/jpeg.kimgio:4
 msgid "JPEG Image"
 msgstr "JPEG ప్రతిబింబం"
 
 #. Comment
-#: image/png.desktop:6
+#. Name
+#: image/png.desktop:6 ../kimgio/png.kimgio:4
 msgid "PNG Image"
 msgstr "PNG ప్రతిబింబం"
 
@@ -1192,18 +1197,20 @@ msgid "Scalable Vector Graphics"
 msgstr "స్కేలబిల్ వెక్టర్ గ్రాఫిక్స్"
 
 #. Comment
-#: image/tiff.desktop:6
+#. Name
+#: image/tiff.desktop:6 ../kimgio/tiff.kimgio:4
 msgid "TIFF Image"
 msgstr "TIFF ప్రతిబింబం"
 
 #. Comment
-#: image/webp.desktop:6
-#, fuzzy
+#. Name
+#: image/webp.desktop:6 ../kimgio/webp.kimgio:4
 msgid "WebP Image"
-msgstr "BMP ప్రతిబింబం"
+msgstr "WebP ప్రతిబింబం"
 
 #. Comment
-#: image/x-bmp.desktop:6
+#. Name
+#: image/x-bmp.desktop:6 ../kimgio/bmp.kimgio:4
 msgid "BMP Image"
 msgstr "BMP ప్రతిబింబం"
 
@@ -1218,7 +1225,8 @@ msgid "DjVu Document"
 msgstr "డెజావు పత్రం"
 
 #. Comment
-#: image/x-eps.desktop:6
+#. Name
+#: image/x-eps.desktop:6 ../kimgio/eps.kimgio:4
 msgid "Encapsulated PostScript Image"
 msgstr "ఎన్కాప్సులేట్ చేయబడిన పోస్ట్ స్క్రిప్ట్ ప్రతిబింబం"
 
@@ -1228,12 +1236,14 @@ msgid "ILM EXR Image"
 msgstr "ILM EXR ప్రతిబింబం"
 
 #. Comment
-#: image/x-hdr.desktop:6
+#. Name
+#: image/x-hdr.desktop:6 ../kimgio/hdr.kimgio:4
 msgid "High Dynamic Range Image"
 msgstr "ఎక్కువ పరిణామశీల వ్యాప్తి కలిగిన ప్రతిబింబం"
 
 #. Comment
-#: image/x-ico.desktop:6
+#. Name
+#: image/x-ico.desktop:6 ../kimgio/ico.kimgio:4
 msgid "Windows Icon"
 msgstr "విండొస్ ప్రతిమ"
 
@@ -1248,7 +1258,8 @@ msgid "Microsoft Office Drawing"
 msgstr "మైక్రొసాఫ్ట్ కార్యాలయం రెఖాచిత్రం"
 
 #. Comment
-#: image/x-pcx.desktop:6
+#. Name
+#: image/x-pcx.desktop:6 ../kimgio/pcx.kimgio:4
 msgid "PCX Image"
 msgstr "PCX ప్రతిబింబం"
 
@@ -1258,17 +1269,20 @@ msgid "PhotoCD Image"
 msgstr "ఫొటొసీడి ప్రతిబింబం"
 
 #. Comment
-#: image/x-portable-bitmap.desktop:6
+#. Name
+#: image/x-portable-bitmap.desktop:6 ../kimgio/pbm.kimgio:4
 msgid "Portable Bitmap Image"
 msgstr "పోర్టబల్ బిట్ మేప్ ప్రతిబింబం"
 
 #. Comment
-#: image/x-portable-greymap.desktop:6
+#. Name
+#: image/x-portable-greymap.desktop:6 ../kimgio/pgm.kimgio:4
 msgid "Portable Graymap Image"
 msgstr "పోర్టబల్ గ్రేమేప్ ప్రతిబింబం"
 
 #. Comment
-#: image/x-portable-pixmap.desktop:6
+#. Name
+#: image/x-portable-pixmap.desktop:6 ../kimgio/ppm.kimgio:4
 msgid "Portable Pixmap Image"
 msgstr "పోర్టబల్ పిక్స్ మేప్ ప్రతిబింబం"
 
@@ -1278,17 +1292,20 @@ msgid "RAW Camera Image"
 msgstr "రా కెమెరా ప్రతిబింబం"
 
 #. Comment
-#: image/x-rgb.desktop:6
+#. Name
+#: image/x-rgb.desktop:6 ../kimgio/rgb.kimgio:4
 msgid "SGI Image (RGB)"
 msgstr "SGI ప్రతిబింబం (RGB)"
 
 #. Comment
-#: image/x-targa.desktop:6
+#. Name
+#: image/x-targa.desktop:6 ../kimgio/tga.kimgio:4
 msgid "Truevision Targa Image"
 msgstr "ట్రూవిజన్ టార్గా ప్రతిబింబం"
 
 #. Comment
-#: image/x-vnd.adobe.photoshop.desktop:6
+#. Name
+#: image/x-vnd.adobe.photoshop.desktop:6 ../kimgio/psd.kimgio:4
 msgid "Adobe Photoshop Image"
 msgstr "ఏడొబ్ ఫొటొషాప్ ప్రతిబింబం"
 
@@ -1303,7 +1320,8 @@ msgid "Windows MetaFile"
 msgstr "విండొస్ మెటాదస్త్రం"
 
 #. Comment
-#: image/x-xbm.desktop:6
+#. Name
+#: image/x-xbm.desktop:6 ../kimgio/xbm.kimgio:4
 msgid "X BitMap Image"
 msgstr "X బిట్ మేప్ ప్రతిబింబం"
 
@@ -1323,7 +1341,8 @@ msgid "XFig File"
 msgstr "ఎక్స్ ఫిగ్ దస్త్రం"
 
 #. Comment
-#: image/x-xpm.desktop:6
+#. Name
+#: image/x-xpm.desktop:6 ../kimgio/xpm.kimgio:4
 msgid "X PixMap Image"
 msgstr "X పిక్స్ మేప్ ప్రతిబింబం"
 
@@ -1650,7 +1669,8 @@ msgid "Matroska Video"
 msgstr "మాత్రొస్కా వీడియో"
 
 #. Comment
-#: video/x-mng.desktop:6
+#. Name
+#: video/x-mng.desktop:6 ../kimgio/mng.kimgio:4
 msgid "MNG Image"
 msgstr "MNG ప్రతిబింబం"
 
@@ -1668,3 +1688,23 @@ msgstr "ఒగ్/ఒజిఎమ్ వీడియో"
 #: video/x-theora.desktop:6
 msgid "Theora Video"
 msgstr "థియొరా వీడియో"
+
+#. Name
+#: ../kimgio/dds.kimgio:4
+msgid "Direct Draw Surface"
+msgstr "డైరక్ట్ డ్రా ఉపరితలం"
+
+#. Name
+#: ../kimgio/exr.kimgio:4
+msgid "ILM EXR Image Kimgio"
+msgstr "ILM EXR ప్రతిబింబం కేఐఎమ్జిఐఓ"
+
+#. Name
+#: ../kimgio/xcf.kimgio:4
+msgid "GIMP Image"
+msgstr "జింప్ ప్రతిబింబం"
+
+#. Name
+#: ../kimgio/xv.kimgio:5
+msgid "XView Image"
+msgstr "ఎక్స్ వ్యు ప్రతిబింబం "
