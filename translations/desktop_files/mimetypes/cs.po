@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
-# Slávek Banko <slavek.banko@axis.cz>, 2020, 2022, 2023.
+# Slávek Banko <slavek.banko@axis.cz>, 2020, 2022, 2023, 2024.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-05-26 20:48+0200\n"
-"PO-Revision-Date: 2023-07-02 17:55+0000\n"
+"PO-Revision-Date: 2024-05-28 16:44+0000\n"
 "Last-Translator: Slávek Banko <slavek.banko@axis.cz>\n"
 "Language-Team: Czech <https://mirror.git.trinitydesktop.org/weblate/projects/"
 "tdelibs/mimetypes/cs/>\n"
@@ -1689,13 +1689,11 @@ msgstr "Video ve formátu Theora"
 
 #. Name
 #: ../kimgio/dds.kimgio:4
-#, fuzzy
 msgid "Direct Draw Surface"
 msgstr "Povrch DirectDraw"
 
 #. Name
 #: ../kimgio/exr.kimgio:4
-#, fuzzy
 msgid "ILM EXR Image Kimgio"
 msgstr "Obrázek ve formátu ILM EXR"
 
