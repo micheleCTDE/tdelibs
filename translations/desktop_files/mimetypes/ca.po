@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-05-21 18:14+0000\n"
+"POT-Creation-Date: 2024-05-26 20:48+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1158,7 +1158,8 @@ msgid "Computer Graphics Metafile"
 msgstr "Meta fitxer de gràfics per ordinador"
 
 #. Comment
-#: image/fax-g3.desktop:6
+#. Name
+#: image/fax-g3.desktop:6 ../kimgio/g3.kimgio:4
 msgid "CCITT G3 Fax"
 msgstr "Fax G3 CCITT"
 
@@ -1168,22 +1169,26 @@ msgid "FITS Image"
 msgstr "Imatge FITS"
 
 #. Comment
-#: image/gif.desktop:6
+#. Name
+#: image/gif.desktop:6 ../kimgio/gif.kimgio:4
 msgid "GIF Image"
 msgstr "Imatge GIF"
 
 #. Comment
-#: image/jp2.desktop:6
+#. Name
+#: image/jp2.desktop:6 ../kimgio/jp2.kimgio:4
 msgid "JPEG 2000 Image"
 msgstr "Imatge JPEG 2000"
 
 #. Comment
-#: image/jpeg.desktop:6 image/pjpeg.desktop:7
+#. Name
+#: image/jpeg.desktop:6 image/pjpeg.desktop:7 ../kimgio/jpeg.kimgio:4
 msgid "JPEG Image"
 msgstr "Imatge JPEG"
 
 #. Comment
-#: image/png.desktop:6
+#. Name
+#: image/png.desktop:6 ../kimgio/png.kimgio:4
 msgid "PNG Image"
 msgstr "Imatge PNG"
 
@@ -1193,19 +1198,20 @@ msgid "Scalable Vector Graphics"
 msgstr "Gràfics vectorials escalables"
 
 #. Comment
-#: image/tiff.desktop:6
+#. Name
+#: image/tiff.desktop:6 ../kimgio/tiff.kimgio:4
 msgid "TIFF Image"
 msgstr "Imatge TIFF"
 
 #. Comment
-#: image/webp.desktop:6
-#, fuzzy
-#| msgid "BMP Image"
+#. Name
+#: image/webp.desktop:6 ../kimgio/webp.kimgio:4
 msgid "WebP Image"
-msgstr "Imatge BMP"
+msgstr "Imatge WebP"
 
 #. Comment
-#: image/x-bmp.desktop:6
+#. Name
+#: image/x-bmp.desktop:6 ../kimgio/bmp.kimgio:4
 msgid "BMP Image"
 msgstr "Imatge BMP"
 
@@ -1220,7 +1226,8 @@ msgid "DjVu Document"
 msgstr "Document DjVu"
 
 #. Comment
-#: image/x-eps.desktop:6
+#. Name
+#: image/x-eps.desktop:6 ../kimgio/eps.kimgio:4
 msgid "Encapsulated PostScript Image"
 msgstr "Imatge encapsulada PostScript"
 
@@ -1230,12 +1237,14 @@ msgid "ILM EXR Image"
 msgstr "Imatge ILM EXR"
 
 #. Comment
-#: image/x-hdr.desktop:6
+#. Name
+#: image/x-hdr.desktop:6 ../kimgio/hdr.kimgio:4
 msgid "High Dynamic Range Image"
 msgstr "Imatge d'abast altament dinàmic"
 
 #. Comment
-#: image/x-ico.desktop:6
+#. Name
+#: image/x-ico.desktop:6 ../kimgio/ico.kimgio:4
 msgid "Windows Icon"
 msgstr "Icones de Windows"
 
@@ -1250,7 +1259,8 @@ msgid "Microsoft Office Drawing"
 msgstr "Dibuix de Microsoft Office"
 
 #. Comment
-#: image/x-pcx.desktop:6
+#. Name
+#: image/x-pcx.desktop:6 ../kimgio/pcx.kimgio:4
 msgid "PCX Image"
 msgstr "Imatge PCX"
 
@@ -1260,17 +1270,20 @@ msgid "PhotoCD Image"
 msgstr "Imatge PhotoCD"
 
 #. Comment
-#: image/x-portable-bitmap.desktop:6
+#. Name
+#: image/x-portable-bitmap.desktop:6 ../kimgio/pbm.kimgio:4
 msgid "Portable Bitmap Image"
 msgstr "Imatge portable mapa de píxels"
 
 #. Comment
-#: image/x-portable-greymap.desktop:6
+#. Name
+#: image/x-portable-greymap.desktop:6 ../kimgio/pgm.kimgio:4
 msgid "Portable Graymap Image"
 msgstr "Imatge portable Graymap"
 
 #. Comment
-#: image/x-portable-pixmap.desktop:6
+#. Name
+#: image/x-portable-pixmap.desktop:6 ../kimgio/ppm.kimgio:4
 msgid "Portable Pixmap Image"
 msgstr "Imatge portable mapa de píxels"
 
@@ -1280,17 +1293,20 @@ msgid "RAW Camera Image"
 msgstr "Fitxer de càmera RAW"
 
 #. Comment
-#: image/x-rgb.desktop:6
+#. Name
+#: image/x-rgb.desktop:6 ../kimgio/rgb.kimgio:4
 msgid "SGI Image (RGB)"
 msgstr "Imatge SGI (RGB)"
 
 #. Comment
-#: image/x-targa.desktop:6
+#. Name
+#: image/x-targa.desktop:6 ../kimgio/tga.kimgio:4
 msgid "Truevision Targa Image"
 msgstr "Imatge Truevision de Targa"
 
 #. Comment
-#: image/x-vnd.adobe.photoshop.desktop:6
+#. Name
+#: image/x-vnd.adobe.photoshop.desktop:6 ../kimgio/psd.kimgio:4
 msgid "Adobe Photoshop Image"
 msgstr "Imatge Adobe Photoshop"
 
@@ -1305,7 +1321,8 @@ msgid "Windows MetaFile"
 msgstr "Metafitxer de Windows"
 
 #. Comment
-#: image/x-xbm.desktop:6
+#. Name
+#: image/x-xbm.desktop:6 ../kimgio/xbm.kimgio:4
 msgid "X BitMap Image"
 msgstr "Imatge mapa de bits de X"
 
@@ -1325,7 +1342,8 @@ msgid "XFig File"
 msgstr "Fitxer de XFig"
 
 #. Comment
-#: image/x-xpm.desktop:6
+#. Name
+#: image/x-xpm.desktop:6 ../kimgio/xpm.kimgio:4
 msgid "X PixMap Image"
 msgstr "Imatge mapa de píxels de X"
 
@@ -1654,7 +1672,8 @@ msgid "Matroska Video"
 msgstr "Vídeo Matroska"
 
 #. Comment
-#: video/x-mng.desktop:6
+#. Name
+#: video/x-mng.desktop:6 ../kimgio/mng.kimgio:4
 msgid "MNG Image"
 msgstr "Imatge MNG"
 
@@ -1672,3 +1691,23 @@ msgstr "Vídeo Ogg/Ogm"
 #: video/x-theora.desktop:6
 msgid "Theora Video"
 msgstr "Vídeo Theora"
+
+#. Name
+#: ../kimgio/dds.kimgio:4
+msgid "Direct Draw Surface"
+msgstr "Superfície de dibuix directe"
+
+#. Name
+#: ../kimgio/exr.kimgio:4
+msgid "ILM EXR Image Kimgio"
+msgstr "Imatge ILM EXR pel Kimgio"
+
+#. Name
+#: ../kimgio/xcf.kimgio:4
+msgid "GIMP Image"
+msgstr "Imatge GIMP"
+
+#. Name
+#: ../kimgio/xv.kimgio:5
+msgid "XView Image"
+msgstr "Imatge XView"

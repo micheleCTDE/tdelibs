@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-05-21 18:14+0000\n"
+"POT-Creation-Date: 2024-05-26 20:48+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1166,7 +1166,8 @@ msgid "Computer Graphics Metafile"
 msgstr "কমপিউটার গ্রাফিক্স মেটাফাইল"
 
 #. Comment
-#: image/fax-g3.desktop:6
+#. Name
+#: image/fax-g3.desktop:6 ../kimgio/g3.kimgio:4
 msgid "CCITT G3 Fax"
 msgstr "CCITT G3 ফ্যাক্স"
 
@@ -1177,22 +1178,26 @@ msgid "FITS Image"
 msgstr "জি-আই-এফ চিত্র"
 
 #. Comment
-#: image/gif.desktop:6
+#. Name
+#: image/gif.desktop:6 ../kimgio/gif.kimgio:4
 msgid "GIF Image"
 msgstr "জি-আই-এফ চিত্র"
 
 #. Comment
-#: image/jp2.desktop:6
+#. Name
+#: image/jp2.desktop:6 ../kimgio/jp2.kimgio:4
 msgid "JPEG 2000 Image"
 msgstr "জেপেগ ২০০০ চিত্র"
 
 #. Comment
-#: image/jpeg.desktop:6 image/pjpeg.desktop:7
+#. Name
+#: image/jpeg.desktop:6 image/pjpeg.desktop:7 ../kimgio/jpeg.kimgio:4
 msgid "JPEG Image"
 msgstr "জেপেগ চিত্র"
 
 #. Comment
-#: image/png.desktop:6
+#. Name
+#: image/png.desktop:6 ../kimgio/png.kimgio:4
 msgid "PNG Image"
 msgstr "পি-এন-জি চিত্র"
 
@@ -1202,19 +1207,20 @@ msgid "Scalable Vector Graphics"
 msgstr "স্কেলেবল ভেক্টর গ্রাফিক্স"
 
 #. Comment
-#: image/tiff.desktop:6
+#. Name
+#: image/tiff.desktop:6 ../kimgio/tiff.kimgio:4
 msgid "TIFF Image"
 msgstr "টিফ চিত্র"
 
 #. Comment
-#: image/webp.desktop:6
-#, fuzzy
-#| msgid "BMP Image"
+#. Name
+#: image/webp.desktop:6 ../kimgio/webp.kimgio:4
 msgid "WebP Image"
-msgstr "বি-এম-পি চিত্র"
+msgstr "WebP চিত্র"
 
 #. Comment
-#: image/x-bmp.desktop:6
+#. Name
+#: image/x-bmp.desktop:6 ../kimgio/bmp.kimgio:4
 msgid "BMP Image"
 msgstr "বি-এম-পি চিত্র"
 
@@ -1230,7 +1236,8 @@ msgid "DjVu Document"
 msgstr "পি-ডি-এফ নথী"
 
 #. Comment
-#: image/x-eps.desktop:6
+#. Name
+#: image/x-eps.desktop:6 ../kimgio/eps.kimgio:4
 msgid "Encapsulated PostScript Image"
 msgstr "এনক্যাপসুলেটেড পোস্টস্ক্রিপ্ট চিত্র"
 
@@ -1240,12 +1247,14 @@ msgid "ILM EXR Image"
 msgstr "ILM EXR ইমেজ"
 
 #. Comment
-#: image/x-hdr.desktop:6
+#. Name
+#: image/x-hdr.desktop:6 ../kimgio/hdr.kimgio:4
 msgid "High Dynamic Range Image"
 msgstr ""
 
 #. Comment
-#: image/x-ico.desktop:6
+#. Name
+#: image/x-ico.desktop:6 ../kimgio/ico.kimgio:4
 msgid "Windows Icon"
 msgstr "উইন্ডোস আইকন"
 
@@ -1260,7 +1269,8 @@ msgid "Microsoft Office Drawing"
 msgstr "মাইক্রোসফট অফিস ড্রয়িং"
 
 #. Comment
-#: image/x-pcx.desktop:6
+#. Name
+#: image/x-pcx.desktop:6 ../kimgio/pcx.kimgio:4
 msgid "PCX Image"
 msgstr "পি-সি-এক্স (PCX) চিত্র"
 
@@ -1270,17 +1280,20 @@ msgid "PhotoCD Image"
 msgstr "ফোটো-সিডি চিত্র"
 
 #. Comment
-#: image/x-portable-bitmap.desktop:6
+#. Name
+#: image/x-portable-bitmap.desktop:6 ../kimgio/pbm.kimgio:4
 msgid "Portable Bitmap Image"
 msgstr "পোর্টেবল বিটম্যাপ চিত্র"
 
 #. Comment
-#: image/x-portable-greymap.desktop:6
+#. Name
+#: image/x-portable-greymap.desktop:6 ../kimgio/pgm.kimgio:4
 msgid "Portable Graymap Image"
 msgstr "পোর্টেবল গ্রেম্যাপ চিত্র"
 
 #. Comment
-#: image/x-portable-pixmap.desktop:6
+#. Name
+#: image/x-portable-pixmap.desktop:6 ../kimgio/ppm.kimgio:4
 msgid "Portable Pixmap Image"
 msgstr "পোর্টেবল পিক্সম্যাপ চিত্র"
 
@@ -1290,17 +1303,20 @@ msgid "RAW Camera Image"
 msgstr ""
 
 #. Comment
-#: image/x-rgb.desktop:6
+#. Name
+#: image/x-rgb.desktop:6 ../kimgio/rgb.kimgio:4
 msgid "SGI Image (RGB)"
 msgstr "এস-জি-আই চিত্র (RGB)"
 
 #. Comment
-#: image/x-targa.desktop:6
+#. Name
+#: image/x-targa.desktop:6 ../kimgio/tga.kimgio:4
 msgid "Truevision Targa Image"
 msgstr "ট্রুভিশন টার্গা চিত্র"
 
 #. Comment
-#: image/x-vnd.adobe.photoshop.desktop:6
+#. Name
+#: image/x-vnd.adobe.photoshop.desktop:6 ../kimgio/psd.kimgio:4
 msgid "Adobe Photoshop Image"
 msgstr "অ্যাডোব ফোটোশপ চিত্র"
 
@@ -1315,7 +1331,8 @@ msgid "Windows MetaFile"
 msgstr "উইন্ডোস মেটাফাইল"
 
 #. Comment
-#: image/x-xbm.desktop:6
+#. Name
+#: image/x-xbm.desktop:6 ../kimgio/xbm.kimgio:4
 msgid "X BitMap Image"
 msgstr "এক্স বিটম্যাপ চিত্র"
 
@@ -1335,7 +1352,8 @@ msgid "XFig File"
 msgstr "এক্সফিগ (XFig) ফাইল"
 
 #. Comment
-#: image/x-xpm.desktop:6
+#. Name
+#: image/x-xpm.desktop:6 ../kimgio/xpm.kimgio:4
 msgid "X PixMap Image"
 msgstr "এক্স পিক্সম্যাপ চিত্র"
 
@@ -1664,7 +1682,8 @@ msgid "Matroska Video"
 msgstr "মাত্রোস্কা ভিডিও"
 
 #. Comment
-#: video/x-mng.desktop:6
+#. Name
+#: video/x-mng.desktop:6 ../kimgio/mng.kimgio:4
 msgid "MNG Image"
 msgstr "এম-এন-জি চিত্র"
 
@@ -1682,3 +1701,24 @@ msgstr "অগ/ও-জি-এম ভিডিও"
 #: video/x-theora.desktop:6
 msgid "Theora Video"
 msgstr "থিওরা ভিডিও"
+
+#. Name
+#: ../kimgio/dds.kimgio:4
+msgid "Direct Draw Surface"
+msgstr "ডাইরেক্ট ড্র সারফেস"
+
+#. Name
+#: ../kimgio/exr.kimgio:4
+#, fuzzy
+msgid "ILM EXR Image Kimgio"
+msgstr "ILM EXR ইমেজ"
+
+#. Name
+#: ../kimgio/xcf.kimgio:4
+msgid "GIMP Image"
+msgstr "জিম্প চিত্র"
+
+#. Name
+#: ../kimgio/xv.kimgio:5
+msgid "XView Image"
+msgstr "এক্স-ভিউ চিত্র"

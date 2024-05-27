@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-05-21 18:14+0000\n"
+"POT-Creation-Date: 2024-05-26 20:48+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1197,7 +1197,8 @@ msgid "Computer Graphics Metafile"
 msgstr "MetaSkedë e Grafikës Kompjuterike"
 
 #. Comment
-#: image/fax-g3.desktop:6
+#. Name
+#: image/fax-g3.desktop:6 ../kimgio/g3.kimgio:4
 msgid "CCITT G3 Fax"
 msgstr "CCITT G3 Faks"
 
@@ -1208,27 +1209,28 @@ msgid "FITS Image"
 msgstr "Imazh MNG"
 
 #. Comment
-#: image/gif.desktop:6
-#, fuzzy
+#. Name
+#: image/gif.desktop:6 ../kimgio/gif.kimgio:4
 msgid "GIF Image"
-msgstr "Imazh MNG"
+msgstr "Imazh GIF"
 
 #. Comment
-#: image/jp2.desktop:6
+#. Name
+#: image/jp2.desktop:6 ../kimgio/jp2.kimgio:4
 msgid "JPEG 2000 Image"
-msgstr ""
+msgstr "Imazh JPEG 2000"
 
 #. Comment
-#: image/jpeg.desktop:6 image/pjpeg.desktop:7
-#, fuzzy
+#. Name
+#: image/jpeg.desktop:6 image/pjpeg.desktop:7 ../kimgio/jpeg.kimgio:4
 msgid "JPEG Image"
-msgstr "Imazh MNG"
+msgstr "Imazh JPEG"
 
 #. Comment
-#: image/png.desktop:6
-#, fuzzy
+#. Name
+#: image/png.desktop:6 ../kimgio/png.kimgio:4
 msgid "PNG Image"
-msgstr "Imazh MNG"
+msgstr "Imazh PNG"
 
 #. Comment
 #: image/svg+xml.desktop:7
@@ -1236,22 +1238,22 @@ msgid "Scalable Vector Graphics"
 msgstr "Grafikë me Vektor të Ndryshueshëm"
 
 #. Comment
-#: image/tiff.desktop:6
-#, fuzzy
+#. Name
+#: image/tiff.desktop:6 ../kimgio/tiff.kimgio:4
 msgid "TIFF Image"
-msgstr "Imazh MNG"
+msgstr "Imazh TIFF"
 
 #. Comment
-#: image/webp.desktop:6
-#, fuzzy
+#. Name
+#: image/webp.desktop:6 ../kimgio/webp.kimgio:4
 msgid "WebP Image"
-msgstr "Imazh MNG"
+msgstr "Imazh WebP"
 
 #. Comment
-#: image/x-bmp.desktop:6
-#, fuzzy
+#. Name
+#: image/x-bmp.desktop:6 ../kimgio/bmp.kimgio:4
 msgid "BMP Image"
-msgstr "Imazh MNG"
+msgstr "Imazh BMP"
 
 #. Comment
 #: image/x-dds.desktop:6
@@ -1265,10 +1267,10 @@ msgid "DjVu Document"
 msgstr "Dokument nga PDF"
 
 #. Comment
-#: image/x-eps.desktop:6
-#, fuzzy
+#. Name
+#: image/x-eps.desktop:6 ../kimgio/eps.kimgio:4
 msgid "Encapsulated PostScript Image"
-msgstr "Postscript Skedëi i ngjeshur me Gzip"
+msgstr "Imazh PostScript i Mbyllur"
 
 #. Comment
 #: image/x-exr.desktop:6
@@ -1277,12 +1279,14 @@ msgid "ILM EXR Image"
 msgstr "Imazh MNG"
 
 #. Comment
-#: image/x-hdr.desktop:6
+#. Name
+#: image/x-hdr.desktop:6 ../kimgio/hdr.kimgio:4
 msgid "High Dynamic Range Image"
 msgstr ""
 
 #. Comment
-#: image/x-ico.desktop:6
+#. Name
+#: image/x-ico.desktop:6 ../kimgio/ico.kimgio:4
 msgid "Windows Icon"
 msgstr "Ikonë e Windows-it"
 
@@ -1298,10 +1302,10 @@ msgid "Microsoft Office Drawing"
 msgstr "Vizatim nga Microsoft Office"
 
 #. Comment
-#: image/x-pcx.desktop:6
-#, fuzzy
+#. Name
+#: image/x-pcx.desktop:6 ../kimgio/pcx.kimgio:4
 msgid "PCX Image"
-msgstr "Imazh MNG"
+msgstr "Imazh PCX"
 
 #. Comment
 #: image/x-photo-cd.desktop:6
@@ -1309,19 +1313,22 @@ msgid "PhotoCD Image"
 msgstr ""
 
 #. Comment
-#: image/x-portable-bitmap.desktop:6
+#. Name
+#: image/x-portable-bitmap.desktop:6 ../kimgio/pbm.kimgio:4
 msgid "Portable Bitmap Image"
-msgstr ""
+msgstr "Imazh Portable Bitmap"
 
 #. Comment
-#: image/x-portable-greymap.desktop:6
+#. Name
+#: image/x-portable-greymap.desktop:6 ../kimgio/pgm.kimgio:4
 msgid "Portable Graymap Image"
-msgstr ""
+msgstr "Imazh Portable Grazmap"
 
 #. Comment
-#: image/x-portable-pixmap.desktop:6
+#. Name
+#: image/x-portable-pixmap.desktop:6 ../kimgio/ppm.kimgio:4
 msgid "Portable Pixmap Image"
-msgstr ""
+msgstr "Imazh Portable Pixmap"
 
 #. Comment
 #: image/x-raw.desktop:6
@@ -1329,17 +1336,20 @@ msgid "RAW Camera Image"
 msgstr ""
 
 #. Comment
-#: image/x-rgb.desktop:6
+#. Name
+#: image/x-rgb.desktop:6 ../kimgio/rgb.kimgio:4
 msgid "SGI Image (RGB)"
 msgstr ""
 
 #. Comment
-#: image/x-targa.desktop:6
+#. Name
+#: image/x-targa.desktop:6 ../kimgio/tga.kimgio:4
 msgid "Truevision Targa Image"
-msgstr ""
+msgstr "Imazh Truevision Targa"
 
 #. Comment
-#: image/x-vnd.adobe.photoshop.desktop:6
+#. Name
+#: image/x-vnd.adobe.photoshop.desktop:6 ../kimgio/psd.kimgio:4
 msgid "Adobe Photoshop Image"
 msgstr ""
 
@@ -1354,10 +1364,10 @@ msgid "Windows MetaFile"
 msgstr "MetaSkedë nga Windows"
 
 #. Comment
-#: image/x-xbm.desktop:6
-#, fuzzy
+#. Name
+#: image/x-xbm.desktop:6 ../kimgio/xbm.kimgio:4
 msgid "X BitMap Image"
-msgstr "Imazh MNG"
+msgstr "Imazh X BitMap"
 
 #. Comment
 #: image/x-xcf-gimp.desktop:2
@@ -1375,10 +1385,10 @@ msgid "XFig File"
 msgstr "Skedë XFid"
 
 #. Comment
-#: image/x-xpm.desktop:6
-#, fuzzy
+#. Name
+#: image/x-xpm.desktop:6 ../kimgio/xpm.kimgio:4
 msgid "X PixMap Image"
-msgstr "Imazh MNG"
+msgstr "Imazh PixMap"
 
 #. Comment
 #: inode/block.desktop:2
@@ -1707,7 +1717,8 @@ msgid "Matroska Video"
 msgstr ""
 
 #. Comment
-#: video/x-mng.desktop:6
+#. Name
+#: video/x-mng.desktop:6 ../kimgio/mng.kimgio:4
 msgid "MNG Image"
 msgstr "Imazh MNG"
 
@@ -1725,3 +1736,24 @@ msgstr ""
 #: video/x-theora.desktop:6
 msgid "Theora Video"
 msgstr ""
+
+#. Name
+#: ../kimgio/dds.kimgio:4
+msgid "Direct Draw Surface"
+msgstr ""
+
+#. Name
+#: ../kimgio/exr.kimgio:4
+msgid "ILM EXR Image Kimgio"
+msgstr ""
+
+#. Name
+#: ../kimgio/xcf.kimgio:4
+#, fuzzy
+msgid "GIMP Image"
+msgstr "Imazh BMP"
+
+#. Name
+#: ../kimgio/xv.kimgio:5
+msgid "XView Image"
+msgstr "Imazh XView"
