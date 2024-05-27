@@ -936,6 +936,9 @@ private slots:
 
     void insertViewDependentActions();
 
+public:
+    bool eventFilter(TQObject *obj, TQEvent *ev);
+
 private:
     static bool isReadable( const KURL& url );
 

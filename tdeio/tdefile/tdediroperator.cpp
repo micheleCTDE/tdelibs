@@ -145,6 +145,8 @@ KDirOperator::KDirOperator(const KURL& _url,
     setupMenu();
 
     setFocusPolicy(TQWidget::WheelFocus);
+
+    installEventFilter(this);
 }
 
 KDirOperator::~KDirOperator()
@@ -1046,6 +1048,11 @@ void KDirOperator::connectView(KFileView *view)
     }
 
     m_fileView = view;
+    m_fileView->widget()->installEventFilter(this);
+    if (m_fileView->widget()->inherits("TQScrollView"))
+    {
+        (static_cast<TQScrollView *>(m_fileView->widget()))->viewport()->installEventFilter(this);
+    }
     m_fileView->setDropOptions(d->dropOptions);
     viewActionCollection = 0L;
     KFileViewSignaler *sig = view->signaler();
@@ -1732,6 +1739,24 @@ TDEConfig * KDirOperator::viewConfig()
 TQString KDirOperator::viewConfigGroup() const
 {
     return d->configGroup;
+}
+
+bool KDirOperator::eventFilter(TQObject *obj, TQEvent *ev)
+{
+    if (ev->type() == TQEvent::MouseButtonRelease)
+    {
+        TQMouseEvent *mouseEv = static_cast<TQMouseEvent *>(ev);
+        switch (mouseEv->button())
+        {
+            case TQMouseEvent::HistoryBackButton:
+                back();
+                return true;
+            case TQMouseEvent::HistoryForwardButton:
+                forward();
+                return true;
+        }
+    }
+    return false;
 }
 
 void KDirOperator::virtual_hook( int, void* )
