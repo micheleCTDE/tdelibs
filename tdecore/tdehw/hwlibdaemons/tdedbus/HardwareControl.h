@@ -43,14 +43,13 @@ private:
      */
     bool initDBUS();
     //! to close the connection to D-Bus
-    void close();
+    void dbusConnectionClose();
 
     RootNodeService *rootService;
     OrgNodeService   *orgService;
     TrinityDesktopNodeService *trinitydesktopService;
     HardwareControlNodeService *hardwarecontrolService;
     int retryCount;
-    TQString serviceName;
     TQT_DBusConnection m_connection;
 
 private slots:
@@ -64,16 +63,6 @@ private slots:
      * \return void
      */
     void slotDbusSignal(const TQT_DBusMessage&);
-    /*!
-     * This function is to check D-Bus connection.
-     * and if the name is the unique name prepare the receivers
-     * If the name is not the unique name it mans the service
-     * is already running or unique name can not be obtained from
-     * DBus. In this latter case the application will terminate.
-     *
-     * \return void
-     */
-    void slotConnectionCheck();
 
 };
 
