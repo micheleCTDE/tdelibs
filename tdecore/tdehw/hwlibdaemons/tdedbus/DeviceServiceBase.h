@@ -31,11 +31,10 @@ public:
     DeviceServiceBase(TQT_DBusConnection&);
     virtual ~DeviceServiceBase();
 
-protected:
+protected: // implement DBus calls
     bool canSetDeviceValue(const TQString& device, TQT_DBusError& error);
     bool setDeviceValue(const TQString& device, const TQString& param, TQT_DBusError& error);
-
-protected: // implement sending replies
+    // implement sending replies
     virtual void handleMethodReply(const TQT_DBusMessage& reply) = 0;
 
 protected:

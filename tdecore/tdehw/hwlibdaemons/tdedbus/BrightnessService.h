@@ -34,16 +34,11 @@ public:
     BrightnessService(TQT_DBusConnection&);
     virtual ~BrightnessService();
 
-protected:
+protected: // implement DBus calls
     virtual bool CanSetBrightness(const TQString& device, bool& value, TQT_DBusError& error);
-
     virtual bool SetBrightness(const TQString& device, const TQString& brightness, bool& value, TQT_DBusError& error);
-
-protected: // implement sending replies
+    // implement sending replies
     void handleMethodReply(const TQT_DBusMessage& reply);
-//
-//    virtual void BrightnessServiceAsync(int asyncCallId, const TQT_DBusObjectPath& device, const TQString& uuid);
-
 };
 
 #endif /* BRIGHTNESSSERVICE_H_ */

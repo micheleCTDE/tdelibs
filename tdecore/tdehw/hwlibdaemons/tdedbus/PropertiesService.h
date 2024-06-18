@@ -37,16 +37,13 @@ public:
 
 protected: // implement sending signals
     virtual bool handleSignalSend(const TQT_DBusMessage& reply);
+    // returns the path
     virtual TQString objectPath() const;
-
-protected:
+    // implement DBus calls
     virtual bool Get(const TQString& interface, const TQString& name, TQT_DBusVariant& value, TQT_DBusError& error);
-
     virtual bool Set(const TQString& interface, const TQString& name, const TQT_DBusVariant& value, TQT_DBusError& error);
-
     virtual bool GetAll(const TQString& interface, TQMap< TQString, TQT_DBusVariant >& properties, TQT_DBusError& error);
-
-protected: // implement sending replies
+    // implement sending replies
     virtual void handleMethodReply(const TQT_DBusMessage& reply);
 
 private:

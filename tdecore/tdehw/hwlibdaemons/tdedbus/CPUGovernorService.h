@@ -31,16 +31,12 @@ class CPUGovernorService: public org::trinitydesktop::hardwarecontrol::CPUGovern
 public:
     CPUGovernorService(TQT_DBusConnection&);
     virtual ~CPUGovernorService();
-protected:
+
+protected: // implement DBus calls
     virtual bool CanSetCPUGovernor(TQ_INT32 cpu, bool& value, TQT_DBusError& error) ;
-
     virtual bool SetCPUGovernor(TQ_INT32 cpu, const TQString& governor, bool& value, TQT_DBusError& error);
-
-protected: // implement sending replies
+    // implement sending replies
     void handleMethodReply(const TQT_DBusMessage& reply);
-
-//
-//    virtual void CPUGovernorServiceAsync(int asyncCallId, const TQT_DBusObjectPath& device, const TQString& uuid);
 };
 
 #endif /* CPUGOVERNORSERVICE_H_ */

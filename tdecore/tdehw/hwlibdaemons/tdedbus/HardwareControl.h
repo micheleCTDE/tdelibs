@@ -45,6 +45,7 @@ private:
     //! to close the connection to D-Bus
     void dbusConnectionClose();
 
+private:
     RootNodeService *rootService;
     OrgNodeService   *orgService;
     TrinityDesktopNodeService *trinitydesktopService;
@@ -63,8 +64,6 @@ private slots:
      * \return void
      */
     void slotDbusSignal(const TQT_DBusMessage&);
-
 };
-
 
 #endif /* HARDWARECONTROL_H_ */

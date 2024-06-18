@@ -42,8 +42,10 @@ class RootNodeService : public DBusBaseNode
 public:
     RootNodeService(TQT_DBusConnection&);
     ~RootNodeService();
+
 protected:
     virtual TQT_DBusObjectBase* createInterface(const TQString&);
+
 private:
     TQMap<TQString, TQT_DBusObjectBase*> m_interfaces;
     TQT_DBusConnection m_connection;
@@ -60,8 +62,10 @@ class OrgNodeService : public DBusBaseNode
 public:
     OrgNodeService(TQT_DBusConnection&);
     ~OrgNodeService();
+
 protected:
     virtual TQT_DBusObjectBase* createInterface(const TQString&);
+
 private:
     TQMap<TQString, TQT_DBusObjectBase*> m_interfaces;
     TQT_DBusConnection m_connection;
@@ -78,8 +82,10 @@ class TrinityDesktopNodeService : public DBusBaseNode
 public:
     TrinityDesktopNodeService(TQT_DBusConnection&);
     ~TrinityDesktopNodeService();
+
 protected:
     virtual TQT_DBusObjectBase* createInterface(const TQString&);
+
 private:
     TQMap<TQString, TQT_DBusObjectBase*> m_interfaces;
     TQT_DBusConnection m_connection;

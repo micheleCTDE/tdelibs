@@ -72,16 +72,13 @@ void HardwareControl::slotDbusSignal(const TQT_DBusMessage& message) {
             message.member() == TQString("NameAcquired") &&
             serviceName == DBUS_HWCTRL_SERVICE_NAME )
     {
-        tqDebug("Name acquired: " + serviceName);
+        tqDebug("TDEHW unique DBus name acquired: " + serviceName);
         rootService    = new RootNodeService(m_connection);
         orgService     = new OrgNodeService(m_connection);
         trinitydesktopService   = new TrinityDesktopNodeService(m_connection);
         hardwarecontrolService  = new HardwareControlNodeService(m_connection);
         tqDebug("TDEHW service setup done.");
-    } else {
-        tqDebug("TDEHW service ignored: " + serviceName);
     }
-
 }
 
 void HardwareControl::dbusConnectionClose() {
