@@ -22,7 +22,7 @@
 
 #include <tqstring.h>
 
-#include <kdemacros.h>
+#include <tdemacros.h>
 
 class TQObject;
 class TQWidget;

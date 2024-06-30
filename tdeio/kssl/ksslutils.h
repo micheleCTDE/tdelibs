@@ -20,7 +20,7 @@
 #ifndef _INCLUDE_KSSLUTILS_H
 #define _INCLUDE_KSSLUTILS_H
 
-#include <kdemacros.h>
+#include <tdemacros.h>
 
 #ifdef TQ_WS_WIN
 #include "ksslconfig_win.h"

@@ -31,7 +31,7 @@
 
 #include <dom/html_element.h>
 
-#include <kdemacros.h>
+#include <tdemacros.h>
 
 namespace DOM {
 

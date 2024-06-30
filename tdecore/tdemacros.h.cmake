@@ -17,11 +17,12 @@
     Boston, MA 02110-1301, USA.
 */
 
-#ifndef _KDE_MACROS_H_
-#define _KDE_MACROS_H_
+#ifndef _TDE_MACROS_H_
+#define _TDE_MACROS_H_
 
 /* Set by configure */
-#undef __KDE_HAVE_GCC_VISIBILITY
+#cmakedefine __TDE_HAVE_TDEHWLIB 1
+#cmakedefine __KDE_HAVE_GCC_VISIBILITY 1
 
 /**
  * The TDE_NO_EXPORT macro marks the symbol of the given variable 
@@ -182,4 +183,4 @@
 #define TDE_WEAK_SYMBOL
 #endif
 
-#endif /* _KDE_MACROS_H_ */
+#endif /* _TDE_MACROS_H_ */

@@ -30,7 +30,7 @@
 
 #include <tdeparts/part.h>
 #include <tdeparts/browserextension.h>
-#include <kdemacros.h>
+#include <tdemacros.h>
 #include <kfinddialog.h>
 
 #include <tqregexp.h>

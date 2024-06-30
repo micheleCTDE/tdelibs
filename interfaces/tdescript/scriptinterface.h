@@ -29,7 +29,7 @@
 #define __scriptinterface_h__
 #include <tqvariant.h>
 #include <tqobject.h>
-#include <kdemacros.h>
+#include <tdemacros.h>
 
 //#include <scripclientinterface.h>
 class TQString;

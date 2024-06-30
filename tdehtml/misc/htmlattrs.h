@@ -6,7 +6,7 @@ htmlattrs.in by makeattrs, do not edit */
 #define HTML_ATTRS_H
 
 #include "dom/dom_string.h"
-#include <kdemacros.h>
+#include <tdemacros.h>
 using namespace DOM;
 
 #define ATTR_ACCEPT_CHARSET 1

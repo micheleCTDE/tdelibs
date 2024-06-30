@@ -22,7 +22,7 @@
 class TQString;
 class TQStrList;
 
-#include <kdemacros.h>
+#include <tdemacros.h>
 
 /**
  * TerminalInterface is an interface implemented by KonsolePart to

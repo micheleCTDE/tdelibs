@@ -49,7 +49,7 @@
 extern int h_errno;
 #endif
 
-#include <kdemacros.h>
+#include <tdemacros.h>
 
 #if !defined(kde_sockaddr_in6)
 /*

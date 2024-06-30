@@ -10,7 +10,7 @@
 #ifndef KIMG_PSD_H
 #define KIMG_PSD_H
 
-#include <kdemacros.h>
+#include <tdemacros.h>
 
 class TQImageIO;
 

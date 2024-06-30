@@ -24,7 +24,7 @@
 #include <tqlabel.h>
 #include <tqcheckbox.h>
 #include <tqaccel.h>
-#include <kdemacros.h>
+#include <tdemacros.h>
 #include <tdelocale.h>
 #include <tdemessagebox.h>
 #include <kstandarddirs.h>

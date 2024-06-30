@@ -24,7 +24,7 @@
 #define KDE_NETWORKSTATUS_INDICATOR_H
 
 #include <tqhbox.h>
-#include <kdemacros.h>
+#include <tdemacros.h>
 #include <networkstatuscommon.h>
 
 class StatusBarNetworkStatusIndicator : public TQHBox

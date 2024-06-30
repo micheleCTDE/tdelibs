@@ -73,7 +73,7 @@ install( FILES
     kmanagerselection.h kmountpoint.h kuser.h klockfile.h
     kidna.h ktempdir.h kshell.h fixx11h.h kxerrorhandler.h
     tdelibs_export.h kde_file.h ktimezones.h
-    ${CMAKE_CURRENT_BINARY_DIR}/kdemacros.h
+    ${CMAKE_CURRENT_BINARY_DIR}/tdemacros.h kdemacros.h
   DESTINATION ${INCLUDE_INSTALL_DIR} )
 
 
