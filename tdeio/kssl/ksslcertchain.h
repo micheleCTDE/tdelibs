@@ -23,7 +23,7 @@
 
 #include <tqglobal.h>
 #include <tqptrlist.h>
-#include <kdemacros.h>
+#include <tdemacros.h>
 
 class TQString;
 class TQCString;

@@ -21,7 +21,7 @@
 
 #if defined(USE_POSIX_ACL) && !defined(HAVE_NON_POSIX_ACL_EXTENSIONS)
 
-#include <kdemacros.h>
+#include <tdemacros.h>
 
 #include <errno.h>
 #include <sys/stat.h>

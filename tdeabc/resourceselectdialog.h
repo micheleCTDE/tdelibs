@@ -24,7 +24,7 @@
 #include <tqmap.h>
 
 #include <kdialog.h>
-#include <kdemacros.h>
+#include <tdemacros.h>
 
 class TDEListBox;
 

@@ -33,7 +33,7 @@ DEALINGS IN THE SOFTWARE.
 #include <tdeglobal.h>
 #include <tdelocale.h>
 #include <kcolorbutton.h>
-#include <kdemacros.h>
+#include <tdemacros.h>
 
 #include "plastikconf.h"
 

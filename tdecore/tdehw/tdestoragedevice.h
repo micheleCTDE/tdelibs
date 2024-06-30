@@ -22,7 +22,7 @@
 
 #include "tdegenericdevice.h"
 #include "tqvariant.h"
-#include "kdemacros.h"
+#include "tdemacros.h"
 
 struct crypt_device;
 

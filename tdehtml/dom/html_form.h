@@ -33,7 +33,7 @@
 #include <dom/html_element.h>
 #include <dom/html_misc.h>
 
-#include <kdemacros.h>
+#include <tdemacros.h>
 
 namespace DOM {
 

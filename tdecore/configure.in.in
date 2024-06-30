@@ -169,7 +169,7 @@ AC_CHECK_HEADERS(sys/mount.h)
 
 dnl AC_OUTPUT(tdecore/tde-config.cpp)
 
-AM_CONFIG_HEADER(tdecore/kdemacros.h)
+AM_CONFIG_HEADER(tdecore/tdemacros.h)
 
 SVGICONS=
 	

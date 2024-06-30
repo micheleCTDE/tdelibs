@@ -27,7 +27,7 @@
 #include <tqstring.h>
 #include <tqstringlist.h>
 #include <tqvaluelist.h>
-#include <kdemacros.h>
+#include <tdemacros.h>
 #include <tdelibs_export.h>
 
 #include <tdeprint/kpreloadobject.h>

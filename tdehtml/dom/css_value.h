@@ -31,7 +31,7 @@
 
 #include <tqcolor.h>
 
-#include <kdemacros.h>
+#include <tdemacros.h>
 
 namespace DOM {
 

@@ -29,7 +29,7 @@
 #include <libtdemid/deviceman.h>
 #include <libtdemid/track.h>
 #include <libtdemid/notearray.h>
-#include <kdemacros.h>
+#include <tdemacros.h>
 
 /**
  * This struct stores text, lyrics and change tempo events among others.

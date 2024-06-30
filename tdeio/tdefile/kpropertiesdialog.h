@@ -31,7 +31,7 @@
 #include <tqstring.h>
 #include <tqptrlist.h>
 
-#include <kdemacros.h>
+#include <tdemacros.h>
 #include <kurl.h>
 #include <tdefileitem.h>
 #include <kdialogbase.h>

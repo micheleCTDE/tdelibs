@@ -59,7 +59,7 @@ include_HEADERS = tdeconfig.h tdeconfigskeleton.h \
 	kcalendarsystem.h kcalendarsystemfactory.h kmacroexpander.h \
 	kmanagerselection.h kmountpoint.h kuser.h klockfile.h \
 	kidna.h ktempdir.h kshell.h fixx11h.h kxerrorhandler.h tdelibs_export.h \
-	kdemacros.h kde_file.h ktimezones.h
+	tdemacros.h kde_file.h ktimezones.h
 
 libtdefakes_la_SOURCES = fakes.c vsnprintf.c
 libtdefakes_la_LDFLAGS = -version-info 6:0:2

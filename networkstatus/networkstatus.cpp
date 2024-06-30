@@ -34,7 +34,7 @@
 #include "network.h"
 
 #include <tdeversion.h>
-#include <kdemacros.h>
+#include <tdemacros.h>
 
 extern "C" {
 	TDE_EXPORT KDEDModule* create_networkstatus( const TQCString& obj )
