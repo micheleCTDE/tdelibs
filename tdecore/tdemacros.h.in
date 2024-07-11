@@ -21,7 +21,7 @@
 #define _TDE_MACROS_H_
 
 /* Set by configure */
-#undef __KDE_HAVE_GCC_VISIBILITY
+#undef __TDE_HAVE_GCC_VISIBILITY
 
 /**
  * The TDE_NO_EXPORT macro marks the symbol of the given variable 
@@ -37,7 +37,7 @@
  * \end
  */
 
-#ifdef __KDE_HAVE_GCC_VISIBILITY
+#ifdef __TDE_HAVE_GCC_VISIBILITY
 #define TDE_NO_EXPORT __attribute__ ((visibility("hidden")))
 #define TDE_EXPORT __attribute__ ((visibility("default")))
 #elif defined(TQ_WS_WIN)
