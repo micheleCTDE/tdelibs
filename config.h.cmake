@@ -186,9 +186,6 @@
 /* Defined if you have elficon support. */
 #cmakedefine HAVE_ELFICON 1
 
-/* Defined if you have fvisibility and fvisibility-inlines-hidden support. */
-#cmakedefine __KDE_HAVE_GCC_VISIBILITY 1
-
 /* Define is posix_fadvise is supported */
 #cmakedefine HAVE_FADVISE
 
@@ -1181,9 +1178,6 @@ int snprintf(char *str, size_t n, char const *fmt, ...);
 
 /* execprefix or NONE if not set, for libloading */
 #undef __KDE_EXECPREFIX
-
-/* define to 1 if -fvisibility is supported */
-#undef __KDE_HAVE_GCC_VISIBILITY
 
 /* path to su */
 #cmakedefine __PATH_SU "@__PATH_SU@"

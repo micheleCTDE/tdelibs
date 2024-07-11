@@ -48,7 +48,7 @@ int main(int argc, char *argv[])
 	::exit( 1 );
     }
 
-#ifndef __KDE_HAVE_GCC_VISIBILITY
+#ifndef __TDE_HAVE_GCC_VISIBILITY
     TDEHTMLFactory *fac = new TDEHTMLFactory(true);
 #endif
 
@@ -130,7 +130,7 @@ int main(int argc, char *argv[])
 
 
     int ret = a.exec();
-#ifndef __KDE_HAVE_GCC_VISIBILITY
+#ifndef __TDE_HAVE_GCC_VISIBILITY
     fac->deref();
 #endif
     return ret;
