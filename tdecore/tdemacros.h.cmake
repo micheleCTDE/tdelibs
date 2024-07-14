@@ -23,9 +23,6 @@
 /* Set by configure */
 #cmakedefine __TDE_HAVE_TDEHWLIB 1
 #cmakedefine __TDE_HAVE_GCC_VISIBILITY 1
-#ifdef __TDE_HAVE_GCC_VISIBILITY
-#define __KDE_HAVE_GCC_VISIBILITY __TDE_HAVE_GCC_VISIBILITY
-#endif
 
 /**
  * The TDE_NO_EXPORT macro marks the symbol of the given variable 
