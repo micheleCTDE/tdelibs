@@ -15,12 +15,12 @@ include_directories(
   ${CMAKE_CURRENT_BINARY_DIR}
   ${CMAKE_BINARY_DIR}
   ${CMAKE_SOURCE_DIR}/tdecore
-  ${LIBPCRE_INCLUDEDIR}
+  ${LIBPCRE2_INCLUDEDIR}
 )
 
 link_directories(
   ${TDECORE_LIBRARY_DIRS}
-  ${LIBPCRE_LIBDIR}
+  ${LIBPCRE2_LIBDIR}
 )
 
 
@@ -62,6 +62,6 @@ tde_add_library( ${target} SHARED
   SOURCES ${${target}_SRCS}
   VERSION 1.2.0
   LINK tdecore-shared
-  LINK_PRIVATE ${LIBPCRE_LIBRARIES}
+  LINK_PRIVATE ${LIBPCRE2_LIBRARIES}
   DESTINATION ${LIB_INSTALL_DIR}
 )

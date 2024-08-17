@@ -17,7 +17,7 @@
 #    Boston, MA 02110-1301, USA.
 
 YACC = bison
-INCLUDES = $(PCRECFLAGS) $(all_includes)
+INCLUDES = $(PCRE2CFLAGS) $(all_includes)
 
 lib_LTLIBRARIES = libkjs.la
 
@@ -50,7 +50,7 @@ endif
 
 libkjs_la_LDFLAGS = -version-info 3:0:2 -no-undefined $(VSCRIPT) \
           $(USER_LDFLAGS) $(all_libraries)
-libkjs_la_LIBADD = -lm $(LIBPCRE)
+libkjs_la_LIBADD = -lm $(LIBPCRE2)
 
 EXTRA_DIST = grammar.y
 
@@ -93,7 +93,7 @@ CLEANFILES = $(LUT_FILES)
 ## test program (in one program for easier profiling/memory debugging)
 EXTRA_PROGRAMS = testkjs_static
 testkjs_static_SOURCES = testkjs.cpp 
-testkjs_static_LDADD = $(LIBPCRE) libkjs.la
+testkjs_static_LDADD = $(LIBPCRE2) libkjs.la
 testkjs_static_LDFLAGS = -static
 
 ## test program (linked to libkjs)
