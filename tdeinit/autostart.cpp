@@ -130,8 +130,8 @@ AutoStart::loadAutoStartList()
            if (!startCondition(config.readEntry("X-TDE-autostart-condition")))
               continue;
        }
-       else {
-           if (!startCondition(config.readEntry("X-TDE-autostart-condition")))
+       else if (config.hasKey("X-KDE-autostart-condition")) {
+           if (!startCondition(config.readEntry("X-KDE-autostart-condition")))
               continue;
        }
        if (!config.tryExec())
