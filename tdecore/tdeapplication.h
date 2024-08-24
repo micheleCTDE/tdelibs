@@ -30,8 +30,6 @@ class KCharsets;
 class DCOPClient;
 class DCOPObject;
 
-#include <tqtglobaldefines.h>
-
 typedef unsigned long Atom;
 #if !defined(TQ_WS_X11)
 typedef void Display;
