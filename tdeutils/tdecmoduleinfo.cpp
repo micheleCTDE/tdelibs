@@ -227,8 +227,11 @@ TDECModuleInfo::isHiddenByDefault() const
   return _isHiddenByDefault;
 }
 
-bool TDECModuleInfo::needsTest() const 
+bool TDECModuleInfo::needsTest() const
 {
+  if (!_allLoaded)
+    const_cast<TDECModuleInfo*>(this)->loadAll();
+
   return d->testModule;
 }
 
