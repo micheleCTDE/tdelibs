@@ -439,7 +439,7 @@ void RenderWidget::paint(PaintInfo& paintInfo, int _tx, int _ty)
         paintWidget(paintInfo, m_widget, xPos, yPos);
 }
 
-#include <tqinternal_p.h>
+#include <private/tqinternal_p.h>
 
 // The PaintBuffer class provides a shared buffer for widget painting.
 //

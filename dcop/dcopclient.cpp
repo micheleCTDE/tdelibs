@@ -62,7 +62,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <tqsocketnotifier.h>
 #include <tqregexp.h>
 
-#include <tqucomextra_p.h>
+#include <private/tqucomextra_p.h>
 
 #include <dcopglobal.h>
 #include <dcopclient.h>

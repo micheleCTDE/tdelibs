@@ -110,7 +110,7 @@ using namespace DOM;
 #include <tqfile.h>
 #include <tqtooltip.h>
 #include <tqmetaobject.h>
-#include <tqucomextra_p.h>
+#include <private/tqucomextra_p.h>
 
 #include "tdehtmlpart_p.h"
 #include "kpassivepopup.h"

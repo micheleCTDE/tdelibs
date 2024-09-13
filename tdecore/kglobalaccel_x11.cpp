@@ -30,7 +30,7 @@
 #include <tqregexp.h>
 #include <tqwidget.h>
 #include <tqmetaobject.h>
-#include <tqucomextra_p.h>
+#include <private/tqucomextra_p.h>
 #include <tdeapplication.h>
 #include <kdebug.h>
 #include <kkeynative.h>

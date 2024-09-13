@@ -4,7 +4,7 @@
 #include <tqmetaobject.h>
 
 #include <config.h>
-#include <tqucomextra_p.h>
+#include <private/tqucomextra_p.h>
 
 using namespace KParts;
 

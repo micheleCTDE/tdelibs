@@ -39,7 +39,7 @@
 #include <tqpopupmenu.h>
 #include <tqurl.h>
 #include <tqmetaobject.h>
-#include <tqucomextra_p.h>
+#include <private/tqucomextra_p.h>
 #include <tqdragobject.h>
 
 #include <kdebug.h>
