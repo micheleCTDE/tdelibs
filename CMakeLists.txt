@@ -105,7 +105,7 @@ option( WITH_CUPS "Enable CUPS support" ON )
 option( WITH_IMAGETOPS_BINARY "Enable installation of imagetops binary" ${WITH_ALL_OPTIONS} )
 option( WITH_LUA "Enable LUA support" ${WITH_ALL_OPTIONS} )
 option( WITH_TIFF "Enable tiff support" ${WITH_ALL_OPTIONS} )
-option( WITH_JASPER "Enable jasper (jpeg2k) support" ${WITH_ALL_OPTIONS} )
+option( WITH_OPENJPEG "Enable openjpeg (jpeg2k) support" ${WITH_ALL_OPTIONS} )
 option( WITH_WEBP "Enable WebP support" ${WITH_ALL_OPTIONS} )
 option( WITH_OPENEXR "Enable openexr support" ${WITH_ALL_OPTIONS} )
 option( WITH_UTEMPTER "Use utempter for utmp management" ${WITH_ALL_OPTIONS} )
@@ -881,16 +881,16 @@ if( WITH_TIFF )
 endif( WITH_TIFF )
 
 
-##### check for jasper ##########################
+##### check for openjpeg ##########################
 
-if( WITH_JASPER )
-  find_package( Jasper )
-  if( NOT JASPER_FOUND )
-    message(FATAL_ERROR "\njasper are requested, but not found on your system" )
-  endif( NOT JASPER_FOUND )
-  set( HAVE_JASPER 1 )
-endif( WITH_JASPER )
-
+if( WITH_OPENJPEG )
+  pkg_search_module( OPENJPEG libopenjp2 )
+  if( NOT OPENJPEG_FOUND )
+    tde_message_fatal( "JPEG-2000 support requested, but openjpeg was not found on your system")
+  endif()
+  message( STATUS "JPEG-2000 support enabled" )
+  set( HAVE_OPENJPEG 1 )
+endif( WITH_OPENJPEG )
 
 ##### check for webp ############################
 

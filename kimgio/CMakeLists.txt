@@ -16,6 +16,7 @@ include_directories(
   ${CMAKE_BINARY_DIR}
   ${CMAKE_BINARY_DIR}/tdecore
   ${CMAKE_SOURCE_DIR}/tdecore
+  ${OPENJPEG_INCLUDE_DIRS}
 )
 
 link_directories(
@@ -75,11 +76,11 @@ tde_add_kpart( ${target}
 
 ##### kimg_jp2 ##################################
 
-if( JASPER_FOUND )
+if( OPENJPEG_FOUND )
   set( target kimg_jp2 )
   tde_add_kpart( ${target}
     SOURCES jp2.cpp
-    LINK tdecore-shared ${JASPER_LIBRARIES}
+    LINK tdecore-shared ${OPENJPEG_LIBRARIES}
     DESTINATION ${PLUGIN_INSTALL_DIR}
   )
   tde_create_translated_desktop(
@@ -87,7 +88,7 @@ if( JASPER_FOUND )
     DESTINATION ${SERVICES_INSTALL_DIR}
     PO_DIR mimetypes
   )
-endif( JASPER_FOUND )
+endif( OPENJPEG_FOUND )
 
 
 ##### kimg_pcx ##################################

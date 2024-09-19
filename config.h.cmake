@@ -300,8 +300,8 @@
 /* Define to 1 if you have the <inttypes.h> header file. */
 #cmakedefine HAVE_INTTYPES_H 1
 
-/* Define if you have jasper */
-#cmakedefine HAVE_JASPER 1
+/* Define if you have openjpeg */
+#cmakedefine HAVE_OPENJPEG 1
 
 /* Defines if your system has the libart library */
 #cmakedefine HAVE_LIBART 1
