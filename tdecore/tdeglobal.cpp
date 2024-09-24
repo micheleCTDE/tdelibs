@@ -282,3 +282,20 @@ int kasciistricmp( const char *str1, const char *str2 )
     return *s1 ? res : (*s2 ? -1 : 0);
 }
 
+char* kasciitolower( char *s )
+{
+  if ( !s )
+    return 0;
+  for ( unsigned char *p = (unsigned char *) s; *p; ++p )
+    *p = ( *p >= 'A' && *p <= 'Z' ) ? (*p - 'A' + 'a') : *p;
+  return s;
+}
+
+char* kasciitoupper( char *s )
+{
+  if ( !s )
+    return 0;
+  for ( unsigned char *p = (unsigned char *) s; *p; ++p )
+    *p = ( *p >= 'a' && *p <= 'z' ) ? (*p - 'a' + 'A') : *p;
+  return s;
+}

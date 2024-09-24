@@ -44,6 +44,8 @@ operator>>
 operator<<
 qt_qclipboard_bailout_hack
 kasciistricmp
+kasciitolower
+kasciitoupper
 
 # from libtldl
 lt_dl*

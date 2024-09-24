@@ -234,7 +234,25 @@ inline const T& kClamp( const T& x, const T& low, const T& high )
  * tqstricmp fails with e.g. the Turkish locale where 'I'.lower() != 'i'
  * @since 3.4
  */
-int TDECORE_EXPORT kasciistricmp( const char *str1, const char *str2 );
+TDECORE_EXPORT int kasciistricmp( const char *str1, const char *str2 );
+
+/**
+  Locale-independent function to convert ASCII strings to lower case ASCII
+  strings. This means that it affects @em only the ASCII characters A-Z.
+
+  @param str  pointer to the string which should be converted to lower case
+  @return     pointer to the converted string (same as @a str)
+*/
+TDECORE_EXPORT char* kasciitolower( char *str );
+
+/**
+  Locale-independent function to convert ASCII strings to upper case ASCII
+  strings. This means that it affects @em only the ASCII characters a-z.
+
+  @param str  pointer to the string which should be converted to upper case
+  @return     pointer to the converted string (same as @a str)
+*/
+TDECORE_EXPORT char* kasciitoupper( char *str );
  
 
 /**
