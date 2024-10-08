@@ -28,11 +28,7 @@ struct crypt_device;
 
 // Keep readDiskDeviceSubtypeFromString() in tdehardwaredevices.cpp in sync with this enum
 namespace TDEDiskDeviceType {
-#if __cplusplus >= 201103L
 enum TDEDiskDeviceType : unsigned long long {
-#else
-enum TDEDiskDeviceType {
-#endif
 	Null          = 0x0000000000000000ULL,
 	MediaDevice   = 0x0000000000000001ULL,
 	Floppy        = 0x0000000000000002ULL,
