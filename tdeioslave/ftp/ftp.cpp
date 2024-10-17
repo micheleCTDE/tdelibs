@@ -640,7 +640,7 @@ bool Ftp::ftpLogin()
 
     if( needPass )
     {
-      tempbuf = "pass ";
+      tempbuf = "PASS ";
       tempbuf += pass.latin1();
       kdDebug(7102) << "Sending Login password: " << "[protected]" << endl;
       loggedIn = ( ftpSendCmd(tempbuf) && (m_iRespCode == 230) );
