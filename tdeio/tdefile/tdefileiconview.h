@@ -20,7 +20,7 @@
 #ifndef TDEFILEICONVIEW_H
 #define TDEFILEICONVIEW_H
 
-#include <tqt.h>
+#include <tqglobal.h>
 
 #include <kiconview.h>
 #include <kiconloader.h>

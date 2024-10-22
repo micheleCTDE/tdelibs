@@ -20,8 +20,6 @@
 #ifndef KCMENUMNGR_H
 #define KCMENUMNGR_H
 
-// #include <tqt.h>
-
 #include <tqobject.h>
 #include <tqptrdict.h>
 #include <tqkeysequence.h>

@@ -9,8 +9,6 @@
 #
 #################################################
 
-set( CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -include tqt.h" )
-
 add_definitions(
   -DICE_t
   -DTRANS_SERVER
