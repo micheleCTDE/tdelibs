@@ -46,8 +46,6 @@ KDEWIN32_EXPORT char* strndup(const char *src, size_t n);
 /* regular string.h */
 #ifdef _MSC_VER
 # include <msvc/string.h>
-#elif defined(__BORLANDC__)
-# include <bcc/string.h>
 #endif
 
 #endif /* KDEWIN_STRING_H */

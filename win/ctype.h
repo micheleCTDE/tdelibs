@@ -22,8 +22,6 @@
 
 #ifdef _MSC_VER
 # include <msvc/ctype.h>
-#elif defined(__BORLANDC__)
-# include <bcc/ctype.h>
 #endif
 
 #ifdef __cplusplus

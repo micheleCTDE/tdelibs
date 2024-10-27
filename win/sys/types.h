@@ -23,8 +23,6 @@
 /* regular types.h */
 #ifdef _MSC_VER
 # include <sys/msvc/types.h>
-#elif defined(__BORLANDC__)
-# include <sys/bcc/types.h>
 #endif
 
 #ifndef _SIZE_T_DEFINED

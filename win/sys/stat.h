@@ -28,8 +28,6 @@
 /*# ifdef _INC_STAT
 #  define _STAT_H_
 # endif*/
-#elif defined(__BORLANDC__)
-# include <sys/bcc/stat.h>
 #endif
 
 typedef short nlink_t;

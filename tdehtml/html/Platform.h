@@ -169,12 +169,6 @@
 #define WTF_COMPILER_SUNPRO 1
 #endif
 
-/* COMPILER(BORLAND) */
-/* not really fully supported - is this relevant any more? */
-#if defined(__BORLANDC__)
-#define WTF_COMPILER_BORLAND 1
-#endif
-
 /* COMPILER(CYGWIN) */
 /* not really fully supported - is this relevant any more? */
 #if defined(__CYGWIN__)
