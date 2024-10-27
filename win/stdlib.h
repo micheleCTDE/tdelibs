@@ -25,8 +25,6 @@
 
 #ifdef _MSC_VER
 # include <msvc/stdlib.h>
-#elif defined(__BORLANDC__)
-# include <bcc/stdlib.h>
 #endif
 
 #define __need_size_t

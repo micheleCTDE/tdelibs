@@ -20,7 +20,5 @@
 /* regular sys/fcntl.h */
 #ifdef _MSC_VER
 # include <sys/msvc/fcntl.h>
-#elif defined(__BORLANDC__)
-# include <sys/bcc/fcntl.h>
 #endif
 

@@ -70,8 +70,6 @@ KDEWIN32_EXPORT int kill(pid_t pid, int sig);
 /* regular signal.h */
 #ifdef _MSC_VER
 # include <msvc/signal.h>
-#elif defined(__BORLANDC__)
-# include <bcc/signal.h>
 #endif
 
 #endif SIGNAL_H
