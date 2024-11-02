@@ -1,20 +1,21 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Temuri Doghonadze <rkavt@smartprojects.ge>, 2024.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-05-26 20:48+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"PO-Revision-Date: 2024-11-03 08:10+0000\n"
+"Last-Translator: Temuri Doghonadze <rkavt@smartprojects.ge>\n"
+"Language-Team: Georgian <https://mirror.git.trinitydesktop.org/weblate/"
+"projects/tdelibs/mimetypes/ka/>\n"
 "Language: ka\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.17\n"
 
 #. Comment
 #: all.desktop:4
@@ -132,7 +133,7 @@ msgstr "PostScript დოკუმენტი"
 #. Comment
 #: application/relaxng.desktop:2
 msgid "RELAX NG"
-msgstr ""
+msgstr "RELAX NG"
 
 #. Comment
 #: application/sieve.desktop:5
@@ -147,7 +148,7 @@ msgstr "სინქრონიზებული მულტიმედი�
 #. Comment
 #: application/vnd.gentoo.ebuild.desktop:3
 msgid "Gentoo ebuild file"
-msgstr ""
+msgstr "Gentoo ebuild-ის ფაილი"
 
 #. Comment
 #: application/vnd.mozilla.xul+xml.desktop:7
@@ -217,9 +218,8 @@ msgstr "OASIS OpenDocument დიაგრამა"
 
 #. Comment
 #: application/vnd.oasis.opendocument.database.desktop:6
-#, fuzzy
 msgid "OASIS OpenDocument Database"
-msgstr "OASIS OpenDocument დიაგრამა"
+msgstr "OASIS OpenDocument მონაცემთა ბაზა"
 
 #. Comment
 #: application/vnd.oasis.opendocument.formula.desktop:6
@@ -789,7 +789,7 @@ msgstr "Microsoft Write დოკუმენტი"
 #. Comment
 #: application/x-nzb.desktop:3
 msgid "NewzBin Usenet Index"
-msgstr ""
+msgstr "NewzBin Usenet ინდექსი"
 
 #. Comment
 #: application/x-object.desktop:6
@@ -829,7 +829,7 @@ msgstr "Pathetic Writer ფაილი"
 #. Comment
 #: application/x-python-bytecode.desktop:6
 msgid "Python Bytecode"
-msgstr ""
+msgstr "Python-ის ბაიტკოდი"
 
 #. Comment
 #: application/x-python.desktop:2 text/x-python.desktop:2
@@ -1428,10 +1428,8 @@ msgstr "HTML დოკუმენტი"
 
 #. Comment
 #: text/markdown.desktop:2
-#, fuzzy
-#| msgid "Karbon14 Document"
 msgid "Markdown document"
-msgstr "Karbon14 დოკუმენტი"
+msgstr "Markdown დოკუმენტი"
 
 #. Comment
 #: text/plain.desktop:3
@@ -1541,7 +1539,7 @@ msgstr "პროგრამების ჟურნალი"
 #. Comment
 #: text/x-makefile.desktop:3
 msgid "Makefile"
-msgstr ""
+msgstr "Makefile"
 
 #. Comment
 #: text/x-moc.desktop:3
