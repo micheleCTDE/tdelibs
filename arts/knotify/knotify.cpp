@@ -64,7 +64,7 @@
 #endif
 #include <kprocess.h>
 #include <kstandarddirs.h>
-#include <kuniqueapplication.h>
+#include <tdeuniqueapplication.h>
 #include <twin.h>
 
 #include "knotify.h"
@@ -112,15 +112,15 @@ extern "C"{
 		aboutdata.addAuthor("Charles Samuels",I18N_NOOP("Previous Maintainer"),"charles@kde.org");
 	
 		TDECmdLineArgs::init( argc, argv, &aboutdata );
-		KUniqueApplication::addCmdLineOptions();
+		TDEUniqueApplication::addCmdLineOptions();
 	
 		// initialize application
-		if ( !KUniqueApplication::start() ) {
+		if ( !TDEUniqueApplication::start() ) {
 			kdDebug() << "Running knotify found" << endl;
 			return 0;
 		}
 	
-		KUniqueApplication app;
+		TDEUniqueApplication app;
 		app.disableSessionManagement();
 	
 		// KNotify is started on KDE startup and on demand (using

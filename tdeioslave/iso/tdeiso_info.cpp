@@ -23,7 +23,7 @@
 #include <tdeapplication.h>
 #include <tdestartupinfo.h>
 #include <tdecmdlineargs.h>
-#include <kuniqueapplication.h>
+#include <tdeuniqueapplication.h>
 #include <tdeaboutdata.h>
 
 #include "libisofs/iso_fs.h"
@@ -53,7 +53,7 @@ int main(int argc, char *argv[])
 		aboutData.addAuthor("Timothy Pearson",0, "kb9vqf@pearsoncomputing.net");
 	TDECmdLineArgs::init(argc, argv, &aboutData);
  	TDECmdLineArgs::addCmdLineOptions(options);
-	KUniqueApplication::addCmdLineOptions();
+	TDEUniqueApplication::addCmdLineOptions();
 	TDEApplication::disableAutoDcopRegistration();
 
 	TDEApplication app(false, false, false);

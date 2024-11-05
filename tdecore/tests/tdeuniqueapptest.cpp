@@ -16,7 +16,7 @@
     Boston, MA 02110-1301, USA.
 */
 
-#include "kuniqueapplication.h"
+#include "tdeuniqueapplication.h"
 #include "tdeglobalsettings.h"
 
 #include <unistd.h>
@@ -25,10 +25,10 @@
 #include <tdecmdlineargs.h>
 #include <tdeaboutdata.h>
 
-class TestApp : public KUniqueApplication
+class TestApp : public TDEUniqueApplication
 {
 public:
-   TestApp() : KUniqueApplication("TestApp") { }
+   TestApp() : TDEUniqueApplication("TestApp") { }
    virtual int newInstance( );
 };
 
@@ -43,9 +43,9 @@ TestApp::newInstance( )
 int
 main(int argc, char *argv[])
 {
-   TDEAboutData about("kuniqueapptest", "kuniqueapptest", "version");
+   TDEAboutData about("tdeuniqueapptest", "tdeuniqueapptest", "version");
    TDECmdLineArgs::init(argc, argv, &about);
-   KUniqueApplication::addCmdLineOptions();
+   TDEUniqueApplication::addCmdLineOptions();
 
    if (!TestApp::start())
    {

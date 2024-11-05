@@ -111,7 +111,7 @@ class DCOP_EXPORT DCOPClient : public TQObject
 
   /**
    * @internal
-   * Internal function for KUniqueApplication to register the DCOPClient
+   * Internal function for TDEUniqueApplication to register the DCOPClient
    * with the application in case the application didn't exist at the
    * time the DCOPClient was created.
    */

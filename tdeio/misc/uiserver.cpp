@@ -27,7 +27,7 @@
 #include <ksqueezedtextlabel.h>
 #include <tdeconfig.h>
 #include <kstandarddirs.h>
-#include <kuniqueapplication.h>
+#include <tdeuniqueapplication.h>
 #include <tdeaboutdata.h>
 #include <tdecmdlineargs.h>
 #include <tdeglobal.h>
@@ -1388,15 +1388,15 @@ extern "C" TDE_EXPORT int kdemain(int argc, char **argv)
 
     TDECmdLineArgs::init( argc, argv, &aboutdata );
     // TDECmdLineArgs::addCmdLineOptions( options );
-    KUniqueApplication::addCmdLineOptions();
+    TDEUniqueApplication::addCmdLineOptions();
 
-    if (!KUniqueApplication::start())
+    if (!TDEUniqueApplication::start())
     {
       kdDebug(7024) << "tdeio_uiserver is already running!" << endl;
       return (0);
     }
 
-    KUniqueApplication app;
+    TDEUniqueApplication app;
 
     // This app is started automatically, no need for session management
     app.disableSessionManagement();

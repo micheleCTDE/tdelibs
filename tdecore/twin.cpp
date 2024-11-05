@@ -26,7 +26,7 @@
 #include <sysent.h>
 #endif
 
-#include <kuniqueapplication.h>
+#include <tdeuniqueapplication.h>
 #include <tqbitmap.h>
 #include <tqimage.h>
 #include <tqwhatsthis.h>
@@ -243,7 +243,7 @@ void KWin::activateWindow( WId win, long time )
     info.setActiveWindow( win, NET::FromApplication, time,
         kapp->activeWindow() ? kapp->activeWindow()->winId() : 0 );
 #endif // TQ_WS_X11 ...
-    KUniqueApplication::setHandleAutoStarted();
+    TDEUniqueApplication::setHandleAutoStarted();
 }
 
 void KWin::forceActiveWindow( WId win, long time )
@@ -254,7 +254,7 @@ void KWin::forceActiveWindow( WId win, long time )
         time = get_tqt_x_time();
     info.setActiveWindow( win, NET::FromTool, time, 0 );
 #endif // TQ_WS_X11
-    KUniqueApplication::setHandleAutoStarted();
+    TDEUniqueApplication::setHandleAutoStarted();
 }
 
 void KWin::setActiveWindow( WId win )
@@ -263,7 +263,7 @@ void KWin::setActiveWindow( WId win )
     NETRootInfo info( tqt_xdisplay(), 0 );
     info.setActiveWindow( win, NET::FromUnknown, 0, 0 );
 #endif
-    KUniqueApplication::setHandleAutoStarted();
+    TDEUniqueApplication::setHandleAutoStarted();
 }
 
 void KWin::demandAttention( WId win, bool set )

@@ -36,7 +36,7 @@
 #include <tqptrlist.h>
 #include <tqstring.h>
 
-#include <kuniqueapplication.h>
+#include <tdeuniqueapplication.h>
 #include <ksocks.h>
 #include <ksockaddr.h>
 #include <kextsock.h>
@@ -62,11 +62,11 @@ namespace KDE
   extern const int resolverFlags;
 }
 
-class TestApp : public KUniqueApplication
+class TestApp : public TDEUniqueApplication
 {
 public:
   TestApp() :
-    KUniqueApplication()
+    TDEUniqueApplication()
   { }
 
   int newInstance(TQValueList<TQCString> params);
@@ -412,7 +412,7 @@ int main(int argc, char **argv)
 {
   TDEAboutData about("socktest2", "SockTest", "1.0");
   TDECmdLineArgs::init(argc, argv, &about);
-  KUniqueApplication::addCmdLineOptions();
+  TDEUniqueApplication::addCmdLineOptions();
 
   /*  TestApp a;
       a.exec();*/

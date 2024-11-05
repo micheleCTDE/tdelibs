@@ -79,7 +79,7 @@ kckey.cpp \
 kglobalaccel.cpp \
 kglobalaccel_win.cpp \
 tdeaccelaction.cpp \
-kuniqueapplication.cpp \
+tdeuniqueapplication.cpp \
 tdesycoca.cpp \
 tdesycocadict.cpp \
 tdesycocafactory.cpp \

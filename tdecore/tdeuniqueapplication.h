@@ -18,13 +18,13 @@
     Boston, MA 02110-1301, USA.
 */
 
-#ifndef _KUNIQUEAPP_H
-#define _KUNIQUEAPP_H
+#ifndef _TDEUNIQUEAPP_H
+#define _TDEUNIQUEAPP_H
 
 #include <tdeapplication.h>
 #include <dcopobject.h>
 
-class KUniqueApplicationPrivate;
+class TDEUniqueApplicationPrivate;
 
 /**
  * Maintains only a single
@@ -45,7 +45,7 @@ class KUniqueApplicationPrivate;
  * @see TDEApplication DCOPObject
  * @author Preston Brown <pbrown@kde.org>
  */
-class TDECORE_EXPORT KUniqueApplication : public TDEApplication, public DCOPObject
+class TDECORE_EXPORT TDEUniqueApplication : public TDEApplication, public DCOPObject
 {
   TQ_OBJECT
 public:
@@ -64,7 +64,7 @@ public:
    *                 depend on the value of the "MultipleInstances"
    *                 key in the "KDE" group of the application config file.
    */
-  KUniqueApplication( bool allowStyles=true,
+  TDEUniqueApplication( bool allowStyles=true,
 		      bool GUIenabled=true,
 		      bool configUnique=false);
 
@@ -89,7 +89,7 @@ public:
    *                 key in the "KDE" group of the application config file.
    * @since KDE 3.3
    */
-  KUniqueApplication( Display *display,
+  TDEUniqueApplication( Display *display,
 		      TQt::HANDLE visual=0,
 		      TQt::HANDLE colormap=0,
 		      bool allowStyles=true,
@@ -97,9 +97,9 @@ public:
 #endif
 
   /**
-   * Adds command line options specific for KUniqueApplication.
+   * Adds command line options specific for TDEUniqueApplication.
    *
-   * Should be called before calling KUniqueApplication constructor
+   * Should be called before calling TDEUniqueApplication constructor
    * and / or start().
    */
   static void addCmdLineOptions();
@@ -116,18 +116,18 @@ public:
    *    TDEAboutData about("myappname", "myAppName", .....);
    *    TDECmdLineArgs::init(argc, argv, &about);
    *    TDECmdLineArgs::addCmdLineOptions( myCmdOptions );
-   *    KUniqueApplication::addCmdLineOptions();
+   *    TDEUniqueApplication::addCmdLineOptions();
    *
-   *    if (!KUniqueApplication::start()) {
+   *    if (!TDEUniqueApplication::start()) {
    *       fprintf(stderr, "myAppName is already running!\n");
    *       exit(0);
    *    }
-   *    KUniqueApplication a;
+   *    TDEUniqueApplication a;
    *    a.exec();
    * }
    * \endcode
    * Note that it's not necessary to call start() explicitly. It will be
-   * called automatically before creating KUniqueApplication if it hasn't
+   * called automatically before creating TDEUniqueApplication if it hasn't
    * been called yet, without any performance impact.
    *
    * @return true if registration is successful.
@@ -138,7 +138,7 @@ public:
   /**
    * Destructor
    */
-  virtual ~KUniqueApplication();
+  virtual ~TDEUniqueApplication();
 
   /**
    * Dispatches any incoming DCOP message for a new instance.
@@ -215,7 +215,7 @@ private:
 protected:
   virtual void virtual_hook( int id, void* data );
 private:
-  KUniqueApplicationPrivate *d;
+  TDEUniqueApplicationPrivate *d;
 };
 
 #endif

@@ -17,7 +17,7 @@
 */
 
 #include <kdebug.h>
-#include <kuniqueapplication.h>
+#include <tdeuniqueapplication.h>
 #include <tdeaboutdata.h>
 #include <tdecmdlineargs.h>
 #include <tdelocale.h>
@@ -54,15 +54,15 @@ int main(int argc, char **argv)
     aboutdata.addAuthor("Nikolas Zimmermann", I18N_NOOP("Author"), "wildfox@kde.org");
 
     TDECmdLineArgs::init(argc, argv, &aboutdata);
-    KUniqueApplication::addCmdLineOptions();
+    TDEUniqueApplication::addCmdLineOptions();
 
-    if(!KUniqueApplication::start())
+    if(!TDEUniqueApplication::start())
 	{
 		kdDebug() << "Running kmcop found" << endl;
 		return 0;
     }
 
-    KUniqueApplication app;
+    TDEUniqueApplication app;
     app.disableSessionManagement();
 
     KArtsDispatcher dispatcher;

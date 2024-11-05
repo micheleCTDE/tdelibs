@@ -1256,13 +1256,13 @@ public slots:
 
 protected:
   /**
-   * @internal Used by KUniqueApplication
+   * @internal Used by TDEUniqueApplication
    */
   TDEApplication( bool allowStyles, bool GUIenabled, TDEInstance* _instance );
 
 #ifdef TQ_WS_X11
   /**
-   * @internal Used by KUniqueApplication
+   * @internal Used by TDEUniqueApplication
    */
   TDEApplication( Display *display, TQt::HANDLE visual, TQt::HANDLE colormap,
 		  bool allowStyles, TDEInstance* _instance );

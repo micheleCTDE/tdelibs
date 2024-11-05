@@ -94,7 +94,7 @@ class TDECORE_EXPORT TDEStartupInfo
         
         /**
          * Use this function if the application got a request with startup
-         * notification from outside (for example, when KUniqueApplication::newInstance()
+         * notification from outside (for example, when TDEUniqueApplication::newInstance()
          * is called, or e.g. when khelpcenter opens new URL in its window).
          * The window can be either an already existing and visible window,
          * or a new one, before being shown. Note that this function is usually

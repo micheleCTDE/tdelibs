@@ -35,7 +35,7 @@
 
 #include <dcopclient.h>
 
-#include <kuniqueapplication.h>
+#include <tdeuniqueapplication.h>
 #include <tdecmdlineargs.h>
 #include <tdeaboutdata.h>
 #include <tdelocale.h>
@@ -768,10 +768,10 @@ public:
     }
 };
 
-class KDEDApplication : public KUniqueApplication
+class KDEDApplication : public TDEUniqueApplication
 {
 public:
-  KDEDApplication() : KUniqueApplication( )
+  KDEDApplication() : TDEUniqueApplication( )
     {
        startup = true;
        dcopClient()->connectDCOPSignal( "DCOPServer", "", "terminateTDE()",
@@ -794,7 +794,7 @@ public:
 
   QCStringList functions()
     {
-       QCStringList res = KUniqueApplication::functions();
+       QCStringList res = TDEUniqueApplication::functions();
        res += "bool loadModule(TQCString)";
        res += "bool unloadModule(TQCString)";
        res += "void registerWindowId(long int)";
@@ -869,7 +869,7 @@ public:
       replyType = "void";
       return true;
     }
-    return KUniqueApplication::process(fun, data, replyType, replyData);
+    return TDEUniqueApplication::process(fun, data, replyType, replyData);
   }
 
   bool startup;
@@ -886,7 +886,7 @@ extern "C" TDE_EXPORT int kdemain(int argc, char *argv[])
 
      TDECmdLineArgs::init(argc, argv, &aboutData);
 
-     KUniqueApplication::addCmdLineOptions();
+     TDEUniqueApplication::addCmdLineOptions();
 
      TDECmdLineArgs::addCmdLineOptions( options );
 
@@ -922,13 +922,13 @@ extern "C" TDE_EXPORT int kdemain(int argc, char *argv[])
         exit(0);
      }
 
-     if (!KUniqueApplication::start())
+     if (!TDEUniqueApplication::start())
      {
         fprintf(stderr, "[kded] Daemon (kded) is already running.\n");
         exit(0);
      }
 
-     KUniqueApplication::dcopClient()->setQtBridgeEnabled(false);
+     TDEUniqueApplication::dcopClient()->setQtBridgeEnabled(false);
 
      config->setGroup("General");
      int HostnamePollInterval = config->readNumEntry("HostnamePollInterval", 5000);

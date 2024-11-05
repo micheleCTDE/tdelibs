@@ -33,7 +33,7 @@
 #include <tdeio/connection.h>
 #include <ksock.h>
 #include <kurl.h>
-#include <kuniqueapplication.h>
+#include <tdeuniqueapplication.h>
 
 #include <kservice.h>
 

@@ -16,7 +16,7 @@
     Boston, MA 02110-1301, USA.
 */
 
-#include "kuniqueapplication.h"
+#include "tdeuniqueapplication.h"
 #include "tdeglobal.h"
 #include "kdebug.h"
 #include "ksock.h"
