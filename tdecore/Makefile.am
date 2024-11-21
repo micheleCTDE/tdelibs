@@ -110,8 +110,8 @@ libtdecore_la_SOURCES = libintl.cpp tdeapplication.cpp \
 	kmdcodec.cpp ksocks.cpp fakes.c vsnprintf.c \
 	tdesycoca.cpp tdesycocadict.cpp tdesycocafactory.cpp tdesycoca.skel \
 	kxmessages.cpp tdestartupinfo.cpp kcatalogue.cpp kasyncio.cpp \
-	tdemultipledrag.cpp kstaticdeleter.cpp kappdcopiface.cpp \
-	kappdcopiface.skel kclipboard.cpp kcheckaccelerators.cpp \
+	tdemultipledrag.cpp kstaticdeleter.cpp tdeappdcopinterface.cpp \
+	tdeappdcopinterface.skel kclipboard.cpp kcheckaccelerators.cpp \
 	tdeversion.cpp kdebugdcopiface.cpp kdebugdcopiface.skel \
 	kcalendarsystem.cpp kcalendarsystemgregorian.cpp \
 	kcalendarsystemhijri.cpp kcalendarsystemhebrew.cpp \

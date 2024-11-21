@@ -126,7 +126,7 @@ set( ${target}_SRCS
   fakes.c vsnprintf.c tdesycoca.cpp tdesycocadict.cpp tdesycoca.skel
   tdesycocafactory.cpp kxmessages.cpp tdestartupinfo.cpp
   kcatalogue.cpp kasyncio.cpp tdemultipledrag.cpp kstaticdeleter.cpp
-  kappdcopiface.cpp kappdcopiface.skel kclipboard.cpp
+  tdeappdcopinterface.cpp tdeappdcopinterface.skel kclipboard.cpp
   kcheckaccelerators.cpp tdeversion.cpp kdebugdcopiface.cpp
   kdebugdcopiface.skel kcalendarsystem.cpp kcalendarsystemgregorian.cpp
   kcalendarsystemhijri.cpp kcalendarsystemhebrew.cpp

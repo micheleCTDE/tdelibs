@@ -85,7 +85,7 @@ tdesycocadict.cpp \
 tdesycocafactory.cpp \
 tdeapplication.cpp \
 kapplication_win.cpp \
-kappdcopiface.cpp \
+tdeappdcopinterface.cpp \
 kprocctrl.cpp \
 kdesktopfile.cpp \
 kbufferedio.cpp \
@@ -128,8 +128,8 @@ kqiodevicegzip_p.cpp
 
 # generated:
 SOURCES += \
-kappdcopiface_stub.cpp \
-kappdcopiface_skel.cpp \
+tdeappdcopiface_stub.cpp \
+tdeappdcopiface_skel.cpp \
 tdesycoca_stub.cpp \
 tdesycoca_skel.cpp \
 kdebugdcopiface_stub.cpp \

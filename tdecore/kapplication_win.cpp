@@ -23,7 +23,7 @@
 #include <kurl.h>
 
 #include "kcheckaccelerators.h"
-#include "kappdcopiface.h"
+#include "tdeappdcopinterface.h"
 
 #include <qassistantclient.h>
 #include <tqdir.h>
@@ -69,7 +69,7 @@ public:
   TQString geometry_arg;
   TQCString startup_id;
   TQTimer* app_started_timer;
-  KAppDCOPInterface *m_KAppDCOPInterface;
+  TDEAppDCOPInterface *m_TDEAppDCOPInterface;
   bool session_save;
   QAssistantClient* qassistantclient;
 };

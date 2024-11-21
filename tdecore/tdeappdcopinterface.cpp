@@ -17,54 +17,54 @@
    Boston, MA 02110-1301, USA.
 */
 
-#include "kappdcopiface.h"
+#include "tdeappdcopinterface.h"
 #include <tdeapplication.h>
 #include <dcopclient.h>
 #include <tdeglobal.h>
 #include <tdeconfig.h>
 
 
-KAppDCOPInterface::KAppDCOPInterface(TDEApplication * theKApp)
+TDEAppDCOPInterface::TDEAppDCOPInterface(TDEApplication * theKApp)
 	: DCOPObject( "MainApplication-Interface")
 {
 	m_TDEApplication = theKApp;
 }
 
-KAppDCOPInterface::~KAppDCOPInterface()
+TDEAppDCOPInterface::~TDEAppDCOPInterface()
 {
 }
 
-void KAppDCOPInterface::disableSessionManagement()
+void TDEAppDCOPInterface::disableSessionManagement()
 {
 
 }
 
-TQCString KAppDCOPInterface::startupId()
-{
-	return "";
-}
-
-TQCString KAppDCOPInterface::caption()
+TQCString TDEAppDCOPInterface::startupId()
 {
 	return "";
 }
 
-void KAppDCOPInterface::quit()
+TQCString TDEAppDCOPInterface::caption()
+{
+	return "";
+}
+
+void TDEAppDCOPInterface::quit()
 {
 	m_TDEApplication->quit();
 }
 
-void KAppDCOPInterface::updateUserTimestamp( ulong time )
+void TDEAppDCOPInterface::updateUserTimestamp( ulong time )
 {
 	m_TDEApplication->updateUserTimestamp( time );
 }
 
-void KAppDCOPInterface::reparseConfiguration()
+void TDEAppDCOPInterface::reparseConfiguration()
 {
 	TDEGlobal::config()->reparseConfiguration();
 }
 
-void KAppDCOPInterface::sendFakeKey( unsigned int keyCode) {
+void TDEAppDCOPInterface::sendFakeKey( unsigned int keyCode) {
 	m_TDEApplication->broadcastKeyCode(keyCode);
 }
 

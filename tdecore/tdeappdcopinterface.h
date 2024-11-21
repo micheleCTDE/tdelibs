@@ -17,8 +17,8 @@
    Boston, MA 02110-1301, USA.
 */
 
-#ifndef KAPPDCOP_INTERFACE_H
-#define KAPPDCOP_INTERFACE_H
+#ifndef TDEAPPDCOP_INTERFACE_H
+#define TDEAPPDCOP_INTERFACE_H
 
 #include <dcopobject.h>
 #include <tqstringlist.h>
@@ -34,7 +34,7 @@ dcop interface to all KDE applications that use it.
 @short DCOP interface to TDEApplication.
 @author Ian Reinhart Geiser <geiseri@yahoo.com>
 */
-class TDECORE_EXPORT KAppDCOPInterface : virtual public DCOPObject
+class TDECORE_EXPORT TDEAppDCOPInterface : virtual public DCOPObject
 {
 K_DCOP
 
@@ -44,12 +44,12 @@ public:
 	@param theKapp - The parent TDEApplication object
 	    that will provide us with the functional interface.
 	*/
-	KAppDCOPInterface( TDEApplication * theKapp );
+	TDEAppDCOPInterface( TDEApplication * theKapp );
 	/**
 	Destructor
 	Cleans up the dcop connection.
 	**/
-	~KAppDCOPInterface();
+	~TDEAppDCOPInterface();
 k_dcop:
 	/**
 	Disable current applications session management
