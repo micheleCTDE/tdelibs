@@ -128,8 +128,8 @@ kqiodevicegzip_p.cpp
 
 # generated:
 SOURCES += \
-tdeappdcopiface_stub.cpp \
-tdeappdcopiface_skel.cpp \
+tdeappdcopinterface_stub.cpp \
+tdeappdcopinterface_skel.cpp \
 tdesycoca_stub.cpp \
 tdesycoca_skel.cpp \
 kdebugdcopiface_stub.cpp \
