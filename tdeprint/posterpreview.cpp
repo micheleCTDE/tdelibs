@@ -19,7 +19,7 @@
 
 #include "posterpreview.h"
 
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tqpainter.h>
 #include <tqsimplerichtext.h>
 #include <tqtimer.h>

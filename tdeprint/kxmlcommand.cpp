@@ -34,7 +34,7 @@
 #include <ksimpleconfig.h>
 #include <kdialogbase.h>
 #include <kdebug.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <klibloader.h>
 #include <tdemessagebox.h>
 

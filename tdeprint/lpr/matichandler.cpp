@@ -33,7 +33,7 @@
 #include <kstandarddirs.h>
 #include <tdeapplication.h>
 #include <kdebug.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tqfile.h>
 #include <tqtextstream.h>
 #include <tqregexp.h>

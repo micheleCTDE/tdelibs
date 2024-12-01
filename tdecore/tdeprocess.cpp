@@ -22,7 +22,7 @@
 */
 
 
-#include "kprocess.h"
+#include "tdeprocess.h"
 #include "kprocctrl.h"
 #include "kpty.h"
 
@@ -629,7 +629,7 @@ bool TDEProcess::writeStdin(const char *buffer, int buflen)
 {
   // if there is still data pending, writing new data
   // to stdout is not allowed (since it could also confuse
-  // kprocess ...)
+  // tdeprocess ...)
   if (input_data != 0)
     return false;
 
@@ -1134,4 +1134,4 @@ bool KShellProcess::start(RunMode runmode, Communication comm)
 void KShellProcess::virtual_hook( int id, void* data )
 { TDEProcess::virtual_hook( id, data ); }
 
-#include "kprocess.moc"
+#include "tdeprocess.moc"

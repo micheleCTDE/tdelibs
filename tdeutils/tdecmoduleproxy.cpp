@@ -43,7 +43,7 @@
 #include <kdebug.h>
 #include <kdialog.h>
 #include <tdelocale.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kservice.h>
 #include <kstandarddirs.h>
 #include <kuser.h>

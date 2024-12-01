@@ -28,7 +28,7 @@
 #include <dcopref.h>
 #include <tqregexp.h>
 #include <tdemessagebox.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tdelocale.h>
 #include <tdeapplication.h>
 #include <dcopclient.h>

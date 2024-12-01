@@ -24,7 +24,7 @@
 #include <config.h>
 
 #include "kpty.h"
-#include "kprocess.h"
+#include "tdeprocess.h"
 
 #ifdef __sgi
 #define __svr4__

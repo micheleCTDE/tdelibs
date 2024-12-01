@@ -35,7 +35,7 @@
 #include <tdelocale.h>
 #include <kstandarddirs.h>
 #include <tdeconfig.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 
 #include <pwd.h>
 #include <unistd.h>

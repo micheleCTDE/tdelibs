@@ -33,7 +33,7 @@
 #include <klibloader.h>
 #include <tdelocale.h>
 #include <tdemessagebox.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <krun.h>
 #include <kstdguiitem.h>
 #include <kuser.h>

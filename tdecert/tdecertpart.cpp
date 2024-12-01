@@ -37,7 +37,7 @@
 #include <kopenssl.h>
 #include <ksslpemcallback.h>
 #include <tdefiledialog.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tqtabwidget.h>
 #include <kseparator.h>
 #include <tdelistview.h>

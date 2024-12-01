@@ -19,7 +19,7 @@
 #define KPROCIO_H_
 
 #include <tqstring.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tqstrlist.h>
 #include "tdelibs_export.h"
 

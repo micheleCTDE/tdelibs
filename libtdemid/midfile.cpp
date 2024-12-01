@@ -34,7 +34,7 @@
 #include "sys/stat.h"
 #include <config.h>
 
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tqfile.h>
 
 int fsearch(FILE *fh,const char *text,long *ptr);

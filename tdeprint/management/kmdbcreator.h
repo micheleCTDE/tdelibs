@@ -23,7 +23,7 @@
 #include <tqobject.h>
 #include <tqstring.h>
 #include <tqdatetime.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 
 class TQWidget;
 class TQProgressDialog;

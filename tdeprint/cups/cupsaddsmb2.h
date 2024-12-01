@@ -22,7 +22,7 @@
 
 #include <tqobject.h>
 #include <tqstringlist.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kdialog.h>
 
 class TQProgressBar;

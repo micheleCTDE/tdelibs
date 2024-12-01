@@ -22,7 +22,7 @@
 
 #include <tqvaluelist.h>
 
-#include "kprocess.h"
+#include "tdeprocess.h"
 
 class TQSocketNotifier;
 

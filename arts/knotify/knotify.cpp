@@ -62,7 +62,7 @@
 #include <kplayobjectfactory.h>
 #include <kaudiomanagerplay.h>
 #endif
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kstandarddirs.h>
 #include <tdeuniqueapplication.h>
 #include <twin.h>

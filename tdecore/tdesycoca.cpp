@@ -30,7 +30,7 @@
 #include <dcopclient.h>
 #include <tdeglobal.h>
 #include <kdebug.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kstandarddirs.h>
 
 #include <assert.h>

@@ -21,7 +21,7 @@
 #include <tqdir.h>
 #include <tqfile.h>
 #include <tqregexp.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kprocio.h>
 #include <tdelocale.h>
 #include <kstaticdeleter.h>

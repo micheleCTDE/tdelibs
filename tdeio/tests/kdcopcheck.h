@@ -1,7 +1,7 @@
 #ifndef _BLA_H_
 #define _BLA_H_
 
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tqstring.h>
 #include <tqobject.h>
 

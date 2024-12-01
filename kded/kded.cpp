@@ -40,7 +40,7 @@
 #include <tdeaboutdata.h>
 #include <tdelocale.h>
 #include <tdeglobal.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kdebug.h>
 #include <kdirwatch.h>
 #include <kstandarddirs.h>

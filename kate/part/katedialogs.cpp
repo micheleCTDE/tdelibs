@@ -66,7 +66,7 @@
 #include <knuminput.h>
 #include <tdeparts/componentfactory.h>
 #include <tdepopupmenu.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kprocio.h>
 #include <kregexpeditorinterface.h>
 #include <krun.h>

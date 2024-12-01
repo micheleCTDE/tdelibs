@@ -13,7 +13,7 @@
 
 #include <stdio.h>
 #include <tqobject.h>
-#include "kprocess.h"
+#include "tdeprocess.h"
 
 class Dummy : public TQObject
 {
@@ -46,5 +46,3 @@ class Dummy : public TQObject
 };
 
 #endif
-
-

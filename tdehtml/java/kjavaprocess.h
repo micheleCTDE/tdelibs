@@ -22,7 +22,7 @@
 #ifndef KJAVAPROCESS_H
 #define KJAVAPROCESS_H
 
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tqcstring.h>
 
 /**

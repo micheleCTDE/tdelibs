@@ -9,7 +9,7 @@
 //
 
 
-#include "kprocess.h"
+#include "tdeprocess.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -17,7 +17,7 @@
 
 #include <signal.h>
 
-#include "kprocesstest.h"
+#include "tdeprocesstest.h"
 
 #define PROCNO 10
 
@@ -34,7 +34,7 @@ int main(int argc, char *argv[])
 {
  TDEProcess p1, p2, p3, p4;
  Dummy dummy; 
- TDEApplication app(argc, argv, TQCString("kprocesstest"));
+ TDEApplication app(argc, argv, TQCString("tdeprocesstest"));
 
 
  printf("Welcome to the TDEProcess Demo Application!\n");
@@ -113,4 +113,4 @@ int main(int argc, char *argv[])
 
  return 0;
 }
-#include "kprocesstest.moc"
+#include "tdeprocesstest.moc"

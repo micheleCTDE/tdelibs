@@ -27,7 +27,7 @@
 #include <dcopclient.h>
 
 #include <kdebug.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include "kcookie.h"
 
 

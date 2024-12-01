@@ -23,7 +23,7 @@
 #include <tdelistview.h>
 #include <tdelocale.h>
 #include <kmimetype.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <krun.h>
 #include <tdesycoca.h>
 

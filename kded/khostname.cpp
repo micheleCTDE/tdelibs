@@ -36,7 +36,7 @@
 #include <tdeaboutdata.h>
 #include <tdeglobal.h>
 #include <kstandarddirs.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kde_file.h>
 
 static TDECmdLineOptions options[] = {

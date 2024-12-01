@@ -27,7 +27,7 @@
 #include <tqfile.h>
 #include <cups/cups.h>
 #include <stdlib.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 
 static void mapToCupsOptions(const TQMap<TQString,TQString>& opts, TQString& cmd);
 

@@ -23,7 +23,7 @@
 
 #include <kdialogbase.h>
 #include <tqstring.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 
 class KLibFactory;
 

@@ -51,7 +51,7 @@
 #include <tdeaction.h>
 #include <kdialogbase.h>
 #include <kextendedsocket.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kbufferedsocket.h>
 #include <kfilterdev.h>
 #include <cups/cups.h>

@@ -81,7 +81,7 @@
 #include <tqstrlist.h>
 #include "file.h"
 #include <limits.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kmountpoint.h>
 #include <kstandarddirs.h>
 

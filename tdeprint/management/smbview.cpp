@@ -19,7 +19,7 @@
 
 #include "smbview.h"
 
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tdetempfile.h>
 #include <tqheader.h>
 #include <tqapplication.h>

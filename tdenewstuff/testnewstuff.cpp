@@ -29,7 +29,7 @@
 #include <kdebug.h>
 #include <tdelocale.h>
 #include <tdecmdlineargs.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kdialog.h>
 
 #include "testnewstuff.h"

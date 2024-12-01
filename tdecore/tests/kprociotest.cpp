@@ -9,7 +9,7 @@
 //
 
 
-#include "kprocess.h"
+#include "tdeprocess.h"
 
 #include <stdio.h>
 #include <string.h>

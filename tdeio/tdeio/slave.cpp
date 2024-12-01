@@ -41,7 +41,7 @@
 #include <tdeapplication.h>
 #include <tdetempfile.h>
 #include <ksock.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <klibloader.h>
 
 #include "tdeio/dataprotocol.h"

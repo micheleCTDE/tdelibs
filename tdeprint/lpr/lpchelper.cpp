@@ -27,7 +27,7 @@
 #include <tqregexp.h>
 #include <kdebug.h>
 #include <tdelocale.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <stdlib.h>
 
 static TQString execute(const TQString& cmd)

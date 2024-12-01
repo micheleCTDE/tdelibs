@@ -7,7 +7,7 @@
 #include <kservicegroup.h>
 #include <kimageio.h>
 #include <kprotocolinfo.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tqtimer.h>
 
 #include "kdcopcheck.h"

@@ -24,7 +24,7 @@
 #include <tqdom.h>
 #include <tdelocale.h>
 #include <kdebug.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 
 #include <unistd.h>
 

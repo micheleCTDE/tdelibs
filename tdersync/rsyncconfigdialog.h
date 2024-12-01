@@ -26,7 +26,7 @@
 #include <tqradiobutton.h>
 
 #include <kurl.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tdefileitem.h>
 #include <klibloader.h>
 #include <kdialogbase.h>

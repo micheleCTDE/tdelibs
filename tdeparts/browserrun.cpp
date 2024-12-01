@@ -22,7 +22,7 @@
 #include <tdeio/job.h>
 #include <tdeio/scheduler.h>
 #include <tdelocale.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kstringhandler.h>
 #include <kuserprofile.h>
 #include <tdetempfile.h>

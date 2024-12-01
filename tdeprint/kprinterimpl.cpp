@@ -40,7 +40,7 @@
 #include <kdebug.h>
 #include <kmimemagic.h>
 #include <tdemessagebox.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tdeconfig.h>
 
 #include <stdlib.h>

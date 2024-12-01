@@ -33,7 +33,7 @@
 #include <tdeapplication.h>
 #include <tdeglobal.h>
 #include <tdelocale.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kiconloader.h>
 #include <tdeglobalsettings.h>
 #include <ksqueezedtextlabel.h>

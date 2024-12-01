@@ -23,7 +23,7 @@
 #include <tqfile.h>
 #include <tqtextstream.h>
 
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kdebug.h>
 #include <tdeapplication.h>
 #include <tdecmdlineargs.h>

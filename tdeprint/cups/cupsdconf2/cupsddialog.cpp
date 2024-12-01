@@ -43,7 +43,7 @@
 #include <tqwhatsthis.h>
 #include <tdeio/passdlg.h>
 #include <kguiitem.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tqprocess.h>
 
 #include <stdlib.h>

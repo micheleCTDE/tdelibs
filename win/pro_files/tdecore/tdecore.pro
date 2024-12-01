@@ -21,7 +21,7 @@ SOURCES += \
 fakes.c \
 kpixmapprovider.cpp \
 kpalette.cpp \
-kprocess.cpp \
+tdeprocess.cpp \
 kprocio.cpp \
 kcrash.cpp \
 kallocator.cpp \

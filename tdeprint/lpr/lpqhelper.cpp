@@ -23,7 +23,7 @@
 #include "lprsettings.h"
 
 #include <kstandarddirs.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kdebug.h>
 
 LpqHelper::LpqHelper(TQObject *parent, const char *name)

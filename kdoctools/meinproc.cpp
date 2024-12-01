@@ -28,7 +28,7 @@
 #include <kdebug.h>
 #include <tqtextcodec.h>
 #include <tqfileinfo.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tqvaluevector.h>
 
 extern int xmlLoadExtDtdDefaultValue;

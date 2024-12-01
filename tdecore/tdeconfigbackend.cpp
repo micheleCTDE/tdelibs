@@ -43,7 +43,7 @@
 #include "tdeconfigbase.h"
 #include <tdeapplication.h>
 #include <tdeglobal.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tdelocale.h>
 #include <kstandarddirs.h>
 #include <ksavefile.h>

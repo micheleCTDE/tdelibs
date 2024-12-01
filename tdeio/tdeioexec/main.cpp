@@ -33,7 +33,7 @@
 #include <tdeio/job.h>
 #include <krun.h>
 #include <tdeio/netaccess.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kservice.h>
 #include <tdelocale.h>
 #include <tdecmdlineargs.h>

@@ -34,7 +34,7 @@
 #include <kstandarddirs.h>
 #include <kdebug.h>
 #include <kprinter.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tdeaction.h>
 #include <tdemessagebox.h>
 #include <klibloader.h>

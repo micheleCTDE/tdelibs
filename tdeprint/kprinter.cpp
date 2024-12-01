@@ -41,7 +41,7 @@
 #include <knotifyclient.h>
 #include <kdebug.h>
 #include <tdelocale.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <klibloader.h>
 #include <tdemessagebox.h>
 

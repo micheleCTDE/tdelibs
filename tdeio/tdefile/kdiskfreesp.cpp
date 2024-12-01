@@ -27,7 +27,7 @@
 #include <tqtextstream.h>
 
 #include <kdebug.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tdeio/global.h>
 #include <config-tdefile.h>
 

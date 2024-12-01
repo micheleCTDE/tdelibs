@@ -21,7 +21,7 @@
 #define ESCPWIDGET_H
 
 #include <tqwidget.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kurl.h>
 
 class TQLabel;

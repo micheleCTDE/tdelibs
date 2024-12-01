@@ -55,7 +55,7 @@
 #include <ksimpleconfig.h>
 #include <kstandarddirs.h>
 #include <tdeapplication.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 
 #undef m_manager
 #define	m_manager	KMFactory::self()->manager()

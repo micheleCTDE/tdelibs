@@ -22,7 +22,7 @@
 #include <scriptinterface.h>
 #include <tqvariant.h>
 #include <tqobject.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 //using namespace KScriptInterface;
 class ShellScript :  public KScriptInterface
 {

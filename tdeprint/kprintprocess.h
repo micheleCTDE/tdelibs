@@ -20,7 +20,7 @@
 #ifndef KPRINTPROCESS_H
 #define KPRINTPROCESS_H
 
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tqstringlist.h>
 
 class KPrintProcess : public KShellProcess

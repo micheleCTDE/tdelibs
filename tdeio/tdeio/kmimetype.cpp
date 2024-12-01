@@ -47,7 +47,7 @@
 #include <dcopclient.h>
 #include <dcopref.h>
 #include <tdeapplication.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kdebug.h>
 #include <kdesktopfile.h>
 #include <kdirwatch.h>

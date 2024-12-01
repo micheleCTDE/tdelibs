@@ -120,7 +120,7 @@ extern "C" {
 #include <tdeparts/componentfactory.h>
 #include <kmetaprops.h>
 #include <kpreviewprops.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <krun.h>
 #include <tdelistview.h>
 #include <kacl.h>

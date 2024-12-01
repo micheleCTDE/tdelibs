@@ -29,7 +29,7 @@
 #include <tdeglobal.h>
 #include <tdelocale.h>
 #include <kiconloader.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kpushbutton.h>
 #include <kstandarddirs.h>
 #include <kstdguiitem.h>

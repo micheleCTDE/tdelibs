@@ -46,7 +46,7 @@
 #include <tdelocale.h>
 #include <tdefiledialog.h>
 #include <tdeio/job.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <tdetoolbarbutton.h>
 #include <tdetoolbar.h>
 #include <ksavefile.h>

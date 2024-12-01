@@ -20,7 +20,7 @@
 
 #include <flowsystem.h>
 #include <ksimpleconfig.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kstandarddirs.h>
 #include <tqdir.h>
 #include <tqfile.h>

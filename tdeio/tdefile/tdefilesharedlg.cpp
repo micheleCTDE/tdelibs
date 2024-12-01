@@ -25,7 +25,7 @@
 #include <tqbuttongroup.h>
 #include <tqlayout.h>
 #include <tqlineedit.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kprocio.h>
 #include <tdelocale.h>
 #include <tdeglobalsettings.h>

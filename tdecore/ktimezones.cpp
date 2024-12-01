@@ -22,7 +22,7 @@
 #include <ktimezones.h>
 #include <kdebug.h>
 #include <kmdcodec.h>
-#include <kprocess.h>
+#include <tdeprocess.h>
 #include <kstringhandler.h>
 #include <tdetempfile.h>
 
