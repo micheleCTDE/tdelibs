@@ -23,7 +23,7 @@ AM_LDFLAGS = $(QT_LDFLAGS) $(X_LDFLAGS) $(KDE_RPATH)
 
 check_PROGRAMS = tdeconfigtestgui klocaletest tdeprocesstest ksimpleconfigtest \
 	kstddirstest kurltest tdeuniqueapptest ktempfiletest krandomsequencetest \
-	kdebugtest ksocktest kstringhandlertest kcmdlineargstest kapptest \
+	kdebugtest ksocktest kstringhandlertest kcmdlineargstest tdeapptest \
 	kmemtest kidlservertest kidlclienttest dcopkonqtest kipctest \
 	cplusplustest kiconloadertest kresolvertest kmdcodectest knotifytest \
 	ksortablevaluelisttest krfcdatetest testqtargs kprociotest \
@@ -48,7 +48,7 @@ kurltest_SOURCES = kurltest.cpp
 kstddirstest_SOURCES = kstddirstest.cpp
 tdeprocesstest_SOURCES = tdeprocesstest.cpp
 tdeuniqueapptest_SOURCES = tdeuniqueapptest.cpp
-kapptest_SOURCES = kapptest.cpp
+tdeapptest_SOURCES = tdeapptest.cpp
 ksocktest_SOURCES = ksocktest.cpp
 ktempfiletest_SOURCES = ktempfiletest.cpp
 krandomsequencetest_SOURCES = krandomsequencetest.cpp

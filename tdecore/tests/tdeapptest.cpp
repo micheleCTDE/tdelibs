@@ -28,7 +28,7 @@
 int
 main(int argc, char *argv[])
 {
-   TDEAboutData about("kapptest", "kapptest", "version");
+   TDEAboutData about("tdeapptest", "tdeapptest", "version");
    TDECmdLineArgs::init(argc, argv, &about);
 
    TDEApplication a;

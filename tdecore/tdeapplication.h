@@ -18,8 +18,8 @@
     Boston, MA 02110-1301, USA.
 */
 
-#ifndef _TDEAPP_H
-#define _TDEAPP_H
+#ifndef __TDEAPPLICATION_H__
+#define __TDEAPPLICATION_H__
 
 // Version macros. Never put this further down.
 #include "tdeversion.h"

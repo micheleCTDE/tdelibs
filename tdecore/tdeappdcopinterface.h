@@ -17,8 +17,8 @@
    Boston, MA 02110-1301, USA.
 */
 
-#ifndef TDEAPPDCOP_INTERFACE_H
-#define TDEAPPDCOP_INTERFACE_H
+#ifndef __TDEAPPDCOP_INTERFACE_H__
+#define __TDEAPPDCOP_INTERFACE_H__
 
 #include <dcopobject.h>
 #include <tqstringlist.h>
