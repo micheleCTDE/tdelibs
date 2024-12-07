@@ -23,7 +23,7 @@
 
 
 #include "tdeprocess.h"
-#include "kprocctrl.h"
+#include "tdeprocctrl.h"
 #include "kpty.h"
 
 #include <config.h>

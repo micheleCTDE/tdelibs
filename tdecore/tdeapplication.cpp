@@ -128,7 +128,7 @@
 #include <netwm.h>
 #endif
 
-#include "kprocctrl.h"
+#include "tdeprocctrl.h"
 
 #ifdef HAVE_PATHS_H
 #include <paths.h>

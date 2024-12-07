@@ -48,7 +48,7 @@ tdemultipledrag.cpp	David Faure <faure@kde.org>
 knotifyclient.cpp
 kpalette.cpp		Waldo Bastian <bastian@kde.org>
 kpixmapprovider.cpp	Carsten Pfeiffer <pfeiffer@kde.org>
-kprocctrl.cpp		Waldo Bastian <bastian@kde.org>
+tdeprocctrl.cpp		Waldo Bastian <bastian@kde.org>
 tdeprocess.cpp		Waldo Bastian <bastian@kde.org>
 kprocio.cpp		Waldo Bastian <bastian@kde.org>
 krandomsequence.cpp	Waldo Bastian <bastian@kde.org>

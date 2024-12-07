@@ -18,7 +18,7 @@
 */
 
 #include "tdeprocess.h"
-#include "kprocctrl.h"
+#include "tdeprocctrl.h"
 
 #include <config.h>
 
@@ -274,4 +274,4 @@ void TDEProcessController::addProcess( int pid )
   ref(); // make sure we stay around when the TDEProcess goes away
 }
 
-#include "kprocctrl.moc"
+#include "tdeprocctrl.moc"
