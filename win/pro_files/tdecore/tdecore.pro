@@ -86,7 +86,7 @@ tdesycocafactory.cpp \
 tdeapplication.cpp \
 kapplication_win.cpp \
 tdeappdcopinterface.cpp \
-kprocctrl.cpp \
+tdeprocctrl.cpp \
 kdesktopfile.cpp \
 kbufferedio.cpp \
 netsupp_win32.cpp \
