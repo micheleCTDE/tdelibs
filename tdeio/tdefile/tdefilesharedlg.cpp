@@ -26,7 +26,7 @@
 #include <tqlayout.h>
 #include <tqlineedit.h>
 #include <tdeprocess.h>
-#include <kprocio.h>
+#include <tdeprocio.h>
 #include <tdelocale.h>
 #include <tdeglobalsettings.h>
 #include <kstandarddirs.h>

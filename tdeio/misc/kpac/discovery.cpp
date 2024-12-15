@@ -42,7 +42,7 @@
 #include <tqtimer.h>
 
 #include <tdelocale.h>
-#include <kprocio.h>
+#include <tdeprocio.h>
 #include <kurl.h>
 
 #include "discovery.moc"
@@ -51,9 +51,9 @@ namespace KPAC
 {
     Discovery::Discovery( TQObject* parent )
         : Downloader( parent ),
-          m_helper( new KProcIO )
+          m_helper( new TDEProcIO )
     {
-        connect( m_helper, TQ_SIGNAL( readReady( KProcIO* ) ), TQ_SLOT( helperOutput() ) );
+        connect( m_helper, TQ_SIGNAL( readReady( TDEProcIO* ) ), TQ_SLOT( helperOutput() ) );
         connect( m_helper, TQ_SIGNAL( processExited( TDEProcess* ) ), TQ_SLOT( failed() ) );
         *m_helper << "kpac_dhcp_helper";
 

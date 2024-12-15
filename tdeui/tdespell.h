@@ -27,7 +27,7 @@
 #include <tdelibs_export.h>
 
 class TQTextCodec;
-class KProcIO;
+class TDEProcIO;
 class TDEProcess;
 class KSpellDlg;
 
@@ -447,18 +447,18 @@ signals:
 
 
 protected slots:
-  /* All of those signals from KProcIO get sent here. */
-  void KSpell2 (KProcIO *);
-  void checkWord2 (KProcIO *);
+  /* All of those signals from TDEProcIO get sent here. */
+  void KSpell2 (TDEProcIO *);
+  void checkWord2 (TDEProcIO *);
   void checkWord3 ();
-  void check2 (KProcIO *);
+  void check2 (TDEProcIO *);
   void checkList2 ();
-  void checkList3a (KProcIO *);
+  void checkList3a (TDEProcIO *);
   void checkListReplaceCurrent ();
   void checkList4 ();
   void dialog2 (int dlgresult);
   void check3 ();
-  void suggestWord( KProcIO * );
+  void suggestWord( TDEProcIO * );
 
   void slotStopCancel (int);
   void ispellExit (TDEProcess *);
@@ -492,7 +492,7 @@ signals:
 
 protected:
 
-  KProcIO *proc;
+  TDEProcIO *proc;
   TQWidget *parent;
   KSpellConfig *ksconfig;
   KSpellDlg *ksdlg;

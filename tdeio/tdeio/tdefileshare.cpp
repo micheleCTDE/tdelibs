@@ -22,7 +22,7 @@
 #include <tqfile.h>
 #include <tqregexp.h>
 #include <tdeprocess.h>
-#include <kprocio.h>
+#include <tdeprocio.h>
 #include <tdelocale.h>
 #include <kstaticdeleter.h>
 #include <kstandarddirs.h>
@@ -179,7 +179,7 @@ void KFileShare::readShareList()
         s_authorization = ErrorNotFound;
         return;
     }
-    KProcIO proc;
+    TDEProcIO proc;
     proc << exe;
     if ( !proc.start( TDEProcess::Block ) ) {
         kdError() << "Can't run " << exe << endl;

@@ -26,14 +26,14 @@ check_PROGRAMS = tdeconfigtestgui klocaletest tdeprocesstest ksimpleconfigtest \
 	kdebugtest ksocktest kstringhandlertest kcmdlineargstest tdeapptest \
 	kmemtest kidlservertest kidlclienttest dcopkonqtest kipctest \
 	cplusplustest kiconloadertest kresolvertest kmdcodectest knotifytest \
-	ksortablevaluelisttest krfcdatetest testqtargs kprociotest \
+	ksortablevaluelisttest krfcdatetest testqtargs tdeprociotest \
 	kcharsetstest kcalendartest kmacroexpandertest kshelltest \
 	kxerrorhandlertest startserviceby tdestdacceltest kglobaltest ktimezonestest
 
 TESTS = kurltest tdestdacceltest
 
 noinst_HEADERS = klocaletest.h tdeprocesstest.h KIDLTest.h \
-		kipctest.h kprociotest.h
+		kipctest.h tdeprociotest.h
 
 METASOURCES = AUTO
 
@@ -68,7 +68,7 @@ knotifytest_SOURCES = knotifytest.cpp
 ksortablevaluelisttest_SOURCES = ksortablevaluelisttest.cpp
 krfcdatetest_SOURCES = krfcdatetest.cpp
 testqtargs_SOURCES = testqtargs.cpp
-kprociotest_SOURCES = kprociotest.cpp
+tdeprociotest_SOURCES = tdeprociotest.cpp
 kcharsetstest_SOURCES = kcharsetstest.cpp
 kcalendartest_SOURCES = kcalendartest.cpp
 kmacroexpandertest_SOURCES = kmacroexpandertest.cpp

@@ -24,19 +24,19 @@
 
 #include <stdio.h>
 
-#include "kprocio.h"
+#include "tdeprocio.h"
 
 #include <kdebug.h>
 #include <tqtextcodec.h>
 
-class KProcIOPrivate {
+class TDEProcIOPrivate {
 public:
-  KProcIOPrivate() : comm(TDEProcess::All) {}
+  TDEProcIOPrivate() : comm(TDEProcess::All) {}
   TDEProcess::Communication comm;
 };
 
-KProcIO::KProcIO ( TQTextCodec *_codec)
-  : codec(_codec), d(new KProcIOPrivate)
+TDEProcIO::TDEProcIO ( TQTextCodec *_codec)
+  : codec(_codec), d(new TDEProcIOPrivate)
 {
   rbi=0;
   readsignalon=writeready=true;
@@ -52,13 +52,13 @@ KProcIO::KProcIO ( TQTextCodec *_codec)
   }
 }
 
-KProcIO::~KProcIO()
+TDEProcIO::~TDEProcIO()
 {
   delete d;
 }
 
 void
-KProcIO::resetAll ()
+TDEProcIO::resetAll ()
 {
   if (isRunning())
      kill();
@@ -80,12 +80,12 @@ KProcIO::resetAll ()
 
 }
 
-void KProcIO::setComm (Communication comm)
+void TDEProcIO::setComm (Communication comm)
 {
   d->comm = comm;
 }
 
-bool KProcIO::start (RunMode runmode, bool includeStderr)
+bool TDEProcIO::start (RunMode runmode, bool includeStderr)
 {
   connect (this, TQ_SIGNAL (receivedStdout (TDEProcess *, char *, int)),
 	   this, TQ_SLOT (received (TDEProcess *, char *, int)));
@@ -102,12 +102,12 @@ bool KProcIO::start (RunMode runmode, bool includeStderr)
   return TDEProcess::start (runmode, d->comm);
 }
 
-bool KProcIO::writeStdin (const TQString &line, bool appendnewline)
+bool TDEProcIO::writeStdin (const TQString &line, bool appendnewline)
 {
   return writeStdin(TQCString(codec->fromUnicode(line)), appendnewline);
 }
 
-bool KProcIO::writeStdin (const TQCString &line, bool appendnewline)
+bool TDEProcIO::writeStdin (const TQCString &line, bool appendnewline)
 {
   TQCString *qs = new TQCString(line);
   
@@ -136,7 +136,7 @@ bool KProcIO::writeStdin (const TQCString &line, bool appendnewline)
   return true;
 }
 
-bool KProcIO::writeStdin(const TQByteArray &data)
+bool TDEProcIO::writeStdin(const TQByteArray &data)
 {
   if (!data.size())
      return true;
@@ -151,7 +151,7 @@ bool KProcIO::writeStdin(const TQByteArray &data)
   return true;
 }
 
-void KProcIO::closeWhenDone()
+void TDEProcIO::closeWhenDone()
 {
   if (writeready)
   {
@@ -163,7 +163,7 @@ void KProcIO::closeWhenDone()
   return;
 }
 
-void KProcIO::sent(TDEProcess *)
+void TDEProcIO::sent(TDEProcess *)
 {
   outbuffer.removeFirst();
 
@@ -186,21 +186,21 @@ void KProcIO::sent(TDEProcess *)
 
 }
 
-void KProcIO::received (TDEProcess *, char *buffer, int buflen)
+void TDEProcIO::received (TDEProcess *, char *buffer, int buflen)
 {
   recvbuffer += TQCString(buffer, buflen+1);
 
   controlledEmission();
 }
 
-void KProcIO::ackRead ()
+void TDEProcIO::ackRead ()
 {
   readsignalon=true;
   if (needreadsignal || recvbuffer.length()!=0)
      controlledEmission();
 }
 
-void KProcIO::controlledEmission ()
+void TDEProcIO::controlledEmission ()
 {
   if (readsignalon)
   {
@@ -214,7 +214,7 @@ void KProcIO::controlledEmission ()
   }
 }
 
-void KProcIO::enableReadSignals (bool enable)
+void TDEProcIO::enableReadSignals (bool enable)
 {
   readsignalon=enable;
 
@@ -222,7 +222,7 @@ void KProcIO::enableReadSignals (bool enable)
      emit readReady (this);
 }
 
-int KProcIO::readln (TQString &line, bool autoAck, bool *partial)
+int TDEProcIO::readln (TQString &line, bool autoAck, bool *partial)
 {
   int len;
 
@@ -269,8 +269,8 @@ int KProcIO::readln (TQString &line, bool autoAck, bool *partial)
 
 }
 
-void KProcIO::virtual_hook( int id, void* data )
+void TDEProcIO::virtual_hook( int id, void* data )
 { TDEProcess::virtual_hook( id, data ); }
 
-#include "kprocio.moc"
+#include "tdeprocio.moc"
 

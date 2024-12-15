@@ -43,7 +43,7 @@
 #include <tdelistview.h>
 #include <kdebug.h>
 #include <kpushbutton.h>
-#include <kprocio.h>
+#include <tdeprocio.h>
 
 static const char * const lineseparatorstring = I18N_NOOP("--- line separator ---");
 static const char * const separatorstring = I18N_NOOP("--- separator ---");
@@ -357,7 +357,7 @@ public:
   KSeparator *m_comboSeparator;
   TQLabel * m_helpArea;
   KPushButton* m_changeIcon;
-  KProcIO* m_kdialogProcess;
+  TDEProcIO* m_kdialogProcess;
   bool m_hasKDialog;
 };
 
@@ -1387,7 +1387,7 @@ void KEditToolbarWidget::slotChangeIcon()
   if ( d->m_kdialogProcess && d->m_kdialogProcess->isRunning() )
         return;
   
-  d->m_kdialogProcess = new KProcIO;
+  d->m_kdialogProcess = new TDEProcIO;
   TQString kdialogExe = TDEStandardDirs::findExe(TQString::fromLatin1("kdialog"));
   (*d->m_kdialogProcess) << kdialogExe;
   (*d->m_kdialogProcess) << "--embed";

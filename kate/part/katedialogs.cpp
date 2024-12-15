@@ -67,7 +67,7 @@
 #include <tdeparts/componentfactory.h>
 #include <tdepopupmenu.h>
 #include <tdeprocess.h>
-#include <kprocio.h>
+#include <tdeprocio.h>
 #include <kregexpeditorinterface.h>
 #include <krun.h>
 #include <kseparator.h>
@@ -1636,11 +1636,11 @@ KateModOnHdPrompt::~KateModOnHdPrompt()
 void KateModOnHdPrompt::slotDiff()
 {
   // Start a TDEProcess that creates a diff
-  KProcIO *p = new KProcIO();
+  TDEProcIO *p = new TDEProcIO();
   p->setComm( TDEProcess::All );
   *p << "diff" << "-u" << "-" <<  m_doc->url().path();
   connect( p, TQ_SIGNAL(processExited(TDEProcess*)), this, TQ_SLOT(slotPDone(TDEProcess*)) );
-  connect( p, TQ_SIGNAL(readReady(KProcIO*)), this, TQ_SLOT(slotPRead(KProcIO*)) );
+  connect( p, TQ_SIGNAL(readReady(TDEProcIO*)), this, TQ_SLOT(slotPRead(TDEProcIO*)) );
 
   setCursor( WaitCursor );
 
@@ -1653,7 +1653,7 @@ void KateModOnHdPrompt::slotDiff()
   p->closeWhenDone();
 }
 
-void KateModOnHdPrompt::slotPRead( KProcIO *p)
+void KateModOnHdPrompt::slotPRead( TDEProcIO *p)
 {
   // create a file for the diff if we haven't one allready
   if ( ! m_tmpfile )

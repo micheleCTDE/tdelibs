@@ -17,7 +17,7 @@
 
 #include <signal.h>
 
-#include "kprociotest.h"
+#include "tdeprociotest.h"
 
 
 
@@ -32,17 +32,17 @@ werke\nmerkt\nich\nund\nden\nbrauch\nund\nmit\ngeistesstaerke\ntu\nich\nwunder\n
 int main(int argc, char *argv[])
 {
  Dummy dummy; 
- TDEApplication app(argc, argv, TQCString("kprociotest"));
+ TDEApplication app(argc, argv, TQCString("tdeprociotest"));
 
- printf("Welcome to the KProcIO Demo Application!\n");
+ printf("Welcome to the TDEProcIO Demo Application!\n");
 
 
- KProcIO p;
+ TDEProcIO p;
  
  p << "rev";
  
  p.connect(&p, TQ_SIGNAL(processExited(TDEProcess*)), &dummy, TQ_SLOT(printMessage(TDEProcess*)));
- p.connect(&p, TQ_SIGNAL(readReady(KProcIO*)), &dummy, TQ_SLOT(gotOutput(KProcIO*)));
+ p.connect(&p, TQ_SIGNAL(readReady(TDEProcIO*)), &dummy, TQ_SLOT(gotOutput(TDEProcIO*)));
 
  bool b;
 
@@ -62,4 +62,4 @@ int main(int argc, char *argv[])
 
  return 0;
 }
-#include "kprociotest.moc"
+#include "tdeprociotest.moc"

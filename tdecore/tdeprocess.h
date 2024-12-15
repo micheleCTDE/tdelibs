@@ -47,7 +47,7 @@ class KPty;
  * This class allows a KDE application to start child processes without having
  * to worry about UN*X signal handling issues and zombie process reaping.
  *
- * @see KProcIO
+ * @see TDEProcIO
  *
  * Basically, this class distinguishes three different ways of running
  * child processes:

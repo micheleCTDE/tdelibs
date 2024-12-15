@@ -25,7 +25,7 @@
 
 #include "downloader.h"
 
-class KProcIO;
+class TDEProcIO;
 
 namespace KPAC
 {
@@ -45,7 +45,7 @@ namespace KPAC
         bool initHostName();
         bool checkDomain() const;
 
-        KProcIO* m_helper;
+        TDEProcIO* m_helper;
         TQString m_hostname;
     };
 }

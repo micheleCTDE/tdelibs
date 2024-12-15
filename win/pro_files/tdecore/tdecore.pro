@@ -22,7 +22,7 @@ fakes.c \
 kpixmapprovider.cpp \
 kpalette.cpp \
 tdeprocess.cpp \
-kprocio.cpp \
+tdeprocio.cpp \
 kcrash.cpp \
 kallocator.cpp \
 knotifyclient.cpp \

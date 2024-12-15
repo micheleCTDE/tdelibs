@@ -1,4 +1,4 @@
-/* This file is part of the KDE libraries
+/* This file is part of the TDE libraries
    Copyright (C) 1997 David Sweet <dsweet@kde.org>
 
    This library is free software; you can redistribute it and/or
@@ -15,29 +15,29 @@
    the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
    Boston, MA 02110-1301, USA.
 */
-#ifndef KPROCIO_H_
-#define KPROCIO_H_
+#ifndef TDEPROCIO_H_
+#define TDEPROCIO_H_
 
 #include <tqstring.h>
 #include <tdeprocess.h>
 #include <tqstrlist.h>
 #include "tdelibs_export.h"
 
-class KProcIOPrivate;
+class TDEProcIOPrivate;
 class TQTextCodec;
 
 /**
- * KProcIO
+ * TDEProcIO
  *
  * This class provides a slightly simpler interface to the communication
  *  functions provided by TDEProcess.  The simplifications are:
- *    @li The buffer for a write is copied to an internal KProcIO
+ *    @li The buffer for a write is copied to an internal TDEProcIO
  *        buffer and maintained/freed appropriately.  There is no need
  *        to be concerned with wroteStdin() signals _at_all_.
  *    @li readln() reads a line of data and buffers any leftovers.
  *    @li Conversion from/to unicode.
  *
- * Basically, KProcIO gives you buffered I/O similar to fgets()/fputs().
+ * Basically, TDEProcIO gives you buffered I/O similar to fgets()/fputs().
  *
  * Aside from these, and the fact that start() takes different
  * parameters, use this class just like TDEProcess.
@@ -47,7 +47,7 @@ class TQTextCodec;
  **/
 
 
-class TDECORE_EXPORT KProcIO : public TDEProcess
+class TDECORE_EXPORT TDEProcIO : public TDEProcess
 {
   TQ_OBJECT
 
@@ -55,12 +55,12 @@ public:
   /**
    * Constructor
    */
-  KProcIO ( TQTextCodec *codec = 0 );
+  TDEProcIO ( TQTextCodec *codec = 0 );
 
   /**
    * Destructor
    */
-  ~KProcIO();
+  ~TDEProcIO();
 
   /**
    * Sets the communication mode to be passed to TDEProcess::start()
@@ -135,7 +135,7 @@ public:
    * You may use it multiple times if more than one line of data is
    *  available.
    * Be sure to use ackRead() when you have finished processing the
-   *  readReady() signal.  This informs KProcIO that you are ready for
+   *  readReady() signal.  This informs TDEProcIO that you are ready for
    *  another readReady() signal.
    *
    * readln() never blocks.
@@ -192,7 +192,7 @@ signals:
    * @param pio the process that emitted the signal
    * @see enableReadSignals()
    */
-  void readReady(KProcIO *pio);
+  void readReady(TDEProcIO *pio);
 
 protected:
   TQPtrList<TQByteArray> outbuffer;
@@ -210,8 +210,7 @@ protected slots:
 protected:
   virtual void virtual_hook( int id, void* data );
 private:
-  KProcIOPrivate *d;
+  TDEProcIOPrivate *d;
 };
 
-#endif // KPROCIO_H_
-
+#endif

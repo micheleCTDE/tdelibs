@@ -50,7 +50,7 @@ kpalette.cpp		Waldo Bastian <bastian@kde.org>
 kpixmapprovider.cpp	Carsten Pfeiffer <pfeiffer@kde.org>
 tdeprocctrl.cpp		Waldo Bastian <bastian@kde.org>
 tdeprocess.cpp		Waldo Bastian <bastian@kde.org>
-kprocio.cpp		Waldo Bastian <bastian@kde.org>
+tdeprocio.cpp		Waldo Bastian <bastian@kde.org>
 krandomsequence.cpp	Waldo Bastian <bastian@kde.org>
 kregexp.cpp
 krfcdate.cpp		Waldo Bastian <bastian@kde.org>

@@ -13,7 +13,7 @@
 
 #include <stdio.h>
 #include <tqobject.h>
-#include "kprocio.h"
+#include "tdeprocio.h"
 
 class Dummy : public TQObject
 {
@@ -25,7 +25,7 @@ class Dummy : public TQObject
      printf("Process %d exited!\n", (int)proc->getPid()); 
    } 
  
-   void gotOutput(KProcIO*proc)
+   void gotOutput(TDEProcIO*proc)
    {
     TQString line;
     while(true) {

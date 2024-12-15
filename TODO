@@ -148,7 +148,7 @@ that we would like to make for the next binary incompatible release.
   - do something about the NoRead comm mode
   - add setComm(); remove comm arg from start(). as a side effect, this will allow for using
     writeStdin() in Block mode.
-  - merge KProcIO into TDEProcess; add setBuffered() for separate channels.
+  - merge TDEProcIO into TDEProcess; add setBuffered() for separate channels.
   - use QByteArray for writeStdin(). better than the buf+len arg, as it is ref-counted.
 
 - To discuss: Migrate the about dialog to use qhtml or tdehtml rather then the current

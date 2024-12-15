@@ -21,7 +21,7 @@
 #include <tqmap.h>
 #include <tqobject.h>
 
-class KProcIO;
+class TDEProcIO;
 class TDEProcess;
 
 struct KeyStruct {
@@ -121,7 +121,7 @@ private:
 
 private slots:
    void slotProcessExited(TDEProcess *process);
-   void slotDataArrived(KProcIO *process);
+   void slotDataArrived(TDEProcIO *process);
 
 signals:
    /** Sent when the validity check is done.

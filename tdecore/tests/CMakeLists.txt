@@ -36,7 +36,7 @@ set( CHECKS
   ksocktest kstringhandlertest kcmdlineargstest tdeapptest kmemtest
   dcopkonqtest kipctest cplusplustest kiconloadertest kresolvertest
   kmdcodectest knotifytest ksortablevaluelisttest krfcdatetest testqtargs
-  kprociotest kcharsetstest kcalendartest kmacroexpandertest kshelltest
+  tdeprociotest kcharsetstest kcalendartest kmacroexpandertest kshelltest
   kxerrorhandlertest startserviceby kglobaltest ktimezonestest
 )
 
