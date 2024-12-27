@@ -80,6 +80,6 @@ set( ${target}_SRCS
 
 tde_add_executable( ${target}
   SOURCES ${${target}_SRCS}
-  LINK driverparse-static tdefakes-shared ${DL_LIBRARIES}
+  LINK driverparse-static tdefakes-shared ${CMAKE_DL_LIBS}
   DESTINATION ${BIN_INSTALL_DIR}
 )
