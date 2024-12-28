@@ -1,5 +1,5 @@
 /*
- * This file is part of the KDE Libraries
+ * This file is part of the TDE Libraries
  * Copyright (C) 2000 Timo Hummel <timo.hummel@sap.com>
  *                    Tom Braun <braunt@fh-konstanz.de>
  * This library is free software; you can redistribute it and/or
@@ -19,8 +19,8 @@
  *
  */
 
-#ifndef __KCRASH_H
-#define __KCRASH_H
+#ifndef __TDECRASH_H
+#define __TDECRASH_H
 
 #include <tqstring.h>
 #include "tdelibs_export.h"
@@ -98,7 +98,7 @@ class TDECORE_EXPORT TDECrash
    * @param path the application path.
    */
   static void setApplicationPath (TQString path) { appPath = tqstrdup(path.local8Bit().data()); }
-  /* KDE 4: Make it const TQString & */
+  /* Future: Make it const TQString & */
 
   /**
    * Sets the application name @p name which should be passed to
@@ -106,7 +106,7 @@ class TDECORE_EXPORT TDECrash
    * @param name the name of the application, as shown in Dr. Konqi
    */
   static void setApplicationName (TQString name) { appName = tqstrdup(name.local8Bit().data()); }
-  /* KDE 4: Make it const TQString & */
+  /* Future: Make it const TQString & */
 
  protected:
   /**

@@ -23,7 +23,7 @@
 #include "kdedmodule.h"
 
 #include <kresourcelist.h>
-#include <kcrash.h>
+#include <tdecrash.h>
 
 #include <unistd.h>
 #include <stdlib.h>

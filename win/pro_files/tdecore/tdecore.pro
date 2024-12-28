@@ -23,7 +23,7 @@ kpixmapprovider.cpp \
 kpalette.cpp \
 tdeprocess.cpp \
 tdeprocio.cpp \
-kcrash.cpp \
+tdecrash.cpp \
 kallocator.cpp \
 knotifyclient.cpp \
 kcompletionbase.cpp \

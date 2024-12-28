@@ -21,7 +21,7 @@
 #include <stdlib.h>
 
 #include <tdeapplication.h>
-#include <kcrash.h>
+#include <tdecrash.h>
 #include <kdebug.h>
 #include <tdelocale.h>
 #include <tderesources/manager.h>

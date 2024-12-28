@@ -23,7 +23,7 @@ kcompletionbase.cpp
 tdeconfig.cpp		Waldo Bastian <bastian@kde.org>
 tdeconfigbackend.cpp	Waldo Bastian <bastian@kde.org>
 tdeconfigbase.cpp		Waldo Bastian <bastian@kde.org>
-kcrash.cpp		Waldo Bastian <bastian@kde.org>
+tdecrash.cpp		Waldo Bastian <bastian@kde.org>
 kdcoppropertyproxy.cpp
 kdebug.cpp		Stephan Kulow <coolo@kde.org>
 kdesktopfile.cpp

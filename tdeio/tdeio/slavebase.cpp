@@ -46,7 +46,7 @@
 
 #include <tdeapplication.h>
 #include <ksock.h>
-#include <kcrash.h>
+#include <tdecrash.h>
 #include <tdesu/client.h>
 #include <tdelocale.h>
 #include <ksocks.h>

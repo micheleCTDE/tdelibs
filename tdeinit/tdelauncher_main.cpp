@@ -25,7 +25,7 @@
 #include "tdeapplication.h"
 #include "tdelauncher.h"
 #include "tdecmdlineargs.h"
-#include "kcrash.h"
+#include "tdecrash.h"
 #include "kdebug.h"
 #include <stdio.h>
 #include <stdlib.h>

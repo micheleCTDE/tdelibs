@@ -80,7 +80,7 @@
 #include <tdecmdlineargs.h>
 #include <tdeaboutdata.h>
 #include <tdeglobalsettings.h>
-#include <kcrash.h>
+#include <tdecrash.h>
 #include <kdatastream.h>
 #include <klibloader.h>
 #include <kmimesourcefactory.h>

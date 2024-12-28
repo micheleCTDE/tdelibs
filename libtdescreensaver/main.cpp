@@ -29,7 +29,7 @@
 #include <kdebug.h>
 #include <tdecmdlineargs.h>
 #include <tdeapplication.h>
-#include <kcrash.h>
+#include <tdecrash.h>
 
 #include "tdescreensaver.h"
 #include "tdescreensaver_vroot.h"
