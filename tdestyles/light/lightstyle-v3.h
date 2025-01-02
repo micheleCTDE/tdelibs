@@ -31,13 +31,13 @@
 #include "tdestyle.h"
 
 #ifdef QT_PLUGIN
-#  define Q_EXPORT_STYLE_LIGHT_V3
+#  define TQ_EXPORT_STYLE_LIGHT_V3
 #else
-#  define Q_EXPORT_STYLE_LIGHT_V3 TQ_EXPORT
+#  define TQ_EXPORT_STYLE_LIGHT_V3 TQ_EXPORT
 #endif // QT_PLUGIN
 
 
-class Q_EXPORT_STYLE_LIGHT_V3 LightStyleV3 : public TDEStyle
+class TQ_EXPORT_STYLE_LIGHT_V3 LightStyleV3 : public TDEStyle
 {
     TQ_OBJECT
     TQStyle *basestyle;
