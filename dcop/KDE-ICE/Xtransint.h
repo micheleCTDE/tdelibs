@@ -139,9 +139,6 @@ extern int  errno;		/* Internal system error number. */
 #else
 #include <sys/param.h>
 #ifndef OPEN_MAX
-#if defined(__OSF1__) || defined(__osf__)
-#define OPEN_MAX 256
-#else
 #ifdef NOFILE
 #define OPEN_MAX NOFILE
 #else
@@ -149,7 +146,6 @@ extern int  errno;		/* Internal system error number. */
 #define OPEN_MAX NOFILES_MAX
 #else
 #define OPEN_MAX 256
-#endif
 #endif
 #endif
 #endif

@@ -32,11 +32,6 @@
 #define __svr4__
 #endif
 
-#ifdef __osf__
-#define _OSF_SOURCE
-#include <float.h>
-#endif
-
 #ifdef _AIX
 #define _ALL_SOURCE
 #endif
