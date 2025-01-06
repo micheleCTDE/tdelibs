@@ -600,9 +600,6 @@
 /* Define to 1 if you have the <sys/asoundlib.h> header file. */
 #cmakedefine HAVE_SYS_ASOUNDLIB_H 1
 
-/* Define to 1 if you have the <sys/bitypes.h> header file. */
-#cmakedefine HAVE_SYS_BITYPES_H 1
-
 /* Define to 1 if you have the <sys/dir.h> header file, and it defines `DIR'. */
 #cmakedefine HAVE_SYS_DIR_H 1
 
@@ -956,19 +953,6 @@
 # define environ (*_NSGetEnviron())
 #endif
 
-
-
-#ifdef __osf__
-#ifdef __cplusplus
-extern "C" {
-#endif
-#include <sys/mount.h>
-int getmntinfo(struct statfs **mntbufp, int flags);
-#include <sys/fs_types.h>    /* for mnt_names[] */
-#ifdef __cplusplus
-}
-#endif
-#endif
 
 
 /* Define if you need to use the GNU extensions */

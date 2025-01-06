@@ -223,8 +223,7 @@ void DirectoryListThread::run()
 
 		// Loop through all directory entries
 		// Solaris and IRIX dirent structures do not allocate space for d_name. On
-		// systems that do (HP-UX, Linux, Tru64 UNIX), we overallocate space but
-		// that's ok.
+		// systems that do (HP-UX, Linux), we overallocate space but that's ok.
 #ifndef HAVE_READDIR_R
 		struct dirent *dirEntry = 0;
 		while ( !terminationRequested() &&

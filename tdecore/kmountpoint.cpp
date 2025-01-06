@@ -240,12 +240,7 @@ KMountPoint::List KMountPoint::currentMountPoints(int infoNeeded)
       KMountPoint *mp = new KMountPoint();
       mp->m_mountedFrom = TQFile::decodeName(mounted[i].f_mntfromname);
       mp->m_mountPoint = TQFile::decodeName(mounted[i].f_mntonname);
-
-#ifdef __osf__
-      mp->m_mountType = TQFile::decodeName(mnt_names[mounted[i].f_type]);
-#else
       mp->m_mountType = TQFile::decodeName(mounted[i].f_fstypename);
-#endif      
 
       if (infoNeeded & NeedMountOptions)
       {
