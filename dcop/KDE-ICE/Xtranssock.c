@@ -94,14 +94,14 @@ from The Open Group.
 #include <netinet/tcp.h>
 #endif /* !NO_TCP_H */
 #include <sys/ioctl.h>
-#if (defined(SVR4) || defined(__SVR4)) && !defined(SCO325) && !defined(DGUX)
+#if (defined(SVR4) || defined(__SVR4)) && !defined(DGUX)
 #include <sys/filio.h>
 #endif
 #if (defined(i386) && defined(SYSV)) || defined(_SEQUENT_)
 #if !defined(_SEQUENT_) && !defined(ESIX) && !defined(sco)
 #include <net/errno.h>
 #endif /* _SEQUENT_  || ESIX  || SCO */
-#if !defined(ISC) || !defined(I_NREAD) || defined(SCO325)
+#if !defined(ISC) || !defined(I_NREAD)
 #include <sys/stropts.h>
 #endif
 #endif /* i386 && SYSV || _SEQUENT_ */
@@ -302,7 +302,7 @@ TRANS(SocketINETGetAddr) (XtransConnInfo ciptr)
 
 {
     struct sockaddr_in 	sockname;
-#if defined(SVR4) || defined(SCO325)
+#if defined(SVR4)
     size_t namelen = sizeof sockname;
 #else
     int namelen = sizeof sockname;
@@ -347,7 +347,7 @@ TRANS(SocketINETGetPeerAddr) (XtransConnInfo ciptr)
 
 {
     struct sockaddr_in 	sockname;
-#if defined(SVR4) || defined(SCO325)
+#if defined(SVR4)
     size_t namelen = sizeof sockname;
 #else
     int namelen = sizeof sockname;
@@ -1072,7 +1072,7 @@ TRANS(SocketINETAccept) (XtransConnInfo ciptr, int *status)
 {
     XtransConnInfo	newciptr;
     struct sockaddr_in	sockname;
-#if defined(SVR4) || defined(SCO325)
+#if defined(SVR4)
     size_t namelen = sizeof sockname;
 #else
     int namelen = sizeof(sockname);
@@ -1152,7 +1152,7 @@ TRANS(SocketUNIXAccept) (XtransConnInfo ciptr, int *status)
 {
     XtransConnInfo	newciptr;
     struct sockaddr_un	sockname;
-#if defined(SVR4) || defined(SCO325)
+#if defined(SVR4)
     size_t namelen = sizeof sockname;
 #else
     int namelen = sizeof sockname;
@@ -1232,7 +1232,7 @@ TRANS(SocketINETConnect) (XtransConnInfo ciptr, char *host, char *port)
 
 {
     struct sockaddr_in	sockname;
-#if defined(SVR4) || defined(SCO325)
+#if defined(SVR4)
     size_t namelen = sizeof sockname;
 #else
     int namelen = sizeof sockname;
