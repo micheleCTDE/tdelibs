@@ -20,6 +20,7 @@ include_directories(
 
 link_directories(
   ${TDECORE_LIBRARY_DIRS}
+  ${TIFF_LIBRARY_DIRS}
 )
 
 
