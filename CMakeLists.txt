@@ -854,7 +854,10 @@ set( HAVE_LIBPNG 1 )
 ##### check for tiff ############################
 
 if( WITH_TIFF )
-  find_package( TIFF )
+  pkg_search_module( TIFF libtiff-4 )
+  if( NOT TIFF_FOUND )
+    find_package( TIFF )
+  endif( NOT TIFF_FOUND )
   if( NOT TIFF_FOUND )
     message(FATAL_ERROR "\ntiff are requested, but not found on your system" )
   endif( NOT TIFF_FOUND )
