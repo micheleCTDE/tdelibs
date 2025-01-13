@@ -48,7 +48,7 @@ TDEGlobalAccelPrivate::TDEGlobalAccelPrivate()
             all_accels = new TQValueList< TDEGlobalAccelPrivate* >;
         all_accels->append( this );
 	m_sConfigGroup = "Global Shortcuts";
-//	kapp->installX11EventFilter( this );
+//	tdeApp->installX11EventFilter( this );
 }
 
 TDEGlobalAccelPrivate::~TDEGlobalAccelPrivate()

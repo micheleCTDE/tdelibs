@@ -34,7 +34,7 @@
 namespace KPAC
 {
     ProxyScout::QueuedRequest::QueuedRequest( const KURL& u )
-        : transaction( kapp->dcopClient()->beginTransaction() ),
+        : transaction( tdeApp->dcopClient()->beginTransaction() ),
           url( u )
     {
     }
@@ -135,7 +135,7 @@ namespace KPAC
             TQDataStream ds( data, IO_WriteOnly );
             if ( success ) ds << handleRequest( ( *it ).url );
             else ds << TQString( "DIRECT" );
-            kapp->dcopClient()->endTransaction( ( *it ).transaction, type, data );
+            tdeApp->dcopClient()->endTransaction( ( *it ).transaction, type, data );
         }
         m_requestQueue.clear();
         m_downloader->deleteLater();

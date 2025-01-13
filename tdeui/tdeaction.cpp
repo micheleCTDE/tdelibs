@@ -452,7 +452,7 @@ bool TDEAction::setShortcut( const TDEShortcut& cut )
 bool TDEAction::updateTDEAccelShortcut( TDEAccel* tdeaccel )
 {
   // Check if action is permitted
-  if (kapp && !kapp->authorizeTDEAction(name()))
+  if (tdeApp && !tdeApp->authorizeTDEAction(name()))
     return false;
 
   bool b = true;
@@ -644,7 +644,7 @@ int TDEAction::plug( TQWidget *w, int index )
 #endif
 
   // Check if action is permitted
-  if (kapp && !kapp->authorizeTDEAction(name()))
+  if (tdeApp && !tdeApp->authorizeTDEAction(name()))
     return -1;
 
   plugShortcut();

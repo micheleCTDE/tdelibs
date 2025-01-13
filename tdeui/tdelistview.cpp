@@ -470,10 +470,10 @@ TDEListView::TDEListView( TQWidget *parent, const char *name )
                    this, TQ_SLOT(cleanItemHighlighter()));
 
   slotSettingsChanged(TDEApplication::SETTINGS_MOUSE);
-  if (kapp)
+  if (tdeApp)
   {
-    connect( kapp, TQ_SIGNAL( settingsChanged(int) ), TQ_SLOT( slotSettingsChanged(int) ) );
-    kapp->addKipcEventMask( KIPC::SettingsChanged );
+    connect( tdeApp, TQ_SIGNAL( settingsChanged(int) ), TQ_SLOT( slotSettingsChanged(int) ) );
+    tdeApp->addKipcEventMask( KIPC::SettingsChanged );
   }
 
   connect(&d->autoSelect, TQ_SIGNAL( timeout() ),

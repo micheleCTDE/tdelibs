@@ -465,11 +465,11 @@ TQScrollView *KSSLInfoDlg::buildCertInfo(const TQString &certName) {
 }
 
 void KSSLInfoDlg::urlClicked(const TQString &url) {
-    kapp->invokeBrowser(url);
+    tdeApp->invokeBrowser(url);
 }
 
 void KSSLInfoDlg::mailClicked(const TQString &url) {
-    kapp->invokeMailer(url, TQString::null);
+    tdeApp->invokeMailer(url, TQString::null);
 }
 
 #include "ksslinfodlg.moc"

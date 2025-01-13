@@ -133,7 +133,7 @@ KShred::fillrandom()
     // assumes that 4096 is a multipe of sizeof(long int)
     int limit = (n + sizeof(long int) - 1) / sizeof(long int);
     for (int i = 0; i < limit; i++)
-      buff[i] = kapp->random();
+      buff[i] = tdeApp->random();
 
     if (!writeData((unsigned char *) buff, n))
       return false;

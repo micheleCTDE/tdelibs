@@ -218,7 +218,7 @@ void KPrinter::saveSettings()
 
 bool KPrinter::setup(TQWidget *parent, const TQString& caption, bool forceExpand)
 {
-	if (!kapp->authorize("print/dialog"))
+	if (!tdeApp->authorize("print/dialog"))
 	{
 		autoConfigure(TQString::null, parent);
 		return true; // Just print it
@@ -409,7 +409,7 @@ bool KPrinter::printFiles(const TQStringList& l, bool flag, bool startviewer)
 					args << "-d";
 					args << printerName();
 					args << "--noshow";
-					kapp->tdeinitExec("kjobviewer", args);
+					tdeApp->tdeinitExec("kjobviewer", args);
 				}
 			}
 		}

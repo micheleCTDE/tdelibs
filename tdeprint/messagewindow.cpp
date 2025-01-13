@@ -65,7 +65,7 @@ void MessageWindow::slotTimer()
 	if ( !isVisible() )
 	{
 		show();
-		kapp->processEvents();
+		tdeApp->processEvents();
 	}
 }
 

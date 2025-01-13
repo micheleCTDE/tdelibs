@@ -974,7 +974,7 @@ void KSpellConfig::activateHelp( void )
 
 void KSpellConfig::sHelp( void )
 {
-  kapp->invokeHelp("configuration", "tdespell");
+  tdeApp->invokeHelp("configuration", "tdespell");
 }
 
 /*

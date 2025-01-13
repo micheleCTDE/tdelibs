@@ -86,7 +86,7 @@ DomainBrowser::DomainBrowser(TQObject *parent) : TQObject(parent)
 		d->m_domains+="local.";
 		d->m_browseLAN=true;
 	}
- 	connect(TDEApplication::kApplication(),TQ_SIGNAL(kipcMessage(int,int)),this,
+ 	connect(tdeApp,TQ_SIGNAL(kipcMessage(int,int)),this,
  	        TQ_SLOT(domainListChanged(int,int)));
 }
 

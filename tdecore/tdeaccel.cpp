@@ -110,8 +110,8 @@ TDEAccelEventHandler::TDEAccelEventHandler()
     : TQWidget( 0, "TDEAccelEventHandler" )
 {
 #	ifdef TQ_WS_X11
-	if ( kapp )
-		kapp->installX11EventFilter( this );
+	if ( tdeApp )
+		tdeApp->installX11EventFilter( this );
 #	endif
 }
 
@@ -120,10 +120,10 @@ bool	tqt_try_modal( TQWidget *, XEvent * );
 
 bool TDEAccelEventHandler::x11Event( XEvent* pEvent )
 {
-	if( TQWidget::keyboardGrabber() || !kapp->focusWidget() )
+	if( TQWidget::keyboardGrabber() || !tdeApp->focusWidget() )
 		return false;
 
-	if ( !tqt_try_modal(kapp->focusWidget(), pEvent) )
+	if ( !tqt_try_modal(tdeApp->focusWidget(), pEvent) )
 	        return false;
 
 	if( pEvent->type == XKeyPress ) {
@@ -144,7 +144,7 @@ bool TDEAccelEventHandler::x11Event( XEvent* pEvent )
 		ke.ignore();
 
 		g_bAccelActivated = false;
-		kapp->sendEvent( kapp->focusWidget(), &ke );
+		tdeApp->sendEvent( tdeApp->focusWidget(), &ke );
 
 		// If the Override event was accepted from a non-TDEAccel widget,
 		//  then kill the next AccelOverride in TDEApplication::notify.

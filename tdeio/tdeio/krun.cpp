@@ -143,7 +143,7 @@ pid_t KRun::runURL( const KURL& u, const TQString& _mimetype, TQWidget* window, 
   {
     if ( u.isLocalFile() && runExecutables)
     {
-      if (kapp->authorize("shell_access"))
+      if (tdeApp->authorize("shell_access"))
       {
         TQString path = u.path();
         shellQuote( path );
@@ -165,7 +165,7 @@ pid_t KRun::runURL( const KURL& u, const TQString& _mimetype, TQWidget* window, 
     if (!runExecutables)
       noRun = true;
 
-    if (!kapp->authorize("shell_access"))
+    if (!tdeApp->authorize("shell_access"))
       noAuth = true;
   }
 
@@ -213,7 +213,7 @@ bool KRun::displayOpenWithDialog( const KURL::List& lst, bool tempFiles )
 
 bool KRun::displayOpenWithDialog( const KURL::List& lst, bool tempFiles, const TQString& suggestedFileName )
 {
-    if (kapp && !kapp->authorizeTDEAction("openwith"))
+    if (tdeApp && !tdeApp->authorizeTDEAction("openwith"))
     {
        // TODO: Better message, i18n freeze :-(
        KMessageBox::sorry(0L, i18n("You are not authorized to open this file."));
@@ -922,7 +922,7 @@ void KRun::init ( const KURL& url, TQWidget* window, const TQCString& asn, mode_
   m_timer.start( 0, true );
   kdDebug(7010) << " new KRun " << this << " " << url.prettyURL() << " timer=" << &m_timer << endl;
 
-  kapp->ref();
+  tdeApp->ref();
 }
 
 void KRun::init()
@@ -989,7 +989,7 @@ void KRun::init()
     m_timer.start( 0, true );
     return;
   }
-  if ( !kapp->authorizeURLAction( "open", KURL(), m_strURL))
+  if ( !tdeApp->authorizeURLAction( "open", KURL(), m_strURL))
   {
     TQString msg = TDEIO::buildErrorString(TDEIO::ERR_ACCESS_DENIED, m_strURL.prettyURL());
     d->m_showingError = true;
@@ -1120,7 +1120,7 @@ KRun::~KRun()
   kdDebug(7010) << "KRun::~KRun() " << this << endl;
   m_timer.stop();
   killJob();
-  kapp->deref();
+  tdeApp->deref();
   kdDebug(7010) << "KRun::~KRun() done " << this << endl;
   delete d;
 }
@@ -1540,9 +1540,9 @@ TDEProcessRunner::slotProcessExited(TDEProcess * p)
     // relatively to current directory,  and then in the PATH.
     if ( !TQFile( binName ).exists() && TDEStandardDirs::findExe( binName ).isEmpty() )
     {
-      kapp->ref();
+      tdeApp->ref();
       KMessageBox::sorry( 0L, i18n("Could not find the program '%1'").arg( binName ) );
-      kapp->deref();
+      tdeApp->deref();
     }
   }
 #ifdef TQ_WS_X11

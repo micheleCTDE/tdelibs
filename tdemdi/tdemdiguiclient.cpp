@@ -166,13 +166,13 @@ KMDIGUIClient::KMDIGUIClient( KMdiMainFrm* mdiMainFrm, bool showMDIModeAction, c
 	m_gotoToolDockMenu->insert( new TDEAction( i18n( "Next Tool View" ), ALT + CTRL + Key_Right, m_mdiMainFrm, TQ_SLOT( nextToolViewInDock() ),
 	                            actionCollection(), "tdemdi_next_toolview" ) );
 
-	actionCollection() ->readShortcutSettings( "Shortcuts", kapp->config() );
+	actionCollection() ->readShortcutSettings( "Shortcuts", tdeApp->config() );
 }
 
 KMDIGUIClient::~KMDIGUIClient()
 {
 
-	//     actionCollection()->writeShortcutSettings( "KMDI Shortcuts", kapp->config() );
+	//     actionCollection()->writeShortcutSettings( "KMDI Shortcuts", tdeApp->config() );
 	for ( uint i = 0;i < m_toolViewActions.count();i++ )
 		disconnect( m_toolViewActions.at( i ), 0, this, 0 );
 
@@ -251,7 +251,7 @@ void KMDIGUIClient::addToolView( KMdiToolViewAccessor* mtva )
 
 	// try to read the action shortcut
 	TDEShortcut sc;
-	TDEConfig *cfg = kapp->config();
+	TDEConfig *cfg = tdeApp->config();
 	TQString _grp = cfg->group();
 	cfg->setGroup( "Shortcuts" );
 	// 	if ( cfg->hasKey( aname ) )

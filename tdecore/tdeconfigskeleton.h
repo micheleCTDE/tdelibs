@@ -791,7 +791,7 @@ public:
    * Constructor.
    * 
    * @param configname name of config file. If no name is given, the default
-   * config file as returned by kapp()->config() is used.
+   * config file as returned by tdeApp()->config() is used.
    */
   TDEConfigSkeleton(const TQString & configname = TQString::null);
 

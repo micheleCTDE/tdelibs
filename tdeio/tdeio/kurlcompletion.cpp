@@ -113,7 +113,7 @@ protected:
 	void done()
 	{
 		if ( !m_terminationRequested )
-			kapp->postEvent( m_receiver, new CompletionMatchEvent( this ) );
+			tdeApp->postEvent( m_receiver, new CompletionMatchEvent( this ) );
 		else
 			delete this;
 	}
@@ -1162,7 +1162,7 @@ TQString KURLCompletion::listDirectories(
 		{
 			KURL url;
 			url.setPath(*it);
-			if ( kapp->authorizeURLAction( "list", KURL(), url ) )
+			if ( tdeApp->authorizeURLAction( "list", KURL(), url ) )
 				dirs.append( *it );
 		}
 

@@ -298,7 +298,7 @@ void KNotify::loadConfig() {
 
 void KNotify::reconfigure()
 {
-	kapp->config()->reparseConfiguration();
+	tdeApp->config()->reparseConfiguration();
 	loadConfig();
 	
 	// clear loaded config files
@@ -756,12 +756,12 @@ void KNotify::soundFinished( int eventId, PlayingFinishedStatus reason )
 WId KNotify::checkWinId( const TQString &appName, WId senderWinId )
 {
 	if ( senderWinId == 0 ) {
-		TQCString senderId = kapp->dcopClient()->senderId();
+		TQCString senderId = tdeApp->dcopClient()->senderId();
 		TQCString compare = (appName + "-mainwindow").latin1();
 		int len = compare.length();
 		// kdDebug() << "notifyByPassivePopup: appName=" << appName << " sender=" << senderId << endl;
 		
-		QCStringList objs = kapp->dcopClient()->remoteObjects( senderId );
+		QCStringList objs = tdeApp->dcopClient()->remoteObjects( senderId );
 		for (QCStringList::ConstIterator it = objs.begin(); it != objs.end(); ++it ) {
 			TQCString obj( *it );
 			if ( obj.left(len) == compare) {
@@ -769,7 +769,7 @@ WId KNotify::checkWinId( const TQString &appName, WId senderWinId )
 				TQCString replyType;
 				TQByteArray data, replyData;
 			
-				if ( kapp->dcopClient()->call(senderId, obj, "getWinID()", data, replyType, replyData) ) {
+				if ( tdeApp->dcopClient()->call(senderId, obj, "getWinID()", data, replyType, replyData) ) {
 					TQDataStream answer(replyData, IO_ReadOnly);
 					if (replyType == "int") {
 						answer >> senderWinId;

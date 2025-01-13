@@ -724,8 +724,8 @@ void TDEGlobalSettings::initPaths()
     }
 
     // Make sure this app gets the notifications about those paths
-    if (kapp)
-        kapp->addKipcEventMask(KIPC::SettingsChanged);
+    if (tdeApp)
+        tdeApp->addKipcEventMask(KIPC::SettingsChanged);
 }
 
 void TDEGlobalSettings::initColors()
@@ -803,7 +803,7 @@ TDEGlobalSettings::KMouseSettings & TDEGlobalSettings::mouseSettings()
             // Keep in sync !
             s.handed = KMouseSettings::RightHanded;
             unsigned char map[20];
-            int num_buttons = XGetPointerMapping(kapp->getDisplay(), map, 20);
+            int num_buttons = XGetPointerMapping(tdeApp->getDisplay(), map, 20);
             if( num_buttons == 2 )
             {
                 if ( (int)map[0] == 1 && (int)map[1] == 2 )

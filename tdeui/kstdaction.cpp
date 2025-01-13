@@ -60,7 +60,7 @@ TDEAction* create( StdAction id, const char *name, const TQObject *recvr, const 
 
 		 case Home: sLabel = i18n("beginning (of line)", "&Home"); break;
 		 case Help: sLabel = i18n("show help", "&Help"); break;
-		 case AboutApp: iconName = kapp->miniIconName();
+		 case AboutApp: iconName = tdeApp->miniIconName();
 		 case Preferences:
 		 case HelpContents:
 			{

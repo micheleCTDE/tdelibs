@@ -89,7 +89,7 @@ KCookieWin::KCookieWin( TQWidget *parent, KHttpCookieList cookieList,
     {
         // No window associated... make sure the user notices our dialog.
         KWin::setState( winId(), NET::KeepAbove );
-        kapp->updateUserTimestamp();
+        tdeApp->updateUserTimestamp();
     }
 # endif
 #endif

@@ -77,13 +77,13 @@ protected:
     {
         if (e->ascii() == 'q')
         {
-            kapp->quit();
+            tdeApp->quit();
         }
     }
 
     virtual void closeEvent( TQCloseEvent * )
     {
-        kapp->quit();
+        tdeApp->quit();
     }
 };
 

@@ -125,7 +125,7 @@ TDEPopupMenu* KHelpMenu::menu()
     connect( mMenu, TQ_SIGNAL(destroyed()), this, TQ_SLOT(menuDestroyed()));
 
     bool need_separator = false;
-    if (kapp->authorizeTDEAction("help_contents"))
+    if (tdeApp->authorizeTDEAction("help_contents"))
     {
       mMenu->insertItem( BarIcon( "contents", TDEIcon::SizeSmall),
                      TQString(i18n( "%1 &Handbook" ).arg( appName)) ,menuHelpContents );
@@ -134,7 +134,7 @@ TDEPopupMenu* KHelpMenu::menu()
       need_separator = true;
     }
 
-    if( mShowWhatsThis && kapp->authorizeTDEAction("help_whats_this") )
+    if( mShowWhatsThis && tdeApp->authorizeTDEAction("help_whats_this") )
     {
       TQToolButton* wtb = TQWhatsThis::whatsThisButton(0);
       mMenu->insertItem( wtb->iconSet(),i18n( "What's &This" ), menuWhatsThis);
@@ -144,7 +144,7 @@ TDEPopupMenu* KHelpMenu::menu()
       need_separator = true;
     }
 
-    if (kapp->authorizeTDEAction("help_report_bug") && aboutData && !aboutData->bugAddress().isEmpty() )
+    if (tdeApp->authorizeTDEAction("help_report_bug") && aboutData && !aboutData->bugAddress().isEmpty() )
     {
       if (need_separator)
         mMenu->insertSeparator();
@@ -153,7 +153,7 @@ TDEPopupMenu* KHelpMenu::menu()
       need_separator = true;
     }
 
-    if (kapp->authorizeTDEAction("switch_application_language"))
+    if (tdeApp->authorizeTDEAction("switch_application_language"))
     {
       if (need_separator)
         mMenu->insertSeparator();
@@ -165,14 +165,14 @@ TDEPopupMenu* KHelpMenu::menu()
     if (need_separator)
       mMenu->insertSeparator();
 
-    if (kapp->authorizeTDEAction("help_about_app"))
+    if (tdeApp->authorizeTDEAction("help_about_app"))
     {
-      mMenu->insertItem( kapp->miniIcon(),
+      mMenu->insertItem( tdeApp->miniIcon(),
         TQString(i18n( "&About %1" ).arg(appName)), menuAboutApp );
       mMenu->connectItem( menuAboutApp, this, TQ_SLOT( aboutApplication() ) );
     }
     
-    if (kapp->authorizeTDEAction("help_about_kde"))
+    if (tdeApp->authorizeTDEAction("help_about_kde"))
     {
       mMenu->insertItem( SmallIcon("about_kde"), i18n( "About &TDE" ), menuAboutKDE );
       mMenu->connectItem( menuAboutKDE, this, TQ_SLOT( aboutKDE() ) );
@@ -186,7 +186,7 @@ TDEPopupMenu* KHelpMenu::menu()
 
 void KHelpMenu::appHelpActivated()
 {
-  kapp->invokeHelp();
+  tdeApp->invokeHelp();
 }
 
 
@@ -221,11 +221,11 @@ void KHelpMenu::aboutApplication()
       hbox->setMargin(KDialog::marginHint()*1);
 
       TQLabel *label1 = new TQLabel(hbox);
-      label1->setPixmap( kapp->icon() );
+      label1->setPixmap( tdeApp->icon() );
       TQLabel *label2 = new TQLabel(hbox);
       label2->setText( mAboutAppText );
 
-      mAboutApp->setPlainCaption( i18n("About %1").arg(kapp->caption()) );
+      mAboutApp->setPlainCaption( i18n("About %1").arg(tdeApp->caption()) );
       mAboutApp->disableResize();
     }
 

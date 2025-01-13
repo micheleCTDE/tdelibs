@@ -246,8 +246,8 @@ void TDELauncher::close()
 void
 TDELauncher::destruct(int exit_code)
 {
-   if (kapp) ((TDELauncher*)kapp)->close();
-   // We don't delete kapp here, that's intentional.
+   if (tdeApp) ((TDELauncher*)tdeApp)->close();
+   // We don't delete tdeApp here, that's intentional.
    ::exit(exit_code);
 }
 

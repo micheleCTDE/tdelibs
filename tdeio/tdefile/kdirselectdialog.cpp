@@ -73,10 +73,10 @@ static KURL rootUrl(const KURL &url)
     KURL root = url;
     root.setPath( "/" );
 
-    if (!kapp->authorizeURLAction("list", KURL(), root))
+    if (!tdeApp->authorizeURLAction("list", KURL(), root))
     {
         root = KURL::fromPathOrURL( TQDir::homeDirPath() );
-        if (!kapp->authorizeURLAction("list", KURL(), root))
+        if (!tdeApp->authorizeURLAction("list", KURL(), root))
         {
             root = url;
         }

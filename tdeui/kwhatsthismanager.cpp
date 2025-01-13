@@ -84,7 +84,7 @@ bool KWhatsThisUndefined::clicked (const TQString& href)
         body . append ("\nPlease type in your what's this help between these lines: "
                 "\n--%-----------------------------------------------------------------------\n"
                 "\n--%-----------------------------------------------------------------------");
-        kapp -> invokeMailer ("quality-whatsthis@kde.org", "", "", subj, body);
+        tdeApp -> invokeMailer ("quality-whatsthis@kde.org", "", "", subj, body);
     }
     return TRUE;
 }

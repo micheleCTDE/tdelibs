@@ -599,7 +599,7 @@ void KMdiDockContainer::load( TQDomElement& dockEl )
 	for ( ;it1.current() != 0;++it1 )
 		m_tb->setTab( it1.current() ->id(), false );
 
-	kapp->syncX();
+	tdeApp->syncX();
 	m_delayedRaise = -1;
 
 	for ( TQMap<KDockWidget*, KDockButton_Private*>::iterator it = m_overlapButtons.begin();
@@ -723,7 +723,7 @@ void KMdiDockContainer::load( TDEConfig* cfg, const TQString& group_or_prefix )
 	{
 		m_tb->setTab( it1.current() ->id(), false );
 	}
-	kapp->syncX();
+	tdeApp->syncX();
 	m_delayedRaise = -1;
 
 	for ( TQMap<KDockWidget*, KDockButton_Private*>::iterator it = m_overlapButtons.begin();
@@ -740,8 +740,8 @@ void KMdiDockContainer::load( TDEConfig* cfg, const TQString& group_or_prefix )
 				        m_tb->setTab(it.data(),true);
 				        tabClicked(it.data());
 				        m_ws->raiseWidget(it.key());
-				        kapp->sendPostedEvents();
-				        kapp->syncX();*/
+				        tdeApp->sendPostedEvents();
+				        tdeApp->syncX();*/
 
 				m_delayedRaise = it.data();
 				TQTimer::singleShot( 0, this, TQ_SLOT( delayedRaise() ) );

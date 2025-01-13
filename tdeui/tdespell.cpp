@@ -381,7 +381,7 @@ KSpell::setUpDialog( bool reallyuseprogressbar )
 	   ksdlg, TQ_SLOT(slotProgress(unsigned int)) );
 
 #ifdef TQ_WS_X11 // FIXME(E): Implement for Qt/Embedded
-  KWin::setIcons( ksdlg->winId(), kapp->icon(), kapp->miniIcon() );
+  KWin::setIcons( ksdlg->winId(), tdeApp->icon(), tdeApp->miniIcon() );
 #endif
   if ( modaldlg )
     ksdlg->setFocus();
@@ -1403,7 +1403,7 @@ KSpell::modalCheck( TQString& text, KSpellConfig* _kcs )
                               0, _kcs, true, true );
 
   while (spell->status()!=Finished)
-    kapp->processEvents();
+    tdeApp->processEvents();
 
   text = modaltext;
 

@@ -50,7 +50,7 @@ TQString ShellScript::script() const
 void ShellScript::setScript( const TQString &scriptFile  )
 {
 	m_scriptName = scriptFile;
-	*m_script << "sh" << m_scriptName << kapp->dcopClient()->appId();
+	*m_script << "sh" << m_scriptName << tdeApp->dcopClient()->appId();
 }
 
 void ShellScript::setScript( const TQString &, const TQString & )

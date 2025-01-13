@@ -35,10 +35,10 @@ TDEListBox::TDEListBox( TQWidget *parent, const char *name, WFlags f )
     connect( this, TQ_SIGNAL( onItem( TQListBoxItem * ) ),
 	     this, TQ_SLOT( slotOnItem( TQListBoxItem * ) ) );
     slotSettingsChanged(TDEApplication::SETTINGS_MOUSE);
-    if (kapp)
+    if (tdeApp)
     {
-        connect( kapp, TQ_SIGNAL( settingsChanged(int) ), TQ_SLOT( slotSettingsChanged(int) ) );
-        kapp->addKipcEventMask( KIPC::SettingsChanged );
+        connect( tdeApp, TQ_SIGNAL( settingsChanged(int) ), TQ_SLOT( slotSettingsChanged(int) ) );
+        tdeApp->addKipcEventMask( KIPC::SettingsChanged );
     }
 
     m_pCurrentItem = 0L;

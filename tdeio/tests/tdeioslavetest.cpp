@@ -184,7 +184,7 @@ void KioslaveTest::slotQuit(){
   }
   if (slave)
     TDEIO::Scheduler::disconnectSlave(slave);
-  kapp->quit();
+  tdeApp->quit();
 }
 
 

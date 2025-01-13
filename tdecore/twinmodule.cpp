@@ -71,8 +71,8 @@ public:
           strutSignalConnected( false ),
           what( _what )
     {
-	kapp->installX11EventFilter( this );
-	(void ) kapp->desktop(); //trigger desktop widget creation to select root window events
+	tdeApp->installX11EventFilter( this );
+	(void ) tdeApp->desktop(); //trigger desktop widget creation to select root window events
         activate();
 	updateStackingOrder();
     }
@@ -468,13 +468,13 @@ void KWinModule::setDesktopName( int desktop, const TQString& name )
 
 void KWinModule::doNotManage( const TQString& title )
 {
-    if ( !kapp->dcopClient()->isAttached() )
-	kapp->dcopClient()->attach();
+    if ( !tdeApp->dcopClient()->isAttached() )
+	tdeApp->dcopClient()->attach();
     TQByteArray data, replyData;
     TQCString replyType;
     TQDataStream arg(data, IO_WriteOnly);
     arg << title;
-    kapp->dcopClient()->call("twin", "", "doNotManage(TQString)",
+    tdeApp->dcopClient()->call("twin", "", "doNotManage(TQString)",
 			     data, replyType, replyData);
 }
 

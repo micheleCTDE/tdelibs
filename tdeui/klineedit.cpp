@@ -161,7 +161,7 @@ void KLineEdit::setCompletionMode( TDEGlobalSettings::Completion mode )
     if ( echoMode() != TQLineEdit::Normal )
         mode = TDEGlobalSettings::CompletionNone; // Override the request.
 
-    if ( kapp && !kapp->authorize("lineedit_text_completion") )
+    if ( tdeApp && !tdeApp->authorize("lineedit_text_completion") )
         mode = TDEGlobalSettings::CompletionNone;
 
     if ( mode == TDEGlobalSettings::CompletionPopupAuto ||
@@ -876,7 +876,7 @@ TQPopupMenu *KLineEdit::createPopupMenu()
     // If a completion object is present and the input
     // widget is not read-only, show the Text Completion
     // menu item.
-    if ( compObj() && !isReadOnly() && kapp->authorize("lineedit_text_completion") )
+    if ( compObj() && !isReadOnly() && tdeApp->authorize("lineedit_text_completion") )
     {
         TQPopupMenu *subMenu = new TQPopupMenu( popup );
         connect( subMenu, TQ_SIGNAL( activated( int ) ),

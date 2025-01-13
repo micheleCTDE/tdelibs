@@ -54,7 +54,7 @@ void SpeedTest::entries(TDEIO::Job*, const UDSEntryList& list) {
 
 void SpeedTest::finished(Job*) {
     kdDebug() << "job finished" << endl;
-    kapp->quit();
+    tdeApp->quit();
 }
 
 static TDECmdLineOptions options[] =

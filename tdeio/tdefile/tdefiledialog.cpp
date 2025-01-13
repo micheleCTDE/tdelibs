@@ -529,7 +529,7 @@ void KFileDialog::slotOk()
             return;
     }
 
-    if (!kapp->authorizeURLAction("open", KURL(), d->url))
+    if (!tdeApp->authorizeURLAction("open", KURL(), d->url))
     {
         TQString msg = TDEIO::buildErrorString(TDEIO::ERR_ACCESS_DENIED, d->url.prettyURL());
         KMessageBox::error( d->mainWidget, msg);
@@ -547,7 +547,7 @@ void KFileDialog::slotOk()
         for ( KURL::List::ConstIterator it = list.begin();
               it != list.end(); ++it )
         {
-            if (!kapp->authorizeURLAction("open", KURL(), *it))
+            if (!tdeApp->authorizeURLAction("open", KURL(), *it))
             {
                 TQString msg = TDEIO::buildErrorString(TDEIO::ERR_ACCESS_DENIED, (*it).prettyURL());
                 KMessageBox::error( d->mainWidget, msg);

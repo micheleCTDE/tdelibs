@@ -365,7 +365,7 @@ KJS::Value OutputFunction::call(KJS::ExecState *exec, KJS::Object &thisObj, cons
 const char failureSnapshotPrefix[] = "testkateregressionrc-FS.";
 
 static TQString findMostRecentFailureSnapshot() {
-    TQDir dir(kapp->dirs()->saveLocation("config"),
+    TQDir dir(tdeApp->dirs()->saveLocation("config"),
              TQString(failureSnapshotPrefix)+"*",
              TQDir::Time, TQDir::Files);
     return dir[0].mid(sizeof failureSnapshotPrefix - 1);
@@ -906,7 +906,7 @@ static void pause(int msec)
     TQTime t;
     t.start();
     do {
-        kapp->processEvents();
+        tdeApp->processEvents();
     } while (t.elapsed() < msec);
 }
 
@@ -1068,7 +1068,7 @@ void RegressionTest::testStaticFile(const TQString & filename, const TQStringLis
 
     if (!script_error) goto bail_out;
 
-    if (m_showGui) kapp->processEvents();
+    if (m_showGui) tdeApp->processEvents();
 
     if ( m_genOutput ) {
         reportResult(checkOutput(filename+"-result"), "result");

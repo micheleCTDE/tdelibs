@@ -89,8 +89,8 @@ TDEGlobalAccelPrivate::TDEGlobalAccelPrivate()
             all_accels = new TQValueList< TDEGlobalAccelPrivate* >;
         all_accels->append( this );
 	m_sConfigGroup = "Global Shortcuts";
-	kapp->installX11EventFilter( this );
-	connect(kapp, TQ_SIGNAL(coreFakeKeyPress(unsigned int)), this, TQ_SLOT(fakeKeyPressed(unsigned int)));
+	tdeApp->installX11EventFilter( this );
+	connect(tdeApp, TQ_SIGNAL(coreFakeKeyPress(unsigned int)), this, TQ_SLOT(fakeKeyPressed(unsigned int)));
 }
 
 TDEGlobalAccelPrivate::~TDEGlobalAccelPrivate()

@@ -324,7 +324,7 @@ void KMJobViewer::initActions()
 	}
 	else
 	{// stand-alone application
-		KStdAction::quit(kapp,TQ_SLOT(quit()),actionCollection());
+		KStdAction::quit(tdeApp,TQ_SLOT(quit()),actionCollection());
 		KStdAction::close(this,TQ_SLOT(slotClose()),actionCollection());
 		KStdAction::preferences(this, TQ_SLOT(slotConfigure()), actionCollection());
 
@@ -674,7 +674,7 @@ void KMJobViewer::reload()
 
 void KMJobViewer::closeEvent(TQCloseEvent *e)
 {
-	if (m_standalone && !kapp->sessionSaving())
+	if (m_standalone && !tdeApp->sessionSaving())
 	{
 		hide();
 		e->ignore();

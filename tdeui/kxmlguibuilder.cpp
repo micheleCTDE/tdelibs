@@ -150,7 +150,7 @@ TQWidget *KXMLGUIBuilder::createContainer( TQWidget *parent, int index, const TQ
 
     TQCString name = element.attribute( d->attrName ).utf8();
 
-    if (!kapp->authorizeTDEAction(name))
+    if (!tdeApp->authorizeTDEAction(name))
        return 0;
 
     TDEPopupMenu *popup = new TDEPopupMenu( p, name);

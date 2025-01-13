@@ -215,9 +215,9 @@ TDECrash::defaultCrashHandler (int sig)
             }
           }
 
-          if ( kapp && !kapp->startupId().isNull()) {
+          if ( tdeApp && !tdeApp->startupId().isNull()) {
             argv[i++] = "--startupid";
-            argv[i++] = kapp->startupId().data();
+            argv[i++] = tdeApp->startupId().data();
           }
 
           if ( safer )

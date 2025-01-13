@@ -237,11 +237,11 @@ void TDEToolBar::init( bool readConfig, bool honorStyle )
     connect( &(d->repaintTimer), TQ_SIGNAL( timeout() ),
              this, TQ_SLOT( slotRepaint() ) );
 
-    if ( kapp ) { // may be null when started inside designer
-        connect(kapp, TQ_SIGNAL(toolbarAppearanceChanged(int)), this, TQ_SLOT(slotAppearanceChanged()));
+    if ( tdeApp ) { // may be null when started inside designer
+        connect(tdeApp, TQ_SIGNAL(toolbarAppearanceChanged(int)), this, TQ_SLOT(slotAppearanceChanged()));
         // request notification of changes in icon style
-        kapp->addKipcEventMask(KIPC::IconChanged);
-        connect(kapp, TQ_SIGNAL(iconChanged(int)), this, TQ_SLOT(slotIconChanged(int)));
+        tdeApp->addKipcEventMask(KIPC::IconChanged);
+        connect(tdeApp, TQ_SIGNAL(iconChanged(int)), this, TQ_SLOT(slotIconChanged(int)));
     }
 
     // finally, read in our configurable settings
@@ -1133,7 +1133,7 @@ void TDEToolBar::setXMLGUIClient( KXMLGUIClient *client )
 
 void TDEToolBar::setText( const TQString & txt )
 {
-    setLabel( txt + " (" + kapp->caption() + ") " );
+    setLabel( txt + " (" + tdeApp->caption() + ") " );
 }
 
 

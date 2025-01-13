@@ -61,7 +61,7 @@ void TDECModuleProxyIfaceImpl::defaults()
 
 TQString TDECModuleProxyIfaceImpl::applicationName()
 {
-	return kapp->caption();
+	return tdeApp->caption();
 }
 
 TQString TDECModuleProxyIfaceImpl::quickHelp()
@@ -106,10 +106,10 @@ TDECModuleProxyRootCommunicatorImpl::TDECModuleProxyRootCommunicatorImpl
 	 */
 
 	/* Note, we don't use TDECModuleProxy::d->dcopClient */
-	kapp->dcopClient()->connectDCOPSignal( 0, p->dcopName(), 
+	tdeApp->dcopClient()->connectDCOPSignal( 0, p->dcopName(), 
 			"changed(bool)", objId(), "changed(bool)", false );
 
-	kapp->dcopClient()->connectDCOPSignal( 0, p->dcopName(), 
+	tdeApp->dcopClient()->connectDCOPSignal( 0, p->dcopName(), 
 			"quickHelpChanged()", objId(), "quickHelpChanged()", false );
 }
 

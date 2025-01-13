@@ -290,7 +290,7 @@ void Engine::upload( Entry *entry )
 {
   if ( mUploadFile.isNull()) {
     mUploadFile = entry->fullName();
-    mUploadFile = locateLocal( "data", TQString(kapp->instanceName()) + "/upload/" + mUploadFile );
+    mUploadFile = locateLocal( "data", TQString(tdeApp->instanceName()) + "/upload/" + mUploadFile );
 
     if ( !d->mNewStuff->createUploadFile( mUploadFile ) ) {
       KMessageBox::error( mParentWidget, i18n("Unable to create file to upload.") );
@@ -329,7 +329,7 @@ void Engine::upload( Entry *entry )
                                                i18n("Upload Info"),
                                                KStdGuiItem::close() );
       if ( result == KMessageBox::Yes ) {
-        kapp->invokeBrowser( noUploadUrl.url() );
+        tdeApp->invokeBrowser( noUploadUrl.url() );
       }
     }
   } else {
@@ -364,7 +364,7 @@ bool Engine::createMetaFile( Entry *entry )
 
   if ( mUploadMetaFile.isNull() ) {
     mUploadMetaFile = entry->fullName() + ".meta";
-    mUploadMetaFile = locateLocal( "data", TQString(kapp->instanceName()) + "/upload/" + mUploadMetaFile );
+    mUploadMetaFile = locateLocal( "data", TQString(tdeApp->instanceName()) + "/upload/" + mUploadMetaFile );
   }
 
   TQFile f( mUploadMetaFile );

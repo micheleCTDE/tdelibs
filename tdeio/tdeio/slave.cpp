@@ -235,7 +235,7 @@ void Slave::hold(const KURL &url)
    deref();
    // Call TDELauncher::waitForSlave(pid);
    {
-      DCOPClient *client = kapp->dcopClient();
+      DCOPClient *client = tdeApp->dcopClient();
       if (!client->isAttached())
          client->attach();
 
@@ -359,7 +359,7 @@ Slave* Slave::createSlave( const TQString &protocol, const KURL& url, int& error
     if (protocol == "data")
         return new DataProtocol();
 
-    DCOPClient *client = kapp->dcopClient();
+    DCOPClient *client = tdeApp->dcopClient();
     if (!client->isAttached())
 	client->attach();
 
@@ -464,7 +464,7 @@ Slave* Slave::holdSlave( const TQString &protocol, const KURL& url )
     if (protocol == "data")
         return 0;
 
-    DCOPClient *client = kapp->dcopClient();
+    DCOPClient *client = tdeApp->dcopClient();
     if (!client->isAttached())
 	client->attach();
 

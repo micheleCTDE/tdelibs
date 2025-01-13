@@ -54,7 +54,7 @@ main(int argc, char *argv[])
    for(int i = 0; i < 20; i++)
       printf("%3ld ", seq.getLong(100));
 
-   seq.setSeed(kapp->random());
+   seq.setSeed(tdeApp->random());
 
    TQPtrList<TQString> list;
    list.append(new TQString("A"));

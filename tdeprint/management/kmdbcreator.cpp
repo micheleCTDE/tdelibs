@@ -51,7 +51,7 @@ KMDBCreator::~KMDBCreator()
 bool KMDBCreator::checkDriverDB(const TQString& dirname, const TQDateTime& d)
 {
 	// don't block GUI
-	kapp->processEvents();
+	tdeApp->processEvents();
 
 	// first check current directory
 	TQFileInfo	dfi(dirname);

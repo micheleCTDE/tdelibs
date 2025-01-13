@@ -2349,7 +2349,7 @@ bool DocumentImpl::isURLAllowed(const TQString& url) const
         return false;
 
     // do we allow this suburl ?
-    if ( !kapp || (newURL.protocol() != "javascript" && !kapp->authorizeURLAction("redirect", thisPart->url(), newURL)) )
+    if ( !tdeApp || (newURL.protocol() != "javascript" && !tdeApp->authorizeURLAction("redirect", thisPart->url(), newURL)) )
         return false;
 
     // We allow one level of self-reference because some sites depend on that.
@@ -2409,7 +2409,7 @@ void DocumentImpl::abort()
 {
     if (m_inSyncLoad) {
 	m_inSyncLoad = false;
-	kapp->exit_loop();
+	tdeApp->exit_loop();
     }
 
     if (m_loadingXMLDoc)
@@ -2421,7 +2421,7 @@ void DocumentImpl::load(const DOMString &uri)
 {
     if (m_inSyncLoad) {
 	m_inSyncLoad = false;
-	kapp->exit_loop();
+	tdeApp->exit_loop();
     }
 
     m_hadLoadError = false;
@@ -2447,7 +2447,7 @@ void DocumentImpl::load(const DOMString &uri)
 
     if (!m_async && m_docLoading) {
 	m_inSyncLoad = true;
-	kapp->enter_loop();
+	tdeApp->enter_loop();
     }
 }
 
@@ -2470,7 +2470,7 @@ void DocumentImpl::setStyleSheet(const DOM::DOMString &url, const DOM::DOMString
     m_docLoading = false;
     if (m_inSyncLoad) {
 	m_inSyncLoad = false;
-	kapp->exit_loop();
+	tdeApp->exit_loop();
     }
 
     assert(m_loadingXMLDoc != 0);
@@ -2483,7 +2483,7 @@ void DocumentImpl::error(int err, const TQString &text)
     m_docLoading = false;
     if (m_inSyncLoad) {
 	m_inSyncLoad = false;
-	kapp->exit_loop();
+	tdeApp->exit_loop();
     }
 
     m_hadLoadError = true;

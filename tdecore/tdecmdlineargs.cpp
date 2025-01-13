@@ -125,20 +125,20 @@ bool TDECmdLineArgs::ignoreUnknown = false;
 
 void
 TDECmdLineArgs::init(int _argc, char **_argv, const char *_appname, const char* programName,
-                   const char *_description, const char *_version, bool noKApp)
+                   const char *_description, const char *_version, bool noTDEApp)
 {
    init(_argc, _argv,
         new TDEAboutData(_appname, programName, _version, _description),
-        noKApp);
+        noTDEApp);
 }
 
 void
 TDECmdLineArgs::init(int _argc, char **_argv, const char *_appname,
-                   const char *_description, const char *_version, bool noKApp)
+                   const char *_description, const char *_version, bool noTDEApp)
 {
    init(_argc, _argv,
         new TDEAboutData(_appname, _appname, _version, _description),
-        noKApp);
+        noTDEApp);
 }
 
 void
@@ -159,7 +159,7 @@ TDECmdLineArgs::init(const TDEAboutData* ab)
 
 
 void
-TDECmdLineArgs::init(int _argc, char **_argv, const TDEAboutData *_about, bool noKApp)
+TDECmdLineArgs::init(int _argc, char **_argv, const TDEAboutData *_about, bool noTDEApp)
 {
    argc = _argc;
    argv = _argv;
@@ -187,7 +187,7 @@ TDECmdLineArgs::init(int _argc, char **_argv, const TDEAboutData *_about, bool n
 #ifdef TQ_WS_WIN
    win32_slashify(mCwd, PATH_MAX);
 #endif
-   if (!noKApp)
+   if (!noTDEApp)
       TDEApplication::addCmdLineOptions();
 }
 

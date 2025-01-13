@@ -104,7 +104,7 @@ void TestLDAPClient::testIntevation()
   connect( mClient, TQ_SIGNAL( error( const TQString& ) ),
            this, TQ_SLOT( slotLDAPError( const TQString& ) ) );
   mClient->startQuery( filter );
-  kapp->eventLoop()->enterLoop();
+  tdeApp->eventLoop()->enterLoop();
   delete mClient; mClient = 0;
 }
 
@@ -155,7 +155,7 @@ void TestLDAPClient::slotLDAPError( const TQString& err )
 void TestLDAPClient::slotLDAPDone()
 {
   kdDebug() << k_funcinfo << endl;
-  kapp->eventLoop()->exitLoop();
+  tdeApp->eventLoop()->exitLoop();
 }
 
 #include "testldapclient.moc"

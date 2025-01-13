@@ -125,7 +125,7 @@ TDEIO::Scheduler::ProtocolInfoDict::get(const TQString &protocol)
 
 Scheduler::Scheduler()
           : DCOPObject( "TDEIO::Scheduler" ),
-           TQObject(kapp, "scheduler"),
+           TQObject(tdeApp, "scheduler"),
            slaveTimer(0, "Scheduler::slaveTimer"),
            coSlaveTimer(0, "Scheduler::coSlaveTimer"),
            cleanupTimer(0, "Scheduler::cleanupTimer")
@@ -890,7 +890,7 @@ Scheduler::_registerWindow(TQWidget *wid)
       TQByteArray params;
       TQDataStream stream(params, IO_WriteOnly);
       stream << windowId;
-      if( !kapp->dcopClient()->send( "kded", "kded",
+      if( !tdeApp->dcopClient()->send( "kded", "kded",
                     "registerWindowId(long int)", params ) )
       kdDebug(7006) << "Could not register window with kded!" << endl;
    }
@@ -909,12 +909,12 @@ Scheduler::slotUnregisterWindow(TQObject *obj)
    disconnect( it.key(), TQ_SIGNAL(destroyed(TQObject *)),
               this, TQ_SLOT(slotUnregisterWindow(TQObject*)));
    m_windowList.remove( it );
-   if (kapp)
+   if (tdeApp)
    {
       TQByteArray params;
       TQDataStream stream(params, IO_WriteOnly);
       stream << windowId;
-      kapp->dcopClient()->send( "kded", "kded",
+      tdeApp->dcopClient()->send( "kded", "kded",
                     "unregisterWindowId(long int)", params );
    }
 }

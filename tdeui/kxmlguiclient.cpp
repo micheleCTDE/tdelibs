@@ -292,7 +292,7 @@ bool KXMLGUIClient::mergeXML( TQDomElement &base, const TQDomElement &additive, 
     {
       TQCString name =  e.attribute( attrName ).utf8(); // WABA
       if ( !actionCollection->action( name.data() ) ||
-           (kapp && !kapp->authorizeTDEAction(name)))
+           (tdeApp && !tdeApp->authorizeTDEAction(name)))
       {
         // remove this child as we aren't using it
         base.removeChild( e );

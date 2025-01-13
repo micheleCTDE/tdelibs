@@ -32,7 +32,7 @@ int main(int argc, char *argv[])
 
    TDEApplication k(argc, argv, "tdelaunchertest");
  
-   kapp->dcopClient()->registerAs( kapp->name()) ;
+   tdeApp->dcopClient()->registerAs( tdeApp->name()) ;
 
 #if 0
    TQString error;

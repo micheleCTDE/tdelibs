@@ -121,7 +121,7 @@ void KWindowListMenu::init()
 
     // Make sure the popup is not too wide, otherwise clicking in the middle of kdesktop
     // wouldn't leave any place for the popup, and release would activate some menu entry.    
-    int maxwidth = kapp->desktop()->screenGeometry( this ).width() / 2 - 100;
+    int maxwidth = tdeApp->desktop()->screenGeometry( this ).width() / 2 - 100;
 
     clear();
     map.clear();
@@ -242,12 +242,12 @@ void KWindowListMenu::selectActiveWindow()
 
 void KWindowListMenu::slotUnclutterWindows()
 {
-    kapp->dcopClient()->send(twinName(), "KWinInterface", "unclutterDesktop()", TQString(""));
+    tdeApp->dcopClient()->send(twinName(), "KWinInterface", "unclutterDesktop()", TQString(""));
 }
 
 void KWindowListMenu::slotCascadeWindows()
 {
-    kapp->dcopClient()->send(twinName(), "KWinInterface", "cascadeDesktop()", TQString(""));
+    tdeApp->dcopClient()->send(twinName(), "KWinInterface", "cascadeDesktop()", TQString(""));
 }
 
 void KWindowListMenu::virtual_hook( int id, void* data )

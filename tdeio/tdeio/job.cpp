@@ -149,19 +149,19 @@ Job::Job(bool showProgressInfo) : TQObject(__getJobRoot(), "job"), m_error(0), m
                  Observer::self(), TQ_SLOT( slotSpeed( TDEIO::Job*, unsigned long ) ) );
     }
     // Don't exit while this job is running
-    if (kapp)
-        kapp->ref();
-    if (kapp)
-        updateUserTimestamp( kapp->userTimestamp());
+    if (tdeApp)
+        tdeApp->ref();
+    if (tdeApp)
+        updateUserTimestamp( tdeApp->userTimestamp());
 }
 
 Job::~Job()
 {
     delete m_speedTimer;
     delete d;
-    if (kapp)
+    if (tdeApp)
     {
-      kapp->deref();
+      tdeApp->deref();
     }
 }
 
@@ -315,7 +315,7 @@ void Job::slotSpeedTimeout()
 void Job::showErrorDialog( TQWidget * parent )
 {
   //kdDebug(7007) << "Job::showErrorDialog parent=" << parent << endl;
-  kapp->enableStyles();
+  tdeApp->enableStyles();
   // Show a message box, except for "user canceled" or "no content"
   if ( (m_error != ERR_USER_CANCELED) && (m_error != ERR_NO_CONTENT) ) {
     //old plain error message
@@ -736,7 +736,7 @@ void MkdirJob::start(Slave *slave)
 void MkdirJob::slotRedirection( const KURL &url)
 {
      kdDebug(7007) << "MkdirJob::slotRedirection(" << url << ")" << endl;
-     if (!kapp->authorizeURLAction("redirect", m_url, url))
+     if (!tdeApp->authorizeURLAction("redirect", m_url, url))
      {
        kdWarning(7007) << "MkdirJob: Redirection from " << m_url << " to " << url << " REJECTED!" << endl;
        m_error = ERR_ACCESS_DENIED;
@@ -906,7 +906,7 @@ void StatJob::slotStatEntry( const TDEIO::UDSEntry & entry )
 void StatJob::slotRedirection( const KURL &url)
 {
      kdDebug(7007) << "StatJob::slotRedirection(" << url << ")" << endl;
-     if (!kapp->authorizeURLAction("redirect", m_url, url))
+     if (!tdeApp->authorizeURLAction("redirect", m_url, url))
      {
        kdWarning(7007) << "StatJob: Redirection from " << m_url << " to " << url << " REJECTED!" << endl;
        m_error = ERR_ACCESS_DENIED;
@@ -1001,7 +1001,7 @@ void TransferJob::slotData( const TQByteArray &_data)
 void TransferJob::slotRedirection( const KURL &url)
 {
      kdDebug(7007) << "TransferJob::slotRedirection(" << url << ")" << endl;
-     if (!kapp->authorizeURLAction("redirect", m_url, url))
+     if (!tdeApp->authorizeURLAction("redirect", m_url, url))
      {
        kdWarning(7007) << "TransferJob: Redirection from " << m_url << " to " << url << " REJECTED!" << endl;
        return;
@@ -1408,7 +1408,7 @@ TransferJob *TDEIO::http_post( const KURL& url, const TQByteArray &postData, boo
       _url.setPath("/");
     }
 
-    if (!_error && !kapp->authorizeURLAction("open", KURL(), _url))
+    if (!_error && !tdeApp->authorizeURLAction("open", KURL(), _url))
         _error = TDEIO::ERR_ACCESS_DENIED;
 
     // if request is not valid, return an invalid transfer job
@@ -2162,7 +2162,7 @@ void ListJob::slotResult( TDEIO::Job * job )
 
 void ListJob::slotRedirection( const KURL & url )
 {
-     if (!kapp->authorizeURLAction("redirect", m_url, url))
+     if (!tdeApp->authorizeURLAction("redirect", m_url, url))
      {
        kdWarning(7007) << "ListJob: Redirection from " << m_url << " to " << url << " REJECTED!" << endl;
        return;
@@ -2235,7 +2235,7 @@ void ListJob::setUnrestricted(bool unrestricted)
 
 void ListJob::start(Slave *slave)
 {
-    if (kapp && !kapp->authorizeURLAction("list", m_url, m_url) && !(extraFlags() & EF_ListJobUnrestricted))
+    if (tdeApp && !tdeApp->authorizeURLAction("list", m_url, m_url) && !(extraFlags() & EF_ListJobUnrestricted))
     {
         m_error = ERR_ACCESS_DENIED;
         m_errorText = m_url.url();
@@ -3431,7 +3431,7 @@ void CopyJob::copyNextFile()
                        TQDataStream streamout(param,IO_WriteOnly);
                        streamout<<(*it).uSource;
                        streamout<<(*it).uDest;
-                       if ( kapp && kapp->dcopClient()->call( "kded",
+                       if ( tdeApp && tdeApp->dcopClient()->call( "kded",
                             "mountwatcher", "createLink(KURL, KURL)", param,retType,data,false ) )
                        {
                           TQDataStream streamin(data,IO_ReadOnly);
@@ -4561,7 +4561,7 @@ bool MultiGetJob::findCurrentEntry()
 void MultiGetJob::slotRedirection( const KURL &url)
 {
   if (!findCurrentEntry()) return; // Error
-  if (kapp && !kapp->authorizeURLAction("redirect", m_url, url))
+  if (tdeApp && !tdeApp->authorizeURLAction("redirect", m_url, url))
   {
      kdWarning(7007) << "MultiGetJob: Redirection from " << m_currentEntry->url << " to " << url << " REJECTED!" << endl;
      return;

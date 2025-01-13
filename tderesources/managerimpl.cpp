@@ -48,9 +48,9 @@ ManagerImpl::ManagerImpl( ManagerNotifier *notifier, const TQString &family )
   mId = TDEApplication::randomString( 8 );
 
   // Register with DCOP
-  if ( !kapp->dcopClient()->isRegistered() ) {
-    kapp->dcopClient()->registerAs( "TDEResourcesManager" );
-    kapp->dcopClient()->setDefaultObject( objId() );
+  if ( !tdeApp->dcopClient()->isRegistered() ) {
+    tdeApp->dcopClient()->registerAs( "TDEResourcesManager" );
+    tdeApp->dcopClient()->setDefaultObject( objId() );
   }
 
   kdDebug(5650) << "Connecting DCOP signals..." << endl;
@@ -69,7 +69,7 @@ ManagerImpl::ManagerImpl( ManagerNotifier *notifier, const TQString &family )
                            "dcopKResourceDeleted( TQString, TQString )", false ) )
     kdWarning(5650) << "Could not connect ResourceDeleted signal!" << endl;
 
-  kapp->dcopClient()->setNotifications( true );
+  tdeApp->dcopClient()->setNotifications( true );
 }
 
 ManagerImpl::~ManagerImpl()

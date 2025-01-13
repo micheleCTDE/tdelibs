@@ -551,17 +551,17 @@ void KLibLoader::close_pending(KLibWrapPrivate *wrap)
          We need to make sure to clear the clipboard before unloading a DSO
          because the DSO could have defined an object derived from QMimeSource
          and placed that on the clipboard. */
-      /*kapp->clipboard()->clear();*/
+      /*tdeApp->clipboard()->clear();*/
 
       /* Well.. let's do something more subtle... convert the clipboard context
          to text. That should be safe as it only uses objects defined by Qt. */
-      if( kapp->clipboard()->ownsSelection()) {
-	kapp->clipboard()->setText(
-            kapp->clipboard()->text( TQClipboard::Selection ), TQClipboard::Selection );
+      if( tdeApp->clipboard()->ownsSelection()) {
+	tdeApp->clipboard()->setText(
+            tdeApp->clipboard()->text( TQClipboard::Selection ), TQClipboard::Selection );
       }
-      if( kapp->clipboard()->ownsClipboard()) {
-	kapp->clipboard()->setText(
-            kapp->clipboard()->text( TQClipboard::Clipboard ), TQClipboard::Clipboard );
+      if( tdeApp->clipboard()->ownsClipboard()) {
+	tdeApp->clipboard()->setText(
+            tdeApp->clipboard()->text( TQClipboard::Clipboard ), TQClipboard::Clipboard );
       }
     }
 

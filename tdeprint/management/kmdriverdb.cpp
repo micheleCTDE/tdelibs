@@ -177,7 +177,7 @@ void KMDriverDB::insertEntry(KMDBEntry *entry)
 	}
 
 	// don't block GUI
-	kapp->processEvents();
+	tdeApp->processEvents();
 }
 
 /*

@@ -289,7 +289,7 @@ static void kDebugBackend( unsigned short nLevel, unsigned int nArea, const char
 
   // If the application doesn't have a TQApplication object it can't use
   // a messagebox, as well as in case of GUI is disabled.
-  if ( nOutput == 1 && ( !kapp || !kapp->guiEnabled()) ) {
+  if ( nOutput == 1 && ( !tdeApp || !tdeApp->guiEnabled()) ) {
     nOutput = 2;
   } else if ( nOutput == 4 && nLevel != KDEBUG_FATAL ) {
       return;

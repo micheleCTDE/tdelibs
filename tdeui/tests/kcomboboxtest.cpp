@@ -212,7 +212,7 @@ void KComboBoxTest::slotReturnPressed(const TQString& item)
 
 void KComboBoxTest::quitApp()
 {
-  kapp->closeAllWindows();
+  tdeApp->closeAllWindows();
 }
 
 int main ( int argc, char **argv)

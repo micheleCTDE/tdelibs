@@ -712,7 +712,7 @@ static const char appVersion[] = "1.1";
 class WaitForSignal : public TQObject
 {
 public:
-   ~WaitForSignal() { kapp->eventLoop()->exitLoop(); }
+   ~WaitForSignal() { tdeApp->eventLoop()->exitLoop(); }
 };
 
 extern "C" TDE_EXPORT int kdemain(int argc, char **argv)
@@ -792,7 +792,7 @@ extern "C" TDE_EXPORT int kdemain(int argc, char **argv)
        WaitForSignal *obj = new WaitForSignal;
        obj->connect(dcopClient, TQ_SIGNAL(applicationRemoved(const TQCString &)),
                TQ_SLOT(deleteLater()));
-       kapp->eventLoop()->enterLoop();
+       tdeApp->eventLoop()->enterLoop();
      }
      dcopClient->setNotifications( false );
    }

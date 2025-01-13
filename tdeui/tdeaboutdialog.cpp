@@ -693,13 +693,13 @@ void TDEAboutContainerBase::setProduct( const TQString &appName,
     return;
   }
 
-  if ( kapp )
+  if ( tdeApp )
   {
-    mIconLabel->setPixmap( kapp->icon() );
-    kdDebug(291) << "setPixmap (iconName): " << kapp->iconName() << endl;
+    mIconLabel->setPixmap( tdeApp->icon() );
+    kdDebug(291) << "setPixmap (iconName): " << tdeApp->iconName() << endl;
   }
   else
-    kdDebug(291) << "no kapp" << endl;
+    kdDebug(291) << "no tdeApp" << endl;
 
   const TQString msg1 = i18n("%1 %2 (Using Trinity %3)").arg(appName).arg(version).
     arg(TQString::fromLatin1(TDE_VERSION_STRING));
@@ -1615,8 +1615,8 @@ void TDEAboutDialog::setVersion(const TQString &_name)
 
 void TDEAboutDialog::sendEmailSlot(const TQString& /*name*/, const TQString& email)
 {
-  if ( kapp )
-      kapp->invokeMailer( email, TQString::null );
+  if ( tdeApp )
+      tdeApp->invokeMailer( email, TQString::null );
   /*
   kdDebug() << "TDEAboutDialog::sendEmailSlot: request to send an email to "
 	<< name << ", " << email << endl;
@@ -1626,8 +1626,8 @@ void TDEAboutDialog::sendEmailSlot(const TQString& /*name*/, const TQString& ema
 
 void TDEAboutDialog::openURLSlot(const TQString& url)
 {
-  if ( kapp )
-      kapp->invokeBrowser( url );
+  if ( tdeApp )
+      tdeApp->invokeBrowser( url );
   //kdDebug() << "TDEAboutDialog::openURLSlot: request to open URL " << url << endl;
   //emit(openURL(url));
 }

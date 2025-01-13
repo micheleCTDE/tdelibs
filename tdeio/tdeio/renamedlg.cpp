@@ -557,7 +557,7 @@ RenameDlg_Result TDEIO::open_RenameDlg( const TQString & _caption,
                                       time_t mtimeSrc,
                                       time_t mtimeDest)
 {
-  Q_ASSERT(kapp);
+  Q_ASSERT(tdeApp);
 
   RenameDlg dlg( 0L, _caption, _src, _dest, _mode,
                  sizeSrc, sizeDest, ctimeSrc, ctimeDest, mtimeSrc, mtimeDest,

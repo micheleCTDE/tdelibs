@@ -187,7 +187,7 @@ KPasswdServer::checkAuthInfo(TDEIO::AuthInfo info, long windowId, unsigned long 
     kdDebug(130) << "KPasswdServer::checkAuthInfo: User= " << info.username
               << ", WindowId = " << windowId << endl;
     if( usertime != 0 )
-        kapp->updateUserTimestamp( usertime );
+        tdeApp->updateUserTimestamp( usertime );
 
     TQString key = createCacheKey(info);
 
@@ -256,7 +256,7 @@ KPasswdServer::queryAuthInfo(TDEIO::AuthInfo info, TQString errorMsg, long windo
     if ( !info.password.isEmpty() ) // should we really allow the caller to pre-fill the password?
         kdDebug(130) <<  "password was set by caller" << endl;
     if( usertime != 0 )
-        kapp->updateUserTimestamp( usertime );
+        tdeApp->updateUserTimestamp( usertime );
 
     TQString key = createCacheKey(info);
     Request *request = new Request;

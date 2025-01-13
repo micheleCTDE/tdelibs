@@ -178,7 +178,7 @@ bool KMWSocketUtil::scanNetwork(TQProgressBar *bar)
 		if (bar)
 		{
 			bar->setProgress(i);
-			kapp->flushX();
+			tdeApp->flushX();
 		}
 	}
 	return true;

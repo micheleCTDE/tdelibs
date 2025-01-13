@@ -197,7 +197,7 @@ int main(int argc,char **argv)
 
   LockWidget mainWidget( identifier );
 
-  kapp->setMainWidget( &mainWidget );
+  tdeApp->setMainWidget( &mainWidget );
   mainWidget.show();
 
   return app.exec();  

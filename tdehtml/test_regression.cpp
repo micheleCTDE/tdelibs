@@ -139,7 +139,7 @@ void PartMonitor::waitForCompletion()
 
 	sm_highestMonitor = this;
 
-        kapp->enter_loop();
+        tdeApp->enter_loop();
 
         //connect(m_timeout_timer, TQ_SIGNAL(timeout()), this, TQ_SLOT( timeout() ) );
         //m_timeout_timer->stop();
@@ -147,12 +147,12 @@ void PartMonitor::waitForCompletion()
     }
 
     TQTimer::singleShot( 0, this, TQ_SLOT( finishTimers() ) );
-    kapp->enter_loop();
+    tdeApp->enter_loop();
 }
 
 void PartMonitor::timeout()
 {
-    kapp->exit_loop();
+    tdeApp->exit_loop();
 }
 
 void PartMonitor::finishTimers()
@@ -164,7 +164,7 @@ void PartMonitor::finishTimers()
         TQTimer::singleShot( 10, this, TQ_SLOT(finishTimers() ) );
         return;
     }
-    kapp->exit_loop();
+    tdeApp->exit_loop();
 }
 
 void PartMonitor::partCompleted()
@@ -324,7 +324,7 @@ Value TDEHTMLPartFunction::call(ExecState *exec, Object &/*thisObj*/, const List
             PartMonitor pm(m_part);
             m_part->openURL(url);
             pm.waitForCompletion();
-	    kapp->processEvents(60000);
+	    tdeApp->processEvents(60000);
             break;
         }
 	case OpenPageAsUrl: {
@@ -361,7 +361,7 @@ Value TDEHTMLPartFunction::call(ExecState *exec, Object &/*thisObj*/, const List
 		m_part->end();
 		pm.waitForCompletion();
 	    }
-	    kapp->processEvents(60000);
+	    tdeApp->processEvents(60000);
 	    break;
 	}
 	case Begin: {
@@ -376,7 +376,7 @@ Value TDEHTMLPartFunction::call(ExecState *exec, Object &/*thisObj*/, const List
         }
         case End: {
             m_part->end();
-	    kapp->processEvents(60000);
+	    tdeApp->processEvents(60000);
             break;
         }
 	case ExecuteScript: {
@@ -386,11 +386,11 @@ Value TDEHTMLPartFunction::call(ExecState *exec, Object &/*thisObj*/, const List
 	    proxy->evaluate("",0,code,0,&comp);
 	    if (comp.complType() == Throw)
 		exec->setException(comp.value());
-	    kapp->processEvents(60000);
+	    tdeApp->processEvents(60000);
 	    break;
 	}
 	case ProcessEvents: {
-	    kapp->processEvents(60000);
+	    tdeApp->processEvents(60000);
 	    break;
 	}
     }

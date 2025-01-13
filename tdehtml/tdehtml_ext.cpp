@@ -657,7 +657,7 @@ void TDEHTMLPopupGUIClient::slotSendImage()
     TQStringList urls;
     urls.append( d->m_imageURL.url());
     TQString subject = d->m_imageURL.url();
-    kapp->invokeMailer(TQString::null, TQString::null, TQString::null, subject,
+    tdeApp->invokeMailer(TQString::null, TQString::null, TQString::null, subject,
                        TQString::null, //body
                        TQString::null,
                        urls); // attachments

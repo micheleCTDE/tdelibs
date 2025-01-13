@@ -61,7 +61,7 @@ GhnsWidget::GhnsWidget()
 
   TQPushButton *closeButton = new TQPushButton( "Close", this );
   buttonLayout->addWidget( closeButton );
-  connect( closeButton, TQ_SIGNAL( clicked() ), kapp, TQ_SLOT( quit() ) );
+  connect( closeButton, TQ_SIGNAL( clicked() ), tdeApp, TQ_SLOT( quit() ) );
 }
 
 GhnsWidget::~GhnsWidget()

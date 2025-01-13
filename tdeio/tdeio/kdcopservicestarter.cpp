@@ -68,7 +68,7 @@ int KDCOPServiceStarter::findServiceFor( const TQString& serviceType,
     KService::Ptr ptr = offers.first();
     TQCString dcopService = ptr->property("X-DCOP-ServiceName").toString().latin1();
 
-    if ( !kapp->dcopClient()->isApplicationRegistered( dcopService ) )
+    if ( !tdeApp->dcopClient()->isApplicationRegistered( dcopService ) )
     {
         TQString error;
         if ( startServiceFor( serviceType, constraint, preferences, &error, &dcopService, flags ) != 0 )
@@ -93,5 +93,5 @@ int KDCOPServiceStarter::startServiceFor( const TQString& serviceType,
         return -1;
     KService::Ptr ptr = offers.first();
     kdDebug() << "KDCOPServiceStarter: starting " << ptr->desktopEntryPath() << endl;
-    return kapp->startServiceByDesktopPath( ptr->desktopEntryPath(), TQStringList(), error, dcopService );
+    return tdeApp->startServiceByDesktopPath( ptr->desktopEntryPath(), TQStringList(), error, dcopService );
 }

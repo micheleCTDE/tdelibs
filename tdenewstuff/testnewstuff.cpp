@@ -82,7 +82,7 @@ MyWidget::MyWidget()
 
   TQPushButton *closeButton = new TQPushButton( "Close", this );
   topLayout->addWidget( closeButton );
-  connect( closeButton, TQ_SIGNAL( clicked() ), kapp, TQ_SLOT( quit() ) );
+  connect( closeButton, TQ_SIGNAL( clicked() ), tdeApp, TQ_SLOT( quit() ) );
 }
 
 MyWidget::~MyWidget()

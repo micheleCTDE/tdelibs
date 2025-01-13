@@ -56,7 +56,7 @@ class IndenterConfigPage : public TQWidget
 
   public slots:
     /**
-     * Apply the changes. Save options here, use @p kapp->config() and
+     * Apply the changes. Save options here, use @p tdeApp->config() and
      * group [Kate Indenter MyIndenter].
      */
     virtual void apply () = 0;

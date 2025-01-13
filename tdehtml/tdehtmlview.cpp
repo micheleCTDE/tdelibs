@@ -493,7 +493,7 @@ TDEHTMLView::TDEHTMLView( TDEHTMLPart *part, TQWidget *parent, const char *name)
     d = new TDEHTMLViewPrivate;
     TQScrollView::setVScrollBarMode(d->vmode);
     TQScrollView::setHScrollBarMode(d->hmode);
-    connect(kapp, TQ_SIGNAL(tdedisplayPaletteChanged()), this, TQ_SLOT(slotPaletteChanged()));
+    connect(tdeApp, TQ_SIGNAL(tdedisplayPaletteChanged()), this, TQ_SLOT(slotPaletteChanged()));
     connect(this, TQ_SIGNAL(contentsMoving(int, int)), this, TQ_SLOT(slotScrollBarMoved()));
 
     // initialize QScrollView
@@ -4574,12 +4574,12 @@ void TDEHTMLView::scrollTick() {
     d->dy -= ddy;
 
 //    TQScrollView::setContentsPos( contentsX() + ddx, contentsY() + ddy);
-    kapp->syncX();
+    tdeApp->syncX();
     TQScrollView::scrollBy(ddx, ddy);
 // Unaccelerated X can get seriously overloaded by scrolling and for some reason
 // will send KeyPress events only infrequently. This should help to reduce
 // the load.
-    kapp->syncX();
+    tdeApp->syncX();
 }
 
 void TDEHTMLView::startScrolling()

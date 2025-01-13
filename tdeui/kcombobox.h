@@ -599,7 +599,7 @@ public:
      * You won't have the benefit of weighted completion though, so normally
      * you should do something like
      * \code
-     * TDEConfig *config = kapp->config();
+     * TDEConfig *config = tdeApp->config();
      * TQStringList list;
      *
      * // load the history and completion list after creating the history combo

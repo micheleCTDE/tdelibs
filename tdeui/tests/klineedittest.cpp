@@ -65,7 +65,7 @@ KLineEditTest::~KLineEditTest()
 
 void KLineEditTest::quitApp()
 {
-    kapp->closeAllWindows();
+    tdeApp->closeAllWindows();
 }
 
 void KLineEditTest::show()

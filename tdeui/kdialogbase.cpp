@@ -1094,8 +1094,8 @@ void KDialogBase::setIconListAllVisible( bool state )
 void KDialogBase::slotHelp()
 {
   emit helpClicked();
-  if ( kapp ) // may be null when used inside designer
-      kapp->invokeHelp( mAnchor, mHelpApp );
+  if ( tdeApp ) // may be null when used inside designer
+      tdeApp->invokeHelp( mAnchor, mHelpApp );
 }
 
 

@@ -511,7 +511,7 @@ void SlaveInterface::messageBox( int type, const TQString &text, const TQString 
 
     TQString caption( _caption );
     if ( type == TDEIO::SlaveBase::SSLMessageBox )
-        caption = TQString::fromUtf8(kapp->dcopClient()->appId()); // hack, see observer.cpp
+        caption = TQString::fromUtf8(tdeApp->dcopClient()->appId()); // hack, see observer.cpp
 
     emit needProgressId();
     kdDebug(7007) << "SlaveInterface::messageBox m_progressId=" << m_progressId << endl;

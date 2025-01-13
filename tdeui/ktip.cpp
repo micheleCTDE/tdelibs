@@ -64,7 +64,7 @@ KTipDatabase::KTipDatabase(const TQString &_tipFile)
     loadTips(tipFile);
 
     if (!mTips.isEmpty())
-	mCurrent = kapp->random() % mTips.count();
+	mCurrent = tdeApp->random() % mTips.count();
 }
 
 
@@ -80,7 +80,7 @@ KTipDatabase::KTipDatabase( const TQStringList& tipsFiles )
            addTips( *it );
    }
     if (!mTips.isEmpty())
-	mCurrent = kapp->random() % mTips.count();
+	mCurrent = tdeApp->random() % mTips.count();
 
 }
 
@@ -301,7 +301,7 @@ KTipDialog::KTipDialog(KTipDatabase *db, TQWidget *parent, const char *name)
     ok->setDefault(true);
     hbox2->addWidget(ok);
 
-    TDEConfigGroup config(kapp->config(), "TipOfDay");
+    TDEConfigGroup config(tdeApp->config(), "TipOfDay");
     mTipOnStart->setChecked(config.readBoolEntry("RunOnStart", true));
 
     connect(next, TQ_SIGNAL(clicked()), this, TQ_SLOT(nextTip()));
@@ -322,7 +322,7 @@ KTipDialog::~KTipDialog()
 
 void KTipDialog::showTip(const TQString &tipFile, bool force)
 {
-    showTip(kapp->mainWidget(), tipFile, force);
+    showTip(tdeApp->mainWidget(), tipFile, force);
 }
 
 void KTipDialog::showTip(TQWidget *parent, const TQString &tipFile, bool force)
@@ -332,7 +332,7 @@ void KTipDialog::showTip(TQWidget *parent, const TQString &tipFile, bool force)
 
 void KTipDialog::showMultiTip(TQWidget *parent, const TQStringList &tipFiles, bool force)
 {
-    TDEConfigGroup configGroup(kapp->config(), "TipOfDay");
+    TDEConfigGroup configGroup(tdeApp->config(), "TipOfDay");
 
     const bool runOnStart = configGroup.readBoolEntry("RunOnStart", true);
 
@@ -347,11 +347,11 @@ void KTipDialog::showMultiTip(TQWidget *parent, const TQStringList &tipFiles, bo
            const int oneDay = 24*60*60;
            TQDateTime lastShown = configGroup.readDateTimeEntry("TipLastShown");
            // Show tip roughly once a week
-           if (lastShown.secsTo(TQDateTime::currentDateTime()) < (oneDay + (kapp->random() % (10*oneDay))))
+           if (lastShown.secsTo(TQDateTime::currentDateTime()) < (oneDay + (tdeApp->random() % (10*oneDay))))
                return;
         }
         configGroup.writeEntry("TipLastShown", TQDateTime::currentDateTime());
-        kapp->config()->sync();
+        tdeApp->config()->sync();
         if (!hasLastShown)
            return; // Don't show tip on first start
     }
@@ -418,7 +418,7 @@ static TQString fixTip(TQString tip)
 
   void KTipDialog::setShowOnStart(bool on)
   {
-      TDEConfigGroup config(kapp->config(), "TipOfDay");
+      TDEConfigGroup config(tdeApp->config(), "TipOfDay");
       config.writeEntry("RunOnStart", on);
       config.sync();
   }

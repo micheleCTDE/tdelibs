@@ -95,7 +95,7 @@ TQStringList TDECrashBookmarkImporterImpl::getCrashLogs()
 {
     TQMap<TQString, bool> activeLogs;
 
-    DCOPClient* dcop = kapp->dcopClient();
+    DCOPClient* dcop = tdeApp->dcopClient();
 
     QCStringList apps = dcop->registeredApplications();
     for ( QCStringList::Iterator it = apps.begin(); it != apps.end(); ++it ) 

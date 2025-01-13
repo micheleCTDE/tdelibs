@@ -104,11 +104,11 @@ void KPushButton::init( const KGuiItem &item )
 
     TQWhatsThis::add( this, item.whatsThis() );
 
-    if (kapp)
+    if (tdeApp)
     {
-       connect( kapp, TQ_SIGNAL( settingsChanged(int) ),
+       connect( tdeApp, TQ_SIGNAL( settingsChanged(int) ),
                TQ_SLOT( slotSettingsChanged(int) ) );
-       kapp->addKipcEventMask( KIPC::SettingsChanged );
+       tdeApp->addKipcEventMask( KIPC::SettingsChanged );
     }
 }
 

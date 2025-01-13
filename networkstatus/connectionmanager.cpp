@@ -44,7 +44,7 @@ ConnectionManager::ConnectionManager( TQObject * parent, const char * name ) : D
 {
 	d = new ConnectionManagerPrivate;
 	
-	d->m_stub = new ClientIface_stub( kapp->dcopClient(), "kded", "networkstatus" );
+	d->m_stub = new ClientIface_stub( tdeApp->dcopClient(), "kded", "networkstatus" );
 	
 	connectDCOPSignal( "kded", "networkstatus", "statusChange(TQString,int)", "slotStatusChanged(TQString,int)", false );
 	d->m_userInitiatedOnly = false;

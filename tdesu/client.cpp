@@ -447,7 +447,7 @@ int TDEsuClient::startServer()
     // connections.
     // We start it via tdeinit to make sure that it doesn't inherit
     // any fd's from the parent process.
-    int ret = kapp->tdeinitExecWait(d->daemon);
+    int ret = tdeApp->tdeinitExecWait(d->daemon);
     connect();
     return ret;
 }

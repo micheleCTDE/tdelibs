@@ -40,7 +40,7 @@ public:
 HistoryProvider * HistoryProvider::self()
 {
     if ( !s_self )
-	s_self = new HistoryProvider( kapp, "history provider" );
+	s_self = new HistoryProvider( tdeApp, "history provider" );
     return s_self;
 }
 

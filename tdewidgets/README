@@ -18,7 +18,7 @@ Don't expect it to work with any other versions of Qt.
 Known Bugs:
 ===========
 
-Designer crashes when using widgets that use the kapp pointer.
+Designer crashes when using widgets that use the tdeApp pointer.
 
 HOWTO Add Widgets:
 ==================

@@ -29,7 +29,7 @@ int main(int argc, char **argv)
         {
             dlg->slotProcessedFiles( 0L, ++files );
         }
-        kapp->processEvents();
+        tdeApp->processEvents();
     }
     dlg->slotInfoMessage( 0L, TQString::fromLatin1( "Done." ) );
 

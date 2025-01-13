@@ -36,7 +36,7 @@
 TDEAboutApplication::TDEAboutApplication( TQWidget *parent, const char *name,
               bool modal )
   :TDEAboutDialog( AbtTabbed|AbtProduct,
-                 kapp ? kapp->caption() : TQString::null,
+                 tdeApp ? tdeApp->caption() : TQString::null,
                  Close, Close,
      parent, name, modal )
 {
@@ -60,7 +60,7 @@ void TDEAboutApplication::buildDialog( const TDEAboutData *aboutData )
     //
 
     //i18n "??" is displayed as (pseudo-)version when no data is known about the application
-    setProduct( kapp ? kapp->caption() : TQString::null, i18n("??"), TQString::null, TQString::null );
+    setProduct( tdeApp ? tdeApp->caption() : TQString::null, i18n("??"), TQString::null, TQString::null );
     TDEAboutContainer *appPage = addContainerPage( i18n("&About"));
 
     TQString appPageText =

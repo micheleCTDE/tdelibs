@@ -113,7 +113,7 @@ RsyncConfigDialog::RsyncConfigDialog(TQWidget* parent, const char* name,
       mSyncAutoLogout(false)
 {
 #ifdef TQ_WS_X11
-    KWin::setIcons(winId(), kapp->icon(), kapp->miniIcon());
+    KWin::setIcons(winId(), tdeApp->icon(), tdeApp->miniIcon());
 #endif
     mShowTimer = new TQTimer(this);
 

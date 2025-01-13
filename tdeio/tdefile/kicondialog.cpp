@@ -135,7 +135,7 @@ void TDEIconCanvas::slotLoadFiles()
     TQStringList::ConstIterator end(mFiles.end());
     for (it=mFiles.begin(), i=0; it!=end; ++it, i++)
     {
-	// Calling kapp->processEvents() makes the iconview flicker like hell
+	// Calling tdeApp->processEvents() makes the iconview flicker like hell
 	// (it's being repainted once for every new item), so we don't do this.
 	// Instead, we directly repaint the progress bar without going through
 	// the event-loop. We do that just once for every 10th item so that
@@ -146,7 +146,7 @@ void TDEIconCanvas::slotLoadFiles()
         }
 
         emitProgress++;
-//	kapp->processEvents();
+//	tdeApp->processEvents();
         if ( !d->m_bLoading ) // user clicked on a button that will load another set of icons
             break;
 	TQImage img;

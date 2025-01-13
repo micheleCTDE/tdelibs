@@ -1037,7 +1037,7 @@ void UIServer::slotJobCanceled( ProgressItem *item ) {
 void UIServer::slotQuit()
 {
   m_shuttingDown = true;
-  kapp->quit();
+  tdeApp->quit();
 }
 
 void UIServer::slotUpdate() {
@@ -1360,7 +1360,7 @@ void UIServer::resizeEvent(TQResizeEvent* e)
 
 bool UIServer::queryClose()
 {
-  if (( !m_shuttingDown ) && !kapp->sessionSaving()) {
+  if (( !m_shuttingDown ) && !tdeApp->sessionSaving()) {
     hide();
     return false;
   }

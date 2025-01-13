@@ -1885,7 +1885,7 @@ public:
    * If an application computes a default value at runtime for
    * a certain entry, e.g. like:
    * \code
-   * TQColor computedDefault = kapp->palette().color(TQPalette::Active, TQColorGroup::Text)
+   * TQColor computedDefault = tdeApp->palette().color(TQPalette::Active, TQColorGroup::Text)
    * TQColor color = config->readEntry(key, computedDefault);
    * \encode
    *

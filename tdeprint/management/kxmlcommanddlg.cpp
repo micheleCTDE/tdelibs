@@ -403,7 +403,7 @@ void KXmlCommandAdvancedDlg::parseGroupItem(DrGroup *grp, TQListViewItem *parent
 		TQString	namestr = git.current()->name();
 		if (namestr.isEmpty())
 		{
-			namestr = "group_"+kapp->randomString(4);
+			namestr = "group_"+tdeApp->randomString(4);
 		}
 		git.current()->setName(namestr);
 		item = new TQListViewItem(parent, item, git.current()->get("text"), git.current()->name());
@@ -420,7 +420,7 @@ void KXmlCommandAdvancedDlg::parseGroupItem(DrGroup *grp, TQListViewItem *parent
 		TQString	namestr = oit.current()->name().mid(m_xmlcmd->name().length()+6);
 		if (namestr.isEmpty())
 		{
-			namestr = "option_"+kapp->randomString(4);
+			namestr = "option_"+tdeApp->randomString(4);
 		}
 		oit.current()->setName(namestr);
 		item = new TQListViewItem(parent, item, oit.current()->get("text"), namestr);

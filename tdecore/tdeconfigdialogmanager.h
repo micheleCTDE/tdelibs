@@ -63,7 +63,7 @@ class TQSqlPropertyMap;
  * To add KColorButton the following code would be inserted in the main.
  *
  * \code
- * kapp->installKDEPropertyMap();
+ * tdeApp->installKDEPropertyMap();
  * TQSqlPropertyMap *map = TQSqlPropertyMap::defaultMap();
  * map->insert("KColorButton", "color");
  * \endcode

@@ -467,7 +467,7 @@ void KSocksSocketDevice::initSocks()
   if (init)
     return;
 
-  if (kapp == 0L)
+  if (tdeApp == 0L)
     return;			// no TDEApplication, so don't initialise
                                 // this should, however, test for TDEInstance
 

@@ -79,7 +79,7 @@ static void listModules(const TQString &baseGroup)
      if (p->isType(KST_KService))
      {
         KService *s = static_cast<KService*>(p);
-        if (!kapp->authorizeControlModule(s->menuId()))
+        if (!tdeApp->authorizeControlModule(s->menuId()))
            continue;
         m_modules.append(s);
      }
@@ -128,7 +128,7 @@ bool KCMShell::isRunning()
 
     TQByteArray data;
     TQDataStream str( data, IO_WriteOnly );
-    str << kapp->startupId();
+    str << tdeApp->startupId();
     TQCString replyType;
     TQByteArray replyData;
     if (!dcopClient()->call(m_dcopName, "dialog", "activate(TQCString)", 
@@ -313,7 +313,7 @@ extern "C" TDE_EXPORT int kdemain(int _argc, char *_argv[])
     }
 
     KCMShellMultiDialog *dlg = new KCMShellMultiDialog( dtype, 
-            i18n("Configure - %1").arg(kapp->caption()), 0, "", true );
+            i18n("Configure - %1").arg(tdeApp->caption()), 0, "", true );
 
     for (KService::List::ConstIterator it = modules.begin(); it != modules.end(); ++it)
         dlg->addModule(TDECModuleInfo(*it));
@@ -334,8 +334,8 @@ extern "C" TDE_EXPORT int kdemain(int _argc, char *_argv[])
     else
     {
 
-        if (kapp->iconName() != kapp->name())
-            setIcon(dlg, kapp->iconName());
+        if (tdeApp->iconName() != tdeApp->name())
+            setIcon(dlg, tdeApp->iconName());
         else if ( modules.count() == 1 )
             setIcon(dlg, TDECModuleInfo( modules.first()).icon());
 

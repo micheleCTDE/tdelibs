@@ -351,7 +351,7 @@ void DownloadDialog::slotResult(TDEIO::Job *job)
 
   kdDebug() << "got data: " << m_data[job] << endl;
 
-  kapp->config()->setGroup("TDENewStuffStatus");
+  tdeApp->config()->setGroup("TDENewStuffStatus");
 
   dom.setContent(m_data[job]);
   knewstuff = dom.documentElement();
@@ -434,8 +434,8 @@ int DownloadDialog::installStatus(Entry *entry)
 
   TQString lang = TDEGlobal::locale()->language();
 
-  kapp->config()->setGroup("TDENewStuffStatus");
-  datestring = kapp->config()->readEntry(entry->name(lang));
+  tdeApp->config()->setGroup("TDENewStuffStatus");
+  datestring = tdeApp->config()->readEntry(entry->name(lang));
   if(datestring.isNull()) installed = 0;
   else
   {
@@ -667,9 +667,9 @@ void DownloadDialog::slotJobResult( TDEIO::Job *job )
 
 void DownloadDialog::install(Entry *e)
 {
-  kapp->config()->setGroup("TDENewStuffStatus");
-  kapp->config()->writeEntry(m_entryname, TQString(e->releaseDate().toString(TQt::ISODate)));
-  kapp->config()->sync();
+  tdeApp->config()->setGroup("TDENewStuffStatus");
+  tdeApp->config()->writeEntry(m_entryname, TQString(e->releaseDate().toString(TQt::ISODate)));
+  tdeApp->config()->sync();
 
   TQPixmap pix = TDEGlobal::iconLoader()->loadIcon("ok", TDEIcon::Small);
 
@@ -843,7 +843,7 @@ void DownloadDialog::slotSelected()
 void DownloadDialog::slotEmail(const TQString& link)
 {
   kdDebug() << "EMAIL: " << link << endl;
-  kapp->invokeMailer(link);
+  tdeApp->invokeMailer(link);
   slotSelected(); // TQTextBrowser oddity workaround as it cannot handle mailto: URLs
 }
 

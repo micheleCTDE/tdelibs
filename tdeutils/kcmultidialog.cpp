@@ -250,7 +250,7 @@ void KCMultiDialog::addModule(const TDECModuleInfo& moduleinfo,
     if( !moduleinfo.service() )
         return;
 
-    if ( !kapp->authorizeControlModule( moduleinfo.service()->menuId() ))
+    if ( !tdeApp->authorizeControlModule( moduleinfo.service()->menuId() ))
             return;
 
     if( !TDECModuleLoader::testModule( moduleinfo ))

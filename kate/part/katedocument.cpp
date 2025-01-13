@@ -1913,13 +1913,13 @@ void KateDocument::writeConfig(TDEConfig *config)
 
 void KateDocument::readConfig()
 {
-  TDEConfig *config = kapp->config();
+  TDEConfig *config = tdeApp->config();
   readConfig (config);
 }
 
 void KateDocument::writeConfig()
 {
-  TDEConfig *config = kapp->config();
+  TDEConfig *config = tdeApp->config();
   writeConfig (config);
   config->sync();
 }
@@ -1984,10 +1984,10 @@ void KateDocument::configDialog()
                                       i18n("Configure"),
                                       KDialogBase::Ok | KDialogBase::Cancel | KDialogBase::Help,
                                       KDialogBase::Ok,
-                                      kapp->mainWidget() );
+                                      tdeApp->mainWidget() );
 
 #ifndef TQ_WS_WIN //TODO: reenable
-  KWin::setIcons( kd->winId(), kapp->icon(), kapp->miniIcon() );
+  KWin::setIcons( kd->winId(), tdeApp->icon(), tdeApp->miniIcon() );
 #endif
 
   TQPtrList<KTextEditor::ConfigPage> editorPages;
@@ -2521,7 +2521,7 @@ bool KateDocument::save()
     // get the right permissions, start with safe default
     mode_t  perms = 0600;
     TDEIO::UDSEntry fentry;
-    if (TDEIO::NetAccess::stat (url(), fentry, kapp->mainWidget()))
+    if (TDEIO::NetAccess::stat (url(), fentry, tdeApp->mainWidget()))
     {
       kdDebug () << "stating succesfull: " << url() << endl;
       KFileItem item (fentry, url());
@@ -2530,8 +2530,8 @@ bool KateDocument::save()
 
     // first del existing file if any, than copy over the file we have
     // failure if a: the existing file could not be deleted, b: the file could not be copied
-    if ( (!TDEIO::NetAccess::exists( u, false, kapp->mainWidget() ) || TDEIO::NetAccess::del( u, kapp->mainWidget() ))
-          && TDEIO::NetAccess::file_copy( url(), u, perms, true, false, kapp->mainWidget() ) )
+    if ( (!TDEIO::NetAccess::exists( u, false, tdeApp->mainWidget() ) || TDEIO::NetAccess::del( u, tdeApp->mainWidget() ))
+          && TDEIO::NetAccess::file_copy( url(), u, perms, true, false, tdeApp->mainWidget() ) )
     {
       kdDebug(13020)<<"backing up successfull ("<<url().prettyURL()<<" -> "<<u.prettyURL()<<")"<<endl;
     }

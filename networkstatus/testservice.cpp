@@ -29,14 +29,14 @@
 
 TestService::TestService() : TQObject(), DCOPObject("ProviderIface")
 {
-	kapp->dcopClient()->registerAs("testservice" );
+	tdeApp->dcopClient()->registerAs("testservice" );
 	m_service = new ServiceIface_stub( "kded", "networkstatus" );
 	m_status = NetworkStatus::Offline;
 	NetworkStatus::Properties nsp;
 	nsp.internet = true;
 	nsp.name = "test_net";
 	nsp.onDemandPolicy = NetworkStatus::All;
-	nsp.service = kapp->dcopClient()->appId();
+	nsp.service = tdeApp->dcopClient()->appId();
 	nsp.status = m_status;
 	m_service->registerNetwork( "test_net", nsp );
 }

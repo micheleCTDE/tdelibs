@@ -56,7 +56,7 @@ TDESelectAction * ScriptLoader::getScripts()
 	// Get the available scripts for this application.
 	TQStringList pluginList = "";
 	// Find plugins
-	TQString searchPath = kapp->name();
+	TQString searchPath = tdeApp->name();
 	searchPath += "/scripts/";
 	TQDir d(locate( "data", searchPath));
 	kdDebug() << "loading plugin from " << locate( "data", searchPath) << endl;

@@ -64,7 +64,7 @@ void KTextBrowser::setSource( const TQString& name )
   {
     if( !mNotifyClick )
     {
-      kapp->invokeMailer( KURL( name ) );
+      tdeApp->invokeMailer( KURL( name ) );
     }
     else
     {
@@ -75,7 +75,7 @@ void KTextBrowser::setSource( const TQString& name )
   {
     if( !mNotifyClick )
     {
-      kapp->invokeBrowser( name );
+      tdeApp->invokeBrowser( name );
     }
     else
     {

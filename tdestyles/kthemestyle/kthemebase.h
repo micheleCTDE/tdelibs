@@ -480,7 +480,7 @@ protected:
                            TQString *brdnames );
     /**
      * Makes a full color group based on the given foreground and background
-     * colors. This is the same code used by KDE (kapp.cpp) in previous
+     * colors. This is the same code used by KDE (tdeApp.cpp) in previous
      * versions.
      */
     TQColorGroup* makeColorGroup( const TQColor &fg, const TQColor &bg,

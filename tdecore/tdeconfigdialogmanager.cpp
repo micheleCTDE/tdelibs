@@ -53,7 +53,7 @@ TDEConfigDialogManager::TDEConfigDialogManager(TQWidget *parent, TDEConfigSkelet
 {
   d = new Private();
 
-  kapp->installKDEPropertyMap();
+  tdeApp->installKDEPropertyMap();
   propertyMap = TQSqlPropertyMap::defaultMap();
 
   init(true);

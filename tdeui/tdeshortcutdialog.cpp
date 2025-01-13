@@ -122,7 +122,7 @@ TDEShortcutDialog::TDEShortcutDialog( const TDEShortcut& shortcut, bool bQtShort
 	updateDetails();
 
 	#ifdef TQ_WS_X11
-	kapp->installX11EventFilter( this );	// Allow button to capture X Key Events.
+	tdeApp->installX11EventFilter( this );	// Allow button to capture X Key Events.
 	#endif
 }
 
@@ -219,7 +219,7 @@ void TDEShortcutDialog::updateDetails()
 		m_simple->m_txtShortcut->setFocus();
 		m_adv->m_btnMultiKey->setChecked( false );
 	}
-	kapp->processEvents();
+	tdeApp->processEvents();
 	adjustSize();
 }
 

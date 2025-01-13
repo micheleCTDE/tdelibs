@@ -7,8 +7,8 @@ int main( int argc, char** argv )
 {
     TDEApplication app( argc, argv, "KIDLTestClient", false /* No GUI */ );
 
-    kapp->dcopClient()->attach();
-    // kapp->dcopClient()->registerAs( "kidlclienttest" );
+    tdeApp->dcopClient()->attach();
+    // tdeApp->dcopClient()->registerAs( "kidlclienttest" );
 
     KIDLTest_stub* t = new KIDLTest_stub( "kidlservertest", "Hello" );
 

@@ -181,7 +181,7 @@ void ToolBarHandler::setupActions()
                  this, TQ_SLOT( setupActions() ) );
                  */
 
-    if (kapp && kapp->authorizeTDEAction("options_show_toolbar"))
+    if (tdeApp && tdeApp->authorizeTDEAction("options_show_toolbar"))
 	plugActionList( actionListName, m_actions );
 
     connectToActionContainers();

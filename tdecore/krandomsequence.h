@@ -46,7 +46,7 @@ public:
    * reproduced by starting the sequence with the same seed.
    *
    * If you need a single value which needs to be unpredictable, 
-   * you need to use kapp->random() instead.
+   * you need to use tdeApp->random() instead.
    * 
    * @param lngSeed Seed to initialize the sequence with.
    * If lngSeed is 0, the sequence is initialized with a value from

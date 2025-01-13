@@ -410,9 +410,9 @@ KPrintDialog::KPrintDialog(TQWidget *parent, const char *name)
 	connect( d->m_file, TQ_SIGNAL( openFileDialog( KURLRequester* ) ), TQ_SLOT( slotOpenFileDialog() ) );
 	connect( KMFactory::self()->manager(), TQ_SIGNAL( updatePossible( bool ) ), TQ_SLOT( slotUpdatePossible( bool ) ) );
 
-	d->b_optionsEnabled = kapp->authorize("print/options") && kapp->authorize("print/selection");
-	d->b_propertiesEnabled = kapp->authorize("print/properties") && kapp->authorize("print/selection");
-	d->b_systemEnabled = kapp->authorize("print/system") && kapp->authorize("print/selection");
+	d->b_optionsEnabled = tdeApp->authorize("print/options") && tdeApp->authorize("print/selection");
+	d->b_propertiesEnabled = tdeApp->authorize("print/properties") && tdeApp->authorize("print/selection");
+	d->b_systemEnabled = tdeApp->authorize("print/system") && tdeApp->authorize("print/selection");
 	                
 	if (!d->b_systemEnabled)
 	{
@@ -430,7 +430,7 @@ KPrintDialog::KPrintDialog(TQWidget *parent, const char *name)
 		d->m_wizard->hide();
 	}
 
-	if (!kapp->authorize("print/selection"))
+	if (!tdeApp->authorize("print/selection"))
 	{
 		d->m_extbtn->hide();
 		m_pbox->hide();
@@ -914,7 +914,7 @@ void KPrintDialog::slotToggleFilter(bool on)
 
 void KPrintDialog::slotHelp()
 {
-	kapp->invokeHelp(TQString::null, "tdeprint");
+	tdeApp->invokeHelp(TQString::null, "tdeprint");
 }
 
 void KPrintDialog::slotOutputFileSelected(const TQString& txt)

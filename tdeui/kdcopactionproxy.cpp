@@ -94,7 +94,7 @@ TQMap<TQCString,DCOPRef> KDCOPActionProxy::actionMap( const TQCString &appId ) c
 
   TQCString id = appId;
   if ( id.isEmpty() )
-    id = kapp->dcopClient()->appId();
+    id = tdeApp->dcopClient()->appId();
 
   TQValueList<TDEAction *> lst = actions();
   TQValueList<TDEAction *>::ConstIterator it = lst.begin();

@@ -306,11 +306,11 @@
  *
    @verbatim
      // Register DCOP client.
-     DCOPClient *client = kapp->dcopClient();
+     DCOPClient *client = tdeApp->dcopClient();
      if (!client->isRegistered())
      {
          client->attach();
-         client->registerAs(kapp->name());
+         client->registerAs(tdeApp->name());
      }
      // Connect KTTSD DCOP signals to our slots.
      connectDCOPSignal("kttsd", "KSpeech",

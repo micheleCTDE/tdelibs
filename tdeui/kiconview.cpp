@@ -66,9 +66,9 @@ TDEIconView::TDEIconView( TQWidget *parent, const char *name, WFlags f )
     connect( this, TQ_SIGNAL( onItem( TQIconViewItem * ) ),
              this, TQ_SLOT( slotOnItem( TQIconViewItem * ) ) );
     slotSettingsChanged( TDEApplication::SETTINGS_MOUSE );
-    if ( kapp ) { // maybe null when used inside designer
-        connect( kapp, TQ_SIGNAL( settingsChanged(int) ), TQ_SLOT( slotSettingsChanged(int) ) );
-        kapp->addKipcEventMask( KIPC::SettingsChanged );
+    if ( tdeApp ) { // maybe null when used inside designer
+        connect( tdeApp, TQ_SIGNAL( settingsChanged(int) ), TQ_SLOT( slotSettingsChanged(int) ) );
+        tdeApp->addKipcEventMask( KIPC::SettingsChanged );
     }
 
     m_pCurrentItem = 0L;

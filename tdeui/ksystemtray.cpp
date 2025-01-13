@@ -75,7 +75,7 @@ KSystemTray::KSystemTray( TQWidget* parent, const char* name )
     setBackgroundOrigin(WindowOrigin);
     hasQuit = 0;
     menu = new TDEPopupMenu( this );
-    menu->insertTitle( kapp->miniIcon(), kapp->caption() );
+    menu->insertTitle( tdeApp->miniIcon(), tdeApp->caption() );
     move( -1000, -1000 );
     KStdAction::quit(this, TQ_SLOT(maybeQuit()), d->actionCollection);
 
@@ -193,12 +193,12 @@ void KSystemTray::minimizeRestoreAction()
 void KSystemTray::maybeQuit()
 {
     TQString query = i18n("<qt>Are you sure you want to quit <b>%1</b>?</qt>")
-                        .arg(kapp->caption());
+                        .arg(tdeApp->caption());
     if (KMessageBox::warningContinueCancel(this, query,
                                      i18n("Confirm Quit From System Tray"),
                                      KStdGuiItem::quit(),
                                      TQString("systemtrayquit%1")
-                                            .arg(kapp->caption())) !=
+                                            .arg(tdeApp->caption())) !=
         KMessageBox::Continue)
     {
         return;
@@ -314,7 +314,7 @@ TDEActionCollection* KSystemTray::actionCollection()
 
 TQPixmap KSystemTray::loadIcon( const TQString &icon, TDEInstance *instance )
 {
-    TDEConfig *appCfg = kapp->config();
+    TDEConfig *appCfg = tdeApp->config();
     TDEConfigGroupSaver configSaver(appCfg, "System Tray");
     int iconWidth = appCfg->readNumEntry("systrayIconWidth", 22);
     return instance->iconLoader()->loadIcon( icon, TDEIcon::Panel, iconWidth );

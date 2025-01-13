@@ -851,7 +851,7 @@ bool TDERootSystemDevice::setPowerState(TDESystemPowerState::TDESystemPowerState
 		TQByteArray data;
 		TQDataStream arg(data, IO_WriteOnly);
 		arg << (int)0 << (int)2 << (int)2;
-		if ( kapp->dcopClient()->send("ksmserver", "default", "logout(int,int,int)", data) ) {
+		if ( tdeApp->dcopClient()->send("ksmserver", "default", "logout(int,int,int)", data) ) {
 			return true;
 		}
 		return false;
@@ -902,7 +902,7 @@ bool TDERootSystemDevice::setPowerState(TDESystemPowerState::TDESystemPowerState
 		TQByteArray data;
 		TQDataStream arg(data, IO_WriteOnly);
 		arg << (int)0 << (int)1 << (int)2;
-		if ( kapp->dcopClient()->send("ksmserver", "default", "logout(int,int,int)", data) ) {
+		if ( tdeApp->dcopClient()->send("ksmserver", "default", "logout(int,int,int)", data) ) {
 			return true;
 		}
 		return false;

@@ -117,7 +117,7 @@ DOMString HTMLDocumentImpl::cookie() const
     TQByteArray params, reply;
     TQDataStream stream(params, IO_WriteOnly);
     stream << URL().url() << windowId;
-    if (!kapp->dcopClient()->call("kcookiejar", "kcookiejar",
+    if (!tdeApp->dcopClient()->call("kcookiejar", "kcookiejar",
                                   "findDOMCookies(TQString,long int)", params,
                                   replyType, reply))
     {
@@ -151,12 +151,12 @@ void HTMLDocumentImpl::setCookie( const DOMString & value )
     fake_header.append(value.string().latin1());
     fake_header.append("\n");
     stream << URL().url() << fake_header << windowId;
-    if (!kapp->dcopClient()->send("kcookiejar", "kcookiejar",
+    if (!tdeApp->dcopClient()->send("kcookiejar", "kcookiejar",
                                   "addCookies(TQString,TQCString,long int)", params))
     {
          // Maybe it wasn't running (e.g. we're opening local html files)
          TDEApplication::startServiceByDesktopName( "kcookiejar");
-         if (!kapp->dcopClient()->send("kcookiejar", "kcookiejar",
+         if (!tdeApp->dcopClient()->send("kcookiejar", "kcookiejar",
                                        "addCookies(TQString,TQCString,long int)", params))
              kdWarning(6010) << "Can't communicate with cookiejar!" << endl;
     }

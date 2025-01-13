@@ -816,11 +816,11 @@ void KNotifyWidget::save()
         ++it;
     }
 
-    if ( kapp )
+    if ( tdeApp )
     {
-        if ( !kapp->dcopClient()->isAttached() )
-            kapp->dcopClient()->attach();
-        kapp->dcopClient()->send("knotify", "", "reconfigure()", TQString(""));
+        if ( !tdeApp->dcopClient()->isAttached() )
+            tdeApp->dcopClient()->attach();
+        tdeApp->dcopClient()->send("knotify", "", "reconfigure()", TQString(""));
     }
 
     emit changed( false );

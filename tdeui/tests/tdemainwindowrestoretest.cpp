@@ -16,7 +16,7 @@ int main( int argc, char * argv[] ) {
 
   TDEApplication app( argc, argv, "tdemainwindowrestoretest" );
 
-  if ( kapp->isRestored() ) {
+  if ( tdeApp->isRestored() ) {
     kRestoreMainWindows< MainWin1, MainWin2, MainWin3 >();
     kRestoreMainWindows< MainWin4, MainWin5 >();
     RESTORE(MainWin6);

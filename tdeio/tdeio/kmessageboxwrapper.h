@@ -35,7 +35,7 @@ public:
                     const TQString &caption = TQString::null)
     {
 	if (TDEApplication::guiEnabled()) {
-     	  kapp->enableStyles();
+     	  tdeApp->enableStyles();
       	  KMessageBox::error( parent, text, caption );
 	} else 
 	  kdWarning() << text << endl;
@@ -46,7 +46,7 @@ public:
                     const TQString &caption = TQString::null)
     {
       if (TDEApplication::guiEnabled()) {
-	 kapp->enableStyles();
+	 tdeApp->enableStyles();
          KMessageBox::sorry( parent, text, caption );
       } else
 	kdWarning() << text << endl;

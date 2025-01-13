@@ -786,7 +786,7 @@ bool KService::noDisplay() const {
 #endif
   }
 
-  if (!kapp->authorizeControlModule(d->menuId))
+  if (!tdeApp->authorizeControlModule(d->menuId))
      return true;
 
   return false;
@@ -924,7 +924,7 @@ void KService::rebuildKSycoca(TQWidget *parent)
                       i18n("Updating system configuration."));
 
   TQByteArray data;
-  DCOPClient *client = kapp->dcopClient();
+  DCOPClient *client = tdeApp->dcopClient();
 
   int result = client->callAsync("kded", "tdebuildsycoca", "recreate()",
                data, &dlg, TQ_SLOT(slotFinished()));

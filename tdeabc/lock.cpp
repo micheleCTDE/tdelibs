@@ -110,7 +110,7 @@ bool Lock::lock()
   }
 
   TQString lockUniqueName;
-  lockUniqueName = mIdentifier + kapp->randomString( 8 );
+  lockUniqueName = mIdentifier + tdeApp->randomString( 8 );
   mLockUniqueName = locateLocal( "data", "tdeabc/lock/" + lockUniqueName );
   kdDebug(5700) << "-- lock unique name: " << mLockUniqueName << endl;
 

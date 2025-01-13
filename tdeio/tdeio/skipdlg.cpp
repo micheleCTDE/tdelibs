@@ -134,7 +134,7 @@ void SkipDlg::b2Pressed()
 
 SkipDlg_Result TDEIO::open_SkipDlg( bool _multi, const TQString& _error_text )
 {
-  Q_ASSERT(kapp);
+  Q_ASSERT(tdeApp);
 
   SkipDlg dlg( 0L, _multi, _error_text, true );
   return (SkipDlg_Result) dlg.exec();

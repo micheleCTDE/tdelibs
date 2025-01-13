@@ -155,9 +155,9 @@ TDEIconLoader::TDEIconLoader(const TQString& _appname, TDEStandardDirs *_dirs)
     d->imgDict.setAutoDelete(true);
     d->links.setAutoDelete(true);
 
-    if (kapp) {
-        kapp->addKipcEventMask(KIPC::IconChanged);
-        TQObject::connect(kapp, TQ_SIGNAL(updateIconLoaders()), d, TQ_SLOT(reconfigure()));
+    if (tdeApp) {
+        tdeApp->addKipcEventMask(KIPC::IconChanged);
+        TQObject::connect(tdeApp, TQ_SIGNAL(updateIconLoaders()), d, TQ_SLOT(reconfigure()));
     }
 
     init( _appname, _dirs );

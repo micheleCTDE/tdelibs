@@ -972,7 +972,7 @@ KMessageBox::about(TQWidget *parent, const TQString &text,
 {
     TQString _caption = caption;
     if (_caption.isEmpty())
-        _caption = i18n("About %1").arg(kapp->caption());
+        _caption = i18n("About %1").arg(tdeApp->caption());
 
     KDialogBase *dialog = new KDialogBase(
                                 caption,
@@ -981,7 +981,7 @@ KMessageBox::about(TQWidget *parent, const TQString &text,
                                 parent, "about", true, true,
                                 KStdGuiItem::ok() );
     
-    TQPixmap ret = TDEApplication::kApplication()->icon();
+    TQPixmap ret = tdeApp->icon();
     if (ret.isNull())
         ret = TQMessageBox::standardIcon(TQMessageBox::Information);
     dialog->setIcon(ret);

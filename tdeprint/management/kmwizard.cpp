@@ -244,7 +244,7 @@ void KMWizard::slotNext()
 
 void KMWizard::slotHelp()
 {
-	kapp->invokeHelp(TQString::null, "tdeprint");
+	tdeApp->invokeHelp(TQString::null, "tdeprint");
 }
 
 void KMWizard::enableWizard()

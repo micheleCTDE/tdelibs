@@ -68,7 +68,7 @@ KProgressBoxDialog::KProgressBoxDialog(TQWidget* parent, const char* name,
       d(new KProgressBoxDialogPrivate)
 {
 #ifdef TQ_WS_X11
-    KWin::setIcons(winId(), kapp->icon(), kapp->miniIcon());
+    KWin::setIcons(winId(), tdeApp->icon(), tdeApp->miniIcon());
 #endif
     mShowTimer = new TQTimer(this);
     
@@ -105,7 +105,7 @@ void KProgressBoxDialog::slotAutoShow()
     }
 
     show();
-    kapp->processEvents();
+    tdeApp->processEvents();
 }
 
 void KProgressBoxDialog::slotCancel()

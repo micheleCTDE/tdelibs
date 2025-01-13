@@ -46,12 +46,12 @@ void TDEApplication_init_windows(bool /*GUIenabled*/)
 		+ "/LC_MESSAGES/qt_" + TDEGlobal::locale()->language() + ".qm" );
 	QTranslator *qt_transl = new QTranslator();
 	if (qt_transl->load( qt_transl_file, ""))
-		kapp->installTranslator( qt_transl );
+		tdeApp->installTranslator( qt_transl );
 	else
 		delete qt_transl;
 }
 
-//unsafe; create kapplication_p.h instead!
+//unsafe; create tdeapplication_p.h instead!
 typedef void* IceIOErrorHandler;
 
 class TDEApplicationPrivate

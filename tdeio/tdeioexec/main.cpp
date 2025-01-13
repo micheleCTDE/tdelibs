@@ -207,7 +207,7 @@ void KIOExec::slotRunApp()
 #ifdef TQ_WS_X11
     // propagate the startup indentification to the started process
     TDEStartupInfoId id;
-    id.initId( kapp->startupId());
+    id.initId( tdeApp->startupId());
     id.setupStartupEnv();
 #endif
 
@@ -265,7 +265,7 @@ void KIOExec::slotRunApp()
         }
     }
 
-    //kapp->quit(); not efficient enough
+    //tdeApp->quit(); not efficient enough
     exit(0);
 }
 

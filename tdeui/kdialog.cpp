@@ -121,7 +121,7 @@ void KDialog::polish()
 
 void KDialog::setCaption( const TQString &_caption )
 {
-  TQString caption = kapp ? kapp->makeStdCaption( _caption ) : _caption;
+  TQString caption = tdeApp ? tdeApp->makeStdCaption( _caption ) : _caption;
   setPlainCaption( caption );
 }
 

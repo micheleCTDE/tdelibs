@@ -147,7 +147,7 @@ void KBlankEffect::blank( TQWidget *w, Effect effect )
     }
 
     if ( effect == Random )
-        effect = (Effect)(kapp->random() % MaximumEffects);
+        effect = (Effect)(tdeApp->random() % MaximumEffects);
 
     d->effectProgress = 0;
     d->widget = w;
@@ -172,7 +172,7 @@ void KBlankEffect::blankSweepRight()
 {
     TQPainter p( d->widget );
     p.fillRect( d->effectProgress, 0, 50, d->widget->height(), black );
-    kapp->flushX();
+    tdeApp->flushX();
     d->effectProgress += 50;
     if ( d->effectProgress >= d->widget->width() )
         finished();
@@ -183,7 +183,7 @@ void KBlankEffect::blankSweepDown()
 {
     TQPainter p( d->widget );
     p.fillRect( 0, d->effectProgress, d->widget->width(), 50, black );
-    kapp->flushX();
+    tdeApp->flushX();
     d->effectProgress += 50;
     if ( d->effectProgress >= d->widget->height() )
         finished();
@@ -203,7 +203,7 @@ void KBlankEffect::blankBlocks()
         for ( int i = 0; i < bx*by; i++ )
             block[i] = i;
         for ( int i = 0; i < bx*by; i++ ) {
-            int swap = kapp->random()%(bx*by);
+            int swap = tdeApp->random()%(bx*by);
             int tmp = block[i];
             block[i] = block[swap];
             block[swap] = tmp;
@@ -220,7 +220,7 @@ void KBlankEffect::blankBlocks()
         d->effectProgress++;
     }
 
-    kapp->flushX();
+    tdeApp->flushX();
 
     if ( d->effectProgress >= bx*by ) {
         delete[] block;

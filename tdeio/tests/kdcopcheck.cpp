@@ -40,9 +40,9 @@ TestService::TestService(const TQString &exec)
 
    proc.start();
 
-   connect(kapp->dcopClient(), TQ_SIGNAL( applicationRegistered(const TQCString&)),
+   connect(tdeApp->dcopClient(), TQ_SIGNAL( applicationRegistered(const TQCString&)),
            this, TQ_SLOT(newApp(const TQCString&)));
-   connect(kapp->dcopClient(), TQ_SIGNAL( applicationRemoved(const TQCString&)),
+   connect(tdeApp->dcopClient(), TQ_SIGNAL( applicationRemoved(const TQCString&)),
            this, TQ_SLOT(endApp(const TQCString&)));
    connect(&proc, TQ_SIGNAL(processExited(TDEProcess *)),
            this, TQ_SLOT(appExit()));
@@ -79,19 +79,19 @@ void TestService::appExit()
 
 void TestService::stop()
 {
-   kapp->exit_loop();
+   tdeApp->exit_loop();
 }
 
 int TestService::exec()
 {
-   kapp->enter_loop();
+   tdeApp->enter_loop();
    return result;
 }
 
 int main(int argc, char *argv[])
 {
    setenv("IGNORE_SYCOCA_VERSION", "true", true);
-   TDEApplication k(argc,argv,"whatever",false/*nostyle*/,false/*noGUI*/); // KMessageBox needs KApp for makeStdCaption
+   TDEApplication k(argc,argv,"whatever",false/*nostyle*/,false/*noGUI*/); // KMessageBox needs TDEApp for makeStdCaption
 
    k.dcopClient()->setNotifications(true);
 

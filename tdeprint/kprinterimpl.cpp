@@ -197,7 +197,7 @@ int KPrinterImpl::dcopPrint(const TQString& cmd, const TQStringList& files, bool
 	kdDebug(500) << "tdeprint: print command: " << cmd << endl;
 
 	int result = 0;
-	DCOPClient	*dclient = kapp->dcopClient();
+	DCOPClient	*dclient = tdeApp->dcopClient();
 	if (!dclient || (!dclient->isAttached() && !dclient->attach()))
 	{
 		return result;
@@ -232,7 +232,7 @@ void KPrinterImpl::statusMessage(const TQString& msg, KPrinter *printer)
 	if (printer && !msg.isEmpty())
 		message.prepend(i18n("Printing document: %1").arg(printer->docName())+"\n");
 
-	DCOPClient	*dclient = kapp->dcopClient();
+	DCOPClient	*dclient = tdeApp->dcopClient();
 	if (!dclient || (!dclient->isAttached() && !dclient->attach()))
 	{
 		return;
@@ -242,7 +242,7 @@ void KPrinterImpl::statusMessage(const TQString& msg, KPrinter *printer)
 	TQDataStream arg( data, IO_WriteOnly );
 	arg << message;
 	arg << (int)getpid();
-	arg << kapp->caption();
+	arg << tdeApp->caption();
 	dclient->send( "kded", "tdeprintd", "statusMessage(TQString,int,TQString)", data );
 }
 

@@ -197,7 +197,7 @@ void JobTest::get()
     TDEIO::StoredTransferJob* job = TDEIO::storedGet( u );
     connect( job, TQ_SIGNAL( result( TDEIO::Job* ) ),
             this, TQ_SLOT( slotGetResult( TDEIO::Job* ) ) );
-    kapp->eventLoop()->enterLoop();
+    tdeApp->eventLoop()->enterLoop();
     assert( m_result == 0 ); // no error
     assert( m_data.size() == 11 );
     assert( memcmp (m_data, "Hello world", m_data.size()) == 0 ); // m_data is not null-terminated
@@ -207,7 +207,7 @@ void JobTest::slotGetResult( TDEIO::Job* job )
 {
     m_result = job->error();
     m_data = static_cast<TDEIO::StoredTransferJob *>(job)->data();
-    kapp->eventLoop()->exitLoop();
+    tdeApp->eventLoop()->exitLoop();
 }
 
 ////

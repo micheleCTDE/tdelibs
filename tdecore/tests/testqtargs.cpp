@@ -29,7 +29,7 @@
   -background, you get the same thing.
 
   in tdecore/tdeapplication.cpp, TDECmdLineOption qt_options is defined and used 
-  by the static method Kapplication::addCmdLineOptions to add the Qt options
+  by the static method TDEApplication::addCmdLineOptions to add the Qt options
   but its' entries look like this:
 
   { "background <color>", I18N_NOOP("sets the default background color and an\n

@@ -122,7 +122,7 @@ TQCString TDEMainWindowInterface::actionToolTip( TQCString action)
 
 DCOPRef TDEMainWindowInterface::action( const TQCString &name )
 {
-	return DCOPRef( kapp->dcopClient()->appId(), m_dcopActionProxy->actionObjectId( name ) );
+	return DCOPRef( tdeApp->dcopClient()->appId(), m_dcopActionProxy->actionObjectId( name ) );
 }
 
 TQMap<TQCString,DCOPRef> TDEMainWindowInterface::actionMap()

@@ -54,6 +54,6 @@ main(int argc, char *argv[])
    TestApp a;
 
    printf("Running.\n");
-   kapp->exec();
+   tdeApp->exec();
    printf("Terminating.\n");
 }

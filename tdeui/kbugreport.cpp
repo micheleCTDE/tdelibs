@@ -363,8 +363,8 @@ void KBugReport::slotSetFrom()
 
 void KBugReport::slotUrlClicked(const TQString &urlText)
 {
-  if ( kapp )
-    kapp->invokeBrowser( urlText );
+  if ( tdeApp )
+    tdeApp->invokeBrowser( urlText );
 
   // When using the web form, a click can also close the window, as there's
   // not much to do. It also gives the user a direct response to his click:
@@ -376,8 +376,8 @@ void KBugReport::slotUrlClicked(const TQString &urlText)
 void KBugReport::slotOk( void )
 {
     if ( d->submitBugButton ) {
-        if ( kapp )
-            kapp->invokeBrowser( d->url.url() );
+        if ( tdeApp )
+            tdeApp->invokeBrowser( d->url.url() );
         return;
     }
 

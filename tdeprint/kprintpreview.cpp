@@ -56,7 +56,7 @@ bool KPreviewProc::startPreview()
 {
 	if (start())
 	{
-		kapp->enter_loop();
+		tdeApp->enter_loop();
 		return m_bOk;
 	}
 	else
@@ -65,7 +65,7 @@ bool KPreviewProc::startPreview()
 
 void KPreviewProc::slotProcessExited(TDEProcess* proc)
 {
-	kapp->exit_loop();
+	tdeApp->exit_loop();
 	if ( proc->normalExit() && proc->exitStatus() == 0 )
 		m_bOk = true;
 	else

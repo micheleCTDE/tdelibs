@@ -49,16 +49,16 @@ void KActiveLabel::init()
 
    connect(this, TQ_SIGNAL(linkClicked(const TQString &)),
            this, TQ_SLOT(openLink(const TQString &)));
-   if (kapp)
+   if (tdeApp)
    {
-      connect(kapp, TQ_SIGNAL(tdedisplayPaletteChanged()),
+      connect(tdeApp, TQ_SIGNAL(tdedisplayPaletteChanged()),
               this, TQ_SLOT(paletteChanged()));
    }
 }
 
 void KActiveLabel::paletteChanged()
 {
-   TQPalette p = kapp ? kapp->palette() : palette();
+   TQPalette p = tdeApp ? tdeApp->palette() : palette();
    p.setBrush(TQColorGroup::Base, p.brush(TQPalette::Active, TQColorGroup::Background));
    p.setColor(TQColorGroup::Text, p.color(TQPalette::Active, TQColorGroup::Foreground));
    setPalette(p);
@@ -74,7 +74,7 @@ void KActiveLabel::openLink(const TQString & link)
 
    TQStringList args;
    args << "exec" << link;
-   kapp->tdeinitExec("kfmclient", args);
+   tdeApp->tdeinitExec("kfmclient", args);
 }
 
 void KActiveLabel::virtual_hook( int, void* )

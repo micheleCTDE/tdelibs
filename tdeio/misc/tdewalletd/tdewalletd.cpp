@@ -283,7 +283,7 @@ void TDEWalletD::setupDialog( TQWidget* dialog, WId wId, const TQCString& appid,
 			kdWarning() << "Application '" << appid << "' using tdewallet without parent window!" << endl;
 		// allow dialog activation even if it interrupts, better than trying hacks
 		// with keeping the dialog on top or on all desktops
-		kapp->updateUserTimestamp();
+		tdeApp->updateUserTimestamp();
 	}
 	if( modal )
 		KWin::setState( dialog->winId(), NET::Modal );
@@ -301,7 +301,7 @@ void TDEWalletD::setupDialog( TQWidget* dialog, WId wId, const TQCString& appid,
 void TDEWalletD::checkActiveDialog() {
 	if( !activeDialog || !activeDialog->isShown())
 		return;
-	kapp->updateUserTimestamp();
+	tdeApp->updateUserTimestamp();
 	KWin::setState( activeDialog->winId(), NET::KeepAbove );
 	KWin::setOnAllDesktops( activeDialog->winId(), true );
 	KWin::forceActiveWindow( activeDialog->winId());

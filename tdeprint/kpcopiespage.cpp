@@ -253,7 +253,7 @@ KPCopiesPage::KPCopiesPage(KPrinter *prt, TQWidget *parent, const char *name)
 	connect(m_collate,TQ_SIGNAL(clicked()),TQ_SLOT(slotCollateClicked()));
 	connect(m_order,TQ_SIGNAL(clicked()),TQ_SLOT(slotCollateClicked()));
 
-	if (!kapp->authorize("print/copies"))
+	if (!tdeApp->authorize("print/copies"))
 	{
 		setTitle(i18n("Pages"));
 		m_copybox->hide();

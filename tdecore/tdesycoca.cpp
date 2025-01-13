@@ -92,9 +92,9 @@ KSycoca::KSycoca()
 {
    d = new KSycocaPrivate;
    // Register app as able to receive DCOP messages
-   if (kapp && !kapp->dcopClient()->isAttached())
+   if (tdeApp && !tdeApp->dcopClient()->isAttached())
    {
-      kapp->dcopClient()->attach();
+      tdeApp->dcopClient()->attach();
    }
    // We register with DCOP _before_ we try to open the database.
    // This way we can be relative sure that the KDE framework is
