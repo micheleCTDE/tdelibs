@@ -33,14 +33,6 @@
 # define SPT_PADCHAR    '\0'    /* pad process title with nulls */
 #endif
 
-#ifdef DGUX_5_4_2
-# define DGUX           1
-#endif
-
-#ifdef  DGUX
-# define SPT_TYPE       SPT_NONE        /* don't use setproctitle */
-#endif
-
 /*
 **  Apple Rhapsody
 **      Contributed by Wilfredo Sanchez <wsanchez@apple.com>
