@@ -1,20 +1,21 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Heimen Stoffels <vistausss@fastmail.com>, 2025.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-03 21:43+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"PO-Revision-Date: 2025-02-06 19:28+0000\n"
+"Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
+"Language-Team: Dutch <https://mirror.git.trinitydesktop.org/weblate/projects/"
+"tdelibs/tdeioslave-desktop-files/nl/>\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.17\n"
 
 #. Name
 #: bzip2/kbzip2filter.desktop:3
@@ -29,33 +30,33 @@ msgstr "GZip-filter"
 #. Name
 #: http/http_cache_cleaner.desktop:3
 msgid "HTTP Cache Cleaner"
-msgstr "HTTP Cache opschonen"
+msgstr "Http-cache opruimen"
 
 #. Comment
 #: http/http_cache_cleaner.desktop:4
 msgid "Cleans up old entries from the HTTP cache"
-msgstr "Verwijdert oude items uit de HTTP-cache"
+msgstr "Verwijdert oude items uit de http-cache"
 
 #. Name
 #: http/kcookiejar/kcookiejar.desktop:3
 msgid "KDED Cookie Jar Module"
-msgstr "KDED-module voor het opslaan van cookies"
+msgstr "KDED-cookiemodule"
 
 #. Comment
 #: http/kcookiejar/kcookiejar.desktop:4
 msgid "Keeps track of all cookies in the system"
-msgstr "Houdt alle cookies in het systeem bij"
+msgstr "Houdt alle cookies op het systeem bij"
 
 #. Name
 #. Comment
 #: iso/isoservice.desktop:7 iso/isoservice.desktop:8
 msgid "ISO9660 View"
-msgstr ""
+msgstr "ISO9660-weergave"
 
 #. Name
 #: iso/tdeio_iso.desktop:3
 msgid "ISO9660 Image Viewer"
-msgstr ""
+msgstr "Een afbeeldingsprogramma voor ISO9660"
 
 #. Name
 #: xz/kxzfilter.desktop:3
@@ -65,4 +66,4 @@ msgstr "XZ-filter"
 #. Description
 #: iso/iso.protocol:10
 msgid "A tdeioslave for ISO9660 filesystems"
-msgstr ""
+msgstr "Een tdeioslave voor ISO9660-bestandssystemen"
