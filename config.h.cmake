@@ -891,6 +891,9 @@
 /* Defined if compiling with the network-manager backend */
 #cmakedefine WITH_NETWORK_MANAGER_BACKEND 1
 
+/* Directory where NetworkManager VPN service files are located */
+#cmakedefine NM_VPN_SERVICE_DIR "@NM_VPN_SERVICE_DIR@"
+
 /* Defined if compiling with old XDG standard support */
 #cmakedefine WITH_OLD_XDG_STD 1
 
