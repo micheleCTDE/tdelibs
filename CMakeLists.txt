@@ -1339,6 +1339,20 @@ if( NOT WITH_${DEFAULT_SPELL_CHECKER} )
 endif()
 
 
+#### Check for libnm ############################
+
+if( WITH_NETWORK_MANAGER_BACKEND )
+  pkg_search_module( LIBNM libnm )
+  if( NOT LIBNM_FOUND )
+    tde_message_fatal( "libnm was requested but it was not found on your system." )
+  endif( NOT LIBNM_FOUND )
+  pkg_get_variable( NM_VPN_SERVICE_DIR libnm vpnservicedir )
+  if( "${NM_VPN_SERVICE_DIR}" STREQUAL "" )
+    set( NM_VPN_SERVICE_DIR "/usr/lib/NetworkManager/VPN" )
+  endif( "${NM_VPN_SERVICE_DIR}" STREQUAL "" )
+endif( WITH_NETWORK_MANAGER_BACKEND )
+
+
 ##### enable TDEIconLoader debugging ############
 
 if ( WITH_TDEICONLOADER_DEBUG )
