@@ -26,7 +26,7 @@
 #include <tqpainter.h>
 #include <tdeapplication.h>
 #include <kdebug.h>
-#include <kglobalaccel.h>
+#include <tdeglobalaccel.h>
 #include <tdelocale.h>
 
 #include "config.h"

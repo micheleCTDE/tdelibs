@@ -17,15 +17,15 @@
     Boston, MA 02110-1301, USA.
 */
 
-#include "kglobalaccel.h"
+#include "tdeglobalaccel.h"
 #ifdef TQ_WS_X11
-#include "kglobalaccel_x11.h"
+#include "tdeglobalaccel_x11.h"
 #elif defined(TQ_WS_WIN)
-#include "kglobalaccel_win.h"
+#include "tdeglobalaccel_win.h"
 #elif defined(TQ_WS_MACX)
-#include "kglobalaccel_mac.h"
+#include "tdeglobalaccel_mac.h"
 #else
-#include "kglobalaccel_emb.h"
+#include "tdeglobalaccel_emb.h"
 #endif
 
 #include <tqstring.h>
@@ -136,4 +136,4 @@ bool TDEGlobalAccel::useFourModifierKeys()
 void TDEGlobalAccel::virtual_hook( int, void* )
 { /*BASE::virtual_hook( id, data );*/ }
 
-#include "kglobalaccel.moc"
+#include "tdeglobalaccel.moc"

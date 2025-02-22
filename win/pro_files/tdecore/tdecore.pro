@@ -76,8 +76,8 @@ kiconloader.cpp \
 kiconeffect.cpp \
 tdeglobalsettings.cpp \
 kckey.cpp \
-kglobalaccel.cpp \
-kglobalaccel_win.cpp \
+tdeglobalaccel.cpp \
+tdeglobalaccel_win.cpp \
 tdeaccelaction.cpp \
 tdeuniqueapplication.cpp \
 tdesycoca.cpp \

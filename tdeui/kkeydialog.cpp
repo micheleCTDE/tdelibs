@@ -43,7 +43,7 @@
 #include <tdeconfig.h>
 #include <kdebug.h>
 #include <tdeglobal.h>
-#include <kglobalaccel.h>
+#include <tdeglobalaccel.h>
 #include <kiconloader.h>
 #include <tdelistviewsearchline.h>
 #include <tdelocale.h>

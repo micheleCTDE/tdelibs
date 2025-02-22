@@ -1,5 +1,5 @@
-#ifndef _KGLOBALACCEL_EMB_H
-#define _KGLOBALACCEL_EMB_H
+#ifndef _TDEGLOBALACCEL_EMB_H
+#define _TDEGLOBALACCEL_EMB_H
 
 #include "tdeaccelbase.h"
 #include "tdeshortcut.h"
@@ -15,4 +15,4 @@ public:
 	virtual bool disconnectKey( TDEAccelAction&, KKeySequence );
 };
 
-#endif // _KGLOBALACCEL_EMB_H
+#endif // _TDEGLOBALACCEL_EMB_H

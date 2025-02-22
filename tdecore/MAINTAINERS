@@ -28,8 +28,8 @@ kdcoppropertyproxy.cpp
 kdebug.cpp		Stephan Kulow <coolo@kde.org>
 kdesktopfile.cpp
 tdeglobal.cpp		Stephan Kulow <coolo@kde.org>
-kglobalaccel.cpp	Ellis Whitehead <ellis@kde.org>
-kglobalaccel_x11.cpp	Ellis Whitehead <ellis@kde.org>
+tdeglobalaccel.cpp	Ellis Whitehead <ellis@kde.org>
+tdeglobalaccel_x11.cpp	Ellis Whitehead <ellis@kde.org>
 tdeglobalsettings.cpp	David Faure <faure@kde.org>
 kiconeffect.cpp
 kiconloader.cpp
@@ -98,7 +98,7 @@ tdeconfigdialogmanager.cpp
 tdeconfigskeleton.cpp
 kdebugdcopiface.cpp	Andreas Beckermann (b_mann@gmx.de) (copyright)
 tdeversion.cpp
-kglobalaccel_win.cpp	Ellis Whitehead <ellis@kde.org> (copyright)
+tdeglobalaccel_win.cpp	Ellis Whitehead <ellis@kde.org> (copyright)
 kkeyserver_x11.cpp
 klockfile.cpp		Waldo Bastian <bastian@kde.org> (copyright)
 kmacroexpander.cpp

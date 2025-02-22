@@ -93,7 +93,7 @@
 #include <kprotocolinfo.h>
 #include <kkeynative.h>
 #include <kmdcodec.h>
-#include <kglobalaccel.h>
+#include <tdeglobalaccel.h>
 
 #if defined TQ_WS_X11
 #include <tdestartupinfo.h>
