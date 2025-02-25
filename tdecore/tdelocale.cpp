@@ -33,7 +33,7 @@
 
 #include "kcatalogue.h"
 #include "tdeglobal.h"
-#include "kstandarddirs.h"
+#include "tdestandarddirs.h"
 #include "ksimpleconfig.h"
 #include "kinstance.h"
 #include "tdeconfig.h"

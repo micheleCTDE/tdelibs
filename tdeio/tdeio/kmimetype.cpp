@@ -54,7 +54,7 @@
 #include <kiconloader.h>
 #include <tdelocale.h>
 #include <ksimpleconfig.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kurl.h>
 #include <tdesycoca.h>
 #include <kde_file.h>

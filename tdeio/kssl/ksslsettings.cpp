@@ -33,7 +33,7 @@
 
 #include "ksslsettings.h"
 #include <tdeglobal.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kdebug.h>
 
 // this hack provided by Malte Starostik to avoid glibc/openssl bug

@@ -23,7 +23,7 @@
 #include <tqvaluelist.h>
 
 #include <ksimpleconfig.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kdebug.h>
 
 #include "distributionlist.h"

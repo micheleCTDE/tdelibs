@@ -53,7 +53,7 @@
 #include <tqregexp.h>
 #include <tqfont.h>
 #include <kinstance.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeglobal.h>
 #include <tdeconfig.h>
 #include <klibloader.h>

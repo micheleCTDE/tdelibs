@@ -34,7 +34,7 @@
 #include <kgenericfactory.h>
 #include <tdeglobal.h>
 #include <tdelocale.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kurlrequester.h>
 
 #include "addressbook.h"

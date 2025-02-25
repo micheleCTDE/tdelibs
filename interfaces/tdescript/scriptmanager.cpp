@@ -3,7 +3,7 @@
 #include <tdeparts/componentfactory.h>
 #include <tdeapplication.h>
 #include <kdesktopfile.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include <tdelocale.h>
 #include <tdemessagebox.h>

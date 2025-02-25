@@ -27,7 +27,7 @@
 #include <tdelocale.h>
 #include <tdeprocess.h>
 #include <tdeconfig.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdemessagebox.h>
 #include <kmimemagic.h>
 #include <ktar.h>

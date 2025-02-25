@@ -30,7 +30,7 @@
 #include <tdelocale.h>
 #include <tdeparts/browserextension.h>
 #include <tdeapplication.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include <tdeio/job.h>
 #include <tdeio/tdeprotocolmanager.h>

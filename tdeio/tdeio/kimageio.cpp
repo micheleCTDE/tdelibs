@@ -12,7 +12,7 @@
 
 #include <tqdir.h>
 #include <tdeapplication.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tqstring.h>
 #include <tqregexp.h>
 #include <tqvaluelist.h>

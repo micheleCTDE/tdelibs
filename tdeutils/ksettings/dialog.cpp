@@ -29,7 +29,7 @@
 #include "ksettings/dispatcher.h"
 #include "ksettings/componentsdialog.h"
 #include <ksimpleconfig.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kiconloader.h>
 #include <tqvbox.h>
 #include <tqlabel.h>

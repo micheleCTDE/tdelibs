@@ -25,7 +25,7 @@
 #include <tdeprocio.h>
 #include <tdelocale.h>
 #include <kstaticdeleter.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kdebug.h>
 #include <kdirwatch.h>
 #include <stdio.h>

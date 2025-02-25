@@ -121,7 +121,7 @@ extern "C" {
 #endif
 
 #include <kdebug.h>
-#include <kstandarddirs.h>	// locate
+#include <tdestandarddirs.h>	// locate
 
 #ifndef CINTR
 #define CINTR	0x03

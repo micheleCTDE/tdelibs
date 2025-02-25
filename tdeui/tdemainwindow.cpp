@@ -47,7 +47,7 @@
 #include <tdemainwindow.h>
 
 #include <tdelocale.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kstaticdeleter.h>
 #if defined TQ_WS_X11
 #include <netwm.h>

@@ -46,7 +46,7 @@
 #include <kdebug.h>
 #include <tdelocale.h>
 #include <kprotocolinfo.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeprocess.h>
 #include <dcopclient.h>
 #include <tqfile.h>

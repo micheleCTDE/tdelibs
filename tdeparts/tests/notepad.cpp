@@ -14,7 +14,7 @@
 #include <tdeaction.h>
 #include <tdelocale.h>
 #include <kstatusbar.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 NotepadPart::NotepadPart( TQWidget* parentWidget, const char*,
                           TQObject* parent, const char* name,

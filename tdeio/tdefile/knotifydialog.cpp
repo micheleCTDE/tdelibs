@@ -33,7 +33,7 @@
 #include <tdemessagebox.h>
 #include <knotifyclient.h>
 #include <knotifydialog.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kurlrequester.h>
 #include <tdeio/netaccess.h>
 

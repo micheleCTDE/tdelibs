@@ -23,7 +23,7 @@
 #include <tdeabouttde.h>
 #include <tdeapplication.h>
 #include <tdelocale.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 
 TDEAboutKDE::TDEAboutKDE( TQWidget *parent, const char *name, bool modal )

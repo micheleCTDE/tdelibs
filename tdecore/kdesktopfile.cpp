@@ -32,7 +32,7 @@
 #include "kurl.h"
 #include "tdeconfigbackend.h"
 #include "tdeapplication.h"
-#include "kstandarddirs.h"
+#include "tdestandarddirs.h"
 #include "kmountpoint.h"
 #include "kcatalogue.h"
 #include "tdelocale.h"

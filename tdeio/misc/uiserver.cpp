@@ -26,7 +26,7 @@
 
 #include <ksqueezedtextlabel.h>
 #include <tdeconfig.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeuniqueapplication.h>
 #include <tdeaboutdata.h>
 #include <tdecmdlineargs.h>

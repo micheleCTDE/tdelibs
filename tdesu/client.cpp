@@ -34,7 +34,7 @@
 #include <tqregexp.h>
 
 #include <kdebug.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeapplication.h>
 #include <kde_file.h>
 

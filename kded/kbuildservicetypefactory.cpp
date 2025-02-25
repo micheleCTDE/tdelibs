@@ -22,7 +22,7 @@
 #include "kresourcelist.h"
 
 #include <tdeglobal.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kmessageboxwrapper.h>
 #include <kdebug.h>
 #include <tdelocale.h>

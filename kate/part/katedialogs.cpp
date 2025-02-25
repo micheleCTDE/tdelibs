@@ -71,7 +71,7 @@
 #include <kregexpeditorinterface.h>
 #include <krun.h>
 #include <kseparator.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdetempfile.h>
 
 #include <tqbuttongroup.h>

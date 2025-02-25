@@ -48,7 +48,7 @@ extern "C" {
 #include <tdecmdlineargs.h>
 #include <kiconloader.h>
 #include <tdeapplication.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 /* return application name */
 extern const char *__progname;

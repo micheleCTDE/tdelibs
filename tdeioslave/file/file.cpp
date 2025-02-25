@@ -83,14 +83,13 @@
 #include <limits.h>
 #include <tdeprocess.h>
 #include <kmountpoint.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #ifdef HAVE_VOLMGT
 #include <volmgt.h>
 #include <sys/mnttab.h>
 #endif
 
-#include <kstandarddirs.h>
 #include <tdeio/ioslave_defaults.h>
 #include <klargefile.h>
 #include <tdeglobal.h>

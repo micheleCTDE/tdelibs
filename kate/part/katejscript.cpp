@@ -34,7 +34,7 @@
 #include <unistd.h>
 
 #include <kdebug.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdelocale.h>
 #include <tdemessagebox.h>
 #include <tdeconfig.h>

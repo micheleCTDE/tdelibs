@@ -25,7 +25,7 @@
 #include "kprotocolinfo.h"
 #include "kprotocolinfofactory.h"
 
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeglobal.h>
 #include <tdeapplication.h>
 #include <kdebug.h>

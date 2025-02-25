@@ -31,7 +31,7 @@
 #include <tdeglobal.h>
 #include <kdebug.h>
 #include <tdeprocess.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include <assert.h>
 #include <stdlib.h>

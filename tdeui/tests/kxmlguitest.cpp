@@ -7,7 +7,7 @@
 #include <tdeaction.h>
 #include <kdebug.h>
 #include <kstdaction.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tqlineedit.h>
 #include <tqdir.h>
 

@@ -29,7 +29,7 @@
 
 #include <tqfile.h>
 #include <tqfileinfo.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include <tdeconfig.h>
 #include <tdeglobal.h>

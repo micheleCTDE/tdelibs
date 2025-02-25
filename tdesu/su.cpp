@@ -36,7 +36,7 @@
 #include <tdeconfig.h>
 #include <kdebug.h>
 #include <tdelocale.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include "su.h"
 #include "kcookie.h"

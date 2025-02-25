@@ -23,7 +23,7 @@
 #include <tqpixmap.h>
 #include <tqlayout.h>
 #include <tdelocale.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 CupsdSplash::CupsdSplash(TQWidget *parent, const char *name)
 	: CupsdPage(parent, name)

@@ -37,7 +37,7 @@
 #include <kinstance.h>
 #include <tdeglobal.h>
 #include <tdeshortcut.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kkeydialog.h>
 
 using namespace KXMLGUI;

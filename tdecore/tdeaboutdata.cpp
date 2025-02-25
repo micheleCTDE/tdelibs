@@ -21,7 +21,7 @@
 
 
 #include <tdeaboutdata.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tqfile.h>
 #include <tqtextstream.h>
 

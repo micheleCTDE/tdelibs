@@ -25,7 +25,7 @@
 #include <tdeconfig.h>
 #include <kdesktopfile.h>
 #include <tdeglobal.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include <stdlib.h>
 

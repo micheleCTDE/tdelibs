@@ -34,7 +34,7 @@
 #include <tdeglobal.h>
 #include <tdeconfig.h>
 #include <ksimpleconfig.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include <iostream>
 

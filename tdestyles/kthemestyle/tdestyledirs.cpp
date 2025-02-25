@@ -22,7 +22,7 @@
 */
 
 #include <tqfile.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include "tdestyledirs.h"
 
 TDEStyleDirs* TDEStyleDirs::instance = 0;

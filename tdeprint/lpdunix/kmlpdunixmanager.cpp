@@ -27,7 +27,7 @@
 #include <tqtextstream.h>
 #include <tqregexp.h>
 #include <tdelocale.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kdebug.h>
 
 #include <stdlib.h>

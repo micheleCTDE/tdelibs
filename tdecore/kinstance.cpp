@@ -31,7 +31,7 @@
 #include "tdenetworkconnections.h"
 #endif
 #include "tdeaboutdata.h"
-#include "kstandarddirs.h"
+#include "tdestandarddirs.h"
 #include "kdebug.h"
 #include "tdeglobal.h"
 #include "kmimesourcefactory.h"

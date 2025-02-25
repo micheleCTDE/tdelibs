@@ -26,7 +26,7 @@
 #include <tdeapplication.h>
 #include <tqfile.h>
 #include <ksimpleconfig.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kstaticdeleter.h>
 #include <klargefile.h>
 #include <assert.h>

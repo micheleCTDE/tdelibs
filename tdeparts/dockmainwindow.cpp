@@ -27,7 +27,7 @@
 #include <kstatusbar.h>
 #include <kinstance.h>
 #include <khelpmenu.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tqapplication.h>
 
 #include <kdebug.h>

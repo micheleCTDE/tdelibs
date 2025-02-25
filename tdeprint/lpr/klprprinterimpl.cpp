@@ -21,7 +21,7 @@
 #include "kprinter.h"
 #include "kmlprmanager.h"
 
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tqfile.h>
 #include <stdlib.h>
 

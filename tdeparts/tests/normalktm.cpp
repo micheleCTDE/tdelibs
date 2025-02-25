@@ -8,7 +8,7 @@
 #include <tqdir.h>
 
 #include <kiconloader.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeapplication.h>
 #include <tdemessagebox.h>
 #include <tdeaction.h>

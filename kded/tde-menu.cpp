@@ -30,7 +30,7 @@
 #include "tdelocale.h"
 #include "kservice.h"
 #include "kservicegroup.h"
-#include "kstandarddirs.h"
+#include "tdestandarddirs.h"
 
 static TDECmdLineOptions options[] = {
    { "utf8", I18N_NOOP("Output data in UTF-8 instead of local encoding"), 0 },

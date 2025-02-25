@@ -26,7 +26,7 @@
 
 #include <kdebug.h>
 #include <tdeglobal.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <klineedit.h>
 #include <tdelocale.h>
 #include <tdeconfig.h>

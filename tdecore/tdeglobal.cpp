@@ -38,7 +38,7 @@
 #include <tdehardwaredevices.h>
 #include <tdenetworkconnections.h>
 #endif
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kinstance.h>
 #include "kstaticdeleter.h"
 

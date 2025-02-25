@@ -29,7 +29,7 @@
 #include <tdeglobalsettings.h>
 #include <tdelocale.h>
 #include <kprotocolinfo.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kurl.h>
 
 KFileSpeedBar::KFileSpeedBar( TQWidget *parent, const char *name )

@@ -51,7 +51,7 @@
 #include <tqlineedit.h>
 #include <tdelistbox.h>
 #include <tdelocale.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kdebug.h>
 #include <knuminput.h>
 

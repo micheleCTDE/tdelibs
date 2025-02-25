@@ -27,7 +27,7 @@
 #include <kdebug.h>
 #include <tdecmdlineargs.h>
 #include <tdeglobal.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include "stdaddressbook.h"
 

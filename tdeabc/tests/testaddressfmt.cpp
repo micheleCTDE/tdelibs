@@ -3,7 +3,7 @@
 #include <kdebug.h>
 #include <tdelocale.h>
 #include <tdecmdlineargs.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include "addressbook.h"
 #include "address.h"

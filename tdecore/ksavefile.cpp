@@ -38,7 +38,7 @@
 #include <kde_file.h>
 #include "tdeapplication.h"
 #include "ksavefile.h"
-#include "kstandarddirs.h"
+#include "tdestandarddirs.h"
 
 KSaveFile::KSaveFile(const TQString &filename, int mode)
  : mTempFile(true)

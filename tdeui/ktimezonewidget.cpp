@@ -22,7 +22,7 @@
 #include <tdefile.h>
 #include <tdelistview.h>
 #include <tdelocale.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <ktimezones.h>
 #include <ktimezonewidget.h>
 #include <tqpixmap.h>

@@ -33,7 +33,7 @@
 
 #include <klibloader.h>
 #include <tdeconfig.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kiconloader.h>
 #include <kdebug.h>
 #include <tdemessagebox.h>

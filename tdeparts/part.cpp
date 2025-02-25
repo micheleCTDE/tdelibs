@@ -37,7 +37,7 @@
 #include <tdetempfile.h>
 #include <tdemessagebox.h>
 #include <tdeio/job.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdefiledialog.h>
 #include <kdirnotify_stub.h>
 

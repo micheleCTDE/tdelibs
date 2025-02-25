@@ -31,7 +31,7 @@
 #include <tdelocale.h>
 #include <tdemessagebox.h>
 #include <ksimpleconfig.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kurlrequester.h>
 #include <tdelistview.h>
 #include <kbuttonbox.h>

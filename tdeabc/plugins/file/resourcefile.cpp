@@ -35,7 +35,7 @@
 #include <tdeio/scheduler.h>
 #include <tdelocale.h>
 #include <ksavefile.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include "formatfactory.h"
 #include "resourcefileconfig.h"

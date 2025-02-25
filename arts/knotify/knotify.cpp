@@ -63,7 +63,7 @@
 #include <kaudiomanagerplay.h>
 #endif
 #include <tdeprocess.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeuniqueapplication.h>
 #include <twin.h>
 

@@ -45,7 +45,7 @@
 #include <kiconloader.h>
 #include <kmimemagic.h>
 #include <krun.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kstringhandler.h>
 #include <kuserprofile.h>
 #include <kurlcompletion.h>

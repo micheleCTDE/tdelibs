@@ -34,7 +34,7 @@
 #include "tdeglobal.h"
 #include "kiconloader.h"
 #include "tdetempfile.h"
-#include "kstandarddirs.h"
+#include "tdestandarddirs.h"
 #include "tdehardwaredevices.h"
 #include "disksHelper.h"
 

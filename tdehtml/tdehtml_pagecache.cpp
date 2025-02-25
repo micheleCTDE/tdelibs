@@ -22,7 +22,7 @@
 
 #include <kstaticdeleter.h>
 #include <tdetempfile.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include <tqintdict.h>
 #include <tqtimer.h>

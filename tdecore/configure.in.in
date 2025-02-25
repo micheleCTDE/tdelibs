@@ -1,4 +1,4 @@
-dnl Compile in the exec prefix to help kstandarddirs in finding dynamic libs
+dnl Compile in the exec prefix to help tdestandarddirs in finding dynamic libs
 AC_DEFINE_UNQUOTED(__KDE_EXECPREFIX, "$exec_prefix", [execprefix or NONE if not set, for libloading])
 
 dnl Compile in kde_bindir to safely find tdesu_stub.

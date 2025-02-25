@@ -33,7 +33,7 @@
 #include <tdelocale.h>
 #include <tdecmdlineargs.h>
 #include <tdeglobal.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeaboutdata.h>
 #include <kinstance.h>
 #include <tdetempfile.h>

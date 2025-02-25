@@ -22,7 +22,7 @@
 #include <tdemainwindow.h>
 #include <klineedit.h>
 #include <tdelistview.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdetoolbarlabelaction.h>
 #include <ksqueezedtextlabel.h> 
 #include <kdebug.h>

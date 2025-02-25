@@ -23,7 +23,7 @@
 #include "kbookmarkimporter.h"
 #include <kdebug.h>
 #include <krun.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <ksavefile.h>
 #include <dcopref.h>
 #include <tqregexp.h>

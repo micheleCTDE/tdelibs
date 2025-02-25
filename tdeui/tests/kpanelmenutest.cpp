@@ -1,6 +1,6 @@
 #include "kpanelmenutest.h"
 #include <tdeapplication.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <dcopclient.h>
 
 TestWidget::TestWidget(TQWidget *parent, const char *name)

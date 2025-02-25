@@ -27,7 +27,7 @@
 #include <tdelocale.h>
 #include <kmdcodec.h>
 #include <ksavefile.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include <tqfile.h>
 #include <tqfileinfo.h>

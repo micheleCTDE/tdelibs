@@ -35,7 +35,7 @@
 #include <tdelocale.h>
 #include <dcopclient.h>
 #include <tdeapplication.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kdatastream.h>
 #include <kdebug.h>
 #include <kmimemagic.h>

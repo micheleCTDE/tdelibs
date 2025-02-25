@@ -28,7 +28,7 @@
 #include "tdeglobal.h"
 #include "tdeconfig.h"
 #include "tdeapplication.h"
-#include "kstandarddirs.h"
+#include "tdestandarddirs.h"
 
 #include "config.h"
 

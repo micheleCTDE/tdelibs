@@ -29,7 +29,7 @@
 #include <tqdir.h>
 #include <tqfileinfo.h>
 #include <tdelocale.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kurl.h>
 #include <kdebug.h>
 #include <tdemessagebox.h>

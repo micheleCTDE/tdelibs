@@ -31,7 +31,7 @@
 
 #include <klibloader.h>
 #include <kinstance.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kdebug.h>
 #include <kxmlguifactory.h>
 #include <tdelocale.h>

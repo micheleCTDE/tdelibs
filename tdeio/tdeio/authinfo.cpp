@@ -30,7 +30,7 @@
 #include <tqfile.h>
 
 #include <kdebug.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <ksavefile.h>
 #include <kstaticdeleter.h>
 #include <kde_file.h>

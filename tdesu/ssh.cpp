@@ -33,7 +33,7 @@
 
 #include <kdebug.h>
 #include <tdelocale.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include "ssh.h"
 #include "kcookie.h"

@@ -22,7 +22,7 @@ INCLUDES = -I$(top_srcdir)/tdecore $(all_includes)
 AM_LDFLAGS = $(QT_LDFLAGS) $(X_LDFLAGS) $(KDE_RPATH)
 
 check_PROGRAMS = tdeconfigtestgui klocaletest tdeprocesstest ksimpleconfigtest \
-	kstandarddirstest kurltest tdeuniqueapptest ktempfiletest krandomsequencetest \
+	tdestandarddirstest kurltest tdeuniqueapptest ktempfiletest krandomsequencetest \
 	kdebugtest ksocktest kstringhandlertest kcmdlineargstest tdeapptest \
 	kmemtest kidlservertest kidlclienttest dcopkonqtest kipctest \
 	cplusplustest kiconloadertest kresolvertest kmdcodectest knotifytest \
@@ -45,7 +45,7 @@ klocaletest_SOURCES = klocaletest.cpp
 #kcatalogue_SOURCES = kcatalogue.cpp libintl.cpp
 ksimpleconfigtest_SOURCES = ksimpleconfigtest.cpp
 kurltest_SOURCES = kurltest.cpp
-kstandarddirstest_SOURCES = kstandarddirstest.cpp
+tdestandarddirstest_SOURCES = tdestandarddirstest.cpp
 tdeprocesstest_SOURCES = tdeprocesstest.cpp
 tdeuniqueapptest_SOURCES = tdeuniqueapptest.cpp
 tdeapptest_SOURCES = tdeapptest.cpp

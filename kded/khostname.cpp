@@ -35,7 +35,7 @@
 #include <tdelocale.h>
 #include <tdeaboutdata.h>
 #include <tdeglobal.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeprocess.h>
 #include <kde_file.h>
 

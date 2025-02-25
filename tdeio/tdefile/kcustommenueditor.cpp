@@ -29,7 +29,7 @@
 #include <kiconloader.h>
 #include <tdelistview.h>
 #include <kservice.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeconfigbase.h>
 #include <kopenwith.h>
 

@@ -36,7 +36,7 @@
 #include <tdelocale.h>
 #include <tdemessagebox.h>
 #include <kpassdlg.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdewalletentry.h>
 #include <twin.h>
 

@@ -26,7 +26,7 @@
 #include <tqdir.h>
 #include <tdelocale.h>
 #include <tdeapplication.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kdebug.h>
 
 KMDBCreator::KMDBCreator(TQObject *parent, const char *name)

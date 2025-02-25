@@ -71,7 +71,7 @@
 #include <knotifyclient.h>
 #include <kprinter.h>
 #include <ksimpleconfig.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdestdaccel.h>
 #include <kstringhandler.h>
 #include <kurldrag.h>

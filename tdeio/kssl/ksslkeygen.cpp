@@ -29,7 +29,7 @@
 #include <tdemessagebox.h>
 #include <kopenssl.h>
 #include <kprogress.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdetempfile.h>
 #include <tdewallet.h>
 

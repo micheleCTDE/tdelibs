@@ -26,7 +26,7 @@
 #include <tdeglobal.h>
 #include <tdelocale.h>
 #include <tdeconfig.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <klibloader.h>
 #include <kstringhandler.h>
 #include <kstaticdeleter.h>

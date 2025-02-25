@@ -19,7 +19,7 @@
 #include <tdeglobal.h>
 #include <kiconloader.h>
 #include <kpushbutton.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kdebug.h>
 #include <tdelocale.h>
 #include <tdefiledialog.h>

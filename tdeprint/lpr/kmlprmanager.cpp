@@ -31,7 +31,7 @@
 #include <tqfileinfo.h>
 #include <tqptrlist.h>
 #include <tdelocale.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kdebug.h>
 #include <kprinter.h>
 #include <tdeprocess.h>

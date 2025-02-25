@@ -29,7 +29,7 @@
 #include <tqinputdialog.h>
 #include <tqmap.h>
 #include <tqvaluelist.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdelocale.h>
 #include <ksimpleconfig.h>
 #include <kdialogbase.h>

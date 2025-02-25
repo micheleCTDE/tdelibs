@@ -1,5 +1,5 @@
 #include <kiconloader.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeapplication.h>
 #include <tdeaction.h>
 #include <tdelocale.h>

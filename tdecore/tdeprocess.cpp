@@ -72,7 +72,7 @@
 #include <tqapplication.h>
 
 #include <kdebug.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kuser.h>
 
 

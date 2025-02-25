@@ -41,7 +41,7 @@
 #include <tdepopupmenu.h>
 #include <tdestdaccel.h>
 #include <kstdaction.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include "kswitchlanguagedialog.h"
 

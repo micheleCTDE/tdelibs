@@ -72,7 +72,7 @@ using namespace DOM;
 
 #include <dcopclient.h>
 #include <dcopref.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kstringhandler.h>
 #include <tdeio/job.h>
 #include <tdeio/global.h>

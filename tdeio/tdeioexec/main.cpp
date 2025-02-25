@@ -27,7 +27,7 @@
 #include <tqfile.h>
 
 #include <tdeapplication.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kdebug.h>
 #include <tdemessagebox.h>
 #include <tdeio/job.h>

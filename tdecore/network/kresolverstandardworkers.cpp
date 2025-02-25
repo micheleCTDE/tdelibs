@@ -45,7 +45,7 @@
 
 #include "kdebug.h"
 #include "tdeglobal.h"
-#include "kstandarddirs.h"
+#include "tdestandarddirs.h"
 #include "tdeapplication.h"
 
 #include "kresolver.h"

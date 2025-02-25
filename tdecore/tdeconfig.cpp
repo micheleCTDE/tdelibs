@@ -37,7 +37,7 @@
 
 #include "tdeconfig.h"
 #include "tdeglobal.h"
-#include "kstandarddirs.h"
+#include "tdestandarddirs.h"
 #include "kstaticdeleter.h"
 #include <tqtimer.h>
 

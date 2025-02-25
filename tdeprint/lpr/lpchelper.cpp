@@ -22,7 +22,7 @@
 #include "kmjob.h"
 #include "lprsettings.h"
 
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tqtextstream.h>
 #include <tqregexp.h>
 #include <kdebug.h>

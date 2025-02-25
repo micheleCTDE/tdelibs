@@ -31,7 +31,7 @@
 #include <kiconloader.h>
 #include <tdeprocess.h>
 #include <kpushbutton.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kstdguiitem.h>
 #include <klineedit.h>
 

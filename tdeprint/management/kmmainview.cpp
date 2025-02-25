@@ -53,7 +53,7 @@
 #include <klibloader.h>
 #include <kdialogbase.h>
 #include <ksimpleconfig.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeapplication.h>
 #include <tdeprocess.h>
 

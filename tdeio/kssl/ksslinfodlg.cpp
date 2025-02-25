@@ -39,7 +39,7 @@
 #include <ksqueezedtextlabel.h>
 #include <kurllabel.h>
 #include <kstdguiitem.h>
-//#include <kstandarddirs.h>
+//#include <tdestandarddirs.h>
 //#include <krun.h>
 #include <kcombobox.h>
 #include "ksslcertificate.h"

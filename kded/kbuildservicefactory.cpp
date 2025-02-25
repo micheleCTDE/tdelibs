@@ -24,7 +24,7 @@
 #include "kmimetype.h"
 
 #include <tdeglobal.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kmessageboxwrapper.h>
 #include <tdelocale.h>
 #include <kdebug.h>

@@ -50,7 +50,7 @@
 
 #include <tdeconfig.h>
 #include <kdebug.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include "process.h"
 #include "tdesu_pty.h"

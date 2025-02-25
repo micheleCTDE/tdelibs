@@ -86,7 +86,7 @@
 #include <tdeconfigdialog.h>
 
 #include <kdirlister.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdelistviewsearchline.h>
 #include <kiconviewsearchline.h>
 #include <kstaticdeleter.h>

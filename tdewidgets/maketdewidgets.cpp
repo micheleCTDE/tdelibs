@@ -21,7 +21,7 @@ static const char classHeader[] = 	"/**\n"
                                    	"*/\n"
 					"#include <tqwidgetplugin.h>\n";
 static const char classDef[] = "#ifndef EMBED_IMAGES\n"
-                                "#include <kstandarddirs.h>\n"
+                                "#include <tdestandarddirs.h>\n"
                                 "#endif\n"
                                 "\n"
                                 "class %PluginName : public TQWidgetPlugin\n"

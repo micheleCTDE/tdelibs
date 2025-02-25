@@ -45,7 +45,7 @@
 #include <tdelocale.h>
 #include <tdeprocess.h>
 #include <kservice.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kuser.h>
 
 #include <X11/Xlib.h>

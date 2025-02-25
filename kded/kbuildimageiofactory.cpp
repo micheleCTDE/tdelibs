@@ -21,7 +21,7 @@
 #include "kresourcelist.h"
 
 #include <tdeglobal.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kdebug.h>
 #include <tdelocale.h>
 #include <assert.h>

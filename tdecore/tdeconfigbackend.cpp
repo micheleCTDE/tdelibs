@@ -45,7 +45,7 @@
 #include <tdeglobal.h>
 #include <tdeprocess.h>
 #include <tdelocale.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <ksavefile.h>
 #include <kurl.h>
 #include <kde_file.h>

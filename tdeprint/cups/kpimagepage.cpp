@@ -35,7 +35,7 @@
 #include <tdelocale.h>
 #include <knuminput.h>
 #include <kseparator.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 KPImagePage::KPImagePage(DrMain *driver, TQWidget *parent, const char *name)
 : KPrintDialogPage(parent, name)

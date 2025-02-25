@@ -6,7 +6,7 @@
 #include <tdecmdlineargs.h>
 #include <kdebug.h>
 #include <tdeglobal.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <dcopclient.h>
 #include <tdewallet.h>
 

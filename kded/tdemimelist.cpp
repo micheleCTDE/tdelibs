@@ -2,7 +2,7 @@
 #include <kservice.h>
 #include <kmimetype.h>
 #include <assert.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kservicegroup.h>
 #include <kimageio.h>
 #include <kuserprofile.h>

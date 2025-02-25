@@ -29,7 +29,7 @@
 #include <tdeprocio.h>
 #include <tdelocale.h>
 #include <tdeglobalsettings.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kdebug.h>
 #include <stdio.h>
 #include <stdlib.h>

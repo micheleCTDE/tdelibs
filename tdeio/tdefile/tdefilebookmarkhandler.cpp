@@ -22,7 +22,7 @@
 #include <kbookmarkimporter.h>
 #include <kbookmarkdombuilder.h>
 #include <tdepopupmenu.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include "tdefiledialog.h"
 #include "tdefilebookmarkhandler.h"

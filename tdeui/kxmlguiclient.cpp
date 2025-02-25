@@ -29,7 +29,7 @@
 #include <tqguardedptr.h>
 
 #include <kinstance.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kdebug.h>
 #include <tdeaction.h>
 #include <tdeapplication.h>

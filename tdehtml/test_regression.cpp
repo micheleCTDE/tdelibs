@@ -31,7 +31,7 @@
 #include <signal.h>
 
 #include <tdeapplication.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tqimage.h>
 #include <tqfile.h>
 #include "test_regression.h"

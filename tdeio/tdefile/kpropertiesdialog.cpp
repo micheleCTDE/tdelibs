@@ -99,7 +99,7 @@ extern "C" {
 #include <tdelocale.h>
 #include <tdeglobal.h>
 #include <tdeglobalsettings.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeio/job.h>
 #include <tdeio/chmodjob.h>
 #include <tdeio/renamedlg.h>

@@ -1,4 +1,4 @@
-/* This file is part of the KDE libraries
+/* This file is part of the TDE libraries
    Copyright (C) 1999 Sirtaj Singh Kang <taj@kde.org>
    Copyright (C) 1999 Stephan Kulow <coolo@kde.org>
    Copyright (C) 1999 Waldo Bastian <bastian@kde.org>
@@ -46,7 +46,7 @@
 #include <tqstring.h>
 #include <tqstringlist.h>
 
-#include "kstandarddirs.h"
+#include "tdestandarddirs.h"
 #include "tdeconfig.h"
 #include "kinstance.h"
 #include "kshell.h"
@@ -74,7 +74,7 @@ public:
    TQStringList xdgconf_prefixes;
 };
 
-// Singleton, with data shared by all kstandarddirs instances.
+// Singleton, with data shared by all tdestandarddirs instances.
 // Used in static methods like findExe()
 class TDEStandardDirsSingleton
 {

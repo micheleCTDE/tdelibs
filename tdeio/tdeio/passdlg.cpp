@@ -31,7 +31,7 @@
 #include <kiconloader.h>
 #include <klineedit.h>
 #include <tdelocale.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 using namespace TDEIO;
 

@@ -28,7 +28,7 @@
 #include <kcharsets.h>
 #include <dcopclient.h>
 #include <tdeprotocolmanager.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include <tdesu/client.h>
 #include <tdeio/slaveconfig.h>

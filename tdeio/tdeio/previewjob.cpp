@@ -45,7 +45,7 @@
 #include <ktrader.h>
 #include <kmdcodec.h>
 #include <tdeglobal.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include <tdeio/kservice.h>
 

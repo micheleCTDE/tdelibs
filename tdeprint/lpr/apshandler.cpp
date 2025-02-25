@@ -30,7 +30,7 @@
 #include <tqdir.h>
 #include <tqtextstream.h>
 #include <tqvaluestack.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdelocale.h>
 #include <kdebug.h>
 

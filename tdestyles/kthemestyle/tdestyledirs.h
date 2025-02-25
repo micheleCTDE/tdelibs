@@ -25,7 +25,7 @@
 
 #include <tqsettings.h>
 #include <tqstringlist.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 /**
 * @short Access to the standard KDE directories for the pixmap style

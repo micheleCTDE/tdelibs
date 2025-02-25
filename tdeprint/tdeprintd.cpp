@@ -31,7 +31,7 @@
 #include <tqlabel.h>
 #include <kpushbutton.h>
 #include <kiconloader.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <twin.h>
 #include <tdeapplication.h>
 #include <tqlayout.h>

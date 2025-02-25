@@ -55,7 +55,7 @@ using namespace DOM;
 #include "tdehtmlview.h"
 #include "tdehtml_part.h"
 
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kcharsets.h>
 #include <tdeglobal.h>
 #include <tdeconfig.h>

@@ -34,7 +34,7 @@
 #include <tqdir.h>
 #include <tqguardedptr.h>
 #include <tdeapplication.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeglobal.h>
 #include <tdeconfig.h>
 #include <krun.h>

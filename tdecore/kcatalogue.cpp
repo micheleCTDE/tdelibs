@@ -24,7 +24,7 @@
 #include <kdebug.h>
 
 #include "kcatalogue.h"
-#include "kstandarddirs.h"
+#include "tdestandarddirs.h"
 
 char *k_nl_find_msg(struct kde_loaded_l10nfile *domain_file,
 	       const char *msgid);

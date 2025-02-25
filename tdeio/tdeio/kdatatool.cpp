@@ -20,7 +20,7 @@
 
 #include "kdatatool.h"
 
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <klibloader.h>
 #include <kdebug.h>
 #include <kinstance.h>

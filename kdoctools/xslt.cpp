@@ -6,7 +6,7 @@
 #include <libxml/parserInternals.h>
 #include <libxml/catalog.h>
 #include <kdebug.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tqdir.h>
 #include <tqregexp.h>
 #include <xslt.h>

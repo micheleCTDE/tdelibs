@@ -30,7 +30,7 @@
 #include <tqtextstream.h>
 #include <tdelocale.h>
 #include <kdebug.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 LPRngToolHandler::LPRngToolHandler(KMManager *mgr)
 : LprHandler("lprngtool", mgr)

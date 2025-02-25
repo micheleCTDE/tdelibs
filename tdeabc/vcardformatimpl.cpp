@@ -22,7 +22,7 @@
 
 #include <kdebug.h>
 #include <kmdcodec.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdetempfile.h>
 
 #include <VCard.h>

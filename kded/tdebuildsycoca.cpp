@@ -45,7 +45,7 @@
 #include <tdeglobal.h>
 #include <kdebug.h>
 #include <kdirwatch.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <ksavefile.h>
 #include <tdelocale.h>
 #include <tdeaboutdata.h>

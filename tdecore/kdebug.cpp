@@ -29,7 +29,7 @@
 #include "tdeapplication.h"
 #include "tdeglobal.h"
 #include "kinstance.h"
-#include "kstandarddirs.h"
+#include "tdestandarddirs.h"
 
 #include <tqmessagebox.h>
 #include <tdelocale.h>

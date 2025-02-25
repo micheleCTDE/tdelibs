@@ -40,7 +40,7 @@
 #include "kssl.h"
 
 #include <kdebug.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <ksock.h>
 #include <ksockaddr.h>
 

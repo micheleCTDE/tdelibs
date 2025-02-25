@@ -25,7 +25,7 @@
 #include <tqstringlist.h>
 
 #include <tdeconfig.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include <tdeglobal.h>
 #include <tdelocale.h>

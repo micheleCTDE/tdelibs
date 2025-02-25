@@ -21,7 +21,7 @@
 #include <flowsystem.h>
 #include <ksimpleconfig.h>
 #include <tdeprocess.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tqdir.h>
 #include <tqfile.h>
 #include "kartsserver.h"

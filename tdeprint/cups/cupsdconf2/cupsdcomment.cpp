@@ -22,7 +22,7 @@
 #include <tqfile.h>
 #include <tqregexp.h>
 #include <tdelocale.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 TQString Comment::comment()
 {

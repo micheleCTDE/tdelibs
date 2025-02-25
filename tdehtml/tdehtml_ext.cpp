@@ -54,7 +54,7 @@
 #include <kstringhandler.h>
 #include <tdeapplication.h>
 #include <tdemessagebox.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <krun.h>
 #include <kurifilter.h>
 #include <kiconloader.h>

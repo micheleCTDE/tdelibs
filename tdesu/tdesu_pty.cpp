@@ -41,7 +41,7 @@
 #include <tqcstring.h>
 
 #include <kdebug.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include "tdesu_pty.h"
 
 // stdlib.h is meant to declare the prototypes but doesn't :(

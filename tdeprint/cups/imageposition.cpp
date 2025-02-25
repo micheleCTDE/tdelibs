@@ -20,7 +20,7 @@
 #include "imageposition.h"
 
 #include <tqpainter.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 static void draw3DPage(TQPainter *p, TQRect r)
 {

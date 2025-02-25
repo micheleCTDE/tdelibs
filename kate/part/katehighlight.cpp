@@ -41,7 +41,7 @@
 #include <tdepopupmenu.h>
 #include <tdeglobalsettings.h>
 #include <kdebug.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdemessagebox.h>
 #include <kstaticdeleter.h>
 #include <tdeapplication.h>

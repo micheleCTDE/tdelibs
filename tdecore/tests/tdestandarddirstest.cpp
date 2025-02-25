@@ -1,7 +1,7 @@
 #include <tdeapplication.h>
 #include <kdebug.h>
 #include <kinstance.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeconfig.h>
 
 int main(int argc, char **argv)

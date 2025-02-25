@@ -21,7 +21,7 @@
 #include "kprinter.h"
 
 #include <tqfile.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdelocale.h>
 
 KLpdPrinterImpl::KLpdPrinterImpl(TQObject *parent, const char *name)

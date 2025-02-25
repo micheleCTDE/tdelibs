@@ -54,7 +54,7 @@
 #include <tdetoolbar.h>
 #include <tdetoolbarbutton.h>
 #include <kurl.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kstringhandler.h>
 
 class TDEToggleAction::TDEToggleActionPrivate

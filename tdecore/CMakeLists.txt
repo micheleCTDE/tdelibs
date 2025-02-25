@@ -57,8 +57,8 @@ install( FILES
     tdelocale.h kicontheme.h kiconloader.h kdebug.h twinmodule.h
     twin.h krootprop.h tdeshortcut.h kkeynative.h tdeaccel.h
     tdeglobalaccel.h tdestdaccel.h tdeshortcutlist.h kcatalogue.h
-    kregexp.h kcompletion.h kstringhandler.h kstddirs.h
-    kstandarddirs.h tdeglobal.h tdeglobalsettings.h ksharedptr.h
+    kregexp.h kcompletion.h kstringhandler.h
+    kstandarddirs.h tdestandarddirs.h tdeglobal.h tdeglobalsettings.h ksharedptr.h
     kallocator.h kvmallocator.h tdecrash.h krfcdate.h kinstance.h
     kpalette.h kipc.h klibloader.h tdetempfile.h ksavefile.h
     krandomsequence.h knotifyclient.h kiconeffect.h kaudioplayer.h
@@ -107,7 +107,7 @@ set( target tdecore )
 set( ${target}_SRCS
   libintl.cpp tdeapplication.cpp kdebug.cpp netwm.cpp
   tdeconfigbase.cpp tdeconfig.cpp ksimpleconfig.cpp tdeconfigbackend.cpp
-  kmanagerselection.cpp kdesktopfile.cpp kstandarddirs.cpp
+  kmanagerselection.cpp kdesktopfile.cpp tdestandarddirs.cpp
   ksock.cpp kpty.cpp tdeprocess.cpp tdeprocctrl.cpp tdelocale.cpp
   krfcdate.cpp kiconeffect.cpp kicontheme.cpp kiconloader.cpp
   twin.cpp twinmodule.cpp krootprop.cpp kcharsets.cpp

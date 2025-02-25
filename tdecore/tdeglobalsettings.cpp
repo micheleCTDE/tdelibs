@@ -42,7 +42,7 @@ static TQRgb qt_colorref2qrgb(COLORREF col)
 #include <kdebug.h>
 #include <tdeglobal.h>
 #include <tdeshortcut.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kcharsets.h>
 #include <tdeaccel.h>
 #include <tdelocale.h>

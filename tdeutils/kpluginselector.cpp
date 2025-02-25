@@ -41,7 +41,7 @@
 #include <kdialog.h>
 #include <tdeglobal.h>
 #include <tdeglobalsettings.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <ktabctl.h>
 #include <tdecmoduleinfo.h>
 #include <tqvaluelist.h>

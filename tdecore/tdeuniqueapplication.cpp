@@ -35,7 +35,7 @@
 
 #include <dcopclient.h>
 #include <tdecmdlineargs.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeaboutdata.h>
 
 #if defined TQ_WS_X11

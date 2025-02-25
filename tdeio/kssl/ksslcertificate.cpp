@@ -35,7 +35,7 @@
 #include "ksslcertchain.h"
 #include "ksslutils.h"
 
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kmdcodec.h>
 #include <tdelocale.h>
 #include <tqdatetime.h>

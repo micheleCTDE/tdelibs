@@ -35,7 +35,7 @@
 #include <tdelistbox.h>
 #include <tdelocale.h>
 #include <kiconloader.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kdebug.h>
 
 KMInstancePage::KMInstancePage(TQWidget *parent, const char *name)

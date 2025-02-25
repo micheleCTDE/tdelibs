@@ -18,7 +18,7 @@
 
 #include "tdetempfile.h"
 #include "tdeapplication.h"
-#include "kstandarddirs.h"
+#include "tdestandarddirs.h"
 #include <tqstring.h>
 
 #include <unistd.h>

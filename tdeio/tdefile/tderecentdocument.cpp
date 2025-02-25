@@ -27,7 +27,7 @@
  */
 #include <tderecentdocument.h>
 #include <ksimpleconfig.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeapplication.h>
 #include <kurl.h>
 #include <kdebug.h>

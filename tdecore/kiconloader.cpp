@@ -29,7 +29,7 @@
 #include <tdeapplication.h>
 #include <kipc.h>
 #include <kdebug.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeglobal.h>
 #include <tdeconfig.h>
 #include <ksimpleconfig.h>

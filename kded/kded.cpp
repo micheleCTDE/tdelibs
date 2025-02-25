@@ -43,7 +43,7 @@
 #include <tdeprocess.h>
 #include <kdebug.h>
 #include <kdirwatch.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kdatastream.h>
 #include <tdeio/global.h>
 #include <kservicetype.h>

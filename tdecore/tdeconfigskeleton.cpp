@@ -23,7 +23,7 @@
 #include <tqvariant.h>
 
 #include <tdeconfig.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeglobal.h>
 #include <tdeglobalsettings.h>
 #include <kdebug.h>

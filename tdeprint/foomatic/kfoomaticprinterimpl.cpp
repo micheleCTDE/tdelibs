@@ -20,7 +20,7 @@
 #include "kfoomaticprinterimpl.h"
 #include "kprinter.h"
 
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdelocale.h>
 
 KFoomaticPrinterImpl::KFoomaticPrinterImpl(TQObject *parent, const char *name, const TQStringList & /*args*/)

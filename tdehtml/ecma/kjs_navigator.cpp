@@ -22,7 +22,7 @@
 
 #include <tdelocale.h>
 
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeconfig.h>
 #include <kdebug.h>
 

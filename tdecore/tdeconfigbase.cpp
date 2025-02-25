@@ -35,7 +35,7 @@
 #include "tdeconfigbase.h"
 #include "tdeconfigbackend.h"
 #include "kdebug.h"
-#include "kstandarddirs.h"
+#include "tdestandarddirs.h"
 #include "kstringhandler.h"
 
 class TDEConfigBase::TDEConfigBasePrivate

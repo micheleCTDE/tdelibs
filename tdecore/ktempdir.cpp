@@ -51,7 +51,7 @@
 #include "tdeapplication.h"
 #include "kinstance.h"
 #include "ktempdir.h"
-#include "kstandarddirs.h"
+#include "tdestandarddirs.h"
 #include "tdeprocess.h"
 #include <kdebug.h>
 #include "kde_file.h"

@@ -35,7 +35,7 @@
 #include <tdecompletionbox.h>
 #include <tdeconfig.h>
 #include <kcursor.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kstaticdeleter.h>
 #include <tdestdaccel.h>
 #include <kurldrag.h>

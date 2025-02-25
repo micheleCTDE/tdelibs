@@ -31,7 +31,7 @@
 #include <tqtextstream.h>
 
 #include <tdeaction.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdelocale.h>
 #include <kicontheme.h>
 #include <kiconloader.h>

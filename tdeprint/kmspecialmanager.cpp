@@ -25,7 +25,7 @@
 #include "driver.h"
 
 #include <tqfile.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeglobal.h>
 #include <ksimpleconfig.h>
 #include <tdelocale.h>

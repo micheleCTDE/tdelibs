@@ -36,7 +36,7 @@ using namespace std;
 #include <kdebug.h>
 #include <klibloader.h>
 #include <tdeglobal.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include "runner.h"
 #include "tester.h"

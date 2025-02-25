@@ -28,7 +28,7 @@
 
 #include <zlib.h>
 #include <tqfile.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeconfig.h>
 #include <tdelocale.h>
 #include <kdebug.h>

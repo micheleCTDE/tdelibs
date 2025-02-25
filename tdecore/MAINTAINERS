@@ -59,7 +59,7 @@ ksavefile.cpp		Waldo Bastian <bastian@kde.org>
 tdeshortcut.cpp		Ellis Whitehead <ellis@kde.org>
 ksimpleconfig.cpp	Waldo Bastian <bastian@kde.org>
 ksocks.cpp
-kstandarddirs.cpp	Waldo Bastian <bastian@kde.org>
+tdestandarddirs.cpp	Waldo Bastian <bastian@kde.org>
 tdestartupinfo.cpp	Lubos Lunak <l.lunak@kde.org>
 kstaticdeleter.cpp	Stephan Kulow <coolo@kde.org>
 tdestdaccel.cpp		Ellis Whitehead <ellis@kde.org>

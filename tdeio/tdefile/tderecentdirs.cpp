@@ -27,7 +27,7 @@
  */
 #include <tderecentdirs.h>
 #include <ksimpleconfig.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeglobalsettings.h>
 
 #define MAX_DIR_HISTORY 3

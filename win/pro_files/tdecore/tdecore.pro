@@ -45,7 +45,7 @@ kurldrag.cpp \
 kurl.cpp \
 kidna.cpp \
 kstaticdeleter.cpp \
-kstandarddirs.cpp \
+tdestandarddirs.cpp \
 tdeconfig.cpp \
 tdeconfigdialogmanager.cpp \
 kcharsets.cpp \

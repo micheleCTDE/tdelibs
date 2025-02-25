@@ -36,7 +36,7 @@
 #include <tdeprotocolmanager.h>
 #include <kprotocolinfo.h>
 #include <krun.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdetempfile.h>
 #include <kurl.h>
 

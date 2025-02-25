@@ -38,7 +38,7 @@
 
 #include "tdeprintcheck.h"
 
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kdebug.h>
 #include <kextsock.h>
 #include <tqfile.h>

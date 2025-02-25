@@ -22,7 +22,7 @@
 #include "kpipeprocess.h"
 #include "lprsettings.h"
 
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeprocess.h>
 #include <kdebug.h>
 

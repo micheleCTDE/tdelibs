@@ -20,7 +20,7 @@
 #include "sidepixmap.h"
 
 #include <tqpainter.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 SidePixmap::SidePixmap(TQWidget *parent, const char *name)
 : TQFrame(parent, name)

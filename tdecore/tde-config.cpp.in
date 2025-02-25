@@ -1,7 +1,7 @@
 #include <tdecmdlineargs.h>
 #include <tdelocale.h>
 #include <kinstance.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeglobal.h>
 #include <tdeglobalsettings.h>
 #include <stdio.h>

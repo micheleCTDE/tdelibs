@@ -23,7 +23,7 @@
 #include <kdebug.h>
 #include <tdeconfigbase.h>
 #include <tdeglobal.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kdesktopfile.h>
 #include <kservice.h>
 

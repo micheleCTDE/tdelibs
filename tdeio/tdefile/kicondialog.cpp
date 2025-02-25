@@ -23,7 +23,7 @@
 #include <tdeapplication.h>
 #include <tdelocale.h>
 #include <tdeglobal.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kiconloader.h>
 #include <kprogress.h>
 #include <kiconview.h>

@@ -23,7 +23,7 @@
 #include <tqbuffer.h>
 
 #include <kuserprofile.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kstaticdeleter.h>
 #include <kdebug.h>
 

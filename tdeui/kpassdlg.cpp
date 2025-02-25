@@ -41,7 +41,7 @@
 #include <tdemessagebox.h>
 #include <tdeaboutdialog.h>
 #include <tdeconfig.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kprogress.h>
 
 #include <sys/time.h>

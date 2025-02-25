@@ -27,7 +27,7 @@
 #include <kurl.h>
 #include <tdeglobal.h>
 #include <tdelocale.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kinstance.h>
 
 #include "tdeio_help.h"

@@ -27,7 +27,7 @@
 #include <kuserprofile.h>
 #include <tdetempfile.h>
 #include <kdebug.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <assert.h>
 
 using namespace KParts;

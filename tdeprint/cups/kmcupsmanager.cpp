@@ -44,7 +44,7 @@
 #include <tdeapplication.h>
 #include <tdelocale.h>
 #include <tdeconfig.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdesocketbase.h>
 #include <klibloader.h>
 #include <tdemessagebox.h>

@@ -16,7 +16,7 @@
 #include <libxslt/transform.h>
 #include <libxslt/xsltutils.h>
 #include <tqstring.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kinstance.h>
 #include <xslt.h>
 #include <tqfile.h>

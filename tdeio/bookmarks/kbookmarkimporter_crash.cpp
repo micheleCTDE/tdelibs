@@ -23,7 +23,7 @@
 #include <tdelocale.h>
 #include <kdebug.h>
 #include <tdeapplication.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tqfile.h>
 #include <tqdir.h>
 #include <tqstring.h>

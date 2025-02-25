@@ -27,7 +27,7 @@
 
 #include "tdeapplication.h"
 #include "klibloader.h"
-#include "kstandarddirs.h"
+#include "tdestandarddirs.h"
 #include "kdebug.h"
 #include "tdelocale.h"
 

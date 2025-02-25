@@ -13,7 +13,7 @@
 #include <tqfile.h>
 
 #include <tdeparts/genericfactory.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include <tdehtmlview.h>
 

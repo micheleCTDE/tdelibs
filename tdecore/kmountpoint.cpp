@@ -25,7 +25,7 @@
 
 #include <tqfile.h>
 
-#include "kstandarddirs.h"
+#include "tdestandarddirs.h"
 
 #include "kmountpoint.h"
 

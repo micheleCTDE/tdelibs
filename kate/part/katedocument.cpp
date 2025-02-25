@@ -68,7 +68,7 @@
 #include <kencodingfiledialog.h>
 #include <tdetempfile.h>
 #include <kmdcodec.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include <tqtimer.h>
 #include <tqfile.h>

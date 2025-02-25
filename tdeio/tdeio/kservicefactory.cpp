@@ -27,7 +27,7 @@
 #include <tdelocale.h>
 #include <kdebug.h>
 #include <tdeglobal.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kstaticdeleter.h>
 
 KServiceFactory::KServiceFactory()

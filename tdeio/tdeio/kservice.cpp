@@ -45,7 +45,7 @@
 #include <kiconloader.h>
 #include <tdelocale.h>
 #include <tdeconfigbase.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <dcopclient.h>
 
 #include "kservicefactory.h"

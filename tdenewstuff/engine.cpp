@@ -28,7 +28,7 @@
 #include <tdeio/job.h>
 #include <tdelocale.h>
 #include <tdemessagebox.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include "knewstuff.h"
 #include "downloaddialog.h"

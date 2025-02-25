@@ -27,7 +27,7 @@
 #include <tdemacros.h>
 #include <tdelocale.h>
 #include <tdemessagebox.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kiconloader.h>
 #include <kdialogbase.h>
 #include <klibloader.h>

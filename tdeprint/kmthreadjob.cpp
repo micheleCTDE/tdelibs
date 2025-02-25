@@ -24,7 +24,7 @@
 #include <tqfile.h>
 #include <tqtextstream.h>
 #include <tqstringlist.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 
 #include <errno.h>
 #include <sys/types.h>

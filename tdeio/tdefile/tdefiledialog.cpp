@@ -65,7 +65,7 @@
 #include <kpushbutton.h>
 #include <tderecentdirs.h>
 #include <kshell.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <kstdguiitem.h>
 #include <kstaticdeleter.h>
 #include <tdetoolbar.h>

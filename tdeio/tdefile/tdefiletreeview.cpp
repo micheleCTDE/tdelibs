@@ -26,7 +26,7 @@
 #include <tdefileitem.h>
 #include <tdefileview.h>
 #include <kmimetype.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <stdlib.h>
 #include <assert.h>
 #include <tdeio/job.h>

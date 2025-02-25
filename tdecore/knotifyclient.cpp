@@ -24,7 +24,7 @@
 #include <tqptrstack.h>
 
 #include <tdeapplication.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeapplication.h>
 #include <tdeconfig.h>
 #include <dcopclient.h>

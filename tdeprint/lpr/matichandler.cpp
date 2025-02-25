@@ -30,7 +30,7 @@
 #include "foomatic2loader.h"
 
 #include <tdelocale.h>
-#include <kstandarddirs.h>
+#include <tdestandarddirs.h>
 #include <tdeapplication.h>
 #include <kdebug.h>
 #include <tdeprocess.h>
