@@ -31,7 +31,7 @@ tde_add_library( tdeconfigtest SHARED AUTOMOC
 )
 
 set( CHECKS
-  tdeconfigtestgui klocaletest tdeprocesstest ksimpleconfigtest kstddirstest
+  tdeconfigtestgui klocaletest tdeprocesstest ksimpleconfigtest kstandarddirstest
   tdeuniqueapptest ktempfiletest krandomsequencetest kdebugtest
   ksocktest kstringhandlertest kcmdlineargstest tdeapptest kmemtest
   dcopkonqtest kipctest cplusplustest kiconloadertest kresolvertest

@@ -20,8 +20,8 @@
   Boston, MA 02110-1301, USA.
 */
 
-#ifndef SSK_KSTDDIRS_H
-#define SSK_KSTDDIRS_H
+#ifndef _KSTANDARDDIRS_H
+#define _KSTANDARDDIRS_H
 
 #include <tqstring.h>
 #include <tqdict.h>
@@ -726,4 +726,4 @@ TDECORE_EXPORT TQString locateLocal( const char *type, const TQString& filename,
 
 /*! @} */
 
-#endif // SSK_KSTDDIRS_H
+#endif // _KSTANDARDDIRS_H
