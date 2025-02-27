@@ -28,18 +28,18 @@ set( POT_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../tde-i18n/template/messages/t
 
 ##### verify tqt3 sources #######################
 
-if( NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../../dependencies/tqt3/src )
+if( NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../../dependencies/tqt/src )
   tde_message_fatal( "TQt3 source code is required but not found" )
 endif( )
 
 
 ##### prepare tqt3/src/xml/qxml.cpp #############
 
-if( EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../../dependencies/tqt3/src/xml/qxml.cpp )
+if( EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../../dependencies/tqt/src/xml/qxml.cpp )
   # hide "#define" to allow strings to be extracted using xgettext
-  file( READ ${CMAKE_CURRENT_SOURCE_DIR}/../../dependencies/tqt3/src/xml/qxml.cpp _tqt_qxml )
+  file( READ ${CMAKE_CURRENT_SOURCE_DIR}/../../dependencies/tqt/src/xml/qxml.cpp _tqt_qxml )
   string( REGEX REPLACE "\n(#define[^\n]*)(TQT_TRANSLATE_NOOP)" "\n/*\\1*/\\2" _tqt_qxml ${_tqt_qxml} )
-  file( WRITE ${CMAKE_CURRENT_SOURCE_DIR}/../../dependencies/tqt3/src/xml/qxml.cpp.tde_l10n "${_tqt_qxml}" )
+  file( WRITE ${CMAKE_CURRENT_SOURCE_DIR}/../../dependencies/tqt/src/xml/qxml.cpp.tde_l10n "${_tqt_qxml}" )
 endif( )
 
 
@@ -107,8 +107,8 @@ tde_l10n_create_template(
     "."
     "tdeabc/scripts/entrylist.tde_l10n"
     "tdecore/tde-config.cpp.cmake"
-    "../../dependencies/tqt3/src"
-    "../../dependencies/tqt3/src/xml/qxml.cpp.tde_l10n"
+    "../../dependencies/tqt/src"
+    "../../dependencies/tqt/src/xml/qxml.cpp.tde_l10n"
   EXCLUDES
     "/test/" "/tests/"
     "^arts/kde/mcop-dcop/"
@@ -127,7 +127,7 @@ tde_l10n_create_template(
     "^tdeprint/"
     "^tdeui/colors/"
     "^tdestyles/.*/config/"
-    "/dependencies/tqt3/src/xml/qxml.cpp$"
+    "/dependencies/tqt/src/xml/qxml.cpp$"
   KEYWORDS
     tr tr:1,2
     translate translate:1,2
