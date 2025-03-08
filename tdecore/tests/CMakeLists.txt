@@ -30,23 +30,41 @@ tde_add_library( tdeconfigtest SHARED AUTOMOC
   EXCLUDE_FROM_ALL
 )
 
-set( CHECKS
-  tdeconfigtestgui klocaletest tdeprocesstest ksimpleconfigtest tdestandarddirstest
-  tdeuniqueapptest ktempfiletest krandomsequencetest kdebugtest
-  ksocktest kstringhandlertest kcmdlineargstest tdeapptest kmemtest
-  dcopkonqtest kipctest cplusplustest kiconloadertest kresolvertest
-  kmdcodectest knotifytest ksortablevaluelisttest krfcdatetest testqtargs
-  tdeprociotest kcharsetstest kcalendartest kmacroexpandertest kshelltest
-  kxerrorhandlertest startserviceby kglobaltest ktimezonestest
+set( AUTOMATED_CHECKS
+  kcharsetstest kglobaltest kmacroexpandertest krfcdatetest
+  kstringhandlertest kurltest tdestdacceltest
+
+  # cplusplustest      # -- skip (doesn't error on errors)
+  # ksimpleconfigtest  # -- skip (doesn't error on errors)
+  # ksortablevaluelist # -- skip (doesn't error on errors)
+  # ksocktest          # -- skip due to DNS failure
 )
 
+# Tests that require some graphical interaction / confirmation.
+set( MANUAL_CHECKS_GUI
+  kdebugtest klocaletest knotifytest kxerrorhandlertest
+  startserviceby tdeconfigtestgui tdeprocesstest testqtargs
+)
 
-foreach( _check ${CHECKS} )
-  tde_add_check_executable( ${_check} AUTOMOC LINK tdeconfigtest-shared )
+# Tests that require some interaction using a terminal
+set( MANUAL_CHECKS_TUI
+  dcopkonqtest kcalendartest kcmdlineargstest kiconloadertest
+  kipctest kmemtest krandomsequencetest kresolvertest
+  kmdcodectest kshelltest ktempfiletest ktimezonestest
+  tdeapptest tdeprociotest tdestandarddirstest tdeuniqueapptest
+)
+
+foreach( _check ${AUTOMATED_CHECKS} )
+  tde_add_check_executable( ${_check} AUTOMOC LINK tdeconfigtest-shared TEST )
 endforeach( )
 
-tde_add_check_executable( kurltest        AUTOMOC LINK tdeconfigtest-shared TEST )
-tde_add_check_executable( tdestdacceltest AUTOMOC LINK tdeconfigtest-shared TEST )
+foreach( _check ${MANUAL_CHECKS_GUI})
+  tde_add_check_executable( ${_check} AUTOMOC LINK tdeconfigtest-shared )
+endforeach()
+
+foreach( _check ${MANUAL_CHECKS_TUI})
+  tde_add_check_executable( ${_check} AUTOMOC LINK tdeconfigtest-shared )
+endforeach()
 
 tde_add_check_executable( kidlservertest AUTOMOC SOURCES KIDLTest.cpp KIDLTest.skel
   LINK tdeconfigtest-shared )

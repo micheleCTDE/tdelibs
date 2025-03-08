@@ -59,6 +59,12 @@ int main(int argc, char *argv[])
   a = KRFCDate::parseDateISO8601("1994-01-01");
   check( "1994-01-01", a, b );
 
+  a = KRFCDate::parseDateISO8601("1994-01-01T12");
+  check("1994-01-01T12", a, b);
+
+  a = KRFCDate::parseDateISO8601("1994-01-01T12:00");
+  check("1994-01-01T12:00", a, b);
+
   b = 0;
 
   // pass RFC date to ISO parser
