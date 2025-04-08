@@ -306,6 +306,7 @@ class TDECORE_EXPORT TDEHardwareDevices : public TQObject
 		TDEDeviceIDMap* dpy_id_map;
 		
 		TDECPUDeviceCache m_cpuByPathCache;
+		TQStringList m_unclassifiedDevices;
 
 	friend class TDEGenericDevice;
 	friend class TDEStorageDevice;
