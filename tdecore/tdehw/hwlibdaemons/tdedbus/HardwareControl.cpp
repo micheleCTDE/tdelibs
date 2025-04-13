@@ -23,6 +23,7 @@
 #include <tqtimer.h>
 #include <tqdbusmessage.h>
 
+#include "common.h"
 #include "HardwareControl.h"
 
 #define DBUS_HWCTRL_SERVICE_NAME  "org.trinitydesktop.hardwarecontrol"
@@ -83,26 +84,10 @@ void HardwareControl::slotDbusSignal(const TQT_DBusMessage& message) {
 
 void HardwareControl::dbusConnectionClose() {
 
-    if(rootService)
-    {
-       delete rootService;
-       rootService=0;
-    }
-    if(orgService)
-    {
-       delete orgService;
-       orgService=0;
-    }
-    if(trinitydesktopService)
-    {
-       delete trinitydesktopService;
-       trinitydesktopService=0;
-    }
-    if(hardwarecontrolService)
-    {
-       delete hardwarecontrolService;
-       hardwarecontrolService=0;
-    }
+    DEL(rootService)
+    DEL(orgService)
+    DEL(trinitydesktopService)
+    DEL(hardwarecontrolService)
 
     if(m_connection.isConnected()) {
         m_connection.disconnect(this, TQ_SLOT(slotDbusSignal(const TQT_DBusMessage&)));

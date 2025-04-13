@@ -30,6 +30,7 @@
 class BrightnessService: public org::trinitydesktop::hardwarecontrol::BrightnessInterface,
         public DeviceServiceBase
 {
+
 public:
     BrightnessService(TQT_DBusConnection&);
     virtual ~BrightnessService();

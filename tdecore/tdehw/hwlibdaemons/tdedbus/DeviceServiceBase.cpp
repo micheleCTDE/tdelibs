@@ -24,6 +24,7 @@
 #include <tqfile.h>
 #include <tqtextstream.h>
 
+#include "common.h"
 #include <tqdbuserror.h>
 
 #include "DeviceServiceBase.h"
@@ -37,8 +38,7 @@ DeviceServiceBase::DeviceServiceBase(TQT_DBusConnection &conn)
 
 DeviceServiceBase::~DeviceServiceBase()
 {
-    if (m_connection)
-        delete m_connection;
+    DEL(m_connection)
 }
 
 bool DeviceServiceBase::canSetDeviceValue(const TQString& device, TQT_DBusError& error) {

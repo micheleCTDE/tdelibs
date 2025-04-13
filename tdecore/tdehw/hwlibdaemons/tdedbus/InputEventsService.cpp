@@ -29,6 +29,7 @@
 
 #include <tqvaluelist.h>
 
+#include "common.h"
 #include "InputEventsService.h"
 
 #define BITS_PER_LONG (sizeof(long) * 8)
@@ -43,8 +44,7 @@ InputEventsService::InputEventsService(TQT_DBusConnection &conn)
 
 InputEventsService::~InputEventsService()
 {
-    if (m_connection)
-        delete m_connection;
+    DEL(m_connection)
 }
 
 /*!

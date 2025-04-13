@@ -28,6 +28,7 @@
 class CPUGovernorService: public org::trinitydesktop::hardwarecontrol::CPUGovernorInterface,
         public DeviceServiceBase
 {
+
 public:
     CPUGovernorService(TQT_DBusConnection&);
     virtual ~CPUGovernorService();

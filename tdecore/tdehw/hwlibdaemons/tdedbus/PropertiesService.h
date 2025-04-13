@@ -31,6 +31,7 @@
 
 class PropertiesService: public org::freedesktop::DBus::PropertiesInterface
 {
+
 public:
     PropertiesService(TQT_DBusConnection&);
     virtual ~PropertiesService();

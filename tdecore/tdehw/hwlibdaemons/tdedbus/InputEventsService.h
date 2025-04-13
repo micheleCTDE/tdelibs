@@ -28,6 +28,7 @@
 
 class InputEventsService: public org::trinitydesktop::hardwarecontrol::InputEventsInterface
 {
+
 public:
     InputEventsService(TQT_DBusConnection&);
     virtual ~InputEventsService();

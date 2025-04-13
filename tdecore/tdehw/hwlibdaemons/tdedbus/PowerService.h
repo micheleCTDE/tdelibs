@@ -28,6 +28,7 @@
 class PowerService: public org::trinitydesktop::hardwarecontrol::PowerInterface,
         public DeviceServiceBase
 {
+
 public:
     PowerService(TQT_DBusConnection&);
     virtual ~PowerService();
