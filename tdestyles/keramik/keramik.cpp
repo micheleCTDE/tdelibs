@@ -2925,7 +2925,7 @@ bool KeramikStyle::objectEventHandler( const TQStyleControlElementData &ceData, 
 		}
 #if 0	// FIXME
 		// This does not work on modern systems
-		// Rather than resorting to hacks like this, which can stop working at any time, the required functionality should simply be added to TQt3!
+		// Rather than resorting to hacks like this, which can stop working at any time, the required functionality should simply be added to TQt!
 		else if (event->type() == TQEvent::Paint  &&  object->parent() && ::tqt_cast<TQToolBar*>(object->parent()) 
 				&& !::tqt_cast<TQPopupMenu*>(object) )
 		{

@@ -26,14 +26,14 @@ include( TDEL10n )
 set( POT_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../tde-i18n/template/messages/tdelibs" )
 
 
-##### verify tqt3 sources #######################
+##### verify tqt sources #######################
 
 if( NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../../dependencies/tqt/src )
-  tde_message_fatal( "TQt3 source code is required but not found" )
+  tde_message_fatal( "TQt source code is required but not found" )
 endif( )
 
 
-##### prepare tqt3/src/xml/tqxml.cpp #############
+##### prepare tqt/src/xml/tqxml.cpp #############
 
 if( EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../../dependencies/tqt/src/xml/tqxml.cpp )
   # hide "#define" to allow strings to be extracted using xgettext
