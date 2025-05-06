@@ -436,7 +436,7 @@ public:
 
   /**
    * @param enable TRUE if small execute area should be used (e.g. KonqListViewItem), FALSE if not.
-   * The default is FALSE to match TQt3 behaviour.
+   * The default is FALSE to match TQt behaviour.
    *
    * @since 14.0
    */
