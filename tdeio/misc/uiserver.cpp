@@ -596,7 +596,7 @@ UIServer::UIServer()
   // setup toolbar
   toolBar()->insertButton("edit-delete", TOOL_CANCEL,
                           TQ_SIGNAL(clicked()), this,
-                          TQ_SLOT(slotCancelCurrent()), FALSE, i18n("Cancel"));
+                          TQ_SLOT(slotCancelCurrent()), false, i18n("Cancel"));
   toolBar()->insertButton("configure", TOOL_CONFIGURE,
                           TQ_SIGNAL(clicked()), this,
                           TQ_SLOT(slotConfigure()), true, i18n("Settings..."));
@@ -1135,11 +1135,11 @@ void UIServer::slotSelection() {
 
   for ( ; it.current(); ++it ) {
     if ( it.current()->isSelected() ) {
-      toolBar()->setItemEnabled( TOOL_CANCEL, TRUE);
+      toolBar()->setItemEnabled( TOOL_CANCEL, true);
       return;
     }
   }
-  toolBar()->setItemEnabled( TOOL_CANCEL, FALSE);
+  toolBar()->setItemEnabled( TOOL_CANCEL, false);
 }
 
 // This code is deprecated, slaves go to Observer::openPassDlg now,

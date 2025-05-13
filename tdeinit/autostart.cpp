@@ -150,14 +150,14 @@ AutoStart::loadAutoStartList()
                // Same local file name?
                TQString localOuter;
                TQString localInner;
-               int slashPos = (*it).findRev( '/', -1, TRUE );
+               int slashPos = (*it).findRev( '/', -1, true );
                if (slashPos == -1) {
                    localOuter = (*it);
                }
                else {
                    localOuter = (*it).mid(slashPos+1);
                }
-               slashPos = (*localit).findRev( '/', -1, TRUE );
+               slashPos = (*localit).findRev( '/', -1, true );
                if (slashPos == -1) {
                    localInner = (*localit);
                }

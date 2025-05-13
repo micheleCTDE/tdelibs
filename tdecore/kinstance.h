@@ -101,8 +101,8 @@ class TDECORE_EXPORT TDEInstance
     /**
      * Set a read-only flag on the configuration files
      * This must be called before config() or dirs() to have any effect
-     * Defaults to FALSE
-     * @param ro read only if TRUE
+     * Defaults to false
+     * @param ro read only if true
      */
     void                setConfigReadOnly(bool ro);
 

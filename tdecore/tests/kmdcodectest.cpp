@@ -268,7 +268,7 @@ void MD5_verify( const char *input, const char *digest, bool isFile )
 
   cout << "Calculated Digest = " <<  context.hexDigest() << endl;
   cout << "Supplied Digest   = " << digest << endl;
-  cout << "Matches: " << (result ? "TRUE":"FALSE") << endl;
+  cout << "Matches: " << (result ? "true":"false") << endl;
 }
 
 void MD5_file (const char *filename, bool rawOutput )

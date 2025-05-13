@@ -218,7 +218,7 @@ bool KPixmapRegionSelectorWidget::eventFilter(TQObject *obj, TQEvent *ev)
          TDEPopupMenu *popup = createPopupMenu( );
          popup->exec( mev->globalPos() );
          delete popup;
-         return TRUE;
+         return true;
       };
 
       TQCursor cursor;
@@ -239,7 +239,7 @@ bool KPixmapRegionSelectorWidget::eventFilter(TQObject *obj, TQEvent *ev)
       m_tempFirstClick=mev->pos();
       
 
-      return TRUE;
+      return true;
    }
 
    if ( ev->type() == TQEvent::MouseMove )
@@ -278,7 +278,7 @@ bool KPixmapRegionSelectorWidget::eventFilter(TQObject *obj, TQEvent *ev)
            m_selectedRegion.moveBy(0,m_originalPixmap.height()-m_selectedRegion.height()-m_selectedRegion.y());
            mouseOutside=true;
          }
-         if (mouseOutside) { updatePixmap(); return TRUE; };
+         if (mouseOutside) { updatePixmap(); return true; };
 
          m_selectedRegion.moveBy( mev->x()-m_tempFirstClick.x(),
                                   mev->y()-m_tempFirstClick.y() );
@@ -297,7 +297,7 @@ bool KPixmapRegionSelectorWidget::eventFilter(TQObject *obj, TQEvent *ev)
          m_tempFirstClick=mev->pos();
          updatePixmap();
       } 
-      return TRUE;
+      return true;
    }
 
    if ( ev->type() == TQEvent::MouseButtonRelease )
@@ -310,11 +310,11 @@ bool KPixmapRegionSelectorWidget::eventFilter(TQObject *obj, TQEvent *ev)
       m_state=None;
       TQApplication::restoreOverrideCursor(); 
 
-      return TRUE;
+      return true;
    }
 
    TQWidget::eventFilter(obj, ev);
-   return FALSE;
+   return false;
 }
 
 TQRect KPixmapRegionSelectorWidget::calcSelectionRectangle( const TQPoint & startPoint, const TQPoint & _endPoint )

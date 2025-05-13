@@ -130,7 +130,7 @@ static TQString join( const TDEABC::LdapAttrValue& lst, const TQString& sep )
   for ( TDEABC::LdapAttrValue::ConstIterator it = lst.begin(); it != lst.end(); ++it ) {
     if ( already )
       res += sep;
-    already = TRUE;
+    already = true;
     res += asUtf8( *it );
   }
   return res;

@@ -249,10 +249,10 @@ int parseCompressedPpdFile(const char *ppdfilename, const char *origin, const ch
 	if (strlen(metadata) > 0) {
 		TQString metadataProcessed(metadata);
 		metadataProcessed = metadataProcessed.stripWhiteSpace();
-		TQStringList metadataList = TQStringList::split(" ", metadataProcessed, TRUE);
+		TQStringList metadataList = TQStringList::split(" ", metadataProcessed, true);
 		TQLocale ppdLanguage(metadataList[0]);
 		TQString languageVersion = TQLocale::languageToString(ppdLanguage.language());
-		metadataList = TQStringList::split("\" \"", metadataProcessed, TRUE);
+		metadataList = TQStringList::split("\" \"", metadataProcessed, true);
 		TQString description = metadataList[1];
 
 		int pos = metadataProcessed.find("MFG:");
@@ -266,9 +266,9 @@ int parseCompressedPpdFile(const char *ppdfilename, const char *origin, const ch
 			TQString pnpManufacturer;
 			TQString pnpModel;
 			TQString driver;
-			TQStringList metadataList = TQStringList::split(";", metadataProcessed.mid(pos), TRUE);
+			TQStringList metadataList = TQStringList::split(";", metadataProcessed.mid(pos), true);
 			for (TQStringList::Iterator it = metadataList.begin(); it != metadataList.end(); ++it) {
-				TQStringList kvPair = TQStringList::split(":", *it, TRUE);
+				TQStringList kvPair = TQStringList::split(":", *it, true);
 				if ((kvPair[0].upper() == "MFG") || (kvPair[0].upper() == "MANUFACTURER")) {
 					manufacturer = kvPair[1];
 				}
@@ -290,7 +290,7 @@ int parseCompressedPpdFile(const char *ppdfilename, const char *origin, const ch
 			modelName = modelName.stripWhiteSpace();
 			driver = driver.stripWhiteSpace();
 
-			TQStringList driverList = TQStringList::split(",", driver, TRUE);
+			TQStringList driverList = TQStringList::split(",", driver, true);
 			driver = driverList[0];
 			if (driver.startsWith("D")) {
 				driver = driver.mid(1);
