@@ -53,7 +53,7 @@ public:
 	Constructor that creates browser for domain list. This does not use global
 	configuration at all.
 	@param domains List of domains 
-	@param recursive TRUE - additionally local network will be browsed for more domains
+	@param recursive true - additionally local network will be browsed for more domains
 	@param parent Parent object.
 	This process is recursive.
 	 */

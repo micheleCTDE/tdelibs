@@ -94,7 +94,7 @@ void KPassivePopup::init( int popupStyle )
     else if( popupStyle == Balloon )
     {
         setPalette(TQToolTip::palette());
-        setAutoMask(TRUE);
+        setAutoMask(true);
     }
     connect( hideTimer, TQ_SIGNAL( timeout() ), TQ_SLOT( hide() ) );
     connect( this, TQ_SIGNAL( clicked() ), TQ_SLOT( hide() ) );

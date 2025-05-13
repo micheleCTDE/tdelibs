@@ -118,7 +118,7 @@ int main(int argc, char **argv)
     TDECmdLineArgs::addCmdLineOptions( options ); // Add my own options.
 
     TDEInstance a("tde-config");
-    a.setConfigReadOnly(TRUE);
+    a.setConfigReadOnly(true);
     (void)TDEGlobal::dirs(); // trigger the creation
     (void)TDEGlobal::config();
 

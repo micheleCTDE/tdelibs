@@ -462,7 +462,7 @@ void KSMModalDialog::keepMeOnTop()
 	if (!m_keepOnTopTimer) {
 		m_keepOnTopTimer = new TQTimer();
 		connect(m_keepOnTopTimer, TQ_SIGNAL(timeout()), this, TQ_SLOT(keepMeOnTop()));
-		m_keepOnTopTimer->start(100, FALSE);
+		m_keepOnTopTimer->start(100, false);
 	}
 	setActiveWindow();
 	raise();

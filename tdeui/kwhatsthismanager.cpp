@@ -86,7 +86,7 @@ bool KWhatsThisUndefined::clicked (const TQString& href)
                 "\n--%-----------------------------------------------------------------------");
         tdeApp -> invokeMailer ("quality-whatsthis@kde.org", "", "", subj, body);
     }
-    return TRUE;
+    return true;
 }
 
 void KWhatsThisManager::init ()

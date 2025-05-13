@@ -144,7 +144,7 @@ public:
    */
   TQString current() const;
   /**
-   * Returns TRUE if the combobox contains id.
+   * Returns true if the combobox contains id.
    */
   bool contains( const TQString & id ) const;
   /**

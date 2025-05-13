@@ -626,7 +626,7 @@ asymbol** bfdLoadSymtab (bfd *abfd) {
 	long symCount;  // count of entries in symbol table
 	long symtab_sz;      // size of the table
 	asymbol** rv;
-	bfd_boolean dynamic = FALSE;
+	bool dynamic = false;
 
 	// make shure the file has symbol table
 	if ((bfd_get_file_flags (abfd) & HAS_SYMS) == 0){
@@ -637,7 +637,7 @@ asymbol** bfdLoadSymtab (bfd *abfd) {
 	symtab_sz = bfd_get_symtab_upper_bound (abfd);
 	if (symtab_sz == 0) {
 		symtab_sz = bfd_get_dynamic_symtab_upper_bound (abfd);
-		dynamic = TRUE;
+		dynamic = true;
 	}
 	if (symtab_sz < 0) {
 		return 0;

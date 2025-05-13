@@ -712,7 +712,7 @@ KeyValueMap::get(const TQCString& key, bool& value) const
   bool GUARD; GUARD=false;
   // ###########################################################################
   kdDebug(GUARD, KAB_KDEBUG_AREA) <<  "KeyValueMap::get[bool]: trying to get "
-      "BOOL value for key " << key << endl;
+      "bool value for key " << key << endl;
   TQCString v;
   // ----- get string representation:
   if(!get(key, v))

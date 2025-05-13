@@ -435,15 +435,15 @@ public:
   bool shadeSortColumn(void) const;
 
   /**
-   * @param enable TRUE if small execute area should be used (e.g. KonqListViewItem), FALSE if not.
-   * The default is FALSE to match TQt behaviour.
+   * @param enable true if small execute area should be used (e.g. KonqListViewItem), false if not.
+   * The default is false to match TQt behaviour.
    *
    * @since 14.0
    */
   void setUseSmallExecuteArea(bool enable);
 
   /**
-   * @return TRUE if small execute area is in use, FALSE if not.
+   * @return true if small execute area is in use, false if not.
    *
    * @since 14.0
    */

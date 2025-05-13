@@ -187,7 +187,7 @@ protected:
  *
  * As elementary atoms of the constraint language, TDETrader supports
  * booleans, integers, floats and strings. Boolean literals are
- * @a TRUE and @a FALSE . Integers can be positive or negative,
+ * @a true and @a false . Integers can be positive or negative,
  * i.e. @a 42 and @a -10 are legal values. Floating point
  * numbers are @a 3.141592535 or @a -999.999 . Scientific notation
  * like @a 1.5e-2 is not supported. Character literals are delimited
@@ -254,7 +254,7 @@ protected:
  *   - <tt>()</tt>
  *
  * The tilde operator stands for a substring match. For example,
- * <tt>KParts ~ 'KParts/ReadOnlyPart'</tt> is TRUE. The membership
+ * <tt>KParts ~ 'KParts/ReadOnlyPart'</tt> is true. The membership
  * operator <tt>in</tt> tests whether a value is in a list. A list is a
  * string with semi-colon- or comma-separated entries, depending on the
  * type. An example for the membership operator is

@@ -202,7 +202,7 @@ bool PublicService::fillEntryGroup()
     avahi_string_list_free(s);
     return res;
 #else
-    return FALSE;
+    return false;
 #endif
 }
 

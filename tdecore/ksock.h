@@ -280,7 +280,7 @@ public:
      * On error the socket will be closed.
      * @param suppressFailureMessages suppress warning messages generated if the socket cannot be opened.
      * @return true on success. false on error.
-     * @warning If suppressFailureMessages is TRUE future debugging may be made more difficult.  Only set it
+     * @warning If suppressFailureMessages is true future debugging may be made more difficult.  Only set it
      * if your application expects to bind to unavailable ports, e.g. while scanning for open ports in a range.
      */
     bool bindAndListen(bool suppressFailureMessages = false);

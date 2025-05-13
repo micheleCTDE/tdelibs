@@ -34,7 +34,7 @@
 #include "tdescreensaver.h"
 #include "tdescreensaver_vroot.h"
 
-bool argb_visual = FALSE;
+bool argb_visual = false;
 
 extern "C"
 {
