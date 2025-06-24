@@ -426,7 +426,7 @@ TDEIO_EXPORT TQString TDEIO::buildErrorString(int errorCode, const TQString &err
       result = i18n( "Access to restricted port in POST denied.");
       break;
     case TDEIO::ERR_OFFLINE_MODE:
-      result = i18n( "Could not access %1.\nOffline mode active.").arg( errorText ); 
+      result = i18n( "Could not access %1.\nOffline mode active.").arg( errorText );
       break;
     default:
       result = i18n( "Unknown error code %1\n%2\nPlease send a full bug report at http://bugs.trinitydesktop.org." ).arg( errorCode ).arg( errorText );
@@ -466,6 +466,11 @@ TDEIO_EXPORT TQString TDEIO::unsupportedActionErrorString(const TQString &protoc
       return i18n("Creating folders is not supported with protocol %1.").arg(protocol);
     case CMD_CHMOD:
       return i18n("Changing the attributes of files is not supported with protocol %1.").arg(protocol);
+    case CMD_LISTATTR:
+    case CMD_READATTR:
+    case CMD_WRITEATTR:
+    case CMD_REMOVEATTR:
+      return i18n("Extended attributes are not supported with protocol %1.").arg(protocol);
     case CMD_SUBURL:
       return i18n("Using sub-URLs with %1 is not supported.").arg(protocol);
     case CMD_MULTI_GET:
@@ -1361,10 +1366,10 @@ extern "C" void endvfsent( );
 # endif
 #endif
 
-#ifdef __CYGWIN__                
-#define hasmntopt(var,opt) (0)   
-#endif                           
-                                 
+#ifdef __CYGWIN__
+#define hasmntopt(var,opt) (0)
+#endif
+
 // There are (at least) four kind of APIs:
 // setmntent + getmntent + struct mntent (linux...)
 //             getmntent + struct mnttab
@@ -1949,7 +1954,7 @@ TQString TDEIO::findPathMountPoint(const TQString& filename)
   return get_mount_info(filename, isautofs, isslow, ismanual, fstype);
 #else //!Q_OS_UNIX
   return TQString::null;
-#endif 
+#endif
 }
 
 bool TDEIO::manually_mounted(const TQString& filename)
@@ -1961,7 +1966,7 @@ bool TDEIO::manually_mounted(const TQString& filename)
   return !mountPoint.isNull() && (ismanual == Right);
 #else //!Q_OS_UNIX
   return false;
-#endif 
+#endif
 }
 
 bool TDEIO::probably_slow_mounted(const TQString& filename)
@@ -1973,7 +1978,7 @@ bool TDEIO::probably_slow_mounted(const TQString& filename)
   return !mountPoint.isNull() && (isslow == Right);
 #else //!Q_OS_UNIX
   return false;
-#endif 
+#endif
 }
 
 bool TDEIO::testFileSystemFlag(const TQString& filename, FileSystemFlag flag)
@@ -1995,7 +2000,7 @@ bool TDEIO::testFileSystemFlag(const TQString& filename, FileSystemFlag flag)
   case CaseInsensitive:
       return isMsDos;
   }
-#endif 
+#endif
   return false;
 }
 

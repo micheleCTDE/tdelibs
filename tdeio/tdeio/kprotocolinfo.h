@@ -344,6 +344,30 @@ public:
   static bool supportsMoving( const KURL &url );
 
   /**
+   * Returns whether the protocol supports reading attributes.
+   *
+   * This corresponds to the "readattr=" field in the protocol description file.
+   * Valid values for this field are "true" or "false" (default).
+   *
+   * @param url the url to check
+   * @return true if the protocol supports reading attributes
+   * @since R14.1.5
+   */
+  static bool supportsReadingAttrs( const KURL &url );
+
+  /**
+   * Returns whether the protocol supports reading attributes.
+   *
+   * This corresponds to the "writeattr=" field in the protocol description file.
+   * Valid values for this field are "true" or "false" (default).
+   *
+   * @param url the url to check
+   * @return true if the protocol supports reading attributes
+   * @since R14.1.5
+   */
+  static bool supportsWritingAttrs( const KURL &url );
+
+  /**
    * Returns whether the protocol can copy files/objects directly from the
    * filesystem itself. If not, the application will read files from the
    * filesystem using the file-protocol and pass the data on to the destination
@@ -661,6 +685,8 @@ protected:
   bool m_supportsDeleting;
   bool m_supportsLinking;
   bool m_supportsMoving;
+  bool m_supportsReadingAttrs;
+  bool m_supportsWritingAttrs;
   TQString m_defaultMimetype;
   bool m_determineMimetypeFromExtension;
   TQString m_icon;

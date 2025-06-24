@@ -164,7 +164,11 @@ namespace TDEIO
     CMD_RESUMEANSWER = 'T', // 84
     CMD_CONFIG = 'U', // 85
     CMD_MULTI_GET = 'V', // 86
-    CMD_LOCALURL = 'W' // 87
+    CMD_LOCALURL = 'W', // 87
+    CMD_LISTATTR = 'X', // 88
+    CMD_READATTR = 'Y', // 89
+    CMD_WRITEATTR = 'Z', // 90
+    CMD_REMOVEATTR = '[' // 91
     // Add new ones here once a release is done, to avoid breaking binary compatibility.
     // Note that protocol-specific commands shouldn't be added here, but should use special.
   };
@@ -247,7 +251,7 @@ namespace TDEIO
                                // the server in order to continue.
     ERR_POST_DENIED = 65,      // Issued when trying to POST data to a certain Ports
                                // see job.cpp
-    ERR_OFFLINE_MODE = 66      // Used when an app is in offline mode and a 
+    ERR_OFFLINE_MODE = 66      // Used when an app is in offline mode and a
                                // requested document is unavailable.
   };
 
@@ -303,7 +307,7 @@ namespace TDEIO
   TDEIO_EXPORT TQString unsupportedActionErrorString(const TQString &protocol, int cmd);
 
   /**
-   * Constants used to specify the type of a KUDSAtom.
+   * Constants used to specify the type of a UDSAtom.
    */
   enum UDSAtomTypes {
     /// First let's define the item types
@@ -349,8 +353,11 @@ namespace TDEIO
     /// Only available for directories.
     /// @since 3.5
     UDS_DEFAULT_ACL_STRING = 104 | UDS_STRING,
+    /// The extended attributes associated with the file, serialized into a
+    /// single string of the format "key1=value1;key2=value2"
+    UDS_ATTRIBUTES = 112 | UDS_STRING,
 
-    // available: 112, 120 
+    // available: 120
 
     /// Access permissions (part of the mode returned by stat)
     UDS_ACCESS = 128 | UDS_LONG,

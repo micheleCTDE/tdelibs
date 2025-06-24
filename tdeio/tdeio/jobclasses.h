@@ -1242,6 +1242,79 @@ namespace TDEIO {
     };
 
     /**
+     * An AttributeJob is a TransferJob that allows you to query and modify
+     * the extended attributes of an URL. Don't create directly, but use
+     * TDEIO::listAttr(), TDEIO::readAttr(), TDEIO::writeAttr() or
+     * TDEIO::removeAttr() instead.
+     * @see TDEIO::listAttr(), TDEIO::readAttr(), TDEIO::writeAttr(), TDEIO::removeAttr()
+     */
+    class TDEIO_EXPORT AttributeJob : public TransferJob {
+      TQ_OBJECT
+
+      public:
+       /**
+        * Do not create an AttributeJob directly. Use TDEIO::listAttr(),
+          * TDEIO::readAttr(), TDEIO::writeAttr() or TDEIO::removeAttr() instead.
+        * @param url the url to get
+        * @param command the command to issue
+        * @param packedArgs the arguments
+        * @param showProgressInfo true to show progress information to the user
+        */
+        AttributeJob(const KURL& url, int command, const TQByteArray &packedArgs, bool showProgressInfo);
+        ~AttributeJob();
+
+        /**
+         * This function contains the result of a successful listAttr() operation.
+         * If an error occured, an empty list is returned instead.
+         * @return list of extended attributes of the file
+         */
+         const TQValueList<TQCString> attributes();
+
+        /** This function stores the namespace that this job is related to.
+         *  Useful if you request multiple attribute values but have one handler
+         *  slot.
+         *  @return namespace as passed to listAttr(), readAttr(), writeAttr() or removeAttr()
+         */
+        TQCString attributeNs();
+
+        /** This function stores the attribute name that this job is related to
+         *  unless the current operation is listAttr(). Useful if you request
+         *  multiple attribute values but have one handler slot.
+         *  @return attribute name as passed to readAttr(), writeAttr() or removeAttr()
+         */
+        TQCString attribute();
+
+        /**
+         * This function contains the result of a successful readAttr() operation.
+         * If an error occured, an empty TQCString is returned instead.
+         *
+         * Alternatively, in case of a writeAttr() operation, the function always
+         * returns the value that was passed to the writeAttr() function.
+         *
+         * @return result of successful readAttr() operation or value passed to writeAttr() operation
+         */
+         const TQCString value();
+
+        /**
+          * @internal
+          * Called by the scheduler when a slave gets to work on this job.
+          * @param slave the slave that works on the job
+          */
+        virtual void start( Slave *slave );
+
+    protected slots:
+        virtual void slotData(const TQByteArray &data);
+        virtual void slotFinished();
+
+    protected:
+        virtual void virtual_hook(int id, void* data);
+
+    private:
+        class AttributeJobPrivate;
+        AttributeJobPrivate *d;
+    };
+
+    /**
      * The FileCopyJob copies data from one place to another.
      * @see TDEIO::file_copy()
      * @see TDEIO::file_move()

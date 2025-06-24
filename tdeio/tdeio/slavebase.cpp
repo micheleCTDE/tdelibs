@@ -90,7 +90,7 @@ return false; }
 
    KEntryMap internalEntryMap() const { return KEntryMap(); }
 
-   void putData(const KEntryKey &_key, const KEntry&_data, bool _checkGroup) 
+   void putData(const KEntryKey &_key, const KEntry&_data, bool _checkGroup)
    { Q_UNUSED(_key); Q_UNUSED(_data); Q_UNUSED(_checkGroup); }
 
    KEntry lookupData(const KEntryKey &_key) const
@@ -800,6 +800,14 @@ void SlaveBase::mkdir(KURL const &, int)
 { error(  ERR_UNSUPPORTED_ACTION, unsupportedActionErrorString(mProtocol, CMD_MKDIR)); }
 void SlaveBase::chmod(KURL const &, int)
 { error(  ERR_UNSUPPORTED_ACTION, unsupportedActionErrorString(mProtocol, CMD_CHMOD)); }
+void SlaveBase::listAttr(KURL const &, TQCString const &)
+{ error(  ERR_UNSUPPORTED_ACTION, unsupportedActionErrorString(mProtocol, CMD_LISTATTR)); }
+void SlaveBase::readAttr(KURL const &, TQCString const &, TQCString const &)
+{ error(  ERR_UNSUPPORTED_ACTION, unsupportedActionErrorString(mProtocol, CMD_READATTR)); }
+void SlaveBase::writeAttr(KURL const &, TQCString const &, TQCString const &, TQCString const &)
+{ error(  ERR_UNSUPPORTED_ACTION, unsupportedActionErrorString(mProtocol, CMD_WRITEATTR)); }
+void SlaveBase::removeAttr(KURL const &, TQCString const &, TQCString const &)
+{ error(  ERR_UNSUPPORTED_ACTION, unsupportedActionErrorString(mProtocol, CMD_REMOVEATTR)); }
 void SlaveBase::setSubURL(KURL const &)
 { error(  ERR_UNSUPPORTED_ACTION, unsupportedActionErrorString(mProtocol, CMD_SUBURL)); }
 void SlaveBase::multiGet(const TQByteArray &)
@@ -1134,6 +1142,34 @@ void SlaveBase::dispatch( int command, const TQByteArray &data )
         stream >> url >> i;
         chmod( url, i);
         break;
+    case CMD_LISTATTR:
+    {
+        TQCString ns;
+        stream >> url >> ns;
+        listAttr(url, ns);
+        break;
+    }
+    case CMD_READATTR:
+    {
+        TQCString ns, attr;
+        stream >> url >> ns >> attr;
+        readAttr(url, ns, attr);
+        break;
+    }
+    case CMD_WRITEATTR:
+    {
+        TQCString ns, attr, val;
+        stream >> url >> ns >> attr >> val;
+        writeAttr(url, ns, attr, val);
+        break;
+    }
+    case CMD_REMOVEATTR:
+    {
+        TQCString ns, attr;
+        stream >> url >> ns >> attr;
+        removeAttr(url, ns, attr);
+        break;
+    }
     case CMD_SPECIAL:
         special( data );
         break;

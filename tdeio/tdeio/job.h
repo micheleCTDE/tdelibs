@@ -128,6 +128,66 @@ namespace TDEIO {
     TDEIO_EXPORT SimpleJob *unmount( const TQString & point, bool showProgressInfo = true );
 
     /**
+     * List extended attributes.
+     *
+     * Currently only used by @p tdeio_file.
+     *
+     * @param url file URL
+     * @param showProgressInfo true to show progress information
+     * @return the job handling the operation.
+     * @since R14.1.5
+     */
+    TDEIO_EXPORT AttributeJob *listAttr( const KURL& url, const TQCString &ns,
+                                         bool showProgressInfo = true );
+
+    /**
+     * Read an extended attribute.
+     *
+     * Currently only used by @p tdeio_file.
+     *
+     * @param url file URL
+     * @param attr attribute name
+     * @param showProgressInfo true to show progress information
+     * @return the job handling the operation.
+     * @since R14.1.5
+     */
+    TDEIO_EXPORT AttributeJob *readAttr( const KURL& url, const TQCString &ns,
+                                         const TQCString& attr,
+                                         bool showProgressInfo = true );
+
+    /**
+     * Write an extended attribute.
+     *
+     * Currently only used by @p tdeio_file.
+     *
+     * @param url file URL
+     * @param attr attribute name
+     * @param val attribute value
+     * @param showProgressInfo true to show progress information
+     * @return the job handling the operation.
+     * @since R14.1.5
+     */
+    TDEIO_EXPORT AttributeJob *writeAttr( const KURL& url, const TQCString &ns,
+                                          const TQCString& attr,
+                                          const TQCString& val,
+                                          bool showProgressInfo = true );
+
+    /**
+     * Remove an extended attribute.
+     *
+     * Currently only used by @p tdeio_file.
+     *
+     * @param url file URL
+     * @param attr attribute name
+     * @param showProgressInfo true to show progress information
+     * @return the job handling the operation.
+     * @since R14.1.5
+     */
+    TDEIO_EXPORT AttributeJob *removeAttr( const KURL& url, const TQCString &ns,
+                                           const TQCString& attr,
+                                           bool showProgressInfo = true );
+
+    /**
      * Retrieve local URL if available
      *
      * @param remoteURL the remote URL to get the local URL for

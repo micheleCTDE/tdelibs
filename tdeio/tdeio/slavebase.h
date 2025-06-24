@@ -462,6 +462,45 @@ public:
     virtual void chmod( const KURL& url, int permissions );
 
     /**
+     * List extended attributes of @p path
+     * @param url file URL
+     * @param ns attribute namespace (usually "user")
+     * @since R14.1.5
+     */
+    virtual void listAttr(const KURL& url, const TQCString& ns);
+
+    /**
+     * Reads extended attribute @p attr of @p path
+     * @param url file URL
+     * @param ns attribute namespace (usually "user")
+     * @param attr attribute name
+     * @since R14.1.5
+     */
+    virtual void readAttr(const KURL& url, const TQCString& ns,
+                          const TQCString& attr);
+
+    /**
+     * Sets the value of extended attribute @p attr of @p path to @p val
+     * @param url file URL
+     * @param ns attribute namespace (usually "user")
+     * @param attr attribute name
+     * @param val attribute value
+     * @since R14.1.5
+     */
+    virtual void writeAttr(const KURL& url, const TQCString& ns,
+                           const TQCString& attr, const TQCString& val);
+
+    /**
+     * Removes extended attribute @p attr from @p path
+     * @param url file URL
+     * @param ns attribute namespace (usually "user")
+     * @param attr attribute name
+     * @since R14.1.5
+     */
+    virtual void removeAttr(const KURL& url, const TQCString& ns,
+                            const TQCString& attr);
+
+    /**
      * Copy @p src into @p dest.
      * If the slave returns an error ERR_UNSUPPORTED_ACTION, the job will
      * ask for get + put instead.

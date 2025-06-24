@@ -190,6 +190,24 @@ bool KProtocolInfo::supportsMoving( const KURL &url )
   return prot->m_supportsMoving;
 }
 
+bool KProtocolInfo::supportsReadingAttrs( const KURL &url )
+{
+  KProtocolInfo::Ptr prot = findProtocol(url);
+  if ( !prot )
+    return false;
+
+  return prot->m_supportsReadingAttrs;
+}
+
+bool KProtocolInfo::supportsWritingAttrs( const KURL &url )
+{
+  KProtocolInfo::Ptr prot = findProtocol(url);
+  if ( !prot )
+    return false;
+
+  return prot->m_supportsWritingAttrs;
+}
+
 bool KProtocolInfo::canCopyFromFile( const KURL &url )
 {
   KProtocolInfo::Ptr prot = findProtocol(url);

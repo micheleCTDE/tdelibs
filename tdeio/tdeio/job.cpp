@@ -837,6 +837,120 @@ SimpleJob *TDEIO::unmount( const TQString& point, bool showProgressInfo )
     return job;
 }
 
+////////////
+class AttributeJob::AttributeJobPrivate
+{
+  public:
+    AttributeJobPrivate() {}
+
+    // The extended attributes of a file, result of the LISTATTR command
+    TQValueList<TQCString> m_attributes;
+
+    // The value of an attribute, result of the READATTR command or the value
+    // passed to WRITEATTR command
+    TQCString m_value;
+
+    // The current namespace
+    TQCString m_namespace;
+
+    // The current attribute
+    TQCString m_attribute;
+};
+
+AttributeJob::AttributeJob(const KURL& url, int command, const TQByteArray &packedArgs, bool showProgressInfo)
+    : TransferJob(url, command, packedArgs, TQByteArray(), showProgressInfo)
+{
+    d = new AttributeJobPrivate;
+
+    // Store a copy of some arguments so that they can be retrieved later from
+    // a job result slot.
+    TQByteArray args(packedArgs);
+    args.detach();
+
+    TQDataStream stream(packedArgs, IO_ReadOnly);
+
+    KURL _url;
+    stream >> _url;
+
+    stream >> d->m_namespace;
+
+    if (command != CMD_LISTATTR)
+    {
+        stream >> d->m_attribute;
+
+        if (command == CMD_WRITEATTR)
+        {
+            stream >> d->m_value;
+        }
+    }
+}
+
+AttributeJob::~AttributeJob()
+{
+    delete d;
+}
+
+void AttributeJob::start(Slave *slave)
+{
+    TransferJob::start(slave);
+}
+
+void AttributeJob::slotData(const TQByteArray &data)
+{
+    if (command() == CMD_LISTATTR)
+    {
+        TQCString attr;
+        TQDataStream stream(data, IO_ReadOnly);
+        stream >> attr;
+        d->m_attributes << attr;
+    }
+    else if (command() == CMD_READATTR)
+    {
+        TQDataStream stream(data, IO_ReadOnly);
+        stream >> d->m_value;
+    }
+}
+
+const TQValueList<TQCString> AttributeJob::attributes() { return d->m_attributes; }
+TQCString AttributeJob::attributeNs() { return d->m_namespace; }
+TQCString AttributeJob::attribute() { return d->m_attribute; }
+const TQCString AttributeJob::value() { return d->m_value; }
+
+void AttributeJob::slotFinished()
+{
+    // Return slave to the scheduler
+    TransferJob::slotFinished();
+}
+
+AttributeJob *TDEIO::listAttr(const KURL& url, const TQCString& ns,
+                              bool showProgressInfo)
+{
+    TDEIO_ARGS << url << ns;
+    return new AttributeJob(url, CMD_LISTATTR, packedArgs, showProgressInfo);
+}
+
+AttributeJob *TDEIO::readAttr(const KURL& url, const TQCString& ns,
+                              const TQCString& attr, bool showProgressInfo)
+{
+    TDEIO_ARGS << url << ns << attr;
+    return new AttributeJob(url, CMD_READATTR, packedArgs, showProgressInfo);
+}
+
+AttributeJob *TDEIO::writeAttr(const KURL& url, const TQCString& ns,
+                               const TQCString& attr, const TQCString& val,
+                               bool showProgressInfo)
+{
+    TDEIO_ARGS << url << ns << attr << val;
+    return new AttributeJob(url, CMD_WRITEATTR, packedArgs, showProgressInfo);
+}
+
+AttributeJob *TDEIO::removeAttr(const KURL& url, const TQCString& ns,
+                                const TQCString& attr, bool showProgressInfo)
+{
+    TDEIO_ARGS << url << ns << attr;
+    return new AttributeJob(url, CMD_REMOVEATTR, packedArgs, showProgressInfo);
+}
+
 //////////
 LocalURLJob::LocalURLJob( const KURL& url, int command,
                     const TQByteArray &packedArgs, bool showProgressInfo )
@@ -4823,6 +4937,9 @@ void MultiGetJob::virtual_hook( int id, void* data )
 { TransferJob::virtual_hook( id, data ); }
 
 void MimetypeJob::virtual_hook( int id, void* data )
+{ TransferJob::virtual_hook( id, data ); }
+
+void AttributeJob::virtual_hook( int id, void* data )
 { TransferJob::virtual_hook( id, data ); }
 
 void FileCopyJob::virtual_hook( int id, void* data )

@@ -259,9 +259,9 @@ public:
    * Returns the size of the file, if known, and sets @p hasSize to false if not known
    * @param @hasSize This is set to true if the size is known, and false if not known
    * @return the file size, or 0 if not known
-   */ 
+   */
   TDEIO::filesize_t size(bool &hasSize) const;
-  
+
   //FIXME KDE4 deprecate this in favor of time(unsigned int which, bool &hasSize)
   /**
    * Requests the modification, access or creation time, depending on @p which.
@@ -674,6 +674,7 @@ private:
   TQString m_guessedMimeType;
   mutable TQString m_access;
   TQMap<const void*, void*> m_extra;
+  TQMap<TQString, TQString> m_attrs;
   mutable KFileMetaInfo m_metaInfo;
 
   enum { Modification = 0, Access = 1, Creation = 2, NumFlags = 3 };

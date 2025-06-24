@@ -46,7 +46,7 @@ install( FILES
     kfilterbase.h kfilterdev.h tdeemailsettings.h kscan.h
     kdatatool.h karchive.h tdefilefilter.h tdefilemetainfo.h
     renamedlgplugin.h kmimetyperesolver.h kdcopservicestarter.h
-    kremoteencoding.h kmimetypechooser.h kacl.h
+    kremoteencoding.h kmimetypechooser.h kacl.h tdexattr.h
   DESTINATION ${INCLUDE_INSTALL_DIR} )
 
 install( FILES
@@ -77,7 +77,7 @@ set( ${target}_SRCS
   kdirnotify.cpp kdirnotify.skel kdirnotify_stub.cpp
   observer.cpp ../misc/uiserver.stub observer.skel tdeemailsettings.cpp
   kprotocolinfo.cpp renamedlg.cpp skipdlg.cpp kremoteencoding.cpp
-  kmimetypechooser.cpp
+  kmimetypechooser.cpp tdexattr.cpp
 )
 
 tde_add_library( ${target} STATIC_PIC AUTOMOC
