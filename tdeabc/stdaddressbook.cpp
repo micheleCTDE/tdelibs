@@ -25,7 +25,7 @@
 #include <kdebug.h>
 #include <tdelocale.h>
 #include <tderesources/manager.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdestandarddirs.h>
 #include <kstaticdeleter.h>
 

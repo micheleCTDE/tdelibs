@@ -33,7 +33,7 @@
 #include <tdecmdlineargs.h>
 #include <tdeglobal.h>
 #include <tdeconfig.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdestandarddirs.h>
 
 #include <iostream>
@@ -994,7 +994,7 @@ int main( int argc, char **argv )
   TQString baseName = args->url( 1 ).fileName();
   baseName = baseName.left(baseName.length() - 6);
 
-  KSimpleConfig codegenConfig( codegenFilename, true );
+  TDESimpleConfig codegenConfig( codegenFilename, true );
 
   TQString nameSpace = codegenConfig.readEntry("NameSpace");
   TQString className = codegenConfig.readEntry("ClassName");

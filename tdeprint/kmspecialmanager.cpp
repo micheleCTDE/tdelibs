@@ -27,7 +27,7 @@
 #include <tqfile.h>
 #include <tdestandarddirs.h>
 #include <tdeglobal.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdelocale.h>
 #include <kdebug.h>
 
@@ -60,7 +60,7 @@ bool KMSpecialManager::savePrinters()
 	else
 		confname = locateLocal("data","tdeprint/specials.desktop");
 
-	KSimpleConfig	conf(confname);
+	TDESimpleConfig	conf(confname);
 
 	// first clear existing groups
 	conf.setGroup("General");
@@ -134,7 +134,7 @@ bool KMSpecialManager::loadPrinters()
 
 bool KMSpecialManager::loadDesktopFile(const TQString& filename)
 {
-	KSimpleConfig	conf(filename);
+	TDESimpleConfig	conf(filename);
 	conf.setGroup("General");
 	int	n = conf.readNumEntry("Number",0);
 	for (int i=0;i<n;i++)

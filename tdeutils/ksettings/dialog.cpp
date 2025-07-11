@@ -28,7 +28,7 @@
 #include <kplugininfo.h>
 #include "ksettings/dispatcher.h"
 #include "ksettings/componentsdialog.h"
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdestandarddirs.h>
 #include <kiconloader.h>
 #include <tqvbox.h>
@@ -511,7 +511,7 @@ bool Dialog::isPluginForKCMEnabled( TDECModuleInfo * moduleinfo ) const
 
 void Dialog::parseGroupFile( const TQString & filename )
 {
-	KSimpleConfig file( filename );
+	TDESimpleConfig file( filename );
 	TQStringList groups = file.groupList();
 	for( TQStringList::ConstIterator it = groups.begin(); it != groups.end();
 			++it )

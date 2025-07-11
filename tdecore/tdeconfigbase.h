@@ -45,7 +45,7 @@ class TDEConfigGroup;
  * This class forms the base for all %KDE configuration. It is an
  * abstract base class, meaning that you cannot directly instantiate
  * objects of this class. Either use TDEConfig (for usual %KDE
- * configuration) or KSimpleConfig (for special needs as in ksamba), or
+ * configuration) or TDESimpleConfig (for special needs as in ksamba), or
  * even TDESharedConfig (stores values in shared memory).
  *
  * All configuration entries are key, value pairs.  Each entry also
@@ -64,7 +64,7 @@ class TDEConfigGroup;
  * @author Kalle Dalheimer <kalle@kde.org>, Preston Brown <pbrown@kde.org>
  * @see TDEGlobal#config()
  * @see TDEConfig
- * @see KSimpleConfig
+ * @see TDESimpleConfig
  * @see TDESharedConfig
  */
 class TDECORE_EXPORT TDEConfigBase : public TQObject
@@ -2025,7 +2025,7 @@ protected:
   bool bDirty;
 
   bool bLocaleInitialized;
-  bool bReadOnly;           // currently only used by KSimpleConfig
+  bool bReadOnly;           // currently only used by TDESimpleConfig
   mutable bool bExpand;     // whether dollar expansion is used
 
 protected:
@@ -2044,11 +2044,11 @@ private:
 class TDEConfigGroupSaverPrivate;
 
 /**
-  * Helper class to facilitate working with TDEConfig / KSimpleConfig
+  * Helper class to facilitate working with TDEConfig / TDESimpleConfig
   * groups.
   *
   * Careful programmers always set the group of a
-  * TDEConfig KSimpleConfig object to the group they want to read from
+  * TDEConfig TDESimpleConfig object to the group they want to read from
   * and set it back to the old one of afterwards. This is usually
   * written as:
   * \code
@@ -2075,8 +2075,8 @@ class TDEConfigGroupSaverPrivate;
   * way.
   *
   * @author Matthias Kalle Dalheimer <kalle@kde.org>
-  * @see TDEConfigBase, TDEConfig, KSimpleConfig, TDEConfigGroup
-  * @short Helper class for easier use of TDEConfig/KSimpleConfig groups
+  * @see TDEConfigBase, TDEConfig, TDESimpleConfig, TDEConfigGroup
+  * @short Helper class for easier use of TDEConfig/TDESimpleConfig groups
   */
 
 class TDECORE_EXPORT TDEConfigGroupSaver // KDE4 remove

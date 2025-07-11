@@ -22,7 +22,7 @@
 #include <tqdom.h>
 #include <tqcstring.h>
 #include <tqstringlist.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 
 /**
  * A class for importing the previous bookmarks (desktop files)
@@ -39,7 +39,7 @@ public:
 private:
     void scanIntern( TQDomElement & parentElem, const TQString & _path );
     void parseBookmark( TQDomElement & parentElem, TQCString _text,
-                        KSimpleConfig& _cfg, const TQString &_group );
+                        TDESimpleConfig& _cfg, const TQString &_group );
     TQDomDocument * m_pDoc;
     TQStringList m_lstParsedDirs;
 };

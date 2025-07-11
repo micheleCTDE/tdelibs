@@ -26,7 +26,7 @@
  *
  */
 #include <tderecentdirs.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdestandarddirs.h>
 #include <tdeglobalsettings.h>
 
@@ -52,7 +52,7 @@ static TDEConfig *recentdirs_readList(TQString &key, TQStringList &result, bool 
    if (key[1] == ':') 
    {
       key = key.mid(2);
-      config = new KSimpleConfig(TQString::fromLatin1("tderecentdirsrc"), readOnly);
+      config = new TDESimpleConfig(TQString::fromLatin1("tderecentdirsrc"), readOnly);
    }
    else
    {

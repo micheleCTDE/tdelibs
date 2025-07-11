@@ -32,7 +32,7 @@
 #include <stdlib.h>
 #include <errno.h>
 #include <kdirnotify_stub.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <kuser.h>
 
 KFileShare::Authorization KFileShare::s_authorization = NotInitialized;
@@ -90,7 +90,7 @@ void KFileShare::readConfig() // static
 {    
     // Create KFileSharePrivate instance
     KFileSharePrivate::self();
-    KSimpleConfig config(TQString::fromLatin1(FILESHARECONF),true);
+    TDESimpleConfig config(TQString::fromLatin1(FILESHARECONF),true);
     
     s_sharingEnabled = config.readEntry("FILESHARING", "yes") == "yes";
     s_restricted = config.readEntry("RESTRICT", "yes") == "yes";

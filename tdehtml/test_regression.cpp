@@ -64,7 +64,7 @@
 #include "tdehtml_factory.h"
 #include <tdeio/job.h>
 #include <tdemainwindow.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdeglobalsettings.h>
 
 #include <tqcolor.h>
@@ -514,7 +514,7 @@ int main(int argc, char *argv[])
     TDEApplication a;
     a.disableAutoDcopRegistration();
     a.setStyle( "windows" );
-    KSimpleConfig sc1( "cryptodefaults" );
+    TDESimpleConfig sc1( "cryptodefaults" );
     sc1.setGroup( "Warnings" );
     sc1.writeEntry( "OnUnencrypted",  false );
     a.config()->setGroup( "Notification Messages" );
@@ -541,7 +541,7 @@ int main(int argc, char *argv[])
     int rv = 1;
 
     if ( !args->isSet( "debug" ) ) {
-        KSimpleConfig dc( "kdebugrc" );
+        TDESimpleConfig dc( "kdebugrc" );
         static int areas[] = { 1000, 6000, 6005, 6010, 6020, 6030,
                                6031, 6035, 6036, 6040, 6041, 6045,
                                6050, 6060, 6061, 7000, 7006, 170,

@@ -25,7 +25,7 @@
 #include <kdebug.h>
 #include <tdeapplication.h>
 #include <tqfile.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdestandarddirs.h>
 #include <kstaticdeleter.h>
 #include <klargefile.h>
@@ -103,14 +103,14 @@ class KMimeMagicUtimeConf {
 			if ( !confDirs.isEmpty() ) {
 				TQString globalConf = confDirs.last() + "kmimemagicrc";
 				if ( TQFile::exists( globalConf ) ) {
-					KSimpleConfig cfg( globalConf );
+					TDESimpleConfig cfg( globalConf );
 					cfg.setGroup( "Settings" );
 					tmpDirs = cfg.readListEntry( "atimeDirs" );
 				}
 				if ( confDirs.count() > 1 ) {
 					TQString localConf = confDirs.first() + "kmimemagicrc";
 					if ( TQFile::exists( localConf ) ) {
-						KSimpleConfig cfg( localConf );
+						TDESimpleConfig cfg( localConf );
 						cfg.setGroup( "Settings" );
 						tmpDirs += cfg.readListEntry( "atimeDirs" );
 					}

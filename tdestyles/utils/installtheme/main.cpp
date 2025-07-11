@@ -29,7 +29,7 @@
 #include <tdecmdlineargs.h>
 #include <tdeglobal.h>
 #include <tdelocale.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdestandarddirs.h>
 
 static const char desc[] = I18N_NOOP("TDE Tool to build a cache list of all pixmap themes installed");
@@ -48,7 +48,7 @@ int main(int argc, char **argv)
     for (TQStringList::iterator i = themercs.begin(); i!=themercs.end(); ++i)
     {
         TQString file=*i;
-        KSimpleConfig config(file, true);
+        TDESimpleConfig config(file, true);
         TQString name = TQFileInfo(file).baseName(); //This is nice and static...
         //So we don't have to worry about our key changing when the language does.
 
@@ -62,7 +62,7 @@ int main(int argc, char **argv)
         }
     }
 
-    KSimpleConfig cache( TDEGlobal::dirs()->saveLocation("config")+"kthemestylerc");
+    TDESimpleConfig cache( TDEGlobal::dirs()->saveLocation("config")+"kthemestylerc");
 
 #if 0
 //Doesn't seem to work with present Qt..

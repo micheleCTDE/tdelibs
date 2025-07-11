@@ -32,7 +32,7 @@
 #include <tqdatastream.h>
 #include <tqvariant.h>
 
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 
 /**
  * A service type is the generic notion for a mimetype, a type of service

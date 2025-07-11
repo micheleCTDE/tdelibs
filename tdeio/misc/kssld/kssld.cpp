@@ -28,7 +28,7 @@
 
 #include "kssld.h"
 #include <tdeconfig.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <ksslcertchain.h>
 #include <ksslcertificate.h>
 #include <ksslcertificatehome.h>
@@ -114,7 +114,7 @@ static void updatePoliciesConfig(TDEConfig *cfg) {
 KSSLD::KSSLD(const TQCString &name) : KDEDModule(name)
 {
 // ----------------------- FOR THE CACHE ------------------------------------	
-	cfg = new KSimpleConfig("ksslpolicies", false);
+	cfg = new TDESimpleConfig("ksslpolicies", false);
 	cfg->setGroup("General");
 	if (2 != cfg->readNumEntry("policies version", 0)) {
 		::updatePoliciesConfig(cfg);
@@ -167,7 +167,7 @@ KSSLCNode *node;
 	for (node = certList.first(); node; node = certList.next()) {
 			// First convert to a binary format and then write the
 			// tdeconfig entry write the (CN, policy, cert) to
-			// KSimpleConfig
+			// TDESimpleConfig
 			cfg->setGroup(node->cert->getMD5Digest());
 			cfg->writeEntry("Certificate", node->cert->toString());
 			cfg->writeEntry("Policy", node->policy);
@@ -205,7 +205,7 @@ KSSLCNode *node;
 void KSSLD::cacheReload() {
 	cacheClearList();
 	delete cfg;
-	cfg = new KSimpleConfig("ksslpolicies", false);
+	cfg = new TDESimpleConfig("ksslpolicies", false);
 	cacheLoadDefaultPolicies();
 }
 

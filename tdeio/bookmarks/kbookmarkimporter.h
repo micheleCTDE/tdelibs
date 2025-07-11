@@ -22,7 +22,7 @@
 #include <tqdom.h>
 #include <tqcstring.h>
 #include <tqstringlist.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 
 #include "kbookmark.h"
 

@@ -37,7 +37,7 @@ class TDEConfigPrivate;
 * This class implements KDE's default configuration system.
 *
 * @author Kalle Dalheimer <kalle@kde.org>, Preston Brown <pbrown@kde.org>
-* @see TDEGlobal::config(), TDEConfigBase, KSimpleConfig
+* @see TDEGlobal::config(), TDEConfigBase, TDESimpleConfig
 * @short KDE Configuration Management class
 */
 class TDECORE_EXPORT TDEConfig : public TDEConfigBase

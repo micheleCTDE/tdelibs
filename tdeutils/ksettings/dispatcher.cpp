@@ -93,7 +93,7 @@ TDEConfig * Dispatcher::configForInstanceName( const TQCString & instanceName )
             return inst->config();
     }
     //if( fallback )
-        //return new KSimpleConfig( instanceName );
+        //return new TDESimpleConfig( instanceName );
     return 0;
 }
 

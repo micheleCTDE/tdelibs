@@ -26,7 +26,7 @@
  *
  */
 #include <tderecentdocument.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdestandarddirs.h>
 #include <tdeapplication.h>
 #include <kurl.h>
@@ -106,7 +106,7 @@ void TDERecentDocument::add(const KURL& url, const TQString& desktopEntryName)
     // check for duplicates
     while(TQFile::exists(ddesktop)){
         // see if it points to the same file and application
-        KSimpleConfig tmp(ddesktop);
+        TDESimpleConfig tmp(ddesktop);
         tmp.setDesktopGroup();
         if(tmp.readEntry(TQString::fromLatin1("X-TDE-LastOpenedWith"))
 	   == desktopEntryName)
@@ -135,7 +135,7 @@ void TDERecentDocument::add(const KURL& url, const TQString& desktopEntryName)
     }
 
     // create the applnk
-    KSimpleConfig conf(ddesktop);
+    TDESimpleConfig conf(ddesktop);
     conf.setDesktopGroup();
     conf.writeEntry( TQString::fromLatin1("Type"), TQString::fromLatin1("Link") );
     conf.writePathEntry( TQString::fromLatin1("URL"), openStr );

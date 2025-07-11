@@ -716,7 +716,7 @@ void KCertPart::slotChain(int c) {
 
 void KCertPart::slotImport() {
 	if (_p12) {
-		KSimpleConfig cfg("ksslcertificates", false);
+		TDESimpleConfig cfg("ksslcertificates", false);
 
 		if (cfg.hasGroup(_p12->getCertificate()->getSubject())) {
 			TQString msg = _curName + "\n" + i18n("A certificate with that name already exists. Are you sure that you wish to replace it?");

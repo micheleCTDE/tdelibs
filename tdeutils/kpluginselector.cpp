@@ -37,7 +37,7 @@
 #include <kdebug.h>
 #include <tdelocale.h>
 #include <tdelistview.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <kdialog.h>
 #include <tdeglobal.h>
 #include <tdeglobalsettings.h>
@@ -589,7 +589,7 @@ void KPluginSelector::addPlugins( const TQString & instanceName,
     checkNeedForTabWidget();
     Q_ASSERT( config ); // please set config, or use addPlugins( instance, ... ) which takes care of it
     if ( !config ) // KDE4: ensure that config is always set; make it second in the arg list?
-        config = new KSimpleConfig(  instanceName ); // memleak!
+        config = new TDESimpleConfig(  instanceName ); // memleak!
     TDEConfigGroup * cfgGroup = new TDEConfigGroup( config, "KParts Plugins" );
     kdDebug( 702 ) << k_funcinfo << "cfgGroup = " << cfgGroup << endl;
     addPluginsInternal( plugininfos, catname, category, cfgGroup );

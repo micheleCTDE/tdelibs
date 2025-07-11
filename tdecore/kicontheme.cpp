@@ -32,7 +32,7 @@
 #include <tdestandarddirs.h>
 #include <tdeglobal.h>
 #include <tdeconfig.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <kinstance.h>
 
 #include "kicontheme.h"
@@ -140,7 +140,7 @@ TDEIconTheme::TDEIconTheme(const TQString& name, const TQString& appName)
     // Need to keep a ref to it to make this useful
     d->sharedConfig = TDESharedConfig::openConfig( fileName, true /*readonly*/, false /*useKDEGlobals*/ );
     TDEConfig& cfg = *d->sharedConfig;
-    //was: KSimpleConfig cfg(fileName);
+    //was: TDESimpleConfig cfg(fileName);
 
     cfg.setGroup(mainSection);
     mName = cfg.readEntry("Name");

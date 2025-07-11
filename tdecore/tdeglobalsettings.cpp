@@ -24,7 +24,7 @@
 #include <tqcursor.h>
 
 #include <tdeconfig.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdeapplication.h>
 
 #include <kipc.h>

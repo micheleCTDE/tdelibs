@@ -11,7 +11,7 @@
 #include <kdialog.h>
 #include <tdelocale.h>
 #include <kiconloader.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 
 #include <tqpushbutton.h>
 #include <tqlayout.h>
@@ -137,7 +137,7 @@ KComboBoxTest::KComboBoxTest(TQWidget* widget, const char* name )
   m_hc->completionObject()->setItems( list );
 
   // Setup konq's combobox
-  KSimpleConfig historyConfig( "konq_history" );
+  TDESimpleConfig historyConfig( "konq_history" );
   historyConfig.setGroup( "Location Bar" );
   TDECompletion * s_pCompletion = new TDECompletion;
   s_pCompletion->setOrder( TDECompletion::Weighted );

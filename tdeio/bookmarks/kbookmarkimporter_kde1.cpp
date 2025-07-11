@@ -92,7 +92,7 @@ void KBookmarkImporter::scanIntern( TQDomElement & parentElem, const TQString & 
                       || (res->name() == "media/builtin-trash")
                       || (res->name() == "media/builtin-webbrowser") )
             {
-                KSimpleConfig cfg( file.path(), true );
+                TDESimpleConfig cfg( file.path(), true );
                 cfg.setDesktopGroup();
                 TQString type = cfg.readEntry( "Type" );
                 // Is it really a bookmark file ?
@@ -104,7 +104,7 @@ void KBookmarkImporter::scanIntern( TQDomElement & parentElem, const TQString & 
             else if ( res->name() == "text/plain")
             {
                 // maybe its an IE Favourite..
-                KSimpleConfig cfg( file.path(), true );
+                TDESimpleConfig cfg( file.path(), true );
                 TQStringList grp = cfg.groupList().grep( "internetshortcut", false );
                 if ( grp.count() == 0 )
                     continue;
@@ -122,7 +122,7 @@ void KBookmarkImporter::scanIntern( TQDomElement & parentElem, const TQString & 
 }
 
 void KBookmarkImporter::parseBookmark( TQDomElement & parentElem, TQCString _text,
-                                       KSimpleConfig& _cfg, const TQString &_group )
+                                       TDESimpleConfig& _cfg, const TQString &_group )
 {
     if ( !_group.isEmpty() )
         _cfg.setGroup( _group );

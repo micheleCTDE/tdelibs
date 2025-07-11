@@ -57,7 +57,7 @@ krfcdate.cpp		Waldo Bastian <bastian@kde.org>
 krootprop.cpp   	Lubos Lunak <l.lunak@kde.org>
 ksavefile.cpp		Waldo Bastian <bastian@kde.org>
 tdeshortcut.cpp		Ellis Whitehead <ellis@kde.org>
-ksimpleconfig.cpp	Waldo Bastian <bastian@kde.org>
+tdesimpleconfig.cpp	Waldo Bastian <bastian@kde.org>
 ksocks.cpp
 tdestandarddirs.cpp	Waldo Bastian <bastian@kde.org>
 tdestartupinfo.cpp	Lubos Lunak <l.lunak@kde.org>

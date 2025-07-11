@@ -18,7 +18,7 @@
 */
 
 #include "kplugininfo.h"
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <ktrader.h>
 #include <kdebug.h>
 #include <tdeconfigbase.h>

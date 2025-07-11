@@ -76,7 +76,7 @@
 #include <kiconloader.h>
 #include <kclipboard.h>
 #include <tdeconfig.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdecmdlineargs.h>
 #include <tdeaboutdata.h>
 #include <tdeglobalsettings.h>

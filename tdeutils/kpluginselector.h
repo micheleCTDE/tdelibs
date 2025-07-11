@@ -95,7 +95,7 @@ class TDEUTILS_EXPORT KPluginSelector : public TQWidget
          *                     always pass a TDEConfig object if you use
          *                     KSettings::PluginPage since you never know from where the
          *                     page will be called (think global config app).
-         *                     For example KViewCanvas passes KSimpleConfig(
+         *                     For example KViewCanvas passes TDESimpleConfig(
          *                     "kviewcanvas" ).
          */
         void addPlugins( const TQString & instanceName,
@@ -134,7 +134,7 @@ class TDEUTILS_EXPORT KPluginSelector : public TQWidget
          *                     always pass a TDEConfig object if you use
          *                     KSettings::PluginPage since you never know from where the
          *                     page will be called (think global config app).
-         *                     For example KViewCanvas passes KSimpleConfig(
+         *                     For example KViewCanvas passes TDESimpleConfig(
          *                     "kviewcanvas" ).
          */
         void addPlugins( const TQValueList<KPluginInfo*> & plugininfos,

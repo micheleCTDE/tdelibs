@@ -32,7 +32,7 @@
 #include <tdestandarddirs.h>
 #include <tdeglobal.h>
 #include <tdeconfig.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <kinstance.h>
 
 #include <kicontheme.h>

@@ -70,7 +70,7 @@
 #include <tdelocale.h>
 #include <knotifyclient.h>
 #include <kprinter.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdestandarddirs.h>
 #include <tdestdaccel.h>
 #include <kstringhandler.h>
@@ -347,7 +347,7 @@ public:
     bool ignoreWheelEvents:1;
 
     int borderX, borderY;
-    KSimpleConfig *formCompletions;
+    TDESimpleConfig *formCompletions;
 
     bool paged;
 
@@ -3047,7 +3047,7 @@ TQStringList TDEHTMLView::formCompletionItems(const TQString &name) const
     if (!m_part->settings()->isFormCompletionEnabled())
         return TQStringList();
     if (!d->formCompletions)
-        d->formCompletions = new KSimpleConfig(locateLocal("data", "tdehtml/formcompletions"));
+        d->formCompletions = new TDESimpleConfig(locateLocal("data", "tdehtml/formcompletions"));
     return d->formCompletions->readListEntry(name);
 }
 
@@ -3055,7 +3055,7 @@ void TDEHTMLView::clearCompletionHistory(const TQString& name)
 {
     if (!d->formCompletions)
     {
-        d->formCompletions = new KSimpleConfig(locateLocal("data", "tdehtml/formcompletions"));
+        d->formCompletions = new TDESimpleConfig(locateLocal("data", "tdehtml/formcompletions"));
     }
     d->formCompletions->writeEntry(name, "");
     d->formCompletions->sync();
@@ -3101,7 +3101,7 @@ void TDEHTMLView::removeFormCompletionItem(const TQString &name, const TQString 
 void TDEHTMLView::addNonPasswordStorableSite(const TQString& host)
 {
     if (!d->formCompletions) {
-        d->formCompletions = new KSimpleConfig(locateLocal("data", "tdehtml/formcompletions"));
+        d->formCompletions = new TDESimpleConfig(locateLocal("data", "tdehtml/formcompletions"));
     }
 
     d->formCompletions->setGroup("NonPasswordStorableSites");
@@ -3115,7 +3115,7 @@ void TDEHTMLView::addNonPasswordStorableSite(const TQString& host)
 bool TDEHTMLView::nonPasswordStorableSite(const TQString& host) const
 {
     if (!d->formCompletions) {
-        d->formCompletions = new KSimpleConfig(locateLocal("data", "tdehtml/formcompletions"));
+        d->formCompletions = new TDESimpleConfig(locateLocal("data", "tdehtml/formcompletions"));
     }
     d->formCompletions->setGroup("NonPasswordStorableSites");
     TQStringList sites =  d->formCompletions->readListEntry("Sites");

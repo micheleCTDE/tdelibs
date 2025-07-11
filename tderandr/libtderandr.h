@@ -32,7 +32,7 @@
 #include <tqfile.h>
 
 #include <tdeconfig.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdelibs_export.h>
 
 /**

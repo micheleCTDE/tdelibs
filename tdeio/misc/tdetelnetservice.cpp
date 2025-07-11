@@ -27,7 +27,7 @@
 #include <kdebug.h>
 #include <tdelocale.h>
 #include <tdeprocess.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 
 static const TDECmdLineOptions options[] =
 {

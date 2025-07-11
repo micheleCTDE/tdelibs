@@ -23,12 +23,12 @@
 #include <ksslpkcs12.h>
 
 #include <kresolver.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 
 using namespace KNetwork;
 
 TQStringList KSSLCertificateHome::getCertificateList() {
-KSimpleConfig cfg("ksslcertificates", false);
+TDESimpleConfig cfg("ksslcertificates", false);
 TQStringList list = cfg.groupList();
 TQString defaultstr("<default>");
 TQString blankstr("");
@@ -42,7 +42,7 @@ return list;
 
 // KDE 4: make it const TQString &
 void KSSLCertificateHome::setDefaultCertificate(TQString name, TQString host, bool send, bool prompt) {
-KSimpleConfig cfg("ksslauthmap", false);
+TDESimpleConfig cfg("ksslauthmap", false);
 
 #ifdef TQ_WS_WIN //temporary 
    cfg.setGroup(host);
@@ -80,7 +80,7 @@ return true;
 bool KSSLCertificateHome::addCertificate(KSSLPKCS12 *cert, TQString passToStore) {
    if (!cert) return false;
 
-KSimpleConfig cfg("ksslcertificates", false);
+TDESimpleConfig cfg("ksslcertificates", false);
 
    cfg.setGroup(cert->name());
    cfg.writeEntry("PKCS12Base64", cert->toString());
@@ -109,7 +109,7 @@ bool KSSLCertificateHome::deleteCertificate(KSSLPKCS12 *cert) {
 bool KSSLCertificateHome::deleteCertificateByName(const TQString &name) {
    if (name.isEmpty()) return false;
 
-KSimpleConfig cfg("ksslcertificates", false);
+TDESimpleConfig cfg("ksslcertificates", false);
 
    bool ok = cfg.deleteGroup(name);
    cfg.sync();
@@ -119,7 +119,7 @@ return ok;
 
 // KDE 4: make it const TQString &
 KSSLPKCS12* KSSLCertificateHome::getCertificateByName(TQString name, TQString password) {
-KSimpleConfig cfg("ksslcertificates", false);
+TDESimpleConfig cfg("ksslcertificates", false);
   if (!cfg.hasGroup(name)) return NULL;
 
   cfg.setGroup(name);
@@ -130,7 +130,7 @@ KSimpleConfig cfg("ksslcertificates", false);
 
 // KDE 4: make it const TQString &
 KSSLPKCS12* KSSLCertificateHome::getCertificateByName(TQString name) {
-KSimpleConfig cfg("ksslcertificates", false);
+TDESimpleConfig cfg("ksslcertificates", false);
   if (!cfg.hasGroup(name)) return NULL;
 
   cfg.setGroup(name);
@@ -141,7 +141,7 @@ KSimpleConfig cfg("ksslcertificates", false);
 
 // KDE 4: make it const TQString &
 bool KSSLCertificateHome::hasCertificateByName(TQString name) {
-KSimpleConfig cfg("ksslcertificates", false);
+TDESimpleConfig cfg("ksslcertificates", false);
   if (!cfg.hasGroup(name)) return false;
   return true;
 }
@@ -154,7 +154,7 @@ KSSLPKCS12* KSSLCertificateHome::getCertificateByHost(TQString host, TQString pa
 
 // KDE 4: make it const TQString &
 TQString KSSLCertificateHome::getDefaultCertificateName(TQString host, KSSLAuthAction *aa) {
-KSimpleConfig cfg("ksslauthmap", false);
+TDESimpleConfig cfg("ksslauthmap", false);
 
 #ifdef TQ_WS_WIN //temporary 
    if (!cfg.hasGroup(host)) {
@@ -206,7 +206,7 @@ return cfg.readEntry("DefaultCert", "");
 // KDE 4: make it const TQString &
 KSSLPKCS12* KSSLCertificateHome::getDefaultCertificate(TQString password, KSSLAuthAction *aa) {
 TQString name = KSSLCertificateHome::getDefaultCertificateName(aa);
-KSimpleConfig cfg("ksslcertificates", false);
+TDESimpleConfig cfg("ksslcertificates", false);
 
    if (name.isEmpty()) return NULL;
 
@@ -218,7 +218,7 @@ KSimpleConfig cfg("ksslcertificates", false);
 
 KSSLPKCS12* KSSLCertificateHome::getDefaultCertificate(KSSLAuthAction *aa) {
 TQString name = KSSLCertificateHome::getDefaultCertificateName(aa);
-KSimpleConfig cfg("ksslcertificates", false);
+TDESimpleConfig cfg("ksslcertificates", false);
 
    if (name.isEmpty()) return NULL;
 
@@ -230,7 +230,7 @@ KSimpleConfig cfg("ksslcertificates", false);
 
 // KDE 4: make it const TQString &
 void KSSLCertificateHome::setDefaultCertificate(TQString name, bool send, bool prompt) {
-KSimpleConfig cfg("ksslauthmap", false);
+TDESimpleConfig cfg("ksslauthmap", false);
 
    cfg.setGroup("<default>");
    cfg.writeEntry("defaultCertificate", name);

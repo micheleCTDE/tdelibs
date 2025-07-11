@@ -29,7 +29,7 @@
 #include <tdeglobal.h>
 #include <tdeapplication.h>
 #include <kdebug.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdeconfig.h>
 #include <kstringhandler.h>
 
@@ -58,7 +58,7 @@ KProtocolInfo::KProtocolInfo(const TQString &path)
   d = new KProtocolInfoPrivate;
   TQString fullPath = locate("services", path);
 
-  KSimpleConfig config( fullPath, true );
+  TDESimpleConfig config( fullPath, true );
   config.setGroup( "Protocol" );
 
   m_name = config.readEntry( "protocol" );

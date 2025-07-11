@@ -32,7 +32,7 @@
 #include <tqptrvector.h>
 
 
-class KSimpleConfig;
+class TDESimpleConfig;
 class KSSLCNode;
 class KOpenSSLProxy;
 
@@ -136,7 +136,7 @@ private:
   void cacheLoadDefaultPolicies();
 
   // for the cache portion:
-  KSimpleConfig *cfg;
+  TDESimpleConfig *cfg;
   TQPtrList<KSSLCNode> certList;
 
   // Our pointer to OpenSSL

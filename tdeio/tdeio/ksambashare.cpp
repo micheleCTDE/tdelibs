@@ -23,7 +23,7 @@
 #include <kdirwatch.h>
 #include <kstaticdeleter.h>
 #include <kdebug.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 
 #include "ksambashare.h"
 
@@ -62,7 +62,7 @@ bool KSambaSharePrivate::load() {
  * @return wether a smb.conf was found.
  **/
 bool KSambaSharePrivate::findSmbConf() {
-  KSimpleConfig config(TQString::fromLatin1(FILESHARECONF),true);
+  TDESimpleConfig config(TQString::fromLatin1(FILESHARECONF),true);
   smbConf = config.readEntry("SMBCONF");
 
   if ( TQFile::exists(smbConf) )

@@ -22,7 +22,7 @@
 #include <tqpair.h>
 #include <tqvaluelist.h>
 
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdestandarddirs.h>
 #include <kdebug.h>
 
@@ -185,7 +185,7 @@ TQStringList DistributionListManager::listNames()
 
 bool DistributionListManager::load()
 {
-  KSimpleConfig cfg( locateLocal( "data", "tdeabc/distlists" ) );
+  TDESimpleConfig cfg( locateLocal( "data", "tdeabc/distlists" ) );
 
   TQMap<TQString,TQString> entryMap = cfg.entryMap( "DistributionLists" );
   cfg.setGroup( "DistributionLists" );
@@ -233,7 +233,7 @@ bool DistributionListManager::save()
 {
   kdDebug(5700) << "DistListManager::save()" << endl;
 
-  KSimpleConfig cfg( locateLocal( "data", "tdeabc/distlists" ) );
+  TDESimpleConfig cfg( locateLocal( "data", "tdeabc/distlists" ) );
 
   cfg.deleteGroup( "DistributionLists" );
   cfg.setGroup( "DistributionLists" );

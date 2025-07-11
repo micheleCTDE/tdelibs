@@ -74,7 +74,7 @@
 #include <kdebug.h>
 #include <kurl.h>
 #include <kinstance.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdetempfile.h>
 #include <tdelocale.h>
 #include <tqfile.h>

@@ -27,7 +27,7 @@
 #include <kdebug.h>
 #include <tdecmdlineargs.h>
 #include <tdestandarddirs.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 
 #include <tqdir.h>
 #include <tqregexp.h>
@@ -172,7 +172,7 @@ int main(int argc, char **argv)
     // There is no default search engine by default (since it was annoying when making typos),
     // so the user has to set it up, which we do here.
     {
-      KSimpleConfig cfg( "kuriikwsfilterrc" );
+      TDESimpleConfig cfg( "kuriikwsfilterrc" );
       cfg.setGroup( "General" );
       cfg.writeEntry( "DefaultSearchEngine", "google" );
       cfg.writeEntry( "Verbose", true );
@@ -182,7 +182,7 @@ int main(int argc, char **argv)
 
     // Enable verbosity for debugging
     {
-      KSimpleConfig cfg( "tdeshorturifilterrc" );
+      TDESimpleConfig cfg( "tdeshorturifilterrc" );
       cfg.writeEntry( "Verbose", true );
       cfg.sync();
     }

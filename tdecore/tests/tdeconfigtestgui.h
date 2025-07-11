@@ -24,7 +24,7 @@
 #include <tqfile.h>
 #include <tqfileinfo.h>
 #include <kdebug.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tqtextstream.h>
 
 // Standard Qt widgets

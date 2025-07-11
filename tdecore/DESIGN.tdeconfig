@@ -176,7 +176,7 @@ Class overview
  TDEConfigBackend  <-----> TDEConfig <------> TDEConfigSkeleton           /--< myapp.kcfg
        |                    |                    |                 /
        v                    v                    |*---------------<
-TDEConfigINIBackend      KSimpleConfig             |tdeconfig_compiler \
+TDEConfigINIBackend      TDESimpleConfig             |tdeconfig_compiler \
                                                  |                  \--< myconfig.kcfg-codegen
                                                  v                                                    
                                              MyConfig <-----TDEConfigDialogManager----> MyConfigWidget *---< myconfigwidget.ui
@@ -187,7 +187,7 @@ TDEConfigBase: defines API for generic config class
 TDEConfig: functional generic config class that supports merging of cascaded
          configuration files
 
-KSimpleConfig: functional generic config class without support for cascading
+TDESimpleConfig: functional generic config class without support for cascading
                configuration files.
 
 TDEConfigBackend: defines API for config backend, t.i. the actual handling

@@ -35,13 +35,13 @@
 #include "tdestandarddirs.h"
 #include "tdeconfigbackend.h"
 
-#include "ksimpleconfig.h"
+#include "tdesimpleconfig.h"
 
-KSimpleConfig::KSimpleConfig(const TQString &fileName, bool bReadOnly)
+TDESimpleConfig::TDESimpleConfig(const TQString &fileName, bool bReadOnly)
   : TDEConfig(TQString::fromLatin1(""), bReadOnly, false)
 {
-  // the difference between TDEConfig and KSimpleConfig is just that
-  // for KSimpleConfig an absolute filename is guaranteed
+  // the difference between TDEConfig and TDESimpleConfig is just that
+  // for TDESimpleConfig an absolute filename is guaranteed
   if (!fileName.isNull() && TQDir::isRelativePath(fileName)) {
      backEnd->changeFileName( TDEGlobal::dirs()->
 	saveLocation("config", TQString::null, !bReadOnly)+fileName, "config", false);
@@ -52,20 +52,20 @@ KSimpleConfig::KSimpleConfig(const TQString &fileName, bool bReadOnly)
   reparseConfiguration();
 }
 
-KSimpleConfig::KSimpleConfig(TDEConfigBackEnd *backEnd, bool bReadOnly)
+TDESimpleConfig::TDESimpleConfig(TDEConfigBackEnd *backEnd, bool bReadOnly)
   : TDEConfig(backEnd, bReadOnly)
 {}
 
-KSimpleConfig::~KSimpleConfig()
+TDESimpleConfig::~TDESimpleConfig()
 {
-  // we need to call the KSimpleConfig version of sync.  Relying on the
-  // regular TDEConfig sync is bad, because the KSimpleConfig sync has
+  // we need to call the TDESimpleConfig version of sync.  Relying on the
+  // regular TDEConfig sync is bad, because the TDESimpleConfig sync has
   // different behavior.  Syncing here will insure that the sync() call
   // in the TDEConfig destructor doesn't actually do anything.
   sync();
 }
 
-void KSimpleConfig::sync()
+void TDESimpleConfig::sync()
 {
    if (isReadOnly())
        return;
@@ -75,7 +75,7 @@ void KSimpleConfig::sync()
      rollback();
 }
 
-void KSimpleConfig::virtual_hook( int id, void* data )
+void TDESimpleConfig::virtual_hook( int id, void* data )
 { TDEConfig::virtual_hook( id, data ); }
 
-#include "ksimpleconfig.moc"
+#include "tdesimpleconfig.moc"

@@ -38,7 +38,7 @@
 #include <kseparator.h>
 #include <tqpushbutton.h>
 #include <tdeapplication.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdemessagebox.h>
 
 class KFileSharePropsPlugin::Private

@@ -35,7 +35,7 @@
 #include <tqfileinfo.h>
 #include <tqdatetime.h>
 #include <kdebug.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <config.h>
 
 // Standard Qt widgets

@@ -34,10 +34,10 @@ set( AUTOMATED_CHECKS
   kcharsetstest kglobaltest kmacroexpandertest krfcdatetest
   kstringhandlertest kurltest tdestdacceltest
 
-  # cplusplustest      # -- skip (doesn't error on errors)
-  # ksimpleconfigtest  # -- skip (doesn't error on errors)
-  # ksortablevaluelist # -- skip (doesn't error on errors)
-  # ksocktest          # -- skip due to DNS failure
+  # cplusplustest        # -- skip (doesn't error on errors)
+  # tdesimpleconfigtest  # -- skip (doesn't error on errors)
+  # ksortablevaluelist   # -- skip (doesn't error on errors)
+  # ksocktest            # -- skip due to DNS failure
 )
 
 # Tests that require some graphical interaction / confirmation.

@@ -29,7 +29,7 @@ knotifyclient.cpp \
 kcompletionbase.cpp \
 kcompletion.cpp \
 kmimesourcefactory.cpp \
-ksimpleconfig.cpp \
+tdesimpleconfig.cpp \
 libintl.cpp \
 kcatalogue.cpp \
 kcalendarsystem.cpp \

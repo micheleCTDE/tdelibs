@@ -50,7 +50,7 @@
 #include "tdeconfig.h"
 #include "kinstance.h"
 #include "kshell.h"
-#include "ksimpleconfig.h"
+#include "tdesimpleconfig.h"
 #include "kuser.h"
 #include "kstaticdeleter.h"
 #include <kde_file.h>
@@ -1487,7 +1487,7 @@ static TQStringList lookupProfiles(const TQString &mapFile)
     gid_t sup_gids[512];
     int sup_gids_nr = getgroups(512, sup_gids);
 
-    KSimpleConfig mapCfg(mapFile, true);
+    TDESimpleConfig mapCfg(mapFile, true);
     mapCfg.setGroup("Users");
     if (mapCfg.hasKey(user.data()))
     {

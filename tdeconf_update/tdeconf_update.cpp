@@ -29,7 +29,7 @@
 #include <tqtextstream.h>
 
 #include <tdeconfig.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdelocale.h>
 #include <tdecmdlineargs.h>
 #include <tdeglobal.h>
@@ -280,7 +280,7 @@ void KonfUpdate::checkGotFile(const TQString &_file, const TQString &id)
 
 //   tqDebug("File %s, id %s", file.latin1(), id.latin1());
 
-   KSimpleConfig cfg(file);
+   TDESimpleConfig cfg(file);
    cfg.setGroup("$Version");
    TQStringList ids = cfg.readListEntry("update_info");
    if (ids.contains(id))
@@ -791,7 +791,7 @@ void KonfUpdate::gotScript(const TQString &_script)
            tmp1.setAutoDelete(false);
            log() << "Script input stored in " << tmp1.name() << endl;
        }
-       KSimpleConfig cfg(tmp1.name());
+       TDESimpleConfig cfg(tmp1.name());
 
        if (oldGroup.isEmpty())
        {

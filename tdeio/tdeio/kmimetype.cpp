@@ -53,7 +53,7 @@
 #include <kdirwatch.h>
 #include <kiconloader.h>
 #include <tdelocale.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdestandarddirs.h>
 #include <kurl.h>
 #include <tdesycoca.h>
@@ -617,7 +617,7 @@ TQString KFolderType::icon( const KURL& _url, bool _is_local ) const
   // a file instead of a directory
   if ( TDEStandardDirs::exists( u.path() ) )
   {
-    KSimpleConfig cfg( u.path(), true );
+    TDESimpleConfig cfg( u.path(), true );
     cfg.setDesktopGroup();
     icon = cfg.readEntry( "Icon" );
     TQString empty_icon = cfg.readEntry( "EmptyIcon" );
@@ -713,7 +713,7 @@ TQString KDEDesktopMimeType::icon( const KURL& _url, bool _is_local ) const
   if ( !_is_local )
     return KMimeType::icon( _url, _is_local );
 
-  KSimpleConfig cfg( _url.path(), true );
+  TDESimpleConfig cfg( _url.path(), true );
   cfg.setDesktopGroup();
   TQString icon = cfg.readEntry( "Icon" );
   TQString type = cfg.readEntry( "Type" );
@@ -738,7 +738,7 @@ TQString KDEDesktopMimeType::icon( const KURL& _url, bool _is_local ) const
           if ( url.protocol() == "trash" ) {
               // We need to find if the trash is empty, preferrably without using a TDEIO job.
               // So instead tdeio_trash leaves an entry in its config file for us.
-              KSimpleConfig trashConfig( "trashrc", true );
+              TDESimpleConfig trashConfig( "trashrc", true );
               trashConfig.setGroup( "Status" );
               if ( trashConfig.readBoolEntry( "Empty", true ) ) {
                   return emptyIcon;
@@ -794,7 +794,7 @@ pid_t KDEDesktopMimeType::run( const KURL& u, bool _is_local )
   if ( !_is_local )
     return 0;
 
-  KSimpleConfig cfg( u.path(), true );
+  TDESimpleConfig cfg( u.path(), true );
   cfg.setDesktopGroup();
   TQString type = cfg.readEntry( "Type" );
   if ( type.isEmpty() )
@@ -826,7 +826,7 @@ pid_t KDEDesktopMimeType::run( const KURL& u, bool _is_local )
   return 0;
 }
 
-pid_t KDEDesktopMimeType::runFSDevice( const KURL& _url, const KSimpleConfig &cfg )
+pid_t KDEDesktopMimeType::runFSDevice( const KURL& _url, const TDESimpleConfig &cfg )
 {
   pid_t retval = 0;
 
@@ -875,7 +875,7 @@ pid_t KDEDesktopMimeType::runApplication( const KURL& , const TQString & _servic
   return KRun::run( s, lst );
 }
 
-pid_t KDEDesktopMimeType::runLink( const KURL& _url, const KSimpleConfig &cfg )
+pid_t KDEDesktopMimeType::runLink( const KURL& _url, const TDESimpleConfig &cfg )
 {
   TQString u = cfg.readPathEntry( "URL" );
   if ( u.isEmpty() )
@@ -898,7 +898,7 @@ pid_t KDEDesktopMimeType::runLink( const KURL& _url, const KSimpleConfig &cfg )
   return -1; // we don't want to return 0, but we don't want to return a pid
 }
 
-pid_t KDEDesktopMimeType::runMimeType( const KURL& url , const KSimpleConfig & )
+pid_t KDEDesktopMimeType::runMimeType( const KURL& url , const TDESimpleConfig & )
 {
   // Hmm, can't really use keditfiletype since we might be looking
   // at the global file, or at a file not in share/mimelnk...
@@ -924,7 +924,7 @@ TQValueList<KDEDesktopMimeType::Service> KDEDesktopMimeType::builtinServices( co
   if ( !_url.isLocalFile() )
     return result;
 
-  KSimpleConfig cfg( _url.path(), true );
+  TDESimpleConfig cfg( _url.path(), true );
   cfg.setDesktopGroup();
   TQString type = cfg.readEntry( "Type" );
 
@@ -972,7 +972,7 @@ TQValueList<KDEDesktopMimeType::Service> KDEDesktopMimeType::builtinServices( co
 
 TQValueList<KDEDesktopMimeType::Service> KDEDesktopMimeType::userDefinedServices( const TQString& path, bool bLocalFiles )
 {
-  KSimpleConfig cfg( path, true );
+  TDESimpleConfig cfg( path, true );
   return userDefinedServices( path, cfg, bLocalFiles );
 }
 
@@ -1113,7 +1113,7 @@ void KDEDesktopMimeType::executeService( const KURL::List& urls, KDEDesktopMimeT
     TQString path = urls.first().path();
     //kdDebug(7009) << "MOUNT&UNMOUNT" << endl;
 
-    KSimpleConfig cfg( path, true );
+    TDESimpleConfig cfg( path, true );
     cfg.setDesktopGroup();
     TQString dev = cfg.readEntry( "Dev" );
     if ( dev.isEmpty() )

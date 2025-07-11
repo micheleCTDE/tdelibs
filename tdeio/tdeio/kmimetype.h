@@ -32,7 +32,7 @@
 #include <tdesycocatype.h>
 #include <kservicetype.h>
 
-class KSimpleConfig;
+class TDESimpleConfig;
 /**
  * Represent a mime type, like "text/plain", and the data that is associated
  * with it.
@@ -607,10 +607,10 @@ protected:
                           TQString * path = 0L ) const
      { return KMimeType::pixmap( group, force_size, state, path ); }
 
-  static pid_t runFSDevice( const KURL& _url, const KSimpleConfig &cfg );
+  static pid_t runFSDevice( const KURL& _url, const TDESimpleConfig &cfg );
   static pid_t runApplication( const KURL& _url, const TQString & _serviceFile );
-  static pid_t runLink( const KURL& _url, const KSimpleConfig &cfg );
-  static pid_t runMimeType( const KURL& _url, const KSimpleConfig &cfg );
+  static pid_t runLink( const KURL& _url, const TDESimpleConfig &cfg );
+  static pid_t runMimeType( const KURL& _url, const TDESimpleConfig &cfg );
 protected:
   virtual void virtual_hook( int id, void* data );
 };

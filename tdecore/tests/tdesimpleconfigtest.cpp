@@ -3,9 +3,9 @@
 //
 // configtest.cpp: libKDEcore example
 //
-// demonstrates use of KSimpleConfig class
+// demonstrates use of TDESimpleConfig class
 
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdeapplication.h>
 #include <unistd.h>
 #include <stdio.h>
@@ -22,7 +22,7 @@ int main( int argc, char **argv )
 {
   TDEApplication  a( argc, argv, TQCString("tdeconfigtest") );
 
-  KSimpleConfig aConfig( _PATH_TMP"/simpleconfig.cfg" );
+  TDESimpleConfig aConfig( _PATH_TMP"/simpleconfig.cfg" );
 
   aConfig.setGroup( "Test group" );
   aConfig.writeEntry( "key1", "value1" );
@@ -32,17 +32,17 @@ int main( int argc, char **argv )
   aConfig.writeEntry( "akey1", "avalue1" );
   aConfig.writeEntry( "akey2", "avalue2" );
 
-  fprintf( stderr, "[ksimpleconfigtest] entries written, sleeping for 10 seconds\n" );
+  fprintf( stderr, "[tdesimpleconfigtest] entries written, sleeping for 10 seconds\n" );
   aConfig.sync();
   sleep( 10 );
 
   aConfig.setGroup( "Test group" );
   aConfig.deleteEntry( "key2", false );
-  fprintf( stderr, "[ksimpleconfigtest] Deleted on entry from Test group, sleeping\n" );
+  fprintf( stderr, "[tdesimpleconfigtest] Deleted on entry from Test group, sleeping\n" );
   aConfig.sync();
   sleep( 10 );
 
   aConfig.deleteGroup( "Another Test group", true );
-  fprintf( stderr, "[ksimpleconfigtest] Deleted Another Test group\n" );
+  fprintf( stderr, "[tdesimpleconfigtest] Deleted Another Test group\n" );
 }
 

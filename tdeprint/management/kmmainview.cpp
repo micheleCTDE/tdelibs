@@ -52,7 +52,7 @@
 #include <tdepopupmenu.h>
 #include <klibloader.h>
 #include <kdialogbase.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdestandarddirs.h>
 #include <tdeapplication.h>
 #include <tdeprocess.h>
@@ -233,7 +233,7 @@ void KMMainView::initActions()
 	TQStringList	files = TDEGlobal::dirs()->findAllResources("data", "tdeprint/tools/*.desktop");
 	for (TQStringList::ConstIterator it=files.begin(); it!=files.end(); ++it)
 	{
-		KSimpleConfig	conf(*it);
+		TDESimpleConfig	conf(*it);
 		conf.setGroup("Desktop Entry");
 		mact->popupMenu()->insertItem(conf.readEntry("Name", "Unnamed"), mact->popupMenu()->count());
 		m_toollist << conf.readEntry("X-TDE-Library");

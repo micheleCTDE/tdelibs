@@ -19,7 +19,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include <flowsystem.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdeprocess.h>
 #include <tdestandarddirs.h>
 #include <tqdir.h>
@@ -68,7 +68,7 @@ Arts::SoundServerV2 KArtsServer::server(void)
 	bool x11Comm = config.readBoolEntry("X11GlobalComm", false);
 
 	// put the value of x11Comm into .mcoprc
-	KSimpleConfig X11CommConfig(TQDir::homeDirPath()+"/.mcoprc");
+	TDESimpleConfig X11CommConfig(TQDir::homeDirPath()+"/.mcoprc");
 
 	if(x11Comm)
 		X11CommConfig.writeEntry("GlobalComm", "Arts::X11GlobalComm");

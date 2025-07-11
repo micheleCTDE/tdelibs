@@ -23,7 +23,7 @@
 #include <tqcstring.h>
 #include <tqstringlist.h>
 #include <tqmap.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdemacros.h>
 
 #include "kbookmarkimporter.h"

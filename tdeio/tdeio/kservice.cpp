@@ -37,7 +37,7 @@
 #include <tqdir.h>
 #include <tqtl.h>
 
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <tdeapplication.h>
 #include <kdebug.h>
 #include <kdesktopfile.h>

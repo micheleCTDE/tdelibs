@@ -34,7 +34,7 @@
 #include "kcatalogue.h"
 #include "tdeglobal.h"
 #include "tdestandarddirs.h"
-#include "ksimpleconfig.h"
+#include "tdesimpleconfig.h"
 #include "kinstance.h"
 #include "tdeconfig.h"
 #include "kdebug.h"
@@ -310,7 +310,7 @@ void TDELocale::initFormat()
 
   TDEConfigGroupSaver saver(config, "Locale");
 
-  KSimpleConfig entry(locate("locale",
+  TDESimpleConfig entry(locate("locale",
                              TQString::fromLatin1("l10n/%1/entry.desktop")
                              .arg(m_country)), true);
   entry.setGroup("KCM Locale");
@@ -370,7 +370,7 @@ void TDELocale::initFormat()
 
   //Grammatical
   //Precedence here is l10n / i18n / config file
-  KSimpleConfig language(locate("locale",
+  TDESimpleConfig language(locate("locale",
 			        TQString::fromLatin1("%1/entry.desktop")
                                 .arg(m_language)), true);
   language.setGroup("KCM Locale");

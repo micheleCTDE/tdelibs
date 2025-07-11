@@ -44,7 +44,7 @@ extern "C" {
 #include <tdeapplication.h>
 #include <tdeglobal.h>
 #include <tdelocale.h>
-#include <ksimpleconfig.h>
+#include <tdesimpleconfig.h>
 #include <kdebug.h>
 #include <kdialog.h>
 #include <tdemessagebox.h>
@@ -3455,7 +3455,7 @@ void CopyJob::copyNextFile()
                        if ( f.open( IO_ReadWrite ) )
                        {
                            f.close();
-                           KSimpleConfig config( path );
+                           TDESimpleConfig config( path );
                            config.setDesktopGroup();
                            KURL url = (*it).uSource;
                            url.setPass( "" );
