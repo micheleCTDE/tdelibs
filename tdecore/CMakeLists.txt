@@ -49,7 +49,7 @@ link_directories(
 ##### headers ###################################
 
 install( FILES
-    tdeconfig.h tdeconfigskeleton.h tdeconfigdata.h tdesimpleconfig.h ksimpleconfig.h
+    tdeconfig.h tdeconfigskeleton.h tdeconfigdata.h tdesimpleconfig.h
     tdeconfigdialogmanager.h tdeconfigbase.h kdesktopfile.h
     kurl.h ksock.h tdeaboutdata.h tdecmdlineargs.h tdeconfigbackend.h
     tdeapplication.h tdeuniqueapplication.h
