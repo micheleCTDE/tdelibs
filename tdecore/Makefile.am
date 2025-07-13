@@ -38,7 +38,7 @@ lib_LIBRARIES = libtdefakes_nonpic.a libtdefakes_pic.a
 
 include_HEADERS = tdeconfig.h tdeconfigskeleton.h \
 	tdeconfigdata.h tdesimpleconfig.h tdeconfigdialogmanager.h \
-	tdeconfigbase.h kdesktopfile.h kurl.h ksock.h tdeaboutdata.h \
+	tdeconfigbase.h tdedesktopfile.h kdesktopfile.h kurl.h ksock.h tdeaboutdata.h \
 	tdecmdlineargs.h tdeconfigbackend.h tdeapplication.h \
 	tdeuniqueapplication.h kcharsets.h tdeversion.h kpty.h tdeprocess.h \
 	tdeprocctrl.h tdelocale.h kicontheme.h kiconloader.h kdebug.h \
@@ -91,7 +91,7 @@ noinst_HEADERS = tdeaccelaction.h tdeaccelbase.h tdeaccelprivate.h kckey.h \
 
 libtdecore_la_SOURCES = libintl.cpp tdeapplication.cpp \
 	kdebug.cpp netwm.cpp tdeconfigbase.cpp tdeconfig.cpp tdesimpleconfig.cpp \
-	tdeconfigbackend.cpp kmanagerselection.cpp kdesktopfile.cpp \
+	tdeconfigbackend.cpp kmanagerselection.cpp tdedesktopfile.cpp \
 	tdestandarddirs.cpp ksock.cpp kpty.cpp tdeprocess.cpp tdeprocctrl.cpp \
 	tdelocale.cpp krfcdate.cpp kiconeffect.cpp kicontheme.cpp \
 	kiconloader.cpp twin.cpp twinmodule.cpp krootprop.cpp kcharsets.cpp \

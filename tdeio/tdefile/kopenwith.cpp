@@ -37,7 +37,7 @@
 #include <tdeapplication.h>
 #include <kbuttonbox.h>
 #include <kcombobox.h>
-#include <kdesktopfile.h>
+#include <tdedesktopfile.h>
 #include <kdialog.h>
 #include <tdeglobal.h>
 #include <klineedit.h>
@@ -739,15 +739,15 @@ void KOpenWithDlg::slotOK()
       maxPreference = offerList.first().preference();
   }
 
-  KDesktopFile *desktop = 0;
+  TDEDesktopFile *desktop = 0;
   if (!oldPath.isEmpty() && (oldPath != newPath))
   {
-     KDesktopFile orig(oldPath, true);
+     TDEDesktopFile orig(oldPath, true);
      desktop = orig.copyTo(newPath);
   }
   else
   {
-     desktop = new KDesktopFile(newPath);
+     desktop = new TDEDesktopFile(newPath);
   }
   desktop->writeEntry("Type", TQString::fromLatin1("Application"));
   desktop->writeEntry("Name", initialServiceName);
@@ -776,7 +776,7 @@ void KOpenWithDlg::slotOK()
     if ( !qServiceType.isEmpty() )
     {
       // Also make sure the "auto embed" setting for this mimetype is off
-      KDesktopFile mimeDesktop( locateLocal( "mime", qServiceType + ".desktop" ) );
+      TDEDesktopFile mimeDesktop( locateLocal( "mime", qServiceType + ".desktop" ) );
       mimeDesktop.writeEntry( "X-TDE-AutoEmbed", false );
       mimeDesktop.sync();
     }

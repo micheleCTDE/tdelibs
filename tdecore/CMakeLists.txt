@@ -50,7 +50,7 @@ link_directories(
 
 install( FILES
     tdeconfig.h tdeconfigskeleton.h tdeconfigdata.h tdesimpleconfig.h
-    tdeconfigdialogmanager.h tdeconfigbase.h kdesktopfile.h
+    tdeconfigdialogmanager.h tdeconfigbase.h tdedesktopfile.h kdesktopfile.h
     kurl.h ksock.h tdeaboutdata.h tdecmdlineargs.h tdeconfigbackend.h
     tdeapplication.h tdeuniqueapplication.h
     kcharsets.h tdeversion.h kpty.h tdeprocess.h tdeprocctrl.h
@@ -107,7 +107,7 @@ set( target tdecore )
 set( ${target}_SRCS
   libintl.cpp tdeapplication.cpp kdebug.cpp netwm.cpp
   tdeconfigbase.cpp tdeconfig.cpp tdesimpleconfig.cpp tdeconfigbackend.cpp
-  kmanagerselection.cpp kdesktopfile.cpp tdestandarddirs.cpp
+  kmanagerselection.cpp tdedesktopfile.cpp tdestandarddirs.cpp
   ksock.cpp kpty.cpp tdeprocess.cpp tdeprocctrl.cpp tdelocale.cpp
   krfcdate.cpp kiconeffect.cpp kicontheme.cpp kiconloader.cpp
   twin.cpp twinmodule.cpp krootprop.cpp kcharsets.cpp

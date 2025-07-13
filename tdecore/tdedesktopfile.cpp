@@ -37,10 +37,10 @@
 #include "kcatalogue.h"
 #include "tdelocale.h"
 
-#include "kdesktopfile.h"
-#include "kdesktopfile.moc"
+#include "tdedesktopfile.h"
+#include "tdedesktopfile.moc"
 
-KDesktopFile::KDesktopFile(const TQString &fileName, bool bReadOnly,
+TDEDesktopFile::TDEDesktopFile(const TQString &fileName, bool bReadOnly,
 			   const char * resType)
   : TDEConfig(TQString::fromLatin1(""), bReadOnly, false)
 {
@@ -53,12 +53,12 @@ KDesktopFile::KDesktopFile(const TQString &fileName, bool bReadOnly,
   setDesktopGroup();
 }
 
-KDesktopFile::~KDesktopFile()
+TDEDesktopFile::~TDEDesktopFile()
 {
   // no need to do anything
 }
 
-TQString KDesktopFile::locateLocal(const TQString &path)
+TQString TDEDesktopFile::locateLocal(const TQString &path)
 {
   TQString local;
   if (path.endsWith(".directory"))
@@ -110,7 +110,7 @@ TQString KDesktopFile::locateLocal(const TQString &path)
   return local;
 }
 
-bool KDesktopFile::isDesktopFile(const TQString& path)
+bool TDEDesktopFile::isDesktopFile(const TQString& path)
 {
   int len = path.length();
 
@@ -122,7 +122,7 @@ bool KDesktopFile::isDesktopFile(const TQString& path)
     return false;
 }
 
-bool KDesktopFile::isAuthorizedDesktopFile(const TQString& path)
+bool TDEDesktopFile::isAuthorizedDesktopFile(const TQString& path)
 {
   if (!tdeApp || tdeApp->authorize("run_desktop_files"))
      return true;
@@ -147,7 +147,7 @@ bool KDesktopFile::isAuthorizedDesktopFile(const TQString& path)
   return false;
 }
 
-TQString KDesktopFile::translatedEntry(const char* key) const
+TQString TDEDesktopFile::translatedEntry(const char* key) const
 {
   if (hasTranslatedKey(key))
     return readEntry(key);
@@ -168,42 +168,42 @@ TQString KDesktopFile::translatedEntry(const char* key) const
   return TQString::null;
 } 
 
-TQString KDesktopFile::readType() const
+TQString TDEDesktopFile::readType() const
 {
   return readEntry("Type");
 }
 
-TQString KDesktopFile::readIcon() const
+TQString TDEDesktopFile::readIcon() const
 {
   return readEntry("Icon");
 }
 
-TQString KDesktopFile::readName() const
+TQString TDEDesktopFile::readName() const
 {
   return translatedEntry("Name");
 }
 
-TQString KDesktopFile::readComment() const
+TQString TDEDesktopFile::readComment() const
 {
   return translatedEntry("Comment");
 }
 
-TQString KDesktopFile::readGenericName() const
+TQString TDEDesktopFile::readGenericName() const
 {
   return translatedEntry("GenericName");
 }
 
-TQString KDesktopFile::readPath() const
+TQString TDEDesktopFile::readPath() const
 {
   return readPathEntry("Path");
 }
 
-TQString KDesktopFile::readDevice() const
+TQString TDEDesktopFile::readDevice() const
 {
   return readEntry("Dev");
 }
 
-TQString KDesktopFile::readURL() const
+TQString TDEDesktopFile::readURL() const
 {
     if (hasDeviceType()) {
         TQString device = readDevice();
@@ -234,43 +234,43 @@ TQString KDesktopFile::readURL() const
     }
 }
 
-TQStringList KDesktopFile::readActions() const
+TQStringList TDEDesktopFile::readActions() const
 {
     return readListEntry("Actions", ';');
 }
 
-void KDesktopFile::setActionGroup(const TQString &group)
+void TDEDesktopFile::setActionGroup(const TQString &group)
 {
     setGroup(TQString::fromLatin1("Desktop Action ") + group);
 }
 
-bool KDesktopFile::hasActionGroup(const TQString &group) const
+bool TDEDesktopFile::hasActionGroup(const TQString &group) const
 {
   return hasGroup(TQString::fromLatin1("Desktop Action ") + group);
 }
 
-bool KDesktopFile::hasLinkType() const
+bool TDEDesktopFile::hasLinkType() const
 {
   return readEntry("Type") == TQString::fromLatin1("Link");
 }
 
-bool KDesktopFile::hasApplicationType() const
+bool TDEDesktopFile::hasApplicationType() const
 {
   return readEntry("Type") == TQString::fromLatin1("Application");
 }
 
-bool KDesktopFile::hasMimeTypeType() const
+bool TDEDesktopFile::hasMimeTypeType() const
 {
   return readEntry("Type") == TQString::fromLatin1("MimeType");
 }
 
-bool KDesktopFile::hasDeviceType() const
+bool TDEDesktopFile::hasDeviceType() const
 {
   return readEntry("Type") == TQString::fromLatin1("FSDev") ||
          readEntry("Type") == TQString::fromLatin1("FSDevice");
 }
 
-bool KDesktopFile::tryExec() const
+bool TDEDesktopFile::tryExec() const
 {
   // Test for TryExec and "X-TDE-AuthorizeAction" 
   TQString te = readPathEntry("TryExec");
@@ -345,31 +345,31 @@ bool KDesktopFile::tryExec() const
  * @return the filename as passed to the constructor.
  */
 TQString
-KDesktopFile::fileName() const { return backEnd->fileName(); }
+TDEDesktopFile::fileName() const { return backEnd->fileName(); }
 
 /**
  * @return the resource type as passed to the constructor.
  */
 TQString
-KDesktopFile::resource() const { return backEnd->resource(); }
+TDEDesktopFile::resource() const { return backEnd->resource(); }
 
 TQStringList
-KDesktopFile::sortOrder() const
+TDEDesktopFile::sortOrder() const
 {
   return readListEntry("SortOrder");
 }
 
-void KDesktopFile::virtual_hook( int id, void* data )
+void TDEDesktopFile::virtual_hook( int id, void* data )
 { TDEConfig::virtual_hook( id, data ); }
 
-TQString KDesktopFile::readDocPath() const
+TQString TDEDesktopFile::readDocPath() const
 {
   return readPathEntry( "X-DocPath" );
 }
 
-KDesktopFile* KDesktopFile::copyTo(const TQString &file) const
+TDEDesktopFile* TDEDesktopFile::copyTo(const TQString &file) const
 {
-  KDesktopFile *config = new KDesktopFile(TQString::null, false);
+  TDEDesktopFile *config = new TDEDesktopFile(TQString::null, false);
   TDEConfig::copyTo(file, config);
   config->setDesktopGroup();
   return config;

@@ -25,7 +25,7 @@
 #include "kuserprofile.h"
 #include <assert.h>
 #include <kdebug.h>
-#include <kdesktopfile.h>
+#include <tdedesktopfile.h>
 
 class KServiceType::KServiceTypePrivate
 {
@@ -40,19 +40,19 @@ public:
 KServiceType::KServiceType( const TQString & _fullpath)
  : KSycocaEntry(_fullpath), d(0)
 {
-  KDesktopFile config( _fullpath );
+  TDEDesktopFile config( _fullpath );
 
   init(&config);
 }
 
-KServiceType::KServiceType( KDesktopFile *config )
+KServiceType::KServiceType( TDEDesktopFile *config )
  : KSycocaEntry(config->fileName()), d(0)
 {
   init(config);
 }
 
 void
-KServiceType::init( KDesktopFile *config)
+KServiceType::init( TDEDesktopFile *config)
 {
   // Is it a mimetype ?
   m_strName = config->readEntry( "MimeType" );

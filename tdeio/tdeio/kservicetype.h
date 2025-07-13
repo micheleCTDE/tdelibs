@@ -73,7 +73,7 @@ public:
    * Construct a service type and take all informations from a deskop file.
    * @param config the configuration file
    */
-  KServiceType( KDesktopFile *config);
+  KServiceType( TDEDesktopFile *config);
 
   /**
    * @internal construct a service from a stream.
@@ -227,7 +227,7 @@ public:
   static List allServiceTypes();
 
 protected:
-  void init( KDesktopFile *config );
+  void init( TDEDesktopFile *config );
 
 protected:
   TQString m_strName;

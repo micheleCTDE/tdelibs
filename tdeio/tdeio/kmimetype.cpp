@@ -49,7 +49,7 @@
 #include <tdeapplication.h>
 #include <tdeprocess.h>
 #include <kdebug.h>
-#include <kdesktopfile.h>
+#include <tdedesktopfile.h>
 #include <kdirwatch.h>
 #include <kiconloader.h>
 #include <tdelocale.h>
@@ -365,14 +365,14 @@ KMimeType::KMimeType( const TQString & _fullpath, const TQString& _type, const T
 
 KMimeType::KMimeType( const TQString & _fullpath ) : KServiceType( _fullpath )
 {
-  KDesktopFile _cfg( _fullpath, true );
+  TDEDesktopFile _cfg( _fullpath, true );
   init ( &_cfg );
 
   if ( !isValid() )
     kdWarning(7009) << "mimetype not valid '" << m_strName << "' (missing entry in the file ?)" << endl;
 }
 
-KMimeType::KMimeType( KDesktopFile *config ) : KServiceType( config )
+KMimeType::KMimeType( TDEDesktopFile *config ) : KServiceType( config )
 {
   init( config );
 
@@ -380,7 +380,7 @@ KMimeType::KMimeType( KDesktopFile *config ) : KServiceType( config )
     kdWarning(7009) << "mimetype not valid '" << m_strName << "' (missing entry in the file ?)" << endl;
 }
 
-void KMimeType::init( KDesktopFile * config )
+void KMimeType::init( TDEDesktopFile * config )
 {
   config->setDesktopGroup();
   m_lstPatterns = config->readListEntry( "Patterns", ';' );
@@ -685,7 +685,7 @@ TQString KFolderType::comment( const KURL& _url, bool _is_local ) const
   KURL u( _url );
   u.addPath( ".directory" );
 
-  KDesktopFile cfg( u.path(), true );
+  TDEDesktopFile cfg( u.path(), true );
   TQString comment = cfg.readComment();
   if ( comment.isEmpty() )
     return KMimeType::comment( _url, _is_local );
@@ -779,7 +779,7 @@ TQString KDEDesktopMimeType::comment( const KURL& _url, bool _is_local ) const
   if ( !_is_local )
     return KMimeType::comment( _url, _is_local );
 
-  KDesktopFile cfg( _url.path(), true );
+  TDEDesktopFile cfg( _url.path(), true );
   TQString comment = cfg.readComment();
   if ( comment.isEmpty() )
     return KMimeType::comment( _url, _is_local );

@@ -78,7 +78,7 @@ public:
    * Construct a mimetype and take all information from a desktop file.
    * @param config the desktop configuration file that describes the mime type
    */
-  KMimeType( KDesktopFile *config );
+  KMimeType( TDEDesktopFile *config );
 
   /**
    * @internal Construct a service from a stream.
@@ -436,7 +436,7 @@ public:
 
 protected:
   void loadInternal( TQDataStream& );
-  void init( KDesktopFile * );
+  void init( TDEDesktopFile * );
 
   /**
    * Signal a missing mime type.
@@ -486,7 +486,7 @@ public:
    * Construct a folder mimetype and take all information from a desktop file.
    * @param config the desktop configuration file that describes the mime type
    */
-  KFolderType( KDesktopFile *config) : KMimeType( config ) { }
+  KFolderType( TDEDesktopFile *config) : KMimeType( config ) { }
   /** \internal */
   KFolderType( TQDataStream& _str, int offset ) : KMimeType( _str, offset ) { }
 
@@ -531,7 +531,7 @@ public:
    * Construct a desktop mimetype and take all information from a desktop file.
    * @param config the desktop configuration file that describes the mime type
    */
-  KDEDesktopMimeType( KDesktopFile *config) : KMimeType( config ) { }
+  KDEDesktopMimeType( TDEDesktopFile *config) : KMimeType( config ) { }
   /** \internal */
   KDEDesktopMimeType( TQDataStream& _str, int offset ) : KMimeType( _str, offset ) { }
 
@@ -631,7 +631,7 @@ public:
    * Construct a executable mimetype and take all information from a desktop file.
    * @param config the desktop configuration file that describes the mime type
    */
-  KExecMimeType( KDesktopFile *config) : KMimeType( config ) { }
+  KExecMimeType( TDEDesktopFile *config) : KMimeType( config ) { }
   /** \internal */
   KExecMimeType( TQDataStream& _str, int offset ) : KMimeType( _str, offset ) { }
 protected:

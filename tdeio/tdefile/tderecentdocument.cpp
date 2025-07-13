@@ -32,7 +32,7 @@
 #include <kurl.h>
 #include <kdebug.h>
 #include <kmimetype.h>
-#include <kdesktopfile.h>
+#include <tdedesktopfile.h>
 #include <tqdir.h>
 #include <tqfileinfo.h>
 #include <tqtextstream.h>
@@ -61,7 +61,7 @@ TQStringList TDERecentDocument::recentDocuments()
 
     for (TQStringList::ConstIterator it = list.begin(); it != list.end(); ++it) {
        TQString pathDesktop = d.absFilePath( *it );
-       KDesktopFile tmpDesktopFile( pathDesktop, false);
+       TDEDesktopFile tmpDesktopFile( pathDesktop, false);
        KURL urlDesktopFile(tmpDesktopFile.readURL());
        if( urlDesktopFile.isLocalFile() && !TQFile(urlDesktopFile.path()).exists())
            d.remove(pathDesktop);

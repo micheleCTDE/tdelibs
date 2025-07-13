@@ -26,7 +26,7 @@ tdeconfigbase.cpp		Waldo Bastian <bastian@kde.org>
 tdecrash.cpp		Waldo Bastian <bastian@kde.org>
 kdcoppropertyproxy.cpp
 kdebug.cpp		Stephan Kulow <coolo@kde.org>
-kdesktopfile.cpp
+tdedesktopfile.cpp
 tdeglobal.cpp		Stephan Kulow <coolo@kde.org>
 tdeglobalaccel.cpp	Ellis Whitehead <ellis@kde.org>
 tdeglobalaccel_x11.cpp	Ellis Whitehead <ellis@kde.org>

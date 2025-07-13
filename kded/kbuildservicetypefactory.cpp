@@ -27,7 +27,7 @@
 #include <kdebug.h>
 #include <tdelocale.h>
 #include <assert.h>
-#include <kdesktopfile.h>
+#include <tdedesktopfile.h>
 
 template class TQDict<KMimeType>;
 
@@ -78,7 +78,7 @@ KBuildServiceTypeFactory::createEntry(const TQString &file, const char *resource
   if (name.isEmpty())
      return 0;
 
-  KDesktopFile desktopFile(file, true, resource);
+  TDEDesktopFile desktopFile(file, true, resource);
 
   if ( desktopFile.readBoolEntry( "Hidden", false ) == true )
       return 0;

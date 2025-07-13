@@ -2,7 +2,7 @@
 #include <tdeparts/part.h>
 #include <tdeparts/componentfactory.h>
 #include <tdeapplication.h>
-#include <kdesktopfile.h>
+#include <tdedesktopfile.h>
 #include <tdestandarddirs.h>
 
 #include <tdelocale.h>
@@ -46,9 +46,9 @@ bool KScriptManager::addScript( const TQString &scriptDesktopFile)
 	TQString tmpScriptMethod = "";
 	// Read the desktop file
 
-	if(KDesktopFile::isDesktopFile(scriptDesktopFile))
+	if(TDEDesktopFile::isDesktopFile(scriptDesktopFile))
 	{
-		KDesktopFile desktop(scriptDesktopFile, true);
+		TDEDesktopFile desktop(scriptDesktopFile, true);
 		m_scripts.insert(desktop.readName(), new ScriptInfo());
 		m_scripts[desktop.readName()]->scriptType = desktop.readType();
 		TQString localpath = TQString(tdeApp->name()) + "/scripts/" + desktop.readEntry("X-TDE-ScriptName", "");

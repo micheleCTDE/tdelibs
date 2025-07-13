@@ -87,7 +87,7 @@ tdeapplication.cpp \
 kapplication_win.cpp \
 tdeappdcopinterface.cpp \
 tdeprocctrl.cpp \
-kdesktopfile.cpp \
+tdedesktopfile.cpp \
 kbufferedio.cpp \
 netsupp_win32.cpp \
 kasyncio.cpp \

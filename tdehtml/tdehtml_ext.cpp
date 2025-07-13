@@ -58,7 +58,7 @@
 #include <krun.h>
 #include <kurifilter.h>
 #include <kiconloader.h>
-#include <kdesktopfile.h>
+#include <tdedesktopfile.h>
 #include <tdemultipledrag.h>
 #include <kinputdialog.h>
 
@@ -272,7 +272,7 @@ void TDEHTMLPartBrowserExtension::searchProvider()
 
     if( !KURIFilter::self()->filterURI(data, list) )
     {
-        KDesktopFile file("searchproviders/google.desktop", true, "services");
+        TDEDesktopFile file("searchproviders/google.desktop", true, "services");
 	TQString encodedSearchTerm = m_part->selectedText();
 	TQUrl::encode(encodedSearchTerm);
 	data.setData(file.readEntry("Query").replace("\\{@}", encodedSearchTerm));

@@ -80,7 +80,7 @@ KBuildServiceFactory::createEntry( const TQString& file, const char *resource )
   if (!name.endsWith(".desktop") && !name.endsWith(".kdelnk"))
       return 0;
 
-  KDesktopFile desktopFile(file, true, resource);
+  TDEDesktopFile desktopFile(file, true, resource);
 
   KService * serv = new KService( &desktopFile );
 

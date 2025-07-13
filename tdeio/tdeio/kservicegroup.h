@@ -25,7 +25,7 @@
 #include <tqdatastream.h>
 #include <tqvariant.h>
 
-#include <kdesktopfile.h>
+#include <tdedesktopfile.h>
 #include <ksortablevaluelist.h>
 
 #include "tdesycocaentry.h"

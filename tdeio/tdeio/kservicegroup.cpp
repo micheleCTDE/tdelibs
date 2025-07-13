@@ -69,7 +69,7 @@ KServiceGroup::KServiceGroup( const TQString &configFile, const TQString & _relp
 
   d->directoryEntryPath = cfg;
 
-  KDesktopFile config( cfg, true, "apps" );
+  TDEDesktopFile config( cfg, true, "apps" );
 
   m_strCaption = config.readName();
   m_strIcon = config.readIcon();

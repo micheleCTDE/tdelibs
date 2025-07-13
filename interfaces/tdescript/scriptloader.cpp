@@ -24,7 +24,7 @@
 #include <tdeglobal.h>
 #include <tdelocale.h>
 #include <tdeconfig.h>
-#include <kdesktopfile.h>
+#include <tdedesktopfile.h>
 #include <kstandarsdirs.h>
 #include <tdestdaccel.h>
 #include <kdebug.h>
@@ -67,9 +67,9 @@ TDESelectAction * ScriptLoader::getScripts()
 	while( (fi=it.current()))
 	{
 	// Query each desktop file
-		if(KDesktopFile::isDesktopFile(fi->absFilePath()))
+		if(TDEDesktopFile::isDesktopFile(fi->absFilePath()))
 		{
-			KDesktopFile desktop((fi->absFilePath()), true);
+			TDEDesktopFile desktop((fi->absFilePath()), true);
 			kdDebug () << "Trying to load script type: " << desktop.readType() << endl;
 			KScriptInterface *tmpIface = KParts::ComponentFactory::createInstanceFromQuery<KScriptInterface>(desktop.readType() );
 			if( tmpIface != 0 )

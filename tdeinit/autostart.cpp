@@ -23,7 +23,7 @@
 #include "autostart.h"
 
 #include <tdeconfig.h>
-#include <kdesktopfile.h>
+#include <tdedesktopfile.h>
 #include <tdeglobal.h>
 #include <tdestandarddirs.h>
 
@@ -125,7 +125,7 @@ AutoStart::loadAutoStartList()
        {
            continue;
        }
-       KDesktopFile config(*it, true);
+       TDEDesktopFile config(*it, true);
        if (config.hasKey("X-TDE-autostart-condition")) {
            if (!startCondition(config.readEntry("X-TDE-autostart-condition")))
               continue;
@@ -167,7 +167,7 @@ AutoStart::loadAutoStartList()
                if (localOuter == localInner) {
                    // Overridden!
                    // But is Hidden == True?
-                   KDesktopFile innerConfig(*localit, true);
+                   TDEDesktopFile innerConfig(*localit, true);
                    if (innerConfig.readBoolEntry("Hidden", false)) {
                        // Override confirmed; exit speedily without autostarting
                        autostartOverriddenAndDisabled = true;

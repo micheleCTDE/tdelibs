@@ -28,7 +28,7 @@
 #include "tdesycocaentry.h"
 
 class TQDataStream;
-class KDesktopFile;
+class TDEDesktopFile;
 class KService;
 class KBuildSycoca;
 class TQWidget;
@@ -74,7 +74,7 @@ public:
    * Construct a service and take all information from a desktop file.
    * @param config the desktop file to read
    */
-  KService( KDesktopFile *config ); // KDE-4.0: make explicit
+  KService( TDEDesktopFile *config ); // KDE-4.0: make explicit
 
   /**
    * @internal
@@ -521,7 +521,7 @@ public:
 
 protected:
 
-  void init(KDesktopFile *config);
+  void init(TDEDesktopFile *config);
 
   TQStringList &accessServiceTypes() { return m_lstServiceTypes; }
 

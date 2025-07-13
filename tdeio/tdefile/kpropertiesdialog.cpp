@@ -92,7 +92,7 @@ extern "C" {
 #include <kdirnotify_stub.h>
 #include <kdiskfreesp.h>
 #include <kdebug.h>
-#include <kdesktopfile.h>
+#include <tdedesktopfile.h>
 #include <kicondialog.h>
 #include <kurl.h>
 #include <kurlrequester.h>
@@ -800,7 +800,7 @@ KFilePropsPlugin::KFilePropsPlugin( KPropertiesDialog *_props )
     filename = nameFromFileName( filename );
 
     if ( d->bKDesktopMode && d->bDesktopFile ) {
-        KDesktopFile config( url.path(), true /* readonly */ );
+        TDEDesktopFile config( url.path(), true /* readonly */ );
         if ( config.hasKey( "Name" ) ) {
             filename = config.readName();
         }
@@ -875,7 +875,7 @@ KFilePropsPlugin::KFilePropsPlugin( KPropertiesDialog *_props )
     // So we have to really open .desktop files
     TQString iconStr = KMimeType::findByURL( url, mode )->icon( url, isLocal );
     if ( bDesktopFile && isLocal ) {
-      KDesktopFile config( url.path(), true );
+      TDEDesktopFile config( url.path(), true );
       config.setDesktopGroup();
       iconStr = config.readEntry( "Icon" );
       if ( config.hasDeviceType() ) {
@@ -1432,7 +1432,7 @@ void KFilePropsPlugin::slotCopyFinished( TDEIO::Job * job )
   {
     kdDebug(250) << "KFilePropsPlugin::slotCopyFinished " << m_sRelativePath << endl;
     KURL newURL;
-    newURL.setPath( KDesktopFile::locateLocal(m_sRelativePath) );
+    newURL.setPath( TDEDesktopFile::locateLocal(m_sRelativePath) );
     kdDebug(250) << "KFilePropsPlugin::slotCopyFinished path=" << newURL.path() << endl;
     properties->updateUrl( newURL );
   }
@@ -1440,7 +1440,7 @@ void KFilePropsPlugin::slotCopyFinished( TDEIO::Job * job )
   if ( d->bKDesktopMode && d->bDesktopFile ) {
       // Renamed? Update Name field
       if ( d->oldFileName != properties->kurl().fileName() || m_bFromTemplate ) {
-          KDesktopFile config( properties->kurl().path() );
+          TDEDesktopFile config( properties->kurl().path() );
           TQString nameStr = nameFromFileName(properties->kurl().fileName());
           config.writeEntry( "Name", nameStr );
           config.writeEntry( "Name", nameStr, true, false, true );
@@ -1492,7 +1492,7 @@ void KFilePropsPlugin::applyIconChanges()
         }
         f.close();
 
-        KDesktopFile cfg(path);
+        TDEDesktopFile cfg(path);
         kdDebug(250) << "sIcon = " << (sIcon) << endl;
         kdDebug(250) << "str = " << (str) << endl;
         cfg.writeEntry( "Icon", sIcon );
@@ -2667,7 +2667,7 @@ bool KURLPropsPlugin::supports( KFileItemList _items )
     return false;
 
   // open file and check type
-  KDesktopFile config( item->url().path(), true /* readonly */ );
+  TDEDesktopFile config( item->url().path(), true /* readonly */ );
   return config.hasLinkType();
 }
 
@@ -2828,7 +2828,7 @@ bool KBindingPropsPlugin::supports( KFileItemList _items )
     return false;
 
   // open file and check type
-  KDesktopFile config( item->url().path(), true /* readonly */ );
+  TDEDesktopFile config( item->url().path(), true /* readonly */ );
   return config.hasMimeTypeType();
 }
 
@@ -3127,7 +3127,7 @@ bool KDevicePropsPlugin::supports( KFileItemList _items )
   if ( !KPropsDlgPlugin::isDesktopFile( item ) )
     return false;
   // open file and check type
-  KDesktopFile config( item->url().path(), true /* readonly */ );
+  TDEDesktopFile config( item->url().path(), true /* readonly */ );
   return config.hasDeviceType();
 }
 
@@ -3205,7 +3205,7 @@ KDesktopPropsPlugin::KDesktopPropsPlugin( KPropertiesDialog *_props )
     return;
   f.close();
 
-  KDesktopFile  config( path );
+  TDEDesktopFile  config( path );
   TQString nameStr = config.readName();
   TQString genNameStr = config.readGenericName();
   TQString commentStr = config.readComment();
@@ -3627,7 +3627,7 @@ bool KDesktopPropsPlugin::supports( KFileItemList _items )
   if ( !KPropsDlgPlugin::isDesktopFile( item ) )
     return false;
   // open file and check type
-  KDesktopFile config( item->url().path(), true /* readonly */ );
+  TDEDesktopFile config( item->url().path(), true /* readonly */ );
   return config.hasApplicationType() && tdeApp->authorize("run_desktop_files") && tdeApp->authorize("shell_access");
 }
 
@@ -3905,7 +3905,7 @@ bool KExecPropsPlugin::supports( KFileItemList _items )
   if ( !KPropsDlgPlugin::isDesktopFile( item ) )
     return false;
   // open file and check type
-  KDesktopFile config( item->url().path(), true /* readonly */ );
+  TDEDesktopFile config( item->url().path(), true /* readonly */ );
   return config.hasApplicationType() && tdeApp->authorize("run_desktop_files") && tdeApp->authorize("shell_access");
 }
 
@@ -4057,7 +4057,7 @@ TDEApplicationPropsPlugin::TDEApplicationPropsPlugin( KPropertiesDialog *_props 
     return;
   f.close();
 
-  KDesktopFile config( path );
+  TDEDesktopFile config( path );
   TQString commentStr = config.readComment();
   TQString genNameStr = config.readGenericName();
 

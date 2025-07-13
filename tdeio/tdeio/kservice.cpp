@@ -40,7 +40,7 @@
 #include <tdesimpleconfig.h>
 #include <tdeapplication.h>
 #include <kdebug.h>
-#include <kdesktopfile.h>
+#include <tdedesktopfile.h>
 #include <tdeglobal.h>
 #include <kiconloader.h>
 #include <tdelocale.h>
@@ -80,19 +80,19 @@ KService::KService( const TQString & _name, const TQString &_exec, const TQStrin
 KService::KService( const TQString & _fullpath )
  : KSycocaEntry( _fullpath)
 {
-  KDesktopFile config( _fullpath );
+  TDEDesktopFile config( _fullpath );
 
   init(&config);
 }
 
-KService::KService( KDesktopFile *config )
+KService::KService( TDEDesktopFile *config )
  : KSycocaEntry( config->fileName())
 {
   init(config);
 }
 
 void
-KService::init( KDesktopFile *config )
+KService::init( TDEDesktopFile *config )
 {
   d = new KServicePrivate;
   m_bValid = true;
@@ -738,7 +738,7 @@ bool KService::substituteUid() const {
 }
 
 TQString KService::username() const {
-  // See also KDesktopFile::tryExec()
+  // See also TDEDesktopFile::tryExec()
   TQString user;
   TQVariant v = property("X-TDE-Username", TQVariant::String);
   user = v.isValid() ? v.toString() : TQString::null;
@@ -856,7 +856,7 @@ TQString KService::locateLocal()
 {
   if (d->menuId.isEmpty() || desktopEntryPath().startsWith(".hidden") ||
       (TQDir::isRelativePath(desktopEntryPath()) && d->categories.isEmpty()))
-     return KDesktopFile::locateLocal(desktopEntryPath());
+     return TDEDesktopFile::locateLocal(desktopEntryPath());
 
   return ::locateLocal("xdgdata-apps", d->menuId);
 }

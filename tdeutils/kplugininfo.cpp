@@ -24,7 +24,7 @@
 #include <tdeconfigbase.h>
 #include <tdeglobal.h>
 #include <tdestandarddirs.h>
-#include <kdesktopfile.h>
+#include <tdedesktopfile.h>
 #include <kservice.h>
 
 class KPluginInfo::KPluginInfoPrivate
@@ -70,7 +70,7 @@ class KPluginInfo::KPluginInfoPrivate
 KPluginInfo::KPluginInfo( const TQString & filename, const char* resource )
 : d( new KPluginInfoPrivate )
 {
-    KDesktopFile file( filename, true, resource );
+    TDEDesktopFile file( filename, true, resource );
 
     d->specfile = filename;
 

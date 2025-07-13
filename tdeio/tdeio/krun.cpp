@@ -54,7 +54,7 @@
 #include <tqtextstream.h>
 #include <tqdatetime.h>
 #include <tqregexp.h>
-#include <kdesktopfile.h>
+#include <tdedesktopfile.h>
 #include <tdestartupinfo.h>
 #include <kmacroexpander.h>
 #include <kshell.h>
@@ -325,7 +325,7 @@ KRunMX2::subst( int option, const KURL &url, TQStringList &ret )
       break;
    case 'v':
       if (url.isLocalFile() && TQFile::exists( url.path() ) )
-          ret << KDesktopFile( url.path(), true ).readEntry( "Dev" );
+          ret << TDEDesktopFile( url.path(), true ).readEntry( "Dev" );
       break;
    }
    return;
@@ -555,7 +555,7 @@ static pid_t runCommandInternal( TDEProcess* proc, const KService* service, cons
     const TQString &execName, const TQString & iconName, TQWidget* window, TQCString asn )
 {
   if (service && !service->desktopEntryPath().isEmpty()
-      && !KDesktopFile::isAuthorizedDesktopFile( service->desktopEntryPath() ))
+      && !TDEDesktopFile::isAuthorizedDesktopFile( service->desktopEntryPath() ))
   {
      kdWarning() << "No authorization to execute " << service->desktopEntryPath() << endl;
      KMessageBox::sorry(window, i18n("You are not authorized to execute this file."));
@@ -775,7 +775,7 @@ pid_t KRun::run( const KService& _service, const KURL::List& _urls, TQWidget* wi
     bool tempFiles, const TQString& suggestedFileName )
 {
   if (!_service.desktopEntryPath().isEmpty() &&
-      !KDesktopFile::isAuthorizedDesktopFile( _service.desktopEntryPath()))
+      !TDEDesktopFile::isAuthorizedDesktopFile( _service.desktopEntryPath()))
   {
      kdWarning() << "No authorization to execute " << _service.desktopEntryPath() << endl;
      KMessageBox::sorry(window, i18n("You are not authorized to execute this service."));
