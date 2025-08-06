@@ -1,3 +1,4 @@
+<<<<<<<< HEAD:tdecore/tdeinstance.h
 /* This file is part of the TDE libraries
    Copyright (C) 1999 Torben Weis <weis@kde.org>
 
@@ -190,3 +191,6 @@ private:
 
 #endif
 
+========
+#include <tdeinstance.h>
+>>>>>>>> 729b0ccdc (Rename kinstance.{h,cpp} to tdeinstance.{h,cpp}.):tdecore/kinstance.h
