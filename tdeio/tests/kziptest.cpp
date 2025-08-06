@@ -18,7 +18,7 @@
 
 #include "kzip.h"
 #include <stdio.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <kdebug.h>
 #include <tqfile.h>
 

@@ -7,7 +7,7 @@
 #include <kdebug.h>
 #include <tdeglobal.h>
 #include <tdeglobalaccel.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <tdeshortcut.h>
 #include "tdeshortcutlist.h"
 

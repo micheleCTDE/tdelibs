@@ -17,7 +17,7 @@
  */
 
 #include <kmimetype.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <ktempdir.h>
 #include <kprotocolinfo.h>
 #include <tqdir.h>

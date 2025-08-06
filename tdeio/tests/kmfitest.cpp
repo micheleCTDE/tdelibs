@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <tqdir.h>
 #include <tqfile.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <kurl.h>
 #include <tdefilemetainfo.h>
 #include <kmimetype.h>

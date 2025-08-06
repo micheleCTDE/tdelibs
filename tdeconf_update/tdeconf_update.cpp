@@ -35,7 +35,7 @@
 #include <tdeglobal.h>
 #include <tdestandarddirs.h>
 #include <tdeaboutdata.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <tdetempfile.h>
 
 static TDECmdLineOptions options[] =

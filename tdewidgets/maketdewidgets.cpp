@@ -1,6 +1,6 @@
 /* Copyright (C) 2004-2005 ian reinhart geiser <geiseri@sourcextreme.com> */
 #include <tdeaboutdata.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <tdecmdlineargs.h>
 #include <tdeconfig.h>
 #include <kmacroexpander.h>

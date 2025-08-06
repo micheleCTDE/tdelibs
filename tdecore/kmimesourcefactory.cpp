@@ -20,7 +20,7 @@
 
 #include <kdebug.h>
 #include <tdeglobal.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <kiconloader.h>
 
 #include "kmimesourcefactory.h"

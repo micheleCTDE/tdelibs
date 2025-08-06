@@ -13,7 +13,7 @@
 #include <libxslt/xsltutils.h>
 #include <tqstring.h>
 #include <tdestandarddirs.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <kdebug.h>
 #include <stdlib.h>
 #include "tdeio_help.h"

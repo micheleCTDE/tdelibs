@@ -68,7 +68,7 @@ tdeaccelmanager.cpp \
 tdeshortcut.cpp \
 tdeshortcutmenu.cpp \
 tdeshortcutlist.cpp \
-kinstance.cpp \
+tdeinstance.cpp \
 tdeversion.cpp \
 tdelocale.cpp \
 kicontheme.cpp \

@@ -48,7 +48,7 @@
 
 #include "tdestandarddirs.h"
 #include "tdeconfig.h"
-#include "kinstance.h"
+#include "tdeinstance.h"
 #include "kshell.h"
 #include "tdesimpleconfig.h"
 #include "kuser.h"

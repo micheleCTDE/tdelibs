@@ -66,7 +66,7 @@
 #endif
 
 #if 1
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <tdeglobal.h>
 #include <tdeconfig.h>
 #endif

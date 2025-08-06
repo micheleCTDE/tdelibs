@@ -25,7 +25,7 @@
 #include <tdeaccel.h>
 #include <tdeparts/plugin.h>
 #include <kstatusbar.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <khelpmenu.h>
 #include <tdestandarddirs.h>
 #include <tqapplication.h>

@@ -10,7 +10,7 @@
 #include <tqdir.h>
 #include <tqregexp.h>
 #include <xslt.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include "tdeio_help.h"
 #include <tdelocale.h>
 #include <assert.h>

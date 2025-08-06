@@ -6,10 +6,10 @@ When adding yourself as a maintainer, don't be afraid to reorder the files to a
 more logical grouping.
 
 dmalloc.cpp
-tdeaboutdata.cpp		David Faure <faure@kde.org>
+tdeaboutdata.cpp	David Faure <faure@kde.org>
 tdeaccel.cpp		Ellis Whitehead <ellis@kde.org>
 tdeaccelaction.cpp	Ellis Whitehead <ellis@kde.org>
-tdeaccelbase.cpp		Ellis Whitehead <ellis@kde.org>
+tdeaccelbase.cpp	Ellis Whitehead <ellis@kde.org>
 kallocator.cpp		Waldo Bastian <bastian@kde.org>
 tdeappdcopinterface.cpp
 tdeapplication.cpp	Waldo Bastian <bastian@kde.org>
@@ -22,7 +22,7 @@ kcompletion.cpp		Carsten Pfeiffer <pfeiffer@kde.org>
 kcompletionbase.cpp
 tdeconfig.cpp		Waldo Bastian <bastian@kde.org>
 tdeconfigbackend.cpp	Waldo Bastian <bastian@kde.org>
-tdeconfigbase.cpp		Waldo Bastian <bastian@kde.org>
+tdeconfigbase.cpp	Waldo Bastian <bastian@kde.org>
 tdecrash.cpp		Waldo Bastian <bastian@kde.org>
 kdcoppropertyproxy.cpp
 kdebug.cpp		Stephan Kulow <coolo@kde.org>
@@ -34,7 +34,7 @@ tdeglobalsettings.cpp	David Faure <faure@kde.org>
 kiconeffect.cpp
 kiconloader.cpp
 kicontheme.cpp
-kinstance.cpp 		Stephan Kulow <coolo@kde.org>
+tdeinstance.cpp 	Stephan Kulow <coolo@kde.org>
 kipc.cpp        	Lubos Lunak <l.lunak@kde.org>
 kkey_x11.cpp		Ellis Whitehead <ellis@kde.org>
 kkeynative_x11.cpp	Ellis Whitehead <ellis@kde.org>
@@ -65,7 +65,7 @@ kstaticdeleter.cpp	Stephan Kulow <coolo@kde.org>
 tdestdaccel.cpp		Ellis Whitehead <ellis@kde.org>
 kstringhandler.cpp
 tdesycoca.cpp		Waldo Bastian <bastian@kde.org>
-tdesycocadict.cpp		Waldo Bastian <bastian@kde.org>
+tdesycocadict.cpp	Waldo Bastian <bastian@kde.org>
 tdesycocafactory.cpp	Waldo Bastian <bastian@kde.org>
 tdetempfile.cpp		Waldo Bastian <bastian@kde.org>
 tdeuniqueapplication.cpp	Waldo Bastian <bastian@kde.org>

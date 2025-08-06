@@ -35,7 +35,7 @@
 #include "tdeglobal.h"
 #include "tdestandarddirs.h"
 #include "tdesimpleconfig.h"
-#include "kinstance.h"
+#include "tdeinstance.h"
 #include "tdeconfig.h"
 #include "kdebug.h"
 #include "kcalendarsystem.h"

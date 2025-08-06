@@ -33,7 +33,7 @@
 #include <tdeglobal.h>
 #include <tdeconfig.h>
 #include <tdesimpleconfig.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 
 #include <kicontheme.h>
 #include <kiconloader.h>

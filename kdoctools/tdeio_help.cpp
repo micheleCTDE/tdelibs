@@ -28,7 +28,7 @@
 #include <tdeglobal.h>
 #include <tdelocale.h>
 #include <tdestandarddirs.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 
 #include "tdeio_help.h"
 #include <libxslt/xsltutils.h>

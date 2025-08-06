@@ -21,7 +21,7 @@
 #define KSCAN_H
 
 #include <kdialogbase.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <klibloader.h>
 
 class TQImage;

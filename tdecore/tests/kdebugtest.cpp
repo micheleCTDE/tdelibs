@@ -1,6 +1,6 @@
 #include "kdebug.h"
 #include <tqwidget.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <iostream>
 #include <tqapplication.h>
 #include <tqpen.h>

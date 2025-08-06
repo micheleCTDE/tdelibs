@@ -28,7 +28,7 @@
 #include <tqregexp.h>
 #include <tqguardedptr.h>
 
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <tdestandarddirs.h>
 #include <kdebug.h>
 #include <tdeaction.h>

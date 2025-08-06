@@ -29,7 +29,7 @@
 #include <tqtextcodec.h>
 
 #ifdef DATAKIOSLAVE
-#  include <kinstance.h>
+#  include <tdeinstance.h>
 #  include <stdlib.h>
 #endif
 #ifdef TESTKIO

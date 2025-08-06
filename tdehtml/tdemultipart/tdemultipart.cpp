@@ -20,7 +20,7 @@
 #include "tdemultipart.h"
 
 #include <tqvbox.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <kmimetype.h>
 #include <tdelocale.h>
 #include <tdeio/job.h>

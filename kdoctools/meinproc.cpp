@@ -17,7 +17,7 @@
 #include <libxslt/xsltutils.h>
 #include <tqstring.h>
 #include <tdestandarddirs.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <xslt.h>
 #include <tqfile.h>
 #include <tqdir.h>

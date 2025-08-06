@@ -21,7 +21,7 @@
 
 #include <tdelistview.h>
 #include <kdialogbase.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <tdeglobal.h>
 
 #include "knotifywidgetbase.h"

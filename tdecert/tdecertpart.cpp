@@ -21,7 +21,7 @@
 
 #include "tdecertpart.h"
 #include <tdeparts/genericfactory.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <tdeaboutdata.h>
 #include <tqframe.h>
 #include <tdelocale.h>

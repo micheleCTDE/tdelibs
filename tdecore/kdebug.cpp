@@ -28,7 +28,7 @@
 
 #include "tdeapplication.h"
 #include "tdeglobal.h"
-#include "kinstance.h"
+#include "tdeinstance.h"
 #include "tdestandarddirs.h"
 
 #include <tqmessagebox.h>

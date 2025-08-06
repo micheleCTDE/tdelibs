@@ -30,7 +30,7 @@
 #include <tqfile.h>
 #include <kurl.h>
 #include <kdebug.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <kiso.h>
 #include <kmimemagic.h>
 

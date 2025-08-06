@@ -1,6 +1,6 @@
 [Global]
 PluginName=KDEWidgets
-Includes=kinstance.h,classpreviews.h
+Includes=tdeinstance.h,classpreviews.h
 Init=new TDEInstance("tdewidgets");
 
 [KActiveLabel]

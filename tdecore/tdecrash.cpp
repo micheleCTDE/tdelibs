@@ -45,7 +45,7 @@
 
 #include <tqwindowdefs.h>
 #include <tdeglobal.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <tdeaboutdata.h>
 #include <kdebug.h>
 #include <tdeapplication.h>

@@ -57,7 +57,7 @@
 #include <kservice.h>
 #include <krfcdate.h>
 #include <kmdcodec.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <kresolver.h>
 #include <kmimemagic.h>
 #include <dcopclient.h>

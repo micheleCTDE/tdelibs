@@ -28,7 +28,7 @@
 #endif
 
 #include <tdeglobal.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <kicontheme.h>
 
 struct TDEIconGroup;

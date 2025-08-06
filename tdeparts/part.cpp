@@ -32,7 +32,7 @@
 #include <tqtextstream.h>
 #include <tqfileinfo.h>
 
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <tdelocale.h>
 #include <tdetempfile.h>
 #include <tdemessagebox.h>
