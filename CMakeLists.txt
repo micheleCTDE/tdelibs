@@ -1102,6 +1102,16 @@ if( WITH_LIBBFD )
   endif( NOT HAVE_LIBBFD )
   set( LIBBFD_LIBRARIES bfd )
   check_include_file( "demangle.h" HAVE_DEMANGLE_H )
+
+  tde_save_and_set( CMAKE_REQUIRED_LIBRARIES "${LIBBFD_LIBRARIES}" )
+  check_c_source_compiles("
+    #define PACKAGE tdelibs
+    #define PACKAGE_VERSION \"${TDE_VERSION}\"
+    #include <bfd.h>
+    int main() {bfd_section_flags((asection *)0); return 0;} "
+    HAVE_LIBBFD_2_34_API
+  )
+  tde_restore( CMAKE_REQUIRED_LIBRARIES )
 endif( WITH_LIBBFD )
 
 
