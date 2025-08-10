@@ -21,6 +21,7 @@
 #ifndef _KJS_REGEXP_H_
 #define _KJS_REGEXP_H_
 
+#include <stdint.h>
 #include <sys/types.h>
 
 #include "config.h"
