@@ -34,7 +34,7 @@
 #include <tdelocale.h>
 #include <kfinddialog.h>
 #include <kreplacedialog.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <kstaticdeleter.h>
 
 #include <tqpopupmenu.h>

@@ -37,7 +37,7 @@ typedef void Display;
 
 #include <tqapplication.h>
 #include <tqpixmap.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 
 struct _IceConn;
 class TQPopupMenu;

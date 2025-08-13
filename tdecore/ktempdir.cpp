@@ -49,7 +49,7 @@
 
 #include "tdeglobal.h"
 #include "tdeapplication.h"
-#include "kinstance.h"
+#include "tdeinstance.h"
 #include "ktempdir.h"
 #include "kstandarddirs.h"
 #include "kprocess.h"

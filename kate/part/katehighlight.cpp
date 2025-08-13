@@ -34,7 +34,7 @@
 
 #include <tdeconfig.h>
 #include <tdeglobal.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <kmimetype.h>
 #include <tdelocale.h>
 #include <kregexp.h>

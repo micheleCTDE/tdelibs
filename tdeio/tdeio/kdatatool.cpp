@@ -23,7 +23,7 @@
 #include <kstandarddirs.h>
 #include <klibloader.h>
 #include <kdebug.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 
 #include <ktrader.h>
 #include <tdeparts/componentfactory.h>

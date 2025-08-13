@@ -50,7 +50,7 @@
 
 #include <kdebug.h>
 #include <tdelocale.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 
 #include <twin.h>
 #include <kurl.h>

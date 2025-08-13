@@ -50,7 +50,7 @@
 
 #include "tdeglobal.h"
 #include "tdeapplication.h"
-#include "kinstance.h"
+#include "tdeinstance.h"
 #include "tdetempfile.h"
 #include "kstandarddirs.h"
 #include "kde_file.h"

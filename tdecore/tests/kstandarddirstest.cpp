@@ -1,6 +1,6 @@
 #include <tdeapplication.h>
 #include <kdebug.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <kstandarddirs.h>
 #include <tdeconfig.h>
 

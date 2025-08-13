@@ -25,7 +25,7 @@
 
 #include <tdelocale.h>
 #include <tdeglobal.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <assert.h>
 
 using namespace KParts;

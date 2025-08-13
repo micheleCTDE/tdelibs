@@ -19,7 +19,7 @@
 #define _TDEGLOBAL_H
 
 #include "tdelibs_export.h"
-#include <kinstance.h> // KDE4: class TDEInstance is enough here
+#include <tdeinstance.h> // KDE4: class TDEInstance is enough here
 
 class KCharsets;
 class TDEConfig;

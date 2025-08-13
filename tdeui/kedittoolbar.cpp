@@ -35,7 +35,7 @@
 #include <tdelocale.h>
 #include <kicontheme.h>
 #include <kiconloader.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <tdemessagebox.h>
 #include <kxmlguifactory.h>
 #include <kseparator.h>

@@ -30,7 +30,7 @@
 #include <tqtimer.h>
 
 #include <tdeio/job.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <kmimetype.h>
 #include <tdelocale.h>
 

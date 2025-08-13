@@ -22,7 +22,7 @@
 #include <tdeparts/event.h>
 #include <tdeparts/part.h>
 #include <tdeparts/plugin.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <kstatusbar.h>
 #include <khelpmenu.h>
 #include <kstandarddirs.h>

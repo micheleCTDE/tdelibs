@@ -21,7 +21,7 @@
 
 #include <klibloader.h>
 #include <ktypelist.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <kgenericfactory.tcc>
 #include <tdeglobal.h>
 #include <tdelocale.h>

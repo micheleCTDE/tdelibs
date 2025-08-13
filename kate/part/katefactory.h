@@ -23,7 +23,7 @@
 #include <tdeparts/factory.h>
 
 #include <ktrader.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <tdeaboutdata.h>
 
 // katepart version must be a string in double quotes, format: "x.x"
@@ -224,7 +224,7 @@ class KateFactory
     TDEAboutData m_aboutData;
 
     /**
-     * our kinstance
+     * our TDEInstance
      */
     TDEInstance m_instance;
 

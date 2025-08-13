@@ -18,7 +18,7 @@
 
 #include "ktar.h"
 #include <stdio.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <tqfile.h>
 
 #include <assert.h>

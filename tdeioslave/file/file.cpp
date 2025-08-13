@@ -73,7 +73,7 @@
 #include <kshred.h>
 #include <kdebug.h>
 #include <kurl.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <ksimpleconfig.h>
 #include <tdetempfile.h>
 #include <tdelocale.h>

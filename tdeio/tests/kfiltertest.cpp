@@ -23,7 +23,7 @@
 #include <tqfile.h>
 #include <tqtextstream.h>
 #include <kdebug.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 
 void test_block( const TQString & fileName )
 {

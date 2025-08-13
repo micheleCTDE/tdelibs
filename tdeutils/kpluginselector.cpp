@@ -55,7 +55,7 @@
 #include <tqsplitter.h>
 #include <tqframe.h>
 #include "kplugininfo.h"
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <tqptrdict.h>
 #include <tqstringlist.h>
 #include "tdecmoduleproxy.h"

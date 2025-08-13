@@ -19,7 +19,7 @@
 
 #include <kmimetype.h>
 #include <kmimemagic.h>
-#include <kinstance.h>
+#include <tdeinstance.h>
 #include <stdio.h>
 
 int main( int argc, char** argv )
