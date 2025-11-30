@@ -23,7 +23,7 @@
 
 /**
   *@author Szombathelyi György
-  * Qt thinks if a file is not S_IFREG, you cannot seek in it. It's false (what about
+  * TQt thinks if a file is not S_IFREG, you cannot seek in it. It's false (what about
   * block devices for example?
   */
 
