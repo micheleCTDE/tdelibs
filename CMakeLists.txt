@@ -48,7 +48,7 @@ include( TDESetupPaths )
 ##### setup and find essential stuff ############
 
 tde_setup_paths( )
-tde_setup_architecture_flags( )
+tde_setup_compiler_flags( )
 enable_testing( )
 find_package( TQt )
 
