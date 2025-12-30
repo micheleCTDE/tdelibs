@@ -424,7 +424,6 @@ LOOP:
 						|| $p =~ /^\s*TQ_PROPERTY/		# and TQ_PROPERTY
 						|| $p =~ /^\s*TQ_OVERRIDE/		# and TQ_OVERRIDE
 						|| $p =~ /^\s*TQ_SETS/
-						|| $p =~ /^\s*TQ_DUMMY_COMPARISON_OPERATOR/
 						|| $p =~ /^\s*K_SYCOCATYPE/		# and K_SYCOCA stuff
 						|| $p =~ /^\s*K_SYCOCAFACTORY/	#
 						|| $p =~ /^\s*KSVG_/			# and KSVG stuff ;)
@@ -455,7 +454,6 @@ LOOP:
 				     $p =~ m/^#\s*if\s+defined\(Q_CC_/ or
 				     $p =~ m/^#\s*if\s+defined\(TQT_THREAD_SUPPORT/ or
 				     $p =~ m/^#\s*else/ or
-				     $p =~ m/^#\s*if\s+defined\(TQ_FULL_TEMPLATE_INSTANTIATION/ or
 				     $p =~ m/^#\s*ifdef\s+CONTAINER_CUSTOM_WIDGETS/ or
 				     &$match_qt_defines( $p ) or
 				     $p =~ m/^#\s*if\s+0\s+/ ) {
