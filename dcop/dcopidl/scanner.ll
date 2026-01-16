@@ -64,8 +64,8 @@ static double ascii_to_longdouble (const char *s)
    * this is only an approximation and will probably break fixed<>
    * parameter calculation on systems where
    * sizeof(double) < sizeof(long double). but fortunately all
-   * systems where scanf("%Lf") is known to be broken (Linux/Alpha
-   * and HPUX) have sizeof(double) == sizeof(long double).
+   * systems where scanf("%Lf") is known to be broken (Linux/Alpha)
+   * have sizeof(double) == sizeof(long double).
    */
   d = strtod (s, NULL);
 #endif
