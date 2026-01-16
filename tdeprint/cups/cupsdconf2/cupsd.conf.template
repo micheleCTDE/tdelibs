@@ -447,9 +447,6 @@ $$
 # Specifies a broadcast address to be used.  By
 # default browsing information is broadcast to all active interfaces.</p>
 # <p>
-# Note: HP-UX 10.20 and earlier do not properly handle broadcast unless
-# you have a Class A, B, C, or D netmask (i.e. no CIDR support).</p>
-# <p>
 # <i>ex</i>: x.y.z.255, x.y.255.255</p>
 $$
 #BrowseAddress x.y.z.255

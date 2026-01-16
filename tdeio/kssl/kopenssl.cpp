@@ -370,9 +370,7 @@ TDEConfig *cfg;
 
 // FIXME: #define here for the various OS types to optimize
    libnamess
-	     #ifdef hpux
-	     << "libssl.sl"
-	     #elif defined(_AIX)
+	     #if defined(_AIX)
 	     << "libssl.a(libssl.so.0)"
 	     #elif defined(__APPLE__)
 	     << "libssl.dylib"
@@ -391,9 +389,7 @@ TDEConfig *cfg;
 	     ;
 
    libnamesc
-	     #ifdef hpux
-	     << "libcrypto.sl"
-	     #elif defined(_AIX)
+	     #if defined(_AIX)
 	     << "libcrypto.a(libcrypto.so.0)"
 	     #elif defined(__APPLE__)
 	     << "libcrypto.dylib"

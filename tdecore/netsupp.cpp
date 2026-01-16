@@ -45,10 +45,6 @@
 #undef CLOBBER_IN6
 #include "netsupp.h"
 
-#if defined(__hpux) || defined(_HPUX_SOURCE)
-extern int h_errno;
-#endif
-
 #include <tdemacros.h>
 
 #if !defined(kde_sockaddr_in6)

@@ -323,7 +323,7 @@ void KMLpdUnixManager::parseEtcLpPrinters()
 	}
 }
 
-// "/etc/lp/member/" directory parsing (HP-UX)
+// "/etc/lp/member/" directory parsing
 void KMLpdUnixManager::parseEtcLpMember()
 {
 	TQDir	d("/etc/lp/member");

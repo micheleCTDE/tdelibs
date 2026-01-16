@@ -17,10 +17,6 @@
 #ifndef _SETPROCTITLE_H_
 #define _SETPROCTITLE_H_
 
-#ifdef __hpux
-# define SPT_TYPE       SPT_PSTAT
-#endif
-
 #ifdef _AIX3
 # define SPT_PADCHAR    '\0'    /* pad process title with nulls */
 #endif

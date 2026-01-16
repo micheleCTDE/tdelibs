@@ -20,17 +20,11 @@
 #ifndef TDEFILEMETAINFO_H
 #define TDEFILEMETAINFO_H
 
-/* Hack for HPUX: Namespace pollution
-   m_unit is a define in <sys/sysmacros.h> */
-#define m_unit outouftheway_m_unit
-
 #include <tqdict.h>
 #include <tqvariant.h>
 #include <tqobject.h>
 #include <tqstring.h>
 #include <kurl.h>
-
-#undef m_unit
 
 class TQValidator;
 class KFilePlugin;
