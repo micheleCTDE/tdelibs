@@ -28,10 +28,6 @@
 
 #include <config.h>
 
-#ifdef __sgi
-#define __svr4__
-#endif
-
 #ifdef _AIX
 #define _ALL_SOURCE
 #endif

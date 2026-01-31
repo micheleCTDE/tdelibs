@@ -499,9 +499,6 @@
 /* Define to 1 if you have the `setpriority' function. */
 #cmakedefine HAVE_SETPRIORITY 1
 
-/* Define if you have a STL implementation by SGI */
-#undef HAVE_SGI_STL
-
 /* Define if you have the shl_load function. */
 #undef HAVE_SHL_LOAD
 
