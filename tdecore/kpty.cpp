@@ -26,10 +26,6 @@
 #include "kpty.h"
 #include "tdeprocess.h"
 
-#ifdef __sgi
-#define __svr4__
-#endif
-
 #ifdef _AIX
 #define _ALL_SOURCE
 #endif
@@ -259,7 +255,7 @@ bool KPty::_attachPty(int pty_master)
 #endif
   }
 
-#if (defined(__svr4__) || defined(__sgi__))
+#if defined(__svr4__)
   // Solaris
   ioctl(d->slaveFd, I_PUSH, "ptem");
   ioctl(d->slaveFd, I_PUSH, "ldterm");
