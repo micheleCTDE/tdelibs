@@ -41,10 +41,6 @@
     #endif
 #endif
 
-#ifdef _WIN32
-    #define snprintf _snprintf
-#endif
-
 
 
 typedef struct MD_HTML_tag MD_HTML;

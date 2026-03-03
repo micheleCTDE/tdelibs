@@ -50,9 +50,10 @@
 #include <stdlib.h>	// abort
 #include <unistd.h>	// getpid
 #include <stdarg.h>	// vararg stuff
-#include <ctype.h>      // isprint
+#include <ctype.h>  // isprint
 #include <syslog.h>
 #include <errno.h>
+#include <cstdio>
 #include <cstring>
 #include <tdeconfig.h>
 #include "kstaticdeleter.h"
