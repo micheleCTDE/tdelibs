@@ -61,24 +61,20 @@ include_HEADERS = tdeconfig.h tdeconfigskeleton.h \
 	kidna.h ktempdir.h kshell.h fixx11h.h kxerrorhandler.h tdelibs_export.h \
 	tdemacros.h kde_file.h ktimezones.h
 
-libtdefakes_la_SOURCES = fakes.c vsnprintf.c
+libtdefakes_la_SOURCES = fakes.c
 libtdefakes_la_LDFLAGS = -version-info 6:0:2
 libtdefakes_la_LIBADD  = $(LIBSOCKET)
 
-libtdefakes_nonpic_a_SOURCES = fakes_nonpic.c vsnprintf_nonpic.c
+libtdefakes_nonpic_a_SOURCES = fakes_nonpic.c
 
 fakes_nonpic.c:$(srcdir)/fakes.c
 	-rm -f fakes_nonpic.c
 	$(LN_S) $(srcdir)/fakes.c fakes_nonpic.c
 
-vsnprintf_nonpic.c:  $(srcdir)/vsnprintf.c
-	-rm -f vsnprintf_nonpic.c
-	$(LN_S) $(srcdir)/vsnprintf.c vsnprintf_nonpic.c
-
 libtdefakes_pic.a: libtdefakes.la
-	-rm -f libtdefakes_pic.a fakes_pic.o vsnprintf_pic.o
-	cp -f .libs/fakes.o fakes_pic.o; cp -f .libs/vsnprintf.o vsnprintf_pic.o
-	ar cru libtdefakes_pic.a fakes_pic.o vsnprintf_pic.o
+	-rm -f libtdefakes_pic.a fakes_pic.o
+	cp -f .libs/fakes.o fakes_pic.o
+	ar cru libtdefakes_pic.a fakes_pic.o
 	ranlib libtdefakes_pic.a
 
 noinst_HEADERS = tdeaccelaction.h tdeaccelbase.h tdeaccelprivate.h kckey.h \
@@ -107,7 +103,7 @@ libtdecore_la_SOURCES = libintl.cpp tdeapplication.cpp \
 	kaudioplayer.cpp kdcoppropertyproxy.cpp \
 	ksockaddr.cpp kextsock.cpp netsupp.cpp kprocio.cpp kbufferedio.cpp \
 	kpixmapprovider.cpp kurldrag.cpp \
-	kmdcodec.cpp ksocks.cpp fakes.c vsnprintf.c \
+	kmdcodec.cpp ksocks.cpp fakes.c \
 	tdesycoca.cpp tdesycocadict.cpp tdesycocafactory.cpp tdesycoca.skel \
 	kxmessages.cpp tdestartupinfo.cpp kcatalogue.cpp kasyncio.cpp \
 	tdemultipledrag.cpp kstaticdeleter.cpp kappdcopiface.cpp \

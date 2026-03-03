@@ -49,15 +49,6 @@
 /* Define if you have vasprintf prototype */
 #cmakedefine HAVE_VASPRINTF_PROTO 1
 
-/* Define if you have snsprintf prototype */
-#cmakedefine HAVE_SNPRINTF_PROTO  1
-
-/* Define if you have vsnsprintf prototype */
-#cmakedefine HAVE_VSNPRINTF_PROTO 1
-
-/* Define if you have strvercmp prototype */
-#cmakedefine HAVE_STRVERCMP_PROTO 1
-
 /* Define to 1 if GLIBC >= 2.1 compatible backtrace facility exists */
 #cmakedefine HAVE_BACKTRACE 1
 #ifdef HAVE_BACKTRACE
@@ -90,18 +81,6 @@
 #ifdef HAVE_VASPRINTF_PROTO
 #define HAVE_DECL_VASPRINTF 1
 #endif /* HAVE_VASPRINTF_PROTO */
-
-#ifdef HAVE_SNPRINTF_PROTO
-#define HAVE_DECL_SNPRINTF 1
-#endif /* HAVE_SNPRINTF_PROTO */
-
-#ifdef HAVE_VSNPRINTF_PROTO
-#define HAVE_DECL_VSNPRINTF 1
-#endif /* HAVE_VSNPRINTF_PROTO */
-
-#ifdef HAVE_STRVERCMP_PROTO
-#define HAVE_DECL_STRVERCMP 1
-#endif /* HAVE_STRVERCMP_PROTO */
 
 #endif /* HAVE_BASENAME_PROTO */
 
@@ -508,9 +487,6 @@
 /* Define if libasound has snd_pcm_resume() */
 #undef HAVE_SND_PCM_RESUME
 
-/* Define to 1 if you have the `snprintf' function. */
-#cmakedefine HAVE_SNPRINTF 1
-
 /* Define to 1 if you have the `socket' function. */
 #cmakedefine HAVE_SOCKET 1
 
@@ -709,9 +685,6 @@
 
 /* Define, to enable volume management (Solaris 2.x), if you have -lvolmgt */
 #undef HAVE_VOLMGT
-
-/* Define to 1 if you have the `vsnprintf' function. */
-#cmakedefine HAVE_VSNPRINTF 1
 
 /* Define to 1 if you have the <X11/extensions/shape.h> header file. */
 #cmakedefine HAVE_X11_EXTENSIONS_SHAPE_H 1
@@ -1136,29 +1109,6 @@ int openpty(int *, int *, char *, struct termios *, struct winsize *);
 __END_DECLS
 #endif
 
-
-
-#if !defined(HAVE_VSNPRINTF_PROTO) || !defined(HAVE_SNPRINTF_PROTO)
-#if __STDC__
-#include <stdarg.h>
-#include <stdlib.h>
-#else
-#include <varargs.h>
-#endif
-#ifdef __cplusplus
-extern "C"
-{
-#endif
-#if !defined(HAVE_VSNPRINTF_PROTO)
-int vsnprintf(char *str, size_t n, char const *fmt, va_list ap);
-#endif
-#if !defined(HAVE_SNPRINTF_PROTO)
-int snprintf(char *str, size_t n, char const *fmt, ...);
-#endif
-#ifdef __cplusplus
-}
-#endif
-#endif
 
 
 /* TDE bindir */

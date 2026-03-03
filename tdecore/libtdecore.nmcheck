@@ -62,8 +62,6 @@ mkstemp
 revoke
 strlcpy
 strlcat
-vsnprintf
-snprintf
 
 # from malloc
 malloc

@@ -123,7 +123,7 @@ set( ${target}_SRCS
   kaudioplayer.cpp kdcoppropertyproxy.cpp ksockaddr.cpp
   kextsock.cpp netsupp.cpp kprocio.cpp kbufferedio.cpp
   kpixmapprovider.cpp kurldrag.cpp kmdcodec.cpp ksocks.cpp
-  fakes.c vsnprintf.c tdesycoca.cpp tdesycocadict.cpp tdesycoca.skel
+  fakes.c tdesycoca.cpp tdesycocadict.cpp tdesycoca.skel
   tdesycocafactory.cpp kxmessages.cpp tdestartupinfo.cpp
   kcatalogue.cpp kasyncio.cpp tdemultipledrag.cpp kstaticdeleter.cpp
   kappdcopiface.cpp kappdcopiface.skel kclipboard.cpp
@@ -154,7 +154,7 @@ tde_add_library( ${target} SHARED AUTOMOC
 set( target tdefakes_nonpic )
 
 set( ${target}_SRCS
-  fakes.c vsnprintf.c
+  fakes.c
 )
 
 tde_add_library( ${target} STATIC
@@ -167,7 +167,7 @@ tde_add_library( ${target} STATIC
 set( target tdefakes_pic )
 
 set( ${target}_SRCS
-  fakes.c vsnprintf.c
+  fakes.c
 )
 
 tde_add_library( ${target} STATIC_PIC
@@ -181,7 +181,7 @@ tde_add_library( ${target} STATIC_PIC
 set( target tdefakes )
 
 set( ${target}_SRCS
-  fakes.c vsnprintf.c
+  fakes.c
 )
 
 tde_add_library( ${target} SHARED

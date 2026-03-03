@@ -337,9 +337,6 @@ check_function_exists( setegid HAVE_SETEGID )
 check_function_exists( gethostname HAVE_GETHOSTNAME )
 check_symbol_exists( gethostname "unistd.h" HAVE_GETHOSTNAME_PROTO )
 
-check_function_exists( vsnprintf HAVE_VSNPRINTF )
-check_function_exists( snprintf HAVE_SNPRINTF )
-
 check_function_exists( setenv HAVE_SETENV )
 check_symbol_exists( setenv "stdlib.h" HAVE_SETENV_PROTO )
 
@@ -399,9 +396,6 @@ check_symbol_exists( basename  "libgen.h" HAVE_BASENAME_PROTO )
 check_symbol_exists( ffs       "string.h" HAVE_FFS_PROTO )
 check_symbol_exists( asprintf  "stdio.h"  HAVE_ASPRINTF_PROTO )
 check_symbol_exists( vasprintf "stdio.h"  HAVE_VASPRINTF_PROTO )
-check_symbol_exists( snprintf  "stdio.h"  HAVE_SNPRINTF_PROTO )
-check_symbol_exists( vsnprintf "stdarg.h;stdio.h" HAVE_VSNPRINTF_PROTO )
-check_symbol_exists( strvercmp "string.h" HAVE_STRVERCMP_PROTO )
 
 
 check_function_exists( usleep HAVE_USLEEP )

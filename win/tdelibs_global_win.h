@@ -111,10 +111,6 @@ int kde_start
   typedef char* caddr_t;
 
 
-#define snprintf _snprintf
-#define vsnprintf _vsnprintf
-
-
 /* should be in <sys/types.h> */
 typedef int mode_t;
 
