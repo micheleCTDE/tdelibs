@@ -352,6 +352,9 @@ private:
     friend class TWinModulePrivate;
 };
 
+// Temporary, until complete renaming is performed across all TDE code
+#define KWinModule TWinModule
+
 #endif //Q_OS_UNIX
 
 #endif
