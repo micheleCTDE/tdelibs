@@ -113,7 +113,7 @@ private:
     KJavaAppletWidgetPrivate* d;
 
     KJavaApplet* m_applet;
-    KWinModule*  m_kwm;
+    TWinModule*  m_kwm;
     TQString      m_swallowTitle;
 
 };

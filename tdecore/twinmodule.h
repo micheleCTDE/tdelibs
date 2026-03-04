@@ -1,27 +1,27 @@
-/* This file is part of the KDE libraries
-    Copyright (C) 1999 Matthias Ettrich (ettrich@kde.org)
+/* This file is part of the TDE libraries
+   Copyright (C) 1999 Matthias Ettrich (ettrich@kde.org)
 
-    This library is free software; you can redistribute it and/or
-    modify it under the terms of the GNU Library General Public
-    License as published by the Free Software Foundation; either
-    version 2 of the License, or (at your option) any later version.
+   This library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Library General Public
+   License as published by the Free Software Foundation; either
+   version 2 of the License, or (at your option) any later version.
 
-    This library is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-    Library General Public License for more details.
+   This library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   Library General Public License for more details.
 
-    You should have received a copy of the GNU Library General Public License
-    along with this library; see the file COPYING.LIB.  If not, write to
-    the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
-    Boston, MA 02110-1301, USA.
+   You should have received a copy of the GNU Library General Public License
+   along with this library; see the file COPYING.LIB.  If not, write to
+   the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
+   Boston, MA 02110-1301, USA.
 */
 /*
- * twinmodule.h. Part of the KDE project.
+ * twinmodule.h. Part of the TDE project.
  */
 
-#ifndef KWINMODULE_H
-#define KWINMODULE_H
+#ifndef TWINMODULE_H
+#define TWINMODULE_H
 
 #include <tqobject.h>
 #include <tqvaluelist.h>
@@ -29,27 +29,26 @@
 
 #ifdef Q_OS_UNIX
 
-class KWinModulePrivate;
+class TWinModulePrivate;
 
 /**
  *
- * The class KWinModule provides information about the state of the
+ * The class TWinModule provides information about the state of the
  * window manager as required by windowmanager modules. It informs a
  * module about all currently managed windows and changes to them (via
- * Qt signals).
+ * TQt signals).
  *
- * KWinModule uses NETRootInfo internally. Modules written with this
+ * TWinModule uses NETRootInfo internally. Modules written with this
  * class will work fine under any window manager that implements the
  * NET_WM protocol.
  *
  * There are no methods to manipulate windows. Those are defined in
  * the classes KWin, NETWinInfo and NETRootInfo.
  *
- *
- * @short Base class for KDE Window Manager modules.
+ * @short Base class for TDE Window Manager modules.
  * @author Matthias Ettrich (ettrich@kde.org)
  */
-class TDECORE_EXPORT KWinModule : public TQObject
+class TDECORE_EXPORT TWinModule : public TQObject
 {
     TQ_OBJECT
 
@@ -59,7 +58,7 @@ public:
            INFO_WINDOWS=2,
            INFO_ALL=32767 };
     /**
-     * Creates a KWinModule object and connects to the window
+     * Creates a TWinModule object and connects to the window
      * manager.
      * @param parent the parent for the TQObject
      * @param what The information you are interested in:
@@ -85,23 +84,23 @@ public:
      *                  strutChanged,
      *                  workArea(const TQValueList<WId> &excludes, int desktop)
      **/
-    KWinModule( TQObject* parent, int what );
+    TWinModule( TQObject* parent, int what );
     /**
-     * Creates a KWinModule object and connects to the window
+     * Creates a TWinModule object and connects to the window
      * manager.
      * @param parent the parent for the TQObject
      **/
-    KWinModule( TQObject* parent = 0 );
+    TWinModule( TQObject* parent = 0 );
 
     /**
      * Destructor. Internal cleanup, nothing fancy.
      **/
-    ~KWinModule();
+    ~TWinModule();
 
     /**
      * Returns the list of all toplevel windows currently managed by the
      * window manager in the order of creation. Please do not rely on
-     * indexes of this list: Whenever you enter Qt's event loop in your
+     * indexes of this list: Whenever you enter TQt's event loop in your
      * application, it may happen that entries are removed or added.
      * Your module should perhaps work on a copy of this list and verify a
      * window with hasWId() before any operations.
@@ -348,10 +347,13 @@ protected:
 private:
     void init(int);
 
-    KWinModulePrivate* d;
+    TWinModulePrivate* d;
 
-    friend class KWinModulePrivate;
+    friend class TWinModulePrivate;
 };
+
+// Temporary, until complete renaming is performed across all TDE code
+#define KWinModule TWinModule
 
 #endif //Q_OS_UNIX
 

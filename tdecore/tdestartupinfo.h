@@ -125,7 +125,7 @@ class TDECORE_EXPORT TDEStartupInfo
 	 */
 	enum {
 	    CleanOnCantDetect		= 1 << 0,
-	    DisableKWinModule		= 1 << 1,
+	    DisableTWinModule		= 1 << 1,
 	    AnnounceSilenceChanges	= 1 << 2
 	    };
 	
@@ -135,7 +135,7 @@ class TDECORE_EXPORT TDEStartupInfo
 	 * @li CleanOnCantDetect - when a new unknown window appears, all startup
 	 *     notifications for applications that are not compliant with
 	 *     the startup protocol are removed
-	 * @li DisableKWinModule - KWinModule, which is normally used to detect
+	 * @li DisableTWinModule - TWinModule, which is normally used to detect
 	 *     new windows, is disabled. With this flag, checkStartup() must be
 	 *     called in order to check newly mapped windows.
 	 * @li AnnounceSilenceChanges - normally, startup notifications are

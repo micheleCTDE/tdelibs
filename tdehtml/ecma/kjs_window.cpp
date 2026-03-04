@@ -161,7 +161,7 @@ Value Screen::get(ExecState *exec, const Identifier &p) const
 Value Screen::getValueProperty(ExecState *exec, int token) const
 {
 #if defined TQ_WS_X11 && ! defined K_WS_QTONLY
-  KWinModule info(0, KWinModule::INFO_DESKTOP);
+  TWinModule info(0, TWinModule::INFO_DESKTOP);
 #endif
   TQWidget *thisWidget = Window::retrieveActive(exec)->part()->widget();
   TQRect sg = TDEGlobalSettings::desktopGeometry(thisWidget);

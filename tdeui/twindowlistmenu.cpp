@@ -85,7 +85,7 @@ int NameSortedInfoList::compareItems( TQPtrCollection::Item s1, TQPtrCollection:
 KWindowListMenu::KWindowListMenu(TQWidget *parent, const char *name)
   : TDEPopupMenu(parent, name)
 {
-    twin_module = new KWinModule(this);
+    twin_module = new TWinModule(this);
 
     connect(this, TQ_SIGNAL(activated(int)), TQ_SLOT(slotExec(int)));
 }

@@ -1,7 +1,7 @@
 /*
     $Id$
 
-    This file is part of the KDE libraries
+    This file is part of the TDE libraries
     Copyright (C) 1999 Matthias Ettrich (ettrich@kde.org)
 
 
@@ -34,12 +34,12 @@
 #include <dcopclient.h>
 #include "netwm.h"
 
-static KWinModulePrivate* static_d = 0;
+static TWinModulePrivate* static_d = 0;
 
 static unsigned long windows_properties[ 2 ] = { NET::ClientList | NET::ClientListStacking |
 				     NET::NumberOfDesktops |
 				     NET::DesktopGeometry |
-                                     NET::DesktopViewport |
+				     NET::DesktopViewport |
 				     NET::CurrentDesktop |
 				     NET::DesktopNames |
 				     NET::ActiveWindow |
@@ -50,24 +50,24 @@ static unsigned long windows_properties[ 2 ] = { NET::ClientList | NET::ClientLi
 static unsigned long desktop_properties[ 2 ] = { 
 				     NET::NumberOfDesktops |
 				     NET::DesktopGeometry |
-                                     NET::DesktopViewport |
+				     NET::DesktopViewport |
 				     NET::CurrentDesktop |
 				     NET::DesktopNames |
 				     NET::ActiveWindow |
 				     NET::WorkArea |
 				     NET::KDESystemTrayWindows,
-                                     NET::WM2ShowingDesktop };
+				     NET::WM2ShowingDesktop };
 
-class KWinModulePrivate : public TQWidget, public NETRootInfo4
+class TWinModulePrivate : public TQWidget, public NETRootInfo4
 {
 public:
-    KWinModulePrivate(int _what)
-	: TQWidget(0,0), NETRootInfo4( tqt_xdisplay(),
-                                     _what >= KWinModule::INFO_WINDOWS ?
-                                     windows_properties : desktop_properties,
-                                     2,
-				     -1, false
-				     ),
+    TWinModulePrivate(int _what)
+        : TQWidget(0,0), NETRootInfo4( tqt_xdisplay(),
+          _what >= TWinModule::INFO_WINDOWS ?
+          windows_properties : desktop_properties,
+          2,
+          -1, false
+          ),
           strutSignalConnected( false ),
           what( _what )
     {
@@ -76,10 +76,10 @@ public:
         activate();
 	updateStackingOrder();
     }
-    ~KWinModulePrivate()
+    ~TWinModulePrivate()
     {
     }
-    TQPtrList<KWinModule> modules;
+    TQPtrList<TWinModule> modules;
 
     TQValueList<WId> windows;
     TQValueList<WId> stackingOrder;
@@ -113,19 +113,19 @@ public:
     TQPoint currentViewport(int desktop) const;
 };
 
-KWinModule::KWinModule( TQObject* parent )
+TWinModule::TWinModule( TQObject* parent )
     : TQObject( parent, "twin_module" )
 {
     init(INFO_ALL);
 }
 
-KWinModule::KWinModule( TQObject* parent, int what )
+TWinModule::TWinModule( TQObject* parent, int what )
     : TQObject( parent, "twin_module" )
 {
     init(what);
 }
 
-void KWinModule::init(int what)
+void TWinModule::init(int what)
 {
     if (what >= INFO_WINDOWS)
        what = INFO_WINDOWS;
@@ -134,15 +134,15 @@ void KWinModule::init(int what)
 
     if ( !static_d )
     {
-        static_d = new KWinModulePrivate(what);
+        static_d = new TWinModulePrivate(what);
     }
     else if (static_d->what < what)
     {
-        TQPtrList<KWinModule> modules = static_d->modules;
+        TQPtrList<TWinModule> modules = static_d->modules;
         delete static_d;
-        static_d = new KWinModulePrivate(what);
+        static_d = new TWinModulePrivate(what);
         static_d->modules = modules;
-        for ( TQPtrListIterator<KWinModule> mit( modules ); mit.current(); ++mit )
+        for ( TQPtrListIterator<TWinModule> mit( modules ); mit.current(); ++mit )
             (*mit)->d = static_d;
     }
     
@@ -150,7 +150,7 @@ void KWinModule::init(int what)
     d->modules.append( this );
 }
 
-KWinModule::~KWinModule()
+TWinModule::~TWinModule()
 {
     d->modules.removeRef( this );
     if ( d->modules.isEmpty() ) {
@@ -159,28 +159,28 @@ KWinModule::~KWinModule()
     }
 }
 
-const TQValueList<WId>& KWinModule::windows() const
+const TQValueList<WId>& TWinModule::windows() const
 {
     return d->windows;
 }
 
-const TQValueList<WId>& KWinModule::stackingOrder() const
+const TQValueList<WId>& TWinModule::stackingOrder() const
 {
     return d->stackingOrder;
 }
 
 
-bool KWinModule::hasWId(WId w) const
+bool TWinModule::hasWId(WId w) const
 {
     return d->windows.findIndex( w ) != -1;
 }
 
-const TQValueList<WId>& KWinModule::systemTrayWindows() const
+const TQValueList<WId>& TWinModule::systemTrayWindows() const
 {
     return d->systemTrayWindows;
 }
 
-TQSize KWinModulePrivate::numberOfViewports(int desktop) const
+TQSize TWinModulePrivate::numberOfViewports(int desktop) const
 {
     NETSize netdesktop = desktopGeometry(desktop);
     TQSize s(netdesktop.width / TQApplication::desktop()->width(),
@@ -192,7 +192,7 @@ TQSize KWinModulePrivate::numberOfViewports(int desktop) const
     return s;
 }
 
-TQPoint KWinModulePrivate::currentViewport(int desktop) const
+TQPoint TWinModulePrivate::currentViewport(int desktop) const
 {
     NETPoint netviewport = desktopViewport(desktop);
 
@@ -200,7 +200,7 @@ TQPoint KWinModulePrivate::currentViewport(int desktop) const
             1+(netviewport.y / TQApplication::desktop()->height()));
 }
 
-bool KWinModulePrivate::x11Event( XEvent * ev )
+bool TWinModulePrivate::x11Event( XEvent * ev )
 {
     if ( ev->xany.window == tqt_xrootwin() ) {
         int old_current_desktop = currentDesktop();
@@ -211,36 +211,36 @@ bool KWinModulePrivate::x11Event( XEvent * ev )
 	NETRootInfo::event( ev, m, 5 );
 
 	if (( m[ PROTOCOLS ] & CurrentDesktop ) && currentDesktop() != old_current_desktop )
-	    for ( TQPtrListIterator<KWinModule> mit( modules ); mit.current(); ++mit )
+	    for ( TQPtrListIterator<TWinModule> mit( modules ); mit.current(); ++mit )
 		emit (*mit)->currentDesktopChanged( currentDesktop() );
 	if (( m[ PROTOCOLS ] & ActiveWindow ) && activeWindow() != old_active_window )
-	    for ( TQPtrListIterator<KWinModule> mit( modules ); mit.current(); ++mit )
+	    for ( TQPtrListIterator<TWinModule> mit( modules ); mit.current(); ++mit )
 		emit (*mit)->activeWindowChanged( activeWindow() );
 	if ( m[ PROTOCOLS ] & DesktopViewport ) {
-	    for ( TQPtrListIterator<KWinModule> mit( modules ); mit.current(); ++mit )
+	    for ( TQPtrListIterator<TWinModule> mit( modules ); mit.current(); ++mit )
 		emit (*mit)->currentDesktopViewportChanged(currentDesktop(),
                         currentViewport(currentDesktop()));
         }
 	if ( m[ PROTOCOLS ] & DesktopGeometry ) {
-	    for ( TQPtrListIterator<KWinModule> mit( modules ); mit.current(); ++mit )
+	    for ( TQPtrListIterator<TWinModule> mit( modules ); mit.current(); ++mit )
 		emit (*mit)->desktopGeometryChanged(currentDesktop());
 	}
 	if ( m[ PROTOCOLS ] & DesktopNames )
-	    for ( TQPtrListIterator<KWinModule> mit( modules ); mit.current(); ++mit )
+	    for ( TQPtrListIterator<TWinModule> mit( modules ); mit.current(); ++mit )
 		emit (*mit)->desktopNamesChanged();
 	if (( m[ PROTOCOLS ] & NumberOfDesktops ) && numberOfDesktops() != old_number_of_desktops )
-	    for ( TQPtrListIterator<KWinModule> mit( modules ); mit.current(); ++mit )
+	    for ( TQPtrListIterator<TWinModule> mit( modules ); mit.current(); ++mit )
 		emit (*mit)->numberOfDesktopsChanged( numberOfDesktops() );
 	if ( m[ PROTOCOLS ] & WorkArea )
-	    for ( TQPtrListIterator<KWinModule> mit( modules ); mit.current(); ++mit )
+	    for ( TQPtrListIterator<TWinModule> mit( modules ); mit.current(); ++mit )
 		emit (*mit)->workAreaChanged();
 	if ( m[ PROTOCOLS ] & ClientListStacking ) {
 	    updateStackingOrder();
-	    for ( TQPtrListIterator<KWinModule> mit( modules ); mit.current(); ++mit )
+	    for ( TQPtrListIterator<TWinModule> mit( modules ); mit.current(); ++mit )
 		emit (*mit)->stackingOrderChanged();
 	}
         if(( m[ PROTOCOLS2 ] & WM2ShowingDesktop ) && showingDesktop() != old_showing_desktop ) {
-	    for ( TQPtrListIterator<KWinModule> mit( modules ); mit.current(); ++mit )
+	    for ( TQPtrListIterator<TWinModule> mit( modules ); mit.current(); ++mit )
 		emit (*mit)->showingDesktopChanged( showingDesktop());
         }
     } else  if ( windows.findIndex( ev->xany.window ) != -1 ){
@@ -261,7 +261,7 @@ bool KWinModulePrivate::x11Event( XEvent * ev )
         	possibleStrutWindows.append( ev->xany.window );
 	}
 	if ( dirty[ NETWinInfo::PROTOCOLS ] || dirty[ NETWinInfo::PROTOCOLS2 ] ) {
-	    for ( TQPtrListIterator<KWinModule> mit( modules ); mit.current(); ++mit ) {
+	    for ( TQPtrListIterator<TWinModule> mit( modules ); mit.current(); ++mit ) {
 		emit (*mit)->windowChanged( ev->xany.window );
                 emit (*mit)->windowChanged( ev->xany.window, dirty );
 		emit (*mit)->windowChanged( ev->xany.window, dirty[ NETWinInfo::PROTOCOLS ] );
@@ -274,7 +274,7 @@ bool KWinModulePrivate::x11Event( XEvent * ev )
     return false;
 }
 
-bool KWinModulePrivate::removeStrutWindow( WId w )
+bool TWinModulePrivate::removeStrutWindow( WId w )
 {
     for( TQValueList< StrutData >::Iterator it = strutWindows.begin();
          it != strutWindows.end();
@@ -286,16 +286,16 @@ bool KWinModulePrivate::removeStrutWindow( WId w )
     return false;
 }
 
-void KWinModulePrivate::updateStackingOrder()
+void TWinModulePrivate::updateStackingOrder()
 {
     stackingOrder.clear();
     for ( int i = 0; i <  clientListStackingCount(); i++ )
 	stackingOrder.append( clientListStacking()[i] );
 }
 
-void KWinModulePrivate::addClient(Window w)
+void TWinModulePrivate::addClient(Window w)
 {
-    if ( (what >= KWinModule::INFO_WINDOWS) && !TQWidget::find( w ) )
+    if ( (what >= TWinModule::INFO_WINDOWS) && !TQWidget::find( w ) )
 	XSelectInput( tqt_xdisplay(), w, PropertyChangeMask | StructureNotifyMask );
     bool emit_strutChanged = false;
     if( strutSignalConnected && modules.count() > 0 ) {
@@ -308,14 +308,14 @@ void KWinModulePrivate::addClient(Window w)
     } else
         possibleStrutWindows.append( w );
     windows.append( w );
-    for ( TQPtrListIterator<KWinModule> mit( modules ); mit.current(); ++mit ) {
+    for ( TQPtrListIterator<TWinModule> mit( modules ); mit.current(); ++mit ) {
 	emit (*mit)->windowAdded( w );
 	if ( emit_strutChanged )
 	    emit (*mit)->strutChanged();
     }
 }
 
-void KWinModulePrivate::removeClient(Window w)
+void TWinModulePrivate::removeClient(Window w)
 {
     bool emit_strutChanged = removeStrutWindow( w );
     if( strutSignalConnected && possibleStrutWindows.findIndex( w ) != -1 && modules.count() > 0 ) {
@@ -327,58 +327,58 @@ void KWinModulePrivate::removeClient(Window w)
     }
     possibleStrutWindows.remove( w );
     windows.remove( w );
-    for ( TQPtrListIterator<KWinModule> mit( modules ); mit.current(); ++mit ) {
+    for ( TQPtrListIterator<TWinModule> mit( modules ); mit.current(); ++mit ) {
 	emit (*mit)->windowRemoved( w );
 	if ( emit_strutChanged )
 	    emit (*mit)->strutChanged();
     }
 }
 
-void KWinModulePrivate::addSystemTrayWin(Window w)
+void TWinModulePrivate::addSystemTrayWin(Window w)
 {
     systemTrayWindows.append( w );
-    for ( TQPtrListIterator<KWinModule> mit( modules ); mit.current(); ++mit )
+    for ( TQPtrListIterator<TWinModule> mit( modules ); mit.current(); ++mit )
 	emit (*mit)->systemTrayWindowAdded( w );
 }
 
-void KWinModulePrivate::removeSystemTrayWin(Window w)
+void TWinModulePrivate::removeSystemTrayWin(Window w)
 {
     systemTrayWindows.remove( w );
-    for ( TQPtrListIterator<KWinModule> mit( modules ); mit.current(); ++mit )
+    for ( TQPtrListIterator<TWinModule> mit( modules ); mit.current(); ++mit )
 	emit (*mit)->systemTrayWindowRemoved( w );
 }
 
-int KWinModule::currentDesktop() const
+int TWinModule::currentDesktop() const
 {
     return d->currentDesktop();
 }
 
-int KWinModule::numberOfDesktops() const
+int TWinModule::numberOfDesktops() const
 {
     return d->numberOfDesktops();
 }
 
-TQSize KWinModule::numberOfViewports(int desktop) const
+TQSize TWinModule::numberOfViewports(int desktop) const
 {
     return d->numberOfViewports(desktop);
 }
 
-TQPoint KWinModule::currentViewport(int desktop) const
+TQPoint TWinModule::currentViewport(int desktop) const
 {
     return d->currentViewport(desktop);
 }
 
-WId KWinModule::activeWindow() const
+WId TWinModule::activeWindow() const
 {
     return d->activeWindow();
 }
 
-bool KWinModule::showingDesktop() const
+bool TWinModule::showingDesktop() const
 {
     return d->showingDesktop();
 }
 
-TQRect KWinModule::workArea( int desktop ) const
+TQRect TWinModule::workArea( int desktop ) const
 {
     int desk  = (desktop > 0 && desktop <= (int) d->numberOfDesktops() ) ? desktop : currentDesktop();
     if ( desk <= 0 )
@@ -389,7 +389,7 @@ TQRect KWinModule::workArea( int desktop ) const
     return TQRect( r.pos.x, r.pos.y, r.size.width, r.size.height );
 }
 
-TQRect KWinModule::workArea( const TQValueList<WId>& exclude, int desktop ) const
+TQRect TWinModule::workArea( const TQValueList<WId>& exclude, int desktop ) const
 {
     TQRect all = TQApplication::desktop()->geometry();
     TQRect a = all;
@@ -406,7 +406,7 @@ TQRect KWinModule::workArea( const TQValueList<WId>& exclude, int desktop ) cons
 // to repeatedly find out struts of all windows. Therefore strut values for strut
 // windows are cached here.
         NETStrut strut;
-        TQValueList< KWinModulePrivate::StrutData >::Iterator it2 = d->strutWindows.begin();
+        TQValueList< TWinModulePrivate::StrutData >::Iterator it2 = d->strutWindows.begin();
         for( ;
              it2 != d->strutWindows.end();
              ++it2 )
@@ -420,7 +420,7 @@ TQRect KWinModule::workArea( const TQValueList<WId>& exclude, int desktop ) cons
             NETWinInfo info( tqt_xdisplay(), (*it1), tqt_xrootwin(), NET::WMStrut | NET::WMDesktop);
 	    strut = info.strut();
             d->possibleStrutWindows.remove( *it1 );
-            d->strutWindows.append( KWinModulePrivate::StrutData( *it1, info.strut(), info.desktop()));
+            d->strutWindows.append( TWinModulePrivate::StrutData( *it1, info.strut(), info.desktop()));
 	    if(!(info.desktop() == desktop || info.desktop() == NETWinInfo::OnAllDesktops))
                 continue;
         } else
@@ -443,14 +443,14 @@ TQRect KWinModule::workArea( const TQValueList<WId>& exclude, int desktop ) cons
     return a;
 }
 
-void KWinModule::connectNotify( const char* signal )
+void TWinModule::connectNotify( const char* signal )
 {
     if( !d->strutSignalConnected && qstrcmp( signal, TQ_SIGNAL(strutChanged())) == 0 )
         d->strutSignalConnected = true;
     TQObject::connectNotify( signal );
 }
 
-TQString KWinModule::desktopName( int desktop ) const
+TQString TWinModule::desktopName( int desktop ) const
 {
     const char* name = d->desktopName( (desktop > 0 && desktop <= (int) d->numberOfDesktops() ) ? desktop : currentDesktop() );
     if ( name && name[0] )
@@ -458,7 +458,7 @@ TQString KWinModule::desktopName( int desktop ) const
     return i18n("Desktop %1").arg( desktop );
 }
 
-void KWinModule::setDesktopName( int desktop, const TQString& name )
+void TWinModule::setDesktopName( int desktop, const TQString& name )
 {
     if (desktop <= 0 || desktop > (int) d->numberOfDesktops() )
 	desktop = currentDesktop();
@@ -466,7 +466,7 @@ void KWinModule::setDesktopName( int desktop, const TQString& name )
 }
 
 
-void KWinModule::doNotManage( const TQString& title )
+void TWinModule::doNotManage( const TQString& title )
 {
     if ( !tdeApp->dcopClient()->isAttached() )
 	tdeApp->dcopClient()->attach();

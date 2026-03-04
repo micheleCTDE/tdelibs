@@ -319,7 +319,7 @@ protected:
     /**
      * If no relative window (eg taskbar button, system tray window) is
      * available, use this rectangle (pass it to moveNear()).
-     * Basically KWinModule::workArea() with width and height set to 0
+     * Basically TWinModule::workArea() with width and height set to 0
      * so that moveNear uses the upper-left position.
      * @return The TQRect to be passed to moveNear() if no other is
      * available.

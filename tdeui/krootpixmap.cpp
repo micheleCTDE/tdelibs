@@ -38,7 +38,7 @@ class KRootPixmapData
 public:
     TQWidget *toplevel;
 #ifdef TQ_WS_X11
-    KWinModule *twin;
+    TWinModule *twin;
 #endif
 };
 
@@ -72,7 +72,7 @@ void KRootPixmap::init()
 #ifdef TQ_WS_X11
     connect(m_pPixmap, TQ_SIGNAL(done(bool)), TQ_SLOT(slotDone(bool)));
 
-    d->twin = new KWinModule( this );
+    d->twin = new TWinModule( this );
     connect(d->twin, TQ_SIGNAL(windowChanged(WId, unsigned int)), TQ_SLOT(desktopChanged(WId, unsigned int)));
     connect(d->twin, TQ_SIGNAL(currentDesktopChanged(int)), TQ_SLOT(desktopChanged(int)));
 #endif

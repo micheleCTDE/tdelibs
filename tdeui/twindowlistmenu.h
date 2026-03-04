@@ -30,7 +30,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #ifdef TQ_WS_X11 // not yet available for non-X11
 
-class KWinModule;
+class TWinModule;
 class KWindowListMenuPrivate;
 
 class TDEUI_EXPORT KWindowListMenu : public TDEPopupMenu
@@ -57,7 +57,7 @@ protected slots:
     void slotCascadeWindows();
 
 private:
-    KWinModule*         twin_module;
+    TWinModule*         twin_module;
     TQMap<int,WId>       map;
 protected:
     virtual void virtual_hook( int id, void* data );

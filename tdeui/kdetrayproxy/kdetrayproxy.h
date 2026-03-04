@@ -41,7 +41,7 @@ class KDETrayProxy
         void withdrawWindow( Window w );
         static Atom makeSelectionAtom();
         TDESelectionWatcher selection;
-        KWinModule module;
+        TWinModule module;
         TQValueList< Window > pending_windows;
         TQValueList< Window > tray_windows;
         TQMap< Window, unsigned long > docked_windows;

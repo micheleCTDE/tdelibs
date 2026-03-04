@@ -39,7 +39,7 @@ KDETrayProxy::KDETrayProxy()
          it != module.windows().end();
          ++it )
         windowAdded( *it );
-    tdeApp->installX11EventFilter( this ); // XSelectInput( StructureNotifyMask ) on windows is done by KWinModule
+    tdeApp->installX11EventFilter( this ); // XSelectInput( StructureNotifyMask ) on windows is done by TWinModule
 //    kdDebug() << "Init done" << endl;
     }
 

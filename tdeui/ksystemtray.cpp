@@ -256,7 +256,7 @@ void KSystemTray::activateOrHide()
         minimizeRestore( true );
     else
     {
-        KWinModule module;
+        TWinModule module;
         for( TQValueList< WId >::ConstIterator it = module.stackingOrder().fromLast();
              it != module.stackingOrder().end() && (*it) != pw->winId();
              --it )
