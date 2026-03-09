@@ -23,7 +23,6 @@
 #include <tqfont.h>
 #include <unistd.h>
 
-#include <tdeversion.h>
 #include <tdeglobal.h>
 #include <tdelocale.h>
 #include <kdebug.h>

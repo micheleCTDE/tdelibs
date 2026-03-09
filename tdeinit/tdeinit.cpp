@@ -72,8 +72,6 @@
 #include <tdestartupinfo.h> // schroder
 #endif
 
-#include <tdeversion.h>
-
 #include "ltdl.h"
 #include "tdelauncher_cmds.h"
 
@@ -639,9 +637,6 @@ static pid_t launch(int argc, const char *_name, const char *args,
         d.sym = lt_dlsym( d.handle, "kdemain" );
         if ( !d.sym )
         {
-#if ! KDE_IS_VERSION( 3, 90, 0 )
-           d.sym = lt_dlsym( d.handle, "main");
-#endif
            if (!d.sym )
            {
               const char * ltdlError = lt_dlerror();

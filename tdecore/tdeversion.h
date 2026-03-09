@@ -1,4 +1,4 @@
-/* This file is part of the KDE libraries
+/* This file is part of the TDE libraries
     Copyright (c) 2002-2005 KDE Team
 
     This library is free software; you can redistribute it and/or
@@ -41,46 +41,48 @@
 #define TDE_VERSION \
   TDE_MAKE_VERSION(TDE_VERSION_MAJOR,TDE_VERSION_MINOR,TDE_VERSION_RELEASE)
 
-#define KDE_IS_VERSION(a,b,c) ( TDE_VERSION >= TDE_MAKE_VERSION(a,b,c) )
+#define TDE_IS_VERSION(a,b,c) ( TDE_VERSION >= TDE_MAKE_VERSION(a,b,c) )
+
+#define KDE_IS_VERSION TDE_IS_VERSION
 
 /**
- * Namespace for general KDE functions.
+ * Namespace for general TDE functions.
  */
 namespace KDE
 {
     /**
-     * Returns the encoded number of KDE's version, see the TDE_VERSION macro.
+     * Returns the encoded number of TDE's version, see the TDE_VERSION macro.
      * In contrary to that macro this function returns the number of the actully
-     * installed KDE version, not the number of the KDE version that was
+     * installed TDE version, not the number of the TDE version that was
      * installed when the program was compiled.
      * @return the version number, encoded in a single uint
      * @since 3.2
      */
     TDECORE_EXPORT unsigned int version();
     /**
-     * Returns the major number of KDE's version, e.g.
-     * 3 for KDE 3.1.2. 
+     * Returns the major number of TDE's version, e.g.
+     * 14 for TDE 14.1.2.
      * @return the major version number
      * @since 3.1
      */
     TDECORE_EXPORT unsigned int versionMajor();
     /**
-     * Returns the minor number of KDE's version, e.g.
-     * 1 for KDE 3.1.2. 
+     * Returns the minor number of TDE's version, e.g.
+     * 1 for TDE 14.1.2.
      * @return the minor version number
      * @since 3.1
      */
     TDECORE_EXPORT unsigned int versionMinor();
     /**
-     * Returns the release of KDE's version, e.g.
-     * 2 for KDE 3.1.2. 
+     * Returns the release of TDE's version, e.g.
+     * 2 for TDE 14.1.2.
      * @return the release number
      * @since 3.1
      */
     TDECORE_EXPORT unsigned int versionRelease();
     /**
-     * Returns the KDE version as string, e.g. "3.1.2".
-     * @return the KDE version. You can keep the string forever
+     * Returns the TDE version as string, e.g. "14.1.2".
+     * @return the TDE version. You can keep the string forever
      * @since 3.1
      */
     TDECORE_EXPORT const char *versionString();

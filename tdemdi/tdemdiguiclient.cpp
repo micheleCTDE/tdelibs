@@ -31,7 +31,6 @@
 #include <assert.h>
 #include <kdebug.h>
 #include <kdockwidget.h>
-#include <tdeversion.h>
 #include "tdemdimainfrm.h"
 #include "tdemditoolviewaccessor.h"
 #include "tdemditoolviewaccessor_p.h"
@@ -260,11 +259,7 @@ void KMDIGUIClient::addToolView( KMdiToolViewAccessor* mtva )
 	TDEAction *a = new ToggleToolViewAction( i18n( "Show %1" ).arg( mtva->wrappedWidget() ->caption() ),
 	                                       /*TQString::null*/sc, dynamic_cast<KDockWidget*>( mtva->wrapperWidget() ),
 	                                       m_mdiMainFrm, actionCollection(), aname.latin1() );
-#if KDE_IS_VERSION(3,2,90)
-
 	( ( ToggleToolViewAction* ) a ) ->setCheckedState( TQString(i18n( "Hide %1" ).arg( mtva->wrappedWidget() ->caption() )) );
-#endif
-
 	connect( a, TQ_SIGNAL( destroyed( TQObject* ) ), this, TQ_SLOT( actionDeleted( TQObject* ) ) );
 	m_toolViewActions.append( a );
 	m_toolMenu->insert( a );
