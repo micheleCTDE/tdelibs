@@ -1236,16 +1236,12 @@ TQSize TDEMainWindow::sizeForCentralWidgetSize(TQSize size)
     return size;
 }
 
-#if KDE_IS_VERSION( 3, 9, 0 )
-#ifdef __GNUC__
-#warning Remove, should be in Qt
-#endif
-#endif
+// TODO: move to TQt
 void TDEMainWindow::setIcon( const TQPixmap& p )
 {
     TQMainWindow::setIcon( p );
 #ifdef TQ_WS_X11 
-    // Qt3 doesn't support _NET_WM_ICON, but TDEApplication::setTopWidget(), which
+    // TQt doesn't support _NET_WM_ICON, but TDEApplication::setTopWidget(), which
     // is used by TDEMainWindow, sets it
     KWin::setIcons( winId(), p, TQPixmap());
 #endif
@@ -1262,7 +1258,4 @@ void TDEMainWindow::virtual_hook( int id, void* data )
 { KXMLGUIBuilder::virtual_hook( id, data );
   KXMLGUIClient::virtual_hook( id, data ); }
 
-
-
 #include "tdemainwindow.moc"
-

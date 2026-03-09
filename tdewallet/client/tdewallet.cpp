@@ -22,7 +22,6 @@
 #include "tdewallet.h"
 #include <tdeconfig.h>
 #include <kdebug.h>
-#include <tdeversion.h>
 #include <dcopclient.h>
 #include <dcopref.h>
 #include <tqpopupmenu.h>

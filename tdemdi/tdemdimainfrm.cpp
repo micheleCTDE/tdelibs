@@ -46,7 +46,6 @@
 #include <tdemenubar.h>
 #include <tdeapplication.h>
 #include <kdebug.h>
-#include <tdeversion.h>
 #include <tqtabwidget.h>
 #include <tdelocale.h>
 #include <tdestdaccel.h>

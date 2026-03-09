@@ -33,7 +33,6 @@
 #include "serviceifaceimpl.h"
 #include "network.h"
 
-#include <tdeversion.h>
 #include <tdemacros.h>
 
 extern "C" {
