@@ -26,6 +26,7 @@
 #include <tdeglobal.h>
 #include <tdelocale.h>
 #include <tdeconfig.h>
+#include <tdeversion.h>
 #include <tdestandarddirs.h>
 #include <klibloader.h>
 #include <kstringhandler.h>

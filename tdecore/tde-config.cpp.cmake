@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <tdeaboutdata.h>
 #include <config.h>
-#include <tdeapplication.h>
+#include <tdeversion.h>
 
 static const char *description = I18N_NOOP("A little program to output installation paths");
 

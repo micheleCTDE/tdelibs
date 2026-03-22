@@ -21,7 +21,7 @@
 
 // I (espen) prefer that header files are included alphabetically
 #include <tdeabouttde.h>
-#include <tdeapplication.h>
+#include <tdeversion.h>
 #include <tdelocale.h>
 #include <tdestandarddirs.h>
 
