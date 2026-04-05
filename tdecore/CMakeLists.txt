@@ -73,6 +73,7 @@ install( FILES
     kmanagerselection.h kmountpoint.h kuser.h klockfile.h
     kidna.h ktempdir.h kshell.h fixx11h.h kxerrorhandler.h
     tdelibs_export.h kde_file.h ktimezones.h
+    tdeunicodedata.h tdeunicodecharinfo.h
     ${CMAKE_CURRENT_BINARY_DIR}/tdemacros.h
   DESTINATION ${INCLUDE_INSTALL_DIR} )
 
@@ -135,6 +136,7 @@ set( ${target}_SRCS
   kprotocolinfo_tdecore.cpp kprotocolinfofactory.cpp kxerrorhandler.cpp
   kuser.cpp tdeconfigskeleton.cpp tdeconfigdialogmanager.cpp klockfile.cpp
   kqiodevicegzip_p.cpp ktimezones.cpp ksimpledirwatch.cpp
+  tdeunicodedata.cpp
 )
 
 tde_add_library( ${target} SHARED AUTOMOC

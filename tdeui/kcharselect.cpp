@@ -42,6 +42,7 @@
 #include <kdialog.h>
 #include <klineedit.h>
 #include <tdelocale.h>
+#include <tdeunicodedata.h>
 
 class KCharSelectTableToolTip;
 class KCharSelectTable::KCharSelectTablePrivate
@@ -95,6 +96,16 @@ protected:
             return;
         }
 
+        TDEUnicodeData *unicodeData = TDEUnicodeData::instance();
+
+        const TDEUnicodeData::Category *category = unicodeData->findCategory(ch.unicode());
+        TQString categoryName = category ? i18n(category->name) : i18n("(unknown)");
+
+        const TDEUnicodeData::Subcategory *subcategory = category
+            ? unicodeData->findSubcategory(category, ch.unicode())
+            : nullptr;
+        TQString subcategoryName = subcategory ? i18n(subcategory->name) : i18n("(unknown)");
+
         TQRect r = cst->cellGeometry( row, col );
         r = TQRect( cst->contentsToViewport(r.topLeft()), r.size());
 
@@ -102,15 +113,18 @@ protected:
         TQString character = TQStyleSheet::escape(ch); // Character sometimes need to be escaped
 
         tip(r, i18n( "Character",
-                    "<qt><font size=\"+4\" face=\"%1\">%2</font>"
-                    "<br>Unicode code point: U+%3"
-                    "<br>(In decimal: %4)"
-                    "<br>(Character: %5)"
-                    "</qt>" ).arg( cst->font() )
-                             .arg( character )
-                             .arg( hex )
-                             .arg( ch.unicode() )
-                             .arg( character )
+            "<qt><table>"
+            "<tr><td colspan='2'><font size=\"+4\" face=\"%1\">%2</font></td></tr>"
+            "<tr><td>Category:</td><td><b>%3</b></td></tr>"
+            "<tr><td>Subcategory:</td><td><b>%4</b></td></tr>"
+            "<tr><td>Code point:</td><td><b>U+%5</b></td></tr>"
+            "<tr><td>Decimal:</td><td><b>%6</b></td></tr>"
+            "</table></qt>").arg( cst->font() )
+                            .arg( character )
+                            .arg( categoryName )
+                            .arg( subcategoryName )
+                            .arg( hex )
+                            .arg( ch.unicode() )
            );
     }
 private:

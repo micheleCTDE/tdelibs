@@ -79,7 +79,6 @@ install( FILES
     kiconviewsearchline.h tdetoolbarlabelaction.h tdeshortcutdialog.h
   DESTINATION ${INCLUDE_INSTALL_DIR} )
 
-
 ##### other data ################################
 
 install( FILES
