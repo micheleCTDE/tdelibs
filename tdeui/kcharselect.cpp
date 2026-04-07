@@ -125,24 +125,23 @@ private:
 //==================================================================
 KCharSelectTable::KCharSelectTable( TQWidget *parent, const char *name, const TQString &_font,
 				    const TQChar &_chr, int _tableNum )
-    : TQGridView( parent, name ), vFont( _font ), vChr( _chr ),
+    : TQGridView( parent, name, TQt::WNoAutoErase ), vFont( _font ), vChr( _chr ),
       vTableNum( _tableNum ), vPos( 0, 0 ), focusItem( _chr ), focusPos( 0, 0 ),
       d(new KCharSelectTable::KCharSelectTablePrivate)
 {
-    setBackgroundColor( colorGroup().base() );
-
+    // Note: when updating we are completely overpainting the widget to
+    //       avoid flickering, hence we use TQt::WNoAutoErase.
     setCellWidth( 20 );
     setCellHeight( 25 );
 
     setNumCols( 32 );
     setNumRows( 8 );
 
-    repaintContents( false );
+    updateContents();
 
     d->t = new KCharSelectTableToolTip(this);
 
     setFocusPolicy( TQWidget::StrongFocus );
-    setBackgroundMode( TQWidget::NoBackground );
 }
 
 KCharSelectTable::~KCharSelectTable () {
@@ -156,7 +155,7 @@ void KCharSelectTable::setFont( const TQString &_font )
     if(_font == vFont)
        return;
     vFont = _font;
-    repaintContents( false );
+    updateContents();
 }
 
 //==================================================================
@@ -165,7 +164,7 @@ void KCharSelectTable::setChar( const TQChar &_chr )
     if(_chr == vChr)
        return;
     vChr = _chr;
-    repaintContents( false );
+    updateContents();
 }
 
 //==================================================================
@@ -176,7 +175,7 @@ void KCharSelectTable::setTableNum( int _tableNum )
     focusItem = TQChar( _tableNum * 256 );
 
     vTableNum = _tableNum;
-    repaintContents( false );
+    updateContents();
 
     emit tableNumChanged(vTableNum);
 }
@@ -320,9 +319,9 @@ void KCharSelectTable::contentsMouseMoveEvent( TQMouseEvent *e )
 	focusPos = vPos;
 	focusItem = vChr;
 
-	repaintCell( oldFocus.y(), oldFocus.x(), true );
-	repaintCell( oldPos.y(), oldPos.x(), true );
-	repaintCell( vPos.y(), vPos.x(), true );
+	updateCell( oldFocus.y(), oldFocus.x() );
+	updateCell( oldPos.y(),   oldPos.x()   );
+	updateCell( vPos.y(),     vPos.x()     );
 
 	emit highlighted( vChr );
 	emit highlighted();
@@ -374,8 +373,8 @@ void KCharSelectTable::keyPressEvent( TQKeyEvent *e )
 	vPos = focusPos;
 	vChr = focusItem;
 
-	repaintCell( oldPos.y(), oldPos.x(), true );
-	repaintCell( vPos.y(), vPos.x(), true );
+	updateCell( oldPos.y(), oldPos.x() );
+	updateCell( vPos.y(),   vPos.x()   );
 
 	emit activated( vChr );
 	emit activated();
@@ -432,8 +431,8 @@ void KCharSelectTable::doGoto(int dx, int dy)
     focusPos += TQPoint(dx, dy);
     focusItem = charAt( focusPos.y(), focusPos.x() );
 
-    repaintCell( oldPos.y(), oldPos.x(), true );
-    repaintCell( focusPos.y(), focusPos.x(), true );
+    updateCell( oldPos.y(),   oldPos.x()   );
+    updateCell( focusPos.y(), focusPos.x() );
 
     emit focusItemChanged( vChr );
     emit focusItemChanged();
