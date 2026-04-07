@@ -85,6 +85,8 @@ KCharSelectTable::KCharSelectTable( TQWidget *parent, const char *name, const TQ
 //==================================================================
 void KCharSelectTable::setFont( const TQString &_font )
 {
+    if(_font == vFont)
+       return;
     vFont = _font;
     repaintContents( false );
 
@@ -94,6 +96,8 @@ void KCharSelectTable::setFont( const TQString &_font )
 //==================================================================
 void KCharSelectTable::setChar( const TQChar &_chr )
 {
+    if(_chr == vChr)
+       return;
     vChr = _chr;
     repaintContents( false );
 }
@@ -101,6 +105,8 @@ void KCharSelectTable::setChar( const TQChar &_chr )
 //==================================================================
 void KCharSelectTable::setTableNum( int _tableNum )
 {
+    if(_tableNum == vTableNum)
+       return;
     focusItem = TQChar( _tableNum * 256 );
 
     vTableNum = _tableNum;
