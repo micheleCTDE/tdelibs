@@ -347,17 +347,7 @@ void KCharSelectTable::keyPressEvent( TQKeyEvent *e )
 void KCharSelectTable::gotoLeft()
 {
     if ( focusPos.x() > 0 ) {
-	const TQPoint oldPos = focusPos;
-
-	focusPos.setX( focusPos.x() - 1 );
-
-	focusItem = charAt( focusPos.y(), focusPos.x() );
-
-	repaintCell( oldPos.y(), oldPos.x(), true );
-	repaintCell( focusPos.y(), focusPos.x(), true );
-
-	emit focusItemChanged( vChr );
-	emit focusItemChanged();
+        doGoto(-1, 0);
     }
 }
 
@@ -365,17 +355,7 @@ void KCharSelectTable::gotoLeft()
 void KCharSelectTable::gotoRight()
 {
     if ( focusPos.x() < numCols()-1 ) {
-	const TQPoint oldPos = focusPos;
-
-	focusPos.setX( focusPos.x() + 1 );
-
-	focusItem = charAt( focusPos.y(), focusPos.x() );
-
-	repaintCell( oldPos.y(), oldPos.x(), true );
-	repaintCell( focusPos.y(), focusPos.x(), true );
-
-	emit focusItemChanged( vChr );
-	emit focusItemChanged();
+        doGoto(1, 0);
     }
 }
 
@@ -383,17 +363,7 @@ void KCharSelectTable::gotoRight()
 void KCharSelectTable::gotoUp()
 {
     if ( focusPos.y() > 0 ) {
-	const TQPoint oldPos = focusPos;
-
-	focusPos.setY( focusPos.y() - 1 );
-
-	focusItem = charAt( focusPos.y(), focusPos.x() );
-
-	repaintCell( oldPos.y(), oldPos.x(), true );
-	repaintCell( focusPos.y(), focusPos.x(), true );
-
-	emit focusItemChanged( vChr );
-	emit focusItemChanged();
+        doGoto(0, -1);
     }
 }
 
@@ -401,18 +371,22 @@ void KCharSelectTable::gotoUp()
 void KCharSelectTable::gotoDown()
 {
     if ( focusPos.y() < numRows()-1 ) {
-	const TQPoint oldPos = focusPos;
-
-	focusPos.setY( focusPos.y() + 1 );
-
-	focusItem = charAt( focusPos.y(), focusPos.x() );
-
-	repaintCell( oldPos.y(), oldPos.x(), true );
-	repaintCell( focusPos.y(), focusPos.x(), true );
-
-	emit focusItemChanged( vChr );
-	emit focusItemChanged();
+        doGoto(0, +1);
     }
+}
+
+//==================================================================
+void KCharSelectTable::doGoto(int dx, int dy)
+{
+    TQPoint oldPos = focusPos;
+    focusPos += TQPoint(dx, dy);
+    focusItem = charAt( focusPos.y(), focusPos.x() );
+
+    repaintCell( oldPos.y(), oldPos.x(), true );
+    repaintCell( focusPos.y(), focusPos.x(), true );
+
+    emit focusItemChanged( vChr );
+    emit focusItemChanged();
 }
 
 //==================================================================
@@ -420,6 +394,7 @@ TQChar KCharSelectTable::charAt(int row, int col) const
 {
     return TQChar( vTableNum * 256 + numCols() * row + col );
 }
+
 /******************************************************************/
 /* Class: KCharSelect						  */
 /******************************************************************/

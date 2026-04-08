@@ -103,6 +103,7 @@ signals:
 
 private:
     virtual void setFont(const TQFont &f) { TQGridView::setFont(f); }
+    void doGoto(int dx, int dy);
 protected:
     virtual void virtual_hook( int id, void* data );
 private:
