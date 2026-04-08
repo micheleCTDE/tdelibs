@@ -35,8 +35,6 @@ class TQFont;
 class TQFontDatabase;
 class TQMouseEvent;
 class TQSpinBox;
-class KCharSelectTablePrivate;
-class KCharSelectPrivate;
 
 /**
  * @short Character selection table
@@ -55,6 +53,7 @@ class TDEUI_EXPORT KCharSelectTable : public TQGridView
 public:
     KCharSelectTable( TQWidget *parent, const char *name, const TQString &_font,
 		      const TQChar &_chr, int _tableNum );
+    ~KCharSelectTable();
 
     virtual TQSize sizeHint() const;
     virtual void resizeEvent( TQResizeEvent * );
@@ -64,6 +63,9 @@ public:
     virtual void setTableNum( int _tableNum );
 
     virtual TQChar chr() { return vChr; }
+
+    TQString font() const { return vFont; }
+    TQChar charAt( int row, int col ) const;
 
 protected:
     virtual void paintCell( class TQPainter *p, int row, int col );
@@ -101,10 +103,10 @@ signals:
 
 private:
     virtual void setFont(const TQFont &f) { TQGridView::setFont(f); }
-    void setToolTips();
 protected:
     virtual void virtual_hook( int id, void* data );
 private:
+    class KCharSelectTablePrivate;
     KCharSelectTablePrivate* const d;
 };
 
