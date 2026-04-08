@@ -42,6 +42,13 @@
 #include <klineedit.h>
 #include <tdelocale.h>
 
+class KCharSelectTableToolTip;
+class KCharSelectTable::KCharSelectTablePrivate
+{
+public:
+    KCharSelectTableToolTip *t = nullptr;
+};
+
 class KCharSelect::KCharSelectPrivate
 {
 public:
@@ -57,6 +64,66 @@ void KCharSelect::cleanupFontDatabase()
 }
 
 /******************************************************************/
+/* Class: KCharSelectTableToolTip                                 */
+/******************************************************************/
+
+/**
+ * A small helper class to display tooltips in KCharSelectTable .
+ */
+class KCharSelectTableToolTip : public TQToolTip
+{
+public:
+    // Note: we pass TQToolTip becuse we want to display tooltips in vieport's coordinates.
+    KCharSelectTableToolTip(KCharSelectTable * parent)
+        : TQToolTip(parent->viewport()), cst(parent) {}
+
+protected:
+    void maybeTip( const TQPoint &pnt) {
+        // Point in content coodrinates; since we don't move viewport in KCharSelectTableToolTip
+        // it should be exactly the same, but to be on the safe side we assume it's not
+        TQPoint cPnt = cst->viewportToContents(pnt);
+
+        int col = cst->columnAt( cPnt.x() );
+        int row = cst->rowAt( cPnt.y() );
+        if ( col < 0 || row < 0 || col > cst->numCols()-1 || row > cst->numRows()-1 ) {
+            return;
+        }
+        TQChar ch = cst->charAt( row, col );
+        if (ch.isNull()) {
+            return;
+        }
+
+        TQRect r = cst->cellGeometry( row, col );
+        r = TQRect( cst->contentsToViewport(r.topLeft()), r.size());
+
+        TQString hex = TQString().sprintf( "%04X", ch.unicode() );
+        TQString character; // Character (which sometimes need to be escaped)
+        switch ( ch ) {
+            case '<':  character = "&lt;"; break;
+            case '>':  character = "&gt;"; break;
+            case '&':  character = "&amp;"; break;
+            case '\'': character = "&apos;"; break;
+            case '"':  character = "&quot;"; break;
+            default:   character = ch; break;
+        }
+        tip(r, i18n( "Character",
+                    "<qt><font size=\"+4\" face=\"%1\">%2</font>"
+                    "<br>Unicode code point: U+%3"
+                    "<br>(In decimal: %4)"
+                    "<br>(Character: %5)"
+                    "</qt>" ).arg( cst->font() )
+                             .arg( character )
+                             .arg( hex )
+                             .arg( ch.unicode() )
+                             .arg( character )
+           );
+    }
+private:
+    KCharSelectTable *cst;
+};
+
+
+/******************************************************************/
 /* Class: KCharSelectTable					  */
 /******************************************************************/
 
@@ -64,7 +131,8 @@ void KCharSelect::cleanupFontDatabase()
 KCharSelectTable::KCharSelectTable( TQWidget *parent, const char *name, const TQString &_font,
 				    const TQChar &_chr, int _tableNum )
     : TQGridView( parent, name ), vFont( _font ), vChr( _chr ),
-      vTableNum( _tableNum ), vPos( 0, 0 ), focusItem( _chr ), focusPos( 0, 0 ), d(0)
+      vTableNum( _tableNum ), vPos( 0, 0 ), focusItem( _chr ), focusPos( 0, 0 ),
+      d(new KCharSelectTable::KCharSelectTablePrivate)
 {
     setBackgroundColor( colorGroup().base() );
 
@@ -76,10 +144,15 @@ KCharSelectTable::KCharSelectTable( TQWidget *parent, const char *name, const TQ
 
     repaintContents( false );
     
-    setToolTips();
+    d->t = new KCharSelectTableToolTip(this);
 
     setFocusPolicy( TQWidget::StrongFocus );
     setBackgroundMode( TQWidget::NoBackground );
+}
+
+KCharSelectTable::~KCharSelectTable () {
+    delete d->t;
+    delete d;
 }
 
 //==================================================================
@@ -89,8 +162,6 @@ void KCharSelectTable::setFont( const TQString &_font )
        return;
     vFont = _font;
     repaintContents( false );
-
-    setToolTips();
 }
 
 //==================================================================
@@ -111,8 +182,6 @@ void KCharSelectTable::setTableNum( int _tableNum )
 
     vTableNum = _tableNum;
     repaintContents( false );
-
-    setToolTips();
 }
 
 //==================================================================
@@ -137,8 +206,6 @@ void KCharSelectTable::resizeEvent( TQResizeEvent * e )
         setCellWidth( new_w );
     if( new_h !=  cellHeight())
         setCellHeight( new_h );
-
-    setToolTips();
 }
 
 //==================================================================
@@ -201,6 +268,9 @@ void KCharSelectTable::paintCell( class TQPainter* p, int row, int col )
 //==================================================================
 void KCharSelectTable::mouseMoveEvent( TQMouseEvent *e )
 {
+    // TODO: instead of handling our events we should handle content/viewport events by
+    // reimplementing content*Event functions from TQScrollView. Otherwise we will be off by
+    // at lest the size of frame/margin                         // <2026-04-08 Fat-Zer>
     const int row = rowAt( e->y() );
     const int col = columnAt( e->x() );
     if ( row >= 0 && row < numRows() && col >= 0 && col < numCols() ) {
@@ -209,7 +279,7 @@ void KCharSelectTable::mouseMoveEvent( TQMouseEvent *e )
 	vPos.setX( col );
 	vPos.setY( row );
 
-	vChr = TQChar( vTableNum * 256 + numCols() * vPos.y() + vPos.x() );
+	vChr = charAt( vPos.y(), vPos.x() );
 
 	const TQPoint oldFocus = focusPos;
 
@@ -281,7 +351,7 @@ void KCharSelectTable::gotoLeft()
 
 	focusPos.setX( focusPos.x() - 1 );
 
-	focusItem = TQChar( vTableNum * 256 + numCols() * focusPos.y() + focusPos.x() );
+	focusItem = charAt( focusPos.y(), focusPos.x() );
 
 	repaintCell( oldPos.y(), oldPos.x(), true );
 	repaintCell( focusPos.y(), focusPos.x(), true );
@@ -299,7 +369,7 @@ void KCharSelectTable::gotoRight()
 
 	focusPos.setX( focusPos.x() + 1 );
 
-	focusItem = TQChar( vTableNum * 256 + numCols() * focusPos.y() + focusPos.x() );
+	focusItem = charAt( focusPos.y(), focusPos.x() );
 
 	repaintCell( oldPos.y(), oldPos.x(), true );
 	repaintCell( focusPos.y(), focusPos.x(), true );
@@ -317,7 +387,7 @@ void KCharSelectTable::gotoUp()
 
 	focusPos.setY( focusPos.y() - 1 );
 
-	focusItem = TQChar( vTableNum * 256 + numCols() * focusPos.y() + focusPos.x() );
+	focusItem = charAt( focusPos.y(), focusPos.x() );
 
 	repaintCell( oldPos.y(), oldPos.x(), true );
 	repaintCell( focusPos.y(), focusPos.x(), true );
@@ -335,7 +405,7 @@ void KCharSelectTable::gotoDown()
 
 	focusPos.setY( focusPos.y() + 1 );
 
-	focusItem = TQChar( vTableNum * 256 + numCols() * focusPos.y() + focusPos.x() );
+	focusItem = charAt( focusPos.y(), focusPos.x() );
 
 	repaintCell( oldPos.y(), oldPos.x(), true );
 	repaintCell( focusPos.y(), focusPos.x(), true );
@@ -346,34 +416,10 @@ void KCharSelectTable::gotoDown()
 }
 
 //==================================================================
-void KCharSelectTable::setToolTips()
+TQChar KCharSelectTable::charAt(int row, int col) const
 {
-    const int rowCount = numRows();
-    const int colCount = numCols();
-    for( int i=0 ; i< rowCount; ++i )
-    {
-	for( int j=0; j< colCount; ++j )
-	{
-	    const TQRect r( cellWidth()*j, cellHeight()*i, cellWidth(), cellHeight() );
-	    TQToolTip::remove(this,r);
-	    const ushort uni = vTableNum * 256 + numCols()*i + j;
-	    TQString s;
-	    s.sprintf( "%04X", uint( uni ) );
-	    TQString character; // Character (which sometimes need to be escaped)
-            switch ( uni )
-	    {
-                case 0x3c: character = "&lt;"; break;
-                case 0x3e: character = "&gt;"; break;
-                case 0x26: character = "&amp;"; break;
-                case 0x27: character = "&apos;"; break;
-                case 0x22: character = "&quot;"; break;
-                default: character = TQChar( uni ); break;
-	    }
-	    TQToolTip::add(this, r, i18n( "Character","<qt><font size=\"+4\" face=\"%1\">%2</font><br>Unicode code point: U+%3<br>(In decimal: %4)<br>(Character: %5)</qt>" ).arg( vFont ).arg( character ).arg( s ).arg( uni ).arg( character ) );
-	}
-    }
+    return TQChar( vTableNum * 256 + numCols() * row + col );
 }
-
 /******************************************************************/
 /* Class: KCharSelect						  */
 /******************************************************************/
