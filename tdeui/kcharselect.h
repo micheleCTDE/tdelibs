@@ -56,12 +56,12 @@ public:
     ~KCharSelectTable();
 
     virtual TQSize sizeHint() const;
-    virtual void resizeEvent( TQResizeEvent * );
+    virtual void resizeEvent( TQResizeEvent * ); //< BCI: remove me
 
     virtual void setFont( const TQString &_font );
     virtual void setChar( const TQChar &_chr );
     virtual void setTableNum( int _tableNum );
-
+    // BCI: add const
     virtual TQChar chr() { return vChr; }
 
     TQString font() const { return vFont; }
@@ -70,12 +70,21 @@ public:
 protected:
     virtual void paintCell( class TQPainter *p, int row, int col );
 
-    virtual void mousePressEvent( TQMouseEvent *e ) {  mouseMoveEvent( e ); }
-    virtual void mouseDoubleClickEvent ( TQMouseEvent *e ){  mouseMoveEvent( e ); emit doubleClicked();}
-    virtual void mouseReleaseEvent( TQMouseEvent *e ) { mouseMoveEvent( e ); emit activated( chr() ); emit activated(); }
+    // BCI: remove non-"contents*" mouse*Event handlers
+    virtual void mousePressEvent( TQMouseEvent *e ) { TQGridView::mousePressEvent(e); }
+    virtual void mouseDoubleClickEvent ( TQMouseEvent *e ){ TQGridView::mouseDoubleClickEvent(e); }
+    virtual void mouseReleaseEvent( TQMouseEvent *e ) { TQGridView::mouseReleaseEvent(e); }
     virtual void mouseMoveEvent( TQMouseEvent *e );
 
     virtual void keyPressEvent( TQKeyEvent *e );
+
+    virtual void viewportResizeEvent( TQResizeEvent *e );
+
+    virtual void contentsMousePressEvent( TQMouseEvent *e );
+    virtual void contentsMouseDoubleClickEvent ( TQMouseEvent *e );
+    virtual void contentsMouseReleaseEvent( TQMouseEvent *e );
+    virtual void contentsMouseMoveEvent( TQMouseEvent *e );
+
 
     void gotoLeft();
     void gotoRight();
