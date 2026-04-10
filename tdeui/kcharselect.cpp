@@ -207,8 +207,20 @@ TQSize KCharSelectTable::sizeHint() const
 }
 
 //==================================================================
+<<<<<<< HEAD
 void KCharSelectTable::viewportResizeEvent( TQResizeEvent * e )
 {
+=======
+// BCI: remove me
+void KCharSelectTable::resizeEvent( TQResizeEvent *e )
+{
+    TQGridView::resizeEvent(e);
+}
+
+//==================================================================
+void KCharSelectTable::viewportResizeEvent( TQResizeEvent * e )
+{
+>>>>>>> 67bb1e84b (tdeui/kcharselect: better event handling)
     const int new_w   = e->size().width()  / numCols();
     const int new_h   = e->size().height() / numRows();
 
@@ -278,6 +290,7 @@ void KCharSelectTable::paintCell( class TQPainter* p, int row, int col )
 }
 
 //==================================================================
+<<<<<<< HEAD
 void KCharSelectTable::contentsMousePressEvent( TQMouseEvent *e )
 {
     contentsMouseMoveEvent(e);
@@ -304,6 +317,41 @@ void KCharSelectTable::contentsMouseReleaseEvent( TQMouseEvent *e )
 //==================================================================
 void KCharSelectTable::contentsMouseMoveEvent( TQMouseEvent *e )
 {
+=======
+// BCI: remove me
+void KCharSelectTable::mouseMoveEvent( TQMouseEvent *e )
+{
+    TQGridView::mouseMoveEvent(e);
+}
+
+//==================================================================
+void KCharSelectTable::contentsMousePressEvent( TQMouseEvent *e )
+{
+    contentsMouseMoveEvent(e);
+}
+
+//==================================================================
+void KCharSelectTable::contentsMouseDoubleClickEvent ( TQMouseEvent *e )
+{
+    contentsMouseMoveEvent(e);
+    emit doubleClicked();
+}
+
+//==================================================================
+void KCharSelectTable::contentsMouseReleaseEvent( TQMouseEvent *e )
+{
+    contentsMouseMoveEvent( e );
+
+    if( e->isAccepted() ) {
+        emit activated( chr() );
+        emit activated();
+    }
+}
+
+//==================================================================
+void KCharSelectTable::contentsMouseMoveEvent( TQMouseEvent *e )
+{
+>>>>>>> 67bb1e84b (tdeui/kcharselect: better event handling)
     const int row = rowAt( e->y() );
     const int col = columnAt( e->x() );
     if ( row >= 0 && row < numRows() && col >= 0 && col < numCols() ) {
