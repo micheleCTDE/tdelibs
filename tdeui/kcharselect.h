@@ -57,18 +57,26 @@ public:
 
     virtual TQSize sizeHint() const;
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     virtual void resizeEvent( TQResizeEvent * ); //< BCI: remove me
 >>>>>>> 67bb1e84b (tdeui/kcharselect: better event handling)
+=======
+>>>>>>> a66fe853e (tdeui/kcharselect: remove binary compat functions)
 
     virtual void setFont( const TQString &_font );
     virtual void setChar( const TQChar &_chr );
     virtual void setTableNum( int _tableNum );
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     // BCI: add const
     virtual TQChar chr() { return vChr; }
 >>>>>>> 67bb1e84b (tdeui/kcharselect: better event handling)
+=======
+
+    virtual TQChar chr() const { return vChr; }
+>>>>>>> a66fe853e (tdeui/kcharselect: remove binary compat functions)
 
     TQString fontName() const { return vFont; }
     virtual TQChar chr() const { return vChr; }
@@ -80,6 +88,7 @@ protected:
     virtual void paintCell( class TQPainter *p, int row, int col );
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     // BCI: remove non-"contents*" mouse*Event handlers
     virtual void mousePressEvent( TQMouseEvent *e ) { TQGridView::mousePressEvent(e); }
@@ -88,6 +97,8 @@ protected:
     virtual void mouseMoveEvent( TQMouseEvent *e );
 
 >>>>>>> 67bb1e84b (tdeui/kcharselect: better event handling)
+=======
+>>>>>>> a66fe853e (tdeui/kcharselect: remove binary compat functions)
     virtual void keyPressEvent( TQKeyEvent *e );
 
     virtual void viewportResizeEvent( TQResizeEvent *e );
@@ -98,9 +109,12 @@ protected:
     virtual void contentsMouseMoveEvent( TQMouseEvent *e );
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 >>>>>>> 67bb1e84b (tdeui/kcharselect: better event handling)
+=======
+>>>>>>> a66fe853e (tdeui/kcharselect: remove binary compat functions)
     void gotoLeft();
     void gotoRight();
     void gotoUp();

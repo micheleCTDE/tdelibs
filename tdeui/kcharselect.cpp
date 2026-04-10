@@ -208,6 +208,7 @@ TQSize KCharSelectTable::sizeHint() const
 
 //==================================================================
 <<<<<<< HEAD
+<<<<<<< HEAD
 void KCharSelectTable::viewportResizeEvent( TQResizeEvent * e )
 {
 =======
@@ -218,6 +219,8 @@ void KCharSelectTable::resizeEvent( TQResizeEvent *e )
 }
 
 //==================================================================
+=======
+>>>>>>> a66fe853e (tdeui/kcharselect: remove binary compat functions)
 void KCharSelectTable::viewportResizeEvent( TQResizeEvent * e )
 {
 >>>>>>> 67bb1e84b (tdeui/kcharselect: better event handling)
@@ -291,6 +294,7 @@ void KCharSelectTable::paintCell( class TQPainter* p, int row, int col )
 
 //==================================================================
 <<<<<<< HEAD
+<<<<<<< HEAD
 void KCharSelectTable::contentsMousePressEvent( TQMouseEvent *e )
 {
     contentsMouseMoveEvent(e);
@@ -325,6 +329,8 @@ void KCharSelectTable::mouseMoveEvent( TQMouseEvent *e )
 }
 
 //==================================================================
+=======
+>>>>>>> a66fe853e (tdeui/kcharselect: remove binary compat functions)
 void KCharSelectTable::contentsMousePressEvent( TQMouseEvent *e )
 {
     contentsMouseMoveEvent(e);
