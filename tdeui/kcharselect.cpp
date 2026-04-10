@@ -191,13 +191,6 @@ TQSize KCharSelectTable::sizeHint() const
 }
 
 //==================================================================
-// BCI: remove me
-void KCharSelectTable::resizeEvent( TQResizeEvent *e )
-{
-    TQGridView::resizeEvent(e);
-}
-
-//==================================================================
 void KCharSelectTable::viewportResizeEvent( TQResizeEvent * e )
 {
     const int new_w   = e->size().width()  / numCols();
@@ -266,13 +259,6 @@ void KCharSelectTable::paintCell( class TQPainter* p, int row, int col )
 	p->drawLine( 0, 0, x2, 0 );
     if ( col == 0 )
 	p->drawLine( 0, 0, 0, y2 );
-}
-
-//==================================================================
-// BCI: remove me
-void KCharSelectTable::mouseMoveEvent( TQMouseEvent *e )
-{
-    TQGridView::mouseMoveEvent(e);
 }
 
 //==================================================================

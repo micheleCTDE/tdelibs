@@ -56,25 +56,18 @@ public:
     ~KCharSelectTable();
 
     virtual TQSize sizeHint() const;
-    virtual void resizeEvent( TQResizeEvent * ); //< BCI: remove me
 
     virtual void setFont( const TQString &_font );
     virtual void setChar( const TQChar &_chr );
     virtual void setTableNum( int _tableNum );
-    // BCI: add const
-    virtual TQChar chr() { return vChr; }
+
+    virtual TQChar chr() const { return vChr; }
 
     TQString font() const { return vFont; }
     TQChar charAt( int row, int col ) const;
 
 protected:
     virtual void paintCell( class TQPainter *p, int row, int col );
-
-    // BCI: remove non-"contents*" mouse*Event handlers
-    virtual void mousePressEvent( TQMouseEvent *e ) { TQGridView::mousePressEvent(e); }
-    virtual void mouseDoubleClickEvent ( TQMouseEvent *e ){ TQGridView::mouseDoubleClickEvent(e); }
-    virtual void mouseReleaseEvent( TQMouseEvent *e ) { TQGridView::mouseReleaseEvent(e); }
-    virtual void mouseMoveEvent( TQMouseEvent *e );
 
     virtual void keyPressEvent( TQKeyEvent *e );
 
@@ -84,7 +77,6 @@ protected:
     virtual void contentsMouseDoubleClickEvent ( TQMouseEvent *e );
     virtual void contentsMouseReleaseEvent( TQMouseEvent *e );
     virtual void contentsMouseMoveEvent( TQMouseEvent *e );
-
 
     void gotoLeft();
     void gotoRight();
