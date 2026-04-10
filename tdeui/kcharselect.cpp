@@ -197,15 +197,24 @@ TQSize KCharSelectTable::sizeHint() const
 }
 
 //==================================================================
-void KCharSelectTable::resizeEvent( TQResizeEvent * e )
+// BCI: remove me
+void KCharSelectTable::resizeEvent( TQResizeEvent *e )
 {
-    const int new_w   = (e->size().width()  - 2*(margin()+frameWidth())) / numCols();
-    const int new_h   = (e->size().height() - 2*(margin()+frameWidth())) / numRows();
+    TQGridView::resizeEvent(e);
+}
+
+//==================================================================
+void KCharSelectTable::viewportResizeEvent( TQResizeEvent * e )
+{
+    const int new_w   = e->size().width()  / numCols();
+    const int new_h   = e->size().height() / numRows();
 
     if( new_w !=  cellWidth())
         setCellWidth( new_w );
     if( new_h !=  cellHeight())
         setCellHeight( new_h );
+
+    TQGridView::viewportResizeEvent(e);
 }
 
 //==================================================================
@@ -266,11 +275,39 @@ void KCharSelectTable::paintCell( class TQPainter* p, int row, int col )
 }
 
 //==================================================================
+// BCI: remove me
 void KCharSelectTable::mouseMoveEvent( TQMouseEvent *e )
 {
-    // TODO: instead of handling our events we should handle content/viewport events by
-    // reimplementing content*Event functions from TQScrollView. Otherwise we will be off by
-    // at lest the size of frame/margin                         // <2026-04-08 Fat-Zer>
+    TQGridView::mouseMoveEvent(e);
+}
+
+//==================================================================
+void KCharSelectTable::contentsMousePressEvent( TQMouseEvent *e )
+{
+    contentsMouseMoveEvent(e);
+}
+
+//==================================================================
+void KCharSelectTable::contentsMouseDoubleClickEvent ( TQMouseEvent *e )
+{
+    contentsMouseMoveEvent(e);
+    emit doubleClicked();
+}
+
+//==================================================================
+void KCharSelectTable::contentsMouseReleaseEvent( TQMouseEvent *e )
+{
+    contentsMouseMoveEvent( e );
+
+    if( e->isAccepted() ) {
+        emit activated( chr() );
+        emit activated();
+    }
+}
+
+//==================================================================
+void KCharSelectTable::contentsMouseMoveEvent( TQMouseEvent *e )
+{
     const int row = rowAt( e->y() );
     const int col = columnAt( e->x() );
     if ( row >= 0 && row < numRows() && col >= 0 && col < numCols() ) {
@@ -295,6 +332,10 @@ void KCharSelectTable::mouseMoveEvent( TQMouseEvent *e )
 
 	emit focusItemChanged( focusItem );
 	emit focusItemChanged();
+
+        e->accept();
+    } else {
+        e->ignore();
     }
 }
 
