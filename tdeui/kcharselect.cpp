@@ -33,6 +33,7 @@
 #include <tqpen.h>
 #include <tqregexp.h>
 #include <tqstyle.h>
+#include <tqstylesheet.h>
 #include <tqtooltip.h>
 #include <tqvalidator.h>
 
@@ -97,15 +98,8 @@ protected:
         r = TQRect( cst->contentsToViewport(r.topLeft()), r.size());
 
         TQString hex = TQString().sprintf( "%04X", ch.unicode() );
-        TQString character; // Character (which sometimes need to be escaped)
-        switch ( ch ) {
-            case '<':  character = "&lt;"; break;
-            case '>':  character = "&gt;"; break;
-            case '&':  character = "&amp;"; break;
-            case '\'': character = "&apos;"; break;
-            case '"':  character = "&quot;"; break;
-            default:   character = ch; break;
-        }
+        TQString character = TQStyleSheet::escape(ch); // Character sometimes need to be escaped
+
         tip(r, i18n( "Character",
                     "<qt><font size=\"+4\" face=\"%1\">%2</font>"
                     "<br>Unicode code point: U+%3"
