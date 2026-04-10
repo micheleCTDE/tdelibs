@@ -489,6 +489,7 @@ KCharSelect::KCharSelect( TQWidget *parent, const char *name, const TQString &_f
     charTable->setMinimumSize( sz );
     charTable->setHScrollBarMode( TQScrollView::AlwaysOff );
     charTable->setVScrollBarMode( TQScrollView::AlwaysOff );
+    charTable->installEventFilter( this );
 
     d->scrollBar = new TQScrollBar(0, 255, 1, 1, 0, TQt::Vertical, box);
 
@@ -604,6 +605,7 @@ void KCharSelect::slotUnicodeEntered( )
     charActivated( ch );
 }
 
+//==================================================================
 void KCharSelect::slotUpdateUnicode( const TQChar &c )
 {
     const int uc = c.unicode();
@@ -612,6 +614,17 @@ void KCharSelect::slotUpdateUnicode( const TQChar &c )
     d->unicodeLine->setText(s);
 }
 
+//==================================================================
+bool KCharSelect::eventFilter( TQObject *obj, TQEvent *e )
+{
+    if ( obj == charTable && e->type() == TQEvent::Wheel ) {
+        // just pass charTable's mouse wheel events to the scrollBar
+        return TQApplication::sendEvent( d->scrollBar, e );
+    }
+    return false;
+}
+
+//==================================================================
 void KCharSelectTable::virtual_hook( int, void*)
 { /*BASE::virtual_hook( id, data );*/ }
 
