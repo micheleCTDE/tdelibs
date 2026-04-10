@@ -226,6 +226,7 @@ public:
 
 protected:
     virtual void fillFontCombo();
+    virtual bool eventFilter( TQObject *, TQEvent *e );
     static void cleanupFontDatabase();
 
     TQComboBox *fontCombo;
