@@ -177,6 +177,8 @@ void KCharSelectTable::setTableNum( int _tableNum )
 
     vTableNum = _tableNum;
     repaintContents( false );
+
+    emit tableNumChanged(vTableNum);
 }
 
 //==================================================================
@@ -337,10 +339,14 @@ void KCharSelectTable::keyPressEvent( TQKeyEvent *e )
 	gotoDown();
 	break;
     case Key_Next:
-	emit tableDown();
+        if ( tableNum() < 255 ) {
+            setTableNum( tableNum() + 1 );
+        }
 	break;
     case Key_Prior:
-	emit tableUp();
+        if ( tableNum() > 0 ) {
+            setTableNum( tableNum() - 1 );
+        }
 	break;
     case Key_Space:
 	emit activated( ' ' );
@@ -386,6 +392,10 @@ void KCharSelectTable::gotoUp()
 {
     if ( focusPos.y() > 0 ) {
         doGoto(0, -1);
+    } else if ( tableNum() > 0 ) {
+        emit tableNumChanged(--vTableNum);
+        doGoto(0, numRows()-1);
+        repaintContents( false );
     }
 }
 
@@ -394,6 +404,10 @@ void KCharSelectTable::gotoDown()
 {
     if ( focusPos.y() < numRows()-1 ) {
         doGoto(0, +1);
+    } else if ( tableNum() < 255 ) {
+        emit tableNumChanged(++vTableNum);
+        doGoto(0, -(numRows()-1));
+        repaintContents( false );
     }
 }
 
@@ -483,10 +497,8 @@ KCharSelect::KCharSelect( TQWidget *parent, const char *name, const TQString &_f
     setTableNum( _tableNum );
 
     connect( tableSpinBox, TQ_SIGNAL( valueChanged( int ) ), this, TQ_SLOT( tableChanged( int ) ) );
-    connect( tableSpinBox, TQ_SIGNAL( valueChanged( int ) ), d->scrollBar, TQ_SLOT( setValue( int ) ) );
-
     connect( d->scrollBar, TQ_SIGNAL( valueChanged( int ) ), this, TQ_SLOT( tableChanged( int ) ) );
-    connect( d->scrollBar, TQ_SIGNAL( valueChanged( int ) ), tableSpinBox, TQ_SLOT( setValue( int ) ) );
+    connect( charTable, TQ_SIGNAL( tableNumChanged( int ) ), this, TQ_SLOT( tableChanged( int ) ) );
 
     connect( charTable, TQ_SIGNAL( highlighted( const TQChar & ) ), this, TQ_SLOT( slotUpdateUnicode( const TQChar & ) ) );
     connect( charTable, TQ_SIGNAL( highlighted( const TQChar & ) ), this, TQ_SLOT( charHighlighted( const TQChar & ) ) );
@@ -496,8 +508,6 @@ KCharSelect::KCharSelect( TQWidget *parent, const char *name, const TQString &_f
     connect( charTable, TQ_SIGNAL( focusItemChanged( const TQChar & ) ),
 	     this, TQ_SLOT( charFocusItemChanged( const TQChar & ) ) );
     connect( charTable, TQ_SIGNAL( focusItemChanged() ), this, TQ_SLOT( charFocusItemChanged() ) );
-    connect( charTable, TQ_SIGNAL( tableUp() ), this, TQ_SLOT( charTableUp() ) );
-    connect( charTable, TQ_SIGNAL( tableDown() ), this, TQ_SLOT( charTableDown() ) );
 
     connect( charTable, TQ_SIGNAL(doubleClicked()),this,TQ_SLOT(slotDoubleClicked()));
 
@@ -567,7 +577,7 @@ void KCharSelect::fontSelected( const TQString &_font )
 //==================================================================
 void KCharSelect::tableChanged( int _value )
 {
-    charTable->setTableNum( _value );
+    setTableNum( _value );
 }
 
 //==================================================================

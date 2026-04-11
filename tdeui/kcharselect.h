@@ -61,9 +61,10 @@ public:
     virtual void setChar( const TQChar &_chr );
     virtual void setTableNum( int _tableNum );
 
-    virtual TQChar chr() const { return vChr; }
-
     TQString font() const { return vFont; }
+    virtual TQChar chr() const { return vChr; }
+    int tableNum() const { return vTableNum; }
+
     TQChar charAt( int row, int col ) const;
 
 protected:
@@ -98,8 +99,9 @@ signals:
     void activated();
     void focusItemChanged();
     void focusItemChanged( const TQChar &c );
-    void tableUp();
-    void tableDown();
+    void tableUp();   //< BCI: remove me
+    void tableDown(); //< BCI: remove me
+    void tableNumChanged( int tableNum );
     void doubleClicked();
 
 private:
@@ -244,8 +246,8 @@ protected slots:
     void charActivated() { emit activated(); }
     void charFocusItemChanged() { emit focusItemChanged(); }
     void charFocusItemChanged( const TQChar &c ) { emit focusItemChanged( c ); }
-    void charTableUp() { if ( tableNum() < 255 ) setTableNum( tableNum() + 1 ); }
-    void charTableDown() { if ( tableNum() > 0 ) setTableNum( tableNum() - 1 ); }
+    void charTableUp() { if ( tableNum() < 255 ) setTableNum( tableNum() + 1 ); } //< BCI: remove me
+    void charTableDown() { if ( tableNum() > 0 ) setTableNum( tableNum() - 1 ); } //< BCI: remove me
     void slotDoubleClicked() { emit doubleClicked(); }
     void slotUnicodeEntered();
     void slotUpdateUnicode( const TQChar &c );
