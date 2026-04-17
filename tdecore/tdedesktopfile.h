@@ -1,4 +1,3 @@
-<<<<<<<< HEAD:tdecore/tdedesktopfile.h
 /* This file is part of the TDE libraries
    Copyright (c) 1999 Pietro Iglio <iglio@kde.org>
 
@@ -249,8 +248,4 @@ private:
 
 
 #endif
-========
-#include "tdedesktopfile.h"
->>>>>>>> 2a002c818 (Rename KDesktopFile to TDEDesktopFile and also rename kdesktopfile.{h,cpp} to tdedesktopfile.{h.cpp}.):tdecore/kdesktopfile.h
 
-#define KDesktopFile TDEDesktopFile

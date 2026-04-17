@@ -1,6 +1,7 @@
-#include <tdesimpleconfig.h>
+/* This file is part of the KDE libraries
+   Copyright (C) 1997 Matthias Kalle Dalheimer (kalle@kde.org)
+   Copyright (c) 1999 Preston Brown <pbrown@kde.org>
 
-<<<<<<<< HEAD:tdecore/tdesimpleconfig.h
    This library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Library General Public
    License as published by the Free Software Foundation; either
@@ -78,6 +79,3 @@ private:
 };
 
 #endif
-========
-#define KSimpleConfig TDESimpleConfig
->>>>>>>> 4b57c65db (Rename ksimpleconfig.{h,cpp} to tdesimpleconfig.{h.cpp}.):tdecore/ksimpleconfig.h
