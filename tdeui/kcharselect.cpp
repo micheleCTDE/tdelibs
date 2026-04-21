@@ -106,7 +106,7 @@ protected:
                     "<br>Unicode code point: U+%3"
                     "<br>(In decimal: %4)"
                     "<br>(Character: %5)"
-                    "</qt>" ).arg( cst->font() )
+                    "</qt>" ).arg( cst->fontName() )
                              .arg( character )
                              .arg( hex )
                              .arg( ch.unicode() )

@@ -61,7 +61,7 @@ public:
     virtual void setChar( const TQChar &_chr );
     virtual void setTableNum( int _tableNum );
 
-    TQString font() const { return vFont; }
+    TQString fontName() const { return vFont; }
     virtual TQChar chr() const { return vChr; }
     int tableNum() const { return vTableNum; }
 
