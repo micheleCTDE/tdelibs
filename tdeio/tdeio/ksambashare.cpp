@@ -151,7 +151,7 @@ bool KSambaSharePrivate::readSmbConf() {
       TQString name = completeLine.left(i).stripWhiteSpace().lower();
       TQString value = completeLine.mid(i+1).stripWhiteSpace();
 
-      if (name == TDEGlobal::staticQString("path")) {
+      if (name == "path") {
         // Handle quotation marks
         if ( value[0] == '"' )
           value.remove(0,1);
