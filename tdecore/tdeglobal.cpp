@@ -142,12 +142,12 @@ void TDEGlobal::setActiveInstance(TDEInstance *i)
  * Create a static TQString
  *
  * To be used inside functions(!) like:
- * static const TQString &myString = TDEGlobal::staticQString("myText");
+ * static const TQString &myString = TDEGlobal::staticTQString("myText");
  */
 const TQString &
-TDEGlobal::staticQString(const char *str)
+TDEGlobal::staticTQString(const char *str)
 {
-   return staticQString(TQString::fromLatin1(str));
+   return staticTQString(TQString::fromLatin1(str));
 }
 
 class KStringDict : public TQDict<TQString>
@@ -160,10 +160,10 @@ public:
  * Create a static TQString
  *
  * To be used inside functions(!) like:
- * static const TQString &myString = TDEGlobal::staticQString(i18n("My Text"));
+ * static const TQString &myString = TDEGlobal::staticTQString(i18n("My Text"));
  */
 const TQString &
-TDEGlobal::staticQString(const TQString &str)
+TDEGlobal::staticTQString(const TQString &str)
 {
     if (!_stringDict) {
       _stringDict = new KStringDict;

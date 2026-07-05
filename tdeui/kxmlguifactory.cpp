@@ -51,9 +51,9 @@ class KXMLGUIFactoryPrivate : public BuildState
 public:
     KXMLGUIFactoryPrivate()
     {
-        static const TQString &defaultMergingName = TDEGlobal::staticQString( "<default>" );
-        static const TQString &actionList = TDEGlobal::staticQString( "actionlist" );
-        static const TQString &name = TDEGlobal::staticQString( "name" );
+        static const TQString &defaultMergingName = TDEGlobal::staticTQString( "<default>" );
+        static const TQString &actionList = TDEGlobal::staticTQString( "actionlist" );
+        static const TQString &name = TDEGlobal::staticTQString( "name" );
 
         m_rootNode = new ContainerNode( 0L, TQString::null, 0L );
         m_defaultMergingName = defaultMergingName;
@@ -224,7 +224,7 @@ KXMLGUIFactory::~KXMLGUIFactory()
 void KXMLGUIFactory::addClient( KXMLGUIClient *client )
 {
     kdDebug(1002) << "KXMLGUIFactory::addClient( " << client << " )" << endl; // ellis
-    static const TQString &actionPropElementName = TDEGlobal::staticQString( "ActionProperties" );
+    static const TQString &actionPropElementName = TDEGlobal::staticTQString( "ActionProperties" );
 
     if ( client->factory() ) {
         if ( client->factory() == this )
@@ -497,7 +497,7 @@ void KXMLGUIFactory::unplugActionList( KXMLGUIClient *client, const TQString &na
 
 void KXMLGUIFactory::applyActionProperties( const TQDomElement &actionPropElement )
 {
-    static const TQString &tagAction = TDEGlobal::staticQString( "action" );
+    static const TQString &tagAction = TDEGlobal::staticTQString( "action" );
 
     for (TQDomNode n = actionPropElement.firstChild();
          !n.isNull(); n = n.nextSibling() )
@@ -528,7 +528,7 @@ void KXMLGUIFactory::configureAction( TDEAction *action, const TQDomNamedNodeMap
 
 void KXMLGUIFactory::configureAction( TDEAction *action, const TQDomAttr &attribute )
 {
-    static const TQString &attrShortcut = TDEGlobal::staticQString( "shortcut" );
+    static const TQString &attrShortcut = TDEGlobal::staticTQString( "shortcut" );
 
     TQString attrName = attribute.name();
     // If the attribute is a deprecated "accel", change to "shortcut".
@@ -588,8 +588,8 @@ TQDomElement KXMLGUIFactory::actionPropertiesElement( TQDomDocument& doc )
 
 TQDomElement KXMLGUIFactory::findActionByName( TQDomElement& elem, const TQString& sName, bool create )
 {
-        static const TQString& attrName = TDEGlobal::staticQString( "name" );
-	static const TQString& tagAction = TDEGlobal::staticQString( "Action" );
+        static const TQString& attrName = TDEGlobal::staticTQString( "name" );
+	static const TQString& tagAction = TDEGlobal::staticTQString( "Action" );
 	for( TQDomNode it = elem.firstChild(); !it.isNull(); it = it.nextSibling() ) {
 		TQDomElement e = it.toElement();
 		if( e.attribute( attrName ) == sName )

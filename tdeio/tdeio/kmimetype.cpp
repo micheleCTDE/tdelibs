@@ -204,7 +204,7 @@ KMimeType::Ptr KMimeType::findByURL( const KURL& _url, mode_t _mode,
 
   TQString fileName ( _url.fileName() );
 
-  static const TQString& slash = TDEGlobal::staticQString("/");
+  static const TQString& slash = TDEGlobal::staticTQString("/");
   if ( ! fileName.isNull() && !path.endsWith( slash ) )
   {
       // Try to find it out by looking at the filename
@@ -234,9 +234,9 @@ KMimeType::Ptr KMimeType::findByURL( const KURL& _url, mode_t _mode,
         }
       }
 
-      static const TQString& dotdesktop = TDEGlobal::staticQString(".desktop");
-      static const TQString& dotkdelnk = TDEGlobal::staticQString(".kdelnk");
-      static const TQString& dotdirectory = TDEGlobal::staticQString(".directory");
+      static const TQString& dotdesktop = TDEGlobal::staticTQString(".desktop");
+      static const TQString& dotkdelnk = TDEGlobal::staticTQString(".kdelnk");
+      static const TQString& dotdirectory = TDEGlobal::staticTQString(".directory");
 
       // Another filename binding, hardcoded, is .desktop:
       if ( fileName.endsWith( dotdesktop ) )
@@ -508,7 +508,7 @@ TQString KMimeType::iconForURL( const KURL & _url, mode_t _mode )
 {
     const KMimeType::Ptr mt = findByURL( _url, _mode, _url.isLocalFile(),
                                          false /*HACK*/);
-    static const TQString& unknown = TDEGlobal::staticQString("unknown");
+    static const TQString& unknown = TDEGlobal::staticTQString("unknown");
     const TQString mimeTypeIcon = mt->icon( _url, _url.isLocalFile() );
     TQString i = mimeTypeIcon;
 
@@ -1160,7 +1160,7 @@ void KDEDesktopMimeType::executeService( const KURL::List& urls, KDEDesktopMimeT
 const TQString & KMimeType::defaultMimeType()
 {
     static const TQString & s_strDefaultMimeType =
-        TDEGlobal::staticQString( "application/octet-stream" );
+        TDEGlobal::staticTQString( "application/octet-stream" );
     return s_strDefaultMimeType;
 }
 

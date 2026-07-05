@@ -116,7 +116,7 @@ TDEActionCollection *KXMLGUIClient::actionCollection() const
 
 TDEAction *KXMLGUIClient::action( const TQDomElement &element ) const
 {
-  static const TQString &attrName = TDEGlobal::staticQString( "name" );
+  static const TQString &attrName = TDEGlobal::staticTQString( "name" );
   return actionCollection()->action( element.attribute( attrName ).latin1() );
 }
 
@@ -250,17 +250,17 @@ void KXMLGUIClient::setDOMDocument( const TQDomDocument &document, bool merge )
 
 bool KXMLGUIClient::mergeXML( TQDomElement &base, const TQDomElement &additive, TDEActionCollection *actionCollection )
 {
-  static const TQString &tagAction = TDEGlobal::staticQString( "Action" );
-  static const TQString &tagMerge = TDEGlobal::staticQString( "Merge" );
-  static const TQString &tagSeparator = TDEGlobal::staticQString( "Separator" );
-  static const TQString &attrName = TDEGlobal::staticQString( "name" );
-  static const TQString &attrAppend = TDEGlobal::staticQString( "append" );
-  static const TQString &attrWeakSeparator = TDEGlobal::staticQString( "weakSeparator" );
-  static const TQString &tagMergeLocal = TDEGlobal::staticQString( "MergeLocal" );
-  static const TQString &tagText = TDEGlobal::staticQString( "text" );
-  static const TQString &attrAlreadyVisited = TDEGlobal::staticQString( "alreadyVisited" );
-  static const TQString &attrNoMerge = TDEGlobal::staticQString( "noMerge" );
-  static const TQString &attrOne = TDEGlobal::staticQString( "1" );
+  static const TQString &tagAction = TDEGlobal::staticTQString( "Action" );
+  static const TQString &tagMerge = TDEGlobal::staticTQString( "Merge" );
+  static const TQString &tagSeparator = TDEGlobal::staticTQString( "Separator" );
+  static const TQString &attrName = TDEGlobal::staticTQString( "name" );
+  static const TQString &attrAppend = TDEGlobal::staticTQString( "append" );
+  static const TQString &attrWeakSeparator = TDEGlobal::staticTQString( "weakSeparator" );
+  static const TQString &tagMergeLocal = TDEGlobal::staticTQString( "MergeLocal" );
+  static const TQString &tagText = TDEGlobal::staticTQString( "text" );
+  static const TQString &attrAlreadyVisited = TDEGlobal::staticTQString( "alreadyVisited" );
+  static const TQString &attrNoMerge = TDEGlobal::staticTQString( "noMerge" );
+  static const TQString &attrOne = TDEGlobal::staticTQString( "1" );
 
   // there is a possibility that we don't want to merge in the
   // additive.. rather, we might want to *replace* the base with the
@@ -501,9 +501,9 @@ bool KXMLGUIClient::mergeXML( TQDomElement &base, const TQDomElement &additive, 
 
 TQDomElement KXMLGUIClient::findMatchingElement( const TQDomElement &base, const TQDomElement &additive )
 {
-  static const TQString &tagAction = TDEGlobal::staticQString( "Action" );
-  static const TQString &tagMergeLocal = TDEGlobal::staticQString( "MergeLocal" );
-  static const TQString &attrName = TDEGlobal::staticQString( "name" );
+  static const TQString &tagAction = TDEGlobal::staticTQString( "Action" );
+  static const TQString &tagMergeLocal = TDEGlobal::staticTQString( "MergeLocal" );
+  static const TQString &attrName = TDEGlobal::staticTQString( "name" );
 
   TQDomNode n = additive.firstChild();
   while ( !n.isNull() )

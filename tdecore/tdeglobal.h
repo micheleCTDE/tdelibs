@@ -112,38 +112,38 @@ public:
      *
      * To be used inside functions(!) like:
      * \code
-     * static const TQString &myString = TDEGlobal::staticQString("myText");
+     * static const TQString &myString = TDEGlobal::staticTQString("myText");
      * \endcode
      *
      * !!! Do _NOT_ use: !!!
      * \code
-     * static TQString myString = TDEGlobal::staticQString("myText");
+     * static TQString myString = TDEGlobal::staticTQString("myText");
      * \endcode
      * This creates a static object (instead of a static reference)
      * and as you know static objects are EVIL.
      * @param str the string to create
      * @return the static string
      */
-    static const TQString        &staticQString(const char *str);
+    static const TQString        &staticTQString(const char *str);
 
     /**
      * Creates a static TQString.
      *
      * To be used inside functions(!) like:
      * \code
-     * static const TQString &myString = TDEGlobal::staticQString(i18n("My Text"));
+     * static const TQString &myString = TDEGlobal::staticTQString(i18n("My Text"));
      * \endcode
      *
      * !!! Do _NOT_ use: !!!
      * \code
-     * static TQString myString = TDEGlobal::staticQString(i18n("myText"));
+     * static TQString myString = TDEGlobal::staticTQString(i18n("myText"));
      * \endcode
      * This creates a static object (instead of a static reference)
      * and as you know static objects are EVIL.
      * @param str the string to create
      * @return the static string
      */
-    static const TQString        &staticQString(const TQString &str);
+    static const TQString        &staticTQString(const TQString &str);
 
     /**
      * Registers a static deleter.

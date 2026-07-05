@@ -55,7 +55,7 @@ void KServiceTypeProfile::initStatic()
 
   TDEConfig config( "profilerc", true, false);
 
-  static const TQString & defaultGroup = TDEGlobal::staticQString("<default>");
+  static const TQString & defaultGroup = TDEGlobal::staticTQString("<default>");
 
   TQStringList tmpList = config.groupList();
   for (TQStringList::Iterator aIt = tmpList.begin();
@@ -243,7 +243,7 @@ bool KServiceTypeProfile::allowAsDefault( const TQString& _service ) const
 KServiceTypeProfile* KServiceTypeProfile::serviceTypeProfile( const TQString& _servicetype, const TQString& _genericServiceType )
 {
   initStatic();
-  static const TQString& app_str = TDEGlobal::staticQString("Application");
+  static const TQString& app_str = TDEGlobal::staticTQString("Application");
 
   const TQString &_genservicetype  = ((!_genericServiceType.isEmpty()) ? _genericServiceType : app_str);
 

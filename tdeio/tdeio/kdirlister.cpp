@@ -996,8 +996,8 @@ void KDirListerCache::slotEntries( TDEIO::Job *job, const TDEIO::UDSEntryList &e
   }
 
   // avoid creating these QStrings again and again
-  static const TQString& dot = TDEGlobal::staticQString(".");
-  static const TQString& dotdot = TDEGlobal::staticQString("..");
+  static const TQString& dot = TDEGlobal::staticTQString(".");
+  static const TQString& dotdot = TDEGlobal::staticTQString("..");
 
   TDEIO::UDSEntryListConstIterator it = entries.begin();
   TDEIO::UDSEntryListConstIterator end = entries.end();
@@ -1603,8 +1603,8 @@ void KDirListerCache::slotUpdateResult( TDEIO::Job * j )
     }
   }
 
-  static const TQString& dot = TDEGlobal::staticQString(".");
-  static const TQString& dotdot = TDEGlobal::staticQString("..");
+  static const TQString& dot = TDEGlobal::staticTQString(".");
+  static const TQString& dotdot = TDEGlobal::staticTQString("..");
 
   KFileItem *item = 0, *tmp;
 
@@ -2094,8 +2094,8 @@ void KDirLister::emitChanges()
   if ( d->changes == NONE )
     return;
 
-  static const TQString& dot = TDEGlobal::staticQString(".");
-  static const TQString& dotdot = TDEGlobal::staticQString("..");
+  static const TQString& dot = TDEGlobal::staticTQString(".");
+  static const TQString& dotdot = TDEGlobal::staticTQString("..");
 
   for ( KURL::List::Iterator it = d->lstDirs.begin();
         it != d->lstDirs.end(); ++it )
@@ -2300,7 +2300,7 @@ bool KDirLister::matchesMimeFilter( const TQString& mime ) const
 bool KDirLister::matchesFilter( const KFileItem *item ) const
 {
   Q_ASSERT( item );
-  static const TQString& dotdot = TDEGlobal::staticQString("..");
+  static const TQString& dotdot = TDEGlobal::staticTQString("..");
 
   if ( item->text() == dotdot )
     return false;

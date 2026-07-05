@@ -79,8 +79,8 @@ void KDirSize::startNextJob( const KURL & url )
 
 void KDirSize::slotEntries( TDEIO::Job*, const TDEIO::UDSEntryList & list )
 {
-    static const TQString& dot = TDEGlobal::staticQString( "." );
-    static const TQString& dotdot = TDEGlobal::staticQString( ".." );
+    static const TQString& dot = TDEGlobal::staticTQString( "." );
+    static const TQString& dotdot = TDEGlobal::staticTQString( ".." );
     TDEIO::UDSEntryListConstIterator it = list.begin();
     TDEIO::UDSEntryListConstIterator end = list.end();
     for (; it != end; ++it) {

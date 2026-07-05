@@ -186,7 +186,7 @@ pid_t KRun::runURL( const KURL& u, const TQString& _mimetype, TQWidget* window, 
   KURL::List lst;
   lst.append( u );
 
-  static const TQString& app_str = TDEGlobal::staticQString("Application");
+  static const TQString& app_str = TDEGlobal::staticTQString("Application");
 
   KService::Ptr offer = KServiceTypeProfile::preferredService( _mimetype, app_str );
 

@@ -87,9 +87,9 @@ KBookmark KBookmarkGroup::next( const KBookmark & current ) const
 // firstElement() and lastElement()
 TQDomElement KBookmarkGroup::nextKnownTag( TQDomElement start, bool goNext ) const
 {
-    static const TQString & bookmark = TDEGlobal::staticQString("bookmark");
-    static const TQString & folder = TDEGlobal::staticQString("folder");
-    static const TQString & separator = TDEGlobal::staticQString("separator");
+    static const TQString & bookmark = TDEGlobal::staticTQString("bookmark");
+    static const TQString & folder = TDEGlobal::staticTQString("folder");
+    static const TQString & separator = TDEGlobal::staticTQString("separator");
 
     for( TQDomNode n = start; !n.isNull(); )
     {

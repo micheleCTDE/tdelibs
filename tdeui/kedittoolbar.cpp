@@ -253,8 +253,8 @@ public:
    */
   ToolbarList findToolbars(TQDomNode n)
   {
-    static const TQString &tagToolbar = TDEGlobal::staticQString( "ToolBar" );
-    static const TQString &attrNoEdit = TDEGlobal::staticQString( "noEdit" );
+    static const TQString &tagToolbar = TDEGlobal::staticTQString( "ToolBar" );
+    static const TQString &attrNoEdit = TDEGlobal::staticTQString( "noEdit" );
     ToolbarList list;
 
     for( ; !n.isNull(); n = n.nextSibling() )
@@ -277,9 +277,9 @@ public:
    */
   TQString toolbarName( const KEditToolbarInternal::XmlData& xmlData, const TQDomElement& it ) const
   {
-      static const TQString &tagText = TDEGlobal::staticQString( "text" );
-      static const TQString &tagText2 = TDEGlobal::staticQString( "Text" );
-      static const TQString &attrName = TDEGlobal::staticQString( "name" );
+      static const TQString &tagText = TDEGlobal::staticTQString( "text" );
+      static const TQString &tagText2 = TDEGlobal::staticTQString( "Text" );
+      static const TQString &attrName = TDEGlobal::staticTQString( "name" );
 
       TQString name;
       TQCString txt( it.namedItem( tagText ).toElement().text().utf8() );
@@ -305,7 +305,7 @@ public:
    */
   TQDomElement findElementForToolbarItem( const KEditToolbarInternal::ToolbarItem* item ) const
   {
-    static const TQString &attrName    = TDEGlobal::staticQString( "name" );
+    static const TQString &attrName    = TDEGlobal::staticTQString( "name" );
     for(TQDomNode n = m_currentToolbarElem.firstChild(); !n.isNull(); n = n.nextSibling())
     {
       TQDomElement elem = n.toElement();
@@ -902,7 +902,7 @@ void KEditToolbarWidget::setupLayout()
 
 void KEditToolbarWidget::loadToolbarCombo(const TQString& defaultToolbar)
 {
-  static const TQString &attrName = TDEGlobal::staticQString( "name" );
+  static const TQString &attrName = TDEGlobal::staticTQString( "name" );
   // just in case, we clear our combo
   m_toolbarCombo->clear();
 
@@ -941,11 +941,11 @@ void KEditToolbarWidget::loadToolbarCombo(const TQString& defaultToolbar)
 
 void KEditToolbarWidget::loadActionList(TQDomElement& elem)
 {
-  static const TQString &tagSeparator = TDEGlobal::staticQString( "Separator" );
-  static const TQString &tagMerge     = TDEGlobal::staticQString( "Merge" );
-  static const TQString &tagActionList= TDEGlobal::staticQString( "ActionList" );
-  static const TQString &attrName     = TDEGlobal::staticQString( "name" );
-  static const TQString &attrLineSeparator = TDEGlobal::staticQString( "lineSeparator" );
+  static const TQString &tagSeparator = TDEGlobal::staticTQString( "Separator" );
+  static const TQString &tagMerge     = TDEGlobal::staticTQString( "Merge" );
+  static const TQString &tagActionList= TDEGlobal::staticTQString( "ActionList" );
+  static const TQString &attrName     = TDEGlobal::staticTQString( "name" );
+  static const TQString &attrLineSeparator = TDEGlobal::staticTQString( "lineSeparator" );
 
   int     sep_num = 0;
   TQString sep_name("separator_%1");
@@ -1114,7 +1114,7 @@ void KEditToolbarWidget::slotActiveSelected(TQListViewItem *item)
   KEditToolbarInternal::ToolbarItem* toolitem = static_cast<KEditToolbarInternal::ToolbarItem *>(item);
   m_removeAction->setEnabled( item );
 
-  static const TQString &tagAction = TDEGlobal::staticQString( "Action" );
+  static const TQString &tagAction = TDEGlobal::staticTQString( "Action" );
   d->m_changeIcon->setEnabled( item &&
                                d->m_hasKDialog &&
                                toolitem->internalTag() == tagAction );
@@ -1197,11 +1197,11 @@ void KEditToolbarWidget::insertActive(KEditToolbarInternal::ToolbarItem *item, T
   if (!item)
     return;
 
-  static const TQString &tagAction    = TDEGlobal::staticQString( "Action" );
-  static const TQString &tagSeparator = TDEGlobal::staticQString( "Separator" );
-  static const TQString &attrName     = TDEGlobal::staticQString( "name" );
-  static const TQString &attrLineSeparator = TDEGlobal::staticQString( "lineSeparator" );
-  static const TQString &attrNoMerge  = TDEGlobal::staticQString( "noMerge" );
+  static const TQString &tagAction    = TDEGlobal::staticTQString( "Action" );
+  static const TQString &tagSeparator = TDEGlobal::staticTQString( "Separator" );
+  static const TQString &attrName     = TDEGlobal::staticTQString( "name" );
+  static const TQString &attrLineSeparator = TDEGlobal::staticTQString( "lineSeparator" );
+  static const TQString &attrNoMerge  = TDEGlobal::staticTQString( "noMerge" );
 
   TQDomElement new_item;
   // let's handle the separator specially
@@ -1244,7 +1244,7 @@ void KEditToolbarWidget::removeActive(KEditToolbarInternal::ToolbarItem *item)
   if (!item)
     return;
 
-  static const TQString &attrNoMerge = TDEGlobal::staticQString( "noMerge" );
+  static const TQString &attrNoMerge = TDEGlobal::staticTQString( "noMerge" );
 
   // we're modified, so let this change
   emit enableOk(true);
@@ -1312,7 +1312,7 @@ void KEditToolbarWidget::moveActive( KEditToolbarInternal::ToolbarItem* item, TQ
     d->m_currentToolbarElem.insertAfter(e, d->findElementForToolbarItem( (KEditToolbarInternal::ToolbarItem*)before ));
 
   // and set this container as a noMerge
-  static const TQString &attrNoMerge = TDEGlobal::staticQString( "noMerge" );
+  static const TQString &attrNoMerge = TDEGlobal::staticTQString( "noMerge" );
   d->m_currentToolbarElem.setAttribute( attrNoMerge, "1");
 
   // update the local doc
@@ -1336,7 +1336,7 @@ void KEditToolbarWidget::slotDownButton()
 
 void KEditToolbarWidget::updateLocal(TQDomElement& elem)
 {
-  static const TQString &attrName = TDEGlobal::staticQString( "name" );
+  static const TQString &attrName = TDEGlobal::staticTQString( "name" );
 
   KEditToolbarInternal::XmlDataList::Iterator xit = d->m_xmlFiles.begin();
   for ( ; xit != d->m_xmlFiles.end(); ++xit)

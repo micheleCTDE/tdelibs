@@ -469,7 +469,7 @@ static TQString buildAcceptHeader()
 CachedImage::CachedImage(DocLoader* dl, const DOMString &url, TDEIO::CacheControl _cachePolicy, const char*)
     : TQObject(), CachedObject(url, Image, _cachePolicy, 0)
 {
-    static const TQString &acceptHeader = TDEGlobal::staticQString( buildAcceptHeader() );
+    static const TQString &acceptHeader = TDEGlobal::staticTQString( buildAcceptHeader() );
 
     m = 0;
     p = 0;

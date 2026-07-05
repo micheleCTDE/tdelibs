@@ -269,7 +269,7 @@ void SessionData::reset()
     d->useCookie = cfg->readBoolEntry( "Cookies", true );
     delete cfg;
 
-    static const TQString & english = TDEGlobal::staticQString( "en" );
+    static const TQString & english = TDEGlobal::staticTQString( "en" );
 
     // Get language settings...
     TQStringList languageList = TDEGlobal::locale()->languagesTwoAlpha();

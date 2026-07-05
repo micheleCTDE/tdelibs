@@ -259,7 +259,7 @@ TQString TDEConfigBase::readEntry( const char *pKey,
       aValue = TQString::fromUtf8(aEntryData.mValue.data());
       if (aValue.isNull())
       {
-        static const TQString &emptyString = TDEGlobal::staticQString("");
+        static const TQString &emptyString = TDEGlobal::staticTQString("");
         aValue = emptyString;
       }
       expand = aEntryData.bExpand;
@@ -516,7 +516,7 @@ TQStringList TDEConfigBase::readListEntry( const TQString& pKey, char sep ) cons
 
 TQStringList TDEConfigBase::readListEntry( const char *pKey, char sep ) const
 {
-  static const TQString& emptyString = TDEGlobal::staticQString("");
+  static const TQString& emptyString = TDEGlobal::staticTQString("");
 
   TQStringList list;
   if( !hasKey( pKey ) )

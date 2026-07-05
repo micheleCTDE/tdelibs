@@ -1529,10 +1529,10 @@ void TDEToolBar::applyAppearanceSettings(TDEConfig *config, const TQString &_con
 
     TDEConfig *gconfig = TDEGlobal::config();
 
-    static const TQString &attrIconText  = TDEGlobal::staticQString("IconText");
-    static const TQString &attrHighlight = TDEGlobal::staticQString("Highlighting");
-    static const TQString &attrTrans     = TDEGlobal::staticQString("TransparentMoving");
-    static const TQString &attrIconSize  = TDEGlobal::staticQString("IconSize");
+    static const TQString &attrIconText  = TDEGlobal::staticTQString("IconText");
+    static const TQString &attrHighlight = TDEGlobal::staticTQString("Highlighting");
+    static const TQString &attrTrans     = TDEGlobal::staticTQString("TransparentMoving");
+    static const TQString &attrIconSize  = TDEGlobal::staticTQString("IconSize");
 
     // we actually do this in two steps.
     // First, we read in the global styles [Toolbar style] (from the KControl module).
@@ -1670,11 +1670,11 @@ void TDEToolBar::applySettings(TDEConfig *config, const TQString &_configGroup, 
     {
         TDEConfigGroupSaver cgs(config, configGroup);
 
-        static const TQString &attrPosition  = TDEGlobal::staticQString("Position");
-        static const TQString &attrIndex  = TDEGlobal::staticQString("Index");
-        static const TQString &attrOffset  = TDEGlobal::staticQString("Offset");
-        static const TQString &attrNewLine  = TDEGlobal::staticQString("NewLine");
-        static const TQString &attrHidden  = TDEGlobal::staticQString("Hidden");
+        static const TQString &attrPosition  = TDEGlobal::staticTQString("Position");
+        static const TQString &attrIndex  = TDEGlobal::staticTQString("Index");
+        static const TQString &attrOffset  = TDEGlobal::staticTQString("Offset");
+        static const TQString &attrNewLine  = TDEGlobal::staticTQString("NewLine");
+        static const TQString &attrHidden  = TDEGlobal::staticTQString("Hidden");
 
         TQString position = config->readEntry(attrPosition, d->PositionDefault);
         int index = config->readNumEntry(attrIndex, -1);

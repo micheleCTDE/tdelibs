@@ -3443,7 +3443,7 @@ bool TDEApplication::authorizeTDEAction(const char *action)
    if (!d->actionRestrictions || !action)
       return true;
 
-   static const TQString &action_prefix = TDEGlobal::staticQString( "action/" );
+   static const TQString &action_prefix = TDEGlobal::staticTQString( "action/" );
 
    return authorize(action_prefix + action);
 }

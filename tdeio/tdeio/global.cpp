@@ -1696,7 +1696,7 @@ static TQString get_mount_info(const TQString& filename,
        gotDevice = true;
        if (stat_buf.st_dev == rootDevice)
        {
-          static const TQString &root = TDEGlobal::staticQString("/");
+          static const TQString &root = TDEGlobal::staticTQString("/");
           isautofs = Wrong;
           isslow = Wrong;
           ismanual = Wrong;

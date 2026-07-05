@@ -276,7 +276,7 @@ void KFileItem::readUDSEntry( bool _urlIsDirectory )
   }
 
   // avoid creating these QStrings again and again
-  static const TQString& dot = TDEGlobal::staticQString(".");
+  static const TQString& dot = TDEGlobal::staticTQString(".");
   if ( _urlIsDirectory && !UDS_URL_seen && !m_strName.isEmpty() && m_strName != dot ) {
     m_url.addPath( m_strName );
   }
@@ -665,7 +665,7 @@ TQPixmap KFileItem::pixmap( int _size, int _state ) const
   if ( !m_pMimeType )
   {
     static const TQString & defaultFolderIcon =
-       TDEGlobal::staticQString(KMimeType::mimeType( "inode/directory" )->KServiceType::icon());
+       TDEGlobal::staticTQString(KMimeType::mimeType( "inode/directory" )->KServiceType::icon());
 
     if ( S_ISDIR( m_fileMode ) )
      return DesktopIcon( defaultFolderIcon, _size, _state );

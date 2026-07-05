@@ -410,15 +410,15 @@ TQString TDEIconLoader::removeIconExtension(const TQString &name) const
 
     TQString ext = name.right(4);
 
-    static const TQString &png_ext = TDEGlobal::staticQString(".png");
-    static const TQString &xpm_ext = TDEGlobal::staticQString(".xpm");
+    static const TQString &png_ext = TDEGlobal::staticTQString(".png");
+    static const TQString &xpm_ext = TDEGlobal::staticTQString(".xpm");
     if (ext == png_ext || ext == xpm_ext)
       extensionLength=4;
 #ifdef HAVE_LIBART
     else
     {
-	static const TQString &svgz_ext = TDEGlobal::staticQString(".svgz");
-	static const TQString &svg_ext = TDEGlobal::staticQString(".svg");
+	static const TQString &svgz_ext = TDEGlobal::staticTQString(".svgz");
+	static const TQString &svg_ext = TDEGlobal::staticTQString(".svg");
 
 	if (name.right(5) == svgz_ext)
 	    extensionLength=5;
@@ -455,15 +455,15 @@ TDEIcon TDEIconLoader::findMatchingIcon(const TQString& name, int size) const
 
     const TQString *ext[4];
     int count=0;
-    static const TQString &png_ext = TDEGlobal::staticQString(".png");
+    static const TQString &png_ext = TDEGlobal::staticTQString(".png");
     ext[count++]=&png_ext;
 #ifdef HAVE_LIBART
-    static const TQString &svgz_ext = TDEGlobal::staticQString(".svgz");
+    static const TQString &svgz_ext = TDEGlobal::staticTQString(".svgz");
     ext[count++]=&svgz_ext;
-    static const TQString &svg_ext = TDEGlobal::staticQString(".svg");
+    static const TQString &svg_ext = TDEGlobal::staticTQString(".svg");
     ext[count++]=&svg_ext;
 #endif
-    static const TQString &xpm_ext = TDEGlobal::staticQString(".xpm");
+    static const TQString &xpm_ext = TDEGlobal::staticTQString(".xpm");
     ext[count++]=&xpm_ext;
 
     /* JRT: To follow the XDG spec, the order in which we look for an
@@ -499,7 +499,7 @@ TDEIcon TDEIconLoader::findMatchingIcon(const TQString& name, int size) const
 
 inline TQString TDEIconLoader::unknownIconPath( int size ) const
 {
-    static const TQString &str_unknown = TDEGlobal::staticQString("unknown");
+    static const TQString &str_unknown = TDEGlobal::staticTQString("unknown");
 
     TDEIcon icon = findMatchingIcon(str_unknown, size);
     if (!icon.isValid())
@@ -527,13 +527,13 @@ TQString TDEIconLoader::iconPath(const TQString& _name, int group_or_size,
     TQString path;
     if (group_or_size == TDEIcon::User)
     {
-	static const TQString &png_ext = TDEGlobal::staticQString(".png");
-	static const TQString &xpm_ext = TDEGlobal::staticQString(".xpm");
+	static const TQString &png_ext = TDEGlobal::staticTQString(".png");
+	static const TQString &xpm_ext = TDEGlobal::staticTQString(".xpm");
 	path = d->mpDirs->findResource("appicon", name + png_ext);
 
 #ifdef HAVE_LIBART
-	static const TQString &svgz_ext = TDEGlobal::staticQString(".svgz");
-	static const TQString &svg_ext = TDEGlobal::staticQString(".svg");
+	static const TQString &svgz_ext = TDEGlobal::staticTQString(".svgz");
+	static const TQString &svg_ext = TDEGlobal::staticTQString(".svg");
 	if (path.isEmpty())
 	    path = d->mpDirs->findResource("appicon", name + svgz_ext);
 	if (path.isEmpty())
@@ -599,7 +599,7 @@ TQPixmap TDEIconLoader::loadIcon(const TQString& _name, TDEIcon::Group group, in
     }
     if (!TQDir::isRelativePath(name)) absolutePath=true;
 
-    static const TQString &str_unknown = TDEGlobal::staticQString("unknown");
+    static const TQString &str_unknown = TDEGlobal::staticTQString("unknown");
 
     // Special case for "User" icons.
     if (group == TDEIcon::User)

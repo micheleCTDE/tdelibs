@@ -754,7 +754,7 @@ void KFileDialog::multiSelectionChanged()
         return;
     }
 
-    static const TQString &begin = TDEGlobal::staticQString(" \"");
+    static const TQString &begin = TDEGlobal::staticTQString(" \"");
     KFileItemListIterator it ( *list );
     TQString text;
     while ( (item = it.current()) ) {
@@ -1473,7 +1473,7 @@ KURL::List& KFileDialog::parseSelectedURLs() const
 
     d->urlList.clear();
     if ( d->filenames.contains( '/' )) { // assume _one_ absolute filename
-        static const TQString &prot = TDEGlobal::staticQString(":/");
+        static const TQString &prot = TDEGlobal::staticTQString(":/");
         KURL u;
         if ( d->filenames.find( prot ) != -1 )
             u = d->filenames;

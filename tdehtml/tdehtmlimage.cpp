@@ -135,7 +135,7 @@ TDEHTMLImage::~TDEHTMLImage()
 
 bool TDEHTMLImage::openURL( const KURL &url )
 {
-    static const TQString &html = TDEGlobal::staticQString( "<html><body><img src=\"%1\"></body></html>" );
+    static const TQString &html = TDEGlobal::staticTQString( "<html><body><img src=\"%1\"></body></html>" );
 
     disposeImage();
 
