@@ -1924,7 +1924,7 @@ void KateDocument::writeConfig()
   config->sync();
 }
 
-void KateDocument::readSessionConfig(TDEConfig *tdeconfig)
+bool KateDocument::restoreSessionURL(TDEConfig *tdeconfig)
 {
   // restore the url
   KURL url (tdeconfig->readEntry("URL"));
@@ -1935,9 +1935,16 @@ void KateDocument::readSessionConfig(TDEConfig *tdeconfig)
     setEncoding(tmpenc);
 
   // open the file if url valid
-  if (!url.isEmpty() && url.isValid())
-    openURL (url);
+  if (url.isEmpty() || !url.isValid())
+  {
+    return false;
+  }
 
+  return openURL(url);
+}
+
+void KateDocument::readSessionConfig(TDEConfig *tdeconfig)
+{
   // restore the hl stuff
   m_buffer->setHighlight(KateHlManager::self()->nameFind(tdeconfig->readEntry("Highlighting")));
 
@@ -1957,6 +1964,7 @@ void KateDocument::writeSessionConfig(TDEConfig *tdeconfig)
 {
   if ( m_url.isLocalFile() && !TDEGlobal::dirs()->relativeLocation("tmp", m_url.path()).startsWith("/"))
        return;
+
   // save url
   tdeconfig->writeEntry("URL", m_url.prettyURL() );
 
@@ -2350,7 +2358,9 @@ void KateDocument::slotFinishedKate ( TDEIO::Job * job )
   else
   {
     if ( openFile(job) )
+    {
       emit setWindowCaption( m_url.prettyURL() );
+    }
     emit completed();
   }
 }
@@ -4983,17 +4993,15 @@ bool KateDocument::createDigest( TQCString &result )
 {
   bool ret = false;
   result = "";
-  if ( url().isLocalFile() )
+
+  TQFile f (m_file);
+  if ( f.open( IO_ReadOnly) )
   {
-    TQFile f ( url().path() );
-    if ( f.open( IO_ReadOnly) )
-    {
-      KMD5 md5;
-      ret = md5.update( f );
-      md5.hexDigest( result );
-      f.close();
-      ret = true;
-    }
+    KMD5 md5;
+    ret = md5.update( f );
+    md5.hexDigest( result );
+    f.close();
+    ret = true;
   }
   return ret;
 }

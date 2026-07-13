@@ -224,6 +224,12 @@ class KATEPARTINTERFACES_EXPORT Document : public KTextEditor::Document, public 
      */
     virtual void setDocName (TQString ) { ; };
 
+    /**
+     * Returns the last computed MD5 digest for this document.
+     * The MD5 digest is recomputed on each load/save.
+     */
+    virtual const TQCString& digest() = 0;
+
     virtual ActionMenu *hlActionMenu (const TQString& , TQObject* =0, const char* = 0) = 0;
     virtual ActionMenu *exportActionMenu (const TQString& , TQObject* =0, const char* = 0) = 0;
 
@@ -256,6 +262,11 @@ class KATEPARTINTERFACES_EXPORT Document : public KTextEditor::Document, public 
 
     virtual void setEncoding (const TQString &e) = 0;
     virtual TQString encoding() const = 0;
+
+    /**
+     * Tries to load the document from the URL stored in the given metadata file.
+     */
+    virtual bool restoreSessionURL(TDEConfig *) = 0;
 
   /** @deprecated */
   // FIXME: Remove when BIC allowed.

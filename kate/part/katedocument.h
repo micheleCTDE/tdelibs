@@ -417,6 +417,7 @@ class KateDocument : public Kate::Document,
 
   public:
     void bufferHlChanged ();
+    bool restoreSessionURL(TDEConfig *);
 
   private:
     void setDontChangeHlOnSave();
@@ -759,6 +760,8 @@ class KateDocument : public Kate::Document,
     TQString docName () {return m_docName;};
 
     void setDocName (TQString docName);
+
+    const TQCString& digest() { return m_digest; }
 
     void lineInfo (KateLineInfo *info, unsigned int line);
 
