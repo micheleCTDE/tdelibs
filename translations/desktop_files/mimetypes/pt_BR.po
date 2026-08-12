@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-05-26 20:48+0200\n"
-"PO-Revision-Date: 2026-08-07 18:02+0000\n"
+"PO-Revision-Date: 2026-08-12 23:48+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdelibs/mimetypes/pt_BR/>\n"
@@ -30,7 +30,7 @@ msgstr "Todos os arquivos"
 #. Comment
 #: application/chm.desktop:2
 msgid "HTML Help Document"
-msgstr "Documento de Ajuda HTML"
+msgstr "Documento de ajuda HTML"
 
 #. Comment
 #: application/fits.desktop:4
@@ -55,7 +55,7 @@ msgstr "Documento MathML"
 #. Comment
 #: application/mbox.desktop:5
 msgid "MBOX Mail Folder"
-msgstr "Pasta de Correio MBOX"
+msgstr "Pasta de correio MBOX"
 
 #. Comment
 #: application/msexcel.desktop:7 application/vnd.ms-excel.desktop:6
@@ -98,7 +98,7 @@ msgstr "Cabeçalho da mensagem criptografada PGP/MIME"
 #. Comment
 #: application/pgp-keys.desktop:6
 msgid "OpenPGP Key Bundle"
-msgstr "Busca de Chave OpenPGP"
+msgstr "Busca de chave OpenPGP"
 
 #. Comment
 #: application/pgp-signature.desktop:5
@@ -108,7 +108,7 @@ msgstr "Assinatura OpenPGP separada"
 #. Comment
 #: application/pgp.desktop:5
 msgid "PGP Encrypted or Signed Message"
-msgstr "Mensagem criptografada com PGP ou Mensagem Assinada"
+msgstr "Mensagem criptografada com PGP ou mensagem Assinada"
 
 #. Comment
 #: application/pkcs10.desktop:6
@@ -158,7 +158,7 @@ msgstr "Arquivo XUL do Mozilla"
 #. Comment
 #: application/vnd.ms-access.desktop:5 application/x-msaccess.desktop:6
 msgid "Microsoft Access Database"
-msgstr "Base de Dados do Microsoft Access"
+msgstr "Banco de dados do Microsoft Access"
 
 #. Comment
 #: application/vnd.ms-asf.desktop:5 video/x-ms-asf.desktop:7
@@ -168,48 +168,49 @@ msgstr "Mídia ASF"
 #. Comment
 #: application/vnd.ms-excel.addin.macroEnabled.12.desktop:6
 msgid "Microsoft Excel Spreadsheet Add-In Macro Enabled"
-msgstr "Planilha do Microsoft Excel"
+msgstr "Suplemento de planilha do Microsoft Excel habilitado para macros"
 
 #. Comment
 #: application/vnd.ms-excel.sheet.binary.macroEnabled.12.desktop:6
 #: application/vnd.ms-excel.sheet.macroEnabled.12.desktop:6
 msgid "Microsoft Excel Spreadsheet Macro Enabled"
-msgstr "Planilha do Microsoft Excel"
+msgstr "Planilha do Microsoft Excel habilitada para macros"
 
 #. Comment
 #: application/vnd.ms-excel.template.macroEnabled.12.desktop:6
 msgid "Microsoft Excel Spreadsheet Template Macro Enabled"
-msgstr "Planilha do Microsoft Excel"
+msgstr "Modelo de planilha do Microsoft Excel habilitado para macros"
 
 #. Comment
 #: application/vnd.ms-powerpoint.addin.macroEnabled.12.desktop:6
 msgid "Microsoft PowerPoint Presentation Add-In Macro Enabled"
-msgstr "Documento do Microsoft PowerPoint"
+msgstr ""
+"Suplemento de apresentação do Microsoft PowerPoint habilitado para macros"
 
 #. Comment
 #: application/vnd.ms-powerpoint.presentation.macroEnabled.12.desktop:6
 msgid "Microsoft PowerPoint Presentation Macro Enabled"
-msgstr "Documento do Microsoft PowerPoint"
+msgstr "Apresentação do Microsoft PowerPoint habilitada para macros"
 
 #. Comment
 #: application/vnd.ms-powerpoint.slideshow.macroEnabled.12.desktop:6
 msgid "Microsoft PowerPoint Presentation SlideShow Macro Enabled"
-msgstr "Documento do Microsoft PowerPoint"
+msgstr "Apresentação de slides do Microsoft PowerPoint habilitada para macros"
 
 #. Comment
 #: application/vnd.ms-powerpoint.template.macroEnabled.12.desktop:6
 msgid "Microsoft PowerPoint Presentation Template Macro Enabled"
-msgstr "Documento do Microsoft PowerPoint"
+msgstr "Modelo de apresentação do Microsoft PowerPoint habilitado para macros"
 
 #. Comment
 #: application/vnd.ms-word.document.macroEnabled.12.desktop:6
 msgid "Microsoft Word Document Macro Enabled"
-msgstr "Documento do Microsoft Word"
+msgstr "Documento do Microsoft Word habilitado para macros"
 
 #. Comment
 #: application/vnd.ms-word.template.macroEnabled.12.desktop:6
 msgid "Microsoft Word Document Template Macro Enabled"
-msgstr "Documento do Microsoft Word"
+msgstr "Modelo de documento do Microsoft Word habilitado para macros"
 
 #. Comment
 #: application/vnd.oasis.opendocument.chart.desktop:6
@@ -219,102 +220,102 @@ msgstr "Gráfico OpenDocument do OASIS"
 #. Comment
 #: application/vnd.oasis.opendocument.database.desktop:6
 msgid "OASIS OpenDocument Database"
-msgstr "Banco de Dados OpenDocument da OASIS"
+msgstr "Banco de dados OpenDocument do OASIS"
 
 #. Comment
 #: application/vnd.oasis.opendocument.formula.desktop:6
 msgid "OASIS OpenDocument Formula"
-msgstr "Fórmula do OpenDOcument do OASIS"
+msgstr "Fórmula OpenDocument do OASIS"
 
 #. Comment
 #: application/vnd.oasis.opendocument.graphics-flat-xml.desktop:6
 msgid "OASIS OpenDocument Graphics (Flat XML)"
-msgstr "Gráficos do OpenDocument OASIS (Flat XML)"
+msgstr "Gráficos OpenDocument do OASIS (XML simples)"
 
 #. Comment
 #: application/vnd.oasis.opendocument.graphics-template.desktop:6
 msgid "OASIS OpenDocument Graphics Template"
-msgstr "Modelo de Gráfico do OpenDocument do OASIS"
+msgstr "Modelo de gráficos OpenDocument do OASIS"
 
 #. Comment
 #: application/vnd.oasis.opendocument.graphics.desktop:6
 msgid "OASIS OpenDocument Graphics"
-msgstr "Gráficos do OpenDocument OASIS"
+msgstr "Gráficos OpenDocument do OASIS"
 
 #. Comment
 #: application/vnd.oasis.opendocument.image.desktop:6
 msgid "OASIS OpenDocument Image"
-msgstr "Imagem do OpenDocument OASIS"
+msgstr "Imagem OpenDocument do OASIS"
 
 #. Comment
 #: application/vnd.oasis.opendocument.presentation-flat-xml.desktop:6
 msgid "OASIS OpenDocument Presentation (Flat XML)"
-msgstr "Apresentações do OpenDocumento do OASIS (Flat XML)"
+msgstr "Apresentação OpenDocument do OASIS (XML simples)"
 
 #. Comment
 #: application/vnd.oasis.opendocument.presentation-template.desktop:6
 msgid "OASIS OpenDocument Presentation Template"
-msgstr "Modelo de Apresentações do OpenDocument do OASIS"
+msgstr "Modelo de apresentação OpenDocument do OASIS"
 
 #. Comment
 #: application/vnd.oasis.opendocument.presentation.desktop:6
 msgid "OASIS OpenDocument Presentation"
-msgstr "Apresentações do OpenDocumento do OASIS"
+msgstr "Apresentação OpenDocument do OASIS"
 
 #. Comment
 #: application/vnd.oasis.opendocument.spreadsheet-flat-xml.desktop:6
 msgid "OASIS OpenDocument SpreadSheet (Flat XML)"
-msgstr "Planilha OpenDocument OASIS (Flat XML)"
+msgstr "Planilha OpenDocument do OASIS (XML simples)"
 
 #. Comment
 #: application/vnd.oasis.opendocument.spreadsheet-template.desktop:6
 msgid "OASIS OpenDocument SpreadSheet Template"
-msgstr "Modelo de Planilha OpenDocument OASIS"
+msgstr "Modelo de planilha OpenDocument do OASIS"
 
 #. Comment
 #: application/vnd.oasis.opendocument.spreadsheet.desktop:6
 msgid "OASIS OpenDocument SpreadSheet"
-msgstr "Planilha OpenDocument OASIS"
+msgstr "Planilha OpenDocument do OASIS"
 
 #. Comment
 #: application/vnd.oasis.opendocument.text-flat-xml.desktop:6
 msgid "OASIS OpenDocument Text (Flat XML)"
-msgstr "Documento OpenDocument OASIS (Flat XML)"
+msgstr "Documento de texto OpenDocument do OASIS (XML simples)"
 
 #. Comment
 #: application/vnd.oasis.opendocument.text-template.desktop:6
 msgid "OASIS OpenDocument Text Template"
-msgstr "Modelo de Documento de Texto do Opendocument OASIS"
+msgstr "Modelo de documento de texto OpenDocument do OASIS"
 
 #. Comment
 #: application/vnd.oasis.opendocument.text.desktop:6
 msgid "OASIS OpenDocument Text"
-msgstr "Documento OpenDocument OASIS"
+msgstr "Documento de texto OpenDocument do OASIS"
 
 #. Comment
 #: application/vnd.openxmlformats-officedocument.presentationml.slideshow.desktop:6
 msgid "Microsoft PowerPoint Presentation SlideShow"
-msgstr "Documento do Microsoft PowerPoint"
+msgstr "Apresentação de slides do Microsoft PowerPoint"
 
 #. Comment
 #: application/vnd.openxmlformats-officedocument.presentationml.template.desktop:6
 msgid "Microsoft PowerPoint Presentation Template"
-msgstr "Documento do Microsoft PowerPoint"
+msgstr "Modelo de apresentação do Microsoft PowerPoint"
 
 #. Comment
 #: application/vnd.openxmlformats-officedocument.spreadsheetml.template.desktop:6
 msgid "Microsoft Excel Spreadsheet Template"
-msgstr "Planilha do Microsoft Excel"
+msgstr "Modelo de planilha do Microsoft Excel"
 
 #. Comment
 #: application/vnd.openxmlformats-officedocument.wordprocessingml.template.desktop:6
 msgid "Microsoft Word Document Template"
-msgstr "Documento do Microsoft Word"
+msgstr "Modelo de documento do Microsoft Word"
 
 #. Comment
 #: application/vnd.palm.desktop:6
 msgid "Palm Document"
-msgstr "Document Palm"
+msgstr "Documento Palm"
 
 #. Comment
 #: application/vnd.rn-realmedia.desktop:6
@@ -349,7 +350,7 @@ msgstr "Funções Matemáticas do StarOffice"
 #. Comment
 #: application/vnd.stardivision.writer-global.desktop:6
 msgid "StarOffice Writer Master Document"
-msgstr "Documento Texto Mestre do StarOffice"
+msgstr "Documento texto Mestre do StarOffice"
 
 #. Comment
 #: application/vnd.stardivision.writer.desktop:6
@@ -359,7 +360,7 @@ msgstr "Documento do StarOffice Writer"
 #. Comment
 #: application/vnd.sun.xml.base.desktop:2
 msgid "OpenOffice.org Database"
-msgstr "Banco de Dados do OpenOffice.org"
+msgstr "Banco de dados do OpenOffice.org"
 
 #. Comment
 #: application/vnd.sun.xml.calc.desktop:2
@@ -394,17 +395,17 @@ msgstr "Modelo de Apresentações do OpenOffice.org"
 #. Comment
 #: application/vnd.sun.xml.writer.desktop:2
 msgid "OpenOffice.org Text Document"
-msgstr "Documento de Texto do OpenOffice"
+msgstr "Documento de texto do OpenOffice"
 
 #. Comment
 #: application/vnd.sun.xml.writer.master.desktop:2
 msgid "OpenOffice.org Master Text Document"
-msgstr "Documento Mestre de Texto do OpenOffice"
+msgstr "Documento Mestre de texto do OpenOffice"
 
 #. Comment
 #: application/vnd.sun.xml.writer.template.desktop:2
 msgid "OpenOffice.org Text Document Template"
-msgstr "Modelo de Documento de Texto do OpenOffice"
+msgstr "Modelo de documento de texto do OpenOffice"
 
 #. Comment
 #: application/wordperfect.desktop:6
@@ -429,7 +430,7 @@ msgstr "Arquivo ACE"
 #. Comment
 #: application/x-afm.desktop:2
 msgid "PostScript Font Metrics"
-msgstr "Métricas da Fonte PostScript"
+msgstr "Métricas da fonte PostScript"
 
 #. Comment
 #: application/x-amipro.desktop:6
@@ -504,7 +505,7 @@ msgstr "Arquivo UNIX compactado"
 #. Comment
 #: application/x-core.desktop:6
 msgid "Program Crash Data"
-msgstr "Programa com Dados sobre programa que terminou bruscamente"
+msgstr "Programa com dados sobre programa que terminou bruscamente"
 
 #. Comment
 #: application/x-cpio.desktop:6
@@ -539,7 +540,7 @@ msgstr "Arquivo de configuração do ambiente"
 #. Comment
 #: application/x-dvi.desktop:2
 msgid "TeX Device Independent File"
-msgstr "Arquivo Independente do Dispositivo TeX"
+msgstr "Arquivo Independente do dispositivo TeX"
 
 #. Comment
 #: application/x-egon.desktop:6
@@ -589,7 +590,7 @@ msgstr "Fonte Speedo"
 #. Comment
 #: application/x-font-ttc.desktop:2
 msgid "TrueType Font Collection"
-msgstr "Coleção de Fontes TrueType"
+msgstr "Coleção de fontes TrueType"
 
 #. Comment
 #: application/x-font-ttf.desktop:2
@@ -599,12 +600,12 @@ msgstr "Fonte TrueType"
 #. Comment
 #: application/x-font-type1.desktop:6
 msgid "PostScript Type1 Font"
-msgstr "Fonte PostScript Tipo 1"
+msgstr "Fonte PostScript tipo 1"
 
 #. Comment
 #: application/x-gettext.desktop:2
 msgid "GNU Gettext Message Catalog"
-msgstr "Catálogo de Mensagens GNU"
+msgstr "Catálogo de mensagens GNU"
 
 #. Comment
 #: application/x-gnumeric.desktop:6
@@ -644,7 +645,7 @@ msgstr "Configuração do Cliente ICA Citrix"
 #. Comment
 #: application/x-iso.desktop:6
 msgid "ISO9660 Image File"
-msgstr "Arquivo de Imagem ISO9660"
+msgstr "Arquivo de imagem ISO9660"
 
 #. Comment
 #: application/x-jar.desktop:6
@@ -679,7 +680,7 @@ msgstr "Documento do KChart"
 #. Comment
 #: application/x-kcsrc.desktop:6
 msgid "TDE Color Theme"
-msgstr "Tema de Cores do TDE"
+msgstr "Tema de cores do TDE"
 
 #. Comment
 #: application/x-kformula.desktop:6
@@ -724,7 +725,7 @@ msgstr "Modelo de relatórios do Kugar"
 #. Comment
 #: application/x-kugar.desktop:6
 msgid "Kugar Data File"
-msgstr "Arquivo de Dados do Kugar"
+msgstr "Arquivo de dados do Kugar"
 
 #. Comment
 #: application/x-kword.desktop:7
@@ -739,22 +740,22 @@ msgstr "Arquivo Lha"
 #. Comment
 #: application/x-linguist.desktop:6
 msgid "Qt Translation Source File"
-msgstr "Arquivo fonte de Tradução da Qt"
+msgstr "Arquivo-fonte de tradução do Qt"
 
 #. Comment
 #: application/x-lyx.desktop:2
 msgid "LyX Document"
-msgstr "Documento do Lyx"
+msgstr "Documento do LyX"
 
 #. Comment
 #: application/x-lzip.desktop:7
 msgid "LZIP File"
-msgstr "Arquivo GZip"
+msgstr "Arquivo LZIP"
 
 #. Comment
 #: application/x-lzma.desktop:7
 msgid "LZMA File"
-msgstr "Arquivo GZip"
+msgstr "Arquivo LZMA"
 
 #. Comment
 #: application/x-lzop.desktop:6
@@ -819,12 +820,12 @@ msgstr "Script em PHP"
 #. Comment
 #: application/x-pkcs12.desktop:6
 msgid "PKCS#12 Certificate Bundle"
-msgstr "PKCS#12 Certificado Empacotado"
+msgstr "PKCS#12 certificado Empacotado"
 
 #. Comment
 #: application/x-pw.desktop:3
 msgid "Pathetic Writer Document"
-msgstr "Documento do Writer ruim"
+msgstr "Documento do Pathetic Writer"
 
 #. Comment
 #: application/x-python-bytecode.desktop:6
@@ -844,7 +845,7 @@ msgstr "Documento Quattro Pro"
 #. Comment
 #: application/x-rar.desktop:6
 msgid "Rar Archive"
-msgstr "Pacote Rar"
+msgstr "Arquivo RAR"
 
 #. Comment
 #: application/x-rpm.desktop:7
@@ -879,12 +880,12 @@ msgstr "Planilha de cálculo Siag"
 #. Comment
 #: application/x-sqlite2.desktop:6
 msgid "SQLite2 Database File"
-msgstr "Arquivo do Banco de Dados SQLite2"
+msgstr "Arquivo de banco de dados SQLite2"
 
 #. Comment
 #: application/x-sqlite3.desktop:6
 msgid "SQLite3 Database File"
-msgstr "Arquivo do Banco de Dados SQLite3"
+msgstr "Arquivo de banco de dados SQLite3"
 
 #. Comment
 #: application/x-tar.desktop:6
@@ -924,17 +925,17 @@ msgstr "Documento TGIF"
 #. Comment
 #: application/x-tgz.desktop:6
 msgid "Gzipped Tar Archive"
-msgstr "Pacote Tar comprimido via gzip"
+msgstr "Arquivo Tar compactado com gzip"
 
 #. Comment
 #: application/x-tlz.desktop:7
 msgid "LZIP Tar Archive"
-msgstr "Pacote Tar comprimido via gzip"
+msgstr "Arquivo Tar compactado com LZIP"
 
 #. Comment
 #: application/x-tlzma.desktop:7
 msgid "LZMA Tar Archive"
-msgstr "Pacote Tar comprimido via gzip"
+msgstr "Arquivo Tar compactado com LZMA"
 
 #. Comment
 #: application/x-trash.desktop:6
@@ -954,12 +955,12 @@ msgstr "Documento Troff"
 #. Comment
 #: application/x-txz.desktop:6
 msgid "Xzipped Tar Archive"
-msgstr "Pacote Tar comprimido via gzip"
+msgstr "Arquivo Tar compactado com XZ"
 
 #. Comment
 #: application/x-tzo.desktop:3
 msgid "Lzopped Tar Archive"
-msgstr "Pacote Tar compactado com Lzop"
+msgstr "Arquivo Tar compactado com Lzop"
 
 #. Comment
 #: application/x-vnd.kde.kexi.desktop:7
@@ -969,7 +970,7 @@ msgstr "Arquivo de Projeto do Kexi"
 #. Comment
 #: application/x-vnd.kde.kplato.desktop:3
 msgid "KPlato Project Management Document"
-msgstr "Documento do Gerenciador de Projetos KPlato"
+msgstr "Documento do gerenciador de Projetos KPlato"
 
 #. Comment
 #: application/x-vnd.kde.kugar.mixed.desktop:6
@@ -1069,7 +1070,7 @@ msgstr "Música C64 SID"
 #. Comment
 #: audio/vnd.rn-realaudio.desktop:7 audio/x-pn-realaudio.desktop:5
 msgid "RealAudio File"
-msgstr "Áudio RealAudio "
+msgstr "Áudio RealAudio"
 
 #. Comment
 #: audio/vorbis.desktop:6 audio/x-vorbis.desktop:6
@@ -1104,7 +1105,7 @@ msgstr "Áudio MIDI"
 #. Comment
 #: audio/x-mod.desktop:6
 msgid "Amiga Soundtracker Audio"
-msgstr "Trilha Sonora - Áudio Amiga"
+msgstr "Trilha Sonora - áudio Amiga"
 
 #. Comment
 #: audio/x-mp2.desktop:7
@@ -1134,7 +1135,7 @@ msgstr "Áudio Ogg FLAC"
 #. Comment
 #: audio/x-pn-realaudio-plugin.desktop:5
 msgid "RealAudio Plugin File"
-msgstr "Arquivo de Plugin do RealAudio"
+msgstr "Arquivo de plug-in do RealAudio"
 
 #. Comment
 #: audio/x-scpls.desktop:4
@@ -1239,13 +1240,13 @@ msgstr "Imagem EXR ILM"
 #. Name
 #: image/x-hdr.desktop:6 ../kimgio/hdr.kimgio:4
 msgid "High Dynamic Range Image"
-msgstr "Imagem de Intervalo Dinâmico Alto"
+msgstr "Imagem de intervalo dinâmico alto"
 
 #. Comment
 #. Name
 #: image/x-ico.desktop:6 ../kimgio/ico.kimgio:4
 msgid "Windows Icon"
-msgstr "Ícones de Janelas"
+msgstr "Ícones de janelas"
 
 #. Comment
 #: image/x-jng.desktop:6
@@ -1272,19 +1273,19 @@ msgstr "Imagem PhotoCD"
 #. Name
 #: image/x-portable-bitmap.desktop:6 ../kimgio/pbm.kimgio:4
 msgid "Portable Bitmap Image"
-msgstr "Formato de Arquivo Bitmap Portável"
+msgstr "Formato de arquivo Bitmap Portável"
 
 #. Comment
 #. Name
 #: image/x-portable-greymap.desktop:6 ../kimgio/pgm.kimgio:4
 msgid "Portable Graymap Image"
-msgstr "Formato de Arquivo de Mapas de Escalas Cinza Portável"
+msgstr "Formato de arquivo de Mapas de Escalas cinza Portável"
 
 #. Comment
 #. Name
 #: image/x-portable-pixmap.desktop:6 ../kimgio/ppm.kimgio:4
 msgid "Portable Pixmap Image"
-msgstr "Formato de Arquivo Pixmap Portável"
+msgstr "Formato de arquivo Pixmap Portável"
 
 #. Comment
 #: image/x-raw.desktop:6
@@ -1312,7 +1313,7 @@ msgstr "Imagem do Adobe Photoshop"
 #. Comment
 #: image/x-vnd.trolltech.qpicture.desktop:6
 msgid "QPicture Metafile"
-msgstr "Meta Arquivo QPicture"
+msgstr "Meta arquivo QPicture"
 
 #. Comment
 #: image/x-wmf.desktop:6
@@ -1328,7 +1329,7 @@ msgstr "Imagem Bitmap X"
 #. Comment
 #: image/x-xcf-gimp.desktop:2
 msgid "GIMP Native Image Format"
-msgstr "Formato nativo de Imagem do GIMP"
+msgstr "Formato nativo de imagem do GIMP"
 
 #. Comment
 #: image/x-xcursor.desktop:5
@@ -1349,12 +1350,12 @@ msgstr "Imagem X Pixmap"
 #. Comment
 #: inode/block.desktop:2
 msgid "Block Device"
-msgstr "Dispositivo de Bloco"
+msgstr "Dispositivo de bloco"
 
 #. Comment
 #: inode/chardevice.desktop:2
 msgid "Character Device"
-msgstr "Dispositivo de Caractere"
+msgstr "Dispositivo de caractere"
 
 #. Comment
 #: inode/directory-locked.desktop:2
@@ -1419,7 +1420,7 @@ msgstr "Documento Docbook"
 #. Comment
 #: text/enriched.desktop:3
 msgid "Lightly Enriched Text Document"
-msgstr "Documento de Texto Puro"
+msgstr "Documento de texto Puro"
 
 #. Comment
 #: text/html.desktop:2
@@ -1434,12 +1435,12 @@ msgstr "Documento Markdown"
 #. Comment
 #: text/plain.desktop:3
 msgid "Plain Text Document"
-msgstr "Documento de Texto Puro"
+msgstr "Documento de texto Puro"
 
 #. Comment
 #: text/rdf.desktop:3
 msgid "Resource Description Framework File"
-msgstr "Arquivo Principal de Descrição de Fontes de Dados"
+msgstr "Arquivo principal de descrição de fontes de dados"
 
 #. Comment
 #: text/rss.desktop:3
@@ -1509,7 +1510,7 @@ msgstr "Diferenças entre arquivos"
 #. Comment
 #: text/x-hex.desktop:7
 msgid "Intel® Hexadecimal Object File Format"
-msgstr "Formato de Arquivo de Objeto Hexadecimal Intel®"
+msgstr "Formato de arquivo de Objeto Hexadecimal Intel®"
 
 #. Comment
 #: text/x-java.desktop:2
@@ -1520,7 +1521,7 @@ msgstr "Arquivo-fonte Java"
 #: text/x-katefilelist.desktop:2
 msgid "File List (for the Kate File List Loader Plugin)"
 msgstr ""
-"Lista de Arquivos (para o Plug-in carregador de Lista de Arquivos do Kate)"
+"Lista de arquivos (para o plug-in carregador de lista de arquivos do Kate)"
 
 #. Comment
 #: text/x-latex.desktop:2
@@ -1530,12 +1531,12 @@ msgstr "Documento do LaTeX"
 #. Comment
 #: text/x-ldif.desktop:2
 msgid "LDAP Addressbook"
-msgstr "Livro de Endereços do LDAP"
+msgstr "Livro de endereços do LDAP"
 
 #. Comment
 #: text/x-log.desktop:3
 msgid "Application Log File"
-msgstr "Arquivo de Log do Aplicativo"
+msgstr "Arquivo de Log do aplicativo"
 
 #. Comment
 #: text/x-makefile.desktop:3
@@ -1550,12 +1551,12 @@ msgstr "Meta-Objeto Qt"
 #. Comment
 #: text/x-mswinurl.desktop:6
 msgid "Internet Shortcut"
-msgstr "Atalho para a  Internet"
+msgstr "Atalho para a  internet"
 
 #. Comment
 #: text/x-objchdr.desktop:2
 msgid "Objective-C Header File"
-msgstr "Arquivo de Cabeçalho do Objective-C"
+msgstr "Arquivo de cabeçalho do Objective-C"
 
 #. Comment
 #: text/x-objcsrc.desktop:2
@@ -1595,7 +1596,7 @@ msgstr "Arquivo Objeto XSL"
 #. Comment
 #: text/x-xslt.desktop:2
 msgid "XSLT Stylesheet File"
-msgstr "Arquivo de Folha de Estilo XSLT"
+msgstr "Arquivo de Folha de estilo XSLT"
 
 #. Comment
 #: uri/mms.desktop:5
@@ -1696,7 +1697,7 @@ msgstr "DirectDraw"
 #. Name
 #: ../kimgio/exr.kimgio:4
 msgid "ILM EXR Image Kimgio"
-msgstr "Imagem ILM EXR do Kimgio "
+msgstr "Imagem ILM EXR do Kimgio"
 
 #. Name
 #: ../kimgio/xcf.kimgio:4
