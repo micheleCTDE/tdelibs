@@ -1,30 +1,31 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-04 16:37+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"PO-Revision-Date: 2026-08-12 23:48+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
+"weblate/projects/tdelibs/tdeprint-desktop-files/pt_BR/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 4.18.2\n"
 
 #. Name
 #: filters/enscript.desktop:2
 msgid "enscript"
-msgstr ""
+msgstr "enscript"
 
 #. Comment
 #: filters/enscript.desktop:4
 msgid "Enscript Text Filter"
-msgstr "Filtro de Texto Enscript"
+msgstr "Filtro de texto Enscript"
 
 #. Name
 #: filters/imagetops.desktop:2
@@ -39,7 +40,7 @@ msgstr "Imagem genérica para filtro PS"
 #. Name
 #: filters/pdf2ps.desktop:2
 msgid "pdf2ps"
-msgstr ""
+msgstr "pdf2ps"
 
 #. Comment
 #: filters/pdf2ps.desktop:4
@@ -90,7 +91,7 @@ msgstr "Conversão de PostScript para PDF"
 #. Name
 #: filters/psbook.desktop:2
 msgid "psbook"
-msgstr ""
+msgstr "psbook"
 
 #. Comment
 #: filters/psbook.desktop:4
@@ -100,7 +101,7 @@ msgstr "Impressão de Panfletos (usar o modo de impressão lateral pequeno)"
 #. Name
 #: filters/psbook1.desktop:2
 msgid "psbook1"
-msgstr ""
+msgstr "psbook1"
 
 #. Comment
 #: filters/psbook1.desktop:4
@@ -110,7 +111,7 @@ msgstr "Impressão de Panfletos -  páginas pares (passo 1)"
 #. Name
 #: filters/psbook2.desktop:2
 msgid "psbook2"
-msgstr ""
+msgstr "psbook2"
 
 #. Comment
 #: filters/psbook2.desktop:4
@@ -120,7 +121,7 @@ msgstr "Impressão de Panfletos - páginas ímpares (passo 2)"
 #. Name
 #: filters/psnup.desktop:2
 msgid "psnup"
-msgstr ""
+msgstr "psnup"
 
 #. Comment
 #: filters/psnup.desktop:4
@@ -135,47 +136,47 @@ msgstr "Redimensionamento do PS"
 #. Comment
 #: filters/psresize.desktop:4
 msgid "Scale Print Content to Fit on Another Paper Size"
-msgstr "Conteúdo da escala de impressão para ajustar em outro Tamanho de Papel"
+msgstr "Conteúdo da escala de impressão para ajustar em outro tamanho de papel"
 
 #. Name
 #: filters/psselect.desktop:2
 msgid "psselect"
-msgstr ""
+msgstr "psselect"
 
 #. Comment
 #: filters/psselect.desktop:4
 msgid "Page Selection/Ordering Filter"
-msgstr "Seleção de Página/Filtro de ordenação"
+msgstr "Seleção de página/Filtro de ordenação"
 
 #. Name
 #: specials.desktop:5
 msgid "Print to File (PostScript)"
-msgstr "Imprimir para Arquivo (PostScript)"
+msgstr "Imprimir para arquivo (PostScript)"
 
 #. Description
 #: specials.desktop:6
 msgid "Write PostScript file"
-msgstr "Salva como Arquivo PostScript"
+msgstr "Salva como arquivo PostScript"
 
 #. Comment
 #: specials.desktop:7 specials.desktop:17
 msgid "Local file"
-msgstr "Arquivo Local"
+msgstr "Arquivo local"
 
 #. Name
 #: specials.desktop:15
 msgid "Print to File (PDF)"
-msgstr "Imprimir para Arquivo (PDF)"
+msgstr "Imprimir para arquivo (PDF)"
 
 #. Description
 #: specials.desktop:16
 msgid "Write PDF/Acrobat file"
-msgstr "Salva como Arquivo PDF/Acrobat"
+msgstr "Salva como arquivo PDF/Acrobat"
 
 #. Name
 #: specials.desktop:26
 msgid "Send to Fax"
-msgstr "Enviar para o Fax"
+msgstr "Enviar para o fax"
 
 #. Description
 #: specials.desktop:27
@@ -200,13 +201,12 @@ msgstr "Cria arquivos  PDF/Acrobat como anexos para o  Kmail"
 #. Name
 #: specials.desktop:43
 msgid "Mail PDF File"
-msgstr "Enviar por E-Mail Arquivo PDF"
+msgstr "Enviar por E-Mail arquivo PDF"
 
 #. Comment
 #: specials.desktop:48
-#, fuzzy
 msgid "KSendFax"
-msgstr "Enviar para o Fax"
+msgstr "KSendFax"
 
 #. Description
 #: specials.desktop:49
@@ -216,27 +216,27 @@ msgstr "Use o ksendfax para enviar por fax o documento atual"
 #. Name
 #: specials.desktop:53
 msgid "Advanced Faxing Tool (ksendfax)"
-msgstr "Ferramenta Avançada de Fax (ksendfax)"
+msgstr "Ferramenta avançada de Fax (ksendfax)"
 
 #. Name
 #: tdeprintd.desktop:11
 msgid "TDE Print Daemon"
-msgstr "Serviço de Impressão do TDE"
+msgstr "Serviço de impressão do TDE"
 
 #. Comment
 #: tdeprintd.desktop:12
 msgid "Print daemon for TDE"
-msgstr "Serviço de Impressão para o TDE"
+msgstr "Serviço de impressão para o TDE"
 
 #. Name
 #: tools/escputil/escputil.desktop:2
 msgid "EPSON InkJet"
-msgstr ""
+msgstr "EPSON InkJet"
 
 #. Comment
 #: cups/cups.print:3
 msgid "CUPS (Common UNIX Print System)"
-msgstr "Servidor de Impressão CUPS (Common Unix Print System)"
+msgstr "Servidor de impressão CUPS (Common Unix Print System)"
 
 #. Comment
 #: ext/ext.print:3
@@ -246,24 +246,24 @@ msgstr "Imprime através de um programa externo (genérico)"
 #. Comment
 #: foomatic/foomatic.print:3
 msgid "Foomatic (CUPS, LPRng, PDQ)"
-msgstr ""
+msgstr "Foomatic (CUPS, LPRng, PDQ)"
 
 #. Comment
 #: lpd/lpd.print:3
 msgid "LPR (Standard BSD print system)"
-msgstr "LPR (Sistema padrão de Impressão do BSD)"
+msgstr "LPR (sistema padrão de impressão do BSD)"
 
 #. Comment
 #: lpdunix/lpdunix.print:3
 msgid "Generic UNIX LPD Print System (default)"
-msgstr "LPD - Sistema Genérico do UNIX de Impressão (padrão)"
+msgstr "LPD - sistema Genérico do UNIX de impressão (padrão)"
 
 #. Comment
 #: lpr/lpr.print:3
 msgid "LPR/LPRng Print System"
-msgstr "Sistema de Impressão LPR/LPRng"
+msgstr "Sistema de impressão LPR/LPRng"
 
 #. Comment
 #: rlpr/rlpr.print:3
 msgid "RLPR Environment (Remote LPD servers)"
-msgstr "Ambiente RLPR (Servidores LPD Remotos)"
+msgstr "Ambiente RLPR (servidores LPD remotos)"
