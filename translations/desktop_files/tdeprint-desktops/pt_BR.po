@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-04 16:37+0200\n"
-"PO-Revision-Date: 2026-08-12 23:48+0000\n"
+"PO-Revision-Date: 2026-08-14 22:55+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdelibs/tdeprint-desktop-files/pt_BR/>\n"
@@ -55,7 +55,7 @@ msgstr "PDFWrite"
 #. Comment
 #: filters/pdfwrite.desktop:4
 msgid "PDF Writer (needs Ghostscript)"
-msgstr "Editor PDF  (necessita do GhostScript)"
+msgstr "Editor PDF (necessita do GhostScript)"
 
 #. Comment
 #: filters/poster.desktop:3
@@ -71,7 +71,7 @@ msgid ""
 "a modified version of the original one that can be found on any CTAN archive "
 "mirror, but the original package will <b>not</b> work with TDE."
 msgstr ""
-"Utilitário para a impressão de grandes cartazes em múltiplos papéis.  Para "
+"Utilitário para a impressão de grandes cartazes em múltiplos papéis. Para "
 "usar este comando, o executável <b>poster</b> deve estar acessível em suia "
 "variável <tt>PATH</tt>.<p><b><u>AVISO:</u></b> O pacote encontrado no site "
 "do TDEPrint é uma versão modificada da original, que pode ser encontrada em "
@@ -106,7 +106,7 @@ msgstr "psbook1"
 #. Comment
 #: filters/psbook1.desktop:4
 msgid "Pamphlet Printing - Even Pages (step 1)"
-msgstr "Impressão de Panfletos -  páginas pares (passo 1)"
+msgstr "Impressão de Panfletos - páginas pares (passo 1)"
 
 #. Name
 #: filters/psbook2.desktop:2
@@ -196,7 +196,7 @@ msgstr "Anexo para o Kmail"
 #. Description
 #: specials.desktop:38
 msgid "Creates PDF/Acrobat file as attachment for KMail"
-msgstr "Cria arquivos  PDF/Acrobat como anexos para o  Kmail"
+msgstr "Cria arquivos PDF/Acrobat como anexos para o Kmail"
 
 #. Name
 #: specials.desktop:43
