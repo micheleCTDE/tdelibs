@@ -100,6 +100,9 @@
 /* Defines if lzma/xz is compiled */
 #cmakedefine HAVE_XZ_SUPPORT 1
 
+/* Defines if lzip is compiled */
+#cmakedefine HAVE_LZIP_SUPPORT 1
+
 /* Define OpenSC provider library */
 #cmakedefine OPENSC_PKCS11_PROVIDER_LIBRARY "@OPENSC_PKCS11_PROVIDER_LIBRARY@"
 

@@ -23,9 +23,6 @@
 #ifndef KXZFILTER_H
 #define KXZFILTER_H
 
-#include <config.h>
-#if HAVE_XZ_SUPPORT
-
 #include "kfilterbase.h"
 
 /**
@@ -54,7 +51,5 @@ private:
     class Private;
     Private* const d;
 };
-
-#endif
 
 #endif // KXZFILTER_H

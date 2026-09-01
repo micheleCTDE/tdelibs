@@ -23,8 +23,6 @@
 #include "kxzfilter.h"
 #include <klibloader.h>
 
-#include <config.h>
-#if HAVE_XZ_SUPPORT
 extern "C" {
 	#include <lzma.h>
 }
@@ -185,5 +183,3 @@ KXzFilter::Result KXzFilter::compress( bool finish )
                 break;
     }
 }
-
-#endif  /* HAVE_XZ_SUPPORT */

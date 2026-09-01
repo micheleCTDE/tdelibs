@@ -16,6 +16,8 @@
  *  Boston, MA 02110-1301, USA.
  */
 
+#include <config.h>
+
 #include "kfilterdev.h"
 #include "kfilterbase.h"
 #include <unistd.h>
@@ -86,23 +88,69 @@ void test_textstream(  const TQString & fileName )
     delete dev;
 }
 
+#if HAVE_LZIP_SUPPORT
+static bool test_truncated( const TQString & fileName )
+{
+    TQFile file( fileName );
+    if ( !file.open( IO_ReadOnly ) )
+        return false;
+
+    TQByteArray data( file.size() );
+    const TQ_LONG size = data.size();
+    if ( size <= 8 || file.readBlock( data.data(), size ) != size )
+    {
+        file.close();
+        return false;
+    }
+    file.close();
+
+    data.resize( data.size() - 8 );
+    if ( !file.open( IO_WriteOnly | IO_Truncate ) )
+        return false;
+    if ( file.writeBlock( data.data(), data.size() ) != (TQ_LONG)data.size() )
+    {
+        file.close();
+        return false;
+    }
+    file.close();
+
+    TQIODevice *dev = KFilterDev::deviceForFile( fileName );
+    if ( !dev || !dev->open( IO_ReadOnly ) )
+    {
+        delete dev;
+        return false;
+    }
+
+    TQByteArray buffer( 1024 );
+    TQ_LONG n;
+    do
+    {
+        n = dev->readBlock( buffer.data(), buffer.size() );
+    }
+    while ( n > 0 );
+
+    dev->close();
+    delete dev;
+
+    if ( n >= 0 )
+    {
+        kdWarning() << "Truncated stream was not reported as an error" << endl;
+        return false;
+    }
+    return true;
+}
+#endif
+
 int main()
 {
     TDEInstance instance("kfiltertest");
 
     char currentdir[PATH_MAX+1];
     getcwd( currentdir, PATH_MAX );
-    TQString pathgz = TQFile::decodeName(currentdir) + "/test.gz";
-    TQString pathbz2 = TQFile::decodeName(currentdir) + "/test.bz2";
-    TQString pathxz = TQFile::decodeName(currentdir) + "/test.xz";
 
+    TQString pathgz = TQFile::decodeName(currentdir) + "/test.gz";
     kdDebug() << " -- test_block_write gzip -- " << endl;
     test_block_write(pathgz);
-    kdDebug() << " -- test_block_write bzip2 -- " << endl;
-    test_block_write(pathbz2);
-    kdDebug() << " -- test_block_write xz -- " << endl;
-    test_block_write(pathxz);
-
     kdDebug() << " -- test_block gzip -- " << endl;
     test_block(pathgz);
     kdDebug() << " -- test_getch gzip -- " << endl;
@@ -110,6 +158,9 @@ int main()
     kdDebug() << " -- test_textstream gzip -- " << endl;
     test_textstream(pathgz);
 
+    TQString pathbz2 = TQFile::decodeName(currentdir) + "/test.bz2";
+    kdDebug() << " -- test_block_write bzip2 -- " << endl;
+    test_block_write(pathbz2);
     kdDebug() << " -- test_block bzip2 -- " << endl;
     test_block(pathbz2);
     kdDebug() << " -- test_getch bzip2 -- " << endl;
@@ -117,12 +168,32 @@ int main()
     kdDebug() << " -- test_textstream bzip2 -- " << endl;
     test_textstream(pathbz2);
 
+#if HAVE_XZ_SUPPORT
+    TQString pathxz = TQFile::decodeName(currentdir) + "/test.xz";
+    kdDebug() << " -- test_block_write xz -- " << endl;
+    test_block_write(pathxz);
     kdDebug() << " -- test_block xz -- " << endl;
     test_block(pathxz);
     kdDebug() << " -- test_getch xz -- " << endl;
     test_getch(pathxz);
     kdDebug() << " -- test_textstream xz -- " << endl;
     test_textstream(pathxz);
+#endif
+
+#if HAVE_LZIP_SUPPORT
+    TQString pathlz = TQFile::decodeName(currentdir) + "/test.lz";
+    kdDebug() << " -- test_block_write lzip -- " << endl;
+    test_block_write(pathlz);
+    kdDebug() << " -- test_block lzip -- " << endl;
+    test_block(pathlz);
+    kdDebug() << " -- test_getch lzip -- " << endl;
+    test_getch(pathlz);
+    kdDebug() << " -- test_textstream lzip -- " << endl;
+    test_textstream(pathlz);
+    kdDebug() << " -- test_truncated lzip -- " << endl;
+    if ( !test_truncated( pathlz ) )
+        return 1;
+#endif
 
     return 0;
 }
