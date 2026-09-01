@@ -101,20 +101,27 @@ KTar::KTar( const TQString& filename, const TQString & _mimetype )
                     if ( fourthByte == 4 )
                         mimetype = "application/x-zip";
                 }
-		else if ( firstByte == 0xfd && secondByte == '7' && thirdByte == 'z' )
-		{
-			unsigned char fourthByte = file.getch();
-			unsigned char fifthByte = file.getch();
-			unsigned char sixthByte = file.getch();
-			if ( fourthByte == 'X' && fifthByte == 'Z' && sixthByte == 0x00 )
-				mimetype = "application/x-xz";
-		}
-		else if ( firstByte == 0x5d && secondByte == 0x00 && thirdByte == 0x00 )
-		{
-			unsigned char fourthByte = file.getch();
-			if ( fourthByte == 0x80 )
-				mimetype = "application/x-lzma";
-		}
+                else if ( firstByte == 0xfd && secondByte == '7' && thirdByte == 'z' )
+                {
+                    unsigned char fourthByte = file.getch();
+                    unsigned char fifthByte = file.getch();
+                    unsigned char sixthByte = file.getch();
+                    if ( fourthByte == 'X' && fifthByte == 'Z' && sixthByte == 0x00 )
+                        mimetype = "application/x-xz";
+                }
+                else if ( firstByte == 0x5d && secondByte == 0x00 && thirdByte == 0x00 )
+                {
+                    unsigned char fourthByte = file.getch();
+                    if ( fourthByte == 0x80 )
+                        mimetype = "application/x-lzma";
+                }
+                else if ( firstByte == 'L' && secondByte == 'Z' && thirdByte == 'I' )
+                {
+                    unsigned char fourthByte = file.getch();
+                    unsigned char fifthByte = file.getch();
+                    if ( fourthByte == 'P' && fifthByte == 0x01 )
+                        mimetype = "application/x-lzip";
+                }
             }
             file.close();
         }
@@ -301,7 +308,8 @@ bool KTar::KTarPrivate::fillTempFile( const TQString & filename) {
     if( "application/x-gzip" == mimetype
         || "application/x-bzip2" == mimetype
         || "application/x-lzma" == mimetype
-        || "application/x-xz" == mimetype)
+        || "application/x-xz" == mimetype
+        || "application/x-lzip" == mimetype)
             forced = true;
 
     TQIODevice *filterDev = KFilterDev::deviceForFile( filename, mimetype, forced );
@@ -518,7 +526,8 @@ bool KTar::KTarPrivate::writeBackTempFile( const TQString & filename ) {
     if( "application/x-gzip" == mimetype
         || "application/x-bzip2" == mimetype
         || "application/x-lzma" == mimetype
-        || "application/x-xz" == mimetype)
+        || "application/x-xz" == mimetype
+        || "application/x-lzip" == mimetype)
             forced = true;
 
     TQIODevice *dev = KFilterDev::deviceForFile( filename, mimetype, forced );

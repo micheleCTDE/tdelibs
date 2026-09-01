@@ -316,6 +316,11 @@ TQ_LONG KFilterDev::readBlock( char *data, TQ_ULONG maxlen )
         if (d->result == KFilterBase::ERROR)
         {
             kdWarning(7005) << "KFilterDev: Error when uncompressing data" << endl;
+            // If no data has been produced in this call, propagate the error
+            // immediately.  Otherwise return the already produced data and
+            // report the error on the next readBlock() call.
+            if ( dataReceived == 0 )
+                return -1;
             break;
         }
 

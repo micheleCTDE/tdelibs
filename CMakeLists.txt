@@ -131,6 +131,7 @@ option( WITH_PCSC "Enable PC/SC SmartCard support" ${WITH_ALL_OPTIONS} )
 option( WITH_PKCS "Enable PKCS support" ${WITH_ALL_OPTIONS} )
 option( WITH_CRYPTSETUP "Enable cryptsetup support" ${WITH_ALL_OPTIONS} )
 option( WITH_LZMA "Enable support for LZMA/XZ" ${WITH_ALL_OPTIONS} )
+option( WITH_LZIP "Enable support for Lzip" ${WITH_ALL_OPTIONS} )
 option( WITH_LIBBFD "Enable pretty backtraces with libbfd from GNU binutils" OFF )
 option( WITH_XRANDR "Build the tderandr library" ON )
 option( WITH_XCOMPOSITE "Enable xcomposite support" ON )
@@ -741,6 +742,50 @@ if( WITH_LZMA )
   endif( NOT LZMA_FOUND OR NOT LZMA_CODE_FOUND )
   set( HAVE_XZ_SUPPORT 1 )
 endif( WITH_LZMA )
+
+
+##### check for lzip ###########################
+
+if( WITH_LZIP )
+  find_path( LZIP_INCLUDE_DIR lzlib.h )
+  find_library( LZIP_LIBRARY NAMES lz )
+  if( LZIP_LIBRARY AND LZIP_INCLUDE_DIR )
+    message( STATUS "Found Lzip: ${LZIP_LIBRARY}" )
+    set( LZIP_INCLUDE_DIRS ${LZIP_INCLUDE_DIR} )
+    set( LZIP_LIBRARIES ${LZIP_LIBRARY} )
+  else( )
+    tde_message_fatal( "Lzip support is requested, but lzlib was not found on your system" )
+  endif( )
+
+  tde_save_and_set( CMAKE_REQUIRED_INCLUDES ${LZIP_INCLUDE_DIRS} )
+  tde_save_and_set( CMAKE_REQUIRED_LIBRARIES ${LZIP_LIBRARIES} )
+  check_c_source_compiles( "
+    #include <stdint.h>
+    #include <lzlib.h>
+    int main(void)
+    {
+      struct LZ_Decoder *decoder = LZ_decompress_open();
+      struct LZ_Encoder *encoder = LZ_compress_open( 1 << 23, 36, 1ULL << 51 );
+      if( decoder )
+      {
+        LZ_decompress_finish( decoder );
+        LZ_decompress_close( decoder );
+      }
+      if( encoder )
+      {
+        LZ_compress_finish( encoder );
+        LZ_compress_close( encoder );
+      }
+      return decoder && encoder ? 0 : 1;
+    }" LZIP_CAN_COMPILE )
+  tde_restore( CMAKE_REQUIRED_INCLUDES )
+  tde_restore( CMAKE_REQUIRED_LIBRARIES )
+
+  if( NOT LZIP_CAN_COMPILE )
+    tde_message_fatal( "Lzip support is requested, but lzlib could not compile a simple program" )
+  endif( )
+  set( HAVE_LZIP_SUPPORT 1 )
+endif( WITH_LZIP )
 
 
 ##### check for pcsc ############################
