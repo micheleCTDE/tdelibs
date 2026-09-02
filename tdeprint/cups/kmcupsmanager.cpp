@@ -334,7 +334,10 @@ bool KMCupsManager::completePrinterShort(KMPrinter *p)
 		keys.append("member-names");
 	}
 	else
+	{
 		keys.append("device-uri");
+		keys.append("printer-device-id");
+	}
 	req.addKeyword(IPP_TAG_OPERATION,"requested-attributes",keys);
 
 	if (req.doRequest("/printers/"))
@@ -344,6 +347,39 @@ bool KMCupsManager::completePrinterShort(KMPrinter *p)
 		// disabled location
 		//if (req.text("printer-location",value)) p->setLocation(value);
 		if (req.text("printer-make-and-model",value)) p->setDriverInfo(value);
+		if (req.text("printer-device-id",value))
+		{
+			TQStringList fields = TQStringList::split(";", value, false);
+			for (const TQString &field : fields)
+			{
+				int separator = field.find(':');
+				if (separator <= 0)
+				{
+					continue;
+				}
+
+				TQString key = field.left(separator).stripWhiteSpace().upper();
+				TQString fieldValue = field.mid(separator + 1).stripWhiteSpace();
+				if (fieldValue.isEmpty())
+				{
+					continue;
+				}
+				if (key == "MFG" || key == "MANUFACTURER")
+				{
+					if (p->manufacturer().isEmpty())
+					{
+						p->setManufacturer(fieldValue);
+					}
+				}
+				else if (key == "MDL" || key == "MODEL")
+				{
+					if (p->model().isEmpty())
+					{
+						p->setModel(fieldValue);
+					}
+				}
+			}
+		}
 		if (req.uri("device-uri",value))
 		{
 			/**
