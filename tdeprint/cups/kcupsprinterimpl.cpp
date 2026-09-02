@@ -28,6 +28,8 @@
 #include <cups/cups.h>
 #include <stdlib.h>
 #include <kprocess.h>
+#include <kstandarddirs.h>
+#include <tdelocale.h>
 
 static void mapToCupsOptions(const TQMap<TQString,TQString>& opts, TQString& cmd);
 
@@ -67,8 +69,15 @@ bool KCupsPrinterImpl::setupCommand(TQString& cmd, KPrinter *printer)
 	// check printer object
 	if (!printer) return false;
 
+	TQString exe = TDEStandardDirs::findExe("cupsdoprint");
+	if (exe.isEmpty())
+	{
+		printer->setErrorMessage(i18n("Unable to locate the CUPS print helper <b>cupsdoprint</b>."));
+		return false;
+	}
+
 	TQString	hoststr = TQString::fromLatin1("%1:%2").arg(CupsInfos::self()->host()).arg(CupsInfos::self()->port());
-	cmd = TQString::fromLatin1("cupsdoprint -P %1 -J %3 -H %2").arg(quote(printer->printerName())).arg(quote(hoststr)).arg(quote(printer->docName()));
+	cmd = TQString::fromLatin1("%1 -P %2 -J %4 -H %3").arg(quote(exe)).arg(quote(printer->printerName())).arg(quote(hoststr)).arg(quote(printer->docName()));
 	if (!CupsInfos::self()->login().isEmpty())
 	{
 		TQString	userstr(CupsInfos::self()->login());
