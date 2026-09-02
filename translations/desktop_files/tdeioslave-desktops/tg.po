@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-06-03 21:43+0200\n"
+"POT-Creation-Date: 2026-09-02 18:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -56,6 +56,13 @@ msgstr ""
 #: iso/tdeio_iso.desktop:3
 msgid "ISO9660 Image Viewer"
 msgstr ""
+
+#. Name
+#: lzip/klzipfilter.desktop:3
+#, fuzzy
+#| msgid "GZip Filter"
+msgid "Lzip Filter"
+msgstr "Таровиши GZip"
 
 #. Name
 #: xz/kxzfilter.desktop:3
