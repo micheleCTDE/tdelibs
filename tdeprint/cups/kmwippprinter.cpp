@@ -186,6 +186,7 @@ KMWIppPrinter::KMWIppPrinter(TQWidget *parent, const char *name)
 	m_discoveryWorker = 0;
 	m_numdests = 0;
 	m_dests = 0;
+	m_ippEverywhere = false;
 	m_discover = new KPushButton(KGuiItem(i18n("&Discover Printers"), "viewmag"), this);
 #else
 	m_scanner = new NetworkScanner( 631, this );
@@ -246,6 +247,45 @@ KMWIppPrinter::~KMWIppPrinter()
 void KMWIppPrinter::updatePrinter(KMPrinter *p)
 {
 	p->setDevice(m_uri->text());
+
+#ifdef TDEPRINT_HAVE_CUPS_DEST_DISCOVERY
+	const bool useEverywhere = (m_ippEverywhere && !m_selectedUri.isEmpty()
+	                            && m_uri->text() == m_selectedUri);
+	p->removeOption("kde-driverless");
+
+	if (useEverywhere)
+	{
+		p->setOption("kde-driverless", "ipp-everywhere");
+		p->removeOption("kde-driver");
+		p->setDbEntry(0);
+		p->setDriver(0);
+		p->setManufacturer(TQString::null);
+		p->setDriverInfo(i18n("IPP Everywhere"));
+
+		cups_dest_t *dest = selectedDestination(m_list->currentItem());
+		if (dest)
+		{
+			const char *opt = cupsGetOption("printer-make-and-model", dest->num_options, dest->options);
+			if (opt && *opt)
+				p->setModel(TQString::fromUtf8(opt));
+
+			opt = cupsGetOption("printer-info", dest->num_options, dest->options);
+			if (opt && *opt && p->description().isEmpty())
+				p->setDescription(TQString::fromUtf8(opt));
+
+			opt = cupsGetOption("printer-location", dest->num_options, dest->options);
+			if (opt && *opt && p->location().isEmpty())
+				p->setLocation(TQString::fromUtf8(opt));
+
+			if (p->printerName().isEmpty() && dest->name && *dest->name)
+				p->setPrinterName(TQString::fromUtf8(dest->name));
+		}
+
+		setNextPage(KMWizard::DriverTest);
+	}
+	else
+		setNextPage(KMWizard::Driver);
+#endif
 }
 
 bool KMWIppPrinter::isValid(TQString& msg)
@@ -286,6 +326,8 @@ void KMWIppPrinter::slotScanStarted()
 
 	m_list->clear();
 	m_ippreport->setEnabled(false);
+	m_ippEverywhere = false;
+	m_selectedUri = TQString::null;
 	m_discover->setEnabled(false);
 	m_info->setText(i18n("Searching for available IPP printers..."));
 	static_cast<KMWizard*>(parent())->disableWizard();
@@ -370,8 +412,10 @@ cups_dest_t* KMWIppPrinter::selectedDestination(TQListViewItem *item) const
 	return m_dests + index;
 }
 
-TQString KMWIppPrinter::resolveDeviceURI(cups_dest_t *dest)
+TQString KMWIppPrinter::resolveDeviceURI(cups_dest_t *dest, http_t **http,
+	char *resource, size_t resourcesize)
 {
+	*http = 0;
 	if (!dest)
 		return TQString::null;
 
@@ -386,28 +430,58 @@ TQString KMWIppPrinter::resolveDeviceURI(cups_dest_t *dest)
 	    && !strstr(device_uri, "._tcp"))
 		return TQString::fromLocal8Bit(device_uri);
 
-	char resource[1024];
 	char hostname[256];
 	char uri[1400];
-	http_t *http = cupsConnectDest(dest, CUPS_DEST_FLAGS_DEVICE, 3000, NULL,
-	                               resource, sizeof(resource), NULL, NULL);
-	if (http)
+	*http = cupsConnectDest(dest, CUPS_DEST_FLAGS_DEVICE, 3000, NULL,
+	                        resource, resourcesize, NULL, NULL);
+	if (*http)
 	{
 		const char *scheme = (strstr(device_uri, "._ipps._tcp") ? "ipps" : "ipp");
-		int port = httpAddrPort(httpGetAddress(http));
-		httpGetHostname(http, hostname, sizeof(hostname));
+		int port = httpAddrPort(httpGetAddress(*http));
+		httpGetHostname(*http, hostname, sizeof(hostname));
 
 		if (httpAssembleURI(HTTP_URI_CODING_ALL, uri, sizeof(uri), scheme,
 		                    NULL, hostname, port, resource) == HTTP_URI_STATUS_OK)
-		{
-			httpClose(http);
 			return TQString::fromLocal8Bit(uri);
-		}
-
-		httpClose(http);
 	}
 
 	return TQString::null;
+}
+
+bool KMWIppPrinter::supportsIppEverywhere(http_t *http, const char *resource,
+	const TQString& printerUri)
+{
+	if (!http || !resource || printerUri.isEmpty())
+		return false;
+
+	ipp_t *request = ippNewRequest(IPP_OP_GET_PRINTER_ATTRIBUTES);
+	TQCString uri = printerUri.local8Bit();
+	ippAddString(request, IPP_TAG_OPERATION, IPP_TAG_URI, "printer-uri", NULL, uri.data());
+	ippAddString(request, IPP_TAG_OPERATION, IPP_TAG_KEYWORD, "requested-attributes",
+	             NULL, "ipp-features-supported");
+
+	ipp_t *response = cupsDoRequest(http, request, resource);
+	if (!response)
+		return false;
+
+	bool supported = false;
+	ipp_attribute_t *attr = ippFindAttribute(response, "ipp-features-supported", IPP_TAG_KEYWORD);
+	if (attr)
+	{
+		int count = ippGetCount(attr);
+		for (int i = 0; i < count; ++i)
+		{
+			const char *value = ippGetString(attr, i, NULL);
+			if (value && !strcmp(value, "ipp-everywhere"))
+			{
+				supported = true;
+				break;
+			}
+		}
+	}
+
+	ippDelete(response);
+	return supported;
 }
 
 void KMWIppPrinter::slotScanFinished()
@@ -443,19 +517,38 @@ void KMWIppPrinter::slotPrinterSelected(TQListViewItem *item)
 	if (!item) return;
 
 #ifdef TDEPRINT_HAVE_CUPS_DEST_DISCOVERY
+	m_ippEverywhere = false;
+	m_selectedUri = TQString::null;
+
 	cups_dest_t *dest = selectedDestination(item);
 	if (!dest)
 		return;
 
+	http_t *http = 0;
+	char resource[1024];
+	resource[0] = '\0';
 	m_uri->clear();
-	TQString uri = resolveDeviceURI(dest);
+	TQString uri = resolveDeviceURI(dest, &http, resource, sizeof(resource));
 	TQString txt, value;
 	const char *opt;
 
 	if (!uri.isEmpty())
+	{
 		m_uri->setText(uri);
+		m_selectedUri = uri;
+		if (!http)
+			http = cupsConnectDest(dest, CUPS_DEST_FLAGS_DEVICE, 3000, NULL,
+			                       resource, sizeof(resource), NULL, NULL);
+		if (http)
+			m_ippEverywhere = supportsIppEverywhere(http, resource, uri);
+	}
 	else
 		txt.append(i18n("<b>Unable to resolve the printer URI.</b><br>"));
+	if (http)
+	{
+		httpClose(http);
+		http = 0;
+	}
 
 	if (dest->name && *dest->name)
 		txt.append(i18n("<b>Name</b>: %1<br>").arg(TQString::fromUtf8(dest->name)));
@@ -474,6 +567,9 @@ void KMWIppPrinter::slotPrinterSelected(TQListViewItem *item)
 	opt = cupsGetOption("printer-make-and-model", dest->num_options, dest->options);
 	if (opt && *opt)
 		txt.append(i18n("<b>Model</b>: %1<br>").arg(TQString::fromUtf8(opt)));
+
+	if (m_ippEverywhere)
+		txt.append(i18n("<b>Driverless printing</b>: IPP Everywhere<br>"));
 
 	opt = cupsGetOption("printer-state", dest->num_options, dest->options);
 	if (opt && *opt)

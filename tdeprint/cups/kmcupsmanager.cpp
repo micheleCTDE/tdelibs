@@ -179,6 +179,11 @@ bool KMCupsManager::createPrinter(KMPrinter *p)
 		req.addInteger(IPP_TAG_PRINTER,"job-quota-period",p->option("job-quota-period").toInt());
 		req.addInteger(IPP_TAG_PRINTER,"job-k-limit",p->option("job-k-limit").toInt());
 		req.addInteger(IPP_TAG_PRINTER,"job-page-limit",p->option("job-page-limit").toInt());
+		// The wizard sets this marker through CUPS destination discovery (CUPS >= 2.2.4);
+		// the configured remote scheduler is expected to support the dynamic everywhere driver.
+		if (p->option("kde-driverless") == "ipp-everywhere")
+			req.addName(IPP_TAG_PRINTER, "ppd-name", TQString::fromLatin1("everywhere"));
+
 		if (!p->option("requesting-user-name-denied").isEmpty())
 			req.addName(IPP_TAG_PRINTER,"requesting-user-name-denied",TQStringList::split(",",p->option("requesting-user-name-denied"),false));
 		else if (!p->option("requesting-user-name-allowed").isEmpty())

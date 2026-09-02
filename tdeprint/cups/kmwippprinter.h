@@ -66,7 +66,8 @@ protected:
 private:
 #ifdef TDEPRINT_HAVE_CUPS_DEST_DISCOVERY
 	void populateDestinationList();
-	TQString resolveDeviceURI(cups_dest_t*);
+	TQString resolveDeviceURI(cups_dest_t*, http_t**, char*, size_t);
+	bool supportsIppEverywhere(http_t*, const char*, const TQString&);
 	cups_dest_t* selectedDestination(TQListViewItem*) const;
 #endif
 
@@ -76,6 +77,8 @@ private:
 	CupsDestDiscoveryWorker *m_discoveryWorker;
 	int		m_numdests;
 	cups_dest_t	*m_dests;
+	bool		m_ippEverywhere;
+	TQString	m_selectedUri;
 #else
 	NetworkScanner *m_scanner;
 #endif
