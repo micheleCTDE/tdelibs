@@ -17,17 +17,30 @@
  *  Boston, MA 02110-1301, USA.
  **/
 
-#ifndef	KMWIPPPRINTER_H
-#define	KMWIPPPRINTER_H
+#ifndef KMWIPPPRINTER_H
+#define KMWIPPPRINTER_H
 
 #include "kmwizardpage.h"
+
+#include <cups/cups.h>
 
 class TDEListView;
 class TQListViewItem;
 class TQLineEdit;
 class TQTextView;
 class TQPushButton;
+class TQCustomEvent;
 class NetworkScanner;
+
+#if CUPS_VERSION_MAJOR > 2 || \
+    (CUPS_VERSION_MAJOR == 2 && (CUPS_VERSION_MINOR > 2 || \
+    (CUPS_VERSION_MINOR == 2 && CUPS_VERSION_PATCH >= 4)))
+# define TDEPRINT_HAVE_CUPS_DEST_DISCOVERY 1
+#endif
+
+#ifdef TDEPRINT_HAVE_CUPS_DEST_DISCOVERY
+class CupsDestDiscoveryWorker;
+#endif
 
 class KMWIppPrinter : public KMWizardPage
 {
@@ -45,9 +58,27 @@ protected slots:
 	void slotPrinterSelected(TQListViewItem*);
 	void slotIppReport();
 
+protected:
+#ifdef TDEPRINT_HAVE_CUPS_DEST_DISCOVERY
+	void customEvent(TQCustomEvent*);
+#endif
+
 private:
+#ifdef TDEPRINT_HAVE_CUPS_DEST_DISCOVERY
+	void populateDestinationList();
+	TQString resolveDeviceURI(cups_dest_t*);
+	cups_dest_t* selectedDestination(TQListViewItem*) const;
+#endif
+
 	TDEListView	*m_list;
+#ifdef TDEPRINT_HAVE_CUPS_DEST_DISCOVERY
+	TQPushButton	*m_discover;
+	CupsDestDiscoveryWorker *m_discoveryWorker;
+	int		m_numdests;
+	cups_dest_t	*m_dests;
+#else
 	NetworkScanner *m_scanner;
+#endif
 	TQLineEdit	*m_uri;
 	TQTextView	*m_info;
 	TQPushButton	*m_ippreport;
