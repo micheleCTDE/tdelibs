@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-06-03 21:43+0200\n"
+"POT-Creation-Date: 2026-09-02 20:13+0000\n"
 "PO-Revision-Date: 2025-02-06 19:28+0000\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: Dutch <https://mirror.git.trinitydesktop.org/weblate/projects/"
@@ -57,6 +57,12 @@ msgstr "ISO9660-weergave"
 #: iso/tdeio_iso.desktop:3
 msgid "ISO9660 Image Viewer"
 msgstr "Een afbeeldingsprogramma voor ISO9660"
+
+#. Name
+#: lzip/klzipfilter.desktop:3
+#, fuzzy
+msgid "Lzip Filter"
+msgstr "GZip-filter"
 
 #. Name
 #: xz/kxzfilter.desktop:3
