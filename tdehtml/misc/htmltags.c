@@ -1,4 +1,4 @@
-/* ANSI-C code produced by gperf version 3.0.1 */
+/* ANSI-C code produced by gperf version 3.2.1 */
 /* Command-line: gperf -a -L ANSI-C -P -D -E -C -l -o -t -k '*' -NfindTag -Hhash_tag -Wwordlist_tag -Qspool_Tag htmltags.gperf  */
 
 #if !((' ' == 32) && ('!' == 33) && ('"' == 34) && ('#' == 35) \
@@ -25,7 +25,7 @@
       && ('w' == 119) && ('x' == 120) && ('y' == 121) && ('z' == 122) \
       && ('{' == 123) && ('|' == 124) && ('}' == 125) && ('~' == 126))
 /* The character set is not based on ISO-646.  */
-#error "gperf generated tables don't work with this execution character set. Please report a bug to <bug-gnu-gperf@gnu.org>."
+#error "gperf generated tables don't work with this execution character set. Please report a bug to <bug-gperf@gnu.org>."
 #endif
 
 #line 1 "htmltags.gperf"
@@ -38,7 +38,7 @@ struct tags {
     int name;
     int id;
 };
-/* maximum key range = 345, duplicates = 0 */
+/* maximum key range = 405, duplicates = 0 */
 
 #ifdef __GNUC__
 __inline
@@ -48,70 +48,115 @@ inline
 #endif
 #endif
 static unsigned int
-hash_tag (const char *str, unsigned int len)
+hash_tag (register const char *str, register size_t len)
 {
   static const unsigned short asso_values[] =
     {
-      346, 346, 346, 346, 346, 346, 346, 346, 346, 346,
-      346, 346, 346, 346, 346, 346, 346, 346, 346, 346,
-      346, 346, 346, 346, 346, 346, 346, 346, 346, 346,
-      346, 346, 346, 346, 346, 346, 346, 346, 346, 346,
-      346, 346, 346, 346, 346, 346, 346, 346, 346, 346,
-       70,  60,  55,  40,  25,  15, 346, 346, 346, 346,
-      346, 346, 346, 346, 346, 346, 346, 346, 346, 346,
-      346, 346, 346, 346, 346, 346, 346, 346, 346, 346,
-      346, 346, 346, 346, 346, 346, 346, 346, 346, 346,
-      346, 346, 346, 346, 346, 346, 346,  15,  10,  35,
-       10,   5,  10,   0,  55,  40,  70,  30,   5,  15,
-       30,  50,   5,  50,  20,   0,   0,  90, 120,   5,
-       15,  35, 346, 346, 346, 346, 346, 346, 346, 346,
-      346, 346, 346, 346, 346, 346, 346, 346, 346, 346,
-      346, 346, 346, 346, 346, 346, 346, 346, 346, 346,
-      346, 346, 346, 346, 346, 346, 346, 346, 346, 346,
-      346, 346, 346, 346, 346, 346, 346, 346, 346, 346,
-      346, 346, 346, 346, 346, 346, 346, 346, 346, 346,
-      346, 346, 346, 346, 346, 346, 346, 346, 346, 346,
-      346, 346, 346, 346, 346, 346, 346, 346, 346, 346,
-      346, 346, 346, 346, 346, 346, 346, 346, 346, 346,
-      346, 346, 346, 346, 346, 346, 346, 346, 346, 346,
-      346, 346, 346, 346, 346, 346, 346, 346, 346, 346,
-      346, 346, 346, 346, 346, 346, 346, 346, 346, 346,
-      346, 346, 346, 346, 346, 346, 346, 346, 346, 346,
-      346, 346, 346, 346, 346, 346, 346
+      406, 406, 406, 406, 406, 406, 406, 406, 406, 406,
+      406, 406, 406, 406, 406, 406, 406, 406, 406, 406,
+      406, 406, 406, 406, 406, 406, 406, 406, 406, 406,
+      406, 406, 406, 406, 406, 406, 406, 406, 406, 406,
+      406, 406, 406, 406, 406, 406, 406, 406, 406,  90,
+       65,  60,  50,  35,  30, 406, 406, 406, 406, 406,
+      406, 406, 406, 406, 406, 406, 406, 406, 406, 406,
+      406, 406, 406, 406, 406, 406, 406, 406, 406, 406,
+      406, 406, 406, 406, 406, 406, 406, 406, 406, 406,
+      406, 406, 406, 406, 406, 406, 406,   0,  65,  40,
+       10,   0,  50,  60, 115,   0,  50, 170,  55,  85,
+       15,  30,  15,  10,   0, 100,   5,  15,  90,   5,
+      120, 100, 406, 406, 406, 406, 406, 406, 406, 406,
+      406, 406, 406, 406, 406, 406, 406, 406, 406, 406,
+      406, 406, 406, 406, 406, 406, 406, 406, 406, 406,
+      406, 406, 406, 406, 406, 406, 406, 406, 406, 406,
+      406, 406, 406, 406, 406, 406, 406, 406, 406, 406,
+      406, 406, 406, 406, 406, 406, 406, 406, 406, 406,
+      406, 406, 406, 406, 406, 406, 406, 406, 406, 406,
+      406, 406, 406, 406, 406, 406, 406, 406, 406, 406,
+      406, 406, 406, 406, 406, 406, 406, 406, 406, 406,
+      406, 406, 406, 406, 406, 406, 406, 406, 406, 406,
+      406, 406, 406, 406, 406, 406, 406, 406, 406, 406,
+      406, 406, 406, 406, 406, 406, 406, 406, 406, 406,
+      406, 406, 406, 406, 406, 406, 406, 406, 406, 406,
+      406, 406, 406, 406, 406, 406, 406
     };
-  int hval = len;
+  register unsigned int hval = len;
 
   switch (hval)
     {
       default:
         hval += asso_values[(unsigned char)str[9]];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
       /*FALLTHROUGH*/
       case 9:
         hval += asso_values[(unsigned char)str[8]];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
       /*FALLTHROUGH*/
       case 8:
         hval += asso_values[(unsigned char)str[7]];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
       /*FALLTHROUGH*/
       case 7:
         hval += asso_values[(unsigned char)str[6]];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
       /*FALLTHROUGH*/
       case 6:
         hval += asso_values[(unsigned char)str[5]];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
       /*FALLTHROUGH*/
       case 5:
         hval += asso_values[(unsigned char)str[4]];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
       /*FALLTHROUGH*/
       case 4:
         hval += asso_values[(unsigned char)str[3]];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
       /*FALLTHROUGH*/
       case 3:
         hval += asso_values[(unsigned char)str[2]];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
       /*FALLTHROUGH*/
       case 2:
-        hval += asso_values[(unsigned char)str[1]+1];
+        hval += asso_values[(unsigned char)str[1]];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
       /*FALLTHROUGH*/
       case 1:
-        hval += asso_values[(unsigned char)str[0]];
+        hval += asso_values[(unsigned char)str[0]+1];
         break;
     }
   return hval;
@@ -119,513 +164,657 @@ hash_tag (const char *str, unsigned int len)
 
 struct spool_Tag_t
   {
-    char spool_Tag_str0[sizeof("s")];
-    char spool_Tag_str1[sizeof("tr")];
-    char spool_Tag_str2[sizeof("p")];
-    char spool_Tag_str3[sizeof("td")];
-    char spool_Tag_str4[sizeof("b")];
-    char spool_Tag_str5[sizeof("br")];
-    char spool_Tag_str6[sizeof("pre")];
-    char spool_Tag_str7[sizeof("a")];
+    char spool_Tag_str0[sizeof("q")];
+    char spool_Tag_str1[sizeof("hr")];
+    char spool_Tag_str2[sizeof("dir")];
+    char spool_Tag_str3[sizeof("s")];
+    char spool_Tag_str4[sizeof("dt")];
+    char spool_Tag_str5[sizeof("var")];
+    char spool_Tag_str6[sizeof("data")];
+    char spool_Tag_str7[sizeof("p")];
     char spool_Tag_str8[sizeof("dd")];
-    char spool_Tag_str9[sizeof("dl")];
-    char spool_Tag_str10[sizeof("del")];
-    char spool_Tag_str11[sizeof("base")];
-    char spool_Tag_str12[sizeof("map")];
-    char spool_Tag_str13[sizeof("samp")];
-    char spool_Tag_str14[sizeof("table")];
-    char spool_Tag_str15[sizeof("em")];
-    char spool_Tag_str16[sizeof("area")];
-    char spool_Tag_str17[sizeof("label")];
-    char spool_Tag_str18[sizeof("i")];
-    char spool_Tag_str19[sizeof("th")];
-    char spool_Tag_str20[sizeof("dfn")];
-    char spool_Tag_str21[sizeof("meta")];
-    char spool_Tag_str22[sizeof("col")];
-    char spool_Tag_str23[sizeof("font")];
-    char spool_Tag_str24[sizeof("frame")];
-    char spool_Tag_str25[sizeof("q")];
-    char spool_Tag_str26[sizeof("xmp")];
-    char spool_Tag_str27[sizeof("form")];
-    char spool_Tag_str28[sizeof("hr")];
-    char spool_Tag_str29[sizeof("frameset")];
-    char spool_Tag_str30[sizeof("code")];
-    char spool_Tag_str31[sizeof("small")];
-    char spool_Tag_str32[sizeof("select")];
-    char spool_Tag_str33[sizeof("address")];
-    char spool_Tag_str34[sizeof("wbr")];
-    char spool_Tag_str35[sizeof("body")];
-    char spool_Tag_str36[sizeof("embed")];
-    char spool_Tag_str37[sizeof("legend")];
-    char spool_Tag_str38[sizeof("ol")];
-    char spool_Tag_str39[sizeof("bdo")];
-    char spool_Tag_str40[sizeof("nobr")];
-    char spool_Tag_str41[sizeof("param")];
-    char spool_Tag_str42[sizeof("h6")];
-    char spool_Tag_str43[sizeof("img")];
-    char spool_Tag_str44[sizeof("thead")];
-    char spool_Tag_str45[sizeof("li")];
-    char spool_Tag_str46[sizeof("kbd")];
-    char spool_Tag_str47[sizeof("layer")];
-    char spool_Tag_str48[sizeof("script")];
-    char spool_Tag_str49[sizeof("h5")];
-    char spool_Tag_str50[sizeof("big")];
-    char spool_Tag_str51[sizeof("abbr")];
-    char spool_Tag_str52[sizeof("title")];
-    char spool_Tag_str53[sizeof("applet")];
-    char spool_Tag_str54[sizeof("noembed")];
-    char spool_Tag_str55[sizeof("textarea")];
-    char spool_Tag_str56[sizeof("u")];
-    char spool_Tag_str57[sizeof("tt")];
-    char spool_Tag_str58[sizeof("ins")];
-    char spool_Tag_str59[sizeof("head")];
-    char spool_Tag_str60[sizeof("image")];
-    char spool_Tag_str61[sizeof("h4")];
-    char spool_Tag_str62[sizeof("span")];
-    char spool_Tag_str63[sizeof("iframe")];
-    char spool_Tag_str64[sizeof("dt")];
-    char spool_Tag_str65[sizeof("dir")];
-    char spool_Tag_str66[sizeof("tfoot")];
-    char spool_Tag_str67[sizeof("center")];
-    char spool_Tag_str68[sizeof("ul")];
-    char spool_Tag_str69[sizeof("noframes")];
-    char spool_Tag_str70[sizeof("h3")];
-    char spool_Tag_str71[sizeof("fieldset")];
-    char spool_Tag_str72[sizeof("cite")];
-    char spool_Tag_str73[sizeof("keygen")];
-    char spool_Tag_str74[sizeof("h2")];
-    char spool_Tag_str75[sizeof("nolayer")];
-    char spool_Tag_str76[sizeof("basefont")];
-    char spool_Tag_str77[sizeof("h1")];
-    char spool_Tag_str78[sizeof("sup")];
-    char spool_Tag_str79[sizeof("sub")];
-    char spool_Tag_str80[sizeof("plaintext")];
-    char spool_Tag_str81[sizeof("tbody")];
-    char spool_Tag_str82[sizeof("ilayer")];
-    char spool_Tag_str83[sizeof("link")];
-    char spool_Tag_str84[sizeof("style")];
-    char spool_Tag_str85[sizeof("noscript")];
-    char spool_Tag_str86[sizeof("isindex")];
-    char spool_Tag_str87[sizeof("menu")];
-    char spool_Tag_str88[sizeof("listing")];
-    char spool_Tag_str89[sizeof("var")];
-    char spool_Tag_str90[sizeof("html")];
-    char spool_Tag_str91[sizeof("caption")];
-    char spool_Tag_str92[sizeof("acronym")];
-    char spool_Tag_str93[sizeof("input")];
-    char spool_Tag_str94[sizeof("strike")];
-    char spool_Tag_str95[sizeof("strong")];
-    char spool_Tag_str96[sizeof("object")];
-    char spool_Tag_str97[sizeof("marquee")];
-    char spool_Tag_str98[sizeof("div")];
-    char spool_Tag_str99[sizeof("button")];
-    char spool_Tag_str100[sizeof("colgroup")];
-    char spool_Tag_str101[sizeof("option")];
-    char spool_Tag_str102[sizeof("anchor")];
-    char spool_Tag_str103[sizeof("optgroup")];
-    char spool_Tag_str104[sizeof("blockquote")];
+    char spool_Tag_str9[sizeof("pre")];
+    char spool_Tag_str10[sizeof("head")];
+    char spool_Tag_str11[sizeof("header")];
+    char spool_Tag_str12[sizeof("tr")];
+    char spool_Tag_str13[sizeof("cite")];
+    char spool_Tag_str14[sizeof("tt")];
+    char spool_Tag_str15[sizeof("meta")];
+    char spool_Tag_str16[sizeof("meter")];
+    char spool_Tag_str17[sizeof("td")];
+    char spool_Tag_str18[sizeof("h6")];
+    char spool_Tag_str19[sizeof("map")];
+    char spool_Tag_str20[sizeof("main")];
+    char spool_Tag_str21[sizeof("center")];
+    char spool_Tag_str22[sizeof("h5")];
+    char spool_Tag_str23[sizeof("sup")];
+    char spool_Tag_str24[sizeof("span")];
+    char spool_Tag_str25[sizeof("b")];
+    char spool_Tag_str26[sizeof("br")];
+    char spool_Tag_str27[sizeof("marquee")];
+    char spool_Tag_str28[sizeof("menu")];
+    char spool_Tag_str29[sizeof("video")];
+    char spool_Tag_str30[sizeof("i")];
+    char spool_Tag_str31[sizeof("h4")];
+    char spool_Tag_str32[sizeof("bdi")];
+    char spool_Tag_str33[sizeof("code")];
+    char spool_Tag_str34[sizeof("dl")];
+    char spool_Tag_str35[sizeof("del")];
+    char spool_Tag_str36[sizeof("h3")];
+    char spool_Tag_str37[sizeof("a")];
+    char spool_Tag_str38[sizeof("h2")];
+    char spool_Tag_str39[sizeof("dfn")];
+    char spool_Tag_str40[sizeof("area")];
+    char spool_Tag_str41[sizeof("script")];
+    char spool_Tag_str42[sizeof("ol")];
+    char spool_Tag_str43[sizeof("output")];
+    char spool_Tag_str44[sizeof("picture")];
+    char spool_Tag_str45[sizeof("title")];
+    char spool_Tag_str46[sizeof("caption")];
+    char spool_Tag_str47[sizeof("bdo")];
+    char spool_Tag_str48[sizeof("option")];
+    char spool_Tag_str49[sizeof("li")];
+    char spool_Tag_str50[sizeof("sub")];
+    char spool_Tag_str51[sizeof("u")];
+    char spool_Tag_str52[sizeof("h1")];
+    char spool_Tag_str53[sizeof("div")];
+    char spool_Tag_str54[sizeof("source")];
+    char spool_Tag_str55[sizeof("col")];
+    char spool_Tag_str56[sizeof("slot")];
+    char spool_Tag_str57[sizeof("param")];
+    char spool_Tag_str58[sizeof("section")];
+    char spool_Tag_str59[sizeof("big")];
+    char spool_Tag_str60[sizeof("time")];
+    char spool_Tag_str61[sizeof("input")];
+    char spool_Tag_str62[sizeof("rt")];
+    char spool_Tag_str63[sizeof("samp")];
+    char spool_Tag_str64[sizeof("select")];
+    char spool_Tag_str65[sizeof("font")];
+    char spool_Tag_str66[sizeof("button")];
+    char spool_Tag_str67[sizeof("rp")];
+    char spool_Tag_str68[sizeof("strong")];
+    char spool_Tag_str69[sizeof("nav")];
+    char spool_Tag_str70[sizeof("audio")];
+    char spool_Tag_str71[sizeof("hgroup")];
+    char spool_Tag_str72[sizeof("nobr")];
+    char spool_Tag_str73[sizeof("footer")];
+    char spool_Tag_str74[sizeof("th")];
+    char spool_Tag_str75[sizeof("kbd")];
+    char spool_Tag_str76[sizeof("tfoot")];
+    char spool_Tag_str77[sizeof("em")];
+    char spool_Tag_str78[sizeof("table")];
+    char spool_Tag_str79[sizeof("figure")];
+    char spool_Tag_str80[sizeof("base")];
+    char spool_Tag_str81[sizeof("thead")];
+    char spool_Tag_str82[sizeof("ul")];
+    char spool_Tag_str83[sizeof("textarea")];
+    char spool_Tag_str84[sizeof("html")];
+    char spool_Tag_str85[sizeof("frame")];
+    char spool_Tag_str86[sizeof("dialog")];
+    char spool_Tag_str87[sizeof("applet")];
+    char spool_Tag_str88[sizeof("optgroup")];
+    char spool_Tag_str89[sizeof("search")];
+    char spool_Tag_str90[sizeof("details")];
+    char spool_Tag_str91[sizeof("ins")];
+    char spool_Tag_str92[sizeof("style")];
+    char spool_Tag_str93[sizeof("article")];
+    char spool_Tag_str94[sizeof("datalist")];
+    char spool_Tag_str95[sizeof("legend")];
+    char spool_Tag_str96[sizeof("form")];
+    char spool_Tag_str97[sizeof("aside")];
+    char spool_Tag_str98[sizeof("object")];
+    char spool_Tag_str99[sizeof("template")];
+    char spool_Tag_str100[sizeof("body")];
+    char spool_Tag_str101[sizeof("strike")];
+    char spool_Tag_str102[sizeof("wbr")];
+    char spool_Tag_str103[sizeof("mark")];
+    char spool_Tag_str104[sizeof("layer")];
+    char spool_Tag_str105[sizeof("iframe")];
+    char spool_Tag_str106[sizeof("img")];
+    char spool_Tag_str107[sizeof("abbr")];
+    char spool_Tag_str108[sizeof("image")];
+    char spool_Tag_str109[sizeof("xmp")];
+    char spool_Tag_str110[sizeof("small")];
+    char spool_Tag_str111[sizeof("label")];
+    char spool_Tag_str112[sizeof("ilayer")];
+    char spool_Tag_str113[sizeof("embed")];
+    char spool_Tag_str114[sizeof("plaintext")];
+    char spool_Tag_str115[sizeof("canvas")];
+    char spool_Tag_str116[sizeof("nolayer")];
+    char spool_Tag_str117[sizeof("colgroup")];
+    char spool_Tag_str118[sizeof("tbody")];
+    char spool_Tag_str119[sizeof("noembed")];
+    char spool_Tag_str120[sizeof("noscript")];
+    char spool_Tag_str121[sizeof("track")];
+    char spool_Tag_str122[sizeof("figcaption")];
+    char spool_Tag_str123[sizeof("keygen")];
+    char spool_Tag_str124[sizeof("fieldset")];
+    char spool_Tag_str125[sizeof("basefont")];
+    char spool_Tag_str126[sizeof("frameset")];
+    char spool_Tag_str127[sizeof("anchor")];
+    char spool_Tag_str128[sizeof("listing")];
+    char spool_Tag_str129[sizeof("link")];
+    char spool_Tag_str130[sizeof("ruby")];
+    char spool_Tag_str131[sizeof("address")];
+    char spool_Tag_str132[sizeof("summary")];
+    char spool_Tag_str133[sizeof("isindex")];
+    char spool_Tag_str134[sizeof("noframes")];
+    char spool_Tag_str135[sizeof("progress")];
+    char spool_Tag_str136[sizeof("acronym")];
+    char spool_Tag_str137[sizeof("blockquote")];
   };
 static const struct spool_Tag_t spool_Tag_contents =
   {
+    "q",
+    "hr",
+    "dir",
     "s",
-    "tr",
+    "dt",
+    "var",
+    "data",
     "p",
+    "dd",
+    "pre",
+    "head",
+    "header",
+    "tr",
+    "cite",
+    "tt",
+    "meta",
+    "meter",
     "td",
+    "h6",
+    "map",
+    "main",
+    "center",
+    "h5",
+    "sup",
+    "span",
     "b",
     "br",
-    "pre",
-    "a",
-    "dd",
+    "marquee",
+    "menu",
+    "video",
+    "i",
+    "h4",
+    "bdi",
+    "code",
     "dl",
     "del",
-    "base",
-    "map",
-    "samp",
-    "table",
-    "em",
-    "area",
-    "label",
-    "i",
-    "th",
-    "dfn",
-    "meta",
-    "col",
-    "font",
-    "frame",
-    "q",
-    "xmp",
-    "form",
-    "hr",
-    "frameset",
-    "code",
-    "small",
-    "select",
-    "address",
-    "wbr",
-    "body",
-    "embed",
-    "legend",
-    "ol",
-    "bdo",
-    "nobr",
-    "param",
-    "h6",
-    "img",
-    "thead",
-    "li",
-    "kbd",
-    "layer",
-    "script",
-    "h5",
-    "big",
-    "abbr",
-    "title",
-    "applet",
-    "noembed",
-    "textarea",
-    "u",
-    "tt",
-    "ins",
-    "head",
-    "image",
-    "h4",
-    "span",
-    "iframe",
-    "dt",
-    "dir",
-    "tfoot",
-    "center",
-    "ul",
-    "noframes",
     "h3",
-    "fieldset",
-    "cite",
-    "keygen",
+    "a",
     "h2",
-    "nolayer",
-    "basefont",
-    "h1",
-    "sup",
-    "sub",
-    "plaintext",
-    "tbody",
-    "ilayer",
-    "link",
-    "style",
-    "noscript",
-    "isindex",
-    "menu",
-    "listing",
-    "var",
-    "html",
+    "dfn",
+    "area",
+    "script",
+    "ol",
+    "output",
+    "picture",
+    "title",
     "caption",
-    "acronym",
-    "input",
-    "strike",
-    "strong",
-    "object",
-    "marquee",
-    "div",
-    "button",
-    "colgroup",
+    "bdo",
     "option",
-    "anchor",
+    "li",
+    "sub",
+    "u",
+    "h1",
+    "div",
+    "source",
+    "col",
+    "slot",
+    "param",
+    "section",
+    "big",
+    "time",
+    "input",
+    "rt",
+    "samp",
+    "select",
+    "font",
+    "button",
+    "rp",
+    "strong",
+    "nav",
+    "audio",
+    "hgroup",
+    "nobr",
+    "footer",
+    "th",
+    "kbd",
+    "tfoot",
+    "em",
+    "table",
+    "figure",
+    "base",
+    "thead",
+    "ul",
+    "textarea",
+    "html",
+    "frame",
+    "dialog",
+    "applet",
     "optgroup",
+    "search",
+    "details",
+    "ins",
+    "style",
+    "article",
+    "datalist",
+    "legend",
+    "form",
+    "aside",
+    "object",
+    "template",
+    "body",
+    "strike",
+    "wbr",
+    "mark",
+    "layer",
+    "iframe",
+    "img",
+    "abbr",
+    "image",
+    "xmp",
+    "small",
+    "label",
+    "ilayer",
+    "embed",
+    "plaintext",
+    "canvas",
+    "nolayer",
+    "colgroup",
+    "tbody",
+    "noembed",
+    "noscript",
+    "track",
+    "figcaption",
+    "keygen",
+    "fieldset",
+    "basefont",
+    "frameset",
+    "anchor",
+    "listing",
+    "link",
+    "ruby",
+    "address",
+    "summary",
+    "isindex",
+    "noframes",
+    "progress",
+    "acronym",
     "blockquote"
   };
 #define spool_Tag ((const char *) &spool_Tag_contents)
-#ifdef __GNUC__
-__inline
-#endif
 const struct tags *
-findTag (const char *str, unsigned int len)
+findTag (register const char *str, register size_t len)
 {
   enum
     {
-      TOTAL_KEYWORDS = 105,
+      TOTAL_KEYWORDS = 138,
       MIN_WORD_LENGTH = 1,
       MAX_WORD_LENGTH = 10,
       MIN_HASH_VALUE = 1,
-      MAX_HASH_VALUE = 345
+      MAX_HASH_VALUE = 405
     };
 
   static const unsigned char lengthtable[] =
     {
-       1,  2,  1,  2,  1,  2,  3,  1,  2,  2,  3,  4,  3,  4,
-       5,  2,  4,  5,  1,  2,  3,  4,  3,  4,  5,  1,  3,  4,
-       2,  8,  4,  5,  6,  7,  3,  4,  5,  6,  2,  3,  4,  5,
-       2,  3,  5,  2,  3,  5,  6,  2,  3,  4,  5,  6,  7,  8,
-       1,  2,  3,  4,  5,  2,  4,  6,  2,  3,  5,  6,  2,  8,
-       2,  8,  4,  6,  2,  7,  8,  2,  3,  3,  9,  5,  6,  4,
-       5,  8,  7,  4,  7,  3,  4,  7,  7,  5,  6,  6,  6,  7,
-       3,  6,  8,  6,  6,  8, 10
+       1,  2,  3,  1,  2,  3,  4,  1,  2,  3,  4,  6,  2,  4,
+       2,  4,  5,  2,  2,  3,  4,  6,  2,  3,  4,  1,  2,  7,
+       4,  5,  1,  2,  3,  4,  2,  3,  2,  1,  2,  3,  4,  6,
+       2,  6,  7,  5,  7,  3,  6,  2,  3,  1,  2,  3,  6,  3,
+       4,  5,  7,  3,  4,  5,  2,  4,  6,  4,  6,  2,  6,  3,
+       5,  6,  4,  6,  2,  3,  5,  2,  5,  6,  4,  5,  2,  8,
+       4,  5,  6,  6,  8,  6,  7,  3,  5,  7,  8,  6,  4,  5,
+       6,  8,  4,  6,  3,  4,  5,  6,  3,  4,  5,  3,  5,  5,
+       6,  5,  9,  6,  7,  8,  5,  7,  8,  5, 10,  6,  8,  8,
+       8,  6,  7,  4,  4,  7,  7,  7,  8,  8,  7, 10
     };
+#if (defined __GNUC__ && __GNUC__ + (__GNUC_MINOR__ >= 6) > 4) || (defined __clang__ && __clang_major__ >= 3)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wmissing-field-initializers"
+#endif
   static const struct tags wordlist_tag[] =
     {
-#line 87 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str0, ID_S},
-#line 106 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str1, ID_TR},
-#line 82 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str2, ID_P},
-#line 100 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str3, ID_TD},
-#line 17 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str4, ID_B},
-#line 24 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str5, ID_BR},
-#line 85 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str6, ID_PRE},
-#line 11 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str7, ID_A},
-#line 32 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str8, ID_DD},
-#line 37 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str9, ID_DL},
-#line 33 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str10, ID_DEL},
-#line 18 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str11, ID_BASE},
-#line 69 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str12, ID_MAP},
-#line 88 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str13, ID_SAMP},
-#line 98 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str14, ID_TABLE},
-#line 39 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str15, ID_EM},
-#line 16 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str16, ID_AREA},
-#line 64 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str17, ID_LABEL},
-#line 55 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str18, ID_I},
-#line 103 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str19, ID_TH},
-#line 34 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str20, ID_DFN},
-#line 72 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str21, ID_META},
-#line 30 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str22, ID_COL},
-#line 42 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str23, ID_FONT},
-#line 44 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str24, ID_FRAME},
 #line 86 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str25, ID_Q},
-#line 112 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str26, ID_XMP},
-#line 43 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str27, ID_FORM},
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str0, ID_Q},
 #line 53 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str28, ID_HR},
-#line 45 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str29, ID_FRAMESET},
-#line 29 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str30, ID_CODE},
-#line 91 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str31, ID_SMALL},
-#line 90 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str32, ID_SELECT},
-#line 14 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str33, ID_ADDRESS},
-#line 111 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str34, ID_WBR},
-#line 23 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str35, ID_BODY},
-#line 40 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str36, ID_EMBED},
-#line 66 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str37, ID_LEGEND},
-#line 79 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str38, ID_OL},
-#line 20 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str39, ID_BDO},
-#line 73 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str40, ID_NOBR},
-#line 83 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str41, ID_PARAM},
-#line 51 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str42, ID_H6},
-#line 58 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str43, ID_IMG},
-#line 104 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str44, ID_THEAD},
-#line 67 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str45, ID_LI},
-#line 62 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str46, ID_KBD},
-#line 65 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str47, ID_LAYER},
-#line 89 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str48, ID_SCRIPT},
-#line 50 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str49, ID_H5},
-#line 21 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str50, ID_BIG},
-#line 12 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str51, ID_ABBR},
-#line 105 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str52, ID_TITLE},
-#line 15 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str53, ID_APPLET},
-#line 74 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str54, ID_NOEMBED},
-#line 101 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str55, ID_TEXTAREA},
-#line 108 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str56, ID_U},
-#line 107 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str57, ID_TT},
-#line 60 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str58, ID_INS},
-#line 52 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str59, ID_HEAD},
-#line 114 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str60, ID_IMG},
-#line 49 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str61, ID_H4},
-#line 92 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str62, ID_SPAN},
-#line 56 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str63, ID_IFRAME},
-#line 38 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str64, ID_DT},
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str1, ID_HR},
 #line 35 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str65, ID_DIR},
-#line 102 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str66, ID_TFOOT},
-#line 27 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str67, ID_CENTER},
-#line 109 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str68, ID_UL},
-#line 75 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str69, ID_NOFRAMES},
-#line 48 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str70, ID_H3},
-#line 41 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str71, ID_FIELDSET},
-#line 28 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str72, ID_CITE},
-#line 63 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str73, ID_KEYGEN},
-#line 47 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str74, ID_H2},
-#line 77 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str75, ID_NOLAYER},
-#line 19 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str76, ID_BASEFONT},
-#line 46 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str77, ID_H1},
-#line 97 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str78, ID_SUP},
-#line 96 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str79, ID_SUB},
-#line 84 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str80, ID_PLAINTEXT},
-#line 99 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str81, ID_TBODY},
-#line 57 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str82, ID_ILAYER},
-#line 68 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str83, ID_LINK},
-#line 95 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str84, ID_STYLE},
-#line 76 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str85, ID_NOSCRIPT},
-#line 61 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str86, ID_ISINDEX},
-#line 71 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str87, ID_MENU},
-#line 115 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str88, ID_PRE},
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str2, ID_DIR},
+#line 87 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str3, ID_S},
+#line 38 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str4, ID_DT},
 #line 110 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str89, ID_VAR},
-#line 54 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str90, ID_HTML},
-#line 26 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str91, ID_CAPTION},
-#line 13 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str92, ID_ACRONYM},
-#line 59 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str93, ID_INPUT},
-#line 93 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str94, ID_STRIKE},
-#line 94 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str95, ID_STRONG},
-#line 78 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str96, ID_OBJECT},
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str5, ID_VAR},
+#line 118 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str6, ID_DATA},
+#line 82 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str7, ID_P},
+#line 32 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str8, ID_DD},
+#line 85 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str9, ID_PRE},
+#line 52 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str10, ID_HEAD},
+#line 125 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str11, ID_HEADER},
+#line 106 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str12, ID_TR},
+#line 28 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str13, ID_CITE},
+#line 107 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str14, ID_TT},
+#line 72 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str15, ID_META},
+#line 129 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str16, ID_METER},
+#line 100 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str17, ID_TD},
+#line 51 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str18, ID_H6},
+#line 69 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str19, ID_MAP},
+#line 127 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str20, ID_MAIN},
+#line 27 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str21, ID_CENTER},
+#line 50 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str22, ID_H5},
+#line 97 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str23, ID_SUP},
+#line 92 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str24, ID_SPAN},
+#line 17 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str25, ID_B},
+#line 24 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str26, ID_BR},
 #line 70 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str97, ID_MARQUEE},
-#line 36 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str98, ID_DIV},
-#line 25 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str99, ID_BUTTON},
-#line 31 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str100, ID_COLGROUP},
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str27, ID_MARQUEE},
+#line 71 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str28, ID_MENU},
+#line 145 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str29, ID_VIDEO},
+#line 55 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str30, ID_I},
+#line 49 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str31, ID_H4},
+#line 116 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str32, ID_BDI},
+#line 29 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str33, ID_CODE},
+#line 37 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str34, ID_DL},
+#line 33 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str35, ID_DEL},
+#line 48 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str36, ID_H3},
+#line 11 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str37, ID_A},
+#line 47 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str38, ID_H2},
+#line 34 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str39, ID_DFN},
+#line 16 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str40, ID_AREA},
+#line 89 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str41, ID_SCRIPT},
+#line 79 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str42, ID_OL},
+#line 131 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str43, ID_OUTPUT},
+#line 132 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str44, ID_PICTURE},
+#line 105 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str45, ID_TITLE},
+#line 26 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str46, ID_CAPTION},
+#line 20 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str47, ID_BDO},
 #line 81 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str101, ID_OPTION},
-#line 113 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str102, ID_A},
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str48, ID_OPTION},
+#line 67 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str49, ID_LI},
+#line 96 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str50, ID_SUB},
+#line 108 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str51, ID_U},
+#line 46 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str52, ID_H1},
+#line 36 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str53, ID_DIV},
+#line 140 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str54, ID_SOURCE},
+#line 30 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str55, ID_COL},
+#line 139 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str56, ID_SLOT},
+#line 83 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str57, ID_PARAM},
+#line 138 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str58, ID_SECTION},
+#line 21 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str59, ID_BIG},
+#line 143 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str60, ID_TIME},
+#line 59 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str61, ID_INPUT},
+#line 135 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str62, ID_RT},
+#line 88 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str63, ID_SAMP},
+#line 90 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str64, ID_SELECT},
+#line 42 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str65, ID_FONT},
+#line 25 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str66, ID_BUTTON},
+#line 134 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str67, ID_RP},
+#line 94 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str68, ID_STRONG},
+#line 130 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str69, ID_NAV},
+#line 115 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str70, ID_AUDIO},
+#line 126 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str71, ID_HGROUP},
+#line 73 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str72, ID_NOBR},
+#line 124 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str73, ID_FOOTER},
+#line 103 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str74, ID_TH},
+#line 62 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str75, ID_KBD},
+#line 102 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str76, ID_TFOOT},
+#line 39 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str77, ID_EM},
+#line 98 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str78, ID_TABLE},
+#line 123 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str79, ID_FIGURE},
+#line 18 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str80, ID_BASE},
+#line 104 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str81, ID_THEAD},
+#line 109 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str82, ID_UL},
+#line 101 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str83, ID_TEXTAREA},
+#line 54 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str84, ID_HTML},
+#line 44 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str85, ID_FRAME},
+#line 121 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str86, ID_DIALOG},
+#line 15 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str87, ID_APPLET},
 #line 80 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str103, ID_OPTGROUP},
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str88, ID_OPTGROUP},
+#line 137 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str89, ID_SEARCH},
+#line 120 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str90, ID_DETAILS},
+#line 60 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str91, ID_INS},
+#line 95 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str92, ID_STYLE},
+#line 113 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str93, ID_ARTICLE},
+#line 119 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str94, ID_DATALIST},
+#line 66 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str95, ID_LEGEND},
+#line 43 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str96, ID_FORM},
+#line 114 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str97, ID_ASIDE},
+#line 78 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str98, ID_OBJECT},
+#line 142 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str99, ID_TEMPLATE},
+#line 23 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str100, ID_BODY},
+#line 93 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str101, ID_STRIKE},
+#line 111 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str102, ID_WBR},
+#line 128 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str103, ID_MARK},
+#line 65 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str104, ID_LAYER},
+#line 56 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str105, ID_IFRAME},
+#line 58 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str106, ID_IMG},
+#line 12 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str107, ID_ABBR},
+#line 147 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str108, ID_IMG},
+#line 112 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str109, ID_XMP},
+#line 91 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str110, ID_SMALL},
+#line 64 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str111, ID_LABEL},
+#line 57 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str112, ID_ILAYER},
+#line 40 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str113, ID_EMBED},
+#line 84 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str114, ID_PLAINTEXT},
+#line 117 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str115, ID_CANVAS},
+#line 77 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str116, ID_NOLAYER},
+#line 31 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str117, ID_COLGROUP},
+#line 99 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str118, ID_TBODY},
+#line 74 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str119, ID_NOEMBED},
+#line 76 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str120, ID_NOSCRIPT},
+#line 144 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str121, ID_TRACK},
+#line 122 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str122, ID_FIGCAPTION},
+#line 63 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str123, ID_KEYGEN},
+#line 41 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str124, ID_FIELDSET},
+#line 19 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str125, ID_BASEFONT},
+#line 45 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str126, ID_FRAMESET},
+#line 146 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str127, ID_A},
+#line 148 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str128, ID_PRE},
+#line 68 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str129, ID_LINK},
+#line 136 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str130, ID_RUBY},
+#line 14 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str131, ID_ADDRESS},
+#line 141 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str132, ID_SUMMARY},
+#line 61 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str133, ID_ISINDEX},
+#line 75 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str134, ID_NOFRAMES},
+#line 133 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str135, ID_PROGRESS},
+#line 13 "htmltags.gperf"
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str136, ID_ACRONYM},
 #line 22 "htmltags.gperf"
-      {(int)(long)&((struct spool_Tag_t *)0)->spool_Tag_str104, ID_BLOCKQUOTE}
+      {(int)(size_t)&((struct spool_Tag_t *)0)->spool_Tag_str137, ID_BLOCKQUOTE}
     };
+#if (defined __GNUC__ && __GNUC__ + (__GNUC_MINOR__ >= 6) > 4) || (defined __clang__ && __clang_major__ >= 3)
+#pragma GCC diagnostic pop
+#endif
 
-  static const signed char lookup[] =
+  static const short lookup[] =
     {
-       -1,   0,   1,  -1,  -1,  -1,   2,   3,  -1,  -1,
-       -1,   4,   5,   6,  -1,  -1,   7,   8,  -1,  -1,
-       -1,  -1,  -1,  -1,  -1,  -1,  -1,   9,  10,  11,
-       -1,  -1,  -1,  12,  13,  14,  -1,  15,  -1,  16,
-       17,  18,  19,  20,  21,  -1,  -1,  -1,  22,  23,
-       24,  25,  -1,  26,  27,  -1,  -1,  28,  29,  30,
-       31,  32,  33,  34,  35,  36,  37,  38,  39,  40,
-       41,  -1,  42,  43,  -1,  44,  -1,  45,  46,  -1,
-       47,  48,  49,  50,  51,  52,  53,  54,  55,  -1,
-       -1,  56,  57,  58,  59,  60,  -1,  61,  -1,  62,
-       -1,  63,  64,  65,  -1,  66,  67,  68,  69,  -1,
-       -1,  -1,  70,  71,  72,  -1,  73,  74,  -1,  -1,
-       -1,  -1,  75,  76,  -1,  -1,  -1,  77,  78,  -1,
-       -1,  -1,  -1,  79,  80,  81,  82,  -1,  -1,  83,
-       84,  -1,  -1,  85,  -1,  -1,  -1,  86,  -1,  87,
-       -1,  -1,  88,  89,  -1,  -1,  -1,  -1,  -1,  -1,
-       -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  90,
-       -1,  -1,  -1,  -1,  -1,  -1,  -1,  91,  -1,  -1,
-       -1,  -1,  92,  -1,  -1,  -1,  -1,  -1,  -1,  -1,
-       93,  94,  -1,  -1,  -1,  -1,  95,  -1,  -1,  -1,
-       -1,  96,  97,  98,  -1,  -1,  -1,  -1,  -1,  -1,
-       -1,  -1,  -1,  -1,  -1,  -1,  99,  -1, 100,  -1,
-       -1,  -1,  -1,  -1,  -1,  -1, 101,  -1,  -1,  -1,
-       -1, 102,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,
+       -1,   0,   1,   2,  -1,  -1,   3,   4,   5,   6,
+       -1,   7,   8,   9,  10,  -1,  11,  12,  -1,  13,
+       -1,  -1,  14,  -1,  15,  16,  -1,  17,  -1,  -1,
+       -1,  -1,  18,  19,  20,  -1,  21,  22,  23,  24,
+       -1,  25,  26,  -1,  -1,  -1,  -1,  27,  -1,  28,
+       29,  30,  31,  32,  33,  -1,  -1,  34,  35,  -1,
+       -1,  -1,  36,  -1,  -1,  -1,  37,  38,  39,  40,
+       -1,  41,  42,  -1,  -1,  -1,  43,  44,  -1,  -1,
+       45,  -1,  46,  47,  -1,  -1,  48,  49,  50,  -1,
+       -1,  51,  52,  53,  -1,  -1,  54,  -1,  55,  56,
+       57,  -1,  58,  59,  60,  61,  -1,  62,  -1,  63,
+       -1,  64,  -1,  -1,  65,  -1,  66,  67,  -1,  -1,
+       -1,  68,  -1,  69,  -1,  70,  71,  -1,  -1,  72,
+       -1,  73,  74,  75,  -1,  76,  -1,  77,  -1,  -1,
+       78,  79,  -1,  -1,  80,  81,  -1,  82,  83,  84,
+       85,  86,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,
+       -1,  87,  -1,  88,  -1,  -1,  89,  90,  91,  -1,
+       92,  -1,  93,  94,  -1,  -1,  95,  -1,  -1,  96,
+       97,  98,  -1,  99, 100,  -1, 101,  -1, 102, 103,
+      104, 105,  -1,  -1,  -1,  -1,  -1,  -1, 106, 107,
+      108,  -1,  -1, 109,  -1, 110,  -1,  -1,  -1,  -1,
+      111, 112,  -1,  -1,  -1, 113,  -1,  -1,  -1, 114,
+       -1, 115, 116, 117,  -1, 118,  -1, 119, 120,  -1,
+      121,  -1,  -1,  -1,  -1, 122, 123,  -1, 124,  -1,
+       -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1, 125,  -1,
+       -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1, 126,  -1,
+       -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,
+       -1, 127, 128,  -1, 129,  -1,  -1,  -1,  -1,  -1,
+       -1,  -1,  -1,  -1, 130,  -1,  -1,  -1,  -1,  -1,
+       -1,  -1, 131,  -1,  -1,  -1,  -1, 132,  -1,  -1,
+       -1,  -1, 133, 134,  -1,  -1,  -1,  -1, 135,  -1,
        -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,
        -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,
        -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,
-       -1,  -1,  -1, 103,  -1,  -1,  -1,  -1,  -1,  -1,
+       -1,  -1, 136,  -1,  -1,  -1,  -1,  -1,  -1,  -1,
        -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,
        -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,
        -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,
        -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,
        -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,
-       -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,  -1,
-       -1,  -1,  -1,  -1,  -1, 104
+       -1,  -1,  -1,  -1,  -1, 137
     };
 
   if (len <= MAX_WORD_LENGTH && len >= MIN_WORD_LENGTH)
     {
-      int key = hash_tag (str, len);
+      register unsigned int key = hash_tag (str, len);
 
-      if (key <= MAX_HASH_VALUE && key >= 0)
+      if (key <= MAX_HASH_VALUE)
         {
-          int index = lookup[key];
+          register int index = lookup[key];
 
           if (index >= 0)
             {
               if (len == lengthtable[index])
                 {
-                  const char *s = wordlist_tag[index].name + spool_Tag;
+                  register const char *s = wordlist_tag[index].name + spool_Tag;
 
                   if (*str == *s && !memcmp (str + 1, s + 1, len - 1))
                     return &wordlist_tag[index];
@@ -633,9 +822,9 @@ findTag (const char *str, unsigned int len)
             }
         }
     }
-  return 0;
+  return (struct tags *) 0;
 }
-#line 116 "htmltags.gperf"
+#line 149 "htmltags.gperf"
 
 
 
@@ -654,7 +843,12 @@ static const char tagStable[] = {
    "\000/select\000/small\000/span\000/strike\000/strong\000/style"
    "\000/sub\000/sup\000/table\000/tbody\000/td\000/textarea\000/tfoot"
    "\000/th\000/thead\000/title\000/tr\000/tt\000/u\000/ul\000/var"
-   "\000/wbr\000/xmp\000/text\000/comment\000"
+   "\000/wbr\000/xmp\000/article\000/aside\000/audio\000/bdi\000/canvas"
+   "\000/data\000/datalist\000/details\000/dialog\000/figcaption\000/figure"
+   "\000/footer\000/header\000/hgroup\000/main\000/mark\000/meter"
+   "\000/nav\000/output\000/picture\000/progress\000/rp\000/rt\000/ruby"
+   "\000/search\000/section\000/slot\000/source\000/summary\000/template"
+   "\000/time\000/track\000/video\000/text\000/comment\000"
 };
 
 static const unsigned short tagSList[] = {
@@ -668,16 +862,21 @@ static const unsigned short tagSList[] = {
    372, 378, 384, 390, 399, 409, 419, 428, 436, 440, 450, 458,
    461, 468, 479, 484, 487, 490, 496, 504, 512, 519, 525, 533,
    541, 548, 553, 558, 565, 572, 576, 586, 593, 597, 604, 611,
-   615, 619, 622, 626, 631, 636, 641, 647,   1,   4,  10,  19,
-    28,  36,  42,  45,  51,  61,  66,  71,  83,  89,  93, 101,
-   110, 118, 124, 130, 135, 145, 149, 154, 159, 164, 169, 173,
-   177, 181, 188, 198, 204, 210, 217, 227, 231, 235, 239, 243,
-   247, 251, 257, 261, 267, 270, 278, 286, 291, 298, 303, 312,
-   317, 325, 332, 339, 347, 351, 357, 362, 371, 377, 383, 389,
-   398, 408, 418, 427, 435, 439, 449, 457, 460, 467, 478, 483,
-   486, 489, 495, 503, 511, 518, 524, 532, 540, 547, 552, 557,
-   564, 571, 575, 585, 592, 596, 603, 610, 614, 618, 621, 625,
-   630, 635, 640, 646,    0
+   615, 619, 622, 626, 631, 636, 641, 650, 657, 664, 669, 677,
+   683, 693, 702, 710, 722, 730, 738, 746, 754, 760, 766, 773,
+   778, 786, 795, 805, 809, 813, 819, 827, 836, 842, 850, 859,
+   869, 875, 882, 889, 895,   1,   4,  10,  19,  28,  36,  42,
+    45,  51,  61,  66,  71,  83,  89,  93, 101, 110, 118, 124,
+   130, 135, 145, 149, 154, 159, 164, 169, 173, 177, 181, 188,
+   198, 204, 210, 217, 227, 231, 235, 239, 243, 247, 251, 257,
+   261, 267, 270, 278, 286, 291, 298, 303, 312, 317, 325, 332,
+   339, 347, 351, 357, 362, 371, 377, 383, 389, 398, 408, 418,
+   427, 435, 439, 449, 457, 460, 467, 478, 483, 486, 489, 495,
+   503, 511, 518, 524, 532, 540, 547, 552, 557, 564, 571, 575,
+   585, 592, 596, 603, 610, 614, 618, 621, 625, 630, 635, 640,
+   649, 656, 663, 668, 676, 682, 692, 701, 709, 721, 729, 737,
+   745, 753, 759, 765, 772, 777, 785, 794, 804, 808, 812, 818,
+   826, 835, 841, 849, 858, 868, 874, 881, 888, 894,    0
 };
 
 const char* TDE_NO_EXPORT getTagName(unsigned short id)

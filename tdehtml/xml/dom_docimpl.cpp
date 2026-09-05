@@ -1026,6 +1026,17 @@ ElementImpl *DocumentImpl::createHTMLElement( const DOMString &name )
     case ID_MARQUEE:
         n = new HTMLMarqueeElementImpl(docPtr());
         break;
+    case ID_ARTICLE: case ID_ASIDE: case ID_AUDIO: case ID_BDI:
+    case ID_CANVAS: case ID_DATA: case ID_DATALIST: case ID_DETAILS:
+    case ID_DIALOG: case ID_FIGCAPTION: case ID_FIGURE: case ID_FOOTER:
+    case ID_HEADER: case ID_HGROUP: case ID_MAIN: case ID_MARK:
+    case ID_METER: case ID_NAV: case ID_OUTPUT: case ID_PICTURE:
+    case ID_PROGRESS: case ID_RP: case ID_RT: case ID_RUBY:
+    case ID_SEARCH: case ID_SECTION: case ID_SLOT: case ID_SOURCE:
+    case ID_SUMMARY: case ID_TEMPLATE: case ID_TIME: case ID_TRACK:
+    case ID_VIDEO:
+        n = new HTMLGenericElementImpl(docPtr(), id);
+        break;
 // text
     case ID_TEXT:
         kdDebug( 6020 ) << "Use document->createTextNode()" << endl;

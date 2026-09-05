@@ -69,6 +69,10 @@ div {
 	display: block;
 }
 
+[hidden] {
+     display: none;
+}
+
 /* to force a block level context for some cases (broken HTML) */
 
 layer {
@@ -546,4 +550,20 @@ marquee {
   h1, h2, h3,
   h4, h5, h6    { page-break-after: avoid }
   ul, ol, dl    { page-break-before: avoid }
+}
+
+/* HTML5 semantic elements.  These defaults keep the parser/render tree useful
+   even before specialized media, canvas and form-control implementations are
+   available. */
+article, aside, details, dialog, figcaption, figure, footer, header, hgroup,
+main, nav, search, section, summary {
+    display: block;
+}
+
+audio, canvas, meter, output, picture, progress, ruby, video {
+    display: inline-block;
+}
+
+source, track, template {
+    display: none;
 }

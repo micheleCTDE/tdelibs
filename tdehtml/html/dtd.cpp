@@ -149,6 +149,39 @@ const unsigned short TDE_NO_EXPORT DOM::tagPriority[] = {
     1, // ID_VAR
     1, // ID_WBR
     5, // ID_XMP
+    5, // ID_ARTICLE
+    5, // ID_ASIDE
+    1, // ID_AUDIO
+    1, // ID_BDI
+    1, // ID_CANVAS
+    1, // ID_DATA
+    1, // ID_DATALIST
+    5, // ID_DETAILS
+    5, // ID_DIALOG
+    5, // ID_FIGCAPTION
+    5, // ID_FIGURE
+    5, // ID_FOOTER
+    5, // ID_HEADER
+    5, // ID_HGROUP
+    5, // ID_MAIN
+    1, // ID_MARK
+    1, // ID_METER
+    5, // ID_NAV
+    1, // ID_OUTPUT
+    1, // ID_PICTURE
+    1, // ID_PROGRESS
+    1, // ID_RP
+    1, // ID_RT
+    1, // ID_RUBY
+    5, // ID_SEARCH
+    5, // ID_SECTION
+    1, // ID_SLOT
+    0, // ID_SOURCE
+    5, // ID_SUMMARY
+    5, // ID_TEMPLATE
+    1, // ID_TIME
+    0, // ID_TRACK
+    1, // ID_VIDEO
     0, // ID_TEXT
 };
 
@@ -256,6 +289,39 @@ const tagStatus DOM::endTag[] = {
     REQUIRED,  // ID_VAR
     OPTIONAL,  // ID_WBR
     REQUIRED,  // ID_XMP
+    REQUIRED,  // ID_ARTICLE
+    REQUIRED,  // ID_ASIDE
+    REQUIRED,  // ID_AUDIO
+    REQUIRED,  // ID_BDI
+    REQUIRED,  // ID_CANVAS
+    REQUIRED,  // ID_DATA
+    REQUIRED,  // ID_DATALIST
+    REQUIRED,  // ID_DETAILS
+    REQUIRED,  // ID_DIALOG
+    REQUIRED,  // ID_FIGCAPTION
+    REQUIRED,  // ID_FIGURE
+    REQUIRED,  // ID_FOOTER
+    REQUIRED,  // ID_HEADER
+    REQUIRED,  // ID_HGROUP
+    REQUIRED,  // ID_MAIN
+    REQUIRED,  // ID_MARK
+    REQUIRED,  // ID_METER
+    REQUIRED,  // ID_NAV
+    REQUIRED,  // ID_OUTPUT
+    REQUIRED,  // ID_PICTURE
+    REQUIRED,  // ID_PROGRESS
+    REQUIRED,  // ID_RP
+    REQUIRED,  // ID_RT
+    REQUIRED,  // ID_RUBY
+    REQUIRED,  // ID_SEARCH
+    REQUIRED,  // ID_SECTION
+    REQUIRED,  // ID_SLOT
+    FORBIDDEN, // ID_SOURCE
+    REQUIRED,  // ID_SUMMARY
+    REQUIRED,  // ID_TEMPLATE
+    REQUIRED,  // ID_TIME
+    FORBIDDEN, // ID_TRACK
+    REQUIRED,  // ID_VIDEO
     REQUIRED   // ID_TEXT
 };
 
@@ -557,6 +623,34 @@ static bool check_array(ushort child, const ushort *tagList)
     return false;
 }
 
+static bool isHTML5PhrasingElement(ushort id)
+{
+    switch (id) {
+    case ID_AUDIO: case ID_BDI: case ID_CANVAS: case ID_DATA:
+    case ID_DATALIST: case ID_MARK: case ID_METER: case ID_OUTPUT:
+    case ID_PICTURE: case ID_PROGRESS: case ID_RP: case ID_RT:
+    case ID_RUBY: case ID_SLOT: case ID_TIME: case ID_VIDEO:
+        return true;
+    default:
+        return false;
+    }
+}
+
+static bool isHTML5FlowElement(ushort id)
+{
+    if (isHTML5PhrasingElement(id))
+        return true;
+    switch (id) {
+    case ID_ARTICLE: case ID_ASIDE: case ID_DETAILS: case ID_DIALOG:
+    case ID_FIGCAPTION: case ID_FIGURE: case ID_FOOTER: case ID_HEADER:
+    case ID_HGROUP: case ID_MAIN: case ID_NAV: case ID_SEARCH:
+    case ID_SECTION: case ID_SUMMARY: case ID_TEMPLATE:
+        return true;
+    default:
+        return false;
+    }
+}
+
 
 bool DOM::checkChild(ushort tagID, ushort childID, bool strict)
 {
@@ -597,10 +691,10 @@ bool DOM::checkChild(ushort tagID, ushort childID, bool strict)
     case ID_NOBR:
     case ID_WBR:
         // _1 *
-        return check_array(childID, tag_list_1) || check_array(childID, tag_list_6);
+        return check_array(childID, tag_list_1) || check_array(childID, tag_list_6) || isHTML5PhrasingElement(childID);
     case ID_P:
         // P: ( _0 | TABLE | NOSCRIPT) *
-        return check_array(childID, tag_list_0) || (!strict && (childID == ID_TABLE || childID == ID_NOSCRIPT));
+        return check_array(childID, tag_list_0) || isHTML5PhrasingElement(childID) || (!strict && (childID == ID_TABLE || childID == ID_NOSCRIPT));
     case ID_H1:
     case ID_H2:
     case ID_H3:
@@ -608,7 +702,7 @@ bool DOM::checkChild(ushort tagID, ushort childID, bool strict)
     case ID_H5:
     case ID_H6:
         // _0 *
-        return check_array(childID, tag_list_0) ||
+        return check_array(childID, tag_list_0) || isHTML5PhrasingElement(childID) ||
                (!strict && check_array(childID, tag_list_3) && (childID < ID_H1 || childID > ID_H6));
     case ID_BASEFONT:
     case ID_BR:
@@ -623,12 +717,14 @@ bool DOM::checkChild(ushort tagID, ushort childID, bool strict)
     case ID_ISINDEX:
     case ID_BASE:
     case ID_META:
+    case ID_SOURCE:
+    case ID_TRACK:
     case ID_COMMENT:
         // BASEFONT: EMPTY
         return false;
     case ID_BODY:
         // BODY: _1 * + _2
-        return check_array(childID, tag_list_1) || check_array(childID, tag_list_2);
+        return check_array(childID, tag_list_1) || check_array(childID, tag_list_2) || isHTML5FlowElement(childID);
     case ID_ADDRESS:
         // ADDRESS: ( _0 | P ) *
         return check_array(childID, tag_list_0) || childID == ID_P;
@@ -651,8 +747,18 @@ bool DOM::checkChild(ushort tagID, ushort childID, bool strict)
     case ID_NOSCRIPT:
     case ID_CAPTION:
     case ID_MARQUEE:
+    case ID_ARTICLE: case ID_ASIDE: case ID_DETAILS: case ID_DIALOG:
+    case ID_FIGCAPTION: case ID_FIGURE: case ID_FOOTER: case ID_HEADER:
+    case ID_HGROUP: case ID_MAIN: case ID_NAV: case ID_SEARCH:
+    case ID_SECTION: case ID_SUMMARY: case ID_TEMPLATE:
         // DIV: _1 *
-        return check_array(childID, tag_list_1);
+        return check_array(childID, tag_list_1) || isHTML5FlowElement(childID);
+    case ID_AUDIO: case ID_CANVAS: case ID_DATALIST: case ID_OUTPUT:
+    case ID_PICTURE: case ID_SLOT: case ID_VIDEO:
+        return check_array(childID, tag_list_1) || isHTML5FlowElement(childID) || childID == ID_SOURCE || childID == ID_TRACK;
+    case ID_BDI: case ID_DATA: case ID_MARK: case ID_METER:
+    case ID_PROGRESS: case ID_RP: case ID_RT: case ID_RUBY: case ID_TIME:
+        return check_array(childID, tag_list_0) || isHTML5PhrasingElement(childID);
     case ID_MAP:
 	// We accept SCRIPT in client-side image maps as an extension to the DTD.
         // MAP: ( _3 + | AREA + | SCRIPT + )
