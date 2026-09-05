@@ -33,6 +33,7 @@
 #include "debugger.h"
 #include "error_object.h"
 #include "function_object.h"
+#include "json_object.h"
 #include "internal.h"
 #include "lexer.h"
 #include "math_object.h"
@@ -736,6 +737,7 @@ void InterpreterImp::initGlobalObject()
 
   // built-in objects
   global.put(globExec,"Math", Object(new MathObjectImp(globExec,objProto)), DontEnum);
+  global.put(globExec,"JSON", Object(new JSONObjectImp(globExec,objProto,funcProto)), DontEnum);
 }
 
 InterpreterImp::~InterpreterImp()
