@@ -987,7 +987,8 @@ namespace KJS {
 
   class CatchNode : public StatementNode {
   public:
-    CatchNode(const Identifier &i, StatementNode *b) : ident(i), block(b) {}
+    CatchNode(const Identifier &i, StatementNode *b) : ident(i), block(b), hasBinding(true) {}
+    CatchNode(StatementNode *b) : block(b), hasBinding(false) {}
     virtual void ref();
     virtual bool deref();
     virtual Completion execute(ExecState *exec);
@@ -997,6 +998,7 @@ namespace KJS {
   private:
     Identifier ident;
     StatementNode *block;
+    bool hasBinding;
   };
 
   class FinallyNode : public StatementNode {

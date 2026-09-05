@@ -2916,6 +2916,9 @@ Completion CatchNode::execute(ExecState *exec, const Value &arg)
 
   exec->clearException();
 
+  if (!hasBinding)
+    return block->execute(exec);
+
   Object obj(new ObjectImp());
   obj.put(exec, ident, arg, DontDelete);
   exec->context().imp()->pushScope(obj);

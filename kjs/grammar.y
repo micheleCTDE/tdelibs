@@ -635,6 +635,8 @@ DebuggerStatement:
 Catch:
     CATCH '(' IDENT ')' Block      { CatchNode *c; $$ = c = new CatchNode(*$3, $5);
 				     DBG(c,@1,@4); }
+  | CATCH Block                    { CatchNode *c; $$ = c = new CatchNode($2);
+				     DBG(c,@1,@1); }
 ;
 
 Finally:

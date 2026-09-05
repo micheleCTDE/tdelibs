@@ -598,7 +598,10 @@ void ThrowNode::streamTo(SourceStream &s) const
 
 void CatchNode::streamTo(SourceStream &s) const
 {
-  s << SourceStream::Endl << "catch (" << ident << ")" << block;
+  s << SourceStream::Endl << "catch";
+  if (hasBinding)
+    s << " (" << ident << ")";
+  s << block;
 }
 
 void FinallyNode::streamTo(SourceStream &s) const
