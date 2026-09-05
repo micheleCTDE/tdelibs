@@ -27,6 +27,10 @@
 #include "misc/htmltags.h" // ID_*
 #include "misc/htmlattrs.h" // ATTR_*
 #include "html/html_baseimpl.h"
+#include "css/css_stylesheetimpl.h"
+#include "css/css_ruleimpl.h"
+#include "css/cssstyleselector.h"
+#include "dom/css_rule.h"
 #include <kdebug.h>
 #include <tdehtml_part.h>
 
@@ -43,6 +47,111 @@
 #include "tdehtmlpart_p.h"
 
 namespace KJS {
+
+class StaticQueryNodeListImpl : public DOM::NodeListImpl
+{
+public:
+  StaticQueryNodeListImpl(DOM::NodeImpl *root)
+    : DOM::NodeListImpl(root, DOM::NodeListImpl::UNCACHEABLE)
+  {
+    m_nodes.setAutoDelete(false);
+  }
+
+  ~StaticQueryNodeListImpl()
+  {
+    for (DOM::NodeImpl *n = m_nodes.first(); n; n = m_nodes.next())
+      n->deref();
+  }
+
+  void append(DOM::NodeImpl *node)
+  {
+    node->ref();
+    m_nodes.append(node);
+  }
+
+  virtual unsigned long length() const { return m_nodes.count(); }
+  virtual DOM::NodeImpl *item(unsigned long index) const { return m_nodes.at(index); }
+
+protected:
+  virtual bool nodeMatches(DOM::NodeImpl *, bool&) const { return false; }
+
+private:
+  mutable TQPtrList<DOM::NodeImpl> m_nodes;
+};
+
+class SelectorQuery
+{
+public:
+  SelectorQuery(DOM::DocumentImpl *doc, const DOM::DOMString& selector)
+    : m_sheet(0), m_rule(0), m_selectorEngine(0)
+  {
+    if (!doc || selector.isEmpty())
+      return;
+
+    m_sheet = new DOM::CSSStyleSheetImpl(doc);
+    m_sheet->ref();
+
+    int exceptionCode = 0;
+    DOM::DOMString ruleText(selector.string() + " { display: block; }");
+
+    m_sheet->insertRule(ruleText, 0, exceptionCode);
+    if (exceptionCode)
+      return;
+
+    DOM::CSSRuleList rules = m_sheet->cssRules();
+    if (!rules.length())
+      return;
+
+    DOM::CSSRule rule = rules.item(0);
+    if (!rule.handle() || !rule.handle()->isStyleRule())
+      return;
+
+    m_rule = static_cast<DOM::CSSStyleRuleImpl*>(rule.handle());
+    if (!doc->styleSelector())
+      doc->updateStyleSelector();
+    m_selectorEngine = doc->styleSelector();
+  }
+
+  ~SelectorQuery()
+  {
+    if (m_sheet)
+      m_sheet->deref();
+  }
+
+  bool isValid() const { return m_rule && m_selectorEngine; }
+
+  bool matches(DOM::ElementImpl *element)
+  {
+    if (!isValid())
+      return false;
+    TQPtrList<DOM::CSSSelector> *selectors = m_rule->selector();
+    for (DOM::CSSSelector *selector = selectors->first(); selector; selector = selectors->next()) {
+      if (m_selectorEngine->matchesSelector(selector, element))
+        return true;
+    }
+    return false;
+  }
+
+private:
+  DOM::CSSStyleSheetImpl *m_sheet;
+  DOM::CSSStyleRuleImpl *m_rule;
+  tdehtml::CSSStyleSelector *m_selectorEngine;
+};
+
+static void collectSelectorMatches(DOM::NodeImpl *root, SelectorQuery& query,
+                                   StaticQueryNodeListImpl *result, bool firstOnly)
+{
+  for (DOM::NodeImpl *node = root ? root->firstChild() : 0; node; node = node->nextSibling()) {
+    if (node->isElementNode() && query.matches(static_cast<DOM::ElementImpl*>(node))) {
+      result->append(node);
+      if (firstOnly)
+        return;
+    }
+    collectSelectorMatches(node, query, result, firstOnly);
+    if (firstOnly && result->length())
+      return;
+  }
+}
 
 // -------------------------------------------------------------------------
 /* Source for DOMNodeConstantsTable.
@@ -64,7 +173,7 @@ namespace KJS {
 IMPLEMENT_CONSTANT_TABLE(DOMNodeConstants,"DOMNodeConstants")
 // -------------------------------------------------------------------------
 /* Source for DOMNodeProtoTable.
-@begin DOMNodeProtoTable 13
+@begin DOMNodeProtoTable 17
   insertBefore	DOMNode::InsertBefore	DontDelete|Function 2
   replaceChild	DOMNode::ReplaceChild	DontDelete|Function 2
   removeChild	DOMNode::RemoveChild	DontDelete|Function 1
@@ -82,6 +191,10 @@ IMPLEMENT_CONSTANT_TABLE(DOMNodeConstants,"DOMNodeConstants")
 # IE extensions
   contains	DOMNode::Contains		DontDelete|Function 1
   insertAdjacentHTML	DOMNode::InsertAdjacentHTML	DontDelete|Function 2
+  querySelector         DOMNode::QuerySelector          DontDelete|Function 1
+  querySelectorAll      DOMNode::QuerySelectorAll       DontDelete|Function 1
+  matches               DOMNode::Matches                DontDelete|Function 1
+  getElementsByClassName DOMNode::GetElementsByClassName DontDelete|Function 1
 # "DOM level 0" (from Gecko DOM reference; also in WinIE)
   item          DOMNode::Item           DontDelete|Function 1
 @end
@@ -628,6 +741,47 @@ Value DOMNodeProtoFunc::tryCall(ExecState *exec, Object &thisObj, const List &ar
 
       return Undefined();
     }
+    case DOMNode::QuerySelector:
+    case DOMNode::QuerySelectorAll: {
+      DOM::NodeImpl *root = node.handle();
+      DOM::DocumentImpl *doc = root ? root->getDocument() : 0;
+      SelectorQuery query(doc, args[0].toString(exec).string());
+      if (!query.isValid()) {
+        Object err = Error::create(exec, SyntaxError, "Invalid CSS selector");
+        exec->setException(err);
+        return err;
+      }
+
+      StaticQueryNodeListImpl *matches = new StaticQueryNodeListImpl(root);
+      collectSelectorMatches(root, query, matches, id == DOMNode::QuerySelector);
+      if (id == DOMNode::QuerySelector) {
+        DOM::NodeImpl *match = matches->item(0);
+        Value result = match ? getDOMNode(exec, DOM::Node(match)) : Null();
+        delete matches;
+        return result;
+      }
+      return Object(new DOMNodeList(exec, matches));
+    }
+    case DOMNode::Matches: {
+      DOM::NodeImpl *impl = node.handle();
+      if (!impl || !impl->isElementNode())
+        return Boolean(false);
+      SelectorQuery query(impl->getDocument(), args[0].toString(exec).string());
+      if (!query.isValid()) {
+        Object err = Error::create(exec, SyntaxError, "Invalid CSS selector");
+        exec->setException(err);
+        return err;
+      }
+      return Boolean(query.matches(static_cast<DOM::ElementImpl*>(impl)));
+    }
+    case DOMNode::GetElementsByClassName: {
+      DOM::NodeImpl *root = node.handle();
+      if (!root)
+        return Object(new DOMNodeList(exec, static_cast<DOM::NodeListImpl *>(0)));
+
+      DOM::DOMString classNames(args[0].toString(exec).string());
+      return Object(new DOMNodeList(exec, new DOM::ClassNodeListImpl(root, classNames)));
+    }
     case DOMNode::Item:
       return getDOMNode(exec, node.childNodes().item(static_cast<unsigned long>(args[0].toNumber(exec))));
   }
@@ -652,6 +806,9 @@ KJS_IMPLEMENT_PROTOTYPE("DOMNodeList", DOMNodeListProto, DOMNodeListProtoFunc)
 const ClassInfo DOMNodeList::info = { "NodeList", 0, 0, 0 };
 
 DOMNodeList::DOMNodeList(ExecState *exec, const DOM::NodeList& l)
+ : DOMObject(DOMNodeListProto::self(exec)), list(l) { }
+
+DOMNodeList::DOMNodeList(ExecState *exec, DOM::NodeListImpl* l)
  : DOMObject(DOMNodeListProto::self(exec)), list(l) { }
 
 DOMNodeList::~DOMNodeList()

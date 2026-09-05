@@ -185,6 +185,7 @@ void HTMLElementImpl::parseAttribute(AttributeImpl *attr)
           setHasClassList(false);
           setHasClass(false);
         }
+        getDocument()->incDOMTreeVersion();
         break;
     case ATTR_NAME:
         getDocument()->incDOMTreeVersion();

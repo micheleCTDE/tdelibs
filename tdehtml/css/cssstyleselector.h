@@ -131,6 +131,11 @@ namespace tdehtml
 
 	RenderStyle *styleForElement(DOM::ElementImpl *e);
 
+        // Match an already parsed selector against an element without
+        // applying declarations.  This is used by DOM querySelector APIs and
+        // deliberately reuses the renderer's selector semantics.
+        bool matchesSelector(DOM::CSSSelector *selector, DOM::ElementImpl *e);
+
         TQValueVector<int> fontSizes() const { return m_fontSizes; }
 	TQValueVector<int> fixedFontSizes() const { return m_fixedFontSizes; }
 

@@ -59,7 +59,8 @@ namespace KJS {
            Attributes, NamespaceURI, Prefix, LocalName, OwnerDocument, InsertBefore,
            ReplaceChild, RemoveChild, AppendChild, HasAttributes, HasChildNodes,
            CloneNode, Normalize, IsSupported, AddEventListener, RemoveEventListener,
-           DispatchEvent, Contains, InsertAdjacentHTML,
+           DispatchEvent, Contains, InsertAdjacentHTML, QuerySelector,
+           QuerySelectorAll, Matches, GetElementsByClassName,
            OnAbort, OnBlur, OnChange, OnClick, OnDblClick, OnDragDrop, OnError,
            OnFocus, OnKeyDown, OnKeyPress, OnKeyUp, OnLoad, OnMouseDown,
            OnMouseMove, OnMouseOut, OnMouseOver, OnMouseUp, OnMove, OnReset,
@@ -79,6 +80,7 @@ namespace KJS {
   class DOMNodeList : public DOMObject {
   public:
     DOMNodeList(ExecState *, const DOM::NodeList& l);
+    DOMNodeList(ExecState *, DOM::NodeListImpl* l);
     ~DOMNodeList();
     virtual bool hasProperty(ExecState *exec, const Identifier &p) const;
     virtual Value tryGet(ExecState *exec, const Identifier &propertyName) const;

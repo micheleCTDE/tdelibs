@@ -678,6 +678,20 @@ protected:
     DOMString nodeName;
 };
 
+/**
+ * NodeList which lists all Elements with the requested CSS classes.
+ */
+class ClassNodeListImpl : public NodeListImpl
+{
+public:
+    ClassNodeListImpl( NodeImpl *n, const DOMString &classNames );
+
+protected:
+    virtual bool nodeMatches( NodeImpl *testNode, bool& doRecurse ) const;
+
+    DOMString m_classNames;
+};
+
 // Generic NamedNodeMap interface
 // Other classes implement this for more specific situations e.g. attributes
 // of an element

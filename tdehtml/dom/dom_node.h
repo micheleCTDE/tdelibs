@@ -41,6 +41,7 @@ class TQRect;
 namespace KJS {
     class HTMLDocument;
     class Window;
+    class DOMNodeList;
 }
 namespace DOM {
 
@@ -936,6 +937,7 @@ class TDEHTML_EXPORT NodeList
     friend class HTMLDocument;
     friend class KJS::HTMLDocument;
     friend class KJS::Window;
+    friend class KJS::DOMNodeList;
 
 public:
     NodeList();

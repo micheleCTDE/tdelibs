@@ -1072,6 +1072,27 @@ CSSStyleSelector::SelectorMatch CSSStyleSelector::checkSelector(DOM::CSSSelector
     return SelectorFails;
 }
 
+bool CSSStyleSelector::matchesSelector(DOM::CSSSelector *selector, DOM::ElementImpl *e)
+{
+    if (!selector || !e)
+        return false;
+
+    ElementImpl *oldElement = element;
+    RenderStyle::PseudoId oldDynamicPseudo = dynamicPseudo;
+
+    element = e;
+    dynamicPseudo = RenderStyle::NOPSEUDO;
+
+    SelectorMatch match = checkSelector(selector, e, true);
+    bool matched = match == SelectorMatches &&
+                   dynamicPseudo == RenderStyle::NOPSEUDO;
+
+    element = oldElement;
+    dynamicPseudo = oldDynamicPseudo;
+
+    return matched;
+}
+
 void CSSStyleSelector::checkSelector(int selIndex, DOM::ElementImpl * e)
 {
     assert(e == element); // yes, actually

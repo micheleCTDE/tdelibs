@@ -35,6 +35,7 @@
 
 #include <tdeglobal.h>
 #include <kdebug.h>
+#include <tqstringlist.h>
 
 #include "rendering/render_text.h"
 #include "rendering/render_flow.h"
@@ -1865,6 +1866,34 @@ bool NameNodeListImpl::nodeMatches( NodeImpl *testNode, bool& /*doRecurse*/ ) co
 {
     if ( testNode->nodeType() != Node::ELEMENT_NODE ) return false;
     return static_cast<ElementImpl *>(testNode)->getAttribute(ATTR_NAME) == nodeName;
+}
+
+ClassNodeListImpl::ClassNodeListImpl( NodeImpl *n, const DOMString &classNames )
+    : NodeListImpl(n, UNCACHEABLE),
+      m_classNames(classNames)
+{}
+
+bool ClassNodeListImpl::nodeMatches( NodeImpl *testNode, bool& /*doRecurse*/ ) const
+{
+    if ( testNode->nodeType() != Node::ELEMENT_NODE ) return false;
+
+    TQString requested = m_classNames.string().simplifyWhiteSpace();
+    if ( requested.isEmpty() ) return false;
+
+    TQString classes = static_cast<ElementImpl *>(testNode)
+                           ->getAttribute(ATTR_CLASS).string().simplifyWhiteSpace();
+    if ( classes.isEmpty() ) return false;
+
+    TQStringList requestedClasses = TQStringList::split(' ', requested, false);
+    TQStringList actualClasses = TQStringList::split(' ', classes, false);
+
+    for ( TQStringList::ConstIterator it = requestedClasses.begin();
+          it != requestedClasses.end(); ++it ) {
+        if ( !actualClasses.contains(*it) )
+            return false;
+    }
+
+    return true;
 }
 
 // ---------------------------------------------------------------------------
