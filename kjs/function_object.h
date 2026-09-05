@@ -54,9 +54,35 @@ namespace KJS {
     virtual bool implementsCall() const;
     virtual Value call(ExecState *exec, Object &thisObj, const List &args);
 
-    enum { ToString, Apply, Call };
+    enum { ToString, Apply, Call, Bind };
   private:
     int id;
+  };
+
+
+  /**
+   * @internal
+   *
+   * Function object created by Function.prototype.bind().
+   */
+  class BoundFunctionImp : public InternalFunctionImp {
+  public:
+    BoundFunctionImp(FunctionPrototypeImp *funcProto, const Object &target,
+                     const Value &boundThis, const List &boundArgs, int length);
+
+    virtual bool implementsCall() const;
+    virtual Value call(ExecState *exec, Object &thisObj, const List &args);
+    virtual bool implementsConstruct() const;
+    virtual Object construct(ExecState *exec, const List &args);
+    virtual bool implementsHasInstance() const;
+    virtual Boolean hasInstance(ExecState *exec, const Value &value);
+
+  private:
+    List combinedArgs(const List &args) const;
+
+    Object m_target;
+    Value m_boundThis;
+    List m_boundArgs;
   };
 
   /**

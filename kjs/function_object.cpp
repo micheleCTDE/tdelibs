@@ -51,6 +51,10 @@ FunctionPrototypeImp::FunctionPrototypeImp(ExecState *exec)
   putDirect(callPropertyName,
 	    new FunctionProtoFuncImp(exec, this, FunctionProtoFuncImp::Call,     1, callPropertyName),
 	    DontEnum);
+  static const Identifier bindPropertyName("bind");
+  putDirect(bindPropertyName,
+	    new FunctionProtoFuncImp(exec, this, FunctionProtoFuncImp::Bind,     1, bindPropertyName),
+	    DontEnum);
   putDirect(lengthPropertyName, 0, DontDelete|ReadOnly|DontEnum);
 }
 
@@ -173,9 +177,87 @@ Value FunctionProtoFuncImp::call(ExecState *exec, Object &thisObj, const List &a
     result = func.call(exec,callThis,args.copyTail());
     }
     break;
+  case Bind: {
+    Object func = thisObj;
+    if (!func.implementsCall()) {
+      Object err = Error::create(exec,TypeError);
+      exec->setException(err);
+      return err;
+    }
+
+    Value thisArg = args[0];
+    List boundArgs = args.copyTail();
+    int targetLength = func.get(exec,lengthPropertyName).toInteger(exec);
+    int boundLength = targetLength - boundArgs.size();
+    if (boundLength < 0)
+      boundLength = 0;
+
+    result = Object(new BoundFunctionImp(
+        static_cast<FunctionPrototypeImp*>(exec->interpreter()->builtinFunctionPrototype().imp()),
+        func, thisArg, boundArgs, boundLength));
+    }
+    break;
   }
 
   return result;
+}
+
+// ------------------------------ BoundFunctionImp ------------------------------
+
+BoundFunctionImp::BoundFunctionImp(FunctionPrototypeImp *funcProto, const Object &target,
+                                   const Value &boundThis, const List &boundArgs, int length)
+  : InternalFunctionImp(funcProto), m_target(target), m_boundThis(boundThis), m_boundArgs(boundArgs)
+{
+  Value protect(this);
+  putDirect(lengthPropertyName, length, DontDelete|ReadOnly|DontEnum);
+}
+
+List BoundFunctionImp::combinedArgs(const List &args) const
+{
+  List combined;
+  for (ListIterator it = m_boundArgs.begin(); it != m_boundArgs.end(); ++it)
+    combined.append(*it);
+  for (ListIterator it = args.begin(); it != args.end(); ++it)
+    combined.append(*it);
+  return combined;
+}
+
+bool BoundFunctionImp::implementsCall() const
+{
+  return true;
+}
+
+Value BoundFunctionImp::call(ExecState *exec, Object &/*thisObj*/, const List &args)
+{
+  Object callThis;
+  if (m_boundThis.isA(NullType) || m_boundThis.isA(UndefinedType))
+    callThis = exec->dynamicInterpreter()->globalObject();
+  else
+    callThis = m_boundThis.toObject(exec);
+
+  List combined = combinedArgs(args);
+  return m_target.call(exec, callThis, combined);
+}
+
+bool BoundFunctionImp::implementsConstruct() const
+{
+  return m_target.implementsConstruct();
+}
+
+Object BoundFunctionImp::construct(ExecState *exec, const List &args)
+{
+  List combined = combinedArgs(args);
+  return m_target.construct(exec, combined);
+}
+
+bool BoundFunctionImp::implementsHasInstance() const
+{
+  return m_target.implementsHasInstance();
+}
+
+Boolean BoundFunctionImp::hasInstance(ExecState *exec, const Value &value)
+{
+  return m_target.hasInstance(exec, value);
 }
 
 // ------------------------------ FunctionObjectImp ----------------------------
