@@ -621,6 +621,27 @@ void DeclaredFunctionImp::processVarDecls(ExecState *exec)
   body->processVarDecls(exec);
 }
 
+// ------------------------------- ArrowFunctionImp ----------------------------
+
+ArrowFunctionImp::ArrowFunctionImp(ExecState *exec, FunctionBodyNode *b,
+                                   const ScopeChain &sc, const Object &lexicalThis)
+  : DeclaredFunctionImp(exec, Identifier::null(), b, sc),
+    m_lexicalThis(lexicalThis)
+{
+}
+
+Value ArrowFunctionImp::call(ExecState *exec, Object &/*thisObj*/, const List &args)
+{
+  return FunctionImp::call(exec, m_lexicalThis, args);
+}
+
+void ArrowFunctionImp::mark()
+{
+  ObjectImp::mark();
+  if (m_lexicalThis.isValid() && !m_lexicalThis.imp()->marked())
+    m_lexicalThis.imp()->mark();
+}
+
 // ------------------------------- ShadowImp -----------------------------------
 
 namespace KJS {
@@ -727,10 +748,16 @@ ActivationImp::ActivationImp(FunctionImp *function, const List &arguments)
 Value ActivationImp::get(ExecState *exec, const Identifier &propertyName) const
 {
     if (propertyName == argumentsPropertyName) {
-        // check for locally declared arguments property
+        // check for a locally declared arguments property first
         ValueImp *v = getDirect(propertyName);
         if (v)
             return Value(v);
+
+        // Arrow functions do not create their own arguments object.  Returning
+        // the ordinary lookup result lets scope resolution continue with the
+        // enclosing lexical environment.
+        if (!_function->hasArgumentsObject())
+            return ObjectImp::get(exec, propertyName);
 
         // default: return builtin arguments array
         if (!_argumentsObject)
@@ -742,14 +769,14 @@ Value ActivationImp::get(ExecState *exec, const Identifier &propertyName) const
 
 bool ActivationImp::hasProperty(ExecState *exec, const Identifier &propertyName) const
 {
-  if (propertyName == argumentsPropertyName)
+  if (propertyName == argumentsPropertyName && _function->hasArgumentsObject())
     return true;
   return ObjectImp::hasProperty(exec, propertyName);
 }
 
 bool ActivationImp::deleteProperty(ExecState *exec, const Identifier &propertyName)
 {
-  if (propertyName == argumentsPropertyName)
+  if (propertyName == argumentsPropertyName && _function->hasArgumentsObject())
     return false;
   return ObjectImp::deleteProperty(exec, propertyName);
 }

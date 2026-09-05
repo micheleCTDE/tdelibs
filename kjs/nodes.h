@@ -1013,6 +1013,7 @@ namespace KJS {
   private:
     friend class FuncDeclNode;
     friend class FuncExprNode;
+    friend class ArrowFuncExprNode;
     Identifier id;
     ParameterNode *next;
   };
@@ -1054,6 +1055,21 @@ namespace KJS {
     virtual void streamTo(SourceStream &s) const;
   private:
     Identifier ident;
+    ParameterNode *param;
+    FunctionBodyNode *body;
+  };
+
+  class ArrowFuncExprNode : public Node {
+  public:
+    ArrowFuncExprNode(FunctionBodyNode *b)
+      : param(0), body(b) { }
+    ArrowFuncExprNode(ParameterNode *p, FunctionBodyNode *b)
+      : param(p->next), body(b) { p->next = 0; }
+    virtual void ref();
+    virtual bool deref();
+    virtual Value evaluate(ExecState *exec) const;
+    virtual void streamTo(SourceStream &s) const;
+  private:
     ParameterNode *param;
     FunctionBodyNode *body;
   };

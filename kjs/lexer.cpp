@@ -243,6 +243,14 @@ int Lexer::lex()
         shift(2);
         state = InSingleLineComment;
 #endif
+      } else if (current == '(' && isArrowParameterStart()) {
+        shift(1);
+        token = ARROWLPAREN;
+        setDone(Other);
+      } else if (current == '{' && lastToken == ARROW) {
+        shift(1);
+        token = ARROWLBRACE;
+        setDone(Other);
       } else {
         token = matchPunctuator(current, next1, next2, next3);
         if (token != -1) {
@@ -635,6 +643,57 @@ bool Lexer::isOctalDigit(unsigned short c)
   return (c >= '0' && c <= '7');
 }
 
+
+bool Lexer::isArrowParameterStart() const
+{
+  unsigned int p = pos + 1;
+
+  // Arrow parameters supported here are the same simple identifier lists
+  // accepted by FormalParameterList.  Looking through the complete list lets
+  // the LALR(1) parser distinguish `(x)` from `(x) => ...` before reducing x.
+  while (p < length) {
+    while (p < length && (isWhiteSpace(code[p].uc) ||
+                          code[p].uc == '\r' || code[p].uc == '\n'))
+      ++p;
+
+    if (p >= length)
+      return false;
+
+    if (code[p].uc == ')') {
+      ++p;
+      break;
+    }
+
+    if (!isIdentLetter(code[p].uc))
+      return false;
+    ++p;
+    while (p < length &&
+           (isIdentLetter(code[p].uc) || isDecimalDigit(code[p].uc)))
+      ++p;
+
+    while (p < length && (isWhiteSpace(code[p].uc) ||
+                          code[p].uc == '\r' || code[p].uc == '\n'))
+      ++p;
+
+    if (p < length && code[p].uc == ',') {
+      ++p;
+      continue;
+    }
+    if (p < length && code[p].uc == ')') {
+      ++p;
+      break;
+    }
+    return false;
+  }
+
+  // ECMAScript does not allow a line terminator between the parameter list
+  // and the arrow.
+  while (p < length && isWhiteSpace(code[p].uc))
+    ++p;
+
+  return p + 1 < length && code[p].uc == '=' && code[p + 1].uc == '>';
+}
+
 int Lexer::matchPunctuator(unsigned short c1, unsigned short c2,
                               unsigned short c3, unsigned short c4)
 {
@@ -707,6 +766,9 @@ int Lexer::matchPunctuator(unsigned short c1, unsigned short c2,
   } else if (c1 == '<' && c2 == '<') {
     shift(2);
     return LSHIFT;
+  } else if (c1 == '=' && c2 == '>') {
+    shift(2);
+    return ARROW;
   } else if (c1 == '>' && c2 == '>') {
     shift(2);
     return RSHIFT;

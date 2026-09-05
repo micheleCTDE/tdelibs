@@ -110,6 +110,7 @@ using namespace KJS;
 %token RSHIFTEQUAL URSHIFTEQUAL    /* >>= and >>>= */
 %token ANDEQUAL MODEQUAL           /* &= and %= */
 %token XOREQUAL OREQUAL            /* ^= and |= */
+%token ARROW ARROWLPAREN ARROWLBRACE /* => and arrow-function context tokens */
 
 /* terminal types */
 %token <dval> NUMBER
@@ -120,7 +121,7 @@ using namespace KJS;
 %token AUTOPLUSPLUS AUTOMINUSMINUS
 
 /* non-terminal types */
-%type <node>  Literal PrimaryExpr Expr MemberExpr FunctionExpr NewExpr CallExpr
+%type <node>  Literal PrimaryExpr Expr MemberExpr FunctionExpr ArrowFunction NewExpr CallExpr
 %type <node>  ArrayLiteral
 %type <node>  LeftHandSideExpr PostfixExpr UnaryExpr
 %type <node>  MultiplicativeExpr AdditiveExpr
@@ -146,7 +147,7 @@ using namespace KJS;
 %type <init>  Initializer
 %type <func>  FunctionDeclarationInternal
 %type <func>  FunctionDeclaration
-%type <body>  FunctionBody
+%type <body>  FunctionBody ArrowBody
 %type <srcs>  SourceElements
 %type <param> FormalParameterList
 %type <op>    AssignmentOperator
@@ -360,6 +361,7 @@ ConditionalExpr:
 
 AssignmentExpr:
     ConditionalExpr
+  | ArrowFunction
   | LeftHandSideExpr AssignmentOperator AssignmentExpr
                            { $$ = new AssignNode($1, $2, $3);}
 ;
@@ -644,6 +646,29 @@ FunctionExpr:
                        { $$ = new FuncExprNode(*$2, $5); }
   | FUNCTION FUNCEXPRIDENT '(' FormalParameterList ')' FunctionBody
                        { $$ = new FuncExprNode(*$2, $4, $6); }
+;
+
+ArrowFunction:
+    IDENT ARROW ArrowBody
+                       { $$ = new ArrowFuncExprNode(new ParameterNode(*$1), $3); }
+  | ARROWLPAREN ')' ARROW ArrowBody
+                       { $$ = new ArrowFuncExprNode($4); }
+  | ARROWLPAREN FormalParameterList ')' ARROW ArrowBody
+                       { $$ = new ArrowFuncExprNode($2, $5); }
+;
+
+ArrowBody:
+    ARROWLBRACE '}'    { $$ = new FunctionBodyNode(0);
+                         DBG($$, @1, @2); }
+  | ARROWLBRACE SourceElements '}'
+                       { $$ = new FunctionBodyNode($2);
+                         DBG($$, @1, @3); }
+  | AssignmentExpr
+                       { ReturnNode *ret = new ReturnNode($1);
+                         DBG(ret, @1, @1);
+                         SourceElementsNode *elements = new SourceElementsNode(ret);
+                         $$ = new FunctionBodyNode(elements);
+                         DBG($$, @1, @1); }
 ;
 
 FormalParameterList:

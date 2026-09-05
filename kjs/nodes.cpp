@@ -3060,6 +3060,36 @@ Value FuncExprNode::evaluate(ExecState *exec) const
   return ret;
 }
 
+// ----------------------------- ArrowFuncExprNode -----------------------------
+
+void ArrowFuncExprNode::ref()
+{
+  Node::ref();
+  if (param) param->ref();
+  body->ref();
+}
+
+bool ArrowFuncExprNode::deref()
+{
+  if (param && param->deref())
+    delete param;
+  if (body->deref())
+    delete body;
+  return Node::deref();
+}
+
+Value ArrowFuncExprNode::evaluate(ExecState *exec) const
+{
+  ArrowFunctionImp *fimp = new ArrowFunctionImp(
+      exec, body, exec->context().imp()->scopeChain(),
+      exec->context().imp()->thisValue());
+
+  for (const ParameterNode *p = param; p != 0L; p = p->nextParam())
+    fimp->addParameter(p->ident());
+
+  return Value(fimp);
+}
+
 // ----------------------------- SourceElementsNode ---------------------------
 
 SourceElementsNode::SourceElementsNode(StatementNode *s1)

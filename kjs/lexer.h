@@ -106,6 +106,7 @@ namespace KJS {
     void shift(unsigned int p);
     void nextLine();
     int lookupKeyword(const char *);
+    bool isArrowParameterStart() const;
 
     int matchPunctuator(unsigned short c1, unsigned short c2,
                         unsigned short c3, unsigned short c4);

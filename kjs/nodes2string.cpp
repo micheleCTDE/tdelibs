@@ -620,6 +620,11 @@ void FuncExprNode::streamTo(SourceStream &s) const
     << ")" << body;
 }
 
+void ArrowFuncExprNode::streamTo(SourceStream &s) const
+{
+  s << "(" << param << ") => " << body;
+}
+
 void SourceElementsNode::streamTo(SourceStream &s) const
 {
   for (const SourceElementsNode *n = this; n; n = n->elements)

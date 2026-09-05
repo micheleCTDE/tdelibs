@@ -86,10 +86,13 @@
      MODEQUAL = 312,
      XOREQUAL = 313,
      OREQUAL = 314,
-     IDENT = 315,
-     FUNCEXPRIDENT = 316,
-     AUTOPLUSPLUS = 317,
-     AUTOMINUSMINUS = 318
+     ARROW = 315,
+     ARROWLPAREN = 316,
+     ARROWLBRACE = 317,
+     IDENT = 318,
+     FUNCEXPRIDENT = 319,
+     AUTOPLUSPLUS = 320,
+     AUTOMINUSMINUS = 321
    };
 #endif
 /* Tokens.  */
@@ -150,10 +153,13 @@
 #define MODEQUAL 312
 #define XOREQUAL 313
 #define OREQUAL 314
-#define IDENT 315
-#define FUNCEXPRIDENT 316
-#define AUTOPLUSPLUS 317
-#define AUTOMINUSMINUS 318
+#define ARROW 315
+#define ARROWLPAREN 316
+#define ARROWLBRACE 317
+#define IDENT 318
+#define FUNCEXPRIDENT 319
+#define AUTOPLUSPLUS 320
+#define AUTOMINUSMINUS 321
 
 
 
@@ -188,8 +194,8 @@ typedef union YYSTYPE {
   CatchNode           *cnode;
   FinallyNode         *fnode;
 } YYSTYPE;
-/* Line 1447 of yacc.c.  */
-#line 193 "grammar.tab.h"
+/* Line 1403 of yacc.c.  */
+#line 199 "grammar.tab.h"
 # define yystype YYSTYPE /* obsolescent; will be withdrawn */
 # define YYSTYPE_IS_DECLARED 1
 # define YYSTYPE_IS_TRIVIAL 1

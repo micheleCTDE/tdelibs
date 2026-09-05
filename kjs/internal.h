@@ -399,6 +399,7 @@ namespace KJS {
 
     virtual bool implementsCall() const;
     virtual Value call(ExecState *exec, Object &thisObj, const List &args);
+    virtual bool hasArgumentsObject() const { return true; }
 
     void addParameter(const Identifier &n);
     Identifier parameterProperty(int index) const;
@@ -441,6 +442,20 @@ namespace KJS {
     KJS_EXPORT static const ClassInfo info;
   private:
     virtual void processVarDecls(ExecState *exec);
+  };
+
+  class ArrowFunctionImp : public DeclaredFunctionImp {
+  public:
+    ArrowFunctionImp(ExecState *exec, FunctionBodyNode *b, const ScopeChain &sc,
+                     const Object &lexicalThis);
+
+    bool implementsConstruct() const { return false; }
+    virtual Value call(ExecState *exec, Object &thisObj, const List &args);
+    virtual bool hasArgumentsObject() const { return false; }
+    virtual void mark();
+
+  private:
+    Object m_lexicalThis;
   };
 
   class ActivationImp;
