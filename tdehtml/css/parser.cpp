@@ -224,6 +224,14 @@ using namespace DOM;
 
 int DOM::getPropertyID(const char *tagStr, int len)
 {
+    // Accept the standardized names for properties that TDEHTML already
+    // implements internally under legacy names.  Keeping the existing
+    // property IDs avoids any ABI churn while making modern stylesheets work.
+    if (len == 15 && !strncmp(tagStr, "background-size", 15))
+        return CSS_PROP__TDEHTML_BACKGROUND_SIZE;
+    if (len == 13 && !strncmp(tagStr, "overflow-wrap", 13))
+        return CSS_PROP_WORD_WRAP;
+
     const struct props *propsPtr = findProp(tagStr, len);
     if (!propsPtr)
         return 0;
