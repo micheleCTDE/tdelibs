@@ -462,7 +462,7 @@ void VarDeclListNode::streamTo(SourceStream &s) const
 
 void VarStatementNode::streamTo(SourceStream &s) const
 {
-  s << SourceStream::Endl << "var " << list << ";";
+  s << SourceStream::Endl << (lexical ? "let " : "var ") << list << ";";
 }
 
 void BlockNode::streamTo(SourceStream &s) const

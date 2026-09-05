@@ -264,6 +264,15 @@ void StatementNode::processFuncDecl(ExecState *)
 {
 }
 
+bool StatementNode::hasLexicalDeclarations() const
+{
+  return false;
+}
+
+void StatementNode::processLexicalDecls(ExecState *, Object &)
+{
+}
+
 // ----------------------------- NullNode -------------------------------------
 
 Value NullNode::evaluate(ExecState *) const
@@ -1928,7 +1937,9 @@ bool VarDeclNode::deref()
 // ECMA 12.2
 Value VarDeclNode::evaluate(ExecState *exec) const
 {
-  Object variable = Object::dynamicCast(exec->context().imp()->variableObject());
+  Object variable = varType == VarDeclNode::Lexical
+      ? Object(exec->context().imp()->scopeChain().top())
+      : Object::dynamicCast(exec->context().imp()->variableObject());
 
   Value val;
   if (init) {
@@ -1961,6 +1972,9 @@ Value VarDeclNode::evaluate(ExecState *exec) const
 
 void VarDeclNode::processVarDecls(ExecState *exec)
 {
+  if (varType == VarDeclNode::Lexical)
+    return;
+
   Object variable = exec->context().variableObject();
   // ### use getDirect()? Check attributes?
   // ### avoid duplication with actions performed in evaluate()?
@@ -1973,6 +1987,15 @@ void VarDeclNode::processVarDecls(ExecState *exec)
     // TODO: check for forbidden redeclaration of consts
     variable.put(exec, ident, Undefined(), flags);
   }
+}
+
+void VarDeclNode::processLexicalDecl(ExecState *exec, Object &scope)
+{
+  if (varType != VarDeclNode::Lexical)
+    return;
+
+  if (!scope.hasProperty(exec, ident))
+    scope.put(exec, ident, Undefined(), DontDelete);
 }
 
 // ----------------------------- VarDeclListNode ------------------------------
@@ -2016,6 +2039,12 @@ void VarDeclListNode::processVarDecls(ExecState *exec)
     n->var->processVarDecls(exec);
 }
 
+void VarDeclListNode::processLexicalDecls(ExecState *exec, Object &scope)
+{
+  for (VarDeclListNode *n = this; n; n = n->list)
+    n->var->processLexicalDecl(exec, scope);
+}
+
 // ----------------------------- VarStatementNode -----------------------------
 
 void VarStatementNode::ref()
@@ -2045,7 +2074,14 @@ Completion VarStatementNode::execute(ExecState *exec)
 
 void VarStatementNode::processVarDecls(ExecState *exec)
 {
-  list->processVarDecls(exec);
+  if (!lexical)
+    list->processVarDecls(exec);
+}
+
+void VarStatementNode::processLexicalDecls(ExecState *exec, Object &scope)
+{
+  if (lexical)
+    list->processLexicalDecls(exec, scope);
 }
 
 // ----------------------------- BlockNode ------------------------------------
@@ -2081,9 +2117,20 @@ Completion BlockNode::execute(ExecState *exec)
   if (!source)
     return Completion(Normal);
 
-  source->processFuncDecl(exec);
+  if (!source->hasLexicalDeclarations()) {
+    source->processFuncDecl(exec);
+    return source->execute(exec);
+  }
 
-  return source->execute(exec);
+  Object lexicalScope(new ObjectImp());
+  source->processLexicalDecls(exec, lexicalScope);
+  exec->context().imp()->pushScope(lexicalScope);
+
+  source->processFuncDecl(exec);
+  Completion completion = source->execute(exec);
+
+  exec->context().imp()->popScope();
+  return completion;
 }
 
 void BlockNode::processVarDecls(ExecState *exec)
@@ -3311,4 +3358,19 @@ void SourceElementsNode::processVarDecls(ExecState *exec)
 {
   for (SourceElementsNode *n = this; n; n = n->elements)
     n->element->processVarDecls(exec);
+}
+
+bool SourceElementsNode::hasLexicalDeclarations() const
+{
+  for (const SourceElementsNode *n = this; n; n = n->elements) {
+    if (n->element->hasLexicalDeclarations())
+      return true;
+  }
+  return false;
+}
+
+void SourceElementsNode::processLexicalDecls(ExecState *exec, Object &scope)
+{
+  for (SourceElementsNode *n = this; n; n = n->elements)
+    n->element->processLexicalDecls(exec, scope);
 }

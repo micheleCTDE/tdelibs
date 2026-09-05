@@ -41,63 +41,64 @@
      NEW = 267,
      VAR = 268,
      CONST = 269,
-     CONTINUE = 270,
-     FUNCTION = 271,
-     RETURN = 272,
-     VOID = 273,
-     DELETE = 274,
-     IF = 275,
-     THIS = 276,
-     DO = 277,
-     WHILE = 278,
-     ELSE = 279,
-     IN = 280,
-     INSTANCEOF = 281,
-     TYPEOF = 282,
-     SWITCH = 283,
-     WITH = 284,
-     RESERVED = 285,
-     THROW = 286,
-     TRY = 287,
-     CATCH = 288,
-     FINALLY = 289,
-     DEBUGGER = 290,
-     EQEQ = 291,
-     NE = 292,
-     STREQ = 293,
-     STRNEQ = 294,
-     LE = 295,
-     GE = 296,
-     OR = 297,
-     AND = 298,
-     PLUSPLUS = 299,
-     MINUSMINUS = 300,
-     LSHIFT = 301,
-     RSHIFT = 302,
-     URSHIFT = 303,
-     PLUSEQUAL = 304,
-     MINUSEQUAL = 305,
-     MULTEQUAL = 306,
-     DIVEQUAL = 307,
-     LSHIFTEQUAL = 308,
-     RSHIFTEQUAL = 309,
-     URSHIFTEQUAL = 310,
-     ANDEQUAL = 311,
-     MODEQUAL = 312,
-     XOREQUAL = 313,
-     OREQUAL = 314,
-     ARROW = 315,
-     ARROWLPAREN = 316,
-     ARROWLBRACE = 317,
-     OPTIONALCHAIN = 318,
-     TEMPLATE_NO_SUBST = 319,
-     TEMPLATE_HEAD = 320,
-     TEMPLATE_MIDDLE = 321,
-     TEMPLATE_TAIL = 322,
-     IDENT = 323,
-     FUNCEXPRIDENT = 324,
-     AUTOPLUSPLUS = 325,
-     AUTOMINUSMINUS = 326
+     LET = 270,
+     CONTINUE = 271,
+     FUNCTION = 272,
+     RETURN = 273,
+     VOID = 274,
+     DELETE = 275,
+     IF = 276,
+     THIS = 277,
+     DO = 278,
+     WHILE = 279,
+     ELSE = 280,
+     IN = 281,
+     INSTANCEOF = 282,
+     TYPEOF = 283,
+     SWITCH = 284,
+     WITH = 285,
+     RESERVED = 286,
+     THROW = 287,
+     TRY = 288,
+     CATCH = 289,
+     FINALLY = 290,
+     DEBUGGER = 291,
+     EQEQ = 292,
+     NE = 293,
+     STREQ = 294,
+     STRNEQ = 295,
+     LE = 296,
+     GE = 297,
+     OR = 298,
+     AND = 299,
+     PLUSPLUS = 300,
+     MINUSMINUS = 301,
+     LSHIFT = 302,
+     RSHIFT = 303,
+     URSHIFT = 304,
+     PLUSEQUAL = 305,
+     MINUSEQUAL = 306,
+     MULTEQUAL = 307,
+     DIVEQUAL = 308,
+     LSHIFTEQUAL = 309,
+     RSHIFTEQUAL = 310,
+     URSHIFTEQUAL = 311,
+     ANDEQUAL = 312,
+     MODEQUAL = 313,
+     XOREQUAL = 314,
+     OREQUAL = 315,
+     ARROW = 316,
+     ARROWLPAREN = 317,
+     ARROWLBRACE = 318,
+     OPTIONALCHAIN = 319,
+     TEMPLATE_NO_SUBST = 320,
+     TEMPLATE_HEAD = 321,
+     TEMPLATE_MIDDLE = 322,
+     TEMPLATE_TAIL = 323,
+     IDENT = 324,
+     FUNCEXPRIDENT = 325,
+     AUTOPLUSPLUS = 326,
+     AUTOMINUSMINUS = 327
    };
 #endif
 /* Tokens.  */
@@ -113,63 +114,64 @@
 #define NEW 267
 #define VAR 268
 #define CONST 269
-#define CONTINUE 270
-#define FUNCTION 271
-#define RETURN 272
-#define VOID 273
-#define DELETE 274
-#define IF 275
-#define THIS 276
-#define DO 277
-#define WHILE 278
-#define ELSE 279
-#define IN 280
-#define INSTANCEOF 281
-#define TYPEOF 282
-#define SWITCH 283
-#define WITH 284
-#define RESERVED 285
-#define THROW 286
-#define TRY 287
-#define CATCH 288
-#define FINALLY 289
-#define DEBUGGER 290
-#define EQEQ 291
-#define NE 292
-#define STREQ 293
-#define STRNEQ 294
-#define LE 295
-#define GE 296
-#define OR 297
-#define AND 298
-#define PLUSPLUS 299
-#define MINUSMINUS 300
-#define LSHIFT 301
-#define RSHIFT 302
-#define URSHIFT 303
-#define PLUSEQUAL 304
-#define MINUSEQUAL 305
-#define MULTEQUAL 306
-#define DIVEQUAL 307
-#define LSHIFTEQUAL 308
-#define RSHIFTEQUAL 309
-#define URSHIFTEQUAL 310
-#define ANDEQUAL 311
-#define MODEQUAL 312
-#define XOREQUAL 313
-#define OREQUAL 314
-#define ARROW 315
-#define ARROWLPAREN 316
-#define ARROWLBRACE 317
-#define OPTIONALCHAIN 318
-#define TEMPLATE_NO_SUBST 319
-#define TEMPLATE_HEAD 320
-#define TEMPLATE_MIDDLE 321
-#define TEMPLATE_TAIL 322
-#define IDENT 323
-#define FUNCEXPRIDENT 324
-#define AUTOPLUSPLUS 325
-#define AUTOMINUSMINUS 326
+#define LET 270
+#define CONTINUE 271
+#define FUNCTION 272
+#define RETURN 273
+#define VOID 274
+#define DELETE 275
+#define IF 276
+#define THIS 277
+#define DO 278
+#define WHILE 279
+#define ELSE 280
+#define IN 281
+#define INSTANCEOF 282
+#define TYPEOF 283
+#define SWITCH 284
+#define WITH 285
+#define RESERVED 286
+#define THROW 287
+#define TRY 288
+#define CATCH 289
+#define FINALLY 290
+#define DEBUGGER 291
+#define EQEQ 292
+#define NE 293
+#define STREQ 294
+#define STRNEQ 295
+#define LE 296
+#define GE 297
+#define OR 298
+#define AND 299
+#define PLUSPLUS 300
+#define MINUSMINUS 301
+#define LSHIFT 302
+#define RSHIFT 303
+#define URSHIFT 304
+#define PLUSEQUAL 305
+#define MINUSEQUAL 306
+#define MULTEQUAL 307
+#define DIVEQUAL 308
+#define LSHIFTEQUAL 309
+#define RSHIFTEQUAL 310
+#define URSHIFTEQUAL 311
+#define ANDEQUAL 312
+#define MODEQUAL 313
+#define XOREQUAL 314
+#define OREQUAL 315
+#define ARROW 316
+#define ARROWLPAREN 317
+#define ARROWLBRACE 318
+#define OPTIONALCHAIN 319
+#define TEMPLATE_NO_SUBST 320
+#define TEMPLATE_HEAD 321
+#define TEMPLATE_MIDDLE 322
+#define TEMPLATE_TAIL 323
+#define IDENT 324
+#define FUNCEXPRIDENT 325
+#define AUTOPLUSPLUS 326
+#define AUTOMINUSMINUS 327
 
 
 
@@ -205,7 +207,7 @@ typedef union YYSTYPE {
   FinallyNode         *fnode;
 } YYSTYPE;
 /* Line 1403 of yacc.c.  */
-#line 209 "grammar.tab.h"
+#line 211 "grammar.tab.h"
 # define yystype YYSTYPE /* obsolescent; will be withdrawn */
 # define YYSTYPE_IS_DECLARED 1
 # define YYSTYPE_IS_TRIVIAL 1

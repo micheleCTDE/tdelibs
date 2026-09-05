@@ -143,6 +143,8 @@ namespace KJS {
     virtual Completion execute(ExecState *exec) = 0;
     void pushLabel(const Identifier &id) { ls.push(id); }
     virtual void processFuncDecl(ExecState *exec);
+    virtual bool hasLexicalDeclarations() const;
+    virtual void processLexicalDecls(ExecState *exec, Object &scope);
   protected:
     LabelStack ls;
   private:
@@ -713,12 +715,13 @@ namespace KJS {
 
   class VarDeclNode : public Node {
   public:
-    enum Type { Variable, Constant };
+    enum Type { Variable, Constant, Lexical };
     VarDeclNode(const Identifier &id, AssignExprNode *in, Type t);
     virtual void ref();
     virtual bool deref();
     virtual Value evaluate(ExecState *exec) const;
     virtual void processVarDecls(ExecState *exec);
+    void processLexicalDecl(ExecState *exec, Object &scope);
     virtual void streamTo(SourceStream &s) const;
   private:
     Type varType;
@@ -736,6 +739,7 @@ namespace KJS {
     virtual bool deref();
     virtual Value evaluate(ExecState *exec) const;
     virtual void processVarDecls(ExecState *exec);
+    void processLexicalDecls(ExecState *exec, Object &scope);
     virtual void streamTo(SourceStream &s) const;
   private:
     friend class ForNode;
@@ -746,14 +750,18 @@ namespace KJS {
 
   class VarStatementNode : public StatementNode {
   public:
-    VarStatementNode(VarDeclListNode *l) : list(l->list) { l->list = nullptr; }
+    VarStatementNode(VarDeclListNode *l, bool isLexical = false)
+      : list(l->list), lexical(isLexical) { l->list = nullptr; }
     virtual void ref();
     virtual bool deref();
     virtual Completion execute(ExecState *exec);
     virtual void processVarDecls(ExecState *exec);
+    virtual bool hasLexicalDeclarations() const { return lexical; }
+    virtual void processLexicalDecls(ExecState *exec, Object &scope);
     virtual void streamTo(SourceStream &s) const;
   private:
     VarDeclListNode *list;
+    bool lexical;
   };
 
   class BlockNode : public StatementNode {
@@ -1124,6 +1132,8 @@ namespace KJS {
     Completion execute(ExecState *exec);
     virtual void processFuncDecl(ExecState *exec);
     virtual void processVarDecls(ExecState *exec);
+    virtual bool hasLexicalDeclarations() const;
+    virtual void processLexicalDecls(ExecState *exec, Object &scope);
     virtual void streamTo(SourceStream &s) const;
   private:
     friend class BlockNode;

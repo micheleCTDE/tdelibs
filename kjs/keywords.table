@@ -26,6 +26,7 @@ do		DO
 while		WHILE
 else		ELSE
 in		IN
+let		LET
 switch		SWITCH
 throw		THROW
 try		TRY

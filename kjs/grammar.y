@@ -89,7 +89,7 @@ using namespace KJS;
 %token STRING NUMBER
 
 /* keywords */
-%token BREAK CASE DEFAULT FOR NEW VAR CONST CONTINUE
+%token BREAK CASE DEFAULT FOR NEW VAR CONST LET CONTINUE
 %token FUNCTION RETURN VOID DELETE
 %token IF THIS DO WHILE ELSE IN INSTANCEOF TYPEOF
 %token SWITCH WITH RESERVED
@@ -136,7 +136,7 @@ using namespace KJS;
 %type <fnode> Finally
 
 %type <stat>  Statement Block
-%type <stat>  VariableStatement ConstStatement EmptyStatement ExprStatement
+%type <stat>  VariableStatement ConstStatement LetStatement EmptyStatement ExprStatement
 %type <stat>  IfStatement IterationStatement ContinueStatement
 %type <stat>  BreakStatement ReturnStatement WithStatement
 %type <stat>  SwitchStatement LabelledStatement
@@ -155,8 +155,8 @@ using namespace KJS;
 %type <prog>  Program
 %type <args>  Arguments
 %type <alist> ArgumentList
-%type <vlist> VariableDeclarationList ConstDeclarationList
-%type <decl>  VariableDeclaration ConstDeclaration
+%type <vlist> VariableDeclarationList ConstDeclarationList LetDeclarationList
+%type <decl>  VariableDeclaration ConstDeclaration LetDeclaration
 %type <cblk>  CaseBlock
 %type <ccl>   CaseClause DefaultClause
 %type <clist> CaseClauses  CaseClausesOpt
@@ -425,6 +425,7 @@ Statement:
     Block
   | VariableStatement
   | ConstStatement 
+  | LetStatement
   | EmptyStatement
   | ExprStatement
   | IfStatement
@@ -494,6 +495,29 @@ ConstDeclarationList:
 ConstDeclaration:
     IDENT                          { $$ = new VarDeclNode(*$1, nullptr, VarDeclNode::Constant); }
   | IDENT Initializer              { $$ = new VarDeclNode(*$1, $2, VarDeclNode::Constant); }
+;
+
+LetStatement:
+    LET LetDeclarationList ';'     { $$ = new VarStatementNode($2, true);
+                                      DBG($$, @1, @3); }
+  | LET LetDeclarationList error   { if (automatic()) {
+                                          $$ = new VarStatementNode($2, true);
+                                          DBG($$, @1, @2);
+                                        } else {
+                                          YYABORT;
+                                        }
+                                      }
+;
+
+LetDeclarationList:
+    LetDeclaration                 { $$ = new VarDeclListNode($1); }
+  | LetDeclarationList ',' LetDeclaration
+                                   { $$ = new VarDeclListNode($1, $3); }
+;
+
+LetDeclaration:
+    IDENT                          { $$ = new VarDeclNode(*$1, 0, VarDeclNode::Lexical); }
+  | IDENT Initializer              { $$ = new VarDeclNode(*$1, $2, VarDeclNode::Lexical); }
 ;
 
 Initializer:
