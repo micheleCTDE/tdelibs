@@ -397,6 +397,38 @@ namespace KJS {
     ArgumentsNode *args;
   };
 
+  class OptionalChainSegment {
+  public:
+    enum Type { Property, Call };
+    OptionalChainSegment(const Identifier &i, bool o)
+      : type(Property), optional(o), ident(i), args(0), next(0) {}
+    OptionalChainSegment(ArgumentsNode *a, bool o)
+      : type(Call), optional(o), args(a), next(0) {}
+
+    Type type;
+    bool optional;
+    Identifier ident;
+    ArgumentsNode *args;
+    OptionalChainSegment *next;
+  };
+
+  class OptionalChainNode : public Node {
+  public:
+    OptionalChainNode(Node *base, const Identifier &ident, bool optional);
+    OptionalChainNode(Node *base, ArgumentsNode *args, bool optional);
+    virtual ~OptionalChainNode();
+    void appendProperty(const Identifier &ident, bool optional);
+    void appendCall(ArgumentsNode *args, bool optional);
+    virtual void ref();
+    virtual bool deref();
+    virtual Value evaluate(ExecState *exec) const;
+    virtual void streamTo(SourceStream &s) const;
+  private:
+    Node *base;
+    OptionalChainSegment *first;
+    OptionalChainSegment *last;
+  };
+
   class PostfixNode : public Node {
   public:
     PostfixNode(Node *e, Operator o) : expr(e), oper(o) {}

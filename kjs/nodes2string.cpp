@@ -219,6 +219,20 @@ void FunctionCallNode::streamTo(SourceStream &s) const
   s << expr << args;
 }
 
+void OptionalChainNode::streamTo(SourceStream &s) const
+{
+  s << base;
+  for (OptionalChainSegment *segment = first; segment; segment = segment->next) {
+    if (segment->type == OptionalChainSegment::Property)
+      s << (segment->optional ? "?." : ".") << segment->ident;
+    else {
+      if (segment->optional)
+        s << "?.";
+      s << segment->args;
+    }
+  }
+}
+
 void PostfixNode::streamTo(SourceStream &s) const
 {
   s << expr;

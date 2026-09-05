@@ -769,6 +769,9 @@ int Lexer::matchPunctuator(unsigned short c1, unsigned short c2,
   } else if (c1 == '=' && c2 == '>') {
     shift(2);
     return ARROW;
+  } else if (c1 == '?' && c2 == '.') {
+    shift(2);
+    return OPTIONALCHAIN;
   } else if (c1 == '>' && c2 == '>') {
     shift(2);
     return RSHIFT;

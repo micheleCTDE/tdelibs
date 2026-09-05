@@ -871,6 +871,129 @@ Value FunctionCallNode::evaluate(ExecState *exec) const
   return result;
 }
 
+// --------------------------- OptionalChainNode ------------------------------
+
+OptionalChainNode::OptionalChainNode(Node *b, const Identifier &i, bool optional)
+  : base(b)
+{
+  first = last = new OptionalChainSegment(i, optional);
+}
+
+OptionalChainNode::OptionalChainNode(Node *b, ArgumentsNode *a, bool optional)
+  : base(b)
+{
+  first = last = new OptionalChainSegment(a, optional);
+}
+
+OptionalChainNode::~OptionalChainNode()
+{
+  OptionalChainSegment *segment = first;
+  while (segment) {
+    OptionalChainSegment *next = segment->next;
+    delete segment;
+    segment = next;
+  }
+}
+
+void OptionalChainNode::appendProperty(const Identifier &ident, bool optional)
+{
+  OptionalChainSegment *segment = new OptionalChainSegment(ident, optional);
+  last->next = segment;
+  last = segment;
+}
+
+void OptionalChainNode::appendCall(ArgumentsNode *args, bool optional)
+{
+  OptionalChainSegment *segment = new OptionalChainSegment(args, optional);
+  last->next = segment;
+  last = segment;
+}
+
+void OptionalChainNode::ref()
+{
+  Node::ref();
+  if (base)
+    base->ref();
+  for (OptionalChainSegment *segment = first; segment; segment = segment->next) {
+    if (segment->args)
+      segment->args->ref();
+  }
+}
+
+bool OptionalChainNode::deref()
+{
+  if (base && base->deref())
+    delete base;
+  for (OptionalChainSegment *segment = first; segment; segment = segment->next) {
+    if (segment->args && segment->args->deref())
+      delete segment->args;
+  }
+  return Node::deref();
+}
+
+Value OptionalChainNode::evaluate(ExecState *exec) const
+{
+  Reference ref = base->evaluateReference(exec);
+  KJS_CHECKEXCEPTIONVALUE
+
+  Value current = ref.getValue(exec);
+  KJS_CHECKEXCEPTIONVALUE
+
+  Value thisValue = Null();
+  bool hasThisValue = false;
+  if (ref.isMutable()) {
+    thisValue = ref.getBase(exec);
+    KJS_CHECKEXCEPTIONVALUE
+    hasThisValue = true;
+  }
+
+  for (OptionalChainSegment *segment = first; segment; segment = segment->next) {
+    if (segment->optional &&
+        (current.type() == UndefinedType || current.type() == NullType))
+      return Undefined();
+
+    if (segment->type == OptionalChainSegment::Property) {
+      if (current.type() == UndefinedType || current.type() == NullType)
+        return throwError(exec, TypeError, "Attempted to access property on null or undefined object");
+
+      Object object = current.toObject(exec);
+      KJS_CHECKEXCEPTIONVALUE
+      current = object.get(exec, segment->ident);
+      KJS_CHECKEXCEPTIONVALUE
+      thisValue = object;
+      hasThisValue = true;
+      continue;
+    }
+
+    if (current.type() != ObjectType)
+      return throwError(exec, TypeError, "Optional chain value is not an object and cannot be called");
+
+    Object function = Object(static_cast<ObjectImp *>(current.imp()));
+    if (!function.implementsCall())
+      return throwError(exec, TypeError, "Optional chain object does not allow calls");
+
+    List arguments = segment->args->evaluateList(exec);
+    KJS_CHECKEXCEPTIONVALUE
+
+    Value callThis = Null();
+    if (hasThisValue)
+      callThis = thisValue;
+    if (callThis.type() == ObjectType &&
+        Object::dynamicCast(callThis).inherits(&ActivationImp::info))
+      callThis = Null();
+    if (callThis.type() != ObjectType)
+      callThis = exec->dynamicInterpreter()->globalObject();
+
+    Object thisObject = Object::dynamicCast(callThis);
+    current = function.call(exec, thisObject, arguments);
+    KJS_CHECKEXCEPTIONVALUE
+    thisValue = Null();
+    hasThisValue = false;
+  }
+
+  return current;
+}
+
 // ----------------------------- PostfixNode ----------------------------------
 
 void PostfixNode::ref()

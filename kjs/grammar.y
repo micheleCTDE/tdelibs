@@ -110,7 +110,7 @@ using namespace KJS;
 %token RSHIFTEQUAL URSHIFTEQUAL    /* >>= and >>>= */
 %token ANDEQUAL MODEQUAL           /* &= and %= */
 %token XOREQUAL OREQUAL            /* ^= and |= */
-%token ARROW ARROWLPAREN ARROWLBRACE /* => and arrow-function context tokens */
+%token ARROW ARROWLPAREN ARROWLBRACE OPTIONALCHAIN /* => and ?. */
 
 /* terminal types */
 %token <dval> NUMBER
@@ -121,7 +121,7 @@ using namespace KJS;
 %token AUTOPLUSPLUS AUTOMINUSMINUS
 
 /* non-terminal types */
-%type <node>  Literal PrimaryExpr Expr MemberExpr FunctionExpr ArrowFunction NewExpr CallExpr
+%type <node>  Literal PrimaryExpr Expr MemberExpr FunctionExpr ArrowFunction NewExpr CallExpr OptionalChainExpr
 %type <node>  ArrayLiteral
 %type <node>  LeftHandSideExpr PostfixExpr UnaryExpr
 %type <node>  MultiplicativeExpr AdditiveExpr
@@ -246,6 +246,21 @@ CallExpr:
   | CallExpr '.' IDENT             { $$ = new AccessorNode2($1, *$3); }
 ;
 
+OptionalChainExpr:
+    MemberExpr OPTIONALCHAIN IDENT { $$ = new OptionalChainNode($1, *$3, true); }
+  | CallExpr OPTIONALCHAIN IDENT   { $$ = new OptionalChainNode($1, *$3, true); }
+  | MemberExpr OPTIONALCHAIN Arguments
+                                   { $$ = new OptionalChainNode($1, $3, true); }
+  | CallExpr OPTIONALCHAIN Arguments
+                                   { $$ = new OptionalChainNode($1, $3, true); }
+  | OptionalChainExpr '.' IDENT    { static_cast<OptionalChainNode *>($1)->appendProperty(*$3, false); $$ = $1; }
+  | OptionalChainExpr OPTIONALCHAIN IDENT
+                                   { static_cast<OptionalChainNode *>($1)->appendProperty(*$3, true); $$ = $1; }
+  | OptionalChainExpr Arguments    { static_cast<OptionalChainNode *>($1)->appendCall($2, false); $$ = $1; }
+  | OptionalChainExpr OPTIONALCHAIN Arguments
+                                   { static_cast<OptionalChainNode *>($1)->appendCall($3, true); $$ = $1; }
+;
+
 Arguments:
     '(' ')'                        { $$ = new ArgumentsNode(); }
   | '(' ArgumentList ')'           { $$ = new ArgumentsNode($2); }
@@ -259,6 +274,7 @@ ArgumentList:
 LeftHandSideExpr:
     NewExpr
   | CallExpr
+  | OptionalChainExpr
 ;
 
 PostfixExpr:    /* TODO: no line terminator here */
