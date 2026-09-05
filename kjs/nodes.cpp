@@ -574,6 +574,28 @@ Value PropertyValueNode::evaluate(ExecState *exec) const
   Object obj = exec->lexicalInterpreter()->builtinObject().construct(exec, List::empty());
 
   for (const PropertyValueNode *p = this; p; p = p->list) {
+    if (p->spread) {
+      Value v = p->assign->evaluate(exec);
+      KJS_CHECKEXCEPTIONVALUE
+
+      // Object spread ignores null and undefined sources.
+      if (v.isA(NullType) || v.isA(UndefinedType))
+        continue;
+
+      Object source = v.toObject(exec);
+      KJS_CHECKEXCEPTIONVALUE
+      ReferenceList properties = source.propList(exec, false);
+      ReferenceListIterator it = properties.begin();
+      while (it != properties.end()) {
+        Identifier name = it->getPropertyName(exec);
+        it++;
+        Value value = source.get(exec, name);
+        KJS_CHECKEXCEPTIONVALUE
+        obj.put(exec, name, value);
+      }
+      continue;
+    }
+
     Value n = p->name->evaluate(exec);
     KJS_CHECKEXCEPTIONVALUE
     Value v = p->assign->evaluate(exec);

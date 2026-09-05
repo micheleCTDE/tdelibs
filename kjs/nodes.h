@@ -279,9 +279,13 @@ namespace KJS {
   public:
     // list is circular during construction, cut in ObjectLiteralNode ctor
     PropertyValueNode(PropertyNode *n, Node *a)
-      : name(n), assign(a), list(this) { }
+      : name(n), assign(a), list(this), spread(false) { }
     PropertyValueNode(PropertyNode *n, Node *a, PropertyValueNode *l)
-      : name(n), assign(a), list(l->list) { l->list = this; }
+      : name(n), assign(a), list(l->list), spread(false) { l->list = this; }
+    PropertyValueNode(Node *a)
+      : name(0), assign(a), list(this), spread(true) { }
+    PropertyValueNode(Node *a, PropertyValueNode *l)
+      : name(0), assign(a), list(l->list), spread(true) { l->list = this; }
     virtual void ref();
     virtual bool deref();
     virtual Value evaluate(ExecState *exec) const;
@@ -291,6 +295,7 @@ namespace KJS {
     PropertyNode *name;
     Node *assign;
     PropertyValueNode *list;
+    bool spread;
   };
 
   class PropertyNode : public Node {

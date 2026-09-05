@@ -232,8 +232,11 @@ Elision:
 
 PropertyNameAndValueList:
     PropertyName ':' AssignmentExpr     { $$ = new PropertyValueNode($1, $3); }
+  | '.' '.' '.' AssignmentExpr          { $$ = new PropertyValueNode($4); }
   | PropertyNameAndValueList ',' PropertyName ':' AssignmentExpr
                                    { $$ = new PropertyValueNode($3, $5, $1); }
+  | PropertyNameAndValueList ',' '.' '.' '.' AssignmentExpr
+                                   { $$ = new PropertyValueNode($6, $1); }
 ;
 
 PropertyName:

@@ -175,8 +175,12 @@ void ObjectLiteralNode::streamTo(SourceStream &s) const
 
 void PropertyValueNode::streamTo(SourceStream &s) const
 {
-  for (const PropertyValueNode *n = this; n; n = n->list)
-    s << n->name << ": " << n->assign;
+  for (const PropertyValueNode *n = this; n; n = n->list) {
+    if (n->spread)
+      s << "..." << n->assign;
+    else
+      s << n->name << ": " << n->assign;
+  }
 }
 
 void PropertyNode::streamTo(SourceStream &s) const
