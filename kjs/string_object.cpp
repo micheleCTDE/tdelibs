@@ -24,6 +24,7 @@
 #include "types.h"
 #include "interpreter.h"
 #include "operations.h"
+#include "lexer.h"
 #include "regexp.h"
 #include "regexp_object.h"
 #include "string_object.h"
@@ -123,7 +124,7 @@ ReferenceList StringInstanceImp::propList(ExecState *exec, bool recursive)
 // ------------------------------ StringPrototypeImp ---------------------------
 const ClassInfo StringPrototypeImp::info = {"String", &StringInstanceImp::info, &stringTable, 0};
 /* Source for string_object.lut.h
-@begin stringTable 28
+@begin stringTable 29
   toString		StringProtoFuncImp::ToString	DontEnum|Function	0
   valueOf		StringProtoFuncImp::ValueOf	DontEnum|Function	0
   charAt		StringProtoFuncImp::CharAt	DontEnum|Function	1
@@ -143,6 +144,7 @@ const ClassInfo StringPrototypeImp::info = {"String", &StringInstanceImp::info, 
   toLocaleLowerCase	StringProtoFuncImp::ToLocaleLowerCase DontEnum|Function	0
   toLocaleUpperCase     StringProtoFuncImp::ToLocaleUpperCase DontEnum|Function	0
   localeCompare         StringProtoFuncImp::LocaleCompare  DontEnum|Function       1
+  trim                  StringProtoFuncImp::Trim           DontEnum|Function       0
 #
 # Under here: html extension, should only exist if KJS_PURE_ECMA is not defined
 # I guess we need to generate two hashtables in the .lut.h file, and use #ifdef
@@ -254,6 +256,26 @@ Value StringProtoFuncImp::call(ExecState *exec, Object &thisObj, const List &arg
         s += it->dispatchToString(exec);
     }
     result = String(s);
+    break;
+  }
+  case Trim: {
+    int first = 0;
+    int last = s.size();
+    while (first < last) {
+      const unsigned short c = s[first].unicode();
+      if (!Lexer::isWhiteSpace(c) && c != 0x000a && c != 0x000d &&
+          c != 0x2028 && c != 0x2029)
+        break;
+      ++first;
+    }
+    while (last > first) {
+      const unsigned short c = s[last - 1].unicode();
+      if (!Lexer::isWhiteSpace(c) && c != 0x000a && c != 0x000d &&
+          c != 0x2028 && c != 0x2029)
+        break;
+      --last;
+    }
+    result = String(s.substr(first, last - first));
     break;
   }
   case IndexOf:

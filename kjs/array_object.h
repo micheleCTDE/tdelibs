@@ -43,7 +43,9 @@ namespace KJS {
     virtual Value call(ExecState *exec, Object &thisObj, const List &args);
 
     enum { ToString, ToLocaleString, Concat, Join, Pop, Push,
-	   Reverse, Shift, Slice, Sort, Splice, UnShift };
+	   Reverse, Shift, Slice, Sort, Splice, UnShift,
+	   IndexOf, LastIndexOf, Every, Some, ForEach, Map, Filter,
+	   Reduce, ReduceRight };
   private:
     int id;
   };
@@ -59,6 +61,19 @@ namespace KJS {
     virtual bool implementsCall() const;
     virtual Value call(ExecState *exec, Object &thisObj, const List &args);
 
+  };
+
+  class ArrayObjectFuncImp : public InternalFunctionImp {
+  public:
+    ArrayObjectFuncImp(ExecState *exec, FunctionPrototypeImp *funcProto,
+                       int i, int len, const Identifier &ident);
+    virtual bool implementsCall() const;
+    virtual Value call(ExecState *exec, Object &thisObj, const List &args);
+
+    enum { IsArray };
+
+  private:
+    int id;
   };
 
 } // namespace

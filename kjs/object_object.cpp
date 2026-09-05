@@ -140,6 +140,9 @@ ObjectObjectImp::ObjectObjectImp(ExecState * /*exec*/,
 
   // no. of arguments for constructor
   putDirect(lengthPropertyName, NumberImp::one(), ReadOnly|DontDelete|DontEnum);
+
+  putDirect("keys", new ObjectObjectFuncImp(0, funcProto, ObjectObjectFuncImp::Keys,
+                                             1, "keys"), DontEnum);
 }
 
 
@@ -201,3 +204,51 @@ Value ObjectObjectImp::call(ExecState *exec, Object &/*thisObj*/, const List &ar
   return result;
 }
 
+// ------------------------------ ObjectObjectFuncImp -------------------------
+
+ObjectObjectFuncImp::ObjectObjectFuncImp(ExecState * /*exec*/,
+                                         FunctionPrototypeImp *funcProto,
+                                         int i, int len, const Identifier &ident)
+  : InternalFunctionImp(funcProto), id(i)
+{
+  Value protect(this);
+  putDirect(lengthPropertyName, NumberImp::create(len), DontDelete|ReadOnly|DontEnum);
+  putDirect(namePropertyName, new StringImp(ident.ustring()), DontDelete|ReadOnly|DontEnum);
+}
+
+bool ObjectObjectFuncImp::implementsCall() const
+{
+  return true;
+}
+
+Value ObjectObjectFuncImp::call(ExecState *exec, Object &/*thisObj*/, const List &args)
+{
+  switch (id) {
+  case Keys: {
+    if (args[0].type() == NullType || args[0].type() == UndefinedType) {
+      Object err = Error::create(exec, TypeError, "Object.keys called on null or undefined");
+      exec->setException(err);
+      return err;
+    }
+
+    Object object = args[0].toObject(exec);
+    if (exec->hadException())
+      return exec->exception();
+
+    Object result = Object::dynamicCast(
+      exec->lexicalInterpreter()->builtinArray().construct(exec, List::empty()));
+    ReferenceList properties = object.propList(exec, false);
+    unsigned index = 0;
+    ReferenceListIterator it = properties.begin();
+    while (it != properties.end()) {
+      Identifier name = it->getPropertyName(exec);
+      it++;
+      result.put(exec, index++, String(name.ustring()));
+    }
+    result.put(exec, lengthPropertyName, Number(index), DontEnum | DontDelete);
+    return result;
+  }
+  }
+
+  return Undefined();
+}

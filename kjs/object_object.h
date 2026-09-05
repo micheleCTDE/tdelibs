@@ -78,6 +78,20 @@ namespace KJS {
     virtual Value call(ExecState *exec, Object &thisObj, const List &args);
   };
 
+  class ObjectObjectFuncImp : public InternalFunctionImp {
+  public:
+    ObjectObjectFuncImp(ExecState *exec, FunctionPrototypeImp *funcProto,
+                        int i, int len, const Identifier &ident);
+
+    virtual bool implementsCall() const;
+    virtual Value call(ExecState *exec, Object &thisObj, const List &args);
+
+    enum { Keys };
+
+  private:
+    int id;
+  };
+
 } // namespace
 
 #endif

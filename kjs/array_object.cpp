@@ -410,7 +410,7 @@ unsigned ArrayInstanceImp::pushUndefinedObjectsToEnd(ExecState *exec)
 const ClassInfo ArrayPrototypeImp::info = {"Array", &ArrayInstanceImp::info, &arrayTable, 0};
 
 /* Source for array_object.lut.h
-@begin arrayTable 17
+@begin arrayTable 26
   toString       ArrayProtoFuncImp::ToString       DontEnum|Function 0
   toLocaleString ArrayProtoFuncImp::ToLocaleString DontEnum|Function 0
   concat         ArrayProtoFuncImp::Concat         DontEnum|Function 1
@@ -423,6 +423,15 @@ const ClassInfo ArrayPrototypeImp::info = {"Array", &ArrayInstanceImp::info, &ar
   sort           ArrayProtoFuncImp::Sort           DontEnum|Function 1
   splice         ArrayProtoFuncImp::Splice         DontEnum|Function 2
   unshift        ArrayProtoFuncImp::UnShift        DontEnum|Function 1
+  indexOf        ArrayProtoFuncImp::IndexOf        DontEnum|Function 1
+  lastIndexOf    ArrayProtoFuncImp::LastIndexOf    DontEnum|Function 1
+  every          ArrayProtoFuncImp::Every          DontEnum|Function 1
+  some           ArrayProtoFuncImp::Some           DontEnum|Function 1
+  forEach        ArrayProtoFuncImp::ForEach        DontEnum|Function 1
+  map            ArrayProtoFuncImp::Map            DontEnum|Function 1
+  filter         ArrayProtoFuncImp::Filter         DontEnum|Function 1
+  reduce         ArrayProtoFuncImp::Reduce         DontEnum|Function 1
+  reduceRight    ArrayProtoFuncImp::ReduceRight    DontEnum|Function 1
 @end
 */
 
@@ -810,6 +819,148 @@ Value ArrayProtoFuncImp::call(ExecState *exec, Object &thisObj, const List &args
     thisObj.put(exec, lengthPropertyName, result, DontEnum | DontDelete);
     break;
   }
+  case IndexOf:
+  case LastIndexOf: {
+    if (!length) {
+      result = Number(-1);
+      break;
+    }
+
+    const Value searchElement = args[0];
+    int n;
+    if (id == IndexOf) {
+      n = args[1].type() == UndefinedType ? 0 : args[1].toInteger(exec);
+      if (n >= static_cast<int>(length)) {
+        result = Number(-1);
+        break;
+      }
+      int k = n >= 0 ? n : maxInt(static_cast<int>(length) + n, 0);
+      for (; k < static_cast<int>(length); ++k) {
+        if (thisObj.hasProperty(exec, static_cast<unsigned>(k)) &&
+            strictEqual(exec, thisObj.get(exec, static_cast<unsigned>(k)), searchElement)) {
+          result = Number(k);
+          return result;
+        }
+      }
+    } else {
+      n = args[1].type() == UndefinedType ? static_cast<int>(length) - 1 : args[1].toInteger(exec);
+      if (n < 0)
+        n = static_cast<int>(length) + n;
+      else if (n >= static_cast<int>(length))
+        n = static_cast<int>(length) - 1;
+      for (int k = n; k >= 0; --k) {
+        if (thisObj.hasProperty(exec, static_cast<unsigned>(k)) &&
+            strictEqual(exec, thisObj.get(exec, static_cast<unsigned>(k)), searchElement)) {
+          result = Number(k);
+          return result;
+        }
+      }
+    }
+    result = Number(-1);
+    break;
+  }
+  case Every:
+  case Some:
+  case ForEach:
+  case Map:
+  case Filter: {
+    Object callback = Object::dynamicCast(args[0]);
+    if (!callback.isValid() || !callback.implementsCall()) {
+      Object err = Error::create(exec, TypeError, "Array callback must be a function");
+      exec->setException(err);
+      return err;
+    }
+
+    Object callbackThis = (args[1].type() == UndefinedType || args[1].type() == NullType)
+      ? exec->dynamicInterpreter()->globalObject()
+      : args[1].toObject(exec);
+    Object output;
+    unsigned outputIndex = 0;
+    if (id == Map || id == Filter)
+      output = Object::dynamicCast(exec->lexicalInterpreter()->builtinArray().construct(exec, List::empty()));
+
+    for (unsigned k = 0; k < length; ++k) {
+      if (!thisObj.hasProperty(exec, k))
+        continue;
+
+      Value element = thisObj.get(exec, k);
+      List callbackArgs;
+      callbackArgs.append(element);
+      callbackArgs.append(Number(k));
+      callbackArgs.append(thisObj);
+      Value callbackResult = callback.call(exec, callbackThis, callbackArgs);
+      if (exec->hadException())
+        return callbackResult;
+
+      if (id == Every && !callbackResult.toBoolean(exec))
+        return Boolean(false);
+      if (id == Some && callbackResult.toBoolean(exec))
+        return Boolean(true);
+      if (id == Map)
+        output.put(exec, k, callbackResult);
+      else if (id == Filter && callbackResult.toBoolean(exec))
+        output.put(exec, outputIndex++, element);
+    }
+
+    if (id == Every)
+      result = Boolean(true);
+    else if (id == Some)
+      result = Boolean(false);
+    else if (id == ForEach)
+      result = Undefined();
+    else {
+      if (id == Map)
+        output.put(exec, lengthPropertyName, Number(length), DontEnum | DontDelete);
+      else
+        output.put(exec, lengthPropertyName, Number(outputIndex), DontEnum | DontDelete);
+      result = output;
+    }
+    break;
+  }
+  case Reduce:
+  case ReduceRight: {
+    Object callback = Object::dynamicCast(args[0]);
+    if (!callback.isValid() || !callback.implementsCall()) {
+      Object err = Error::create(exec, TypeError, "Array reduce callback must be a function");
+      exec->setException(err);
+      return err;
+    }
+
+    int k = id == Reduce ? 0 : static_cast<int>(length) - 1;
+    const int step = id == Reduce ? 1 : -1;
+    Value accumulator;
+
+    if (args.size() > 1) {
+      accumulator = args[1];
+    } else {
+      while (k >= 0 && k < static_cast<int>(length) &&
+             !thisObj.hasProperty(exec, static_cast<unsigned>(k)))
+        k += step;
+      if (k < 0 || k >= static_cast<int>(length)) {
+        Object err = Error::create(exec, TypeError, "Reduce of empty array with no initial value");
+        exec->setException(err);
+        return err;
+      }
+      accumulator = thisObj.get(exec, static_cast<unsigned>(k));
+      k += step;
+    }
+
+    Object callbackThis = exec->dynamicInterpreter()->globalObject();
+    for (; k >= 0 && k < static_cast<int>(length); k += step) {
+      if (!thisObj.hasProperty(exec, static_cast<unsigned>(k)))
+        continue;
+      List callbackArgs;
+      callbackArgs.append(accumulator);
+      callbackArgs.append(thisObj.get(exec, static_cast<unsigned>(k)));
+      callbackArgs.append(Number(k));
+      callbackArgs.append(thisObj);
+      accumulator = callback.call(exec, callbackThis, callbackArgs);
+      if (exec->hadException())
+        return accumulator;
+    }
+    result = accumulator;
+    break;
+  }
   default:
     assert(0);
     break;
@@ -830,6 +981,9 @@ ArrayObjectImp::ArrayObjectImp(ExecState *exec,
 
   // no. of arguments for constructor
   put(exec,lengthPropertyName, Number(1), ReadOnly|DontDelete|DontEnum);
+  putDirect("isArray", new ArrayObjectFuncImp(exec, funcProto,
+                                               ArrayObjectFuncImp::IsArray,
+                                               1, "isArray"), DontEnum);
 }
 
 bool ArrayObjectImp::implementsConstruct() const
@@ -865,4 +1019,29 @@ Value ArrayObjectImp::call(ExecState *exec, Object &/*thisObj*/, const List &arg
 {
   // equivalent to 'new Array(....)'
   return construct(exec,args);
+}
+
+ArrayObjectFuncImp::ArrayObjectFuncImp(ExecState * /*exec*/,
+                                       FunctionPrototypeImp *funcProto,
+                                       int i, int len, const Identifier &ident)
+  : InternalFunctionImp(funcProto), id(i)
+{
+  Value protect(this);
+  putDirect(lengthPropertyName, NumberImp::create(len), DontDelete|ReadOnly|DontEnum);
+  putDirect(namePropertyName, new StringImp(ident.ustring()), DontDelete|ReadOnly|DontEnum);
+}
+
+bool ArrayObjectFuncImp::implementsCall() const
+{
+  return true;
+}
+
+Value ArrayObjectFuncImp::call(ExecState * /*exec*/, Object &/*thisObj*/, const List &args)
+{
+  switch (id) {
+  case IsArray:
+    return Boolean(args[0].type() == ObjectType &&
+                   Object::dynamicCast(args[0]).inherits(&ArrayInstanceImp::info));
+  }
+  return Boolean(false);
 }
