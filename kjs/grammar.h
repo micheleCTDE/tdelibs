@@ -90,10 +90,14 @@
      ARROWLPAREN = 316,
      ARROWLBRACE = 317,
      OPTIONALCHAIN = 318,
-     IDENT = 319,
-     FUNCEXPRIDENT = 320,
-     AUTOPLUSPLUS = 321,
-     AUTOMINUSMINUS = 322
+     TEMPLATE_NO_SUBST = 319,
+     TEMPLATE_HEAD = 320,
+     TEMPLATE_MIDDLE = 321,
+     TEMPLATE_TAIL = 322,
+     IDENT = 323,
+     FUNCEXPRIDENT = 324,
+     AUTOPLUSPLUS = 325,
+     AUTOMINUSMINUS = 326
    };
 #endif
 /* Tokens.  */
@@ -158,10 +162,14 @@
 #define ARROWLPAREN 316
 #define ARROWLBRACE 317
 #define OPTIONALCHAIN 318
-#define IDENT 319
-#define FUNCEXPRIDENT 320
-#define AUTOPLUSPLUS 321
-#define AUTOMINUSMINUS 322
+#define TEMPLATE_NO_SUBST 319
+#define TEMPLATE_HEAD 320
+#define TEMPLATE_MIDDLE 321
+#define TEMPLATE_TAIL 322
+#define IDENT 323
+#define FUNCEXPRIDENT 324
+#define AUTOPLUSPLUS 325
+#define AUTOMINUSMINUS 326
 
 
 
@@ -197,7 +205,7 @@ typedef union YYSTYPE {
   FinallyNode         *fnode;
 } YYSTYPE;
 /* Line 1403 of yacc.c.  */
-#line 201 "grammar.tab.h"
+#line 209 "grammar.tab.h"
 # define yystype YYSTYPE /* obsolescent; will be withdrawn */
 # define YYSTYPE_IS_DECLARED 1
 # define YYSTYPE_IS_TRIVIAL 1

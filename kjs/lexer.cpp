@@ -62,7 +62,8 @@ int kjsyylex()
 Lexer::Lexer()
   : yylineno(1),
     size8(128), size16(128), restrKeyword(false),
-    convertNextIdentifier(false), stackToken(-1), lastToken(-1), pos(0),
+    convertNextIdentifier(false), stackToken(-1), lastToken(-1),
+    foundBad(false), templateExpression(false), templateBraceDepth(0), pos(0),
     code(nullptr), length(0),
 #ifndef KJS_PURE_ECMA
     bol(true),
@@ -109,6 +110,8 @@ void Lexer::setCode(const UChar *c, unsigned int len)
   stackToken = -1;
   lastToken = -1;
   foundBad = false;
+  templateExpression = false;
+  templateBraceDepth = 0;
   pos = 0;
   code = c;
   length = len;
@@ -215,6 +218,15 @@ int Lexer::lex()
           token = ';';
           setDone(Other);
         }
+      } else if ((!templateExpression && current == '`') ||
+                 (templateExpression && current == '}' && templateBraceDepth == 0)) {
+        // Whitespace and comments may precede a template literal or the closing
+        // brace of an interpolation, so detect template chunks from Start
+        // rather than only at entry to lex().
+        int templateToken = scanTemplateChunk(templateExpression);
+        if (templateToken >= 0)
+          lastToken = templateToken;
+        return templateToken;
       } else if (current == '"' || current == '\'') {
         state = InString;
         stringType = current;
@@ -243,6 +255,14 @@ int Lexer::lex()
         shift(2);
         state = InSingleLineComment;
 #endif
+      } else if (templateExpression && current == '{') {
+        ++templateBraceDepth;
+        token = '{';
+        setDone(Other);
+      } else if (templateExpression && current == '}' && templateBraceDepth > 0) {
+        --templateBraceDepth;
+        token = '}';
+        setDone(Other);
       } else if (current == '(' && isArrowParameterStart()) {
         shift(1);
         token = ARROWLPAREN;
@@ -643,6 +663,89 @@ bool Lexer::isOctalDigit(unsigned short c)
   return (c >= '0' && c <= '7');
 }
 
+
+int Lexer::scanTemplateChunk(bool continuation)
+{
+  // Skip the opening backtick, or the '}' that ended an interpolation.
+  shift(1);
+
+  while (current != -1) {
+    if (current == '`') {
+      shift(1);
+      templateExpression = false;
+      templateBraceDepth = 0;
+      kjsyylval.ustr = makeUString(buffer16, pos16);
+      kjsyylloc.first_line = yylineno;
+      kjsyylloc.last_line = yylineno;
+      return continuation ? TEMPLATE_TAIL : TEMPLATE_NO_SUBST;
+    }
+
+    if (current == '$' && next1 == '{') {
+      shift(2);
+      templateExpression = true;
+      templateBraceDepth = 0;
+      kjsyylval.ustr = makeUString(buffer16, pos16);
+      kjsyylloc.first_line = yylineno;
+      kjsyylloc.last_line = yylineno;
+      return continuation ? TEMPLATE_MIDDLE : TEMPLATE_HEAD;
+    }
+
+    if (current == '\\') {
+      shift(1);
+      if (current == -1)
+        break;
+
+      if (current == '\r' || current == '\n') {
+        int first = current;
+        nextLine();
+        shift(1);
+        if ((first == '\r' && current == '\n') ||
+            (first == '\n' && current == '\r'))
+          shift(1);
+        continue;
+      }
+
+      if (current == 'x' && isHexDigit(next1) && isHexDigit(next2)) {
+        record16(convertHex(next1, next2));
+        shift(3);
+        continue;
+      }
+
+      if (current == 'u' &&
+          pos + 4 < length &&
+          isHexDigit(code[pos + 1].uc) && isHexDigit(code[pos + 2].uc) &&
+          isHexDigit(code[pos + 3].uc) && isHexDigit(code[pos + 4].uc)) {
+        record16(convertUnicode(code[pos + 1].uc, code[pos + 2].uc,
+                                code[pos + 3].uc, code[pos + 4].uc));
+        shift(5);
+        continue;
+      }
+
+      record16(singleEscape(current));
+      shift(1);
+      continue;
+    }
+
+    if (current == '\r' || current == '\n') {
+      int first = current;
+      record16(current);
+      nextLine();
+      shift(1);
+      if ((first == '\r' && current == '\n') ||
+          (first == '\n' && current == '\r')) {
+        record16(current);
+        shift(1);
+      }
+      continue;
+    }
+
+    record16(current);
+    shift(1);
+  }
+
+  foundBad = true;
+  return -1;
+}
 
 bool Lexer::isArrowParameterStart() const
 {

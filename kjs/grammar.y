@@ -115,13 +115,14 @@ using namespace KJS;
 /* terminal types */
 %token <dval> NUMBER
 %token <ustr> STRING
+%token <ustr> TEMPLATE_NO_SUBST TEMPLATE_HEAD TEMPLATE_MIDDLE TEMPLATE_TAIL
 %token <ident> IDENT FUNCEXPRIDENT
 
 /* automatically inserted semicolon */
 %token AUTOPLUSPLUS AUTOMINUSMINUS
 
 /* non-terminal types */
-%type <node>  Literal PrimaryExpr Expr MemberExpr FunctionExpr ArrowFunction NewExpr CallExpr OptionalChainExpr
+%type <node>  Literal PrimaryExpr TemplateLiteral TemplateTail Expr MemberExpr FunctionExpr ArrowFunction NewExpr CallExpr OptionalChainExpr
 %type <node>  ArrayLiteral
 %type <node>  LeftHandSideExpr PostfixExpr UnaryExpr
 %type <node>  MultiplicativeExpr AdditiveExpr
@@ -181,10 +182,25 @@ Literal:
                                      $$ = new RegExpNode(UString('=')+l->pattern,l->flags);}
 ;
 
+TemplateLiteral:
+    TEMPLATE_NO_SUBST              { $$ = new StringNode($1); }
+  | TEMPLATE_HEAD AssignmentExpr TemplateTail
+                                   { $$ = AddNode::create(new StringNode($1),
+                                                          AddNode::create($2, $3, '+'), '+'); }
+;
+
+TemplateTail:
+    TEMPLATE_TAIL                  { $$ = new StringNode($1); }
+  | TEMPLATE_MIDDLE AssignmentExpr TemplateTail
+                                   { $$ = AddNode::create(new StringNode($1),
+                                                          AddNode::create($2, $3, '+'), '+'); }
+;
+
 PrimaryExpr:
     THIS                           { $$ = new ThisNode(); }
   | IDENT                          { $$ = new ResolveNode(*$1); }
   | Literal
+  | TemplateLiteral
   | ArrayLiteral
   | '(' Expr ')'                   { $$ = new GroupNode($2); }
   | '{' '}'                        { $$ = new ObjectLiteralNode(); }
