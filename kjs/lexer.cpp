@@ -569,7 +569,17 @@ int Lexer::lex()
     }
     break;
   case IdentifierOrKeyword:
-    if ((token = Lookup::find(&mainTable, buffer16, pos16)) < 0) {
+    if ((token = Lookup::find(&mainTable, buffer16, pos16)) >= 0 &&
+        lastToken == '.') {
+      // Reserved words are valid IdentifierNames in property access.
+      // Return them as identifiers after '.', while keeping their keyword
+      // meaning in all other contexts.
+      token = IDENT;
+      kjsyylval.ident = makeIdentifier(buffer16, pos16);
+      convertNextIdentifier = false;
+      break;
+    }
+    if (token < 0) {
   case Identifier:
       // Lookup for keyword failed, means this is an identifier
       // Apply anonymous-function hack below (convert the identifier)
