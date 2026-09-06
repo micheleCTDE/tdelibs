@@ -48,6 +48,8 @@ namespace KJS {
   class FunctionImp;
   class Parameter;
   class Debugger;
+  class PromiseInstanceImp;
+  struct PromiseJob;
 
   // ---------------------------------------------------------------------------
   //                            Primitive impls
@@ -308,6 +310,10 @@ namespace KJS {
     void addSourceCode(SourceCode *code);
     void removeSourceCode(SourceCode *code);
 
+    void enqueuePromiseJob(const Value &handler, const Value &argument,
+                           PromiseInstanceImp *promise, bool fulfilled);
+    void drainPromiseJobs(ExecState *exec);
+
     void setContext(ContextImp *c) { _context = c; }
 
   private:
@@ -365,6 +371,10 @@ namespace KJS {
 
     int recursion;
     SourceCode *sources;
+
+    PromiseJob *promiseJobsHead;
+    PromiseJob *promiseJobsTail;
+    bool drainingPromiseJobs;
   };
 
   class AttachedInterpreter;

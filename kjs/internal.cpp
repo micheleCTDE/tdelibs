@@ -40,6 +40,7 @@
 #include "number_object.h"
 #include "object.h"
 #include "object_object.h"
+#include "promise_object.h"
 #include "operations.h"
 #include "regexp_object.h"
 #include "string_object.h"
@@ -51,6 +52,18 @@ extern int kjsyyparse();
 using namespace KJS;
 
 namespace KJS {
+
+struct PromiseJob {
+  PromiseJob(const Value &h, const Value &a, PromiseInstanceImp *p, bool f)
+    : handler(h), argument(a), promise(p), fulfilled(f), next(0) {}
+
+  Value handler;
+  Value argument;
+  PromiseInstanceImp *promise;
+  bool fulfilled;
+  PromiseJob *next;
+};
+
   /* work around some strict alignment requirements
      for double variables on some architectures (e.g. PA-RISC) */
   typedef union { unsigned char b[8]; double d; } kjs_double_t;
@@ -563,7 +576,10 @@ InterpreterImp::InterpreterImp(Interpreter *interp, const Object &glob)
     m_compatMode(Interpreter::NativeMode),
     _context(nullptr),
     recursion(0),
-    sources(nullptr)
+    sources(nullptr),
+    promiseJobsHead(0),
+    promiseJobsTail(0),
+    drainingPromiseJobs(false)
 {
   // add this interpreter to the global chain
   // as a root set for garbage collection
@@ -620,6 +636,7 @@ void InterpreterImp::initGlobalObject()
   b_RegExpPrototype = Object(regexpProto);
   ErrorPrototypeImp *errorProto = new ErrorPrototypeImp(globExec,objProto,funcProto);
   b_ErrorPrototype = Object(errorProto);
+  PromisePrototypeImp *promiseProto = new PromisePrototypeImp(globExec,objProto,funcProto);
 
   static_cast<ObjectImp*>(global.imp())->setPrototype(b_ObjectPrototype);
 
@@ -634,6 +651,7 @@ void InterpreterImp::initGlobalObject()
   b_Date = Object(new DateObjectImp(globExec, funcProto, dateProto));
   b_RegExp = Object(new RegExpObjectImp(globExec, funcProto, regexpProto));
   b_Error = Object(new ErrorObjectImp(globExec, funcProto, errorProto));
+  Object b_Promise(new PromiseObjectImp(globExec, funcProto, promiseProto));
 
   // Error object prototypes
   b_evalErrorPrototype = Object(new NativeErrorPrototypeImp(globExec,errorProto,EvalError,
@@ -669,6 +687,7 @@ void InterpreterImp::initGlobalObject()
   global.put(globExec,"Date", b_Date, DontEnum);
   global.put(globExec,"RegExp", b_RegExp, DontEnum);
   global.put(globExec,"Error", b_Error, DontEnum);
+  global.put(globExec,"Promise", b_Promise, DontEnum);
   // Using Internal for those to have something != 0
   // (see kjs_window). Maybe DontEnum would be ok too ?
   global.put(globExec,"EvalError",b_evalError, Internal);
@@ -688,6 +707,7 @@ void InterpreterImp::initGlobalObject()
   dateProto->put(globExec, constructorPropertyName, b_Date, DontEnum | DontDelete | ReadOnly);
   regexpProto->put(globExec, constructorPropertyName, b_RegExp, DontEnum | DontDelete | ReadOnly);
   errorProto->put(globExec, constructorPropertyName, b_Error, DontEnum | DontDelete | ReadOnly);
+  promiseProto->put(globExec, constructorPropertyName, b_Promise, DontEnum | DontDelete | ReadOnly);
   b_evalErrorPrototype.put(globExec, constructorPropertyName, b_evalError, DontEnum | DontDelete | ReadOnly);
   b_rangeErrorPrototype.put(globExec, constructorPropertyName, b_rangeError, DontEnum | DontDelete | ReadOnly);
   b_referenceErrorPrototype.put(globExec, constructorPropertyName, b_referenceError, DontEnum | DontDelete | ReadOnly);
@@ -740,6 +760,12 @@ void InterpreterImp::initGlobalObject()
 
 InterpreterImp::~InterpreterImp()
 {
+  while (promiseJobsHead) {
+    PromiseJob *job = promiseJobsHead;
+    promiseJobsHead = job->next;
+    delete job;
+  }
+  promiseJobsTail = 0;
   if (dbg)
     dbg->detach(m_interpreter);
   for (SourceCode *s = sources; s; s = s->next)
@@ -782,6 +808,14 @@ void InterpreterImp::mark()
     BooleanImp::staticTrue->mark();
   if (BooleanImp::staticFalse && !BooleanImp::staticFalse->marked())
     BooleanImp::staticFalse->mark();
+  for (PromiseJob *job = promiseJobsHead; job; job = job->next) {
+    if (job->handler.isValid() && job->handler.imp() && !job->handler.imp()->marked())
+      job->handler.imp()->mark();
+    if (job->argument.isValid() && job->argument.imp() && !job->argument.imp()->marked())
+      job->argument.imp()->mark();
+    if (job->promise && !job->promise->marked())
+      job->promise->mark();
+  }
   //fprintf( stderr, "[kjs-internal] InterpreterImp::mark this=%p global.imp()=%p\n", this, global.imp() );
   if (global.imp())
     global.imp()->mark();
@@ -914,6 +948,9 @@ Completion InterpreterImp::evaluate(const UString &code, const Value &thisV)
     delete progNode;
   recursion--;
 
+  if (recursion == 0)
+    drainPromiseJobs(globExec);
+
   if (globExec->hadException()) {
     res = Completion(Throw,globExec->exception());
     globExec->clearException();
@@ -921,6 +958,61 @@ Completion InterpreterImp::evaluate(const UString &code, const Value &thisV)
 
   unlockInterpreter();
   return res;
+}
+
+void InterpreterImp::enqueuePromiseJob(const Value &handler, const Value &argument,
+                                       PromiseInstanceImp *promise, bool fulfilled)
+{
+  PromiseJob *job = new PromiseJob(handler, argument, promise, fulfilled);
+  if (promiseJobsTail)
+    promiseJobsTail->next = job;
+  else
+    promiseJobsHead = job;
+  promiseJobsTail = job;
+}
+
+void InterpreterImp::drainPromiseJobs(ExecState *exec)
+{
+  if (drainingPromiseJobs)
+    return;
+
+  drainingPromiseJobs = true;
+  while (promiseJobsHead) {
+    PromiseJob *job = promiseJobsHead;
+    promiseJobsHead = job->next;
+    if (!promiseJobsHead)
+      promiseJobsTail = 0;
+
+    Value handler = job->handler;
+    Value argument = job->argument;
+    PromiseInstanceImp *promise = job->promise;
+    bool fulfilled = job->fulfilled;
+    delete job;
+
+    if (!handler.isValid()) {
+      if (fulfilled)
+        promise->resolve(exec, argument);
+      else
+        promise->reject(exec, argument);
+      continue;
+    }
+
+    Object function = Object::dynamicCast(handler);
+    Object thisObj = globalObject();
+    List args;
+    args.append(argument);
+    Value result = function.call(exec, thisObj, args);
+
+    if (exec->hadException()) {
+      Value exception = exec->exception();
+      exec->clearException();
+      promise->reject(exec, exception);
+    }
+    else {
+      promise->resolve(exec, result);
+    }
+  }
+  drainingPromiseJobs = false;
 }
 
 void InterpreterImp::setDebugger(Debugger *d)

@@ -43,7 +43,7 @@ set( ${target}_SRCS
   grammar.cpp lexer.cpp lookup.cpp operations.cpp
   regexp.cpp function_object.cpp string_object.cpp
   bool_object.cpp number_object.cpp internal.cpp
-  array_object.cpp math_object.cpp object_object.cpp
+  array_object.cpp math_object.cpp object_object.cpp promise_object.cpp
   regexp_object.cpp error_object.cpp function.cpp
   debugger.cpp value.cpp list.cpp object.cpp
   interpreter.cpp property_map.cpp nodes2string.cpp

@@ -25,7 +25,7 @@ libkjs_la_SOURCES =  ustring.cpp date_object.cpp collector.cpp nodes.cpp \
 		     grammar.cpp lexer.cpp lookup.cpp operations.cpp \
 		     regexp.cpp function_object.cpp string_object.cpp \
 		     bool_object.cpp number_object.cpp internal.cpp \
-		     array_object.cpp math_object.cpp object_object.cpp \
+		     array_object.cpp math_object.cpp object_object.cpp promise_object.cpp \
 		     regexp_object.cpp error_object.cpp function.cpp \
 		     debugger.cpp value.cpp list.cpp object.cpp \
 		     interpreter.cpp property_map.cpp nodes2string.cpp \
@@ -41,7 +41,7 @@ kjsinclude_HEADERS = value.h types.h object.h interpreter.h operations.h \
 noinst_HEADERS = internal.h collector.h nodes.h lexer.h lexer.lut.h \
 		 grammar.h regexp.cpp function_object.h string_object.h \
 		 bool_object.h number_object.h date_object.h array_object.h \
-		 math_object.h object_object.h regexp_object.h error_object.h \
+		 math_object.h object_object.h promise_object.h regexp_object.h error_object.h \
 		 debugger.h array_instance.h context.h dtoa.h regexp.h
 
 if include_VERSION_SCRIPT
