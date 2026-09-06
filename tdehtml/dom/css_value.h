@@ -414,6 +414,7 @@ public:
         CSS_COUNTER = 23,
         CSS_RECT = 24,
         CSS_RGBCOLOR = 25,
+        CSS_REMS = 26,
         CSS_PAIR = 100, // We envision this being exposed as a means of getting computed style values for pairs 
         CSS_HTML_RELATIVE = 255
     };

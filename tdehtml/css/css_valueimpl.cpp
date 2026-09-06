@@ -549,16 +549,16 @@ void CSSPrimitiveValueImpl::cleanup()
     m_type = 0;
 }
 
-int CSSPrimitiveValueImpl::computeLength( tdehtml::RenderStyle *style, TQPaintDeviceMetrics *devMetrics )
+int CSSPrimitiveValueImpl::computeLength( tdehtml::RenderStyle *style, TQPaintDeviceMetrics *devMetrics, int rootFontSize )
 {
-    double result = computeLengthFloat( style, devMetrics );
+    double result = computeLengthFloat( style, devMetrics, rootFontSize );
     // This conversion is imprecise, often resulting in values of, e.g., 44.99998.  We
     // need to go ahead and round if we're really close to the next integer value.
     int intResult = (int)(result + (result < 0 ? -0.01 : +0.01));
     return intResult;
 }
 
-double CSSPrimitiveValueImpl::computeLengthFloat( tdehtml::RenderStyle *style, TQPaintDeviceMetrics *devMetrics )
+double CSSPrimitiveValueImpl::computeLengthFloat( tdehtml::RenderStyle *style, TQPaintDeviceMetrics *devMetrics, int rootFontSize )
 {
     unsigned short type = primitiveType();
 
@@ -573,6 +573,11 @@ double CSSPrimitiveValueImpl::computeLengthFloat( tdehtml::RenderStyle *style, T
     {
     case CSSPrimitiveValue::CSS_EMS:
         factor = style->font().pixelSize();
+        break;
+    case CSSPrimitiveValue::CSS_REMS:
+        if ( rootFontSize < 0 )
+            return -1;
+        factor = rootFontSize;
         break;
     case CSSPrimitiveValue::CSS_EXS:
 	{
@@ -678,6 +683,9 @@ DOM::DOMString CSSPrimitiveValueImpl::cssText() const
 	    break;
 	case CSSPrimitiveValue::CSS_EMS:
 	    text = DOMString(TQString::number( m_value.num ) + "em");
+	    break;
+	case CSSPrimitiveValue::CSS_REMS:
+	    text = DOMString(TQString::number( m_value.num ) + "rem");
 	    break;
 	case CSSPrimitiveValue::CSS_EXS:
 	    text = DOMString(TQString::number( m_value.num ) + "ex");

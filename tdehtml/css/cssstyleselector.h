@@ -199,6 +199,7 @@ public:
         void mapBackgroundSize(BackgroundLayer* layer, DOM::CSSValueImpl* value);
         void mapBackgroundXPosition(BackgroundLayer* layer, DOM::CSSValueImpl* value);
         void mapBackgroundYPosition(BackgroundLayer* layer, DOM::CSSValueImpl* value);
+        int rootFontSizeForLength(bool computingFontSize = false) const;
 
     public: // we need to make the enum public for SelectorCache
 	enum SelectorState {

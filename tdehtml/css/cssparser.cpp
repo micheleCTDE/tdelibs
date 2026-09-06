@@ -365,6 +365,7 @@ static bool validUnit( Value *value, int unitflags, bool strict )
         break;
     case Value::Q_EMS:
     case CSSPrimitiveValue::CSS_EMS:
+    case CSSPrimitiveValue::CSS_REMS:
     case CSSPrimitiveValue::CSS_EXS:
     case CSSPrimitiveValue::CSS_PX:
     case CSSPrimitiveValue::CSS_CM:
@@ -1097,8 +1098,9 @@ bool CSSParser::parseValue( int propId, bool important )
         } else if ( value->unit == CSSPrimitiveValue::CSS_STRING )
             parsedValue = new CSSPrimitiveValueImpl( domString( value->string ),
                                                      (CSSPrimitiveValue::UnitTypes) value->unit );
-        else if ( value->unit >= CSSPrimitiveValue::CSS_NUMBER &&
-                  value->unit <= CSSPrimitiveValue::CSS_KHZ ) {
+        else if ( ( value->unit >= CSSPrimitiveValue::CSS_NUMBER &&
+                    value->unit <= CSSPrimitiveValue::CSS_KHZ ) ||
+                  value->unit == CSSPrimitiveValue::CSS_REMS ) {
             parsedValue = new CSSPrimitiveValueImpl( value->fValue,
                                                      (CSSPrimitiveValue::UnitTypes) value->unit );
         } else if ( value->unit >= Value::Q_EMS ) {
@@ -2365,12 +2367,77 @@ static inline int yyerror( const char *str ) {
 
 #include "parser.h"
 
+static inline bool isCSSNameCharForRem(unsigned short c)
+{
+    return (c >= 'a' && c <= 'z') ||
+           (c >= 'A' && c <= 'Z') ||
+           (c >= '0' && c <= '9') ||
+           c == '_' || c == '-' || c == '\\' || c >= 0x80;
+}
+
+static inline unsigned short toASCIILowerForRem(unsigned short c)
+{
+    return (c >= 'A' && c <= 'Z') ? c + ('a' - 'A') : c;
+}
+
+static bool isRemDimensionAfterSign(const unsigned short *p)
+{
+    if (!p)
+        return false;
+
+    if (*p >= '0' && *p <= '9') {
+        while (*p >= '0' && *p <= '9')
+            ++p;
+        if (*p == '.') {
+            ++p;
+            if (!(*p >= '0' && *p <= '9'))
+                return false;
+            while (*p >= '0' && *p <= '9')
+                ++p;
+        }
+    } else if (*p == '.') {
+        ++p;
+        if (!(*p >= '0' && *p <= '9'))
+            return false;
+        while (*p >= '0' && *p <= '9')
+            ++p;
+    } else {
+        return false;
+    }
+
+    if (toASCIILowerForRem(p[0]) != 'r' ||
+        toASCIILowerForRem(p[1]) != 'e' ||
+        toASCIILowerForRem(p[2]) != 'm')
+        return false;
+
+    return !isCSSNameCharForRem(p[3]);
+}
+
 int DOM::CSSParser::lex( void *_yylval )
 {
     YYSTYPE *yylval = (YYSTYPE *)_yylval;
     int token = lex();
     int length;
     unsigned short *t = text( &length );
+
+    // The old grammar applies unary +/- only to unary_term, while generic
+    // dimensions are parsed directly as term.  rem initially reaches us as a
+    // generic DIMEN token, so fold an immediately adjacent sign into that token
+    // before the parser sees it.  Other dimensions keep the historical path.
+    if ((token == '-' || token == '+') && yy_c_buf_p) {
+        *yy_c_buf_p = yy_hold_char;
+        if (isRemDimensionAfterSign(yy_c_buf_p)) {
+            unsigned short *signedText = t;
+            int nextToken = lex();
+            int nextLength;
+            text(&nextLength);
+            if (nextToken == DIMEN) {
+                yylval->string.string = signedText;
+                yylval->string.length = nextLength + 1;
+                return DIMEN;
+            }
+        }
+    }
 
 #ifdef TOKEN_DEBUG
     tqDebug("CSSTokenizer: got token %d: '%s'", token, token == END ? "" : TQString( (TQChar *)t, length ).latin1() );

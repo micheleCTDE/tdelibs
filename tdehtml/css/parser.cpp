@@ -2450,7 +2450,25 @@ yyreduce:
 
   case 127:
 
-    { yyval.value.id = 0; yyval.value.string = yyvsp[-1].string; yyval.value.unit = CSSPrimitiveValue::CSS_DIMENSION; ;}
+    {
+      TQString str = qString( yyvsp[-1].string );
+      if ( str.length() > 3 && str.right( 3 ).lower() == "rem" ) {
+          bool ok = false;
+          double value = str.left( str.length() - 3 ).toDouble( &ok );
+          yyval.value.id = 0;
+          if ( ok ) {
+              yyval.value.fValue = value;
+              yyval.value.unit = CSSPrimitiveValue::CSS_REMS;
+          } else {
+              yyval.value.string = yyvsp[-1].string;
+              yyval.value.unit = CSSPrimitiveValue::CSS_DIMENSION;
+          }
+      } else {
+          yyval.value.id = 0;
+          yyval.value.string = yyvsp[-1].string;
+          yyval.value.unit = CSSPrimitiveValue::CSS_DIMENSION;
+      }
+  ;}
     break;
 
   case 128:

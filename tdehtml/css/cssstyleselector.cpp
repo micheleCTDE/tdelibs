@@ -1927,7 +1927,13 @@ void CSSOrderedPropertyList::append(DOM::CSSStyleDeclarationImpl *decl, uint sel
 // -------------------------------------------------------------------------------------
 // this is mostly boring stuff on how to apply a certain rule to the renderstyle...
 
-static Length convertToLength( CSSPrimitiveValueImpl *primitiveValue, RenderStyle *style, TQPaintDeviceMetrics *paintDeviceMetrics, bool *ok = nullptr )
+static inline bool isLengthType( int type )
+{
+    return ( type > CSSPrimitiveValue::CSS_PERCENTAGE && type < CSSPrimitiveValue::CSS_DEG ) ||
+           type == CSSPrimitiveValue::CSS_REMS;
+}
+
+static Length convertToLength( CSSPrimitiveValueImpl *primitiveValue, RenderStyle *style, TQPaintDeviceMetrics *paintDeviceMetrics, int rootFontSize, bool *ok = nullptr )
 {
     Length l;
     if ( !primitiveValue ) {
@@ -1935,8 +1941,8 @@ static Length convertToLength( CSSPrimitiveValueImpl *primitiveValue, RenderStyl
             *ok = false;
     } else {
 	int type = primitiveValue->primitiveType();
-	if(type > CSSPrimitiveValue::CSS_PERCENTAGE && type < CSSPrimitiveValue::CSS_DEG)
-	    l = Length(primitiveValue->computeLength(style, paintDeviceMetrics), Fixed);
+	if ( isLengthType( type ) )
+	    l = Length(primitiveValue->computeLength(style, paintDeviceMetrics, rootFontSize), Fixed);
 	else if(type == CSSPrimitiveValue::CSS_PERCENTAGE)
 	    l = Length(int(primitiveValue->floatValue(CSSPrimitiveValue::CSS_PERCENTAGE)), Percent);
 	else if(type == CSSPrimitiveValue::CSS_NUMBER)
@@ -2121,12 +2127,34 @@ static inline int nextFontSize(const TQValueVector<int>& a, int v, bool smaller)
     return smaller ? a[r] : a[l];
 }
 
+int CSSStyleSelector::rootFontSizeForLength(bool computingFontSize) const
+{
+    int rootFontSize = m_fontSizes.size() > 3 ? m_fontSizes[3] : 0;
+    if ( !element || !element->getDocument() )
+        return rootFontSize;
+
+    ElementImpl *rootElement = element->getDocument()->documentElement();
+    if ( rootElement == element ) {
+        // rem in the root element's own font-size is relative to the initial font size.
+        // Other properties on the root use the root's computed font size, which has
+        // already been applied because font properties are sorted first.
+        if ( !computingFontSize && style && style->font().pixelSize() > 0 )
+            rootFontSize = style->font().pixelSize();
+    } else if ( rootElement && rootElement->renderer() && rootElement->renderer()->style() ) {
+        rootFontSize = rootElement->renderer()->style()->font().pixelSize();
+    }
+
+    return rootFontSize;
+}
+
 void CSSStyleSelector::applyRule( int id, DOM::CSSValueImpl *value )
 {
 //     kdDebug( 6080 ) << "applying property " << getPropertyName(id) << endl;
 
     CSSPrimitiveValueImpl *primitiveValue = nullptr;
     if(value->isPrimitiveValue()) primitiveValue = static_cast<CSSPrimitiveValueImpl *>(value);
+
+    int rootFontSize = rootFontSizeForLength( id == CSS_PROP_FONT_SIZE );
 
     Length l;
     bool apply = false;
@@ -2703,14 +2731,14 @@ void CSSStyleSelector::applyRule( int id, DOM::CSSValueImpl *value )
     case CSS_PROP__TDEHTML_BORDER_HORIZONTAL_SPACING: {
         HANDLE_INHERIT_AND_INITIAL(borderHorizontalSpacing, BorderHorizontalSpacing)
         if (!primitiveValue) break;
-        short spacing =  primitiveValue->computeLength(style, paintDeviceMetrics);
+        short spacing =  primitiveValue->computeLength(style, paintDeviceMetrics, rootFontSize);
         style->setBorderHorizontalSpacing(spacing);
         break;
     }
     case CSS_PROP__TDEHTML_BORDER_VERTICAL_SPACING: {
         HANDLE_INHERIT_AND_INITIAL(borderVerticalSpacing, BorderVerticalSpacing)
         if (!primitiveValue) break;
-        short spacing =  primitiveValue->computeLength(style, paintDeviceMetrics);
+        short spacing =  primitiveValue->computeLength(style, paintDeviceMetrics, rootFontSize);
         style->setBorderVerticalSpacing(spacing);
         break;
     }
@@ -2888,7 +2916,7 @@ void CSSStyleSelector::applyRule( int id, DOM::CSSValueImpl *value )
             break;
         case CSS_VAL_INVALID:
         {
-            double widthd = primitiveValue->computeLengthFloat(style, paintDeviceMetrics);
+            double widthd = primitiveValue->computeLengthFloat(style, paintDeviceMetrics, rootFontSize);
             width = (int)widthd;
             // somewhat resemble Mozilla's granularity
             // this makes border-width: 0.5pt borders visible
@@ -2939,7 +2967,7 @@ void CSSStyleSelector::applyRule( int id, DOM::CSSValueImpl *value )
 
         int width = 0;
         if (primitiveValue->getIdent() != CSS_VAL_NORMAL)
-	    width = primitiveValue->computeLength(style, paintDeviceMetrics);
+	    width = primitiveValue->computeLength(style, paintDeviceMetrics, rootFontSize);
 
         switch(id)
         {
@@ -3026,9 +3054,9 @@ void CSSStyleSelector::applyRule( int id, DOM::CSSValueImpl *value )
 
         if (primitiveValue && !apply) {
             int type = primitiveValue->primitiveType();
-            if(type > CSSPrimitiveValue::CSS_PERCENTAGE && type < CSSPrimitiveValue::CSS_DEG)
+            if ( isLengthType( type ) )
                 // Handle our quirky margin units if we have them.
-                l = Length(primitiveValue->computeLength(style, paintDeviceMetrics), Fixed,
+                l = Length(primitiveValue->computeLength(style, paintDeviceMetrics, rootFontSize), Fixed,
                            primitiveValue->isQuirkValue());
             else if(type == CSSPrimitiveValue::CSS_PERCENTAGE)
                 l = Length((int)primitiveValue->floatValue(CSSPrimitiveValue::CSS_PERCENTAGE), Percent);
@@ -3104,8 +3132,8 @@ void CSSStyleSelector::applyRule( int id, DOM::CSSValueImpl *value )
         if (primitiveValue && !apply)
         {
             int type = primitiveValue->primitiveType();
-            if(type > CSSPrimitiveValue::CSS_PERCENTAGE && type < CSSPrimitiveValue::CSS_DEG)
-                l = Length(primitiveValue->computeLength(style, paintDeviceMetrics), Fixed);
+            if ( isLengthType( type ) )
+                l = Length(primitiveValue->computeLength(style, paintDeviceMetrics, rootFontSize), Fixed);
             else if(type == CSSPrimitiveValue::CSS_PERCENTAGE)
                 l = Length((int)primitiveValue->floatValue(CSSPrimitiveValue::CSS_PERCENTAGE), Percent);
             else
@@ -3162,8 +3190,8 @@ void CSSStyleSelector::applyRule( int id, DOM::CSSValueImpl *value )
         } else {
 	  int type = primitiveValue->primitiveType();
 	  Length l;
-	  if(type > CSSPrimitiveValue::CSS_PERCENTAGE && type < CSSPrimitiveValue::CSS_DEG)
-	    l = Length(primitiveValue->computeLength(style, paintDeviceMetrics), Fixed );
+	  if ( isLengthType( type ) )
+	    l = Length(primitiveValue->computeLength(style, paintDeviceMetrics, rootFontSize), Fixed );
 	  else if(type == CSSPrimitiveValue::CSS_PERCENTAGE)
 	    l = Length( int( primitiveValue->floatValue(CSSPrimitiveValue::CSS_PERCENTAGE) ), Percent );
 
@@ -3223,13 +3251,13 @@ void CSSStyleSelector::applyRule( int id, DOM::CSSValueImpl *value )
 
         } else {
             int type = primitiveValue->primitiveType();
-            if(type > CSSPrimitiveValue::CSS_PERCENTAGE && type < CSSPrimitiveValue::CSS_DEG) {
-                if ( !tdehtml::printpainter && type != CSSPrimitiveValue::CSS_EMS && type != CSSPrimitiveValue::CSS_EXS &&
+            if ( isLengthType( type ) ) {
+                if ( !tdehtml::printpainter && type != CSSPrimitiveValue::CSS_EMS && type != CSSPrimitiveValue::CSS_REMS && type != CSSPrimitiveValue::CSS_EXS &&
                      view && view->part())
-                    size = int( primitiveValue->computeLengthFloat(parentStyle, paintDeviceMetrics) *
+                    size = int( primitiveValue->computeLengthFloat(parentStyle, paintDeviceMetrics, rootFontSize) *
                                 view->part()->zoomFactor() ) / 100;
 		else
-                    size = int( primitiveValue->computeLengthFloat(parentStyle, paintDeviceMetrics) );
+                    size = int( primitiveValue->computeLengthFloat(parentStyle, paintDeviceMetrics, rootFontSize) );
             }
             else if(type == CSSPrimitiveValue::CSS_PERCENTAGE)
                 size = int(primitiveValue->floatValue(CSSPrimitiveValue::CSS_PERCENTAGE)
@@ -3301,15 +3329,15 @@ void CSSStyleSelector::applyRule( int id, DOM::CSSValueImpl *value )
         int type = primitiveValue->primitiveType();
         if (primitiveValue->getIdent() == CSS_VAL_NORMAL)
             lineHeight = Length( -100, Percent );
-        else if (type > CSSPrimitiveValue::CSS_PERCENTAGE && type < CSSPrimitiveValue::CSS_DEG) {
+        else if ( isLengthType( type ) ) {
             // Scale for the font zoom factor only for types other than "em" and "ex", since those are
             // already based on the font size.
-		if ( !tdehtml::printpainter && type != CSSPrimitiveValue::CSS_EMS && type != CSSPrimitiveValue::CSS_EXS &&
+		if ( !tdehtml::printpainter && type != CSSPrimitiveValue::CSS_EMS && type != CSSPrimitiveValue::CSS_REMS && type != CSSPrimitiveValue::CSS_EXS &&
                     view && view->part())
-                    lineHeight = Length(primitiveValue->computeLength(style, paintDeviceMetrics) *
+                    lineHeight = Length(primitiveValue->computeLength(style, paintDeviceMetrics, rootFontSize) *
                                         view->part()->zoomFactor()/100, Fixed );
                 else
-                    lineHeight = Length(primitiveValue->computeLength(style, paintDeviceMetrics), Fixed );
+                    lineHeight = Length(primitiveValue->computeLength(style, paintDeviceMetrics, rootFontSize), Fixed );
         } else if (type == CSSPrimitiveValue::CSS_PERCENTAGE)
             lineHeight = Length( ( style->font().pixelSize() * int(primitiveValue->floatValue(CSSPrimitiveValue::CSS_PERCENTAGE)) ) / 100, Fixed );
         else if (type == CSSPrimitiveValue::CSS_NUMBER)
@@ -3350,10 +3378,10 @@ void CSSStyleSelector::applyRule( int id, DOM::CSSValueImpl *value )
             RectImpl *rect = primitiveValue->getRectValue();
             if (rect) {
                 hasClip = true;
-                top = convertToLength( rect->top(), style, paintDeviceMetrics );
-                right = convertToLength( rect->right(), style, paintDeviceMetrics );
-                bottom = convertToLength( rect->bottom(), style, paintDeviceMetrics );
-                left = convertToLength( rect->left(), style, paintDeviceMetrics );
+                top = convertToLength( rect->top(), style, paintDeviceMetrics, rootFontSize );
+                right = convertToLength( rect->right(), style, paintDeviceMetrics, rootFontSize );
+                bottom = convertToLength( rect->bottom(), style, paintDeviceMetrics, rootFontSize );
+                left = convertToLength( rect->left(), style, paintDeviceMetrics, rootFontSize );
             }
         }
 
@@ -3791,7 +3819,7 @@ void CSSStyleSelector::applyRule( int id, DOM::CSSValueImpl *value )
     case CSS_PROP_OUTLINE_OFFSET: {
         HANDLE_INHERIT_AND_INITIAL(outlineOffset, OutlineOffset)
 
-        int offset = primitiveValue->computeLength(style, paintDeviceMetrics);
+        int offset = primitiveValue->computeLength(style, paintDeviceMetrics, rootFontSize);
         if (offset < 0) return;
 
         style->setOutlineOffset(offset);
@@ -3818,9 +3846,9 @@ void CSSStyleSelector::applyRule( int id, DOM::CSSValueImpl *value )
         for (int i = 0; i < len; i++) {
             ShadowValueImpl *item = static_cast<ShadowValueImpl*>(list->item(i));
 
-            int x = item->x->computeLength(style, paintDeviceMetrics);
-            int y = item->y->computeLength(style, paintDeviceMetrics);
-            int blur = item->blur ? item->blur->computeLength(style, paintDeviceMetrics) : 0;
+            int x = item->x->computeLength(style, paintDeviceMetrics, rootFontSize);
+            int y = item->y->computeLength(style, paintDeviceMetrics, rootFontSize);
+            int blur = item->blur ? item->blur->computeLength(style, paintDeviceMetrics, rootFontSize) : 0;
             TQColor col = tdehtml::transparentColor;
             if (item->color) {
                 int ident = item->color->getIdent();
@@ -3904,7 +3932,7 @@ void CSSStyleSelector::applyRule( int id, DOM::CSSValueImpl *value )
         }
         else {
             bool ok = true;
-            Length l = convertToLength(primitiveValue, style, paintDeviceMetrics, &ok);
+            Length l = convertToLength(primitiveValue, style, paintDeviceMetrics, rootFontSize, &ok);
             if (ok)
                 style->setMarqueeIncrement(l);
         }
@@ -4092,6 +4120,8 @@ void CSSStyleSelector::mapBackgroundRepeat(BackgroundLayer* layer, DOM::CSSValue
 
 void CSSStyleSelector::mapBackgroundSize(BackgroundLayer* layer, CSSValueImpl* value)
 {
+    int rootFontSize = rootFontSizeForLength();
+
     LengthSize b = RenderStyle::initialBackgroundSize();
 
     if (value->cssValueType() == CSSValue::CSS_INITIAL) {
@@ -4119,8 +4149,8 @@ void CSSStyleSelector::mapBackgroundSize(BackgroundLayer* layer, CSSValueImpl* v
 
     if (firstType == CSSPrimitiveValue::CSS_UNKNOWN)
         firstLength = Length(Variable);
-    else if (firstType > CSSPrimitiveValue::CSS_PERCENTAGE && firstType < CSSPrimitiveValue::CSS_DEG)
-        firstLength = Length(first->computeLength(style, paintDeviceMetrics), Fixed);
+    else if ( isLengthType( firstType ) )
+        firstLength = Length(first->computeLength(style, paintDeviceMetrics, rootFontSize), Fixed);
     else if (firstType == CSSPrimitiveValue::CSS_PERCENTAGE)
         firstLength = Length((int)first->floatValue(CSSPrimitiveValue::CSS_PERCENTAGE), Percent);
     else
@@ -4128,8 +4158,8 @@ void CSSStyleSelector::mapBackgroundSize(BackgroundLayer* layer, CSSValueImpl* v
 
     if (secondType == CSSPrimitiveValue::CSS_UNKNOWN)
         secondLength = Length(Variable);
-    else if (secondType > CSSPrimitiveValue::CSS_PERCENTAGE && secondType < CSSPrimitiveValue::CSS_DEG)
-        secondLength = Length(second->computeLength(style, paintDeviceMetrics), Fixed);
+    else if ( isLengthType( secondType ) )
+        secondLength = Length(second->computeLength(style, paintDeviceMetrics, rootFontSize), Fixed);
     else if (secondType == CSSPrimitiveValue::CSS_PERCENTAGE)
         secondLength = Length((int)second->floatValue(CSSPrimitiveValue::CSS_PERCENTAGE), Percent);
     else
@@ -4142,6 +4172,8 @@ void CSSStyleSelector::mapBackgroundSize(BackgroundLayer* layer, CSSValueImpl* v
 
 void CSSStyleSelector::mapBackgroundXPosition(BackgroundLayer* layer, DOM::CSSValueImpl* value)
 {
+    int rootFontSize = rootFontSizeForLength();
+
     if (value->cssValueType() == CSSValue::CSS_INITIAL) {
         layer->setBackgroundXPosition(RenderStyle::initialBackgroundXPosition());
         return;
@@ -4151,8 +4183,8 @@ void CSSStyleSelector::mapBackgroundXPosition(BackgroundLayer* layer, DOM::CSSVa
     CSSPrimitiveValueImpl* primitiveValue = static_cast<CSSPrimitiveValueImpl*>(value);
     Length l;
     int type = primitiveValue->primitiveType();
-    if(type > CSSPrimitiveValue::CSS_PERCENTAGE && type < CSSPrimitiveValue::CSS_DEG)
-        l = Length(primitiveValue->computeLength(style, paintDeviceMetrics), Fixed);
+    if ( isLengthType( type ) )
+        l = Length(primitiveValue->computeLength(style, paintDeviceMetrics, rootFontSize), Fixed);
     else if(type == CSSPrimitiveValue::CSS_PERCENTAGE)
         l = Length((int)primitiveValue->floatValue(CSSPrimitiveValue::CSS_PERCENTAGE), Percent);
     else
@@ -4162,6 +4194,8 @@ void CSSStyleSelector::mapBackgroundXPosition(BackgroundLayer* layer, DOM::CSSVa
 
 void CSSStyleSelector::mapBackgroundYPosition(BackgroundLayer* layer, DOM::CSSValueImpl* value)
 {
+    int rootFontSize = rootFontSizeForLength();
+
     if (value->cssValueType() == CSSValue::CSS_INITIAL) {
         layer->setBackgroundYPosition(RenderStyle::initialBackgroundYPosition());
         return;
@@ -4171,8 +4205,8 @@ void CSSStyleSelector::mapBackgroundYPosition(BackgroundLayer* layer, DOM::CSSVa
     CSSPrimitiveValueImpl* primitiveValue = static_cast<CSSPrimitiveValueImpl*>(value);
     Length l;
     int type = primitiveValue->primitiveType();
-    if(type > CSSPrimitiveValue::CSS_PERCENTAGE && type < CSSPrimitiveValue::CSS_DEG)
-        l = Length(primitiveValue->computeLength(style, paintDeviceMetrics), Fixed);
+    if ( isLengthType( type ) )
+        l = Length(primitiveValue->computeLength(style, paintDeviceMetrics, rootFontSize), Fixed);
     else if(type == CSSPrimitiveValue::CSS_PERCENTAGE)
         l = Length((int)primitiveValue->floatValue(CSSPrimitiveValue::CSS_PERCENTAGE), Percent);
     else

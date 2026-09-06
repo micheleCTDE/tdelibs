@@ -938,7 +938,25 @@ term:
   unary_term { $$ = $1; }
    | unary_operator unary_term { $$ = $2; $$.fValue *= $1; }
   /* DIMEN is an unary_term, but since we store the string we must not modify fValue */
-  | DIMEN maybe_space { $$.id = 0; $$.string = $1; $$.unit = CSSPrimitiveValue::CSS_DIMENSION; }
+  | DIMEN maybe_space {
+      TQString str = qString( $1 );
+      if ( str.length() > 3 && str.right( 3 ).lower() == "rem" ) {
+          bool ok = false;
+          double value = str.left( str.length() - 3 ).toDouble( &ok );
+          $$.id = 0;
+          if ( ok ) {
+              $$.fValue = value;
+              $$.unit = CSSPrimitiveValue::CSS_REMS;
+          } else {
+              $$.string = $1;
+              $$.unit = CSSPrimitiveValue::CSS_DIMENSION;
+          }
+      } else {
+          $$.id = 0;
+          $$.string = $1;
+          $$.unit = CSSPrimitiveValue::CSS_DIMENSION;
+      }
+  }
   | STRING maybe_space { $$.id = 0; $$.string = $1; $$.unit = CSSPrimitiveValue::CSS_STRING; }
   | IDENT maybe_space {
       TQString str = qString( $1 );

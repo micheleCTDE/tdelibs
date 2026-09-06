@@ -182,9 +182,9 @@ public:
      * this is screen/printer dependent, so we probably need a config option for this,
      * and some tool to calibrate.
      */
-    int computeLength( tdehtml::RenderStyle *style, TQPaintDeviceMetrics *devMetrics );
+    int computeLength( tdehtml::RenderStyle *style, TQPaintDeviceMetrics *devMetrics, int rootFontSize = -1 );
 
-    double computeLengthFloat( tdehtml::RenderStyle *style, TQPaintDeviceMetrics *devMetrics );
+    double computeLengthFloat( tdehtml::RenderStyle *style, TQPaintDeviceMetrics *devMetrics, int rootFontSize = -1 );
 
     // use with care!!!
     void setPrimitiveType(unsigned short type) { m_type = type; }

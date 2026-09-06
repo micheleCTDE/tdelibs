@@ -619,6 +619,9 @@ void ElementImpl::recalcStyle( StyleChange change )
     if ( hasParentRenderer && (change >= Inherit || changed()) ) {
         RenderStyle *newStyle = getDocument()->styleSelector()->styleForElement(this);
         newStyle->ref();
+        const bool rootFontSizeChanged =
+            getDocument()->documentElement() == this && _style && newStyle &&
+            _style->font().pixelSize() != newStyle->font().pixelSize();
         StyleChange ch = diff( _style, newStyle );
         if (ch == Detach) {
             if (attached()) detach();
@@ -637,7 +640,9 @@ void ElementImpl::recalcStyle( StyleChange change )
         }
         newStyle->deref();
 
-        if ( change != Force)
+        if ( rootFontSizeChanged )
+            change = Force;
+        else if ( change != Force)
             change = ch;
     }
     // If a changed attribute has ancestor dependencies, restyle all children
