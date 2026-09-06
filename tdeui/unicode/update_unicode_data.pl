@@ -165,7 +165,7 @@ foreach my $category (@categories)
     my $category_id   = @{$category}[2];
     my @subcategories = @{@{$category}[3]};
 
-    print $outfile qq!\nstatic const TDEUnicodeData::Subcategory ${category_id}[] = {\n!;
+    print $outfile qq!\nconstexpr TDEUnicodeData::Subcategory ${category_id}[] = {\n!;
 
     for my $subcategory (@subcategories)
     {
