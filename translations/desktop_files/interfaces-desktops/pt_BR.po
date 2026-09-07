@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-02 14:10+0200\n"
-"PO-Revision-Date: 2026-08-12 23:48+0000\n"
+"PO-Revision-Date: 2026-09-07 23:19+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdelibs/interfaces-desktop-files/pt_BR/>\n"
@@ -77,14 +77,14 @@ msgstr ""
 msgid "Embeddable Text Editor Component (with Doc/View Separation)"
 msgstr ""
 "Componente de edição de textos integrado (com separação de documentação/"
-"visualização)"
+"exibição)"
 
 #. Comment
 #: tdetexteditor/tdetexteditoreditor.desktop:6
 msgid "Embeddable Text Editor Component (without Doc/View Separation)"
 msgstr ""
 "Componente de edição de textos integrado (sem separação de documentação/"
-"visualização)"
+"exibição)"
 
 #. Comment
 #: tdetexteditor/tdetexteditorplugin.desktop:6
