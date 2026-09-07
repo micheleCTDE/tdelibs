@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-03 20:06+0200\n"
-"PO-Revision-Date: 2026-08-12 23:48+0000\n"
+"PO-Revision-Date: 2026-09-07 23:20+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdelibs/tdecore-events/pt_BR/>\n"
@@ -160,7 +160,7 @@ msgstr "Mensagem de informações"
 #. Comment
 #: eventsrc:80
 msgid "An information message is being shown"
-msgstr "Uma mensagem de informação está sendo mostrada"
+msgstr "Uma mensagem de informação está sendo exibida"
 
 #. Name
 #: eventsrc:86
@@ -170,7 +170,7 @@ msgstr "Mensagem de Aviso"
 #. Comment
 #: eventsrc:87
 msgid "A warning message is being shown"
-msgstr "Uma mensagem de aviso está sendo mostrada"
+msgstr "Uma mensagem de aviso está sendo exibida"
 
 #. Name
 #: eventsrc:94
@@ -180,7 +180,7 @@ msgstr "Mensagem Crítica"
 #. Comment
 #: eventsrc:95
 msgid "A critical message is being shown"
-msgstr "Uma mensagem crítica está sendo mostrada"
+msgstr "Uma mensagem crítica está sendo exibida"
 
 #. Name
 #: eventsrc:102
