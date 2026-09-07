@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-02 18:13+0000\n"
-"PO-Revision-Date: 2026-09-04 00:30+0000\n"
+"PO-Revision-Date: 2026-09-07 23:20+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdelibs/tdeioslave-desktop-files/pt_BR/>\n"
@@ -51,7 +51,7 @@ msgstr "Mantém informações sobre todos os cookies do sistema"
 #. Comment
 #: iso/isoservice.desktop:7 iso/isoservice.desktop:8
 msgid "ISO9660 View"
-msgstr "Visualização ISO9660"
+msgstr "Exibição ISO9660"
 
 #. Name
 #: iso/tdeio_iso.desktop:3
