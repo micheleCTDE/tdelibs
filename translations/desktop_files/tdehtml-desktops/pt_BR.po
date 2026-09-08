@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-03 20:19+0200\n"
-"PO-Revision-Date: 2026-08-07 18:02+0000\n"
+"PO-Revision-Date: 2026-09-07 23:20+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdelibs/tdehtml-desktop-files/pt_BR/>\n"
@@ -30,7 +30,7 @@ msgstr "TDEHTML"
 #. Comment
 #: tdehtml.desktop:4
 msgid "Embeddable HTML viewing component"
-msgstr "Componente integrado de visualização HTML"
+msgstr "Componente integrado de exibição HTML"
 
 #. Name
 #: tdehtmlimage.desktop:3
@@ -40,7 +40,7 @@ msgstr "Visualizador embutido de imagens"
 #. Comment
 #: tdehtmlimage.desktop:4
 msgid "Embeddable Image Viewing Component"
-msgstr "Componente integrado de visualização de imagens"
+msgstr "Componente integrado de exibição de imagens"
 
 #. Name
 #: tdemultipart/tdemultipart.desktop:3

@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-02 14:39+0200\n"
-"PO-Revision-Date: 2026-08-12 23:48+0000\n"
+"PO-Revision-Date: 2026-09-07 23:19+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdelibs/kate-desktop-files/pt_BR/>\n"
@@ -47,12 +47,12 @@ msgstr "Insere qualquer arquivo com permissões de leitura na posição do curso
 #. Name
 #: plugins/isearch/tdetexteditor_isearch.desktop:2
 msgid "KTextEditor Incremental Search Plugin"
-msgstr "Plug-in de busca incremental para o editor de textos"
+msgstr "Plug-in de pesquisa incremental para o editor de textos"
 
 #. Comment
 #: plugins/isearch/tdetexteditor_isearch.desktop:3
 msgid "Also known as \"As you type search\""
-msgstr "Conhecido também como \"busca como você digitar\""
+msgstr "Conhecido também como \"pesquisa como você digitar\""
 
 #. Name
 #: plugins/kdatatool/tdetexteditor_kdatatool.desktop:2
@@ -63,8 +63,8 @@ msgstr "Plug-in de ferramenta de dados para o editor de textos"
 #: plugins/kdatatool/tdetexteditor_kdatatool.desktop:3
 msgid "Enable data tools like thesaurus and spell check (if installed)"
 msgstr ""
-"Habilita as ferramentas de dados, como o Thesaurus e a verificação "
-"ortográfica (se instalados)"
+"Ativa as ferramentas de dados, como o Thesaurus e a verificação ortográfica "
+"(se instalados)"
 
 #. Name
 #: plugins/wordcompletion/tdetexteditor_docwordcompletion.desktop:2
