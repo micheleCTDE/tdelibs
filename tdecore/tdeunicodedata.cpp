@@ -1,6 +1,7 @@
 #include "tdeunicodedata.h"
 
 #include <algorithm>
+#include <iterator>
 
 // Generated category/subcategory data
 #include "tdeunicodedata_categories.cpp"
