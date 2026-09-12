@@ -111,6 +111,7 @@ public:
 	TQString			m_errormsg;
 	bool			m_ready;
 	int		m_pagenumber;
+	int		m_previeworientation;
 	DrPageSize *m_pagesize;
 	bool m_useprinterres;
 	int m_defaultres;
@@ -156,6 +157,7 @@ void KPrinter::init(bool restore, TQPrinter::PrinterMode m)
 	// other initialization
 	d->m_tmpbuffer = d->m_impl->tempFile();
 	d->m_ready = false;
+	d->m_previeworientation = 0;
 	d->m_defaultres = d->m_wrapper->resolution();
 	d->m_useprinterres = false;
 
@@ -428,7 +430,12 @@ bool KPrinter::doPreview(const TQString& file)
 {
 	d->m_impl->statusMessage(i18n("Previewing..."), this);
 	d->m_impl->statusMessage(TQString::null, this);
-	return KPrintPreview::preview(file, d->m_previewonly, d->m_parentId);
+
+	int previewOrientation = (d->m_ready
+		? d->m_previeworientation
+		: option("orientation-requested").toInt());
+
+	return KPrintPreview::preview(file, d->m_previewonly, d->m_parentId, previewOrientation);
 }
 
 void KPrinter::preparePrinting()
@@ -441,6 +448,12 @@ void KPrinter::preparePrinting()
 
 	// re-initialize margins and page size (by default, use Qt mechanism)
 	setRealPageSize(nullptr);
+
+	// Preserve the orientation selected in the print dialog. Some print
+	// backends normalize orientation-requested before the PostScript is
+	// generated, but the preview still needs to know whether a reverse
+	// orientation was requested.
+	d->m_previeworientation = option("orientation-requested").toInt();
 
 	// print-system-specific setup, only if not printing to file
 	if (option("kde-isspecial") != "1")

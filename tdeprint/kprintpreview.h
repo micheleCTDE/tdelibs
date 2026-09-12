@@ -38,9 +38,14 @@ public:
 	bool isValid() const;
 
 	static bool preview(const TQString& file, bool previewOnly = false, WId parentId = 0);
+	static bool preview(const TQString& file, bool previewOnly, WId parentId, int orientationRequested);
+
+private slots:
+	void slotApplyOrientation();
 
 private:
 	void initView(KLibFactory*);
+	void setOrientation(int orientationRequested);
 
 private:
 	class KPrintPreviewPrivate;

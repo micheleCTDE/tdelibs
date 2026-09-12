@@ -28,6 +28,7 @@
 #include <tdeparts/part.h>
 #include <tdeaccel.h>
 #include <tdeaction.h>
+#include <tdeactionclasses.h>
 #include <klibloader.h>
 #include <ktrader.h>
 #include <kuserprofile.h>
@@ -78,7 +79,7 @@ void KPreviewProc::slotProcessExited(TDEProcess* proc)
 class KPrintPreview::KPrintPreviewPrivate
 {
 public:
-	KPrintPreviewPrivate(KPrintPreview *dlg) : gvpart_(nullptr)
+	KPrintPreviewPrivate(KPrintPreview *dlg) : gvpart_(nullptr), orientationRequested_(0)
 	{
 		mainwidget_ = new TQWidget(dlg, "MainWidget");
 		toolbar_ = new TDEToolBar(mainwidget_, "PreviewToolBar", true);
@@ -102,6 +103,7 @@ public:
 	TQWidget		*mainwidget_;
 	TDEAccel			*accel_;
 	bool			previewonly_;
+	int			orientationRequested_;
 };
 
 static KLibFactory* componentFactory()
@@ -172,6 +174,8 @@ void KPrintPreview::initView(KLibFactory *factory)
 {
 	// load the component
 	d->gvpart_ = (KParts::ReadOnlyPart*)factory->create(d->mainwidget_, "gvpart", "KParts::ReadOnlyPart");
+	if (d->gvpart_)
+		connect(d->gvpart_, TQ_SIGNAL(completed()), this, TQ_SLOT(slotApplyOrientation()));
 
 	// populate the toolbar
 	if (d->previewonly_)
@@ -232,12 +236,44 @@ void KPrintPreview::openFile(const TQString& file)
 	d->gvpart_->openURL(KURL(file));
 }
 
+void KPrintPreview::setOrientation(int orientationRequested)
+{
+	d->orientationRequested_ = orientationRequested;
+}
+
+void KPrintPreview::slotApplyOrientation()
+{
+	if (!d->gvpart_)
+		return;
+
+	TDEAction *baseAction = d->gvpart_->action("orientation_menu");
+	if (!baseAction || !baseAction->inherits("TDESelectAction"))
+		return;
+
+	int item = 0; // Auto: use the orientation already encoded in the PostScript.
+	switch (d->orientationRequested_)
+	{
+		case 5: item = 4; break; // Seascape / reverse landscape
+		case 6: item = 3; break; // Upside down / reverse portrait
+		default: break;
+	}
+
+	TDESelectAction *orientationAction = static_cast<TDESelectAction*>(baseAction);
+	orientationAction->setCurrentItem(item);
+	orientationAction->activate();
+}
+
 bool KPrintPreview::isValid() const
 {
 	return d->gvpart_;
 }
 
 bool KPrintPreview::preview(const TQString& file, bool previewOnly, WId parentId)
+{
+	return preview(file, previewOnly, parentId, 0);
+}
+
+bool KPrintPreview::preview(const TQString& file, bool previewOnly, WId parentId, int orientationRequested)
 {
 	KMimeType::Ptr mime = KMimeType::findByPath( file );
 	bool isPS = ( mime->name() == "application/postscript" );
@@ -257,6 +293,7 @@ bool KPrintPreview::preview(const TQString& file, bool previewOnly, WId parentId
 
 		if (dlg.isValid())
 		{
+			dlg.setOrientation(orientationRequested);
 			dlg.openFile(file);
 			return dlg.exec();
 		}
