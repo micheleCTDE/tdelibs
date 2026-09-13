@@ -906,6 +906,20 @@ void KateIconBorder::paintBorder (int /*x*/, int y, int /*width*/, int height)
     p.fillRect( 0, y, w-4, h, m_view->renderer()->config()->iconBarColor() );
     p.fillRect( w-4, y, 4, h, m_view->renderer()->config()->backgroundColor() );
 
+    // Keep the modification indicator in the existing four-pixel separator.
+    // This does not steal horizontal space from line numbers or the text area.
+    if ((realLine > -1) && (m_viewInternal->lineRanges[z].startCol == 0))
+    {
+      KateTextLine::Ptr textLine = m_doc->plainKateTextLine(realLine);
+      if (textLine)
+      {
+        if (textLine->isModified())
+          p.fillRect(w-3, y, 3, h, TQColor(255, 191, 0));
+        else if (textLine->isSaved())
+          p.fillRect(w-3, y, 3, h, TQColor(0, 192, 0));
+      }
+    }
+
     // icon pane
     if( m_iconBorderOn )
     {

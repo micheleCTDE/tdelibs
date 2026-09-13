@@ -399,10 +399,7 @@ char *KateTextLine::restore (char *buf)
   // we just restore a KateTextLine from a buffer first time
   if (f & KateTextLine::flagNoOtherData)
   {
-    m_flags = 0;
-
-    if (f & KateTextLine::flagAutoWrapped)
-      m_flags = m_flags | KateTextLine::flagAutoWrapped;
+    m_flags = f & (KateTextLine::flagAutoWrapped | KateTextLine::flagModified | KateTextLine::flagSaved);
 
     // fill with clean empty attribs !
     m_attributes.fill (0, l);

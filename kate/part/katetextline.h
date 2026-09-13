@@ -57,7 +57,9 @@ class KateTextLine : public TDEShared
       flagAutoWrapped = 4,
       flagFoldingColumnsOutdated = 8,
       flagNoIndentationBasedFolding = 16,
-      flagNoIndentationBasedFoldingAtStart = 32
+      flagNoIndentationBasedFoldingAtStart = 32,
+      flagModified = 64,
+      flagSaved = 128
     };
 
   public:
@@ -107,6 +109,33 @@ class KateTextLine : public TDEShared
      * @return line auto-wrapped
      */
     inline bool isAutoWrapped () const { return m_flags & KateTextLine::flagAutoWrapped; }
+
+    /**
+     * Has this line been changed since the last save point?
+     */
+    inline bool isModified () const { return m_flags & KateTextLine::flagModified; }
+
+    /**
+     * Was this line changed and subsequently saved during this session?
+     */
+    inline bool isSaved () const { return m_flags & KateTextLine::flagSaved; }
+
+    /**
+     * Mark this line as containing unsaved changes.
+     */
+    inline void markModified ()
+    {
+      m_flags = (m_flags | KateTextLine::flagModified) & ~KateTextLine::flagSaved;
+    }
+
+    /**
+     * Mark an edited line as saved.
+     */
+    inline void markSaved ()
+    {
+      if (m_flags & KateTextLine::flagModified)
+        m_flags = (m_flags | KateTextLine::flagSaved) & ~KateTextLine::flagModified;
+    }
 
     /**
      * Returns the position of the first non-whitespace character

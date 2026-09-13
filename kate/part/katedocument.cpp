@@ -1188,6 +1188,7 @@ bool KateDocument::editInsertText ( uint line, uint col, const TQString &str )
   editAddUndo (KateUndoGroup::editInsertText, line, col, s.length(), s);
 
   l->insertText (col, s.length(), s.unicode());
+  l->markModified();
 //   removeTrailingSpace(line); // ### nessecary?
 
   m_buffer->changeLine(line);
@@ -1215,6 +1216,7 @@ bool KateDocument::editRemoveText ( uint line, uint col, uint len )
   editAddUndo (KateUndoGroup::editRemoveText, line, col, len, l->string().mid(col, len));
 
   l->removeText (col, len);
+  l->markModified();
   removeTrailingSpace( line );
 
   m_buffer->changeLine(line);
@@ -1277,6 +1279,8 @@ bool KateDocument::editWrapLine ( uint line, uint col, bool newLine, bool *newLi
 
     textLine->insertText (0, pos, l->text()+col, l->attributes()+col);
     l->truncate(col);
+    l->markModified();
+    textLine->markModified();
 
     m_buffer->insertLine (line+1, textLine);
     m_buffer->changeLine(line);
@@ -1309,6 +1313,8 @@ bool KateDocument::editWrapLine ( uint line, uint col, bool newLine, bool *newLi
   {
     nextLine->insertText (0, pos, l->text()+col, l->attributes()+col);
     l->truncate(col);
+    l->markModified();
+    nextLine->markModified();
 
     m_buffer->changeLine(line);
     m_buffer->changeLine(line+1);
@@ -1346,6 +1352,7 @@ bool KateDocument::editUnWrapLine ( uint line, bool removeLine, uint length )
   if (removeLine)
   {
     l->insertText (col, nextLine->length(), nextLine->text(), nextLine->attributes());
+    l->markModified();
 
     m_buffer->changeLine(line);
     m_buffer->removeLine(line+1);
@@ -1355,6 +1362,8 @@ bool KateDocument::editUnWrapLine ( uint line, bool removeLine, uint length )
     l->insertText (col, (nextLine->length() < length) ? nextLine->length() : length,
       nextLine->text(), nextLine->attributes());
     nextLine->removeText (0, (nextLine->length() < length) ? nextLine->length() : length);
+    l->markModified();
+    nextLine->markModified();
 
     m_buffer->changeLine(line);
     m_buffer->changeLine(line+1);
@@ -1411,6 +1420,7 @@ bool KateDocument::editInsertLine ( uint line, const TQString &s )
 
   KateTextLine::Ptr tl = new KateTextLine();
   tl->insertText (0, s.length(), s.unicode(), nullptr);
+  tl->markModified();
   m_buffer->insertLine(line, tl);
   m_buffer->changeLine(line);
 
@@ -1457,6 +1467,14 @@ bool KateDocument::editRemoveLine ( uint line )
   editAddUndo (KateUndoGroup::editRemoveLine, line, 0, lineLength(line), textLine(line));
 
   m_buffer->removeLine(line);
+
+  if (m_buffer->count())
+  {
+    uint changedLine = line < m_buffer->count() ? line : m_buffer->count() - 1;
+    KateTextLine::Ptr changed = m_buffer->line(changedLine);
+    if (changed)
+      changed->markModified();
+  }
 
   TQPtrList<KTextEditor::Mark> list;
   KTextEditor::Mark* rmark = nullptr;
@@ -2848,6 +2866,16 @@ void KateDocument::setModified(bool m) {
   }
   if ( m == false )
   {
+    for (uint line = 0; line < m_buffer->count(); ++line)
+    {
+      KateTextLine::Ptr textLine = m_buffer->line(line);
+      if (textLine)
+        textLine->markSaved();
+    }
+
+    for (KateView* view = m_views.first(); view != 0L; view = m_views.next())
+      view->updateView(true);
+
     if ( ! undoItems.isEmpty() )
     {
       lastUndoGroupWhenSaved = undoItems.last();
