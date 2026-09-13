@@ -1603,13 +1603,21 @@ void KSVGIconPainter::drawLine(double x1, double y1, double x2, double y2)
 
 void KSVGIconPainter::drawPolyline(TQPointArray polyArray, int points)
 {
+	// Malformed SVG input may yield an empty or incomplete point array.
+	// Do not access point(0) until there are enough points to draw a line.
+	if(polyArray.count() < 2)
+		return;
+
+	if(points == -1 || points > static_cast<int>(polyArray.count()))
+		points = polyArray.count();
+
+	if(points < 2)
+		return;
+
 	if(polyArray.point(0).x() == -1 || polyArray.point(0).y() == -1)
 		return;
 
 	ArtVpath *polyline;
-
-	if(points == -1)
-		points = polyArray.count();
 
 	polyline = d->helper->allocVPath(3 + points);
 	polyline[0].code = ART_MOVETO;
@@ -1639,6 +1647,11 @@ void KSVGIconPainter::drawPolyline(TQPointArray polyArray, int points)
 
 void KSVGIconPainter::drawPolygon(TQPointArray polyArray)
 {
+	// A polygon needs at least three points. Invalid SVG must be ignored
+	// rather than dereferencing point(0) on an empty TQPointArray.
+	if(polyArray.count() < 3)
+		return;
+
 	ArtVpath *polygon;
 
 	polygon = d->helper->allocVPath(3 + polyArray.count());
@@ -2365,6 +2378,9 @@ TQColor KSVGIconPainter::parseColor(const TQString &param)
 	{
 		TQString parse = param.stripWhiteSpace();
 		TQStringList colors = TQStringList::split(',', parse);
+		if(colors.count() != 3 || !colors[0].startsWith("rgb(") || !colors[2].endsWith(")"))
+			return TQColor();
+
 		TQString r = colors[0].right((colors[0].length() - 4));
 		TQString g = colors[1];
 		TQString b = colors[2].left((colors[2].length() - 1));
@@ -2793,74 +2809,70 @@ TQWMatrix KSVGIconPainter::parseTransform(const TQString &transform)
 {
 	TQWMatrix result;
 
-	// Split string for handling 1 transform statement at a time
+	// Split string for handling one transform statement at a time. Malformed
+	// transform strings must be ignored instead of indexing missing parameters.
 	TQStringList subtransforms = TQStringList::split(')', transform);
 	TQStringList::ConstIterator it = subtransforms.begin();
 	TQStringList::ConstIterator end = subtransforms.end();
 	for(; it != end; ++it)
 	{
-		TQStringList subtransform = TQStringList::split('(', (*it));
+		int separator = (*it).find('(');
+		if(separator < 0)
+			continue;
 
-		subtransform[0] = subtransform[0].stripWhiteSpace().lower();
-		subtransform[1] = subtransform[1].simplifyWhiteSpace();
-		TQRegExp reg("([-]?\\d*\\.?\\d+(?:e[-]?\\d+)?)");
+		TQString command = (*it).left(separator).stripWhiteSpace().lower();
+		TQString arguments = (*it).mid(separator + 1).simplifyWhiteSpace();
+		if(command.startsWith(";") || command.startsWith(","))
+			command = command.right(command.length() - 1).stripWhiteSpace();
 
-                int pos = 0;
-                TQStringList params;
-
-                while(pos >= 0)
-                {
-                        pos = reg.search(subtransform[1], pos);
-                        if(pos != -1)
-                        {
-                                params += reg.cap(1);
-                                pos += reg.matchedLength();
-                        }
-                }
-
-		if(subtransform[0].startsWith(";") || subtransform[0].startsWith(","))
-			subtransform[0] = subtransform[0].right(subtransform[0].length() - 1);
-
-		if(subtransform[0] == "rotate")
+		TQRegExp reg("([-]?\\d*\\.?\\d+(?:e[-+]?\\d+)?)", false);
+		int pos = 0;
+		TQStringList params;
+		while(pos >= 0)
 		{
-			if(params.count() == 3)
+			pos = reg.search(arguments, pos);
+			if(pos != -1)
+			{
+				params += reg.cap(1);
+				pos += reg.matchedLength();
+			}
+		}
+
+		if(command == "rotate")
+		{
+			if(params.count() == 1)
+				result.rotate(params[0].toDouble());
+			else if(params.count() == 3)
 			{
 				double x = params[1].toDouble();
 				double y = params[2].toDouble();
-
 				result.translate(x, y);
 				result.rotate(params[0].toDouble());
 				result.translate(-x, -y);
 			}
-			else
-				result.rotate(params[0].toDouble());
 		}
-		else if(subtransform[0] == "translate")
+		else if(command == "translate")
 		{
-			if(params.count() == 2)
+			if(params.count() == 1)
+				result.translate(params[0].toDouble(), 0.0);
+			else if(params.count() >= 2)
 				result.translate(params[0].toDouble(), params[1].toDouble());
-			else    // Spec : if only one param given, assume 2nd param to be 0
-				result.translate(params[0].toDouble() , 0);
 		}
-		else if(subtransform[0] == "scale")
+		else if(command == "scale")
 		{
-			if(params.count() == 2)
-				result.scale(params[0].toDouble(), params[1].toDouble());
-			else    // Spec : if only one param given, assume uniform scaling
+			if(params.count() == 1)
 				result.scale(params[0].toDouble(), params[0].toDouble());
+			else if(params.count() >= 2)
+				result.scale(params[0].toDouble(), params[1].toDouble());
 		}
-		else if(subtransform[0] == "skewx")
+		else if(command == "skewx" && params.count() >= 1)
 			result.shear(tan(params[0].toDouble() * deg2rad), 0.0F);
-		else if(subtransform[0] == "skewy")
-			result.shear(tan(params[0].toDouble() * deg2rad), 0.0F);
-		else if(subtransform[0] == "skewy")
+		else if(command == "skewy" && params.count() >= 1)
 			result.shear(0.0F, tan(params[0].toDouble() * deg2rad));
-		else if(subtransform[0] == "matrix")
+		else if(command == "matrix" && params.count() >= 6)
 		{
-			if(params.count() >= 6)
-			{
-				result.setMatrix(params[0].toDouble(), params[1].toDouble(), params[2].toDouble(), params[3].toDouble(), params[4].toDouble(), params[5].toDouble());
-			}
+			result.setMatrix(params[0].toDouble(), params[1].toDouble(), params[2].toDouble(),
+			                 params[3].toDouble(), params[4].toDouble(), params[5].toDouble());
 		}
 	}
 

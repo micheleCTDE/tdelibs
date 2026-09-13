@@ -58,6 +58,13 @@ foreach( _check ${AUTOMATED_CHECKS} )
   tde_add_check_executable( ${_check} AUTOMOC LINK tdeconfigtest-shared TEST )
 endforeach( )
 
+if( WITH_LIBART )
+  tde_add_check_executable( ksvgiconenginetest
+    LINK tdecore-shared
+    TEST
+  )
+endif( WITH_LIBART )
+
 foreach( _check ${MANUAL_CHECKS_GUI})
   tde_add_check_executable( ${_check} AUTOMOC LINK tdeconfigtest-shared )
 endforeach()

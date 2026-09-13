@@ -22,8 +22,11 @@
 #define KSVGIconEngine_H
 
 #include <tdelibs_export.h>
+#include <tqcstring.h>
 
 class KSVGIconPainter;
+class TQDomDocument;
+class TQImage;
 
 class TDECORE_EXPORT KSVGIconEngine
 {
@@ -32,6 +35,10 @@ public:
 	~KSVGIconEngine();
 	
 	bool load(int width, int height, const TQString &path);
+	bool loadData(int width, int height, const TQByteArray &data);
+
+	void setAllowExternalImages(bool allow);
+	bool allowExternalImages() const;
 
 	KSVGIconPainter *painter();
 	TQImage *image();
@@ -40,6 +47,8 @@ public:
 	double height();
 
 private:
+	bool loadDocument(int width, int height, const TQDomDocument &document);
+
 	struct Private;
 	Private *d;
 };

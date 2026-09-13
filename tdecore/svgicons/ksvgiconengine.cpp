@@ -60,6 +60,8 @@ public:
 		for(TQDomNode node = element.firstChild(); !node.isNull(); node = node.nextSibling())
 		{
 			TQDomElement element = node.toElement();
+			if(element.isNull() || element.tagName() != "stop")
+				continue;
 
 			oldOffset = newOffset;
 			TQString temp = element.attribute("offset");
@@ -99,11 +101,12 @@ public:
 				TQStringList substyles = TQStringList::split(';', style);
 				for(TQStringList::Iterator it = substyles.begin(); it != substyles.end(); ++it)
 				{
-					TQStringList substyle = TQStringList::split(':', (*it));
-					TQString command = substyle[0];
-					TQString params = substyle[1];
-					command = command.stripWhiteSpace();
-					params = params.stripWhiteSpace();
+					int separator = (*it).find(':');
+					if(separator < 0)
+						continue;
+
+					TQString command = (*it).left(separator).stripWhiteSpace();
+					TQString params = (*it).mid(separator + 1).stripWhiteSpace();
 
 					if(command == "stop-color")
 					{
@@ -180,17 +183,26 @@ public:
 		points = points.simplifyWhiteSpace();
 
 		TQStringList pointList = TQStringList::split(' ', points);
+		if(pointList.count() < 2 || (pointList.count() % 2) != 0)
+			return TQPointArray();
 
 		TQPointArray array(pointList.count() / 2);
 		int i = 0;
-
-		for(TQStringList::Iterator it = pointList.begin(); it != pointList.end(); it++)
+		TQStringList::Iterator it = pointList.begin();
+		while(it != pointList.end())
 		{
-			float x = (*(it++)).toFloat();
-			float y = (*(it)).toFloat();
+			bool okX = false;
+			bool okY = false;
+			float x = (*it).toFloat(&okX);
+			++it;
+			float y = (*it).toFloat(&okY);
+			++it;
+
+			if(!okX || !okY)
+				return TQPointArray();
 
 			array.setPoint(i, static_cast<int>(x), static_cast<int>(y));
-			i++;
+			++i;
 		}
 
 		return array;
@@ -273,6 +285,11 @@ public:
 			int offsets = -1;
 			gradient->stops = parseGradientStops(element, offsets);
 			gradient->n_stops = offsets + 1;
+			if(!gradient->stops || gradient->n_stops <= 0)
+			{
+				delete gradient;
+				return true;
+			}
 
 			TQString spread = element.attribute("spreadMethod");
 			if(spread == "repeat")
@@ -293,6 +310,11 @@ public:
 			int offsets = -1;
 			gradient->stops = parseGradientStops(element, offsets);
 			gradient->n_stops = offsets + 1;
+			if(!gradient->stops || gradient->n_stops <= 0)
+			{
+				delete gradient;
+				return true;
+			}
 
 			m_engine->painter()->addRadialGradient(element.attribute("id"), gradient);
 			m_engine->painter()->addRadialGradientElement(gradient, element);
@@ -434,7 +456,7 @@ public:
 				// Display
 				image.loadFromData(output);
 			}
-			else
+			else if(m_engine->allowExternalImages())
 				image.load(href);
 
 			if (!image.isNull())
@@ -456,12 +478,12 @@ public:
 		TQStringList substyles = TQStringList::split(';', style);
 		for(TQStringList::Iterator it = substyles.begin(); it != substyles.end(); ++it)
 		{
-			TQStringList substyle = TQStringList::split(':', (*it));
-			TQString command = substyle[0];
-			TQString params = substyle[1];
-			command = command.stripWhiteSpace();
-			params = params.stripWhiteSpace();
+			int separator = (*it).find(':');
+			if(separator < 0)
+				continue;
 
+			TQString command = (*it).left(separator).stripWhiteSpace();
+			TQString params = (*it).mid(separator + 1).stripWhiteSpace();
 			parsePA(command, params);
 		}
 	}
@@ -515,6 +537,7 @@ struct KSVGIconEngine::Private
 
 	double width;
 	double height;
+	bool allowExternalImages;
 };
 
 KSVGIconEngine::KSVGIconEngine() : d(new Private())
@@ -524,6 +547,7 @@ KSVGIconEngine::KSVGIconEngine() : d(new Private())
 
 	d->width = 0.0;
 	d->height = 0.0;
+	d->allowExternalImages = true;
 }
 
 KSVGIconEngine::~KSVGIconEngine()
@@ -538,10 +562,12 @@ KSVGIconEngine::~KSVGIconEngine()
 
 bool KSVGIconEngine::load(int width, int height, const TQString &path)
 {
-	if(path.isNull()) return false;
+	if(path.isNull() || width <= 0 || height <= 0)
+		return false;
 
 	TQDomDocument svgDocument("svg");
 	TQFile file(path);
+	bool parsed = false;
 
 	if(path.right(3).upper() == "SVG")
 	{
@@ -549,7 +575,7 @@ bool KSVGIconEngine::load(int width, int height, const TQString &path)
 		if(!file.open(IO_ReadOnly))
 			return false;
 
-		svgDocument.setContent(&file);
+		parsed = svgDocument.setContent(&file);
 	}
 	else // SVGZ
 	{
@@ -557,51 +583,93 @@ bool KSVGIconEngine::load(int width, int height, const TQString &path)
 		if(!svgz)
 			return false;
 
-		TQString data;
+		TQCString data;
 		bool done = false;
-
-		TQCString buffer(1024);
 		int length = 0;
 
 		while(!done)
 		{
-			int ret = gzread(svgz, buffer.data() + length, 1024);
+			data.resize(length + 1025);
+			int ret = gzread(svgz, data.data() + length, 1024);
 			if(ret == 0)
 				done = true;
 			else if(ret == -1)
+			{
+				gzclose(svgz);
 				return false;
-			else {
-				buffer.resize(buffer.size()+1024);
-				length += ret;
 			}
+			else
+				length += ret;
 		}
 
 		gzclose(svgz);
-
-		svgDocument.setContent(buffer);
+		data.resize(length + 1);
+		data[length] = '\0';
+		parsed = svgDocument.setContent(data);
 	}
 
-	if(svgDocument.isNull())
+	if(!parsed)
 		return false;
 
+	return loadDocument(width, height, svgDocument);
+}
+
+bool KSVGIconEngine::loadData(int width, int height, const TQByteArray &data)
+{
+	if(data.size() == 0 || width <= 0 || height <= 0)
+		return false;
+
+	TQDomDocument svgDocument("svg");
+	if(!svgDocument.setContent(data))
+		return false;
+
+	return loadDocument(width, height, svgDocument);
+}
+
+void KSVGIconEngine::setAllowExternalImages(bool allow)
+{
+	d->allowExternalImages = allow;
+}
+
+bool KSVGIconEngine::allowExternalImages() const
+{
+	return d->allowExternalImages;
+}
+
+bool KSVGIconEngine::loadDocument(int width, int height, const TQDomDocument &svgDocument)
+{
 	// Check for root element
-	TQDomNode rootNode = svgDocument.namedItem("svg");
-	if(rootNode.isNull() || !rootNode.isElement())
+	TQDomElement rootElement = svgDocument.documentElement();
+	TQString rootName = rootElement.tagName().lower();
+	if(rootElement.isNull() || (rootName != "svg" && !rootName.endsWith(":svg")))
 		return false;
 
-	// Detect width and height
-	TQDomElement rootElement = rootNode.toElement();
+	if(d->painter)
+	{
+		delete d->painter;
+		d->painter = 0;
+	}
 
 	// Create icon painter
 	d->painter = new KSVGIconPainter(width, height);
 
-	d->width = width; // this sets default for no width -> 100% case
+	// Detect width and height. Percentage values are relative to the requested
+	// viewport, which KSVGIconPainter::toPixel() already handles.
+	d->width = width; // default for no width -> 100% case
 	if(rootElement.hasAttribute("width"))
-		d->width = d->helper->toPixel(rootElement.attribute("width"), true);
+	{
+		double svgWidth = d->helper->toPixel(rootElement.attribute("width"), true);
+		if(svgWidth > 0.0)
+			d->width = svgWidth;
+	}
 
-	d->height = height; // this sets default for no height -> 100% case
+	d->height = height; // default for no height -> 100% case
 	if(rootElement.hasAttribute("height"))
-		d->height = d->helper->toPixel(rootElement.attribute("height"), false);
+	{
+		double svgHeight = d->helper->toPixel(rootElement.attribute("height"), false);
+		if(svgHeight > 0.0)
+			d->height = svgHeight;
+	}
 
 	// Create icon painter
 	d->painter->setDrawWidth(static_cast<int>(d->width));
@@ -613,10 +681,22 @@ bool KSVGIconEngine::load(int width, int height, const TQString &path)
 	// Apply viewbox
 	if(rootElement.hasAttribute("viewBox"))
 	{
-		TQStringList points = TQStringList::split(' ', rootElement.attribute("viewBox").simplifyWhiteSpace());
+		TQString viewBox = rootElement.attribute("viewBox");
+		viewBox.replace(',', ' ');
+		TQStringList points = TQStringList::split(TQRegExp("\\s+"), viewBox.simplifyWhiteSpace());
+		if(points.count() != 4)
+			return false;
 
-		float w = points[2].toFloat();
-		float h = points[3].toFloat();
+		bool okX = false;
+		bool okY = false;
+		bool okWidth = false;
+		bool okHeight = false;
+		points[0].toDouble(&okX);
+		points[1].toDouble(&okY);
+		double w = points[2].toDouble(&okWidth);
+		double h = points[3].toDouble(&okHeight);
+		if(!okX || !okY || !okWidth || !okHeight || w <= 0.0 || h <= 0.0)
+			return false;
 
 		double vratiow = width / w;
 		double vratioh = height / h;
@@ -629,7 +709,6 @@ bool KSVGIconEngine::load(int width, int height, const TQString &path)
 	else
 	{
 		// Fit into 'width' and 'height'
-		// FIXME: Use an aspect ratio
 		double ratiow = width / d->width;
 		double ratioh = height / d->height;
 
