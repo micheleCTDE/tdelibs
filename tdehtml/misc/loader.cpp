@@ -55,6 +55,10 @@
 #include <tqbitmap.h>
 #include <tqmovie.h>
 #include <tqwidget.h>
+#ifdef HAVE_LIBART
+#include <tqdom.h>
+#include <tqregexp.h>
+#endif
 
 #include <tdeapplication.h>
 #include <tdeio/job.h>
@@ -65,6 +69,9 @@
 #include <kiconloader.h>
 #include <scheduler.h>
 #include <kdebug.h>
+#ifdef HAVE_LIBART
+#include "tdecore/svgicons/ksvgiconengine.h"
+#endif
 #include "tdehtml_factory.h"
 #include "tdehtml_part.h"
 
@@ -461,8 +468,110 @@ private:
 
 static TQString buildAcceptHeader()
 {
+#ifdef HAVE_LIBART
+    return "image/png, image/jpeg, image/svg+xml, video/x-mng, image/jp2, image/gif;q=0.5,*/*;q=0.1";
+#else
     return "image/png, image/jpeg, video/x-mng, image/jp2, image/gif;q=0.5,*/*;q=0.1";
+#endif
 }
+
+#ifdef HAVE_LIBART
+static bool svgLengthToPixels(const TQString &text, double &pixels)
+{
+    TQString value = text.stripWhiteSpace().lower();
+    if (value.isEmpty() || value.endsWith("%") || value.endsWith("em") || value.endsWith("ex"))
+        return false;
+
+    double multiplier = 1.0;
+    int suffixLength = 0;
+    const double dpi = 90.0; // Keep in sync with KSVGIconPainter::dpi().
+
+    if (value.endsWith("px")) {
+        suffixLength = 2;
+    } else if (value.endsWith("cm")) {
+        multiplier = dpi / 2.54;
+        suffixLength = 2;
+    } else if (value.endsWith("mm")) {
+        multiplier = dpi / 25.4;
+        suffixLength = 2;
+    } else if (value.endsWith("in")) {
+        multiplier = dpi;
+        suffixLength = 2;
+    } else if (value.endsWith("pt")) {
+        multiplier = dpi / 72.0;
+        suffixLength = 2;
+    } else if (value.endsWith("pc")) {
+        multiplier = dpi / 6.0;
+        suffixLength = 2;
+    }
+
+    if (suffixLength)
+        value.truncate(value.length() - suffixLength);
+
+    bool ok = false;
+    double number = value.toDouble(&ok);
+    if (!ok || number <= 0.0)
+        return false;
+
+    pixels = number * multiplier;
+    return pixels > 0.0;
+}
+
+static bool svgViewBoxRatio(const TQDomElement &root, double &ratio)
+{
+    if (!root.hasAttribute("viewBox"))
+        return false;
+
+    TQString viewBox = root.attribute("viewBox");
+    viewBox.replace(',', ' ');
+    TQStringList values = TQStringList::split(TQRegExp("\\s+"), viewBox.simplifyWhiteSpace());
+    if (values.count() != 4)
+        return false;
+
+    bool okWidth = false;
+    bool okHeight = false;
+    double width = values[2].toDouble(&okWidth);
+    double height = values[3].toDouble(&okHeight);
+    if (!okWidth || !okHeight || width <= 0.0 || height <= 0.0)
+        return false;
+
+    ratio = width / height;
+    return ratio > 0.0;
+}
+
+static TQSize svgIntrinsicSize(const TQDomElement &root)
+{
+    double width = 0.0;
+    double height = 0.0;
+    bool hasWidth = root.hasAttribute("width") && svgLengthToPixels(root.attribute("width"), width);
+    bool hasHeight = root.hasAttribute("height") && svgLengthToPixels(root.attribute("height"), height);
+
+    double ratio = 0.0;
+    bool hasRatio = svgViewBoxRatio(root, ratio);
+
+    if (!hasWidth && !hasHeight) {
+        width = 300.0;
+        height = 150.0;
+    } else if (hasWidth && !hasHeight) {
+        height = hasRatio ? width / ratio : 150.0;
+    } else if (!hasWidth && hasHeight) {
+        width = hasRatio ? height * ratio : 300.0;
+    }
+
+    // SVG dimensions come from untrusted input. Avoid tiny XML files causing
+    // unbounded raster allocations before TDEHTML gets a chance to lay them out.
+    const double maxDimension = 4096.0;
+    if (width > maxDimension || height > maxDimension) {
+        double scale = kMin(maxDimension / width, maxDimension / height);
+        width *= scale;
+        height *= scale;
+    }
+
+    int pixelWidth = kMax(1, static_cast<int>(width + 0.5));
+    int pixelHeight = kMax(1, static_cast<int>(height + 0.5));
+    return TQSize(pixelWidth, pixelHeight);
+}
+#endif
 
 // -------------------------------------------------------------------------------------
 
@@ -483,6 +592,7 @@ CachedImage::CachedImage(DocLoader* dl, const DOMString &url, TDEIO::CacheContro
     formatType = nullptr;
     m_status = Unknown;
     imgSource = nullptr;
+    m_isSVG = false;
     setAccept( acceptHeader );
     m_showAnimations = dl->showAnimations();
 
@@ -612,7 +722,19 @@ const TQPixmap &CachedImage::scaled_pixmap( int xWidth, int xHeight )
         if (scaled->width() == xWidth && scaled->height() == xHeight)
             return *scaled;
         delete scaled;
+        scaled = 0;
     }
+
+#ifdef HAVE_LIBART
+    if (m_isSVG && svgData.size() != 0 && xWidth > 0 && xHeight > 0) {
+        scaled = new TQPixmap;
+        if (renderSVG(xWidth, xHeight, *scaled))
+            return *scaled;
+        delete scaled;
+        scaled = 0;
+    }
+#endif
+
     const TQPixmap &r = pixmap();
     if (r.isNull()) return r;
 
@@ -819,6 +941,10 @@ void CachedImage::clear()
     bgColor = tqRgba( 0, 0, 0, 0xff );
     bgSize = TQSize(-1,-1);
     delete pixPart; pixPart = nullptr;
+#ifdef HAVE_LIBART
+    svgData.resize(0);
+#endif
+    m_isSVG = false;
 
     formatType = nullptr;
     typeChecked = false;
@@ -827,6 +953,59 @@ void CachedImage::clear()
     // No need to delete imageSource - TQMovie does it for us
     imgSource = nullptr;
 }
+
+#ifdef HAVE_LIBART
+bool CachedImage::renderSVG(int width, int height, TQPixmap &pixmap) const
+{
+    if (svgData.size() == 0 || width <= 0 || height <= 0)
+        return false;
+
+    KSVGIconEngine engine;
+    engine.setAllowExternalImages(false);
+    if (!engine.loadData(width, height, svgData))
+        return false;
+
+    TQImage *image = engine.image();
+    if (!image)
+        return false;
+
+    bool ok = !image->isNull() && pixmap.convertFromImage(*image);
+    delete image;
+    return ok && !pixmap.isNull();
+}
+
+bool CachedImage::loadSVG(const TQByteArray &data)
+{
+    if (data.size() == 0)
+        return false;
+
+    TQDomDocument document("svg");
+    if (!document.setContent(data))
+        return false;
+
+    TQDomElement root = document.documentElement();
+    TQString tagName = root.tagName().lower();
+    if (tagName != "svg" && !tagName.endsWith(":svg"))
+        return false;
+
+    TQSize size = svgIntrinsicSize(root);
+
+    svgData = data;
+    m_isSVG = true;
+
+    TQPixmap *svgPixmap = new TQPixmap;
+    if (!renderSVG(size.width(), size.height(), *svgPixmap)) {
+        delete svgPixmap;
+        svgData.resize(0);
+        m_isSVG = false;
+        return false;
+    }
+
+    delete p;
+    p = svgPixmap;
+    return true;
+}
+#endif
 
 void CachedImage::data ( TQBuffer &_buffer, bool eof )
 {
@@ -870,6 +1049,15 @@ void CachedImage::data ( TQBuffer &_buffer, bool eof )
         {
 #ifdef CACHE_DEBUG
             kdDebug(6060) << "CachedImage::data(): reloading as pixmap:" << endl;
+#endif
+#ifdef HAVE_LIBART
+            if (loadSVG(_buffer.buffer())) {
+                do_notify(*p, p->rect());
+                for (TQPtrDictIterator<CachedObjectClient> it( m_clients ); it.current();)
+                    it()->notifyFinished( this );
+                m_status = Cached;
+                return;
+            }
 #endif
             p = new TQPixmap;
             {

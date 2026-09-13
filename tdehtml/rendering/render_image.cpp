@@ -301,12 +301,17 @@ void RenderImage::paint(PaintInfo& paintInfo, int _tx, int _ty)
 //                  kdDebug( 6040 ) << "have to scale: " << endl;
 //                  tqDebug("cw=%d ch=%d  pw=%d ph=%d  rcw=%d, rch=%d",
 //                          cWidth, cHeight, intrinsicWidth(), intrinsicHeight(), resizeCache.width(), resizeCache.height());
-                TQWMatrix matrix;
-                matrix.scale( (float)(cWidth)/intrinsicWidth(),
-                              (float)(cHeight)/intrinsicHeight() );
-                resizeCache = pix.xForm( matrix );
-                scaledrect.setWidth( ( cWidth*scaledrect.width() ) / intrinsicWidth() );
-                scaledrect.setHeight( ( cHeight*scaledrect.height() ) / intrinsicHeight() );
+                if (i->isVectorImage()) {
+                    resizeCache = i->scaled_pixmap(cWidth, cHeight);
+                    scaledrect = TQRect(0, 0, cWidth, cHeight);
+                } else {
+                    TQWMatrix matrix;
+                    matrix.scale( (float)(cWidth)/intrinsicWidth(),
+                                  (float)(cHeight)/intrinsicHeight() );
+                    resizeCache = pix.xForm( matrix );
+                    scaledrect.setWidth( ( cWidth*scaledrect.width() ) / intrinsicWidth() );
+                    scaledrect.setHeight( ( cHeight*scaledrect.height() ) / intrinsicHeight() );
+                }
 //                   tqDebug("resizeCache size: %d/%d", resizeCache.width(), resizeCache.height());
 //                   tqDebug("valid: %d/%d, scaled: %d/%d",
 //                          i->valid_rect().width(), i->valid_rect().height(),

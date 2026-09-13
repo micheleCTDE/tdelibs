@@ -275,6 +275,7 @@ namespace tdehtml
 	virtual void error( int err, const char *text );
 
         bool isTransparent() const { return isFullyTransparent; }
+        bool isVectorImage() const { return m_isSVG; }
         bool isErrorImage() const { return m_hadError; }
         bool isBlockedImage() const { return m_wasBlocked; }
         const TQString& suggestedFilename() const { return m_suggestedFilename; }
@@ -308,6 +309,10 @@ namespace tdehtml
 
     private:
         void do_notify(const TQPixmap& p, const TQRect& r);
+#ifdef HAVE_LIBART
+        bool loadSVG(const TQByteArray &data);
+        bool renderSVG(int width, int height, TQPixmap &pixmap) const;
+#endif
 
         TQString m_suggestedFilename;
 #ifdef IMAGE_TITLES
@@ -322,6 +327,10 @@ namespace tdehtml
         mutable TQPixmap* pixPart;
 
         ImageSource* imgSource;
+#ifdef HAVE_LIBART
+        TQByteArray svgData;
+#endif
+        bool m_isSVG;
         const char* formatType;  // Is the name of the movie format type
 
 	int width;
