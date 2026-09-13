@@ -261,7 +261,7 @@ void KateRenderer::paintTextLine(TQPainter& paint, const KateLineRange* range, i
 
   bool showCursor = drawCaret() && cursor && range->includesCursor(*cursor);
 
-  KateSuperRangeList& superRanges = m_doc->arbitraryHL()->rangesIncluding(range->line, nullptr);
+  KateSuperRangeList& superRanges = m_doc->arbitraryHL()->rangesIncluding(range->line, m_view);
 
   int minIndent = 0;
 

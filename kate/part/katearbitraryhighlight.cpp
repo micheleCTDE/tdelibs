@@ -94,11 +94,14 @@ void KateArbitraryHighlight::slotRangeListDeleted(TQObject* obj) {
    if (id>=0) m_docHLs.take(id);
    
    for (TQMap<KateView*, TQPtrList<KateSuperRangeList>* >::Iterator it = m_viewHLs.begin(); it != m_viewHLs.end(); ++it)
-    for (KateSuperRangeList* l = (*it)->first(); l; l = (*it)->next())
-      if (l==obj) {
-        l->take();
-        break; //should we check if one list is stored more than once for a view ?? I don't think adding the same list 2 or more times is sane, but who knows (jowenn)
-      }
+   {
+     int id = (*it)->findRef(static_cast<KateSuperRangeList*>(obj));
+     if (id >= 0)
+     {
+       (*it)->take(id);
+       break; // a range list should only belong to one view
+     }
+   }
 }
 
 KateSuperRangeList& KateArbitraryHighlight::rangesIncluding(uint line, KateView* view)

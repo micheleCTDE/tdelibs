@@ -43,6 +43,7 @@ class KateViewConfig;
 class KateViewSchemaAction;
 class KateRenderer;
 class KateSpell;
+class KateSuperRangeList;
 
 class TDEToggleAction;
 class TDEAction;
@@ -464,6 +465,7 @@ class KateView : public Kate::View,
     void slotExpandToplevel();
     void slotCollapseLocal();
     void slotExpandLocal();
+    void slotUpdateSelectionHighlights();
 
   private:
     void setupConnections();
@@ -506,6 +508,7 @@ class KateView : public Kate::View,
     KateBookmarks*         m_bookmarks;
     TQGuardedPtr<TQPopupMenu>  m_rmbMenu;
     KateCodeCompletion*    m_codeCompletion;
+    KateSuperRangeList*     m_selectionHighlights;
 
     KateCmdLine *m_cmdLine;
     bool m_cmdLineOn;

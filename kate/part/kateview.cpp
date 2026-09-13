@@ -45,6 +45,8 @@
 #include "katefiletype.h"
 #include "kateautoindent.h"
 #include "katespell.h"
+#include "katearbitraryhighlight.h"
+#include "katesupercursor.h"
 
 #include <tdetexteditor/plugin.h>
 
@@ -87,6 +89,7 @@ KateView::KateView( KateDocument *doc, TQWidget *parent, const char * name )
     , m_search( new KateSearch( this ) )
     , m_spell( new KateSpell( this ) )
     , m_bookmarks( new KateBookmarks( this ) )
+    , m_selectionHighlights( 0 )
     , m_cmdLine (nullptr)
     , m_cmdLineOn (false)
     , m_active( false )
@@ -107,6 +110,9 @@ KateView::KateView( KateDocument *doc, TQWidget *parent, const char * name )
   m_config = new KateViewConfig (this);
 
   m_renderer = new KateRenderer(doc, this);
+
+  m_selectionHighlights = new KateSuperRangeList( true, this, "selection highlights" );
+  m_doc->arbitraryHL()->addHighlightToView( m_selectionHighlights, this );
 
   m_grid = new TQGridLayout (this, 3, 3);
 
@@ -197,6 +203,8 @@ void KateView::setupConnections()
   connect(this,TQ_SIGNAL(cursorPositionChanged()),this,TQ_SLOT(slotStatusMsg()));
   connect(this,TQ_SIGNAL(newStatus()),this,TQ_SLOT(slotStatusMsg()));
   connect(m_doc, TQ_SIGNAL(undoChanged()), this, TQ_SLOT(slotStatusMsg()));
+  connect(this, TQ_SIGNAL(selectionChanged()), this, TQ_SLOT(slotUpdateSelectionHighlights()));
+  connect(m_doc, TQ_SIGNAL(textChanged()), this, TQ_SLOT(slotUpdateSelectionHighlights()));
 
   if ( m_doc->browserView() )
   {
@@ -781,6 +789,70 @@ void KateView::slotNewUndo()
 
   if ((m_doc->redoCount() > 0) != m_editRedo->isEnabled())
     m_editRedo->setEnabled(m_doc->redoCount() > 0);
+}
+
+void KateView::slotUpdateSelectionHighlights()
+{
+  m_selectionHighlights->clear();
+
+  if (!hasSelection() || blockSelectionMode() || selStartLine() != selEndLine())
+    return;
+
+  const uint line = selStartLine();
+  const uint start = selStartCol();
+  const uint end = selEndCol();
+
+  if (end <= start)
+    return;
+
+  KateTextLine::Ptr selectedLine = m_doc->plainKateTextLine(line);
+  if (!selectedLine || end > selectedLine->length())
+    return;
+
+  // Only highlight a complete word. Partial selections are intentionally
+  // ignored, matching the behaviour of Kate's Highlight Selection feature.
+  if ((start > 0 && m_doc->highlight()->isInWord(selectedLine->getChar(start - 1), selectedLine->attribute(start - 1))) ||
+      (end < selectedLine->length() && m_doc->highlight()->isInWord(selectedLine->getChar(end), selectedLine->attribute(end))))
+    return;
+
+  for (uint i = start; i < end; ++i)
+    if (!m_doc->highlight()->isInWord(selectedLine->getChar(i), selectedLine->attribute(i)))
+      return;
+
+  const TQString word = selectedLine->string(start, end - start);
+  if (word.isEmpty())
+    return;
+
+  const TQColor highlightColor = renderer()->config()->selectionColor().light(160);
+
+  for (uint l = 0; l < m_doc->numLines(); ++l)
+  {
+    KateTextLine::Ptr textLine = m_doc->plainKateTextLine(l);
+    if (!textLine || textLine->length() < word.length())
+      continue;
+
+    int pos = 0;
+    while ((pos = textLine->string().find(word, pos, true)) >= 0)
+    {
+      const uint matchStart = pos;
+      const uint matchEnd = matchStart + word.length();
+
+      const bool leftBoundary = matchStart == 0 ||
+        !m_doc->highlight()->isInWord(textLine->getChar(matchStart - 1), textLine->attribute(matchStart - 1));
+      const bool rightBoundary = matchEnd == textLine->length() ||
+        !m_doc->highlight()->isInWord(textLine->getChar(matchEnd), textLine->attribute(matchEnd));
+
+      if (leftBoundary && rightBoundary && !(l == line && matchStart == start))
+      {
+        KateArbitraryHighlightRange *hl = new KateArbitraryHighlightRange(
+          m_doc, KateTextCursor(l, matchStart), KateTextCursor(l, matchEnd), this );
+        hl->setBGColor(highlightColor);
+        m_selectionHighlights->append(hl);
+      }
+
+      pos += word.length();
+    }
+  }
 }
 
 void KateView::slotDropEventPass( TQDropEvent * ev )
