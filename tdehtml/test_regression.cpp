@@ -39,7 +39,7 @@
 #include <stdio.h>
 
 #include "css/cssstyleselector.h"
-#include <dom_string.h>
+#include "dom/dom_string.h"
 #include "rendering/render_style.h"
 #include "rendering/render_layer.h"
 #include "tdehtmldefaults.h"
@@ -661,7 +661,8 @@ int main(int argc, char *argv[])
     tdehtml::CSSStyleSelector::clear();
     tdehtml::RenderStyle::cleanup();
 
-    kill( xvfb, SIGINT );
+    if ( xvfb > 0 )
+        kill( xvfb, SIGINT );
 
     return rv;
 }
@@ -1141,7 +1142,7 @@ void RegressionTest::doFailureReport( const TQString& test, int failures )
         FILE *pipe = popen( TQString::fromLatin1( "diff -u baseline/%1-render %3/%2-render" )
                             .arg ( test, test, relOutputDir ).latin1(), "r" );
         TQTextIStream *is = new TQTextIStream( pipe );
-        for ( int line = 0; line < 100 && !is->eof(); ++line ) {
+        for ( int lineNumber = 0; lineNumber < 100 && !is->eof(); ++lineNumber ) {
             TQString line = is->readLine();
             line = line.replace( '<', "&lt;" );
             line = line.replace( '>', "&gt;" );
@@ -1157,7 +1158,7 @@ void RegressionTest::doFailureReport( const TQString& test, int failures )
         FILE *pipe = popen( TQString::fromLatin1( "diff -u baseline/%1-dom %3/%2-dom" )
                             .arg ( test, test, relOutputDir ).latin1(), "r" );
         TQTextIStream *is = new TQTextIStream( pipe );
-        for ( int line = 0; line < 100 && !is->eof(); ++line ) {
+        for ( int lineNumber = 0; lineNumber < 100 && !is->eof(); ++lineNumber ) {
             TQString line = is->readLine();
             line = line.replace( '<', "&lt;" );
             line = line.replace( '>', "&gt;" );

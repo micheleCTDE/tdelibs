@@ -139,3 +139,31 @@ tde_add_kpart( ${target}
   LINK tdehtml-shared
   DESTINATION ${PLUGIN_INSTALL_DIR}
 )
+
+
+##### regression test harness ####################
+
+# Keep the historical TDEHTML regression runner available from the
+# CMake build.  It is intentionally not registered as a plain CTest
+# because it needs an explicit regression data directory.
+set( testregression_SRCS test_regression.cpp )
+
+# test_regression_fontoverload.cpp uses TQt's private font engine API to
+# make paint dumps deterministic.  Some distributions do not install that
+# private header, so keep the regression runner usable without it.
+find_path( TQT_QFONTENGINE_PRIVATE_DIR
+  NAMES qfontengine_p.h
+  PATHS ${TQT_INCLUDE_DIRS}
+  PATH_SUFFIXES private
+)
+
+if( TQT_QFONTENGINE_PRIVATE_DIR )
+  list( APPEND testregression_SRCS test_regression_fontoverload.cpp )
+else()
+  message( STATUS "TQt private qfontengine_p.h not found; testregression will use the system font engine" )
+endif()
+
+tde_add_check_executable( testregression AUTOMOC
+  SOURCES ${testregression_SRCS}
+  LINK tdehtml-shared kjs-shared
+)
