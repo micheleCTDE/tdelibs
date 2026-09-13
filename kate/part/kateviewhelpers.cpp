@@ -31,6 +31,7 @@
 #include "katerenderer.h"
 #include "kateview.h"
 #include "kateviewinternal.h"
+#include "katesupercursor.h"
 
 #include <tdeapplication.h>
 #include <tdeglobalsettings.h>
@@ -41,6 +42,7 @@
 #include <tdepopupmenu.h>
 
 #include <tqcursor.h>
+#include <tqdragobject.h>
 #include <tqpainter.h>
 #include <tqpopupmenu.h>
 #include <tqstyle.h>
@@ -700,6 +702,7 @@ KateIconBorder::KateIconBorder ( KateViewInternal* internalView, TQWidget *paren
   setSizePolicy( TQSizePolicy(  TQSizePolicy::Fixed, TQSizePolicy::Minimum ) );
 
   setBackgroundMode( NoBackground );
+  setAcceptDrops( true );
 
   m_doc->setDescription( MarkInterface::markType01, i18n("Bookmark") );
   m_doc->setPixmap( MarkInterface::markType01, TQPixmap((const char**)bookmark_xpm) );
@@ -1053,7 +1056,7 @@ KateIconBorder::BorderArea KateIconBorder::positionToArea( const TQPoint& p ) co
 
 void KateIconBorder::mousePressEvent( TQMouseEvent* e )
 {
-  m_lastClickedLine = m_viewInternal->yToKateLineRange(e->y()).line;
+  m_lastClickedLine = m_viewInternal->yToKateLineRange(e->pos().y()).line;
 
   if ( positionToArea( e->pos() ) != IconBorder )
   {
@@ -1076,7 +1079,7 @@ void KateIconBorder::mouseMoveEvent( TQMouseEvent* e )
 
 void KateIconBorder::mouseReleaseEvent( TQMouseEvent* e )
 {
-  uint cursorOnLine = m_viewInternal->yToKateLineRange(e->y()).line;
+  uint cursorOnLine = m_viewInternal->yToKateLineRange(e->pos().y()).line;
 
   if (cursorOnLine == m_lastClickedLine &&
       cursorOnLine <= m_doc->lastLine() )
@@ -1118,6 +1121,52 @@ void KateIconBorder::mouseDoubleClickEvent( TQMouseEvent* e )
   TQMouseEvent forward( TQEvent::MouseButtonDblClick,
     TQPoint( 0, e->y() ), e->button(), e->state() );
   m_viewInternal->mouseDoubleClickEvent( &forward );
+}
+
+void KateIconBorder::dragEnterEvent( TQDragEnterEvent* e )
+{
+  e->accept( TQTextDrag::canDecode(e) && m_doc->isReadWrite() );
+}
+
+void KateIconBorder::dragMoveEvent( TQDragMoveEvent* e )
+{
+  if (TQTextDrag::canDecode(e) && m_doc->isReadWrite())
+    e->acceptAction();
+}
+
+void KateIconBorder::dropEvent( TQDropEvent* e )
+{
+  if (!TQTextDrag::canDecode(e) || !m_doc->isReadWrite())
+    return;
+
+  TQString text;
+  if (!TQTextDrag::decode(e, text))
+    return;
+
+  uint line = m_viewInternal->yToKateLineRange(e->pos().y()).line;
+  if (line > m_doc->lastLine())
+    line = m_doc->lastLine();
+
+  const bool ownDocument = e->source() && e->source()->inherits("KateViewInternal") &&
+    m_doc->ownedView( static_cast<KateViewInternal*>(e->source())->m_view );
+
+  if (ownDocument && m_view->lineColSelected(line, 0))
+    return;
+
+  // Treat the complete border, including modification indicators, as column 0.
+  // A super cursor keeps the target stable when a move removes text before it.
+  KateSuperCursor dropCursor(m_doc, true, line, 0);
+
+  m_doc->editStart();
+
+  if (e->action() != TQDropEvent::Copy)
+    m_view->removeSelectedText();
+
+  m_doc->insertText(dropCursor.line(), dropCursor.col(), text);
+  m_doc->editEnd();
+
+  m_view->setCursorPositionInternal(dropCursor.line(), dropCursor.col());
+  e->acceptAction();
 }
 
 void KateIconBorder::showMarkMenu( uint line, const TQPoint& pos )

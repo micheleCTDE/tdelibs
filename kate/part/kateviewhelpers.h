@@ -159,6 +159,9 @@ class KateIconBorder : public TQWidget
     void mouseMoveEvent( TQMouseEvent* );
     void mouseReleaseEvent( TQMouseEvent* );
     void mouseDoubleClickEvent( TQMouseEvent* );
+    void dragEnterEvent( TQDragEnterEvent* );
+    void dragMoveEvent( TQDragMoveEvent* );
+    void dropEvent( TQDropEvent* );
 
     void showMarkMenu( uint line, const TQPoint& pos );
 
