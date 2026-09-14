@@ -34,10 +34,8 @@
 #include <config.h>
 #endif
 
-#ifdef HAVE_CUPS_NO_PWD_CACHE
 #include <tqcstring.h>
 static TQCString cups_authstring = "";
-#endif
 
 void dumpRequest(ipp_t *req, bool answer = false, const TQString& s = TQString::null)
 {
@@ -52,7 +50,6 @@ void dumpRequest(ipp_t *req, bool answer = false, const TQString& s = TQString::
 		kdDebug(500) << "Null request" << endl;
 		return;
 	}
-#ifdef HAVE_CUPS_1_6
 	kdDebug(500) << "State = 0x" << TQString::number(ippGetState(req), 16) << endl;
 	kdDebug(500) << "ID = 0x" << TQString::number(ippGetRequestId(req), 16) << endl;
 	if (answer)
@@ -103,56 +100,6 @@ void dumpRequest(ipp_t *req, bool answer = false, const TQString& s = TQString::
 		kdDebug(500) << s << endl;
 		attr = ippNextAttribute(req);
 	}
-#else
-	kdDebug(500) << "State = 0x" << TQString::number(req->state, 16) << endl;
-	kdDebug(500) << "ID = 0x" << TQString::number(req->request.status.request_id, 16) << endl;
-	if (answer)
-	{
-		kdDebug(500) << "Status = 0x" << TQString::number(req->request.status.status_code, 16) << endl;
-		kdDebug(500) << "Status message = " << ippErrorString(req->request.status.status_code) << endl;
-	}
-	else
-		kdDebug(500) << "Operation = 0x" << TQString::number(req->request.op.operation_id, 16) << endl;
-	kdDebug(500) << "Version = " << (int)(req->request.status.version[0]) << "." << (int)(req->request.status.version[1]) << endl;
-	kdDebug(500) << endl;
-
-	ipp_attribute_t *attr = req->attrs;
-	while (attr)
-	{
-		TQString s = TQString::fromLatin1("%1 (0x%2) = ").arg(attr->name).arg(attr->value_tag, 0, 16);
-		for (int i=0;i<attr->num_values;i++)
-		{
-			switch (attr->value_tag)
-			{
-				case IPP_TAG_INTEGER:
-				case IPP_TAG_ENUM:
-					s += ("0x"+TQString::number(attr->values[i].integer, 16));
-					break;
-				case IPP_TAG_BOOLEAN:
-					s += (attr->values[i].boolean ? "true" : "false");
-					break;
-				case IPP_TAG_STRING:
-				case IPP_TAG_TEXT:
-				case IPP_TAG_NAME:
-				case IPP_TAG_KEYWORD:
-				case IPP_TAG_URI:
-				case IPP_TAG_MIMETYPE:
-				case IPP_TAG_NAMELANG:
-				case IPP_TAG_TEXTLANG:
-				case IPP_TAG_CHARSET:
-				case IPP_TAG_LANGUAGE:
-					s += attr->values[i].string.text;
-					break;
-				default:
-					break;
-			}
-			if (i != (attr->num_values-1))
-				s += ", ";
-		}
-		kdDebug(500) << s << endl;
-		attr = attr->next;
-	}
-#endif
 }
 
 TQString errorString(int status)
@@ -256,11 +203,7 @@ void IppRequest::addIntegerList_p(int group, int type, const TQString& name, con
 		ipp_attribute_t	*attr = ippAddIntegers(request_,(ipp_tag_t)group,(ipp_tag_t)type,name.latin1(),(int)(values.count()),NULL);
 		int	i(0);
 		for (TQValueList<int>::ConstIterator it=values.begin(); it != values.end(); ++it, i++)
-#ifdef HAVE_CUPS_1_6
 			ippSetInteger(request_, &attr, i, *it);
-#else
-			attr->values[i].integer = *it;
-#endif
 	}
 }
 
@@ -276,32 +219,19 @@ void IppRequest::addBoolean(int group, const TQString& name, const TQValueList<b
 		ipp_attribute_t	*attr = ippAddBooleans(request_,(ipp_tag_t)group,name.latin1(),(int)(values.count()),NULL);
 		int	i(0);
 		for (TQValueList<bool>::ConstIterator it=values.begin(); it != values.end(); ++it, i++)
-#ifdef HAVE_CUPS_1_6
 			ippSetBoolean(request_, &attr, i, (char)(*it));
-#else
-			attr->values[i].boolean = (char)(*it);
-#endif
 	}
 }
 
 void IppRequest::setOperation(int op)
 {
-#ifdef HAVE_CUPS_1_6
 	ippSetOperation(request_, (ipp_op_t)op);
 	ippSetRequestId(request_, 1);		// 0 is not RFC-compliant, should be at least 1
-#else
-	request_->request.op.operation_id = (ipp_op_t)op;
-	request_->request.op.request_id = 1;	// 0 is not RFC-compliant, should be at least 1
-#endif
 }
 
 int IppRequest::status()
 {
-#ifdef HAVE_CUPS_1_6
 	return (request_ ? ippGetStatusCode(request_) : (connect_ ? cupsLastError() : -2));
-#else
-	return (request_ ? request_->request.status.status_code : (connect_ ? cupsLastError() : -2));
-#endif
 }
 
 TQString IppRequest::statusMessage()
@@ -328,11 +258,7 @@ bool IppRequest::integerValue_p(const TQString& name, int& value, int type)
 	ipp_attribute_t	*attr = ippFindAttribute(request_, name.latin1(), (ipp_tag_t)type);
 	if (attr)
 	{
-#ifdef HAVE_CUPS_1_6
 		value = ippGetInteger(attr, 0);
-#else
-		value = attr->values[0].integer;
-#endif
 		return true;
 	}
 	else return false;
@@ -344,11 +270,7 @@ bool IppRequest::stringValue_p(const TQString& name, TQString& value, int type)
 	ipp_attribute_t	*attr = ippFindAttribute(request_, name.latin1(), (ipp_tag_t)type);
 	if (attr)
 	{
-#ifdef HAVE_CUPS_1_6
 		value = TQString::fromLocal8Bit(ippGetString(attr, 0, NULL));
-#else
-		value = TQString::fromLocal8Bit(attr->values[0].string.text);
-#endif
 		return true;
 	}
 	else return false;
@@ -361,13 +283,8 @@ bool IppRequest::stringListValue_p(const TQString& name, TQStringList& values, i
 	values.clear();
 	if (attr)
 	{
-#ifdef HAVE_CUPS_1_6
 		for (int i=0;i<ippGetCount(attr);i++)
 			values.append(TQString::fromLocal8Bit(ippGetString(attr, i, NULL)));
-#else
-		for (int i=0;i<attr->num_values;i++)
-			values.append(TQString::fromLocal8Bit(attr->values[i].string.text));
-#endif
 		return true;
 	}
 	else return false;
@@ -379,11 +296,7 @@ bool IppRequest::boolean(const TQString& name, bool& value)
 	ipp_attribute_t	*attr = ippFindAttribute(request_, name.latin1(), IPP_TAG_BOOLEAN);
 	if (attr)
 	{
-#ifdef HAVE_CUPS_1_6
 		value = (bool)ippGetBoolean(attr, 0);
-#else
-		value = (bool)attr->values[0].boolean;
-#endif
 		return true;
 	}
 	else return false;
@@ -395,7 +308,9 @@ bool IppRequest::doFileRequest(const TQString& res, const TQString& filename)
 	int 	myPort = port_;
 	if (myHost.isEmpty()) myHost = CupsInfos::self()->host();
 	if (myPort <= 0) myPort = CupsInfos::self()->port();
-	http_t	*HTTP = httpConnect(myHost.latin1(),myPort);
+	http_t *HTTP = httpConnect2(
+		myHost.latin1(), myPort, NULL, AF_UNSPEC,
+		HTTP_ENCRYPTION_IF_REQUESTED, 1, 30000, NULL);
 
 	connect_ = (HTTP != NULL);
 
@@ -406,13 +321,7 @@ bool IppRequest::doFileRequest(const TQString& res, const TQString& filename)
 		return false;
 	}
 
-#ifdef HAVE_CUPS_NO_PWD_CACHE
-#if CUPS_VERSION_MAJOR < 1 || (CUPS_VERSION_MAJOR == 1 && CUPS_VERSION_MINOR < 2)
-   strncpy(  HTTP->authstring, cups_authstring.data(), HTTP_MAX_VALUE );
-#else
    httpSetAuthString( HTTP, NULL, cups_authstring.data() );
-#endif
-#endif
 
 	if (dump_ > 0)
 	{
@@ -420,13 +329,7 @@ bool IppRequest::doFileRequest(const TQString& res, const TQString& filename)
 	}
 
 	request_ = cupsDoFileRequest(HTTP, request_, (res.isEmpty() ? "/" : res.latin1()), (filename.isEmpty() ? NULL : filename.latin1()));
-#ifdef HAVE_CUPS_NO_PWD_CACHE
-#if CUPS_VERSION_MAJOR < 1 || (CUPS_VERSION_MAJOR == 1 && CUPS_VERSION_MINOR < 2)
-   cups_authstring = HTTP->authstring;
-#else
 	cups_authstring = httpGetAuthString( HTTP );
-#endif
-#endif
 	httpClose(HTTP);
 
 	if (dump_ > 1)
@@ -435,18 +338,10 @@ bool IppRequest::doFileRequest(const TQString& res, const TQString& filename)
 	}
 
 	/* No printers found */
-#ifdef HAVE_CUPS_1_6
 	if ( request_ && ippGetStatusCode(request_) == 0x406 )
-#else
-	if ( request_ && request_->request.status.status_code == 0x406 )
-#endif
 		return true;
 
-#ifdef HAVE_CUPS_1_6
 	if (!request_ || ippGetState(request_) == IPP_ERROR || (ippGetStatusCode(request_) & 0x0F00))
-#else
-	if (!request_ || request_->state == IPP_ERROR || (request_->request.status.status_code & 0x0F00))
-#endif
 		return false;
 
 
@@ -461,21 +356,14 @@ bool IppRequest::htmlReport(int group, TQTextStream& output)
 	output << "<tr><th bgcolor=\"dark blue\"><font color=\"white\">" << i18n("Attribute") << "</font></th>" << endl;
 	output << "<th bgcolor=\"dark blue\"><font color=\"white\">" << i18n("Values") << "</font></th></tr>" << endl;
 	// go to the first attribute of the specified group
-#ifdef HAVE_CUPS_1_6
 	ipp_attribute_t	*attr = ippFirstAttribute(request_);
 	while (attr && ippGetGroupTag(attr) != group)
 		attr = ippNextAttribute(request_);
-#else
-	ipp_attribute_t	*attr = request_->attrs;
-	while (attr && attr->group_tag != group)
-		attr = attr->next;
-#endif
 	// print each attribute
 	const ipp_uchar_t	*d;
 	TQCString		dateStr;
 	TQDateTime		dt;
 	bool			bg(false);
-#ifdef HAVE_CUPS_1_6
 	while (attr && ippGetGroupTag(attr) == group)
 	{
 		output << "  <tr bgcolor=\"" << (bg ? "#ffffd9" : "#ffffff") << "\">\n    <td><b>" << ippGetName(attr) << "</b></td>\n    <td>" << endl;
@@ -542,67 +430,6 @@ bool IppRequest::htmlReport(int group, TQTextStream& output)
 		}
 		output << "</td>\n  </tr>" << endl;
 		attr = ippNextAttribute(request_);
-#else
-	while (attr && attr->group_tag == group)
-	{
-		output << "  <tr bgcolor=\"" << (bg ? "#ffffd9" : "#ffffff") << "\">\n    <td><b>" << attr->name << "</b></td>\n    <td>" << endl;
-		bg = !bg;
-		for (int i=0; i<attr->num_values; i++)
-		{
-			switch (attr->value_tag)
-			{
-				case IPP_TAG_INTEGER:
-					if (attr->name && strstr(attr->name, "time"))
-					{
-						dt.setTime_t((unsigned int)(attr->values[i].integer));
-						output << dt.toString();
-					}
-					else
-						output << attr->values[i].integer;
-					break;
-				case IPP_TAG_ENUM:
-					output << "0x" << hex << attr->values[i].integer << dec;
-					break;
-				case IPP_TAG_BOOLEAN:
-					output << (attr->values[i].boolean ? i18n("True") : i18n("False"));
-					break;
-				case IPP_TAG_STRING:
-				case IPP_TAG_TEXTLANG:
-				case IPP_TAG_NAMELANG:
-				case IPP_TAG_TEXT:
-				case IPP_TAG_NAME:
-				case IPP_TAG_KEYWORD:
-				case IPP_TAG_URI:
-				case IPP_TAG_CHARSET:
-				case IPP_TAG_LANGUAGE:
-				case IPP_TAG_MIMETYPE:
-					output << attr->values[i].string.text;
-					break;
-				case IPP_TAG_RESOLUTION:
-					output << "( " << attr->values[i].resolution.xres
-					       << ", " << attr->values[i].resolution.yres << " )";
-					break;
-				case IPP_TAG_RANGE:
-					output << "[ " << (attr->values[i].range.lower > 0 ? attr->values[i].range.lower : 1)
-					       << ", " << (attr->values[i].range.upper > 0 ? attr->values[i].range.upper : 65535) << " ]";
-					break;
-				case IPP_TAG_DATE:
-					d = attr->values[i].date;
-					dateStr.sprintf("%.4d-%.2d-%.2d, %.2d:%.2d:%.2d %c%.2d%.2d",
-							d[0]*256+d[1], d[2], d[3],
-							d[4], d[5], d[6],
-							d[8], d[9], d[10]);
-					output << dateStr;
-					break;
-				default:
-					continue;
-			}
-			if (i < attr->num_values-1)
-				output << "<br>";
-		}
-		output << "</td>\n  </tr>" << endl;
-		attr = attr->next;
-#endif
 	}
 	// end table
 	output << "</table>" << endl;
@@ -618,7 +445,6 @@ TQMap<TQString,TQString> IppRequest::toMap(int group)
 		ipp_attribute_t	*attr = first();
 		while (attr)
 		{
-#ifdef HAVE_CUPS_1_6
 			if (group != -1 && ippGetGroupTag(attr) != group)
 			{
 				attr = ippNextAttribute(request_);
@@ -670,56 +496,6 @@ TQMap<TQString,TQString> IppRequest::toMap(int group)
 				value.truncate(value.length()-1);
 			opts[TQString::fromLocal8Bit(ippGetName(attr))] = value;
 			attr = ippNextAttribute(request_);
-#else
-			if (group != -1 && attr->group_tag != group)
-			{
-				attr = attr->next;
-				continue;
-			}
-			TQString	value;
-			for (int i=0; i<attr->num_values; i++)
-			{
-				switch (attr->value_tag)
-				{
-					case IPP_TAG_INTEGER:
-					case IPP_TAG_ENUM:
-						value.append(TQString::number(attr->values[i].integer)).append(",");
-						break;
-					case IPP_TAG_BOOLEAN:
-						value.append((attr->values[i].boolean ? "true" : "false")).append(",");
-						break;
-					case IPP_TAG_RANGE:
-						if (attr->values[i].range.lower > 0)
-							value.append(TQString::number(attr->values[i].range.lower));
-						if (attr->values[i].range.lower != attr->values[i].range.upper)
-						{
-							value.append("-");
-							if (attr->values[i].range.upper > 0)
-								value.append(TQString::number(attr->values[i].range.upper));
-						}
-						value.append(",");
-						break;
-					case IPP_TAG_STRING:
-					case IPP_TAG_TEXT:
-					case IPP_TAG_NAME:
-					case IPP_TAG_KEYWORD:
-					case IPP_TAG_URI:
-					case IPP_TAG_MIMETYPE:
-					case IPP_TAG_NAMELANG:
-					case IPP_TAG_TEXTLANG:
-					case IPP_TAG_CHARSET:
-					case IPP_TAG_LANGUAGE:
-						value.append(TQString::fromLocal8Bit(attr->values[i].string.text)).append(",");
-						break;
-					default:
-						break;
-				}
-			}
-			if (!value.isEmpty())
-				value.truncate(value.length()-1);
-			opts[TQString::fromLocal8Bit(attr->name)] = value;
-			attr = attr->next;
-#endif
 		}
 	}
 	return opts;
@@ -757,30 +533,9 @@ void IppRequest::setMap(const TQMap<TQString,TQString>& opts)
 	cupsFreeOptions(n, options);
 
 	// find an remove that annoying "document-format" attribute
-#if CUPS_VERSION_MAJOR > 1 || (CUPS_VERSION_MAJOR == 1 && CUPS_VERSION_MINOR >= 2)
     ipp_attribute_t *attr = ippFindAttribute(request_, "document-format", IPP_TAG_NAME);
     ippDeleteAttribute(request_, attr);
-#else
-	// (can't use IppDeleteAttribute as older cups doesn't have that)
-	ipp_attribute_t	*attr = request_->attrs;
-	while (attr)
-	{
-		if (attr->next && strcmp(attr->next->name, "document-format") == 0)
-		{
-			ipp_attribute_t	*attr2 = attr->next;
-			attr->next = attr2->next;
-			_ipp_free_attr(attr2);
-			break;
-		}
-		attr = attr->next;
-	}
-#endif
 }
 
-#ifdef HAVE_CUPS_1_6
 ipp_attribute_t* IppRequest::first()
 { return (request_ ? ippFirstAttribute(request_) : NULL); }
-#else
-ipp_attribute_t* IppRequest::first()
-{ return (request_ ? request_->attrs : NULL); }
-#endif
