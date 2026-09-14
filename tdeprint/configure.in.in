@@ -72,18 +72,11 @@ if test "$ac_use_cups" = "yes"; then
       AC_MSG_WARN(CUPS headers not found. CUPS support disabled)
       ac_use_cups="no"
     else
-      dnl check that version is at least 1.1.9
-      AC_CHECK_CUPS_VERSION(1.0109)
+      dnl check that version is at least 2.0
+      AC_CHECK_CUPS_VERSION(2.0)
       if test "$ac_have_new_cups" = "no"; then
-        AC_MSG_WARN(CUPS version too old. You should upgrade to version >= 1.1.9)
+        AC_MSG_WARN(CUPS version too old. You should upgrade to version >= 2.0)
 	ac_use_cups="no"
-      fi
-
-      dnl check if CUPS is at least 1.1.20
-      ac_have_new_cups="no"
-      AC_CHECK_CUPS_VERSION(1.0120)
-      if test "$ac_have_new_cups" = "yes"; then
- 	AC_DEFINE(HAVE_CUPS_NO_PWD_CACHE, 1, CUPS doesn't have password caching)
       fi
     fi
   fi
@@ -93,7 +86,6 @@ fi
 if test "$ac_use_cups" = "yes"; then
   CUPSSUBDIR="cups"
   LIB_CUPS="$kde_cups_libs"
-  AC_DEFINE(HAVE_CUPS, 1, [Defines if you have CUPS (Common UNIX Printing System)])
 fi
 AM_CONDITIONAL(include_cups_SUBDIR, test -n "$CUPSSUBDIR")
 AC_SUBST(LIB_CUPS)

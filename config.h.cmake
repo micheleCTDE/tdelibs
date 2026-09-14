@@ -130,15 +130,6 @@
 /* Define to 1 if you have the <ctype.h> header file. */
 #cmakedefine HAVE_CTYPE_H 1
 
-/* Defines if you have CUPS (Common UNIX Printing System) */
-#cmakedefine HAVE_CUPS 1
-
-/* CUPS doesn't have password caching */
-#cmakedefine HAVE_CUPS_NO_PWD_CACHE 1
-
-/* CUPS is at least version 1.6 */
-#cmakedefine HAVE_CUPS_1_6 1
-
 /* Define to 1 if you have the declaration of `getservbyname_r', and to 0 if you don't. */
 #cmakedefine01 HAVE_DECL_GETSERVBYNAME_R
 

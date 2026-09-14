@@ -33,11 +33,7 @@ cupsGetConf(void)
   char		prompt[1024];		/* Prompt string */
   int		digest_tries;		/* Number of tries with Digest */
   static char	filename[HTTP_MAX_URI];	/* Local filename */
-#if CUPS_VERSION_MAJOR < 1 || (CUPS_VERSION_MAJOR == 1 && CUPS_VERSION_MINOR < 2)
-  const char    *fqdn = 0;
-#else
   char          fqdn[ HTTP_MAX_URI ];   /* Server name buffer */
-#endif
 
 
  /*
@@ -119,22 +115,14 @@ cupsGetConf(void)
       * See if we should retry the current digest password...
       */
 
-#if CUPS_VERSION_MAJOR < 1 || (CUPS_VERSION_MAJOR == 1 && CUPS_VERSION_MINOR < 2)
-      www_authenticate = cups_server->fields[HTTP_FIELD_WWW_AUTHENTICATE];
-#else
       www_authenticate = httpGetField( cups_server, HTTP_FIELD_WWW_AUTHENTICATE );
-#endif
       if (strncmp(www_authenticate, "Basic", 5) == 0 ||
           digest_tries > 1 || !pwdstring[0])
       {
        /*
 	* Nope - get a password from the user...
 	*/
-#if CUPS_VERSION_MAJOR < 1 || (CUPS_VERSION_MAJOR == 1 && CUPS_VERSION_MINOR < 2)
-        fqdn = cups_server->hostname;
-#else
         httpGetHostname( cups_server, fqdn, sizeof( fqdn ) );
-#endif
 
 	snprintf(prompt, sizeof(prompt), "Password for %s on %s? ", cupsUser(), fqdn );
 
@@ -155,11 +143,7 @@ cupsGetConf(void)
       * Got a password; encode it for the server...
       */
 
-#if CUPS_VERSION_MAJOR < 1 || (CUPS_VERSION_MAJOR == 1 && CUPS_VERSION_MINOR < 2)
-      www_authenticate = cups_server->fields[HTTP_FIELD_WWW_AUTHENTICATE];
-#else
       www_authenticate = httpGetField( cups_server, HTTP_FIELD_WWW_AUTHENTICATE );
-#endif
       if (strncmp(www_authenticate, "Basic", 5) == 0)
       {
        /*
@@ -167,11 +151,7 @@ cupsGetConf(void)
 	*/
 
 	snprintf(plain, sizeof(plain), "%s:%s", cupsUser(), pwdstring);
-#if CUPS_VERSION_MAJOR > 1 || (CUPS_VERSION_MAJOR == 1 && CUPS_VERSION_MINOR >= 2)
        httpEncode64_2(encode, sizeof(encode), plain, sizeof(plain));
-#else
-       httpEncode64(encode, plain);
-#endif
 	snprintf(authstring, sizeof(authstring), "Basic %s", encode);
       }
       else
@@ -235,13 +215,7 @@ cupsGetConf(void)
   * OK, we need to copy the file...
   */
 
-  while ((bytes =
-#if CUPS_VERSION_MAJOR < 1 || (CUPS_VERSION_MAJOR == 1 && CUPS_VERSION_MINOR < 2)
-          httpRead(cups_server, buffer, sizeof(buffer))
-#else
-          httpRead2(cups_server, buffer, sizeof(buffer))
-#endif
-		) > 0)
+  while ((bytes = httpRead2(cups_server, buffer, sizeof(buffer))) > 0)
   {
     write(fd, buffer, bytes);
   }
@@ -266,11 +240,7 @@ cupsPutConf(const char *name)		/* I - Name of the config file to send */
   http_status_t	status;			/* HTTP status from server */
   char		prompt[1024];		/* Prompt string */
   int		digest_tries;		/* Number of tries with Digest */
-#if CUPS_VERSION_MAJOR < 1 || (CUPS_VERSION_MAJOR == 1 && CUPS_VERSION_MINOR < 2)
-  const char    *fqdn = 0;
-#else
   char          fqdn[ HTTP_MAX_URI ];   /* Server name buffer */
-#endif
 
   if (name == NULL)
     return 0;
@@ -342,20 +312,12 @@ cupsPutConf(const char *name)		/* I - Name of the config file to send */
 	}
 	else
 	{
-#if CUPS_VERSION_MAJOR < 1 || (CUPS_VERSION_MAJOR == 1 && CUPS_VERSION_MINOR < 2)
-          httpWrite(cups_server, buffer, bytes);
-#else
           httpWrite2(cups_server, buffer, bytes);
-#endif
 	}
 
     if (status == HTTP_CONTINUE)
     {
-#if CUPS_VERSION_MAJOR < 1 || (CUPS_VERSION_MAJOR == 1 && CUPS_VERSION_MINOR < 2)
-        httpWrite(cups_server, buffer, 0);
-#else
         httpWrite2(cups_server, buffer, 0);
-#endif
 
 	while ((status = httpUpdate(cups_server)) == HTTP_CONTINUE);
     }
@@ -382,11 +344,7 @@ cupsPutConf(const char *name)		/* I - Name of the config file to send */
       * See if we should retry the current digest password...
       */
 
-#if CUPS_VERSION_MAJOR < 1 || (CUPS_VERSION_MAJOR == 1 && CUPS_VERSION_MINOR < 2)
-      www_authenticate = cups_server->fields[HTTP_FIELD_WWW_AUTHENTICATE];
-#else
       www_authenticate = httpGetField( cups_server, HTTP_FIELD_WWW_AUTHENTICATE );
-#endif
       if (strncmp(www_authenticate, "Basic", 5) == 0 ||
           digest_tries > 1 || !pwdstring[0])
       {
@@ -395,11 +353,7 @@ cupsPutConf(const char *name)		/* I - Name of the config file to send */
 	*/
 
 
-#if CUPS_VERSION_MAJOR < 1 || (CUPS_VERSION_MAJOR == 1 && CUPS_VERSION_MINOR < 2)
-        fqdn = cups_server->hostname;
-#else
         httpGetHostname( cups_server, fqdn, sizeof( fqdn ) );
-#endif
 	snprintf(prompt, sizeof(prompt), "Password for %s on %s? ", cupsUser(), fqdn );
 
         if ((password = cupsGetPassword(prompt)) == NULL)
@@ -419,11 +373,7 @@ cupsPutConf(const char *name)		/* I - Name of the config file to send */
       * Got a password; encode it for the server...
       */
 
-#if CUPS_VERSION_MAJOR < 1 || (CUPS_VERSION_MAJOR == 1 && CUPS_VERSION_MINOR < 2)
-      www_authenticate = cups_server->fields[HTTP_FIELD_WWW_AUTHENTICATE];
-#else
       www_authenticate = httpGetField( cups_server, HTTP_FIELD_WWW_AUTHENTICATE );
-#endif
       if (strncmp(www_authenticate, "Basic", 5) == 0)
       {
        /*
@@ -431,11 +381,7 @@ cupsPutConf(const char *name)		/* I - Name of the config file to send */
 	*/
 
 	snprintf(plain, sizeof(plain), "%s:%s", cupsUser(), pwdstring);
-#if CUPS_VERSION_MAJOR > 1 || (CUPS_VERSION_MAJOR == 1 && CUPS_VERSION_MINOR >= 2)
        httpEncode64_2(encode, sizeof(encode), plain, sizeof(plain));
-#else
-       httpEncode64(encode, plain);
-#endif
 	snprintf(authstring, sizeof(authstring), "Basic %s", encode);
       }
       else
@@ -513,23 +459,10 @@ cups_local_auth(http_t *http)	/* I - Connection */
   * See if we are accessing localhost...
 	the struct has changed in newer versions - PiggZ (adam@piggz.co.uk)
   */
-#if (CUPS_VERSION_MAJOR >= 2)
 	if (!httpAddrLocalhost(httpGetAddress(http)))
 	{
 		return (0);
 	}
-#elif CUPS_VERSION_MAJOR > 1 || (CUPS_VERSION_MAJOR == 1 && CUPS_VERSION_MINOR >= 2)
-	if (!httpAddrLocalhost(http))
-	{
-		return (0);
-	}
-#else
-	if (ntohl(*(int*)&http->hostaddr.sin_addr) != 0x7f000001 &&
-	    strcasecmp(http->hostname, "localhost") != 0)
-	{
-		return (0);
-	}
-#endif
 
  /*
   * Try opening a certificate file for this PID.  If that fails,

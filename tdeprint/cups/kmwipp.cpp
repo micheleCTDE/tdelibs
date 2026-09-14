@@ -61,7 +61,9 @@ bool KMWIpp::isValid(TQString& msg)
 	}
 
 	// check server
-	http_t	*HTTP = httpConnect(text(0).latin1(),p);
+	http_t *HTTP = httpConnect2(
+		text(0).latin1(), p, NULL, AF_UNSPEC,
+		HTTP_ENCRYPTION_IF_REQUESTED, 1, 30000, NULL);
 	if (HTTP)
 	{
 		httpClose(HTTP);

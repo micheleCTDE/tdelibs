@@ -1184,29 +1184,12 @@ endif( WITH_SSL )
 
 
 ##### check for cups ############################
-# FIXME CUPS must be at least 1.1.9
 
 if( WITH_CUPS )
-  find_package( Cups )
+  find_package( Cups 2.0 )
   if( NOT CUPS_FOUND )
-    message(FATAL_ERROR "\nCUPS support are requested, but not found on your system" )
+    message(FATAL_ERROR "\nCUPS support is requested, but CUPS 2.0 or newer was not found on your system" )
   endif( NOT CUPS_FOUND )
-  set( HAVE_CUPS 1 )
-  # FIXME if CUPS is at least 1.1.20, doesn't have password caching
-  set( HAVE_CUPS_NO_PWD_CACHE 1 )
-
-  # save CMAKE_REQUIRED_LIBRARIES
-  set( bak_CMAKE_REQUIRED_LIBRARIES ${CMAKE_REQUIRED_LIBRARIES} )
-  set( CMAKE_REQUIRED_LIBRARIES ${CUPS_LIBRARIES} )
-  check_c_source_compiles("
-    #include <cups/cups.h>
-    #include <cups/ipp.h>
-    #include <cups/language.h>
-    int main(int argc, char *argv[]) { ipp_attribute_t *attr = 0; ippGetName(attr); return 0; } "
-    HAVE_CUPS_1_6 )
-  # restore CMAKE_REQUIRED_LIBRARIES
-  set( CMAKE_REQUIRED_LIBRARIES ${bak_CMAKE_REQUIRED_LIBRARIES} )
-  unset( bak_CMAKE_REQUIRED_LIBRARIES )
 endif( WITH_CUPS )
 
 

@@ -491,7 +491,6 @@ void KMCupsManager::processRequest(IppRequest* req)
 	KMPrinter	*printer = new KMPrinter();
 	while (attr)
 	{
-#ifdef HAVE_CUPS_1_6
 		TQString	attrname(ippGetName(attr));
 		if (attrname == "printer-name")
 		{
@@ -539,53 +538,6 @@ void KMCupsManager::processRequest(IppRequest* req)
 			printer = new KMPrinter();
 		}
 		attr = nextAttr;
-#else // HAVE_CUPS_1_6
-		TQString	attrname(attr->name);
-		if (attrname == "printer-name")
-		{
-			TQString	value = TQString::fromLocal8Bit(attr->values[0].string.text);
-			printer->setName(value);
-			printer->setPrinterName(value);
-		}
-		else if (attrname == "printer-type")
-		{
-			int	value = attr->values[0].integer;
-			printer->setType(0);
-			printer->addType(((value & CUPS_PRINTER_CLASS) || (value & CUPS_PRINTER_IMPLICIT) ? KMPrinter::Class : KMPrinter::Printer));
-			if ((value & CUPS_PRINTER_REMOTE)) printer->addType(KMPrinter::Remote);
-			if ((value & CUPS_PRINTER_IMPLICIT)) printer->addType(KMPrinter::Implicit);
-
-			// convert printer-type attribute
-			printer->setPrinterCap( ( value & CUPS_PRINTER_OPTIONS ) >> 2 );
-		}
-		else if (attrname == "printer-state")
-		{
-			switch (attr->values[0].integer)
-			{
-				case IPP_PRINTER_IDLE: printer->setState(KMPrinter::Idle); break;
-				case IPP_PRINTER_PROCESSING: printer->setState(KMPrinter::Processing); break;
-				case IPP_PRINTER_STOPPED: printer->setState(KMPrinter::Stopped); break;
-			}
-		}
-		else if (attrname == "printer-uri-supported")
-		{
-			printer->setUri(KURL(attr->values[0].string.text));
-		}
-		else if (attrname == "printer-location")
-		{
-			printer->setLocation(TQString::fromLocal8Bit(attr->values[0].string.text));
-		}
-		else if (attrname == "printer-is-accepting-jobs")
-		{
-			printer->setAcceptJobs(attr->values[0].boolean);
-		}
-		if (attrname.isEmpty() || attr == req->last())
-		{
-			addPrinter(printer);
-			printer = new KMPrinter();
-		}
-		attr = attr->next;
-#endif // HAVE_CUPS_1_6
 	}
 	delete printer;
 }
@@ -897,7 +849,6 @@ TQStringList KMCupsManager::detectLocalPrinters()
 		ipp_attribute_t	*attr = req.first();
 		while (attr)
 		{
-#ifdef HAVE_CUPS_1_6
 			TQString	attrname(ippGetName(attr));
 			if (attrname == "device-info") desc = ippGetString(attr, 0, NULL);
 			else if (attrname == "device-make-and-model") printer = ippGetString(attr, 0, NULL);
@@ -914,23 +865,6 @@ TQStringList KMCupsManager::detectLocalPrinters()
 				uri = desc = printer = cl = TQString::null;
 			}
 			attr = nextAttr;
-#else // HAVE_CUPS_1_6
-			TQString	attrname(attr->name);
-			if (attrname == "device-info") desc = attr->values[0].string.text;
-			else if (attrname == "device-make-and-model") printer = attr->values[0].string.text;
-			else if (attrname == "device-uri") uri = attr->values[0].string.text;
-			else if ( attrname == "device-class" ) cl = attr->values[ 0 ].string.text;
-			if (attrname.isEmpty() || attr == req.last())
-			{
-				if (!uri.isEmpty())
-				{
-					if (printer == "Unknown") printer = TQString::null;
-					list << cl << uri << desc << printer;
-				}
-				uri = desc = printer = cl = TQString::null;
-			}
-			attr = attr->next;
-#endif // HAVE_CUPS_1_6
 		}
 	}
 	return list;
