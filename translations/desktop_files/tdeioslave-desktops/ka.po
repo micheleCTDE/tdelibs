@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
 # This file is put in the public domain.
-# Temuri Doghonadze <rkavt@smartprojects.ge>, 2024.
+# Temuri Doghonadze <rkavt@smartprojects.ge>, 2024, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-02 18:13+0000\n"
-"PO-Revision-Date: 2024-11-03 08:10+0000\n"
+"PO-Revision-Date: 2026-09-16 21:05+0000\n"
 "Last-Translator: Temuri Doghonadze <rkavt@smartprojects.ge>\n"
 "Language-Team: Georgian <https://mirror.git.trinitydesktop.org/weblate/"
 "projects/tdelibs/tdeioslave-desktop-files/ka/>\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.17\n"
+"X-Generator: Weblate 4.18.2\n"
 
 #. Name
 #: bzip2/kbzip2filter.desktop:3
@@ -60,10 +60,8 @@ msgstr "ISO9660 დისკის ასლის ფაილის ნახ�
 
 #. Name
 #: lzip/klzipfilter.desktop:3
-#, fuzzy
-#| msgid "GZip Filter"
 msgid "Lzip Filter"
-msgstr "GZip ფილტრი"
+msgstr "Lzip ფილტრი"
 
 #. Name
 #: xz/kxzfilter.desktop:3
