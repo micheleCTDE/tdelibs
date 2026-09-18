@@ -1847,6 +1847,7 @@ int DCOPClient::callAsync(const TQCString &remApp, const TQCString &remObjId,
                           replyStruct, false, -1, DCOPCall);
     if (!b)
     {
+        d->pendingReplies.removeRef(replyStruct);
         delete replyStruct->replyType;
         delete replyStruct->replyData;
         delete replyStruct;
@@ -1871,7 +1872,10 @@ bool DCOPClient::callInternal(const TQCString &remApp, const TQCString &remObjId
     ReplyStruct replyStruct;
     replyStruct.replyType = &replyType;
     replyStruct.replyData = &replyData;
-    return callInternal(remApp, remObjId, remFun, data, &replyStruct, useEventLoop, timeout, minor_opcode);
+    bool result = callInternal(remApp, remObjId, remFun, data, &replyStruct,
+                               useEventLoop, timeout, minor_opcode);
+    d->pendingReplies.removeRef(&replyStruct);
+    return result;
 }
 
 bool DCOPClient::callInternal(const TQCString &remApp, const TQCString &remObjId,
