@@ -978,7 +978,8 @@ int RenderBox::calcWidthUsing(WidthType widthType, int cw, LengthType& lengthTyp
     }
     else
     {
-        width = calcBoxWidth(w.width(cw));
+        width = calcBoxWidth(widthType == Width && w.isCalculated()
+                             ? style()->resolvedWidth(cw) : w.width(cw));
     }
 
     return width;
@@ -1206,10 +1207,11 @@ int RenderBox::calcReplacedWidthUsing(WidthType widthType) const
     case Fixed:
         return w.value();
     case Percent:
+    case Calculated:
     {
         const int cw = containingBlockWidth();
         if (cw > 0) {
-            int result = w.minWidth(cw);
+            int result = w.isCalculated() ? style()->resolvedWidth(cw) : w.minWidth(cw);
             return result;
         }
     }
@@ -1306,8 +1308,10 @@ int RenderBox::availableWidthUsing(const Length& w) const
     if (isCanvas())
         return static_cast<const RenderCanvas*>(this)->viewportWidth();
 
-    if (w.isPercent())
-       return calcContentWidth(w.width(containingBlock()->availableWidth()));
+    if (w.isPercent() || w.isCalculated())
+       return calcContentWidth(w.isCalculated()
+                               ? style()->resolvedWidth(containingBlock()->availableWidth())
+                               : w.width(containingBlock()->availableWidth()));
 
     return containingBlock()->availableWidth();
 }

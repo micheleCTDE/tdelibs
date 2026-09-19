@@ -73,7 +73,7 @@ void RenderReplaced::calcMinMaxWidth()
     m_width = calcReplacedWidth();
     m_width = calcBoxWidth( m_width );
 
-    if ( style()->width().isPercent() || style()->height().isPercent() || 
+    if ( style()->width().isPercent() || style()->width().isCalculated() || style()->height().isPercent() ||
 		    style()->maxWidth().isPercent() || style()->maxHeight().isPercent() ||
 		    style()->minWidth().isPercent() || style()->minHeight().isPercent() ) {
         m_minWidth = 0;

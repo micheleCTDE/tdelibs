@@ -69,6 +69,17 @@ using namespace DOM;
 #include <tqpaintdevicemetrics.h>
 #include <stdlib.h>
 
+static int calculatedFixedLength(double value)
+{
+    // Length::Fixed has a signed 28-bit payload.  Keep calc() within the
+    // same representable range before storing its fixed component.
+    if (value <= -134217728.0)
+        return -134217728;
+    if (value >= 134217727.0)
+        return 134217727;
+    return static_cast<int>(value);
+}
+
 #define HANDLE_INHERIT(prop, Prop) \
 if (isInherit) \
 {\
@@ -3026,7 +3037,13 @@ void CSSStyleSelector::applyRule( int id, DOM::CSSValueImpl *value )
 
         if (primitiveValue && !apply) {
             int type = primitiveValue->primitiveType();
-            if(type > CSSPrimitiveValue::CSS_PERCENTAGE && type < CSSPrimitiveValue::CSS_DEG)
+            if (type == CSSPrimitiveValueImpl::CSS_CALCULATED) {
+                CSSCalcValueImpl *calcValue = static_cast<CSSCalcValueImpl *>(primitiveValue);
+                style->setCalculatedWidth(static_cast<float>(calcValue->percentage()),
+                                           calculatedFixedLength(calcValue->fixedLength()));
+                return;
+            }
+            else if(type > CSSPrimitiveValue::CSS_PERCENTAGE && type < CSSPrimitiveValue::CSS_DEG)
                 // Handle our quirky margin units if we have them.
                 l = Length(primitiveValue->computeLength(style, paintDeviceMetrics), Fixed,
                            primitiveValue->isQuirkValue());

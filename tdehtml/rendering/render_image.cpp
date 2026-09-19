@@ -497,6 +497,7 @@ bool RenderImage::isWidthSpecified() const
     switch (style()->width().type()) {
         case Fixed:
         case Percent:
+        case Calculated:
             return true;
         default:
             return false;

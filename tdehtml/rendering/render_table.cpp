@@ -235,10 +235,15 @@ void RenderTable::calcWidth()
     int availableWidth = cb->lineWidth( m_y );
 
     LengthType widthType = style()->width().type();
-    if(widthType > Relative && style()->width().value() > 0) {
-        // Percent or fixed table
+    int widthValue = style()->width().isCalculated()
+        ? style()->resolvedWidth(cb->contentWidth())
+        : style()->width().value();
+    if(widthType > Relative && widthValue > 0) {
+        // Percent, fixed or calculated table
         // Percent is calculated from contentWidth, not available width
-        m_width = calcBoxWidth(style()->width().minWidth( cb->contentWidth() ));
+        m_width = calcBoxWidth(style()->width().isCalculated()
+                               ? style()->resolvedWidth(cb->contentWidth())
+                               : style()->width().minWidth(cb->contentWidth()));
     } else {
         // Subtract out any fixed margins from our available width for auto width tables.
         int marginTotal = 0;

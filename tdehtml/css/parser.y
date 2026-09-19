@@ -935,8 +935,8 @@ operator:
   ;
 
 term:
-  unary_term { $$ = $1; }
-   | unary_operator unary_term { $$ = $2; $$.fValue *= $1; }
+  unary_term { $$ = $1; $$.isSigned = false; }
+   | unary_operator unary_term { $$ = $2; $$.fValue *= $1; $$.isSigned = true; }
   /* DIMEN is an unary_term, but since we store the string we must not modify fValue */
   | DIMEN maybe_space { $$.id = 0; $$.string = $1; $$.unit = CSSPrimitiveValue::CSS_DIMENSION; }
   | STRING maybe_space { $$.id = 0; $$.string = $1; $$.unit = CSSPrimitiveValue::CSS_STRING; }

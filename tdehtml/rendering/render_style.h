@@ -381,6 +381,9 @@ public:
 
     Length vertical_align;
 
+    float calculatedWidthPercent;
+    int calculatedWidthFixed;
+
     EBoxSizing box_sizing;
 
     signed int z_index :31;
@@ -1053,6 +1056,9 @@ public:
     EFloat  	floating() const { return  noninherited_flags.f._floating; }
 
     Length  	width() const { return box->width; }
+    float calculatedWidthPercent() const { return box->calculatedWidthPercent; }
+    int calculatedWidthFixed() const { return box->calculatedWidthFixed; }
+    int resolvedWidth(int containingWidth) const;
     Length  	height() const { return box->height; }
     Length  	minWidth() const { return box->min_width; }
     Length  	maxWidth() const { return box->max_width; }
@@ -1223,7 +1229,22 @@ public:
     void setTop(Length v)   {  SET_VAR(surround,offset.top,v) }
     void setBottom(Length v){  SET_VAR(surround,offset.bottom,v) }
 
-    void setWidth(Length v)  { SET_VAR(box,width,v) }
+    void setWidth(Length v)  {
+        StyleBoxData *data = box.access();
+        if (data->width != v)
+            data->width = v;
+        if (v.type() != Calculated) {
+            data->calculatedWidthPercent = 0.0f;
+            data->calculatedWidthFixed = 0;
+        }
+    }
+    void setCalculatedWidth(float percent, int fixed) {
+        StyleBoxData *data = box.access();
+        data->width = Length(0, Calculated);
+        data->calculatedWidthPercent = percent;
+        data->calculatedWidthFixed = fixed < -134217728 ? -134217728 :
+                                     (fixed > 134217727 ? 134217727 : fixed);
+    }
     void setHeight(Length v) { SET_VAR(box,height,v) }
 
     void setMinWidth(Length v)  { SET_VAR(box,min_width,v) }
@@ -1521,4 +1542,3 @@ protected:
 } // namespace
 
 #endif
-

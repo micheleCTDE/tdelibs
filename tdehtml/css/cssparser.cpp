@@ -109,6 +109,11 @@ CSSParser::CSSParser( bool strictParsing )
     m_currentShorthand = 0;
     m_implicitShorthand = false;
 
+    m_calcDepth = 0;
+    m_calcAfterValue = false;
+    m_calcSpaceAfterValue = false;
+    m_calcBinarySignPending = false;
+
     yy_start = 1;
 
 #if YYDEBUG > 0
@@ -149,6 +154,10 @@ void CSSParser::runParser(int length)
 
     yyTok = -1;
     block_nesting = 0;
+    m_calcDepth = 0;
+    m_calcAfterValue = false;
+    m_calcSpaceAfterValue = false;
+    m_calcBinarySignPending = false;
     yy_hold_char = 0;
     yyleng = 0;
     yytext = yy_c_buf_p = data;
@@ -390,6 +399,70 @@ static bool validUnit( Value *value, int unitflags, bool strict )
     return b;
 }
 
+static CSSPrimitiveValueImpl *parseCalculation(Value *value, int unitflags)
+{
+    if (!value || value->unit != Value::Function || !value->function ||
+        qString(value->function->name).lower() != "calc(")
+        return 0;
+
+    ValueList *args = value->function->args;
+    if (!args || !args->size())
+        return 0;
+
+    double percent = 0;
+    double fixed = 0;
+    TQString text = "calc(";
+    bool first = true;
+
+    for (Value *term = args->current(); term; term = args->next()) {
+        if (term->id || term->unit == Value::Operator || term->unit == Value::Function)
+            return 0;
+
+        int unit = term->unit;
+        if (unit == CSSPrimitiveValue::CSS_NUMBER) {
+            if (term->fValue != 0 || !(unitflags & FLength))
+                return 0;
+            unit = CSSPrimitiveValue::CSS_PX;
+        } else if (unit == CSSPrimitiveValue::CSS_PX) {
+            if (!(unitflags & FLength))
+                return 0;
+        } else if (unit == CSSPrimitiveValue::CSS_PERCENTAGE) {
+            if (!(unitflags & FPercent))
+                return 0;
+        } else {
+            return 0;
+        }
+
+        if (!first && !term->isSigned)
+            return 0;
+
+        const double part = term->fValue;
+        const double magnitude = part < 0 ? -part : part;
+
+        if (!first)
+            text += part < 0 ? " - " : " + ";
+        else if (part < 0)
+            text += "-";
+
+        text += TQString::number(magnitude);
+        if (unit == CSSPrimitiveValue::CSS_PERCENTAGE) {
+            text += "%";
+            percent += part;
+        } else {
+            text += "px";
+            fixed += part;
+        }
+
+        first = false;
+    }
+
+    if (first)
+        return 0;
+
+    text += ")";
+    return new CSSCalcValueImpl(percent, fixed, DOMString(text));
+}
+
 bool CSSParser::parseValue( int propId, bool important )
 {
     if ( !valueList ) return false;
@@ -417,6 +490,22 @@ bool CSSParser::parseValue( int propId, bool important )
 
     bool valid_primitive = false;
     CSSValueImpl *parsedValue = 0;
+
+    if (propId == CSS_PROP_WIDTH && value->unit == Value::Function &&
+        value->function && qString(value->function->name).lower() == "calc(") {
+        parsedValue = parseCalculation(value, FLength | FPercent);
+        if (!parsedValue)
+            return false;
+
+        valueList->next();
+        if (!valueList->current() || inShorthand()) {
+            addProperty(propId, parsedValue, important);
+            return true;
+        }
+
+        delete parsedValue;
+        return false;
+    }
 
     switch(propId) {
         /* The comment to the left defines all valid value of this properties as defined
@@ -2371,6 +2460,79 @@ int DOM::CSSParser::lex( void *_yylval )
     int token = lex();
     int length;
     unsigned short *t = text( &length );
+
+    // The legacy grammar treats '+' and '-' only as unary operators.
+    // Inside calc(), adapt a whitespace-delimited binary sign to that
+    // grammar, while rejecting forms where '+' or '-' is not surrounded
+    // by whitespace as required by calc() syntax.
+    if (m_calcDepth && m_calcBinarySignPending) {
+        if (token != S) {
+            m_calcDepth = 0;
+            m_calcAfterValue = false;
+            m_calcSpaceAfterValue = false;
+            m_calcBinarySignPending = false;
+            return UNIMPORTANT_TOK;
+        }
+
+        token = lex();
+        t = text( &length );
+        m_calcBinarySignPending = false;
+        m_calcAfterValue = false;
+        m_calcSpaceAfterValue = false;
+    }
+
+    if (token == FUNCTION) {
+        TQString functionName((TQChar *)t, length);
+        if (m_calcDepth) {
+            ++m_calcDepth;
+            m_calcAfterValue = false;
+            m_calcSpaceAfterValue = false;
+        }
+        else if (functionName.lower() == "calc(") {
+            m_calcDepth = 1;
+            m_calcAfterValue = false;
+            m_calcSpaceAfterValue = false;
+            m_calcBinarySignPending = false;
+        }
+    } else if (m_calcDepth) {
+        if (token == S) {
+            if (m_calcAfterValue)
+                m_calcSpaceAfterValue = true;
+        }
+        else if (token == '+' || token == '-') {
+            if (m_calcAfterValue) {
+                if (!m_calcSpaceAfterValue) {
+                    m_calcDepth = 0;
+                    m_calcAfterValue = false;
+                    m_calcSpaceAfterValue = false;
+                    m_calcBinarySignPending = false;
+                    return UNIMPORTANT_TOK;
+                }
+
+                m_calcAfterValue = false;
+                m_calcSpaceAfterValue = false;
+                m_calcBinarySignPending = true;
+            }
+        }
+        else if (token == ')') {
+            --m_calcDepth;
+            m_calcAfterValue = false;
+            m_calcSpaceAfterValue = false;
+            m_calcBinarySignPending = false;
+        }
+        else if (token == QEMS || token == EMS || token == EXS ||
+                 token == PXS || token == CMS || token == MMS ||
+                 token == INS || token == PTS || token == PCS ||
+                 token == DIMEN || token == PERCENTAGE ||
+                 token == FLOAT || token == INTEGER) {
+            m_calcAfterValue = true;
+            m_calcSpaceAfterValue = false;
+        }
+        else {
+            m_calcAfterValue = false;
+            m_calcSpaceAfterValue = false;
+        }
+    }
 
 #ifdef TOKEN_DEBUG
     tqDebug("CSSTokenizer: got token %d: '%s'", token, token == END ? "" : TQString( (TQChar *)t, length ).latin1() );

@@ -56,7 +56,8 @@ bool StyleSurroundData::operator==(const StyleSurroundData& o) const
 }
 
 StyleBoxData::StyleBoxData()
-    : z_index( 0 ), z_auto( true )
+    : calculatedWidthPercent( 0.0f ), calculatedWidthFixed( 0 ),
+      z_index( 0 ), z_auto( true )
 {
     min_width = min_height = RenderStyle::initialMinSize();
     max_width = max_height = RenderStyle::initialMaxSize();
@@ -68,6 +69,8 @@ StyleBoxData::StyleBoxData(const StyleBoxData& o )
       width( o.width ), height( o.height ),
       min_width( o.min_width ), max_width( o.max_width ),
       min_height ( o.min_height ), max_height( o.max_height ),
+      calculatedWidthPercent( o.calculatedWidthPercent ),
+      calculatedWidthFixed( o.calculatedWidthFixed ),
       box_sizing( o.box_sizing),
       z_index( o.z_index ), z_auto( o.z_auto )
 {
@@ -80,11 +83,23 @@ bool StyleBoxData::operator==(const StyleBoxData& o) const
 	    height == o.height &&
 	    min_width == o.min_width &&
 	    max_width == o.max_width &&
-	    min_height == o.min_height &&
-	    max_height == o.max_height &&
+            min_height == o.min_height &&
+            max_height == o.max_height &&
+            (width.type() != Calculated ||
+             (calculatedWidthPercent == o.calculatedWidthPercent &&
+              calculatedWidthFixed == o.calculatedWidthFixed)) &&
             box_sizing == o.box_sizing &&
 	    z_index == o.z_index &&
             z_auto == o.z_auto;
+}
+
+int RenderStyle::resolvedWidth(int containingWidth) const
+{
+    if (box->width.type() != Calculated)
+        return box->width.width(containingWidth);
+    return resolveCalculatedWidth(box->calculatedWidthFixed,
+                                  box->calculatedWidthPercent,
+                                  containingWidth);
 }
 
 StyleVisualData::StyleVisualData()

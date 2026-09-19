@@ -2440,12 +2440,12 @@ yyreduce:
 
   case 125:
 
-    { yyval.value = yyvsp[0].value; ;}
+    { yyval.value = yyvsp[0].value; yyval.value.isSigned = false; ;}
     break;
 
   case 126:
 
-    { yyval.value = yyvsp[0].value; yyval.value.fValue *= yyvsp[-1].val; ;}
+    { yyval.value = yyvsp[0].value; yyval.value.fValue *= yyvsp[-1].val; yyval.value.isSigned = true; ;}
     break;
 
   case 127:

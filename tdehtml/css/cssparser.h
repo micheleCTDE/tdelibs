@@ -57,6 +57,7 @@ namespace DOM {
     struct Value {
 	int id;
         bool isInt;
+        bool isSigned;
 	union {
 	    double fValue;
 	    int iValue;
@@ -195,6 +196,10 @@ namespace DOM {
 	int yyleng;
 	int yyTok;
 	int yy_start;
+        int m_calcDepth;
+        bool m_calcAfterValue;
+        bool m_calcSpaceAfterValue;
+        bool m_calcBinarySignPending;
     };
 
 } // namespace

@@ -31,6 +31,36 @@ namespace tdehtml {
 class RenderTable;
 class RenderTableCell;
 
+struct ColumnWidth : public Length
+{
+    ColumnWidth(LengthType t = Variable) : Length(t), calcPercent(0.0f), calcFixed(0) {}
+    ColumnWidth(const Length& length) : Length(length), calcPercent(0.0f), calcFixed(0) {}
+
+    ColumnWidth& operator=(const Length& length) {
+        Length::operator=(length);
+        calcPercent = 0.0f;
+        calcFixed = 0;
+        return *this;
+    }
+
+    void setCalculated(float percent, int fixed) {
+        l.value = 0;
+        l.type = Calculated;
+        l.quirk = false;
+        calcPercent = percent;
+        calcFixed = fixed;
+    }
+
+    int resolved(int containingWidth) const {
+        if (!isCalculated())
+            return width(containingWidth);
+        return resolveCalculatedWidth(calcFixed, calcPercent, containingWidth);
+    }
+
+    float calcPercent;
+    int calcFixed;
+};
+
 // -------------------------------------------------------------------------
 
 class TableLayout
@@ -60,7 +90,7 @@ public:
 protected:
     int calcWidthArray();
 
-    TQMemArray<Length> width;
+    TQMemArray<ColumnWidth> width;
 };
 
 // -------------------------------------------------------------------------
@@ -91,8 +121,8 @@ protected:
 	Layout() : minWidth( 1 ), maxWidth( 1 ),
 		   effMinWidth( 0 ), effMaxWidth( 0 ),
 		   calcWidth( 0 ) {}
-	Length width;
-	Length effWidth;
+	ColumnWidth width;
+	ColumnWidth effWidth;
 	short minWidth;
 	int maxWidth;
 	short effMinWidth;

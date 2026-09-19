@@ -1379,7 +1379,8 @@ void RenderBlock::layoutBlockChildren( bool relayoutChildren )
 
         // make sure we relayout children if we need it.
         if (!child->isPositioned() && (relayoutChildren ||
-             (child->isReplaced() && (child->style()->width().isPercent() || child->style()->height().isPercent())) ||
+             (child->isReplaced() && (child->style()->width().isPercent() || child->style()->width().isCalculated() ||
+                                       child->style()->height().isPercent())) ||
              (child->isRenderBlock() && child->style()->height().isPercent()) ||
              (child->isBody() && child->style()->htmlHacks())))
         {

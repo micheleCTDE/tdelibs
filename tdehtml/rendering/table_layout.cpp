@@ -29,6 +29,38 @@ using namespace tdehtml;
 
 // #define DEBUG_LAYOUT
 
+static ColumnWidth columnWidth(const RenderStyle *style)
+{
+    ColumnWidth result(style->width());
+    if (result.isCalculated())
+        result.setCalculated(style->calculatedWidthPercent(),
+                             style->calculatedWidthFixed());
+    return result;
+}
+
+static ColumnWidth scaledColumnWidth(const ColumnWidth& width, int factor)
+{
+    if (width.isCalculated()) {
+        ColumnWidth result;
+        result.setCalculated(width.calcPercent * factor,
+                             width.calcFixed * factor);
+        return result;
+    }
+    return ColumnWidth(Length(width.value() * factor, width.type()));
+}
+
+static ColumnWidth tableCellWidth(const RenderTableCell *cell)
+{
+    ColumnWidth result = columnWidth(cell->style());
+    if (cell->colSpan() > 1 || !result.isVariable())
+        return result;
+
+    RenderTableCol *col = cell->table()->colElement(cell->col());
+    if (col)
+        result = columnWidth(col->style());
+    return result;
+}
+
 /*
   The text below is from the CSS 2.1 specs.
 
@@ -96,23 +128,23 @@ int FixedTableLayout::calcWidthArray()
     int cCol = 0;
     int nEffCols = table->numEffCols();
     width.resize( nEffCols );
-    width.fill( Length( Variable ) );
+    width.fill( ColumnWidth( Variable ) );
 
 #ifdef DEBUG_LAYOUT
     tqDebug("FixedTableLayout::calcWidthArray()" );
     tqDebug("    col elements:");
 #endif
 
-    Length grpWidth;
+    ColumnWidth grpWidth;
     while ( child ) {
 	if ( child->isTableCol() ) {
 	    RenderTableCol *col = static_cast<RenderTableCol *>(child);
 	    int span = col->span();
 	    if ( col->firstChild() ) {
-		grpWidth = col->style()->width();
+		grpWidth = columnWidth(col->style());
 	    } else {
-		Length w = col->style()->width();
-		if ( w.isVariable() )
+		ColumnWidth w = columnWidth(col->style());
+		if ( w.isVariable() && !grpWidth.isCalculated() )
 		    w = grpWidth;
 		int effWidth = 0;
 		if ( w.isFixed() && w.value() > 0 ) {
@@ -133,8 +165,8 @@ int FixedTableLayout::calcWidthArray()
 			width[nEffCols-1] = Length();
 		    }
 		    int eSpan = table->spanOfEffCol( cCol+i );
-		    if ( (w.isFixed() || w.isPercent()) && w.value() > 0 ) {
-			width[cCol+i] = Length( w.value() * eSpan, w.type() );
+		    if ( (w.isFixed() || w.isPercent()) && w.value() > 0 || w.isCalculated() ) {
+			width[cCol+i] = scaledColumnWidth(w, eSpan);
 			usedWidth += effWidth * eSpan;
 #ifdef DEBUG_LAYOUT
 			tqDebug("    setting effCol %d (span=%d) to width %d(type=%d)",
@@ -176,7 +208,7 @@ int FixedTableLayout::calcWidthArray()
 	while ( child ) {
 	    if ( child->isTableCell() ) {
 		RenderTableCell *cell = static_cast<RenderTableCell *>(child);
-		Length w = cell->styleOrColWidth();
+		ColumnWidth w = tableCellWidth(cell);
 		int span = cell->colSpan();
 		int effWidth = 0;
 		if ( (w.isFixed() || w.isPercent()) && w.value() > 0 ) {
@@ -193,7 +225,7 @@ int FixedTableLayout::calcWidthArray()
 		    int eSpan = table->spanOfEffCol( cCol+i );
 		    // only set if no col element has already set it.
 		    if ( width[cCol+i].isVariable() && !w.isVariable() ) {
-			width[cCol+i] = Length( w.value()*eSpan, w.type() );
+		    width[cCol+i] = scaledColumnWidth(w, eSpan);
 			usedWidth += effWidth*eSpan;
 #ifdef DEBUG_LAYOUT
 			tqDebug("    setting effCol %d (span=%d) to width %d(type=%d)",
@@ -236,13 +268,16 @@ void FixedTableLayout::calcMinMaxWidth()
     int tableWidth = 0;
     if (table->style()->width().isFixed()) {
         tableWidth = table->calcBoxWidth(table->style()->width().value());
+    } else if (table->style()->width().isCalculated()) {
+        tableWidth = table->calcBoxWidth(
+            table->style()->resolvedWidth(table->containingBlockWidth()));
     }
 
     int mw = calcWidthArray() + bs;
     table->m_minWidth = kMin( kMax( mw, tableWidth ), 0x7fff );
     table->m_maxWidth = table->m_minWidth;
 
-    if ( !tableWidth ) {
+	    if ( !tableWidth ) {
 	bool haveNonFixed = false;
 	for ( unsigned int i = 0; i < width.size(); i++ ) {
 	    if ( !width[i].isFixed() ) {
@@ -274,9 +309,10 @@ void FixedTableLayout::layout()
 
     // first assign fixed width
     for ( int i = 0; i < nEffCols; i++ ) {
-        if ( width[i].isFixed() ) {
-            calcWidth[i] = width[i].value();
-            available -= width[i].value();
+        if ( width[i].isFixed() || width[i].isCalculated() ) {
+            int resolved = width[i].isCalculated() ? width[i].resolved(tableWidth) : width[i].value();
+            calcWidth[i] = resolved;
+            available -= resolved;
         }
     }
 
@@ -407,7 +443,7 @@ void AutoTableLayout::recalcColumn( int effCol )
 			maxContributor = cell;
 		    }
 
-		    Length w = cell->styleOrColWidth();
+		    ColumnWidth w = tableCellWidth(cell);
                     w.l.value = kMin( 32767, kMax( 0, w.value() ) );
 		    switch( w.type() ) {
 		    case Fixed:
@@ -483,17 +519,17 @@ void AutoTableLayout::fullRecalc()
     spanCells.fill( 0 );
 
     RenderObject *child = table->firstChild();
-    Length grpWidth;
+    ColumnWidth grpWidth;
     int cCol = 0;
     while ( child ) {
 	if ( child->isTableCol() ) {
 	    RenderTableCol *col = static_cast<RenderTableCol *>(child);
 	    int span = col->span();
 	    if ( col->firstChild() ) {
-		grpWidth = col->style()->width();
+		grpWidth = columnWidth(col->style());
 	    } else {
-		Length w = col->style()->width();
-		if ( w.isVariable() )
+		ColumnWidth w = columnWidth(col->style());
+		if ( w.isVariable() && !grpWidth.isCalculated() )
 		    w = grpWidth;
 		if ( (w.isFixed() && w.value() == 0) ||
 		     (w.isPercent() && w.value() == 0) )
@@ -537,7 +573,7 @@ static bool shouldScaleColumns(RenderTable* table)
     bool scale = true;
     while (table) {
         Length tw = table->style()->width();
-        if ((tw.isVariable() || tw.isPercent()) && !table->isPositioned()) {
+        if ((tw.isVariable() || tw.isPercent() || tw.isCalculated()) && !table->isPositioned()) {
             RenderBlock* cb = table->containingBlock();
             while (cb && !cb->isCanvas() && !cb->isTableCell() &&
                 cb->style()->width().isVariable() && !cb->isPositioned())
@@ -546,7 +582,7 @@ static bool shouldScaleColumns(RenderTable* table)
             table = 0;
             if (cb && cb->isTableCell() &&
                 (cb->style()->width().isVariable() || cb->style()->width().isPercent())) {
-                if (tw.isPercent())
+                if (tw.isPercent() || tw.isCalculated())
                     scale = false;
                 else {
                     RenderTableCell* cell = static_cast<RenderTableCell*>(cb);
@@ -641,7 +677,7 @@ int AutoTableLayout::calcEffectiveWidth()
 	    break;
 	int span = cell->colSpan();
 
-	Length w = cell->styleOrColWidth();
+	ColumnWidth w = tableCellWidth(cell);
 	if ( !w.isRelative() && w.value() == 0 )
 	    w = Length(); // make it Variable
 
@@ -664,6 +700,11 @@ int AutoTableLayout::calcEffectiveWidth()
 	    case Percent:
 		totalPercent += layoutStruct[lastCol].width.value();
 		allColsAreFixed = false;
+		break;
+	    case Calculated:
+		allColsAreFixed = false;
+		allColsArePercent = false;
+		fixedWidth += layoutStruct[lastCol].width.resolved(table->width());
 		break;
 	    case Fixed:
                 if (layoutStruct[lastCol].width.value() > 0) {
@@ -914,8 +955,8 @@ void AutoTableLayout::layout()
 	int w = layoutStruct[i].effMinWidth;
 	layoutStruct[i].calcWidth = w;
 	available -= w;
-	Length& width = layoutStruct[i].effWidth;
-        switch( width.type()) {
+	ColumnWidth& width = layoutStruct[i].effWidth;
+	    switch( width.type()) {
         case Percent:
 	    havePercent = true;
 	    totalPercent += width.value();
@@ -929,6 +970,10 @@ void AutoTableLayout::layout()
             totalFixed += layoutStruct[i].effMaxWidth;
             // fall through
             break;
+        case Calculated:
+            numFixed++;
+            totalFixed += layoutStruct[i].effMaxWidth;
+            break;
         case Variable:
         case Static:
             numVariable++;
@@ -940,7 +985,7 @@ void AutoTableLayout::layout()
     // allocate width to percent cols
     if ( available > 0 && havePercent ) {
 	for ( int i = 0; i < nEffCols; i++ ) {
-	    const Length &width = layoutStruct[i].effWidth;
+	    const ColumnWidth &width = layoutStruct[i].effWidth;
 	    if ( width.isPercent() ) {
                 int w = kMax ( int( layoutStruct[i].effMinWidth ), width.minWidth( tableWidth ) );
 		available += layoutStruct[i].calcWidth - w;
@@ -971,10 +1016,13 @@ void AutoTableLayout::layout()
     // then allocate width to fixed cols
     if ( available > 0 ) {
 	for ( int i = 0; i < nEffCols; ++i ) {
-	    const Length &width = layoutStruct[i].effWidth;
-	    if ( width.isFixed() && width.value() > layoutStruct[i].calcWidth ) {
-		available += layoutStruct[i].calcWidth - width.value();
-		layoutStruct[i].calcWidth = width.value();
+	    const ColumnWidth &width = layoutStruct[i].effWidth;
+            if ( width.isFixed() || width.isCalculated() ) {
+                int resolved = width.isCalculated() ? width.resolved(tableWidth) : width.value();
+                if ( resolved > layoutStruct[i].calcWidth ) {
+	                    available += layoutStruct[i].calcWidth - resolved;
+	                    layoutStruct[i].calcWidth = resolved;
+                }
             }
 	}
     }
@@ -985,7 +1033,7 @@ void AutoTableLayout::layout()
     // now satisfy relative
     if ( available > 0 ) {
 	for ( int i = 0; i < nEffCols; i++ ) {
-	    const Length &width = layoutStruct[i].effWidth;
+	    const ColumnWidth &width = layoutStruct[i].effWidth;
 	    if ( width.isRelative() && width.value() ) {
 		// width=0* gets effMinWidth.
 		int w = width.value()*tableWidth/totalRelative;
@@ -1000,7 +1048,7 @@ void AutoTableLayout::layout()
 	available += allocVariable; // this gets redistributed
  	//tqDebug("redistributing %dpx to %d variable columns. totalVariable=%d",  available,  numVariable,  totalVariable );
 	for ( int i = 0; i < nEffCols; i++ ) {
-	    const Length &width = layoutStruct[i].effWidth;
+	    const ColumnWidth &width = layoutStruct[i].effWidth;
 	    if ( width.isVariable() && totalVariable != 0 ) {
 		int w = kMax( int ( layoutStruct[i].calcWidth ),
                               available * layoutStruct[i].effMaxWidth / totalVariable );
@@ -1018,8 +1066,8 @@ void AutoTableLayout::layout()
     if ( available > 0 && numFixed) {
         // still have some width to spread, distribute to fixed columns
         for ( int i = 0; i < nEffCols; i++ ) {
-            const Length &width = layoutStruct[i].effWidth;
-            if ( width.isFixed() ) {
+	    const ColumnWidth &width = layoutStruct[i].effWidth;
+            if ( width.isFixed() || width.isCalculated() ) {
                 int w = available * layoutStruct[i].effMaxWidth / totalFixed;
                 available -= w;
                 totalFixed -= layoutStruct[i].effMaxWidth;
@@ -1036,7 +1084,7 @@ void AutoTableLayout::layout()
     if ( available > 0 && hasPercent && totalPercent < 100) {
         // still have some width to spread, distribute weighted to percent columns
         for ( int i = 0; i < nEffCols; i++ ) {
-            const Length &width = layoutStruct[i].effWidth;
+            const ColumnWidth &width = layoutStruct[i].effWidth;
             if ( width.isPercent() ) {
                 int w = available * width.value() / totalPercent;
                 available -= w;
@@ -1079,13 +1127,13 @@ void AutoTableLayout::layout()
         if (available < 0) {
             int mw = 0;
             for ( int i = nEffCols-1; i >= 0; i-- ) {
-                Length &width = layoutStruct[i].effWidth;
+                ColumnWidth &width = layoutStruct[i].effWidth;
                 if (width.isVariable())
                     mw += layoutStruct[i].calcWidth - layoutStruct[i].effMinWidth;
             }
 
             for ( int i = nEffCols-1; i >= 0 && mw > 0; i-- ) {
-                Length &width = layoutStruct[i].effWidth;
+                ColumnWidth &width = layoutStruct[i].effWidth;
                 if (width.isVariable()) {
                     int minMaxDiff = layoutStruct[i].calcWidth-layoutStruct[i].effMinWidth;
                     int reduce = available * minMaxDiff / mw;
@@ -1123,14 +1171,14 @@ void AutoTableLayout::layout()
         if (available < 0) {
             int mw = 0;
             for ( int i = nEffCols-1; i >= 0; i-- ) {
-                Length &width = layoutStruct[i].effWidth;
-                if (width.isFixed())
+                ColumnWidth &width = layoutStruct[i].effWidth;
+                if (width.isFixed() || width.isCalculated())
                     mw += layoutStruct[i].calcWidth - layoutStruct[i].effMinWidth;
             }
 
             for ( int i = nEffCols-1; i >= 0 && mw > 0; i-- ) {
-                Length &width = layoutStruct[i].effWidth;
-                if (width.isFixed()) {
+                ColumnWidth &width = layoutStruct[i].effWidth;
+                if (width.isFixed() || width.isCalculated()) {
                     int minMaxDiff = layoutStruct[i].calcWidth-layoutStruct[i].effMinWidth;
                     int reduce = available * minMaxDiff / mw;
                     layoutStruct[i].calcWidth += reduce;

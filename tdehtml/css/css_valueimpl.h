@@ -224,6 +224,8 @@ public:
 
     virtual bool isQuirkValue() const { return false; }
 
+    enum { CSS_CALCULATED = 0x1000 };
+
 protected:
     int m_type;
     union {
@@ -235,6 +237,26 @@ protected:
         TQRgb rgbcolor;
         PairImpl* pair;
     } m_value;
+};
+
+class CSSCalcValueImpl : public CSSPrimitiveValueImpl
+{
+public:
+    CSSCalcValueImpl(double percent, double fixed, const DOMString &text)
+        : CSSPrimitiveValueImpl(), m_percent(percent), m_fixed(fixed), m_text(text)
+    {
+        m_type = CSS_CALCULATED;
+    }
+
+    double percentage() const { return m_percent; }
+    double fixedLength() const { return m_fixed; }
+
+    virtual DOM::DOMString cssText() const { return m_text; }
+
+private:
+    double m_percent;
+    double m_fixed;
+    DOMString m_text;
 };
 
 // This value is used to handle quirky margins in reflow roots (body, td, and th) like WinIE.
