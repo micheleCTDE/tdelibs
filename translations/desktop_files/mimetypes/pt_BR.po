@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-05-26 20:48+0200\n"
-"PO-Revision-Date: 2026-09-15 01:01+0000\n"
+"PO-Revision-Date: 2026-09-19 02:05+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdelibs/mimetypes/pt_BR/>\n"
@@ -699,7 +699,7 @@ msgstr "Documento do Kontour"
 #. Comment
 #: application/x-kpovmodeler.desktop:2
 msgid "KPovModeler File"
-msgstr "Arquivo do KPov"
+msgstr "Arquivo do KPovModeler"
 
 #. Comment
 #: application/x-kpresenter.desktop:7
