@@ -54,13 +54,25 @@ using namespace KJS;
 namespace KJS {
 
 struct PromiseJob {
-  PromiseJob(const Value &h, const Value &a, PromiseInstanceImp *p, bool f)
-    : handler(h), argument(a), promise(p), fulfilled(f), next(0) {}
+  enum Type { Reaction, Thenable };
 
+  PromiseJob(const Value &h, const Value &a, PromiseInstanceImp *p, bool f)
+    : type(Reaction), handler(h), argument(a), promise(p), fulfilled(f),
+      thenable(), thenFunction(), resolveFunction(), rejectFunction(), next(0) {}
+
+  PromiseJob(const Value &t, const Value &f, const Value &r, const Value &j)
+    : type(Thenable), handler(), argument(), promise(0), fulfilled(false),
+      thenable(t), thenFunction(f), resolveFunction(r), rejectFunction(j), next(0) {}
+
+  Type type;
   Value handler;
   Value argument;
   PromiseInstanceImp *promise;
   bool fulfilled;
+  Value thenable;
+  Value thenFunction;
+  Value resolveFunction;
+  Value rejectFunction;
   PromiseJob *next;
 };
 
@@ -816,6 +828,17 @@ void InterpreterImp::mark()
       job->argument.imp()->mark();
     if (job->promise && !job->promise->marked())
       job->promise->mark();
+    if (job->thenable.isValid() && job->thenable.imp() && !job->thenable.imp()->marked())
+      job->thenable.imp()->mark();
+    if (job->thenFunction.isValid() && job->thenFunction.imp() &&
+        !job->thenFunction.imp()->marked())
+      job->thenFunction.imp()->mark();
+    if (job->resolveFunction.isValid() && job->resolveFunction.imp() &&
+        !job->resolveFunction.imp()->marked())
+      job->resolveFunction.imp()->mark();
+    if (job->rejectFunction.isValid() && job->rejectFunction.imp() &&
+        !job->rejectFunction.imp()->marked())
+      job->rejectFunction.imp()->mark();
   }
   //fprintf( stderr, "[kjs-internal] InterpreterImp::mark this=%p global.imp()=%p\n", this, global.imp() );
   if (global.imp())
@@ -1004,6 +1027,20 @@ void InterpreterImp::enqueuePromiseJob(const Value &handler, const Value &argume
   promiseJobsTail = job;
 }
 
+void InterpreterImp::enqueuePromiseThenableJob(const Value &thenable,
+                                               const Value &thenFunction,
+                                               const Value &resolveFunction,
+                                               const Value &rejectFunction)
+{
+  PromiseJob *job = new PromiseJob(thenable, thenFunction, resolveFunction,
+                                   rejectFunction);
+  if (promiseJobsTail)
+    promiseJobsTail->next = job;
+  else
+    promiseJobsHead = job;
+  promiseJobsTail = job;
+}
+
 void InterpreterImp::drainPromiseJobs(ExecState *exec)
 {
   if (drainingPromiseJobs)
@@ -1020,13 +1057,37 @@ void InterpreterImp::drainPromiseJobs(ExecState *exec)
     Value argument = job->argument;
     PromiseInstanceImp *promise = job->promise;
     bool fulfilled = job->fulfilled;
+    PromiseJob::Type type = job->type;
+    Value thenable = job->thenable;
+    Value thenFunction = job->thenFunction;
+    Value resolveFunction = job->resolveFunction;
+    Value rejectFunction = job->rejectFunction;
     delete job;
+
+    if (type == PromiseJob::Thenable) {
+      Object function = Object::dynamicCast(thenFunction);
+      Object thisObj = Object::dynamicCast(thenable);
+      List args;
+      args.append(resolveFunction);
+      args.append(rejectFunction);
+      function.call(exec, thisObj, args);
+
+      if (exec->hadException()) {
+        Value exception = exec->exception();
+        exec->clearException();
+        Object reject = Object::dynamicCast(rejectFunction);
+        List rejectArgs;
+        rejectArgs.append(exception);
+        reject.call(exec, thisObj, rejectArgs);
+      }
+      continue;
+    }
 
     if (!handler.isValid()) {
       if (fulfilled)
-        promise->resolve(exec, argument);
+        promise->settle(exec, PromiseInstanceImp::Fulfilled, argument);
       else
-        promise->reject(exec, argument);
+        promise->settle(exec, PromiseInstanceImp::Rejected, argument);
       continue;
     }
 

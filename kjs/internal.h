@@ -312,6 +312,9 @@ namespace KJS {
 
     void enqueuePromiseJob(const Value &handler, const Value &argument,
                            PromiseInstanceImp *promise, bool fulfilled);
+    void enqueuePromiseThenableJob(const Value &thenable, const Value &thenFunction,
+                                   const Value &resolveFunction,
+                                   const Value &rejectFunction);
     void drainPromiseJobs(ExecState *exec);
 
     void enterScriptExecution();

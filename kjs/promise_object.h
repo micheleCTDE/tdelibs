@@ -17,6 +17,22 @@ namespace KJS {
 
 class PromiseReaction;
 
+class PromiseResolutionState {
+public:
+  PromiseResolutionState() : m_refCount(0), alreadyResolved(false) {}
+
+  void ref() { ++m_refCount; }
+  void deref() {
+    if (--m_refCount == 0)
+      delete this;
+  }
+
+  bool alreadyResolved;
+
+private:
+  int m_refCount;
+};
+
 class PromiseInstanceImp : public ObjectImp {
 public:
   enum State { Pending, Fulfilled, Rejected };
@@ -37,6 +53,12 @@ public:
   static const ClassInfo info;
 
 private:
+  friend class InterpreterImp;
+  friend class PromiseResolveFunctionImp;
+
+  void resolveFromThenable(ExecState *exec, const Value &value);
+  void rejectFromThenable(ExecState *exec, const Value &reason);
+  void resolveValue(ExecState *exec, const Value &value);
   void settle(ExecState *exec, State state, const Value &value);
   void enqueueReaction(ExecState *exec, const Value &handler,
                        PromiseInstanceImp *child, bool fulfilled);
@@ -44,6 +66,7 @@ private:
                       PromiseInstanceImp *child);
 
   State m_state;
+  bool m_resolved;
   Value m_result;
   Object m_promisePrototype;
   PromiseReaction *m_reactions;
@@ -52,14 +75,18 @@ private:
 class PromiseResolveFunctionImp : public InternalFunctionImp {
 public:
   PromiseResolveFunctionImp(ExecState *exec, PromiseInstanceImp *promise,
-                            bool reject);
+                            PromiseResolutionState *state, bool reject,
+                            bool fromThenable);
+  virtual ~PromiseResolveFunctionImp();
   virtual bool implementsCall() const { return true; }
   virtual Value call(ExecState *exec, Object &thisObj, const List &args);
   virtual void mark();
 
 private:
   PromiseInstanceImp *m_promise;
+  PromiseResolutionState *m_state;
   bool m_reject;
+  bool m_fromThenable;
 };
 
 class PromisePrototypeImp : public ObjectImp {

@@ -46,7 +46,7 @@ static Value callableOrInvalid(const Value &value)
 }
 
 PromiseInstanceImp::PromiseInstanceImp(ExecState * /*exec*/, const Object &proto)
-  : ObjectImp(proto), m_state(Pending), m_result(Undefined()),
+  : ObjectImp(proto), m_state(Pending), m_resolved(false), m_result(Undefined()),
     m_promisePrototype(proto), m_reactions(0)
 {
 }
@@ -111,6 +111,7 @@ void PromiseInstanceImp::settle(ExecState *exec, State state, const Value &value
   if (m_state != Pending)
     return;
 
+  m_resolved = true;
   m_state = state;
   m_result = value;
 
@@ -126,6 +127,40 @@ void PromiseInstanceImp::settle(ExecState *exec, State state, const Value &value
 }
 
 void PromiseInstanceImp::resolve(ExecState *exec, const Value &value)
+{
+  if (m_resolved || m_state != Pending)
+    return;
+
+  m_resolved = true;
+  resolveValue(exec, value);
+}
+
+void PromiseInstanceImp::reject(ExecState *exec, const Value &reason)
+{
+  if (m_resolved || m_state != Pending)
+    return;
+
+  m_resolved = true;
+  settle(exec, Rejected, reason);
+}
+
+void PromiseInstanceImp::resolveFromThenable(ExecState *exec, const Value &value)
+{
+  if (m_state != Pending)
+    return;
+
+  resolveValue(exec, value);
+}
+
+void PromiseInstanceImp::rejectFromThenable(ExecState *exec, const Value &reason)
+{
+  if (m_state != Pending)
+    return;
+
+  settle(exec, Rejected, reason);
+}
+
+void PromiseInstanceImp::resolveValue(ExecState *exec, const Value &value)
 {
   if (m_state != Pending)
     return;
@@ -152,14 +187,27 @@ void PromiseInstanceImp::resolve(ExecState *exec, const Value &value)
       }
       return;
     }
+
+    Value thenValue = object.get(exec, Identifier("then"));
+    if (exec->hadException()) {
+      Value exception = exec->exception();
+      exec->clearException();
+      settle(exec, Rejected, exception);
+      return;
+    }
+
+    Object thenObject = Object::dynamicCast(thenValue);
+    if (thenObject.isValid() && thenObject.implementsCall()) {
+      PromiseResolutionState *state = new PromiseResolutionState();
+      Object resolve(new PromiseResolveFunctionImp(exec, this, state, false, true));
+      Object reject(new PromiseResolveFunctionImp(exec, this, state, true, true));
+      exec->dynamicInterpreter()->imp()->enqueuePromiseThenableJob(value, thenValue,
+                                                                    resolve, reject);
+      return;
+    }
   }
 
   settle(exec, Fulfilled, value);
-}
-
-void PromiseInstanceImp::reject(ExecState *exec, const Value &reason)
-{
-  settle(exec, Rejected, reason);
 }
 
 Object PromiseInstanceImp::then(ExecState *exec, const Value &onFulfilled,
@@ -184,20 +232,40 @@ Object PromiseInstanceImp::then(ExecState *exec, const Value &onFulfilled,
 
 PromiseResolveFunctionImp::PromiseResolveFunctionImp(ExecState *exec,
                                                      PromiseInstanceImp *promise,
-                                                     bool reject)
-  : InternalFunctionImp(exec), m_promise(promise), m_reject(reject)
+                                                     PromiseResolutionState *state,
+                                                     bool reject, bool fromThenable)
+  : InternalFunctionImp(exec), m_promise(promise), m_state(state),
+    m_reject(reject), m_fromThenable(fromThenable)
 {
+  m_state->ref();
   putDirect(lengthPropertyName, NumberImp::one(), ReadOnly|DontDelete|DontEnum);
+}
+
+PromiseResolveFunctionImp::~PromiseResolveFunctionImp()
+{
+  m_state->deref();
 }
 
 Value PromiseResolveFunctionImp::call(ExecState *exec, Object & /*thisObj*/,
                                       const List &args)
 {
   Value value = args.size() ? args[0] : Undefined();
-  if (m_reject)
-    m_promise->reject(exec, value);
-  else
-    m_promise->resolve(exec, value);
+  if (m_state->alreadyResolved)
+    return Undefined();
+
+  m_state->alreadyResolved = true;
+  if (m_reject) {
+    if (m_fromThenable)
+      m_promise->rejectFromThenable(exec, value);
+    else
+      m_promise->reject(exec, value);
+  }
+  else {
+    if (m_fromThenable)
+      m_promise->resolveFromThenable(exec, value);
+    else
+      m_promise->resolve(exec, value);
+  }
   return Undefined();
 }
 
@@ -280,8 +348,9 @@ Object PromiseObjectImp::construct(ExecState *exec, const List &args)
   PromiseInstanceImp *promise = new PromiseInstanceImp(exec, Object(m_promiseProto));
   Object result(promise);
 
-  Object resolve(new PromiseResolveFunctionImp(exec, promise, false));
-  Object reject(new PromiseResolveFunctionImp(exec, promise, true));
+  PromiseResolutionState *state = new PromiseResolutionState();
+  Object resolve(new PromiseResolveFunctionImp(exec, promise, state, false, false));
+  Object reject(new PromiseResolveFunctionImp(exec, promise, state, true, false));
   List executorArgs;
   executorArgs.append(resolve);
   executorArgs.append(reject);
