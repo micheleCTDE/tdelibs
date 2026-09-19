@@ -2131,7 +2131,7 @@ bool ScheduledAction::execute(Window *window)
         ExecState *exec = interpreter->globalExec();
         Q_ASSERT( window == interpreter->globalObject().imp() );
         Object obj( window );
-        func->call(exec,obj,args); // note that call() creates its own execution state for the func call
+        Object(func).call(exec,obj,args);
         if (exec->hadException())
           exec->clearException();
 

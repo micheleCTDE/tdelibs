@@ -52,6 +52,12 @@ Object Object::dynamicCast(const Value &v)
 
 Value Object::call(ExecState *exec, Object &thisObj, const List &args)
 {
+  InterpreterImp *interpreter = 0L;
+  if (exec && exec->dynamicInterpreter()) {
+    interpreter = exec->dynamicInterpreter()->imp();
+    interpreter->enterScriptExecution();
+  }
+
 #if KJS_MAX_STACK > 0
   static int depth = 0; // sum of all concurrent interpreters
   if (++depth > KJS_MAX_STACK) {
@@ -65,6 +71,8 @@ Value Object::call(ExecState *exec, Object &thisObj, const List &args)
                         //so if it tries to examine things we don't get here again
     exec->setException(err);
     depth         = saveDepth;
+    if (interpreter)
+      interpreter->leaveScriptExecution(exec);
     return err;
   }
 #endif
@@ -74,6 +82,9 @@ Value Object::call(ExecState *exec, Object &thisObj, const List &args)
 #if KJS_MAX_STACK > 0
   --depth;
 #endif
+
+  if (interpreter)
+    interpreter->leaveScriptExecution(exec);
 
   return ret;
 }

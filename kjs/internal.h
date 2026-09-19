@@ -314,6 +314,9 @@ namespace KJS {
                            PromiseInstanceImp *promise, bool fulfilled);
     void drainPromiseJobs(ExecState *exec);
 
+    void enterScriptExecution();
+    void leaveScriptExecution(ExecState *exec);
+
     void setContext(ContextImp *c) { _context = c; }
 
   private:
@@ -370,6 +373,7 @@ namespace KJS {
     ContextImp *_context;
 
     int recursion;
+    int executionDepth;
     SourceCode *sources;
 
     PromiseJob *promiseJobsHead;

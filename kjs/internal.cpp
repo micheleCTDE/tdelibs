@@ -576,6 +576,7 @@ InterpreterImp::InterpreterImp(Interpreter *interp, const Object &glob)
     m_compatMode(Interpreter::NativeMode),
     _context(nullptr),
     recursion(0),
+    executionDepth(0),
     sources(nullptr),
     promiseJobsHead(0),
     promiseJobsTail(0),
@@ -893,6 +894,7 @@ Completion InterpreterImp::evaluate(const UString &code, const Value &thisV)
   globExec->clearException();
 
   recursion++;
+  enterScriptExecution();
   progNode->ref();
 
   Object &globalObj = globalObject();
@@ -948,8 +950,7 @@ Completion InterpreterImp::evaluate(const UString &code, const Value &thisV)
     delete progNode;
   recursion--;
 
-  if (recursion == 0)
-    drainPromiseJobs(globExec);
+  leaveScriptExecution(globExec);
 
   if (globExec->hadException()) {
     res = Completion(Throw,globExec->exception());
@@ -958,6 +959,38 @@ Completion InterpreterImp::evaluate(const UString &code, const Value &thisV)
 
   unlockInterpreter();
   return res;
+}
+
+void InterpreterImp::enterScriptExecution()
+{
+  ++executionDepth;
+}
+
+void InterpreterImp::leaveScriptExecution(ExecState *exec)
+{
+  if (executionDepth <= 0)
+    return;
+
+  --executionDepth;
+  if (executionDepth != 0 || drainingPromiseJobs || !exec)
+    return;
+
+  // Keep an exception raised by the surrounding host callback authoritative;
+  // drainPromiseJobs handles exceptions raised by handlers as promise
+  // rejections.
+  bool hadException = exec->hadException();
+  Value exception;
+  if (hadException) {
+    exception = exec->exception();
+    exec->clearException();
+  }
+
+  drainPromiseJobs(exec);
+
+  // InterpreterImp is a friend of ExecState; restore without notifying the
+  // debugger a second time.
+  if (hadException)
+    exec->_exception = exception;
 }
 
 void InterpreterImp::enqueuePromiseJob(const Value &handler, const Value &argument,
