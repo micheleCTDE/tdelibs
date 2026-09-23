@@ -68,7 +68,7 @@ endforeach( )
 #  - kurifiltertest requires network access and GUI
 #  - tdesycocatest requires installed tdebase and GUI
 
-set( TESTS dataprotocoltest kacltest )
+set( TESTS dataprotocoltest kacltest externalthumbnailertest )
 
 foreach( _check ${TESTS} )
     tde_add_check_executable( ${_check} AUTOMOC LINK tdeio-shared TEST)
