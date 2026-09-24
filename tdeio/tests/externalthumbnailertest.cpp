@@ -18,6 +18,7 @@
 */
 
 #include <tdeio/externalthumbnailer.h>
+#include <tdeio/previewjob.h>
 
 #include <tdeinstance.h>
 
@@ -141,6 +142,10 @@ int main()
                          systemTwo + "::";
     setenv("XDG_DATA_DIRS", systemPath.local8Bit(), 1);
 
+    TQStringList nativeMimeTypes = TDEIO::PreviewJob::supportedMimeTypes();
+    check(TQString::fromLatin1(TDEIO::ExternalThumbnailer::providerIdentifier()) ==
+          "externalthumbnailers", "stable external provider identifier");
+
     // Explicit XDG_DATA_HOME keeps the fixture isolated from HOME/.local/share.
     makeDir(home + "/.local");
     makeDir(home + "/.local/share");
@@ -164,6 +169,38 @@ int main()
     check(!selected.path().isEmpty() && selected.path()[0] == '/', "descriptor path is absolute");
     check(!TDEIO::ExternalThumbnailer::supportedMimeTypes().contains("application/x-real-user"),
           "test does not discover the home directory thumbnailer");
+    TQStringList available = TDEIO::PreviewJob::availablePlugins();
+    check(available.contains(TDEIO::ExternalThumbnailer::providerIdentifier()),
+          "available plugins includes external provider when descriptors exist");
+    int providerCount = 0;
+    for (TQStringList::ConstIterator it = available.begin(); it != available.end(); ++it)
+        if (*it == TDEIO::ExternalThumbnailer::providerIdentifier())
+            ++providerCount;
+    check(providerCount == 1, "external provider is listed once");
+    TQStringList previewMimeTypes = TDEIO::PreviewJob::supportedMimeTypes();
+    check(previewMimeTypes.contains("application/x-example") &&
+          previewMimeTypes.contains("image/foo") &&
+          previewMimeTypes.contains("application/x-foo"),
+          "PreviewJob reports external MIME capabilities");
+    for (TQStringList::ConstIterator it = nativeMimeTypes.begin(); it != nativeMimeTypes.end(); ++it)
+        check(previewMimeTypes.contains(*it), "native MIME capabilities remain available");
+    int exampleMimeCount = 0;
+    for (TQStringList::ConstIterator it = previewMimeTypes.begin();
+         it != previewMimeTypes.end(); ++it)
+        if (*it == "application/x-example")
+            ++exampleMimeCount;
+    check(exampleMimeCount == 1, "external MIME capability is not duplicated");
+    writeFile(userThumbs + "/second.thumbnailer",
+              descriptor("another-thumbnailer", "application/x-second;application/x-example;"));
+    previewMimeTypes = TDEIO::PreviewJob::supportedMimeTypes();
+    check(previewMimeTypes.contains("application/x-second"),
+          "PreviewJob merges MIME capabilities from multiple descriptors");
+    exampleMimeCount = 0;
+    for (TQStringList::ConstIterator it = previewMimeTypes.begin();
+         it != previewMimeTypes.end(); ++it)
+        if (*it == "application/x-example")
+            ++exampleMimeCount;
+    check(exampleMimeCount == 1, "overlapping external MIME capability is not duplicated");
 
     clearDirectory(userThumbs);
     const char *malformedNames[] = { "missing-group", "missing-exec", "empty-exec",
@@ -181,6 +218,9 @@ int main()
     writeFile(userThumbs + "/invalid-mime.thumbnailer",
               descriptor("x", "bad;application//bad; ;"));
     check(TDEIO::ExternalThumbnailer::all().isEmpty(), "malformed descriptors are excluded");
+    check(!TDEIO::PreviewJob::availablePlugins().contains(
+              TDEIO::ExternalThumbnailer::providerIdentifier()),
+          "available plugins omits external provider when no usable descriptor exists");
     for (unsigned int i = 0; i < sizeof(malformedNames) / sizeof(malformedNames[0]); ++i)
         check(!TDEIO::ExternalThumbnailer::findByPath(
                   userThumbs + "/" + malformedNames[i] + ".thumbnailer", selected),
@@ -209,6 +249,8 @@ int main()
     check(selected.tryExec() == "fake-thumbnailer", "TryExec retains the descriptor value");
     check(!TDEIO::ExternalThumbnailer::findForMimeType("application/x-tryexec-missing", selected),
           "unresolved TryExec does not contribute a MIME capability");
+    check(!TDEIO::PreviewJob::supportedMimeTypes().contains("application/x-tryexec-missing"),
+          "TryExec-invalid descriptor does not contribute PreviewJob capability");
 
     clearDirectory(userThumbs);
     clearDirectory(systemOneThumbs);

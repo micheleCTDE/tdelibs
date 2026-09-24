@@ -39,6 +39,9 @@ class TDEIO_EXPORT ExternalThumbnailer
 public:
     typedef TQValueList<ExternalThumbnailer> List;
 
+    /** Stable enabledPlugins identifier for external thumbnailers. */
+    static const char *providerIdentifier();
+
     ExternalThumbnailer();
 
     /** Return valid descriptors in XDG search and conflict order. */

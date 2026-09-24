@@ -48,6 +48,7 @@
 #include <tdestandarddirs.h>
 
 #include <tdeio/kservice.h>
+#include <tdeio/externalthumbnailer.h>
 
 #include "previewjob.moc"
 
@@ -58,6 +59,7 @@ struct TDEIO::PreviewItem
 {
     KFileItem *item;
     KService::Ptr plugin;
+    TQString externalThumbnailer;
 };
 
 struct TDEIO::PreviewJobPrivate
@@ -168,6 +170,22 @@ void PreviewJob::startPreview()
             mimeMap.insert(*mt, *it);
     }
 
+    TQMap<TQString, TQString> externalMimeMap;
+    if (!d->enabledPlugins ||
+        d->enabledPlugins->contains(ExternalThumbnailer::providerIdentifier()))
+    {
+        ExternalThumbnailer::List externalThumbnailers = ExternalThumbnailer::all();
+        for (ExternalThumbnailer::List::ConstIterator it = externalThumbnailers.begin();
+             it != externalThumbnailers.end(); ++it)
+        {
+            TQStringList mimeTypes = (*it).mimeTypes();
+            for (TQStringList::ConstIterator mimeIt = mimeTypes.begin();
+                 mimeIt != mimeTypes.end(); ++mimeIt)
+                if (!externalMimeMap.contains(*mimeIt))
+                    externalMimeMap.insert(*mimeIt, (*it).path());
+        }
+    }
+
     // Look for images and store the items in our todo list :)
     bool bNeedCache = false;
     for (KFileItemListIterator it(d->initialItems); it.current(); ++it )
@@ -235,9 +253,23 @@ void PreviewJob::startPreview()
         }
         else
         {
-            emitFailed(it.current());
-            if (d->deleteItems)
-                delete it.current();
+            TQMap<TQString, TQString>::ConstIterator external =
+                externalMimeMap.find(it.current()->mimetype());
+            if (external != externalMimeMap.end())
+            {
+                item.externalThumbnailer = *external;
+                d->items.append(item);
+                if (!bNeedCache && d->bSave &&
+                    (it.current()->url().protocol() != "file" ||
+                     !it.current()->url().directory(false).startsWith(d->thumbRoot)))
+                    bNeedCache = true;
+            }
+            else
+            {
+                emitFailed(it.current());
+                if (d->deleteItems)
+                    delete it.current();
+            }
         }
     }
 
@@ -339,7 +371,8 @@ void PreviewJob::slotResult( TDEIO::Job *job )
                     {
                     if ( filesize_t((*it).m_long) > d->maximumSize &&
                          !d->ignoreMaximumSize &&
-                         !d->currentItem.plugin->property("IgnoreMaximumSize").toBool() )
+                         (!d->currentItem.externalThumbnailer.isEmpty() ||
+                          !d->currentItem.plugin->property("IgnoreMaximumSize").toBool()) )
                     {
                         determineNextFile();
                         return;
@@ -348,7 +381,8 @@ void PreviewJob::slotResult( TDEIO::Job *job )
                 }
             }
 
-            if ( !d->currentItem.plugin->property( "CacheThumbnail" ).toBool() )
+            if ( d->currentItem.externalThumbnailer.isEmpty() &&
+                 !d->currentItem.plugin->property( "CacheThumbnail" ).toBool() )
             {
                 // This preview will not be cached, no need to look for a saved thumbnail
                 // Just create it, and be done
@@ -451,13 +485,18 @@ void PreviewJob::createThumbnail( TQString pixPath )
     TDEIO::TransferJob *job = TDEIO::get(thumbURL, false, false);
     addSubjob(job);
     connect(job, TQ_SIGNAL(data(TDEIO::Job *, const TQByteArray &)), TQ_SLOT(slotThumbData(TDEIO::Job *, const TQByteArray &)));
-    bool save = d->bSave && d->currentItem.plugin->property("CacheThumbnail").toBool();
+    bool save = d->bSave &&
+        (!d->currentItem.externalThumbnailer.isEmpty() ||
+         d->currentItem.plugin->property("CacheThumbnail").toBool());
     job->addMetaData("mimeType", d->currentItem.item->mimetype());
     job->addMetaData("width", TQString().setNum(save ? d->cacheWidth : d->width));
     job->addMetaData("height", TQString().setNum(save ? d->cacheHeight : d->height));
     job->addMetaData("iconSize", TQString().setNum(save ? 64 : d->iconSize));
     job->addMetaData("iconAlpha", TQString().setNum(d->iconAlpha));
-    job->addMetaData("plugin", d->currentItem.plugin->library());
+    if (d->currentItem.externalThumbnailer.isEmpty())
+        job->addMetaData("plugin", d->currentItem.plugin->library());
+    else
+        job->addMetaData("externalThumbnailer", d->currentItem.externalThumbnailer);
 #ifdef Q_OS_UNIX
     if (d->shmid == -1)
     {
@@ -487,7 +526,8 @@ void PreviewJob::createThumbnail( TQString pixPath )
 void PreviewJob::slotThumbData(TDEIO::Job *, const TQByteArray &data)
 {
     bool save = d->bSave &&
-                d->currentItem.plugin->property("CacheThumbnail").toBool() &&
+                (!d->currentItem.externalThumbnailer.isEmpty() ||
+                 d->currentItem.plugin->property("CacheThumbnail").toBool()) &&
                 (d->currentItem.item->url().protocol() != "file" ||
                  !d->currentItem.item->url().directory( false ).startsWith(d->thumbRoot));
     TQImage thumb;
@@ -553,6 +593,9 @@ TQStringList PreviewJob::availablePlugins()
     for (TDETrader::OfferList::ConstIterator it = plugins.begin(); it != plugins.end(); ++it)
         if (!result.contains((*it)->desktopEntryName()))
             result.append((*it)->desktopEntryName());
+    if (!ExternalThumbnailer::all().isEmpty() &&
+        !result.contains(ExternalThumbnailer::providerIdentifier()))
+        result.append(ExternalThumbnailer::providerIdentifier());
     return result;
 }
 
@@ -562,6 +605,11 @@ TQStringList PreviewJob::supportedMimeTypes()
     TDETrader::OfferList plugins = TDETrader::self()->query("ThumbCreator");
     for (TDETrader::OfferList::ConstIterator it = plugins.begin(); it != plugins.end(); ++it)
         result += (*it)->property("MimeTypes").toStringList();
+    TQStringList externalMimeTypes = ExternalThumbnailer::supportedMimeTypes();
+    for (TQStringList::ConstIterator it = externalMimeTypes.begin();
+         it != externalMimeTypes.end(); ++it)
+        if (!result.contains(*it))
+            result.append(*it);
     return result;
 }
 
@@ -592,4 +640,3 @@ PreviewJob *TDEIO::filePreview( const KURL::List &items, int width, int height,
 
 void PreviewJob::virtual_hook( int id, void* data )
 { TDEIO::Job::virtual_hook( id, data ); }
-

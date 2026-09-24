@@ -74,9 +74,10 @@ namespace TDEIO {
         void setIgnoreMaximumSize(bool ignoreSize = true);
 
         /**
-         * Returns a list of all available preview plugins. The list
-         * contains the basenames of the plugins' .desktop files (no path,
-         * no .desktop).
+         * Returns a list of all available preview providers. The list
+         * contains the basenames of ThumbCreator plugins' .desktop files
+         * (no path, no .desktop) and the external thumbnailer provider
+         * identifier when usable descriptors are installed.
 	 * @return the list of plugins
          */
         static TQStringList availablePlugins();

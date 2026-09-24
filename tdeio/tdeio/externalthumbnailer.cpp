@@ -130,6 +130,11 @@ static TQStringList parseMimeTypes(const TQString &value)
 namespace TDEIO
 {
 
+const char *ExternalThumbnailer::providerIdentifier()
+{
+    return "externalthumbnailers";
+}
+
 ExternalThumbnailer::ExternalThumbnailer()
 {
 }
