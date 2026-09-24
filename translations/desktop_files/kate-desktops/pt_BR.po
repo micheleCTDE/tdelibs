@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-02 14:39+0200\n"
-"PO-Revision-Date: 2026-09-07 23:19+0000\n"
+"PO-Revision-Date: 2026-09-24 14:11+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdelibs/kate-desktop-files/pt_BR/>\n"
@@ -25,14 +25,14 @@ msgstr "Componente integrado ao editor de textos"
 #. Name
 #: plugins/autobookmarker/tdetexteditor_autobookmarker.desktop:2
 msgid "KTextEditor Autobookmarker"
-msgstr "Marca favoritos automático para editor de textos"
+msgstr "Marcador automático para o editor de textos"
 
 #. Comment
 #: plugins/autobookmarker/tdetexteditor_autobookmarker.desktop:3
 msgid "Set bookmarks on lines matching a pattern when documents are loaded"
 msgstr ""
-"Configura os favoritos em linhas que combinam com um padrão, quando os "
-"documentos forem carregados"
+"Define marcadores em linhas que correspondem a um padrão quando os "
+"documentos são carregados"
 
 #. Name
 #: plugins/insertfile/tdetexteditor_insertfile.desktop:2
@@ -52,7 +52,7 @@ msgstr "Plug-in de pesquisa incremental para o editor de textos"
 #. Comment
 #: plugins/isearch/tdetexteditor_isearch.desktop:3
 msgid "Also known as \"As you type search\""
-msgstr "Conhecido também como \"pesquisa como você digitar\""
+msgstr "Também conhecida como \"pesquisa conforme você digita\""
 
 #. Name
 #: plugins/kdatatool/tdetexteditor_kdatatool.desktop:2
