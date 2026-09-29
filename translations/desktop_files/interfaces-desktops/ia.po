@@ -6,54 +6,59 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-02 14:10+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-09-29 03:21+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Interlingua <https://mirror.git.trinitydesktop.org/weblate/"
+"projects/tdelibs/interfaces-desktop-files/ia/>\n"
 "Language: ia\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.18.2\n"
 
 #. Comment
 #: kspeech/dcoptexttospeech.desktop:5
 msgid "Text-to-Speech Service with a DCOP interface"
-msgstr ""
+msgstr "Servicio de texto a voce con un interfacie DCOP"
 
 #. Comment
 #: tdeimproxy/interface/dcopinstantmessenger.desktop:5
 msgid "Instant Messenger with a DCOP interface"
-msgstr ""
+msgstr "Messagero instantanee con un interfacie DCOP"
 
 #. Name
 #: tdeimproxy/interface/kcm_instantmessenger.desktop:9
 msgid "Instant Messenger"
-msgstr ""
+msgstr "Messagero instantanee"
 
 #. Comment
 #: tdeimproxy/interface/kcm_instantmessenger.desktop:11
 msgid ""
 "The instant messenger allows two-way chat between individuals and groups."
 msgstr ""
+"Le messagero instantanee permitte conversar inter individuos e gruppos in "
+"ambe directiones."
 
 #. Name
 #: tdescript/sample/shellscript.desktop:7
 msgid "Bash Shell Script Runner"
-msgstr ""
+msgstr "Executor de scripts de shell Bash"
 
 #. Comment
 #: tdescript/sample/shellscript.desktop:8
 msgid "Runs bash shell scripts from inside the application."
-msgstr ""
+msgstr "Executa scripts de shell Bash ab intra le application."
 
 #. Comment
 #: tdescript/scriptinterface.desktop:5
 msgid "This is a generic test script engine for testing the script interface."
-msgstr ""
+msgstr "Isto es un motor generic de script pro testar le interfacie de scripts."
 
 #. Name
 #: tdetexteditor/kcm_tdetexteditor.desktop:9
 msgid "Embedded Text Editor"
-msgstr ""
+msgstr "Editor de texto incorporate"
 
 #. Comment
 #: tdetexteditor/kcm_tdetexteditor.desktop:10
@@ -62,18 +67,25 @@ msgid ""
 "TDE applications that provide text editing facilities should use this "
 "service."
 msgstr ""
+"Le servicio de editor de texto forni al applicationes un visor e un editor "
+"de texto. Le applicationes TDE que permitte le edition de texto deberea usar "
+"iste servicio."
 
 #. Comment
 #: tdetexteditor/tdetexteditor.desktop:6
 msgid "Embeddable Text Editor Component (with Doc/View Separation)"
 msgstr ""
+"Componente incorporabile de editor de texto (con separation de documento e "
+"vista)"
 
 #. Comment
 #: tdetexteditor/tdetexteditoreditor.desktop:6
 msgid "Embeddable Text Editor Component (without Doc/View Separation)"
 msgstr ""
+"Componente incorporabile de editor de texto (sin separation de documento e "
+"vista)"
 
 #. Comment
 #: tdetexteditor/tdetexteditorplugin.desktop:6
 msgid "KTextEditor Plugin"
-msgstr ""
+msgstr "Plugin de KTextEditor"
