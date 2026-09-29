@@ -6,115 +6,118 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-03 21:00+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-09-29 03:25+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Interlingua <https://mirror.git.trinitydesktop.org/weblate/"
+"projects/tdelibs/tdeio-desktop-files/ia/>\n"
 "Language: ia\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.18.2\n"
 
 #. Name
 #: application.desktop:4
 msgid "Application"
-msgstr ""
+msgstr "Application"
 
 #. Name
 #: kcomprfilter.desktop:4
 msgid "TDE Compression Filter"
-msgstr ""
+msgstr "Filtro de compression de TDE"
 
 #. Comment
 #: kdatatool.desktop:4
 msgid "TDE Data Tool"
-msgstr ""
+msgstr "Utensile de datos de TDE"
 
 #. Name
 #: kpasswdserver.desktop:3
 msgid "KDED Password Module"
-msgstr ""
+msgstr "Modulo de contrasignos de KDED"
 
 #. Comment
 #: kpasswdserver.desktop:4
 msgid "Password caching support"
-msgstr ""
+msgstr "Supporto de cache del contrasigno"
 
 #. Name
 #: kscan.desktop:4
 msgid "KScan"
-msgstr ""
+msgstr "KScan"
 
 #. Name
 #: kurifilterplugin.desktop:4
 msgid "Enhanced Browsing Plugin"
-msgstr ""
+msgstr "Plugin de navigation meliorate"
 
 #. Name
 #: misc/kpac/proxyscout.desktop:3
 msgid "Proxy Scout"
-msgstr ""
+msgstr "Explorator de proxy"
 
 #. Comment
 #: misc/kpac/proxyscout.desktop:4
 msgid "Automatic proxy configuration"
-msgstr ""
+msgstr "Configuration automatic de proxy"
 
 #. Name
 #: misc/kssld/kssld.desktop:9
 msgid "KSSL Daemon Module"
-msgstr ""
+msgstr "Modulo demone KSSL"
 
 #. Comment
 #: misc/kssld/kssld.desktop:10
 msgid "KSSL daemon module for KDED"
-msgstr ""
+msgstr "Modulo demone KSSL pro KDED"
 
 #. Name
 #: misc/tdeio_uiserver.desktop:4
 msgid "tdeio_uiserver"
-msgstr ""
+msgstr "tdeio_uiserver"
 
 #. Comment
 #: misc/tdeio_uiserver.desktop:5
 msgid "TDE's Progress Info UI server"
-msgstr ""
+msgstr "Servitor UI de information de progresso de TDE"
 
 #. Name
 #: misc/tdewalletd/tdewalletd.desktop:9
 msgid "TDEWallet Daemon Module"
-msgstr ""
+msgstr "Modulo demone de TDEWallet"
 
 #. Comment
 #: misc/tdewalletd/tdewalletd.desktop:10
 msgid "TDEWallet daemon module for KDED"
-msgstr ""
+msgstr "Modulo demone de TDEWallet pro KDED"
 
 #. Comment
 #: renamedlgplugin.desktop:4
 msgid "Plugin for the Rename Dialog"
-msgstr ""
+msgstr "Plugin pro le dialogo de cambio de nomine"
 
 #. Name
 #: tdecmodule.desktop:4
 msgid "TDE Control Module"
-msgstr ""
+msgstr "Modulo de Control de TDE"
 
 #. Comment
 #: tdefile/kpropsdlgplugin.desktop:4
 msgid "Plugin for the Properties Dialog"
-msgstr ""
+msgstr "Plugin del dialogo de proprietates"
 
 #. Name
 #: tdefileplugin.desktop:4
 msgid "KFile Meta Data Plugin"
-msgstr ""
+msgstr "Plugin de metadatos de KFile"
 
 #. Description
 #: data.protocol:8
 msgid "A tdeioslave for data URIs (rfc2397)"
-msgstr ""
+msgstr "Un tdeioslave pro URIs de datos (RFC 2397)"
 
 #. Description
 #: misc/mms.protocol:11
 msgid "Microsoft Media Server Protocol"
-msgstr ""
+msgstr "Microsoft Media Server Protocol"

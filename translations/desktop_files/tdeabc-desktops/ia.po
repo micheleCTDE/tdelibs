@@ -6,60 +6,63 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-03 19:54+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-09-29 03:24+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Interlingua <https://mirror.git.trinitydesktop.org/weblate/"
+"projects/tdelibs/tdeabc-desktop-files/ia/>\n"
 "Language: ia\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.18.2\n"
 
 #. Name
 #: formats/binary.desktop:2
 msgid "Binary"
-msgstr ""
+msgstr "Binari"
 
 #. Name
 #: plugins/dir/dir.desktop:2
 msgid "Directory"
-msgstr ""
+msgstr "Dossier"
 
 #. Name
 #: plugins/evolution/evolution.desktop:2
 msgid "Evolution"
-msgstr ""
+msgstr "Evolution"
 
 #. Name
 #: plugins/file/file.desktop:2
 msgid "File"
-msgstr ""
+msgstr "File"
 
 #. Name
 #: plugins/ldaptdeio/ldaptdeio.desktop:2
 msgid "LDAP"
-msgstr ""
+msgstr "LDAP"
 
 #. Name
 #: plugins/net/net.desktop:2
 msgid "Network"
-msgstr ""
+msgstr "Rete"
 
 #. Name
 #: plugins/sql/sql.desktop:2
 msgid "SQL"
-msgstr ""
+msgstr "SQL"
 
 #. Name
 #: tdeab2tdeabc.desktop:2
 msgid "tdeab2tdeabc"
-msgstr ""
+msgstr "tdeab2tdeabc"
 
 #. Comment
 #: tdeab2tdeabc.desktop:3
 msgid "libkab to libtdeabc conversion tool."
-msgstr ""
+msgstr "Instrumento de conversion ab libkab a libtdeabc."
 
 #. Name
 #: tdeabc_manager.desktop:2
 msgid "Contacts"
-msgstr ""
+msgstr "Contactos"
