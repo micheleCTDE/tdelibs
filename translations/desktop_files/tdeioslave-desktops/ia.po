@@ -6,66 +6,69 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-02 18:13+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-09-29 03:25+0000\n"
+"Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
+"Language-Team: Interlingua <https://mirror.git.trinitydesktop.org/weblate/"
+"projects/tdelibs/tdeioslave-desktop-files/ia/>\n"
 "Language: ia\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.18.2\n"
 
 #. Name
 #: bzip2/kbzip2filter.desktop:3
 msgid "BZip2 Filter"
-msgstr ""
+msgstr "Filtro BZip2"
 
 #. Name
 #: gzip/kgzipfilter.desktop:3
 msgid "GZip Filter"
-msgstr ""
+msgstr "Filtro GZip"
 
 #. Name
 #: http/http_cache_cleaner.desktop:3
 msgid "HTTP Cache Cleaner"
-msgstr ""
+msgstr "Purificator del cache HTTP"
 
 #. Comment
 #: http/http_cache_cleaner.desktop:4
 msgid "Cleans up old entries from the HTTP cache"
-msgstr ""
+msgstr "Remove le entratas ancian del cache HTTP"
 
 #. Name
 #: http/kcookiejar/kcookiejar.desktop:3
 msgid "KDED Cookie Jar Module"
-msgstr ""
+msgstr "Modulo de cookies de KDED"
 
 #. Comment
 #: http/kcookiejar/kcookiejar.desktop:4
 msgid "Keeps track of all cookies in the system"
-msgstr ""
+msgstr "Registra tote le cookies del systema"
 
 #. Name
 #. Comment
 #: iso/isoservice.desktop:7 iso/isoservice.desktop:8
 msgid "ISO9660 View"
-msgstr ""
+msgstr "Vista ISO9660"
 
 #. Name
 #: iso/tdeio_iso.desktop:3
 msgid "ISO9660 Image Viewer"
-msgstr ""
+msgstr "Visualisator de imagines ISO9660"
 
 #. Name
 #: lzip/klzipfilter.desktop:3
 msgid "Lzip Filter"
-msgstr ""
+msgstr "Filtro Lzip"
 
 #. Name
 #: xz/kxzfilter.desktop:3
 msgid "XZ Filter"
-msgstr ""
+msgstr "Filtro XZ"
 
 #. Description
 #: iso/iso.protocol:10
 msgid "A tdeioslave for ISO9660 filesystems"
-msgstr ""
+msgstr "Un tdeioslave pro systemas de files ISO9660"
