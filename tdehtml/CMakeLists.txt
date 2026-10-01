@@ -163,7 +163,27 @@ else()
   message( STATUS "TQt private qfontengine_p.h not found; testregression will use the system font engine" )
 endif()
 
-tde_add_check_executable( testregression AUTOMOC
-  SOURCES ${testregression_SRCS}
-  LINK tdehtml-shared kjs-shared
-)
+# RenderLayer::dump() is compiled when the active C++ configuration omits NDEBUG.
+string( TOUPPER "${CMAKE_BUILD_TYPE}" _tdehtml_build_type )
+set( _tdehtml_active_cxx_flags "${CMAKE_CXX_FLAGS_${_tdehtml_build_type}}" )
+set( _tdehtml_saved_required_flags "${CMAKE_REQUIRED_FLAGS}" )
+set( CMAKE_REQUIRED_FLAGS "${CMAKE_REQUIRED_FLAGS} ${_tdehtml_active_cxx_flags}" )
+unset( TDEHTML_HAS_RENDERLAYER_DUMP CACHE )
+unset( TDEHTML_HAS_RENDERLAYER_DUMP )
+check_cxx_source_compiles( "
+#ifdef NDEBUG
+#error NDEBUG disables RenderLayer::dump()
+#endif
+int main() { return 0; }"
+  TDEHTML_HAS_RENDERLAYER_DUMP )
+set( CMAKE_REQUIRED_FLAGS "${_tdehtml_saved_required_flags}" )
+unset( _tdehtml_build_type )
+unset( _tdehtml_active_cxx_flags )
+unset( _tdehtml_saved_required_flags )
+
+if( TDEHTML_HAS_RENDERLAYER_DUMP )
+  tde_add_check_executable( testregression AUTOMOC
+    SOURCES ${testregression_SRCS}
+    LINK tdehtml-shared kjs-shared
+  )
+endif()
