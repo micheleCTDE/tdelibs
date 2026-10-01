@@ -39,6 +39,8 @@ public:
 
 	void setAllowExternalImages(bool allow);
 	bool allowExternalImages() const;
+	// Negative values mean unlimited; non-negative values cap decoded data images.
+	void setMaxEmbeddedImageDataSize(int size);
 
 	KSVGIconPainter *painter();
 	TQImage *image();

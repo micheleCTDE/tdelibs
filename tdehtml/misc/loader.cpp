@@ -962,6 +962,7 @@ bool CachedImage::renderSVG(int width, int height, TQPixmap &pixmap) const
 
     KSVGIconEngine engine;
     engine.setAllowExternalImages(false);
+    engine.setMaxEmbeddedImageDataSize(4 * 1024 * 1024);
     if (!engine.loadData(width, height, svgData))
         return false;
 
