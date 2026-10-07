@@ -59,6 +59,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <dcopclient.h>
 #include <dcopglobal.h>
 #include "dcop-path.h"
+#include <KDE-ICE/ICEutil.h>
+#include "iceauthrunner.h"
 
 #ifdef DCOP_LOG
 #undef Unsorted
@@ -69,6 +71,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 // #define DCOP_DEBUG
 
 DCOPServer* the_server;
+
+static char *dcopAuthAuthorityFile;
 
 template class TQDict<DCOPConnection>;
 template class TQPtrDict<DCOPConnection>;
@@ -107,6 +111,22 @@ static TQCString findDcopserverShutdown()
       return file;
 #endif
    return TQCString("dcopserver_shutdown");
+}
+
+static void runDcopserverShutdown(const char *option)
+{
+#ifdef Q_OS_WIN32
+    TQCString command = findDcopserverShutdown();
+    command += " ";
+    command += option;
+    system(command);
+#else
+    TQCString program = findDcopserverShutdown();
+    if (dcopAuthAuthorityFile)
+        DCOPRunShutdownCommand(program, option, dcopAuthAuthorityFile);
+    else
+        DCOPRunShutdownCommand(program, option, NULL);
+#endif
 }
 
 static Bool HostBasedAuthProc ( char* /*hostname*/)
@@ -572,6 +592,8 @@ static char *unique_filename (const char *path, const char *prefix, int *pFd)
 
 #define MAGIC_COOKIE_LEN 16
 
+void FreeAuthenticationData(int count, IceAuthDataEntry *_authDataEntries);
+
 Status
 SetAuthentication (int count, IceListenObj *_listenObjs,
 		   IceAuthDataEntry **_authDataEntries)
@@ -580,9 +602,11 @@ SetAuthentication (int count, IceListenObj *_listenObjs,
     const char  *path;
     int         original_umask;
     int         i;
-    TQCString command;
+    bool        umask_changed = true;
+    TQCString iceAuth;
     int         fd;
 
+    *_authDataEntries = NULL;
     original_umask = umask (0077);      /* disallow non-owner access */
 
 #ifdef Q_OS_WIN
@@ -604,9 +628,13 @@ SetAuthentication (int count, IceListenObj *_listenObjs,
 	goto bad;
 
     if (!(addfp = fdopen(fd, "wb")))
-	goto bad;
+    {
+        close(fd);
+        goto bad;
+    }
 
-    if (!(*_authDataEntries = static_cast<IceAuthDataEntry *>(malloc (count * 2 * sizeof (IceAuthDataEntry)))))
+    if ((*_authDataEntries = static_cast<IceAuthDataEntry *>(
+            calloc (count * 2, sizeof (IceAuthDataEntry)))) == nullptr)
 	goto bad;
 
     for (i = 0; i < numTransports * 2; i += 2) {
@@ -637,20 +665,48 @@ SetAuthentication (int count, IceListenObj *_listenObjs,
     }
 
     fclose (addfp);
+    addfp = NULL;
 
     umask (original_umask);
+    umask_changed = false;
 
-    command = DCOPClient::iceauthPath();
+#ifndef Q_OS_WIN32
+    if (dcopAuthAuthorityFile)
+    {
+        free(dcopAuthAuthorityFile);
+        dcopAuthAuthorityFile = NULL;
+    }
+    path = IceAuthFileNameForWrite();
+    if (!path || !(dcopAuthAuthorityFile = strdup(path)))
+    {
+       fprintf(stderr, "[dcopserver] no safe ICE authority file for writing.\n");
+       goto bad;
+    }
+#endif
 
-    if (command.isEmpty())
+    iceAuth = DCOPClient::iceauthPath();
+
+    if (iceAuth.isEmpty())
     {
        fprintf( stderr, "[dcopserver] 'iceauth' not found in path, aborting." );
-       exit(1);
+       goto bad;
     }
 
-    command += " source ";
-    command += addAuthFile;
-    system (command);
+#ifdef Q_OS_WIN32
+    {
+        TQCString command = iceAuth;
+        command += " source ";
+        command += addAuthFile;
+        system(command);
+    }
+#else
+    if (DCOPRunIceAuth(iceAuth, dcopAuthAuthorityFile,
+                       "source", addAuthFile) != 0)
+    {
+       fprintf(stderr, "[dcopserver] failed to update ICE authority file.\n");
+       goto bad;
+    }
+#endif
 
     unlink(addAuthFile);
 
@@ -659,14 +715,29 @@ SetAuthentication (int count, IceListenObj *_listenObjs,
  bad:
 
     if (addfp)
-	fclose (addfp);
+	{
+	    fclose (addfp);
+	    addfp = NULL;
+	}
 
     if (addAuthFile) {
 	unlink(addAuthFile);
 	free(addAuthFile);
+	addAuthFile = NULL;
     }
 
-    umask (original_umask);
+#ifndef Q_OS_WIN32
+    free(dcopAuthAuthorityFile);
+    dcopAuthAuthorityFile = NULL;
+#endif
+
+    if (*_authDataEntries) {
+	FreeAuthenticationData(count, *_authDataEntries);
+	*_authDataEntries = NULL;
+    }
+
+    if (umask_changed)
+	umask (original_umask);
 
     return (0);
 }
@@ -687,6 +758,9 @@ FreeAuthenticationData(int count, IceAuthDataEntry *_authDataEntries)
 
     free(_authDataEntries);
     free(addAuthFile);
+    free(dcopAuthAuthorityFile);
+    addAuthFile = NULL;
+    dcopAuthAuthorityFile = NULL;
 }
 
 void DCOPWatchProc ( IceConn iceConn, IcePointer client_data, Bool opening, IcePointer* watch_data)
@@ -1090,7 +1164,7 @@ DCOPServer::DCOPServer(bool _suicide)
 
 DCOPServer::~DCOPServer()
 {
-    system(findDcopserverShutdown()+" --nokill");
+    runDcopserverShutdown("--nokill");
     IceFreeListenObjs(numTransports, listenObjs);
     FreeAuthenticationData(numTransports, authDataEntries);
     delete dcopSignals;
@@ -1295,7 +1369,7 @@ void DCOPServer::slotTerminate()
     dcopSignals->emitSignal(nullptr /* dcopserver */, "terminateTDE()", data, false);
     disconnect( m_timer, TQ_SIGNAL(timeout()), this, TQ_SLOT(slotTerminate()) );
     connect( m_timer, TQ_SIGNAL(timeout()), this, TQ_SLOT(slotSuicide()) );
-    system(findDcopserverShutdown()+" --nokill");
+    runDcopserverShutdown("--nokill");
 }
 
 void DCOPServer::slotSuicide()
@@ -1743,7 +1817,7 @@ extern "C" DCOP_EXPORT int kdemain( int argc, char* argv[] )
                   return 0;
             }
             tqWarning("[dcopserver] DCOPServer self-test failed.");
-            system(findDcopserverShutdown()+" --kill");
+            runDcopserverShutdown("--kill");
             return 1;
 	}
 	close(ready[0]);

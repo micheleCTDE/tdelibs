@@ -67,6 +67,9 @@ set( target dcopserver )
 set( ${target}_SRCS
   dcopserver.cpp dcopsignals.cpp
 )
+if( NOT WIN32 )
+  list( APPEND ${target}_SRCS iceauthrunner.c )
+endif( NOT WIN32 )
 
 tde_add_tdeinit_executable( ${target} AUTOMOC
   SOURCES ${${target}_SRCS}
@@ -77,6 +80,7 @@ tde_add_tdeinit_executable( ${target} AUTOMOC
 #### dcopserver_shutdown ########################
 
 tde_add_executable( dcopserver_shutdown
-  SOURCES dcopserver_shutdown.c
+  SOURCES dcopserver_shutdown.c dcopserver_shutdown_args.c iceauthrunner.c
+  LINK kICE-static
   DESTINATION ${BIN_INSTALL_DIR}
 )

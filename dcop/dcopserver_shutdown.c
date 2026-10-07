@@ -42,6 +42,10 @@
 #include <unistd.h>
 #include <pwd.h>
 #include <signal.h>
+#include <KDE-ICE/ICElib.h>
+#include <KDE-ICE/ICEutil.h>
+#include "iceauthrunner.h"
+#include "dcopserver_shutdown_args.h"
 
 #define BUFFER_SIZE 4096
 
@@ -133,15 +137,16 @@ static void getDCOPFile(char *dcop_file, char *dcop_file_old, int max_length)
   return;
 }
 
-static void cleanupDCOPsocket(char *buffer)
+static int cleanupDCOPsocket(char *buffer, const char *authority)
 {
-   char cmd[BUFFER_SIZE];
    const char *socket_file;
-   int l; 
+   char selector[2048 + sizeof("netid=")];
+   int l;
+   int result;
 
    l = strlen(buffer);
    if (!l)
-      return;
+      return 0;
    buffer[l-1] = '\0'; /* strip LF */
 
    socket_file = strchr(buffer, ':');
@@ -151,27 +156,34 @@ static void cleanupDCOPsocket(char *buffer)
    if (socket_file)
       unlink(socket_file);
 
-   snprintf(cmd, BUFFER_SIZE, ICEAUTH_COMMAND " remove netid='%s'", buffer);
-   system(cmd);
+   if (!authority || !authority[0])
+      return -1;
+   if (DCOPMakeNetidSelector(buffer, selector, sizeof(selector)) < 0)
+      return -1;
+   result = DCOPRunIceAuth(ICEAUTH_COMMAND, authority, "remove", selector);
+   return result == 0 ? 0 : -1;
 }
 
-static void cleanupDCOP(int dont_kill_dcop, int wait_for_exit)
+static int cleanupDCOP(int dont_kill_dcop, int wait_for_exit,
+                       const char *authority)
 {
    FILE *f;
    char dcop_file[2048+1];
    char dcop_file_old[2048+1];
    char buffer[2048+1];
    pid_t pid = 0;
+   int cleanup_failed = 0;
+   int authority_checked = authority != NULL;
 
    getDCOPFile(dcop_file, dcop_file_old, 2048);
    if (strlen(dcop_file) == 0)
-      return;
+      return 0;
 
    f = fopen(dcop_file, "r");
    unlink(dcop_file); /* Clean up .DCOPserver file */
    unlink(dcop_file_old);
    if (!f)
-      return;
+      return 0;
 
    while (!feof(f))
    {
@@ -180,7 +192,18 @@ static void cleanupDCOP(int dont_kill_dcop, int wait_for_exit)
       pid = strtol(buffer, NULL, 10);
       if (pid)
          break;
-      cleanupDCOPsocket(buffer);
+
+      if (!authority_checked)
+      {
+         authority = IceAuthFileNameForWrite();
+         authority_checked = 1;
+         if (!authority)
+            fprintf(stderr,
+                    "dcopserver_shutdown: no safe ICE authority file for writing.\n");
+      }
+
+      if (cleanupDCOPsocket(buffer, authority) != 0)
+         cleanup_failed = 1;
    }
    fclose(f);
 
@@ -194,13 +217,20 @@ static void cleanupDCOP(int dont_kill_dcop, int wait_for_exit)
       tv.tv_usec = 100000;
       select(0,0,0,0,&tv);
    }
+   return cleanup_failed ? -1 : 0;
 }
 
 int main(int argc, char **argv)
 {
-   int dont_kill_dcop = (argc == 2) && (strcmp(argv[1], "--nokill") == 0);
-   int wait_for_exit = (argc == 2) && (strcmp(argv[1], "--wait") == 0);
+   int dont_kill_dcop = 0;
+   int wait_for_exit = 0;
+   const char *authority = NULL;
+   if (DCOPParseShutdownArgs(argc, argv, &dont_kill_dcop,
+                             &wait_for_exit, &authority) != 0)
+   {
+      fprintf(stderr, "Usage: dcopserver_shutdown [--nokill|--kill|--wait] [--authority path]\n");
+      return 2;
+   }
 
-   cleanupDCOP(dont_kill_dcop, wait_for_exit);
-   return 0;
+   return cleanupDCOP(dont_kill_dcop, wait_for_exit, authority) == 0 ? 0 : 1;
 }

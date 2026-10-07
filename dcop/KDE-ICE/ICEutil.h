@@ -82,6 +82,14 @@ extern char *IceAuthFileName (
 #endif
 );
 
+#define IceAuthFileNameForWrite KDE_IceAuthFileNameForWrite
+
+extern char *IceAuthFileNameForWrite (
+#if NeedFunctionPrototypes
+    void
+#endif
+);
+
 #define IceLockAuthFile KDE_IceLockAuthFile
 
 extern int IceLockAuthFile (

@@ -37,7 +37,10 @@ Author: Ralph Mor, X Consortium
 #include <fcntl.h>
 #include <string.h>
 #include <errno.h>
-#include <string.h>
+#if !defined(_WIN32) && !defined(__EMX__)
+#include <pwd.h>
+#include <limits.h>
+#endif
 
 #if defined(X_NOT_STDC_ENV) && !defined(__EMX__)
 extern int errno;
@@ -77,6 +80,168 @@ static Status write_counted_string (FILE *file, unsigned short count, char *stri
  * ICE library specification.
  */
 
+#if !defined(_WIN32) && !defined(__EMX__)
+static int safeAuthorityParent(const char *path, uid_t uid, int allowSticky);
+
+static int safeRuntimeDirectory(const char *path, uid_t uid)
+{
+    char directory[PATH_MAX];
+    struct stat st;
+    size_t length;
+
+    if (!path || path[0] != '/' || strlen(path) >= sizeof(directory))
+        return 0;
+    strcpy(directory, path);
+    length = strlen(directory);
+    while (length > 1 && directory[length - 1] == '/')
+        directory[--length] = '\0';
+    return lstat(directory, &st) == 0 && S_ISDIR(st.st_mode)
+        && st.st_uid == uid && (st.st_mode & 07777) == 0700
+        && safeAuthorityParent(directory, uid, 1);
+}
+
+static int safeAuthorityParent(const char *path, uid_t uid, int allowSticky)
+{
+    char parent[PATH_MAX];
+    char *slash;
+    struct stat st;
+    size_t i, length;
+
+    if (!path || path[0] != '/' || strlen(path) >= sizeof(parent))
+        return 0;
+    strcpy(parent, path);
+    slash = strrchr(parent, '/');
+    if (!slash)
+        return 0;
+    if (slash == parent)
+        slash[1] = '\0';
+    else
+        *slash = '\0';
+
+    /* Every ancestor must be non-replaceable by another identity. */
+    length = strlen(parent);
+    for (i = 1; i <= length; ++i)
+    {
+        char saved;
+        if (parent[i] != '/' && parent[i] != '\0')
+            continue;
+        saved = parent[i];
+        parent[i] = '\0';
+        if (parent[1] != '\0')
+        {
+            if (lstat(parent, &st) != 0 || !S_ISDIR(st.st_mode))
+            {
+                parent[i] = saved;
+                return 0;
+            }
+            if ((st.st_mode & S_ISVTX)
+                    && (st.st_uid == uid || st.st_uid == 0))
+            {
+                /* Sticky directories protect existing owner-owned children. */
+            }
+            else if ((st.st_uid != uid && st.st_uid != 0)
+                    || (st.st_mode & 0022) != 0
+                    || (st.st_uid == uid && (st.st_mode & 0700) != 0700))
+            {
+                parent[i] = saved;
+                return 0;
+            }
+        }
+        parent[i] = saved;
+    }
+
+    if (lstat(parent, &st) != 0 || !S_ISDIR(st.st_mode))
+        return 0;
+    if (st.st_uid == uid && (st.st_mode & 0700) == 0700
+            && (st.st_mode & 0022) == 0)
+        return 1;
+    if (allowSticky && st.st_uid == 0 && (st.st_mode & 0022) == 0)
+        return 1;
+    return allowSticky && (st.st_uid == uid || st.st_uid == 0)
+        && (st.st_mode & S_ISVTX)
+        && (st.st_mode & 0003) == 0003;
+}
+
+static int safeAuthorityFile(const char *path, uid_t uid)
+{
+    struct stat st;
+    return lstat(path, &st) == 0 && S_ISREG(st.st_mode)
+        && st.st_uid == uid && (st.st_mode & 07777) == 0600
+        && safeAuthorityParent(path, uid, 1);
+}
+
+static int safeMissingAuthority(const char *path, uid_t uid)
+{
+    struct stat st;
+    return lstat(path, &st) != 0 && errno == ENOENT
+        && safeAuthorityParent(path, uid, 0);
+}
+
+static char *implicitIceAuthFileName(void)
+{
+    static char buf[PATH_MAX];
+    const char *runtime = getenv("XDG_RUNTIME_DIR");
+    struct passwd *pw;
+    const char *directory;
+    int useRuntime;
+    int length;
+
+    useRuntime = safeRuntimeDirectory(runtime, geteuid());
+    if (useRuntime)
+        directory = runtime;
+    else
+    {
+        pw = getpwuid(geteuid());
+        if (!pw || !pw->pw_dir || pw->pw_dir[0] != '/')
+            return NULL;
+        directory = pw->pw_dir;
+    }
+
+    length = useRuntime
+        ? snprintf(buf, sizeof(buf), "%s%sICEauthority", directory,
+                   directory[strlen(directory) - 1] == '/' ? "" : "/")
+        : snprintf(buf, sizeof(buf), "%s%s.ICEauthority", directory,
+                   directory[strlen(directory) - 1] == '/' ? "" : "/");
+    if (length <= 0 || (size_t) length >= sizeof(buf))
+        return NULL;
+    return buf;
+}
+
+char *IceAuthFileName(void)
+{
+    char *explicitName = getenv("ICEAUTHORITY");
+    if (explicitName && explicitName[0])
+        return explicitName;
+    return implicitIceAuthFileName();
+}
+
+char *IceAuthFileNameForWrite(void)
+{
+    static char selectedName[PATH_MAX];
+    char *explicitName = getenv("ICEAUTHORITY");
+    char *implicitName;
+    uid_t uid = geteuid();
+    struct stat st;
+
+    if (explicitName && explicitName[0])
+    {
+        if (safeAuthorityFile(explicitName, uid)
+                || safeMissingAuthority(explicitName, uid))
+            return explicitName;
+        return NULL;
+    }
+
+    implicitName = implicitIceAuthFileName();
+    if (!implicitName || strlen(implicitName) >= sizeof(selectedName))
+        return NULL;
+    strcpy(selectedName, implicitName);
+
+    if (lstat(selectedName, &st) == 0)
+        return safeAuthorityFile(selectedName, uid) ? selectedName : NULL;
+    return errno == ENOENT && safeMissingAuthority(selectedName, uid)
+        ? selectedName : NULL;
+}
+#else
 char *
 IceAuthFileName ()
 
@@ -177,6 +342,12 @@ IceAuthFileName ()
     return (buf);
 }
 
+
+char *IceAuthFileNameForWrite(void)
+{
+    return IceAuthFileName();
+}
+#endif
 
 
 int

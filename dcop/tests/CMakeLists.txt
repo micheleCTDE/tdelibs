@@ -36,6 +36,20 @@ tde_add_check_executable( driver AUTOMOC
   DEPENDENCIES dcop_tests_generated
 )
 
+if( NOT WIN32 )
+  tde_add_check_executable( iceauthselector_test
+    SOURCES ../iceauthselector_test.c
+    LINK kICE-static
+    TEST
+  )
+
+  tde_add_check_executable( iceauthrunner_test
+    SOURCES ../iceauthrunner_test.c ../iceauthrunner.c ../dcopserver_shutdown_args.c
+    LINK kICE-static
+    TEST
+  )
+endif( NOT WIN32 )
+
 add_test( NAME "dcop/dcop-tests"
     COMMAND sh -x "${CMAKE_CURRENT_SOURCE_DIR}/run-tests.sh"
     WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}" )
