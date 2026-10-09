@@ -40,6 +40,7 @@
 
 #include <tqurl.h>
 #include <tqdir.h>
+#include <tqfile.h>
 #include <tqstringlist.h>
 #include <tqregexp.h>
 #include <tqstylesheet.h>
@@ -147,6 +148,57 @@ static int hex2int( unsigned int _char )
   if ( _char >= '0' && _char <='9')
     return _char - '0';
   return -1;
+}
+
+static TQString encodeLocalPathBytes( const TQCString &path )
+{
+  static const char hex[] = "0123456789ABCDEF";
+  TQString encoded;
+  for ( int i = 0; i < path.length(); ++i )
+  {
+    const unsigned char c = path[i];
+    if ( (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+         (c >= '0' && c <= '9') || c == '-' || c == '.' || c == '_' ||
+         c == '~' || c == '/' )
+      encoded += TQChar(c);
+    else
+    {
+      encoded += '%';
+      encoded += TQChar(hex[c >> 4]);
+      encoded += TQChar(hex[c & 0x0f]);
+    }
+  }
+  return encoded;
+}
+
+static TQCString decodeLocalPathBytes( const TQString &path )
+{
+  TQCString decoded;
+  TQString unescaped;
+  const int length = path.length();
+  for ( int i = 0; i < length; ++i )
+  {
+    if ( path[i] == '%' && i + 2 < length )
+    {
+      const int high = hex2int(path[i + 1].unicode());
+      const int low = hex2int(path[i + 2].unicode());
+      if ( high != -1 && low != -1 )
+      {
+        decoded.append( TQFile::encodeName(unescaped) );
+        unescaped.truncate(0);
+        const char byte = (high << 4) | low;
+        if ( byte == '\0' )
+          return TQCString();
+        char bytes[2] = { byte, '\0' };
+        decoded.append(bytes);
+        i += 2;
+        continue;
+      }
+    }
+    unescaped += path[i];
+  }
+  decoded.append( TQFile::encodeName(unescaped) );
+  return decoded;
 }
 
 // WABA: The result of lazy_encode isn't usable for a URL which
@@ -1125,7 +1177,27 @@ bool KURL::operator<( const KURL& _u) const
 
   if (m_iPort != _u.m_iPort) return (m_iPort < _u.m_iPort);
 
-  i = m_strPath.compare(_u.m_strPath);
+  if ( isLocalFile() && _u.isLocalFile() )
+  {
+    TQCString pathBytes = localFilePathBytes();
+    TQCString otherPathBytes = _u.localFilePathBytes();
+    if ( pathBytes.isEmpty() || otherPathBytes.isEmpty() )
+    {
+      if ( pathBytes.isEmpty() != otherPathBytes.isEmpty() )
+        return pathBytes.isEmpty();
+      i = m_strPath.compare(_u.m_strPath);
+      if ( !i )
+        i = m_strPath_encoded.compare(_u.m_strPath_encoded);
+    }
+    else
+    {
+      if ( pathBytes != otherPathBytes )
+        return pathBytes < otherPathBytes;
+      i = 0;
+    }
+  }
+  else
+    i = m_strPath.compare(_u.m_strPath);
   if (i) return (i < 0);
 
   i = m_strQuery_encoded.compare(_u.m_strQuery_encoded);
@@ -1151,14 +1223,28 @@ bool KURL::operator==( const KURL& _u ) const
   if ( !isValid() || !_u.isValid() )
     return false;
 
+  bool pathsEqual;
+  if ( isLocalFile() && _u.isLocalFile() )
+  {
+    TQCString pathBytes = localFilePathBytes();
+    TQCString otherPathBytes = _u.localFilePathBytes();
+    if ( !pathBytes.isEmpty() || !otherPathBytes.isEmpty() )
+      pathsEqual = pathBytes == otherPathBytes;
+    else
+      // Empty bytes also signal a path rejected for containing %00.
+      pathsEqual = m_strPath == _u.m_strPath &&
+                   m_strPath_encoded == _u.m_strPath_encoded;
+  }
+  else
+    pathsEqual = m_strPath == _u.m_strPath &&
+                 ( m_strPath_encoded.isNull() || _u.m_strPath_encoded.isNull() ||
+                   m_strPath_encoded == _u.m_strPath_encoded );
+
   if ( m_strProtocol == _u.m_strProtocol &&
        m_strUser == _u.m_strUser &&
        m_strPass == _u.m_strPass &&
        m_strHost == _u.m_strHost &&
-       m_strPath == _u.m_strPath &&
-       // The encoded path may be null, but the URLs are still equal (David)
-       ( m_strPath_encoded.isNull() || _u.m_strPath_encoded.isNull() ||
-         m_strPath_encoded == _u.m_strPath_encoded ) &&
+       pathsEqual &&
        m_strQuery_encoded == _u.m_strQuery_encoded &&
        m_strRef_encoded == _u.m_strRef_encoded &&
        m_iPort == _u.m_iPort &&
@@ -1193,9 +1279,20 @@ bool KURL::equals( const KURL &_u, bool ignore_trailing, bool ignore_internalRef
 
   if ( ignore_trailing )
   {
-    TQString path1 = path(1);
-    TQString path2 = _u.path(1);
-    if ( path1 != path2 )
+    bool pathsEqual;
+    if ( isLocalFile() && _u.isLocalFile() )
+    {
+      TQCString pathBytes = localFilePathBytes(1);
+      TQCString otherPathBytes = _u.localFilePathBytes(1);
+      if ( !pathBytes.isEmpty() || !otherPathBytes.isEmpty() )
+        pathsEqual = pathBytes == otherPathBytes;
+      else
+        pathsEqual = path(1) == _u.path(1) &&
+                     m_strPath_encoded == _u.m_strPath_encoded;
+    }
+    else
+      pathsEqual = path(1) == _u.path(1);
+    if ( !pathsEqual )
       return false;
 
     if ( m_strProtocol == _u.m_strProtocol &&
@@ -1227,13 +1324,31 @@ bool KURL::isParentOf( const KURL& _u ) const
        m_strRef_encoded == _u.m_strRef_encoded &&
        m_iPort == _u.m_iPort )
   {
-    if ( path().isEmpty() || _u.path().isEmpty() )
+    TQString path1;
+    TQString path2;
+    if ( isLocalFile() && _u.isLocalFile() )
+    {
+      TQCString localPath1 = localFilePathBytes();
+      TQCString localPath2 = _u.localFilePathBytes();
+      if ( localPath1.isEmpty() || localPath2.isEmpty() )
+        return false;
+      // Latin1 gives cleanpath a one-to-one view of each filesystem byte.
+      path1 = TQString::fromLatin1( localPath1.data(), localPath1.length() );
+      path2 = TQString::fromLatin1( localPath2.data(), localPath2.length() );
+    }
+    else
+    {
+      path1 = path();
+      path2 = _u.path();
+    }
+
+    if ( path1.isEmpty() || path2.isEmpty() )
         return false; // can't work with implicit paths
 
-    TQString p1( cleanpath( path(), true, false ) );
+    TQString p1( cleanpath( path1, true, false ) );
     if ( p1[p1.length()-1] != '/' )
         p1 += '/';
-    TQString p2( cleanpath( _u.path(), true, false ) );
+    TQString p2( cleanpath( path2, true, false ) );
     if ( p2[p2.length()-1] != '/' )
         p2 += '/';
 
@@ -1263,13 +1378,18 @@ void KURL::setFileName( const TQString& _txt )
   else
   {
     int lastSlash = path.findRev( '/' );
+    bool encodedPath = isLocalFile() && !m_strPath_encoded.isEmpty();
+    int encodedSlash = encodedPath ? path.findRev( "%2f", -1, false ) : -1;
+    if ( encodedSlash > lastSlash )
+      lastSlash = encodedSlash + 2;
+    bool endsWithEncodedSlash = encodedPath && path.right(3).lower() == "%2f";
     if ( lastSlash == -1)
     {
       // The first character is not a '/' ???
       // This looks strange ...
       path = "/";
     }
-    else if ( path.right(1) != "/" )
+    else if ( path.right(1) != "/" && !endsWithEncodedSlash )
       path.truncate( lastSlash+1 ); // keep the "/"
   }
   if (m_strPath_encoded.isEmpty())
@@ -1279,7 +1399,10 @@ void KURL::setFileName( const TQString& _txt )
   }
   else
   {
-     path += encode_string(tmp);
+     if ( isLocalFile() )
+       path += encodeLocalPathBytes( TQFile::encodeName(tmp) );
+     else
+       path += encode_string(tmp);
      setEncodedPath( path );
   }
   cleanPath();
@@ -1367,8 +1490,14 @@ void KURL::setEncodedPath( const TQString& _txt, int encoding_hint )
   m_strPath_encoded = _txt;
 
   decode( m_strPath_encoded, m_strPath, m_strPath_encoded, encoding_hint );
-  // Throw away encoding for local files, makes file-operations faster.
-  if (m_strProtocol == fileProt)
+  // decode() truncates at %00; retain the original escape so file operations
+  // can reject it instead of accidentally using the truncated path.
+  if ( isLocalFile() && _txt.find("%00", 0, false) != -1 )
+    m_strPath_encoded = _txt;
+  // Keep escaped bytes if decoding and re-encoding would change a local path.
+  else if (m_strProtocol == fileProt &&
+      (!isLocalFile() || encoding_hint != 0 || m_strPath_encoded.isEmpty() ||
+       TQFile::encodeName(m_strPath) == decodeLocalPathBytes(m_strPath_encoded)))
      m_strPath_encoded = TQString::null;
 
   if ( m_iUriMode == Auto )
@@ -1394,6 +1523,28 @@ void KURL::setEncodedPathAndQuery( const TQString& _txt, int encoding_hint )
 TQString KURL::path( int _trailing ) const
 {
   return trailingSlash( _trailing, path() );
+}
+
+TQCString KURL::localFilePathBytes( int _trailing ) const
+{
+  if ( isLocalFile() && !m_strPath_encoded.isEmpty() )
+  {
+    TQCString localPath = decodeLocalPathBytes( m_strPath_encoded );
+    if ( localPath.isEmpty() )
+      return localPath;
+    if ( _trailing == 1 &&
+         localPath[localPath.length() - 1] != '/' )
+      localPath += '/';
+    else if ( _trailing == -1 && localPath != "/" )
+    {
+      while ( localPath.length() > 1 && localPath[localPath.length() - 1] == '/' )
+        localPath.truncate( localPath.length() - 1 );
+    }
+    else if ( _trailing != 0 && _trailing != 1 && _trailing != -1 )
+      assert( 0 );
+    return localPath;
+  }
+  return TQFile::encodeName( path( _trailing ) );
 }
 
 bool KURL::isLocalFile() const
@@ -1776,6 +1927,24 @@ void KURL::addPath( const TQString& _txt )
      return;
   }
 
+  if ( _txt.isEmpty() && isLocalFile() && !m_strPath_encoded.isEmpty() )
+    return;
+
+  if ( isLocalFile() && !_txt.isEmpty() && !m_strPath_encoded.isEmpty() )
+  {
+    TQString encodedPath = m_strPath_encoded;
+    int i = 0;
+    const int len = m_strPath.length();
+    if ( _txt[0] != (TQChar)'/' && ( len == 0 || m_strPath[len - 1] != (TQChar)'/' ) )
+      encodedPath += '/';
+    if ( len != 0 && m_strPath[len - 1] == (TQChar)'/' )
+      while ( _txt[i] == (TQChar)'/' )
+        ++i;
+    encodedPath += encodeLocalPathBytes( TQFile::encodeName(_txt.mid(i)) );
+    setEncodedPath( encodedPath );
+    return;
+  }
+
   m_strPath_encoded = TQString::null;
 
   if ( _txt.isEmpty() )
@@ -1871,6 +2040,20 @@ bool KURL::cd( const TQString& _dir )
   // relative path
   // we always work on the past of the first url.
   // Sub URLs are not touched.
+
+  if ( isLocalFile() && !m_strPath_encoded.isEmpty() )
+  {
+     TQString encodedPath = m_strPath_encoded;
+     if ( m_strPath.isEmpty() || m_strPath.right(1) != "/" )
+        encodedPath += "/";
+     encodedPath += encodeLocalPathBytes( TQFile::encodeName(_dir) );
+     encodedPath.replace( "%2f", "/", false );
+     setEncodedPath( encodedPath );
+     cleanPath();
+     setHTMLRef( TQString::null );
+     m_strQuery_encoded = TQString::null;
+     return true;
+  }
 
   // append '/' if necessary
   TQString p = path(1);

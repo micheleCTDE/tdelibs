@@ -532,6 +532,13 @@ public:
   TQString path() const  { return m_strPath; }
 
   /**
+   * Return a local file URL's filesystem path as bytes.
+   * Escaped path bytes are preserved; otherwise the path uses TQFile's
+   * configured filename encoding.
+   */
+  TQCString localFilePathBytes( int _trailing = 0 ) const;
+
+  /**
    * @brief Returns the current decoded path
    *
    * This does @em not include the query, see query() for accessing it.

@@ -9,7 +9,9 @@
 #include <kcharsets.h>
 #include <tqtextcodec.h>
 #include <tqdatastream.h>
+#include <tqmap.h>
 #include <assert.h>
+#include <string.h>
 #include <tdecmdlineargs.h>
 
 static bool check(TQString txt, TQString a, TQString b)
@@ -23,6 +25,7 @@ static bool check(TQString txt, TQString a, TQString b)
   }
   else {
     kdDebug() << txt << " : checking '" << a << "' against expected value '" << b << "'... " << "KO !" << endl;
+    fprintf(stderr, "FAIL: %s\n", txt.ascii());
     exit(1);
   }
   return true;
@@ -79,11 +82,394 @@ void testAdjustPath()
     check("KURL::adjustPath()", u5.url(), u4.url());
 }
 
+static TQCString pathBytes( const char *prefix, const unsigned char *bytes,
+                            int length, const char *suffix )
+{
+  TQCString result(prefix);
+  for ( int i = 0; i < length; ++i )
+  {
+    char byte[2] = { (char)bytes[i], '\0' };
+    result.append(byte);
+  }
+  result.append(suffix);
+  return result;
+}
+
+static void checkPathBytes( const char *label, const TQCString &actual,
+                            const TQCString &expected )
+{
+  if ( actual.length() != expected.length() ||
+       memcmp(actual.data(), expected.data(), actual.length()) != 0 )
+  {
+    kdDebug() << label << " : raw byte mismatch" << endl;
+    fprintf(stderr, "FAIL: %s (actual %d bytes, expected %d bytes)\n",
+            label, actual.length(), expected.length());
+    exit(1);
+  }
+  kdDebug() << label << " : raw bytes match" << endl;
+}
+
+static void testLocalPathBytes()
+{
+  const unsigned char malformed[] = { 0xf8 };
+  const unsigned char polishBytes[] = { 0xc5, 0x9b };
+  const unsigned char distinctBytes[] = { 0xf3, 0xbf, 0xbb, 0xb8 };
+
+  KURL ascii(TQString::fromLatin1("file:///tmp/ascii.txt"));
+  checkPathBytes("ASCII", ascii.localFilePathBytes(), "/tmp/ascii.txt");
+
+  KURL polish(TQString::fromLatin1("file:///tmp/%C5%9B.txt"));
+  checkPathBytes("valid Polish UTF-8", polish.localFilePathBytes(),
+      pathBytes("/tmp/", polishBytes, sizeof(polishBytes), ".txt"));
+
+  KURL invalid(TQString::fromLatin1("file:///tmp/%F8.txt"));
+  KURL distinct(TQString::fromLatin1("file:///tmp/%F3%BF%BB%B8.txt"));
+  checkPathBytes("malformed UTF-8", invalid.localFilePathBytes(),
+      pathBytes("/tmp/", malformed, sizeof(malformed), ".txt"));
+  checkPathBytes("distinct valid UTF-8", distinct.localFilePathBytes(),
+      pathBytes("/tmp/", distinctBytes, sizeof(distinctBytes), ".txt"));
+  check("malformed and valid URLs stay distinct",
+      invalid.url() == distinct.url() ? "same" : "different", "different");
+
+  KURL escaped(TQString::fromLatin1("file:///tmp/%25F8%20a%2Bb%23c%3Fd"));
+  checkPathBytes("percent, space, plus, hash, question",
+      escaped.localFilePathBytes(), "/tmp/%F8 a+b#c?d");
+
+  KURL listed(TQString::fromLatin1("file:///tmp/"));
+  listed.setEncodedPath(listed.encodedPathAndQuery(1, false) + "%F8%20entry%25F8");
+  checkPathBytes("raw UDS_URL path", listed.localFilePathBytes(),
+      pathBytes("/tmp/", malformed, sizeof(malformed), " entry%F8"));
+
+  KURL parent(TQString::fromLatin1("file:///tmp/%F8-dir/"));
+  KURL child(parent);
+  child.addPath("name%F8.txt");
+  checkPathBytes("addPath retains malformed parent", child.localFilePathBytes(),
+      pathBytes("/tmp/", malformed, sizeof(malformed), "-dir/name%F8.txt"));
+  child.setFileName("renamed.txt");
+  checkPathBytes("setFileName retains malformed parent", child.localFilePathBytes(),
+      pathBytes("/tmp/", malformed, sizeof(malformed), "-dir/renamed.txt"));
+
+  TQByteArray streamData;
+  TQDataStream output(streamData, IO_WriteOnly);
+  output << invalid;
+  KURL streamRoundTrip;
+  TQDataStream input(streamData, IO_ReadOnly);
+  input >> streamRoundTrip;
+  check("KURL stream URL", streamRoundTrip.url(), invalid.url());
+  checkPathBytes("KURL stream bytes", streamRoundTrip.localFilePathBytes(),
+      pathBytes("/tmp/", malformed, sizeof(malformed), ".txt"));
+
+  KURL urlRoundTrip(invalid.url());
+  checkPathBytes("URL serialization bytes", urlRoundTrip.localFilePathBytes(),
+      pathBytes("/tmp/", malformed, sizeof(malformed), ".txt"));
+
+  KURL literalPercent;
+  literalPercent.setPath("/tmp/literal%F8");
+  check("setPath leaves percent literal", literalPercent.path(), "/tmp/literal%F8");
+
+  KURL encodedSeparator(TQString::fromLatin1("file:///tmp/a%2Fb"));
+  checkPathBytes("encoded separator follows decoded path semantics",
+      encodedSeparator.localFilePathBytes(), "/tmp/a/b");
+  KURL encodedNul(TQString::fromLatin1("file:///tmp/a%00b"));
+  checkPathBytes("encoded NUL cannot truncate a syscall path",
+      encodedNul.localFilePathBytes(), TQCString());
+  checkPathBytes("encoded NUL stays invalid with trailing slash",
+      encodedNul.localFilePathBytes(1), TQCString());
+}
+
+static void testLocalPathIdentity()
+{
+  KURL malformed(TQString::fromLatin1("file:///tmp/%F8"));
+  KURL validTwin;
+  validTwin.setPath(malformed.path());
+  check("codec collision fixture has equal decoded paths",
+      malformed.path() == validTwin.path() ? "yes" : "no", "yes");
+  check("codec collision fixture has different filesystem bytes",
+      malformed.localFilePathBytes() != validTwin.localFilePathBytes() ? "yes" : "no",
+      "yes");
+
+  check("local collision equality is false", malformed == validTwin ? "equal" : "different",
+      "different");
+  check("local collision equality is symmetric",
+      validTwin == malformed ? "equal" : "different", "different");
+  check("local collision ordering is asymmetric",
+      malformed < validTwin ? (validTwin < malformed ? "both" : "one") :
+      (validTwin < malformed ? "one" : "neither"), "one");
+  check("local collision ignore-trailing equality is false",
+      malformed.equals(validTwin, true) ? "equal" : "different", "different");
+
+  KURL malformedOther(TQString::fromLatin1("file:///tmp/%FF"));
+  check("distinct malformed bytes remain distinct",
+      malformed.localFilePathBytes() != malformedOther.localFilePathBytes() ? "yes" : "no",
+      "yes");
+  check("distinct malformed URLs compare unequal",
+      malformed == malformedOther ? "equal" : "different", "different");
+
+  KURL sameBytes(TQString::fromLatin1("file:///tmp/%f8"));
+  check("equivalent percent spelling has same bytes",
+      malformed.localFilePathBytes() == sameBytes.localFilePathBytes() ? "yes" : "no", "yes");
+  check("equivalent percent spelling compares equal",
+      malformed == sameBytes ? "equal" : "different", "equal");
+
+  KURL nulOne(TQString::fromLatin1("file:///tmp/a%00one"));
+  KURL nulTwo(TQString::fromLatin1("file:///tmp/a%00two"));
+  KURL ascii(TQString::fromLatin1("file:///tmp/ascii"));
+  KURL urls[] = { malformed, validTwin, sameBytes, nulOne, nulTwo, ascii };
+  for ( int i = 0; i < 6; ++i )
+  {
+    check("local comparison is irreflexive",
+        urls[i] < urls[i] ? "less" : "not less", "not less");
+    for ( int j = 0; j < 6; ++j )
+    {
+      check("local comparison agrees with equality",
+          ( (urls[i] == urls[j]) == (!(urls[i] < urls[j]) && !(urls[j] < urls[i])) )
+              ? "consistent" : "inconsistent", "consistent");
+      check("local comparison is asymmetric",
+          (urls[i] < urls[j] && urls[j] < urls[i]) ? "both" : "not both", "not both");
+      for ( int k = 0; k < 6; ++k )
+        check("local comparison is transitive",
+            (urls[i] < urls[j] && urls[j] < urls[k] && !(urls[i] < urls[k]))
+                ? "broken" : "valid", "valid");
+    }
+  }
+
+  TQMap<KURL, int> ordered;
+  ordered.insert(malformed, 1);
+  ordered.insert(validTwin, 2);
+  ordered.insert(sameBytes, 3);
+  ordered.insert(nulOne, 4);
+  ordered.insert(nulTwo, 5);
+  ordered.insert(ascii, 6);
+  check("ordered map keeps distinct local paths", TQString::number(ordered.size()), "5");
+
+  KURL malformedParent(TQString::fromLatin1("file:///tmp/%F8/"));
+  KURL malformedChild(TQString::fromLatin1("file:///tmp/%F8/child"));
+  KURL collidingParent;
+  collidingParent.setPath(malformedParent.path());
+  KURL collidingChild;
+  collidingChild.setPath(malformedChild.path());
+  check("malformed path is parent of its byte child",
+      malformedParent.isParentOf(malformedChild) ? "yes" : "no", "yes");
+  check("malformed parent is not parent of decoded collision",
+      malformedParent.isParentOf(collidingChild) ? "yes" : "no", "no");
+  check("decoded collision is not parent of malformed child",
+      collidingParent.isParentOf(malformedChild) ? "yes" : "no", "no");
+
+  KURL slashEncoded(TQString::fromLatin1("file:///tmp/%F8%2F"));
+  KURL slashLiteral(TQString::fromLatin1("file:///tmp/%F8/"));
+  checkPathBytes("encoded separator remains path separator",
+      slashEncoded.localFilePathBytes(-1), malformedParent.localFilePathBytes(-1));
+  check("encoded and literal separator paths compare equal",
+      slashEncoded == slashLiteral ? "equal" : "different", "equal");
+
+  KURL noSlash(TQString::fromLatin1("file:///tmp/%F8"));
+  KURL withSlash(TQString::fromLatin1("file:///tmp/%F8/"));
+  check("ignore-trailing compares local byte paths",
+      noSlash.equals(withSlash, true) ? "equal" : "different", "equal");
+  check("strict equality retains trailing slash distinction",
+      noSlash == withSlash ? "equal" : "different", "different");
+  KURL foo(TQString::fromLatin1("file:///tmp/foo"));
+  KURL foobar(TQString::fromLatin1("file:///tmp/foobar"));
+  check("local parent comparison honors component boundary",
+      foo.isParentOf(foobar) ? "yes" : "no", "no");
+
+  check("distinct NUL paths do not share empty-byte identity",
+      nulOne == nulTwo ? "equal" : "different", "different");
+  check("distinct NUL paths remain ordered",
+      nulOne < nulTwo ? (nulTwo < nulOne ? "both" : "one") :
+      (nulTwo < nulOne ? "one" : "neither"), "one");
+  check("distinct NUL paths stay distinct ignoring trailing slash",
+      nulOne.equals(nulTwo, true) ? "equal" : "different", "different");
+
+  KURL asciiCopy(TQString::fromLatin1("file:///tmp/ascii"));
+  check("ordinary local equality remains unchanged", ascii == asciiCopy ? "equal" : "different",
+      "equal");
+  KURL remoteMalformed(TQString::fromLatin1("http://example.test/%F8"));
+  KURL remoteValid(TQString::fromLatin1("http://example.test/%F4%8F%BB%B8"));
+  check("remote path equality remains unchanged",
+      remoteMalformed == remoteValid ? "equal" : "different", "different");
+}
+
+static void testEncodedPathMutation()
+{
+  const unsigned char malformed[] = { 0xf8 };
+  KURL emptyAdd(TQString::fromLatin1("file:///tmp/%F8/literal%252F"));
+  TQCString beforeEmptyAdd = emptyAdd.localFilePathBytes();
+  emptyAdd.addPath("");
+  checkPathBytes("empty addPath retains path bytes",
+      emptyAdd.localFilePathBytes(), beforeEmptyAdd);
+
+  struct MutationCase { const char *url; const char *label; const char *expected; };
+  const MutationCase cases[] = {
+    { "file:///tmp/%F8%2Fname", "uppercase encoded separator",
+      "/tmp/" },
+    { "file:///tmp/%F8%2fname", "lowercase encoded separator",
+      "/tmp/" },
+    { "file:///tmp/%F8%2Fa%2Fb/name", "multiple encoded separators",
+      "/tmp/" },
+    { "file:///tmp/%F8/%252Fname", "literal encoded separator text",
+      "/tmp/" },
+    { "file:///tmp/%C5%9B/name", "valid UTF-8 parent",
+      "/tmp/" },
+    { "file:///tmp/ascii/name", "ASCII parent", "/tmp/" }
+  };
+  for (unsigned int i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i)
+  {
+    KURL url(TQString::fromLatin1(cases[i].url));
+    url.setFileName("renamed");
+    TQCString expected(cases[i].expected);
+    if (i == 0 || i == 1)
+      expected = pathBytes("/tmp/", malformed, sizeof(malformed), "/renamed");
+    else if (i == 2)
+      expected = pathBytes("/tmp/", malformed, sizeof(malformed), "/a/b/renamed");
+    else if (i == 3)
+      expected = pathBytes("/tmp/", malformed, sizeof(malformed), "/renamed");
+    else if (i == 4)
+      expected = TQCString("/tmp/\305\233/renamed");
+    else if (i == 5)
+      expected = "/tmp/ascii/renamed";
+    checkPathBytes(cases[i].label, url.localFilePathBytes(), expected);
+
+    TQByteArray wire;
+    TQDataStream output(wire, IO_WriteOnly);
+    output << url;
+    KURL roundTrip;
+    TQDataStream input(wire, IO_ReadOnly);
+    input >> roundTrip;
+    checkPathBytes("setFileName stream round-trip", roundTrip.localFilePathBytes(), expected);
+  }
+
+  KURL trailing(TQString::fromLatin1("file:///tmp/%F8%2F"));
+  trailing.setFileName("renamed");
+  checkPathBytes("encoded trailing separator filename replacement",
+      trailing.localFilePathBytes(),
+      pathBytes("/tmp/", malformed, sizeof(malformed), "/renamed"));
+
+  KURL addEmpty(TQString::fromLatin1("file:///tmp/%F8/literal%252F"));
+  TQCString before = addEmpty.localFilePathBytes();
+  addEmpty.addPath("");
+  checkPathBytes("empty addPath retains malformed and percent bytes",
+      addEmpty.localFilePathBytes(), before);
+  KURL addRoundTrip(addEmpty.url());
+  checkPathBytes("empty addPath URL round-trip", addRoundTrip.localFilePathBytes(), before);
+  KURL addNull(TQString::fromLatin1("file:///tmp/%F8/literal%252F"));
+  before = addNull.localFilePathBytes();
+  addNull.addPath(TQString::null);
+  checkPathBytes("null addPath retains malformed and percent bytes",
+      addNull.localFilePathBytes(), before);
+
+  KURL addSeparator(TQString::fromLatin1("file:///tmp/%F8%2F"));
+  before = addSeparator.localFilePathBytes();
+  addSeparator.addPath("");
+  checkPathBytes("empty addPath retains encoded separator",
+      addSeparator.localFilePathBytes(), before);
+
+  KURL addAscii(TQString::fromLatin1("file:///tmp/ascii/"));
+  before = addAscii.localFilePathBytes();
+  addAscii.addPath("");
+  checkPathBytes("empty addPath keeps ASCII trailing slash",
+      addAscii.localFilePathBytes(), before);
+
+  KURL remote(TQString::fromLatin1("http://example.test/a%2Fb"));
+  remote.addPath("");
+  check("empty addPath retains legacy remote behavior", remote.url(),
+      "http://example.test/a/b");
+  KURL remoteNull(TQString::fromLatin1("http://example.test/a%2Fb"));
+  remoteNull.addPath(TQString::null);
+  check("null addPath retains legacy remote behavior", remoteNull.url(),
+      "http://example.test/a/b");
+}
+
+static void testEncodedPathNavigation()
+{
+  const unsigned char malformed[] = { 0xf8 };
+  const TQCString rawParent = pathBytes("/tmp/", malformed, sizeof(malformed), "/");
+  KURL child(TQString::fromLatin1("file:///tmp/%F8/child"));
+  KURL parent(child);
+  parent.cd("../");
+  checkPathBytes("cd preserves malformed parent bytes", parent.localFilePathBytes(), rawParent);
+
+  KURL up = child.upURL();
+  checkPathBytes("upURL preserves malformed parent bytes", up.localFilePathBytes(), rawParent);
+
+  up = child;
+  up.cd("../");
+  up.cd("../");
+  checkPathBytes("successive cd preserves parent navigation", up.localFilePathBytes(), "/tmp/");
+
+  KURL nested(TQString::fromLatin1("file:///tmp/%F8/"));
+  nested.cd("child name");
+  checkPathBytes("relative child preserves malformed directory",
+      nested.localFilePathBytes(),
+      pathBytes("/tmp/", malformed, sizeof(malformed), "/child name"));
+
+  KURL percent(TQString::fromLatin1("file:///tmp/%F8%20percent%25/child"));
+  percent.cd("../");
+  checkPathBytes("navigation preserves malformed space and percent parent",
+      percent.localFilePathBytes(),
+      pathBytes("/tmp/", malformed, sizeof(malformed), " percent%/"));
+
+  KURL ascii(TQString::fromLatin1("file:///tmp/ascii/child"));
+  ascii.cd("../");
+  checkPathBytes("ASCII parent navigation", ascii.localFilePathBytes(), "/tmp/ascii/");
+  KURL utf8(TQString::fromLatin1("file:///tmp/%C5%9B/child"));
+  utf8.cd("../");
+  checkPathBytes("UTF-8 parent navigation", utf8.localFilePathBytes(),
+      TQCString("/tmp/\305\233/"));
+
+  KURL root(TQString::fromLatin1("file:///"));
+  root = root.upURL();
+  checkPathBytes("upURL stays at root", root.localFilePathBytes(), "/");
+
+  KURL dot(TQString::fromLatin1("file:///tmp/%F8/child"));
+  dot.cd("%2E%2E/");
+  checkPathBytes("relative percent text is not decoded twice",
+      dot.localFilePathBytes(),
+      pathBytes("/tmp/", malformed, sizeof(malformed), "/child/%2E%2E/"));
+
+  KURL encodedDots(TQString::fromLatin1("file:///tmp/%F8/%2E%2E/child"));
+  encodedDots.cd("../");
+  checkPathBytes("encoded dot segments normalize during navigation",
+      encodedDots.localFilePathBytes(), "/tmp/");
+
+  KURL malformedRoot(TQString::fromLatin1("file:///%F8"));
+  malformedRoot = malformedRoot.upURL();
+  checkPathBytes("malformed path navigation stops at root",
+      malformedRoot.localFilePathBytes(), "/");
+
+  KURL encodedSeparator(TQString::fromLatin1("file:///tmp/%F8%2Fchild"));
+  encodedSeparator.cd("../");
+  checkPathBytes("encoded separator navigation follows path components",
+      encodedSeparator.localFilePathBytes(), rawParent);
+
+  KURL remote(TQString::fromLatin1("http://example.test/a/child"));
+  remote.cd("../");
+  check("remote relative navigation remains unchanged", remote.url(),
+      "http://example.test/a/");
+
+  KURL serialized(parent.url());
+  checkPathBytes("navigated URL serialization preserves bytes",
+      serialized.localFilePathBytes(), rawParent);
+  TQByteArray streamData;
+  TQDataStream output(streamData, IO_WriteOnly);
+  output << parent;
+  KURL streamRoundTrip;
+  TQDataStream input(streamData, IO_ReadOnly);
+  input >> streamRoundTrip;
+  checkPathBytes("navigated stream serialization preserves bytes",
+      streamRoundTrip.localFilePathBytes(), rawParent);
+}
+
 int main(int argc, char *argv[])
 {
   TDEApplication::disableAutoDcopRegistration();
   TDECmdLineArgs::init( argc, argv, "kurltest", 0, 0, 0, 0 );
   TDEApplication app( false, false );
+
+  testLocalPathBytes();
+  testLocalPathIdentity();
+  testEncodedPathMutation();
+  testEncodedPathNavigation();
 
   KURL::List lst;
 

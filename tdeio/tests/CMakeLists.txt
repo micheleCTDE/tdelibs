@@ -74,6 +74,21 @@ foreach( _check ${TESTS} )
     tde_add_check_executable( ${_check} AUTOMOC LINK tdeio-shared TEST)
 endforeach( )
 
+# This integration test starts a local TDEIO worker and therefore needs an
+# isolated runtime environment; run it through the configured wrapper below.
+tde_add_check_executable( tdeioputsafetytest AUTOMOC LINK tdeio-shared )
+
+find_program( TDE_BUILDSYCOCA_EXECUTABLE tdebuildsycoca )
+if( NOT TDE_BUILDSYCOCA_EXECUTABLE )
+  set( TDE_BUILDSYCOCA_EXECUTABLE "" )
+endif( )
+configure_file( tdeioputsafetytest.sh.cmake tdeioputsafetytest.sh @ONLY )
+
+add_test( NAME "tdeio/tdeioputsafetytest"
+    COMMAND sh "${CMAKE_CURRENT_BINARY_DIR}/tdeioputsafetytest.sh"
+    WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}" )
+set_tests_properties( "tdeio/tdeioputsafetytest" PROPERTIES TIMEOUT 120 )
+
 
 configure_file( kmimetypetest.sh.cmake kmimetypetest.sh @ONLY )
 

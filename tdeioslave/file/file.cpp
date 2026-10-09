@@ -90,6 +90,26 @@
 #include <sys/mnttab.h>
 #endif
 
+static TQString encodeFilePathBytes( const char *path )
+{
+    static const char hex[] = "0123456789ABCDEF";
+    TQString encoded;
+    for ( const unsigned char *p = (const unsigned char *)path; *p; ++p )
+    {
+        const unsigned char c = *p;
+        if ( (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+             (c >= '0' && c <= '9') || c == '-' || c == '.' || c == '_' || c == '~' )
+            encoded += TQChar(c);
+        else
+        {
+            encoded += '%';
+            encoded += TQChar(hex[c >> 4]);
+            encoded += TQChar(hex[c & 0x0f]);
+        }
+    }
+    return encoded;
+}
+
 #include <tdeio/ioslave_defaults.h>
 #include <klargefile.h>
 #include <tdeglobal.h>
@@ -181,7 +201,7 @@ int FileProtocol::setACL( const char *path, mode_t perm, bool directoryDefault )
 
 void FileProtocol::chmod( const KURL& url, int permissions )
 {
-    TQCString _path( TQFile::encodeName(url.path()) );
+    TQCString _path( url.localFilePathBytes() );
     /* FIXME: Should be atomic */
     if ( ::chmod( _path.data(), permissions ) == -1 ||
         ( setACL( _path.data(), permissions, false ) == -1 ) ||
@@ -208,7 +228,7 @@ void FileProtocol::chmod( const KURL& url, int permissions )
 
 void FileProtocol::mkdir( const KURL& url, int permissions )
 {
-    TQCString _path( TQFile::encodeName(url.path()));
+    TQCString _path( url.localFilePathBytes());
 
     kdDebug(7101) << "mkdir(): " << _path << ", permission = " << permissions << endl;
 
@@ -253,7 +273,7 @@ void FileProtocol::get( const KURL& url )
 	return;
     }
 
-    TQCString _path( TQFile::encodeName(url.path()));
+    TQCString _path( url.localFilePathBytes());
     KDE_struct_stat buff;
     if ( KDE_stat( _path.data(), &buff ) == -1 ) {
         if ( errno == EACCES )
@@ -372,14 +392,21 @@ same_inode(const KDE_struct_stat &src, const KDE_struct_stat &dest)
 
 void FileProtocol::put( const KURL& url, int _mode, bool _overwrite, bool _resume )
 {
+    TQCString _dest_orig( url.localFilePathBytes() );
+    if ( _dest_orig.isEmpty() )
+    {
+        error( TDEIO::ERR_MALFORMED_URL, url.prettyURL() );
+        return;
+    }
+
     TQString dest_orig = url.path();
-    TQCString _dest_orig( TQFile::encodeName(dest_orig));
 
     kdDebug(7101) << "put(): " << dest_orig << ", mode=" << _mode << endl;
 
     TQString dest_part( dest_orig );
     dest_part += TQString::fromLatin1(".part");
-    TQCString _dest_part( TQFile::encodeName(dest_part));
+    TQCString _dest_part( _dest_orig );
+    _dest_part += ".part";
 
     KDE_struct_stat buff_orig;
     bool bOrigExists = (KDE_lstat( _dest_orig.data(), &buff_orig ) != -1);
@@ -453,7 +480,7 @@ void FileProtocol::put( const KURL& url, int _mode, bool _overwrite, bool _resum
                     }
                 }
 
-                _dest = TQFile::encodeName(dest);
+                _dest = bMarkPartial ? _dest_part : _dest_orig;
 
                 if ( _resume )
                 {
@@ -592,8 +619,8 @@ void FileProtocol::copy( const KURL &src, const KURL &dest,
 {
     kdDebug(7101) << "copy(): " << src << " -> " << dest << ", mode=" << _mode << endl;
 
-    TQCString _src( TQFile::encodeName(src.path()));
-    TQCString _dest( TQFile::encodeName(dest.path()));
+    TQCString _src( src.localFilePathBytes());
+    TQCString _dest( dest.localFilePathBytes());
     KDE_struct_stat buff_src;
 #ifdef USE_POSIX_ACL
     acl_t acl;
@@ -818,8 +845,8 @@ void FileProtocol::copy( const KURL &src, const KURL &dest,
 void FileProtocol::rename( const KURL &src, const KURL &dest,
                            bool _overwrite )
 {
-    TQCString _src( TQFile::encodeName(src.path()));
-    TQCString _dest( TQFile::encodeName(dest.path()));
+    TQCString _src( src.localFilePathBytes());
+    TQCString _dest( dest.localFilePathBytes());
     KDE_struct_stat buff_src;
     if ( KDE_lstat( _src.data(), &buff_src ) == -1 ) {
         if ( errno == EACCES )
@@ -875,7 +902,7 @@ void FileProtocol::rename( const KURL &src, const KURL &dest,
 void FileProtocol::symlink( const TQString &target, const KURL &dest, bool overwrite )
 {
     // Assume dest is local too (wouldn't be here otherwise)
-    if ( ::symlink( TQFile::encodeName( target ), TQFile::encodeName( dest.path() ) ) == -1 )
+    if ( ::symlink( TQFile::encodeName( target ), dest.localFilePathBytes() ) == -1 )
     {
         // Does the destination already exist ?
         if ( errno == EEXIST )
@@ -883,7 +910,7 @@ void FileProtocol::symlink( const TQString &target, const KURL &dest, bool overw
             if ( overwrite )
             {
                 // Try to delete the destination
-                if ( unlink( TQFile::encodeName( dest.path() ) ) != 0 )
+                if ( unlink( dest.localFilePathBytes() ) != 0 )
                 {
                     error( TDEIO::ERR_CANNOT_DELETE, dest.path() );
                     return;
@@ -894,7 +921,7 @@ void FileProtocol::symlink( const TQString &target, const KURL &dest, bool overw
             else
             {
                 KDE_struct_stat buff_dest;
-                KDE_lstat( TQFile::encodeName( dest.path() ), &buff_dest );
+                KDE_lstat( dest.localFilePathBytes(), &buff_dest );
                 if (S_ISDIR(buff_dest.st_mode))
                     error( TDEIO::ERR_DIR_ALREADY_EXIST, dest.path() );
                 else
@@ -914,7 +941,7 @@ void FileProtocol::symlink( const TQString &target, const KURL &dest, bool overw
 
 void FileProtocol::del( const KURL& url, bool isfile)
 {
-    TQCString _path( TQFile::encodeName(url.path()));
+    TQCString _path( url.localFilePathBytes());
     /*****
      * Delete files
      *****/
@@ -1113,7 +1140,7 @@ void FileProtocol::stat( const KURL & url )
      * stat("/is/unaccessible/") -> EPERM            H.Z.
      * This is the reason for the -1
      */
-    TQCString _path( TQFile::encodeName(url.path(-1)));
+    TQCString _path( url.localFilePathBytes(-1));
 
     TQString sDetails = metaData(TQString::fromLatin1("details"));
     int details = sDetails.isEmpty() ? 2 : sDetails.toInt();
@@ -1183,7 +1210,7 @@ void FileProtocol::listDir( const KURL& url)
 	return;
     }
 
-    TQCString _path( TQFile::encodeName(url.path()));
+    TQCString _path( url.localFilePathBytes());
 
     KDE_struct_stat buff;
     if ( KDE_stat( _path.data(), &buff ) == -1 ) {
@@ -1256,8 +1283,21 @@ void FileProtocol::listDir( const KURL& url)
         entry.clear();
         if ( createUDSEntry( TQFile::decodeName(*it),
                              *it /* we can use the filename as relative path*/,
-                             entry, 2, true ) )
+                             entry, 2, true ) ) {
+          TQString encodedPath = url.encodedPathAndQuery( 1, false );
+          int queryPos = encodedPath.find('?');
+          if ( queryPos != -1 )
+              encodedPath.truncate(queryPos);
+          encodedPath += encodeFilePathBytes(*it);
+
+          KURL itemURL(url);
+          itemURL.setEncodedPath(encodedPath);
+          UDSAtom urlAtom;
+          urlAtom.m_uds = TDEIO::UDS_URL;
+          urlAtom.m_str = itemURL.url();
+          entry.append(urlAtom);
           listEntry( entry, false);
+        }
         //else
         // ;//Well, this should never happen... but with wrong encoding names
     }
