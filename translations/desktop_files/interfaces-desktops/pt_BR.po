@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-06-02 14:10+0200\n"
-"PO-Revision-Date: 2026-09-24 14:11+0000\n"
+"PO-Revision-Date: 2026-10-10 21:34+0000\n"
 "Last-Translator: Sebastião Guerra <sebastiao.luiz.guerra@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://mirror.git.trinitydesktop.org/"
 "weblate/projects/tdelibs/interfaces-desktop-files/pt_BR/>\n"
@@ -38,7 +38,7 @@ msgid ""
 "The instant messenger allows two-way chat between individuals and groups."
 msgstr ""
 "O mensageiro instantâneo permite que exista um bate-papo entre indivíduos e "
-"grupos"
+"grupos."
 
 #. Name
 #: tdescript/sample/shellscript.desktop:7
@@ -48,7 +48,7 @@ msgstr "Executor de Script Shell do Bash"
 #. Comment
 #: tdescript/sample/shellscript.desktop:8
 msgid "Runs bash shell scripts from inside the application."
-msgstr "Executa shell scripts do bash de dentro do aplicativo"
+msgstr "Executa shell scripts do bash de dentro do aplicativo."
 
 #. Comment
 #: tdescript/scriptinterface.desktop:5
