@@ -187,8 +187,11 @@ TDEHardwareDevices::TDEHardwareDevices() {
 		TQFile cpufile( "/proc/cpuinfo" );
 		if ( cpufile.open( IO_ReadOnly ) ) {
 			TQTextStream stream( &cpufile );
-			while ( !stream.atEnd() ) {
-				m_cpuInfo.append(stream.readLine());
+			TQString line;
+			// A null string indicates EOF; empty lines are valid CPU info separators.
+			while ( !(line = stream.readLine()).isNull() )
+			{
+				m_cpuInfo.append( line );
 			}
 			cpufile.close();
 		}
