@@ -284,15 +284,6 @@ int rc;
 		return -1;
 
 	if (d->session) {
-#if OPENSSL_VERSION_NUMBER < 0x10100000L
-		if (static_cast<SSL_SESSION*>(d->session->_session)->sess_cert == 0)
-		{
-			kdDebug(7029) << "Can't reuse session, no certificate." << endl;
-			delete d->session;
-			d->session = 0;
-		}
-		else
-#endif
 		if (1 == d->kossl->SSL_set_session(d->m_ssl,
 			static_cast<SSL_SESSION*>(d->session->_session))) {
 			kdDebug(7029) << "Session ID is being reused." << endl;
@@ -382,15 +373,6 @@ int rc;
 		return -1;
 
 	if (d->session) {
-#if OPENSSL_VERSION_NUMBER < 0x10100000L
-		if (static_cast<SSL_SESSION*>(d->session->_session)->sess_cert == 0)
-		{
-			kdDebug(7029) << "Can't reuse session, no certificate." << endl;
-			delete d->session;
-			d->session = 0;
-		}
-		else
-#endif
 		if (1 == d->kossl->SSL_set_session(d->m_ssl,
 			static_cast<SSL_SESSION*>(d->session->_session))) {
 			kdDebug(7029) << "Session ID is being reused." << endl;

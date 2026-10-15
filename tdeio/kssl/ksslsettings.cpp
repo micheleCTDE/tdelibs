@@ -203,12 +203,7 @@ void KSSLSettings::load() {
   m_cfg->setGroup("TLS");
   m_bUseTLSv1 = m_cfg->readBoolEntry("Enabled", true);
 
-#if OPENSSL_VERSION_NUMBER >= 0x10100000L || defined(OPENSSL_NO_SSL2)
   m_bUseSSLv2 = false;
-#else
-  m_cfg->setGroup("SSLv2");
-  m_bUseSSLv2 = m_cfg->readBoolEntry("Enabled", false);
-#endif
 
 #if defined(OPENSSL_NO_SSL3)
   m_bUseSSLv3 = false;

@@ -49,18 +49,12 @@ class KOpenSSLProxyPrivate;
 #include <openssl/bn.h>
 #undef crypt
 
-#if OPENSSL_VERSION_NUMBER >= 0x10100000L && !defined(LIBRESSL_VERSION_NUMBER)
+#if !defined(LIBRESSL_VERSION_NUMBER)
 #define STACK OPENSSL_STACK
 #else
-#if OPENSSL_VERSION_NUMBER >= 0x10000000L
 #define STACK _STACK
 #endif
-#endif
 
-#if OPENSSL_VERSION_NUMBER < 0x10100000L || defined(LIBRESSL_VERSION_NUMBER)
-typedef int (*X509_STORE_CTX_verify_cb)(int, X509_STORE_CTX *);
-typedef int X509_LOOKUP_TYPE;
-#endif
 #endif // KSSL_HAVE_SSL
 
 #include <kstaticdeleter.h>
@@ -560,13 +554,6 @@ public:
     */
    int PEM_write_bio_X509(BIO *bp, X509 *x);
 
-#if OPENSSL_VERSION_NUMBER < 0x10000000L
-   /*
-    *   X509_asn1_meth - used for netscape output
-    */
-   ASN1_METHOD *X509_asn1_meth();
-#endif
-
    /*
     *   ASN1_i2d_fp - used for netscape output
     */
@@ -1052,7 +1039,7 @@ public:
 
 
    /* cover KOpenSSLProxy API compatibility */
-#if OPENSSL_VERSION_NUMBER >= 0x10100000L && OPENSSL_API_COMPAT < 0x10100000L
+#if OPENSSL_API_COMPAT < 0x10100000L
 #  undef sk_dup
 #  undef sk_free
 #  undef sk_new
