@@ -43,8 +43,8 @@ int y=0,M=0,d=0,h=0,m=0,s=0;
 TQDate qdate;
 TQTime qtime;
  
-  i = tm->length;
-  v = (char *)tm->data;
+  i = KOSSL::self()->ASN1_STRING_length(tm);
+  v = (char *)KOSSL::self()->ASN1_STRING_get0_data(tm);
   if ((i == 15) || (i == 21)) {
           gentime=1;
           yoffset=2;

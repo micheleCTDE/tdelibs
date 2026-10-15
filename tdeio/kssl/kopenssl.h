@@ -729,10 +729,30 @@ public:
     */
    unsigned char *ASN1_STRING_data(ASN1_STRING *x);
 
-    /*
+   /*
+    *  ASN1_STRING_get0_data
+    */
+   const unsigned char *ASN1_STRING_get0_data(const ASN1_STRING *x);
+
+   /*
     *  ASN1_STRING_length
     */
-   int ASN1_STRING_length(ASN1_STRING *x);
+   int ASN1_STRING_length(const ASN1_STRING *x);
+
+   /*
+    *  ASN1_OCTET_STRING_new
+    */
+   ASN1_OCTET_STRING* ASN1_OCTET_STRING_new();
+
+   /*
+    *  ASN1_OCTET_STRING_free
+    */
+   void ASN1_OCTET_STRING_free(ASN1_OCTET_STRING *x);
+
+   /*
+    *  ASN1_OCTET_STRING_set
+    */
+   int ASN1_OCTET_STRING_set(ASN1_OCTET_STRING *str, const unsigned char *data, int len);
 
    /*
     *  

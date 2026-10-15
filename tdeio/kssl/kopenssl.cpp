@@ -220,7 +220,11 @@ static int (*K_X509_NAME_add_entry_by_txt)(X509_NAME*, char*, int, unsigned char
 static X509_NAME *(*K_X509_NAME_new)() = 0L;
 static int (*K_X509_REQ_set_subject_name)(X509_REQ*,X509_NAME*) = 0L;
 static unsigned char *(*K_ASN1_STRING_data)(ASN1_STRING*) = 0L;
-static int (*K_ASN1_STRING_length)(ASN1_STRING*) = 0L;
+static const unsigned char *(*K_ASN1_STRING_get0_data)(const ASN1_STRING*) = 0L;
+static int (*K_ASN1_STRING_length)(const ASN1_STRING*) = 0L;
+static ASN1_OCTET_STRING *(*K_ASN1_OCTET_STRING_new)() = 0L;
+static void (*K_ASN1_OCTET_STRING_free)(ASN1_OCTET_STRING *) = 0L;
+static int (*K_ASN1_OCTET_STRING_set)(ASN1_OCTET_STRING *, const unsigned char *, int) = 0L;
 static STACK_OF(SSL_CIPHER) *(*K_SSL_get_ciphers)(const SSL *ssl) = 0L;
 static const ASN1_TIME* (*K_X509_CRL_get0_lastUpdate)(const X509_CRL *crl) = 0L;
 static const ASN1_TIME* (*K_X509_CRL_get0_nextUpdate)(const X509_CRL *crl) = 0L;
@@ -377,6 +381,7 @@ TDEConfig *cfg;
 	       << "libssl.so." SHLIB_VERSION_NUMBER
 	       #endif
 	       << "libssl.so"
+	       << "libssl.so.4"
 	       << "libssl.so.3"
 	       << "libssl.so.0"
 	     #endif
@@ -396,6 +401,7 @@ TDEConfig *cfg;
 	       << "libcrypto.so." SHLIB_VERSION_NUMBER
 	       #endif
 	       << "libcrypto.so"
+	       << "libcrypto.so.4"
 	       << "libcrypto.so.3"
 	       << "libcrypto.so.0"
 	     #endif
@@ -563,7 +569,11 @@ TDEConfig *cfg;
       K_X509_NAME_new = (X509_NAME *(*)()) GET_CRYPTOLIB_SYMBOL("X509_NAME_new");
       K_X509_REQ_set_subject_name = (int (*)(X509_REQ*,X509_NAME*)) GET_CRYPTOLIB_SYMBOL("X509_REQ_set_subject_name");
       K_ASN1_STRING_data = (unsigned char *(*)(ASN1_STRING*)) GET_CRYPTOLIB_SYMBOL("ASN1_STRING_data");
-      K_ASN1_STRING_length = (int (*)(ASN1_STRING*)) GET_CRYPTOLIB_SYMBOL("ASN1_STRING_length");
+      K_ASN1_STRING_get0_data = (const unsigned char *(*)(const ASN1_STRING*)) GET_CRYPTOLIB_SYMBOL("ASN1_STRING_get0_data");
+      K_ASN1_STRING_length = (int (*)(const ASN1_STRING*)) GET_CRYPTOLIB_SYMBOL("ASN1_STRING_length");
+      K_ASN1_OCTET_STRING_new = (ASN1_OCTET_STRING *(*)()) GET_CRYPTOLIB_SYMBOL("ASN1_OCTET_STRING_new");
+      K_ASN1_OCTET_STRING_free = (void (*)(ASN1_OCTET_STRING *)) GET_CRYPTOLIB_SYMBOL("ASN1_OCTET_STRING_free");
+      K_ASN1_OCTET_STRING_set = (int (*)(ASN1_OCTET_STRING *, const unsigned char *, int)) GET_CRYPTOLIB_SYMBOL("ASN1_OCTET_STRING_set");
       K_X509_CRL_get0_lastUpdate = (const ASN1_TIME* (*)(const X509_CRL *crl)) GET_CRYPTOLIB_SYMBOL("X509_CRL_get0_lastUpdate");
       K_X509_CRL_get0_nextUpdate = (const ASN1_TIME* (*)(const X509_CRL *crl)) GET_CRYPTOLIB_SYMBOL("X509_CRL_get0_nextUpdate");
       K_X509_STORE_CTX_get_current_cert = (X509* (*)(X509_STORE_CTX *ctx)) GET_CRYPTOLIB_SYMBOL("X509_STORE_CTX_get_current_cert");
@@ -1895,9 +1905,32 @@ unsigned char *KOpenSSLProxy::ASN1_STRING_data(ASN1_STRING *x) {
    return 0L;
 }
 
-int KOpenSSLProxy::ASN1_STRING_length(ASN1_STRING *x) {
+const unsigned char *KOpenSSLProxy::ASN1_STRING_get0_data(const ASN1_STRING *x) {
+   if (K_ASN1_STRING_get0_data) return (K_ASN1_STRING_get0_data)(x);
+   kdWarning() << "ASN1_STRING_get0_data not defined!" << endl;
+   return 0L;
+}
+
+int KOpenSSLProxy::ASN1_STRING_length(const ASN1_STRING *x) {
    if (K_ASN1_STRING_length) return (K_ASN1_STRING_length)(x);
    kdWarning() << "ASN1_STRING_length not defined!" << endl;
+   return 0L;
+}
+
+ASN1_OCTET_STRING *KOpenSSLProxy::ASN1_OCTET_STRING_new() {
+   if (K_ASN1_OCTET_STRING_new) return (K_ASN1_OCTET_STRING_new)();
+   kdWarning() << "ASN1_OCTET_STRING_new not defined!" << endl;
+   return 0L;
+}
+
+void KOpenSSLProxy::ASN1_OCTET_STRING_free(ASN1_OCTET_STRING *x) {
+   if (K_ASN1_OCTET_STRING_free) (K_ASN1_OCTET_STRING_free)(x);
+   else kdWarning() << "ASN1_OCTET_STRING_free not defined!" << endl;
+}
+
+int KOpenSSLProxy::ASN1_OCTET_STRING_set(ASN1_OCTET_STRING *str, const unsigned char *data, int len) {
+   if (K_ASN1_OCTET_STRING_set) return (K_ASN1_OCTET_STRING_set)(str, data, len);
+   kdWarning() << "ASN1_OCTET_STRING_set not defined!" << endl;
    return 0L;
 }
 

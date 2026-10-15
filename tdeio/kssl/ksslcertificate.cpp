@@ -234,8 +234,8 @@ int n, i;
 
 	rc += "\n";
 	rc += i18n("Signature Contents:");
-	n = signature->length;
-	s = (char *)signature->data;
+	n = d->kossl->ASN1_STRING_length(signature);
+	s = (char *)d->kossl->ASN1_STRING_get0_data(signature);
 	for (i = 0; i < n; i++) {
 		if (i%20 != 0) rc += ":";
 		else rc += "\n";
@@ -1081,17 +1081,21 @@ TQByteArray KSSLCertificate::toNetscape() {
 TQByteArray qba;
 #ifdef KSSL_HAVE_SSL
 	NETSCAPE_X509 nx;
-	ASN1_OCTET_STRING hdr;
+	ASN1_OCTET_STRING *hdr;
 	KTempFile ktf;
 
-	hdr.data = (unsigned char *)NETSCAPE_CERT_HDR;
-	hdr.length = strlen(NETSCAPE_CERT_HDR);
-	nx.header = &hdr;
+	hdr = d->kossl->ASN1_OCTET_STRING_new();
+	if (hdr)
+		d->kossl->ASN1_OCTET_STRING_set(hdr, (const unsigned char *)NETSCAPE_CERT_HDR, strlen(NETSCAPE_CERT_HDR));
+	nx.header = hdr;
 	nx.cert = getCert();
 
 	d->kossl->ASN1_i2d_fp(ktf.fstream(),(unsigned char *)&nx);
 
 	ktf.close();
+
+	if (hdr)
+		d->kossl->ASN1_OCTET_STRING_free(hdr);
 
 	TQFile qf(ktf.name());
 	qf.open(IO_ReadOnly);
@@ -1174,7 +1178,7 @@ TQStringList KSSLCertificate::subjAltNames() const {
 			continue;
 		}
 
-		TQString s = (const char *)d->kossl->ASN1_STRING_data(val->d.ia5);
+		TQString s = (const char *)d->kossl->ASN1_STRING_get0_data(val->d.ia5);
 		if (!s.isEmpty()  &&
 				/* skip subjectAltNames with embedded NULs */
 				s.length() == (unsigned int)d->kossl->ASN1_STRING_length(val->d.ia5)) {
