@@ -761,6 +761,8 @@ bool KSVGIconEngine::loadDocument(int width, int height, const TQDomDocument &sv
 		return false;
 
 	bool hasViewBox = rootElement.hasAttribute("viewBox");
+	double viewBoxX = 0.0;
+	double viewBoxY = 0.0;
 	double viewBoxWidth = 0.0;
 	double viewBoxHeight = 0.0;
 	if(hasViewBox)
@@ -775,8 +777,8 @@ bool KSVGIconEngine::loadDocument(int width, int height, const TQDomDocument &sv
 		bool okY = false;
 		bool okWidth = false;
 		bool okHeight = false;
-		points[0].toDouble(&okX);
-		points[1].toDouble(&okY);
+		viewBoxX = points[0].toDouble(&okX);
+		viewBoxY = points[1].toDouble(&okY);
 		viewBoxWidth = points[2].toDouble(&okWidth);
 		viewBoxHeight = points[3].toDouble(&okHeight);
 		if(!okX || !okY || !okWidth || !okHeight || viewBoxWidth <= 0.0 || viewBoxHeight <= 0.0)
@@ -827,6 +829,7 @@ bool KSVGIconEngine::loadDocument(int width, int height, const TQDomDocument &sv
 		d->height = viewBoxHeight;
 
 		d->painter->worldMatrix()->scale(vratiow, vratioh);
+		d->painter->worldMatrix()->translate(-viewBoxX, -viewBoxY);
 	}
 	else
 	{
