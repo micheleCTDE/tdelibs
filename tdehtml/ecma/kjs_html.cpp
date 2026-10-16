@@ -109,6 +109,66 @@ static bool parseNonNegativeInteger(const DOM::DOMString &attribute, unsigned in
   return !negative || !nonzero;
 }
 
+static bool parseUnsignedLongAttribute(const DOM::DOMString &attribute,
+                                       unsigned int &value,
+                                       unsigned int maximum = 2147483647U)
+{
+  const TQString text = attribute.string();
+  int position = 0;
+  while (position < text.length()) {
+    const ushort character = text[position].unicode();
+    if (character != 0x09 && character != 0x0a && character != 0x0c &&
+        character != 0x0d && character != 0x20)
+      break;
+    ++position;
+  }
+
+  bool negative = false;
+  if (position < text.length() && text[position] == '-') {
+    negative = true;
+    ++position;
+  }
+  else if (position < text.length() && text[position] == '+')
+    ++position;
+
+  if (position == text.length() || text[position] < '0' || text[position] > '9')
+    return false;
+
+  bool nonzero = false;
+  bool overflow = false;
+  value = 0;
+  while (position < text.length() && text[position] >= '0' && text[position] <= '9') {
+    const unsigned int digit = text[position].unicode() - '0';
+    nonzero = nonzero || digit != 0;
+    if (!overflow) {
+      if (value > maximum / 10 ||
+          (value == maximum / 10 && digit > maximum % 10)) {
+        overflow = true;
+        value = maximum;
+      }
+      else
+        value = value * 10 + digit;
+    }
+    ++position;
+  }
+
+  return !overflow && (!negative || !nonzero);
+}
+
+static bool setUnsignedHTMLAttribute(ExecState *exec, const Value &value,
+                                     DOM::HTMLElement element, const char *attribute,
+                                     bool useSignedLongFallback)
+{
+  unsigned int number = value.toUInt32(exec);
+  if (exec->hadException())
+    return false;
+  if (useSignedLongFallback && number > 2147483647U)
+    number = 0;
+  element.setAttribute(DOM::DOMString(attribute),
+                       DOM::DOMString(TQString::number(number)));
+  return true;
+}
+
 KJS_DEFINE_PROTOTYPE_WITH_PROTOTYPE(HTMLDocumentProto, DOMDocumentProto)
 IMPLEMENT_PROTOFUNC_DOM(HTMLDocFunction)
 KJS_IMPLEMENT_PROTOTYPE("HTMLDocument", HTMLDocumentProto, HTMLDocFunction)
@@ -1686,14 +1746,48 @@ Value KJS::HTMLElement::getValueProperty(ExecState *exec, int token) const
     case ImageAlt:             return String(image.alt());
     case ImageBorder:          return String(image.getBorder());
     case ImageComplete:        return Boolean(static_cast<DOM::HTMLImageElementImpl*>( image.handle() )->complete());
-    case ImageHeight:          return Number(image.height());
-    case ImageHspace:          return Number(image.hspace());
+    case ImageHeight:
+    {
+      DOM::HTMLImageElementImpl *imageImpl =
+          static_cast<DOM::HTMLImageElementImpl*>(image.handle());
+      unsigned int dimension;
+      const DOM::DOMString attribute = image.getAttribute(DOM::DOMString("height"));
+      if (!imageImpl->renderer() && !attribute.isNull() &&
+          parseUnsignedLongAttribute(attribute, dimension, 4294967295U))
+        return Number(dimension);
+      return Number(image.height() < 0 ? 0 : image.height());
+    }
+    case ImageHspace:
+    {
+      unsigned int spacing;
+      if (!parseNonNegativeInteger(image.getAttribute(DOM::DOMString("hspace")),
+                                   2147483647U, spacing) || spacing > 2147483647U)
+        spacing = 0;
+      return Number(spacing);
+    }
     case ImageIsMap:           return Boolean(image.isMap());
     case ImageLongDesc:        return String(image.longDesc());
     case ImageSrc:             return String(image.src());
     case ImageUseMap:          return String(image.useMap());
-    case ImageVspace:          return Number(image.vspace());
-    case ImageWidth:           return Number(image.width());
+    case ImageVspace:
+    {
+      unsigned int spacing;
+      if (!parseNonNegativeInteger(image.getAttribute(DOM::DOMString("vspace")),
+                                   2147483647U, spacing) || spacing > 2147483647U)
+        spacing = 0;
+      return Number(spacing);
+    }
+    case ImageWidth:
+    {
+      DOM::HTMLImageElementImpl *imageImpl =
+          static_cast<DOM::HTMLImageElementImpl*>(image.handle());
+      unsigned int dimension;
+      const DOM::DOMString attribute = image.getAttribute(DOM::DOMString("width"));
+      if (!imageImpl->renderer() && !attribute.isNull() &&
+          parseUnsignedLongAttribute(attribute, dimension, 4294967295U))
+        return Number(dimension);
+      return Number(image.width() < 0 ? 0 : image.width());
+    }
     case ImageX:               return Number(image.x());
     case ImageY:               return Number(image.y());
     }
@@ -1714,13 +1808,27 @@ Value KJS::HTMLElement::getValueProperty(ExecState *exec, int token) const
     case ObjectData:            return String(object.data());
     case ObjectDeclare:         return Boolean(object.declare());
     case ObjectHeight:          return String(object.height());
-    case ObjectHspace:          return Number(object.getHspace());
+    case ObjectHspace:
+    {
+      unsigned int spacing;
+      if (!parseNonNegativeInteger(object.getAttribute(DOM::DOMString("hspace")),
+                                   2147483647U, spacing) || spacing > 2147483647U)
+        spacing = 0;
+      return Number(spacing);
+    }
     case ObjectName:            return String(object.name());
     case ObjectStandby:         return String(object.standby());
     case ObjectTabIndex:        return Number(object.tabIndex());
     case ObjectType:            return String(object.type());
     case ObjectUseMap:          return String(object.useMap());
-    case ObjectVspace:          return Number(object.getVspace());
+    case ObjectVspace:
+    {
+      unsigned int spacing;
+      if (!parseNonNegativeInteger(object.getAttribute(DOM::DOMString("vspace")),
+                                   2147483647U, spacing) || spacing > 2147483647U)
+        spacing = 0;
+      return Number(spacing);
+    }
     case ObjectWidth:           return String(object.width());
     }
   }
@@ -2553,6 +2661,24 @@ void KJS::HTMLElement::tryPut(ExecState *exec, const Identifier &propertyName, c
 void KJS::HTMLElement::putValueProperty(ExecState *exec, int token, const Value& value, int)
 {
   DOM::HTMLElement element = static_cast<DOM::HTMLElement>(node);
+  if (element.elementId() == ID_IMG) {
+    if (token == ImageHeight || token == ImageWidth) {
+      const char *attribute = token == ImageHeight ? "height" : "width";
+      setUnsignedHTMLAttribute(exec, value, element, attribute, false);
+      return;
+    }
+    if (token == ImageHspace || token == ImageVspace) {
+      const char *attribute = token == ImageHspace ? "hspace" : "vspace";
+      setUnsignedHTMLAttribute(exec, value, element, attribute, true);
+      return;
+    }
+  }
+  else if (element.elementId() == ID_OBJECT &&
+           (token == ObjectHspace || token == ObjectVspace)) {
+    const char *attribute = token == ObjectHspace ? "hspace" : "vspace";
+    setUnsignedHTMLAttribute(exec, value, element, attribute, true);
+    return;
+  }
   if (element.elementId() == ID_SELECT) {
     DOM::HTMLSelectElement select = element;
     if (token == SelectSelectedIndex || token == SelectTabIndex) {

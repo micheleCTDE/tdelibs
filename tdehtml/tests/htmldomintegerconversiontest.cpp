@@ -214,6 +214,136 @@ int main(int argc, char **argv)
         return 1;
     }
 
+    const TQVariant imageDimensionResult = part.executeScript(
+        "var image = document.createElement('img');"
+        "image.width = 1e100;"
+        "var widthHugeWrapped = image.width === 0 && image.getAttribute('width') === '0';"
+        "image.width = 4294967297;"
+        "var widthModuloWrapped = image.width === 1 && image.getAttribute('width') === '1';"
+        "image.height = 1e100;"
+        "var heightHugeWrapped = image.height === 0 && image.getAttribute('height') === '0';"
+        "image.height = 4294967297;"
+        "var heightModuloWrapped = image.height === 1 && "
+        "image.getAttribute('height') === '1';"
+        "image.width = 4294967295;"
+        "var widthUnsignedMaximum = image.getAttribute('width') === '4294967295' && "
+        "image.width === 4294967295;"
+        "image.height = -1;"
+        "var heightNegativeWrapped = image.getAttribute('height') === '4294967295' && "
+        "image.height === 4294967295;"
+        "image.setAttribute('width', '-1');"
+        "var widthInvalidFallback = image.width === 0;"
+        "image.setAttribute('height', 'not-a-number');"
+        "var heightInvalidFallback = image.height === 0;"
+        "image.setAttribute('width', '4294967296');"
+        "var widthOverflowFallback = image.width === 0;"
+        "image.width = 7;"
+        "var conversionError = {};"
+        "var throwingWidth = {valueOf: function() { throw conversionError; }};"
+        "var errorPreserved = false;"
+        "try { image.width = throwingWidth; }"
+        "catch (error) { errorPreserved = error === conversionError; }"
+        "var throwingString = {valueOf: function() { return {}; }, "
+        "toString: function() { throw conversionError; }};"
+        "var stringErrorPreserved = false;"
+        "try { image.height = throwingString; }"
+        "catch (error) { stringErrorPreserved = error === conversionError; }"
+        "[widthHugeWrapped, widthModuloWrapped, heightHugeWrapped, "
+        "heightModuloWrapped, widthUnsignedMaximum, heightNegativeWrapped, "
+        "widthInvalidFallback, heightInvalidFallback, widthOverflowFallback, "
+        "errorPreserved, "
+        "stringErrorPreserved, image.width === 7, image.getAttribute('width') === '7', "
+        "image.getAttribute('height') === 'not-a-number'].join(',');");
+    if (imageDimensionResult.toString() !=
+        "true,true,true,true,true,true,true,true,true,true,true,true,true,true")
+    {
+        fprintf(stderr, "image dimensions did not use safe unsigned conversion: %s\n",
+                imageDimensionResult.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant imageSpacingResult = part.executeScript(
+        "var spacedImage = document.createElement('img');"
+        "spacedImage.hspace = 1e100;"
+        "var hspaceHugeWrapped = spacedImage.hspace === 0 && "
+        "spacedImage.getAttribute('hspace') === '0';"
+        "spacedImage.hspace = 2147483648;"
+        "var hspaceSignedLimitFallback = spacedImage.hspace === 0 && "
+        "spacedImage.getAttribute('hspace') === '0';"
+        "spacedImage.vspace = 4294967297;"
+        "var vspaceModuloWrapped = spacedImage.vspace === 1 && "
+        "spacedImage.getAttribute('vspace') === '1';"
+        "spacedImage.hspace = 4294967295;"
+        "var hspaceMaximumFallback = spacedImage.hspace === 0 && "
+        "spacedImage.getAttribute('hspace') === '0';"
+        "spacedImage.vspace = -1;"
+        "var vspaceNegativeFallback = spacedImage.vspace === 0 && "
+        "spacedImage.getAttribute('vspace') === '0';"
+        "spacedImage.setAttribute('hspace', '2147483648');"
+        "var hspaceGetterFallback = spacedImage.hspace === 0;"
+        "spacedImage.setAttribute('vspace', '2147483648');"
+        "var vspaceGetterFallback = spacedImage.vspace === 0;"
+        "spacedImage.setAttribute('vspace', '2junk');"
+        "var vspaceIntegerPrefix = spacedImage.vspace === 2;"
+        "spacedImage.setAttribute('hspace', 'not-a-number');"
+        "var hspaceInvalidFallback = spacedImage.hspace === 0;"
+        "spacedImage.setAttribute('vspace', '999999999999999999999');"
+        "var vspaceOverflowFallback = spacedImage.vspace === 0;"
+        "spacedImage.setAttribute('vspace', '2junk');"
+        "var spacingOrder = '';"
+        "spacedImage.hspace = {valueOf: function() { spacingOrder += 'v'; return 3; }, "
+        "toString: function() { spacingOrder += 's'; return '3'; }};"
+        "var numberConversionFirst = spacingOrder === 'v';"
+        "spacedImage.hspace = 5;"
+        "var spacingError = {};"
+        "var throwingSpacing = {valueOf: function() { throw spacingError; }};"
+        "var spacingErrorPreserved = false;"
+        "try { spacedImage.vspace = throwingSpacing; }"
+        "catch (error) { spacingErrorPreserved = error === spacingError; }"
+        "[hspaceHugeWrapped, hspaceSignedLimitFallback, vspaceModuloWrapped, "
+        "hspaceMaximumFallback, "
+        "vspaceNegativeFallback, hspaceGetterFallback, vspaceGetterFallback, "
+        "vspaceIntegerPrefix, "
+        "numberConversionFirst, spacingErrorPreserved, spacedImage.vspace === 2, "
+        "hspaceInvalidFallback, vspaceOverflowFallback].join(',');");
+    if (imageSpacingResult.toString() !=
+        "true,true,true,true,true,true,true,true,true,true,true,true,true")
+    {
+        fprintf(stderr, "image spacing did not use unsigned conversion: %s\n",
+                imageSpacingResult.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant objectSpacingResult = part.executeScript(
+        "var spacedObject = document.createElement('object');"
+        "spacedObject.hspace = 1e100;"
+        "var objectHspaceWrapped = spacedObject.hspace === 0 && "
+        "spacedObject.getAttribute('hspace') === '0';"
+        "spacedObject.vspace = 4294967297;"
+        "var objectVspaceWrapped = spacedObject.vspace === 1 && "
+        "spacedObject.getAttribute('vspace') === '1';"
+        "spacedObject.hspace = 4294967295;"
+        "var objectHspaceFallback = spacedObject.hspace === 0 && "
+        "spacedObject.getAttribute('hspace') === '0';"
+        "spacedObject.vspace = -1;"
+        "var objectVspaceFallback = spacedObject.vspace === 0 && "
+        "spacedObject.getAttribute('vspace') === '0';"
+        "spacedObject.setAttribute('hspace', '4294967295');"
+        "var objectGetterFallback = spacedObject.hspace === 0;"
+        "spacedObject.setAttribute('vspace', '2147483648');"
+        "var objectVspaceGetterFallback = spacedObject.vspace === 0;"
+        "spacedObject.setAttribute('hspace', 'invalid');"
+        "var objectInvalidFallback = spacedObject.hspace === 0;"
+        "[objectHspaceWrapped, objectVspaceWrapped, objectHspaceFallback, "
+        "objectVspaceFallback, objectGetterFallback, "
+        "objectVspaceGetterFallback, objectInvalidFallback].join(',');");
+    if (objectSpacingResult.toString() != "true,true,true,true,true,true,true")
+    {
+        fprintf(stderr, "object spacing did not use unsigned conversion: %s\n",
+                objectSpacingResult.toString().latin1());
+        return 1;
+    }
+
     const TQVariant rangeResult = part.executeScript(
         "var rangeText = document.createTextNode('abc');"
         "var range = document.createRange();"
