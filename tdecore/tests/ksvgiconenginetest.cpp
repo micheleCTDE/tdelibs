@@ -62,7 +62,7 @@ static bool checkRejected(const char *name, const TQString &svg)
 
     KSVGIconEngine engine;
     if (engine.loadData(64, 32, bytes(svg))) {
-        fprintf(stderr, "%s: malformed input was accepted\n", name);
+        fprintf(stderr, "%s: invalid input was accepted\n", name);
         return false;
     }
     return true;
@@ -190,20 +190,29 @@ static bool checkViewBoxFailurePreservesPainter()
     const TQRgb expected = before->pixel(10, 10);
     delete before;
 
-    const TQString invalidSVG = TQString::fromLatin1(
-        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 broken 20\">"
-        "<rect width=\"20\" height=\"20\" fill=\"#0000ff\"/></svg>");
-    if (engine.loadData(20, 20, bytes(invalidSVG))) {
-        fprintf(stderr, "viewbox-failure-preserves-painter: invalid SVG was accepted\n");
-        return false;
-    }
+    const TQString invalidSVGs[] = {
+        TQString::fromLatin1(
+            "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 broken 20\">"
+            "<rect width=\"20\" height=\"20\" fill=\"#0000ff\"/></svg>"),
+        TQString::fromLatin1(
+            "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 5e-308 100\">"
+            "<rect width=\"20\" height=\"20\" fill=\"#0000ff\"/></svg>")
+    };
+    for (unsigned int i = 0; i < sizeof(invalidSVGs) / sizeof(invalidSVGs[0]); ++i) {
+        if (engine.loadData(20, 20, bytes(invalidSVGs[i]))) {
+            fprintf(stderr, "viewbox-failure-preserves-painter: invalid SVG was accepted\n");
+            return false;
+        }
 
-    TQImage *after = engine.image();
-    const bool preserved = after && !after->isNull() && after->pixel(10, 10) == expected;
-    delete after;
-    if (!preserved)
-        fprintf(stderr, "viewbox-failure-preserves-painter: prior render was replaced\n");
-    return preserved;
+        TQImage *after = engine.image();
+        const bool preserved = after && !after->isNull() && after->pixel(10, 10) == expected;
+        delete after;
+        if (!preserved) {
+            fprintf(stderr, "viewbox-failure-preserves-painter: prior render was replaced\n");
+            return false;
+        }
+    }
+    return true;
 }
 
 static bool checkViewBoxOrigin(const char *name, const TQString &svg)
@@ -361,12 +370,36 @@ int main()
         "<svg xmlns=\"http://www.w3.org/2000/svg\"><rect>");
     ok &= checkRejected("malformed-viewbox",
         "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 broken 20\"><rect/></svg>");
+    ok &= checkRejected("malformed-viewbox-separators",
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"10,,20,100,100\"><rect/></svg>");
+    ok &= checkRejected("wrong-viewbox-value-count",
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100\"><rect/></svg>");
+    ok &= checkRejected("zero-viewbox-width",
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 0 100\"><rect/></svg>");
+    ok &= checkRejected("zero-viewbox-height",
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 0\"><rect/></svg>");
+    ok &= checkRejected("negative-viewbox-width",
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 -100 100\"><rect/></svg>");
+    ok &= checkRejected("overflowing-viewbox-width",
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1e999 100\"><rect/></svg>");
 
     ok &= checkExternalImagePolicy();
     ok &= checkEmbeddedImageDataPolicy();
     ok &= checkViewBoxFailurePreservesPainter();
     ok &= checkViewBoxOrigin("viewbox-nonzero-origin",
         "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"10 20 100 100\">"
+        "<rect x=\"10\" y=\"20\" width=\"20\" height=\"20\" fill=\"#ff00ff\"/>"
+        "</svg>");
+    ok &= checkViewBoxOrigin("viewbox-comma-nonzero-origin",
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"10,20,100,100\">"
+        "<rect x=\"10\" y=\"20\" width=\"20\" height=\"20\" fill=\"#ff00ff\"/>"
+        "</svg>");
+    ok &= checkViewBoxOrigin("viewbox-comma-whitespace-nonzero-origin",
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"10, 20, 100, 100\">"
+        "<rect x=\"10\" y=\"20\" width=\"20\" height=\"20\" fill=\"#ff00ff\"/>"
+        "</svg>");
+    ok &= checkViewBoxOrigin("viewbox-mixed-nonzero-origin",
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"10 20,100 100\">"
         "<rect x=\"10\" y=\"20\" width=\"20\" height=\"20\" fill=\"#ff00ff\"/>"
         "</svg>");
     ok &= checkViewBoxOrigin("viewbox-zero-origin",

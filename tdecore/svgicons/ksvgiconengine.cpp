@@ -27,6 +27,7 @@
 
 #include <kmdcodec.h>
 
+#include <float.h>
 #include <limits.h>
 
 #include <zlib.h>
@@ -765,11 +766,20 @@ bool KSVGIconEngine::loadDocument(int width, int height, const TQDomDocument &sv
 	double viewBoxY = 0.0;
 	double viewBoxWidth = 0.0;
 	double viewBoxHeight = 0.0;
+	double viewBoxRatioW = 0.0;
+	double viewBoxRatioH = 0.0;
 	if(hasViewBox)
 	{
-		TQString viewBox = rootElement.attribute("viewBox");
-		viewBox.replace(',', ' ');
-		TQStringList points = TQStringList::split(TQRegExp("\\s+"), viewBox.simplifyWhiteSpace());
+		TQString viewBox = rootElement.attribute("viewBox").simplifyWhiteSpace();
+		TQString number = "[+-]?([0-9]+\\.?[0-9]*|\\.[0-9]+)([eE][+-]?[0-9]+)?";
+		TQString separator = "([\\s]*,[\\s]*|[\\s]+)";
+		TQRegExp viewBoxPattern(
+			"^[\\s]*" + number + separator + number + separator +
+			number + separator + number + "[\\s]*$");
+		if(!viewBoxPattern.exactMatch(viewBox))
+			return false;
+
+		TQStringList points = TQStringList::split(TQRegExp("[,\\s]+"), viewBox);
 		if(points.count() != 4)
 			return false;
 
@@ -781,7 +791,17 @@ bool KSVGIconEngine::loadDocument(int width, int height, const TQDomDocument &sv
 		viewBoxY = points[1].toDouble(&okY);
 		viewBoxWidth = points[2].toDouble(&okWidth);
 		viewBoxHeight = points[3].toDouble(&okHeight);
-		if(!okX || !okY || !okWidth || !okHeight || viewBoxWidth <= 0.0 || viewBoxHeight <= 0.0)
+		if(!okX || !okY || !okWidth || !okHeight ||
+			!(viewBoxWidth > 0.0) || !(viewBoxHeight > 0.0) ||
+			!(viewBoxX <= DBL_MAX && viewBoxX >= -DBL_MAX) ||
+			!(viewBoxY <= DBL_MAX && viewBoxY >= -DBL_MAX) ||
+			viewBoxWidth > DBL_MAX || viewBoxHeight > DBL_MAX)
+			return false;
+
+		viewBoxRatioW = width / viewBoxWidth;
+		viewBoxRatioH = height / viewBoxHeight;
+		if(!(viewBoxRatioW > 0.0) || !(viewBoxRatioH > 0.0) ||
+			viewBoxRatioW > DBL_MAX || viewBoxRatioH > DBL_MAX)
 			return false;
 	}
 
@@ -822,13 +842,10 @@ bool KSVGIconEngine::loadDocument(int width, int height, const TQDomDocument &sv
 	// Apply viewbox
 	if(hasViewBox)
 	{
-		double vratiow = width / viewBoxWidth;
-		double vratioh = height / viewBoxHeight;
-
 		d->width = viewBoxWidth;
 		d->height = viewBoxHeight;
 
-		d->painter->worldMatrix()->scale(vratiow, vratioh);
+		d->painter->worldMatrix()->scale(viewBoxRatioW, viewBoxRatioH);
 		d->painter->worldMatrix()->translate(-viewBoxX, -viewBoxY);
 	}
 	else
