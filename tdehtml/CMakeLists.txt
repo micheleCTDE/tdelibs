@@ -118,6 +118,8 @@ tde_add_kpart( ${target}
   DESTINATION ${PLUGIN_INSTALL_DIR}
 )
 
+add_subdirectory( tests )
+
 
 ##### tdehtmlimagepart ############################
 

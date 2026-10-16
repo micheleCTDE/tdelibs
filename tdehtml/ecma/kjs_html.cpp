@@ -2204,7 +2204,10 @@ Value KJS::HTMLElementFunction::tryCall(ExecState *exec, Object &thisObj, const 
         return Undefined();
       }
       else if (id == KJS::HTMLElement::SelectRemove) {
-        select.remove(int(args[0].toNumber(exec)));
+        const double indexValue = args[0].toNumber(exec);
+        if (exec->hadException())
+          return Undefined();
+        select.remove(int(indexValue));
         return Undefined();
       }
       else if (id == KJS::HTMLElement::SelectBlur) {
