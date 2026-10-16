@@ -629,7 +629,12 @@ Value DOMNodeProtoFunc::tryCall(ExecState *exec, Object &thisObj, const List &ar
       return Undefined();
     }
     case DOMNode::Item:
-      return getDOMNode(exec, node.childNodes().item(args[0].toUInt32(exec)));
+    {
+      unsigned int index = args[0].toUInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      return getDOMNode(exec, node.childNodes().item(index));
+    }
   }
 
   return Undefined();
@@ -1056,27 +1061,44 @@ Value DOMDocumentProtoFunc::tryCall(ExecState *exec, Object &thisObj, const List
     return getDOMRange(exec,doc.createRange());
   case DOMDocument::CreateNodeIterator:
     if (args[2].isA(NullType)) {
+        DOM::Node root = toNode(args[0]);
+        unsigned long whatToShow = args[1].toUInt32(exec);
+        if (exec->hadException())
+          return Undefined();
+        bool expandEntityReferences = args[3].toBoolean(exec);
         DOM::NodeFilter filter;
         return getDOMNodeIterator(exec,
-                                  doc.createNodeIterator(toNode(args[0]),
-                                                         args[1].toUInt32(exec),
-                                                         filter,args[3].toBoolean(exec)));
+                                  doc.createNodeIterator(root,
+                                                         whatToShow,
+                                                         filter, expandEntityReferences));
     }
     else {
       Object obj = Object::dynamicCast(args[2]);
       if (obj.isValid())
       {
+        DOM::Node root = toNode(args[0]);
+        unsigned long whatToShow = args[1].toUInt32(exec);
+        if (exec->hadException())
+          return Undefined();
+        bool expandEntityReferences = args[3].toBoolean(exec);
         DOM::CustomNodeFilter *customFilter = new JSNodeFilter(obj);
         DOM::NodeFilter filter = DOM::NodeFilter::createCustom(customFilter);
         return getDOMNodeIterator(exec,
           doc.createNodeIterator(
-            toNode(args[0]),args[1].toUInt32(exec),
-            filter,args[3].toBoolean(exec)));
+            root, whatToShow, filter, expandEntityReferences));
       }// else?
     }
   case DOMDocument::CreateTreeWalker:
-    return getDOMTreeWalker(exec,doc.createTreeWalker(toNode(args[0]),args[1].toUInt32(exec),
-             toNodeFilter(args[2]),args[3].toBoolean(exec)));
+  {
+    DOM::Node root = toNode(args[0]);
+    unsigned long whatToShow = args[1].toUInt32(exec);
+    if (exec->hadException())
+      return Undefined();
+    DOM::NodeFilter filter = toNodeFilter(args[2]);
+    bool expandEntityReferences = args[3].toBoolean(exec);
+    return getDOMTreeWalker(exec,doc.createTreeWalker(root, whatToShow,
+             filter, expandEntityReferences));
+  }
   case DOMDocument::CreateEvent:
     return getDOMEvent(exec,doc.createEvent(s));
   case DOMDocument::GetOverrideStyle: {
