@@ -258,5 +258,248 @@ int main(int argc, char **argv)
     }
 
 
+    const TQVariant mouseEventResult = part.executeScript(
+        "var event = document.createEvent('MouseEvents');"
+        "var order = '';"
+        "var type = {toString: function() { order += 't'; return 'click'; }};"
+        "var detail = {valueOf: function() { order += 'd'; return 1e100; }};"
+        "var screenX = {valueOf: function() { order += 'x'; return 4294967298; }};"
+        "var button = {valueOf: function() { order += 'b'; return 65537; }};"
+        "event.initMouseEvent(type, true, true, window, detail, screenX, 3, 4, 5, "
+        "false, false, false, false, button, null);"
+        "var referenceEvent = document.createEvent('MouseEvents');"
+        "referenceEvent.initMouseEvent('click', true, true, window, 0, 2, 3, 4, -1, "
+        "false, false, false, false, 1, null);"
+        "event.initMouseEvent('click', true, true, window, 1e100, 4294967298, "
+        "4294967299, 4294967300, 4294967295, false, false, false, false, 65537, null);"
+        "var valuesConverted = order === 'tdxb' && event.type === 'click' && "
+        "event.detail === 0 && event.screenX === 2 && event.screenY === 3 && "
+        "event.clientX === 4 && event.clientY === -1 && "
+        "event.button === referenceEvent.button;"
+        "var conversionError = {};"
+        "var throwingDetail = {valueOf: function() { throw conversionError; }};"
+        "var errorPreserved = false;"
+        "try { event.initMouseEvent('change', true, true, window, throwingDetail, "
+        "0, 0, 0, 0, false, false, false, false, 0, null); }"
+        "catch (error) { errorPreserved = error === conversionError; }"
+        "[valuesConverted, event.type === 'click', event.detail === 0, "
+        "event.screenX === 2, event.button === referenceEvent.button, "
+        "errorPreserved, order].join(',');");
+    if (mouseEventResult.toString() != "true,true,true,true,true,true,tdxb")
+    {
+        fprintf(stderr, "MouseEvent arguments did not use safe Web IDL conversions: %s\n",
+                mouseEventResult.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant uiEventResult = part.executeScript(
+        "var event = document.createEvent('UIEvents');"
+        "var order = '';"
+        "var type = {toString: function() { order += 't'; return 'focus'; }};"
+        "var detail = {valueOf: function() { order += 'd'; return 4294967297; }};"
+        "event.initUIEvent(type, true, true, window, detail);"
+        "var converted = order === 'td' && event.type === 'focus' && event.detail === 1;"
+        "var conversionError = {};"
+        "var throwingDetail = {valueOf: function() { throw conversionError; }};"
+        "var errorPreserved = false;"
+        "try { event.initUIEvent('blur', true, true, window, throwingDetail); }"
+        "catch (error) { errorPreserved = error === conversionError; }"
+        "[converted, errorPreserved, event.type === 'focus', event.detail === 1].join(',');");
+    if (uiEventResult.toString() != "true,true,true,true")
+    {
+        fprintf(stderr, "UIEvent arguments did not use safe Web IDL conversions: %s\n",
+                uiEventResult.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant keyboardEventResult = part.executeScript(
+        "var event = document.createEvent('KeyboardEvent');"
+        "var order = '';"
+        "var type = {toString: function() { order += 't'; return 'keydown'; }};"
+        "var key = {toString: function() { order += 'i'; return 'A'; }};"
+        "var location = {valueOf: function() { order += 'l'; return 4294967299; }};"
+        "var modifiers = {toString: function() { order += 'm'; return 'Shift'; }};"
+        "event.initKeyboardEvent(type, true, true, window, key, location, modifiers);"
+        "var converted = order === 'tilm' && event.type === 'keydown' && "
+        "event.keyLocation === 3;"
+        "event.initKeyboardEvent('keyup', true, true, window, 'B', Infinity, '');"
+        "var infinityConverted = event.keyLocation === 0;"
+        "event.initKeyboardEvent('keyup', true, true, window, 'B', -1, '');"
+        "var negativeWrapped = event.keyLocation === 4294967295;"
+        "var conversionError = {};"
+        "var throwingLocation = {valueOf: function() { order += 'x'; "
+        "throw conversionError; }};"
+        "var trailingModifiers = {toString: function() { order += 'z'; "
+        "return 'Control'; }};"
+        "var errorPreserved = false;"
+        "try { event.initKeyboardEvent('keypress', true, true, window, 'C', "
+        "throwingLocation, trailingModifiers); }"
+        "catch (error) { errorPreserved = error === conversionError; }"
+        "[converted, infinityConverted, negativeWrapped, errorPreserved, "
+        "event.type === 'keyup', event.keyLocation === 4294967295, "
+        "order === 'tilmx'].join(',');");
+    if (keyboardEventResult.toString() != "true,true,true,true,true,true,true")
+    {
+        fprintf(stderr, "KeyboardEvent arguments did not use safe Web IDL conversions: %s\n",
+                keyboardEventResult.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant mutationEventResult = part.executeScript(
+        "var event = document.createEvent('MutationEvents');"
+        "event.initMutationEvent('DOMAttrModified', true, true, document, "
+        "'old', 'new', 'title', 3);"
+        "var firstInitialization = event.attrName === 'title' && "
+        "event.prevValue === 'old' && event.newValue === 'new' && "
+        "event.attrChange === 3;"
+        "event.initMutationEvent('DOMAttrModified', true, true, document, "
+        "'previous', 'current', 'name', 2);"
+        "firstInitialization && event.attrName === 'name' && "
+        "event.prevValue === 'previous' && event.newValue === 'current' && "
+        "event.attrChange === 2;");
+    if (mutationEventResult.toString() != "true")
+    {
+        fprintf(stderr, "MutationEvent did not retain its string fields: %s\n",
+                mutationEventResult.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant mutationEventConversionResult = part.executeScript(
+        "var event = document.createEvent('MutationEvents');"
+        "var order = '';"
+        "var type = {toString: function() { order += 't'; return 'DOMAttrModified'; }};"
+        "var previous = {toString: function() { order += 'p'; return 'old'; }};"
+        "var next = {toString: function() { order += 'n'; return 'new'; }};"
+        "var name = {toString: function() { order += 'a'; return 'title'; }};"
+        "var change = {valueOf: function() { order += 'm'; return 1e100; }};"
+        "event.initMutationEvent(type, true, true, document, previous, next, name, change);"
+        "var converted = order === 'tpnam' && event.type === 'DOMAttrModified' && "
+        "event.prevValue === 'old' && event.newValue === 'new' && "
+        "event.attrName === 'title' && event.attrChange === 0;"
+        "var conversionError = {};"
+        "var throwingChange = {valueOf: function() { throw conversionError; }};"
+        "var errorPreserved = false;"
+        "try { event.initMutationEvent('DOMAttrModified', true, true, document, "
+        "'before', 'after', 'title', throwingChange); }"
+        "catch (error) { errorPreserved = error === conversionError; }"
+        "[converted, errorPreserved, event.prevValue === 'old', "
+        "event.newValue === 'new', event.attrChange === 0].join(',');");
+    if (mutationEventConversionResult.toString() != "true,true,true,true,true")
+    {
+        fprintf(stderr, "MutationEvent arguments did not use safe Web IDL conversions: %s\n",
+                mutationEventConversionResult.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant eventBoundaryResult = part.executeScript(
+        "var mouse = document.createEvent('MouseEvents');"
+        "mouse.initMouseEvent('click', true, true, window, -1.9, NaN, Infinity, "
+        "2147483648, -2147483649, false, false, false, false, -1, null);"
+        "var mouseValues = mouse.detail === -1 && mouse.screenX === 0 && "
+        "mouse.screenY === 0 && mouse.clientX === -2147483648 && "
+        "mouse.clientY === 2147483647 && mouse.button === 0;"
+        "var ui = document.createEvent('UIEvents');"
+        "ui.initUIEvent('focus', true, true, window, -2.9);"
+        "var uiFraction = ui.detail === -2;"
+        "ui.initUIEvent('focus', true, true, window, Infinity);"
+        "var uiInfinity = ui.detail === 0;"
+        "var keyboard = document.createEvent('KeyboardEvent');"
+        "keyboard.initKeyboardEvent('keydown', true, true, window, 'A', 3.9, '');"
+        "var keyFraction = keyboard.keyLocation === 3;"
+        "keyboard.initKeyboardEvent('keydown', true, true, window, 'A', NaN, '');"
+        "var keyNaN = keyboard.keyLocation === 0;"
+        "var mutation = document.createEvent('MutationEvents');"
+        "mutation.initMutationEvent('DOMAttrModified', true, true, document, '', '', '', 65537);"
+        "var attrWrapped = mutation.attrChange === 1;"
+        "mutation.initMutationEvent('DOMAttrModified', true, true, document, '', '', '', -1);"
+        "[mouseValues, uiFraction, uiInfinity, keyFraction, keyNaN, attrWrapped, "
+        "mutation.attrChange === 65535].join(',');");
+    if (eventBoundaryResult.toString() != "true,true,true,true,true,true,true")
+    {
+        fprintf(stderr, "Event initializer integer boundaries were converted incorrectly: %s\n",
+                eventBoundaryResult.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant eventStringExceptionResult = part.executeScript(
+        "var mouse = document.createEvent('MouseEvents');"
+        "mouse.initMouseEvent('click', true, true, window, 7, 1, 2, 3, 4, "
+        "false, false, false, false, 0, null);"
+        "var error = {};"
+        "var laterCalls = 0;"
+        "var throwingType = {toString: function() { throw error; }};"
+        "var laterValue = {valueOf: function() { laterCalls++; return 9; }};"
+        "var mouseErrorCaught = false;"
+        "try { mouse.initMouseEvent(throwingType, true, true, window, laterValue, "
+        "0, 0, 0, 0, false, false, false, false, 0, null); }"
+        "catch (caught) { mouseErrorCaught = caught === error; }"
+        "var mouseUnchanged = mouse.type === 'click' && mouse.detail === 7 && "
+        "mouse.screenX === 1;"
+        "var ui = document.createEvent('UIEvents');"
+        "ui.initUIEvent('focus', true, true, window, 5);"
+        "var numberError = {};"
+        "var throwingNumberString = {valueOf: function() { return {}; }, "
+        "toString: function() { throw numberError; }};"
+        "var uiErrorCaught = false;"
+        "try { ui.initUIEvent('blur', true, true, window, throwingNumberString); }"
+        "catch (caught) { uiErrorCaught = caught === numberError; }"
+        "var uiUnchanged = ui.type === 'focus' && ui.detail === 5;"
+        "var keyboard = document.createEvent('KeyboardEvent');"
+        "keyboard.initKeyboardEvent('keyup', true, true, window, 'A', 2, 'Shift');"
+        "var keyError = {};"
+        "var throwingKey = {toString: function() { throw keyError; }};"
+        "var locationCalls = 0;"
+        "var laterLocation = {valueOf: function() { locationCalls++; return 1; }};"
+        "var keyErrorCaught = false;"
+        "try { keyboard.initKeyboardEvent('keydown', true, true, window, "
+        "throwingKey, laterLocation, 'Control'); }"
+        "catch (caught) { keyErrorCaught = caught === keyError; }"
+        "var keyUnchanged = keyboard.type === 'keyup' && keyboard.keyIdentifier === 'A' && "
+        "keyboard.keyLocation === 2;"
+        "var mutation = document.createEvent('MutationEvents');"
+        "mutation.initMutationEvent('DOMAttrModified', true, true, document, "
+        "'old', 'current', 'title', 1);"
+        "var mutationError = {};"
+        "var mutationLaterCalls = 0;"
+        "var throwingPrevious = {toString: function() { throw mutationError; }};"
+        "var laterMutationValue = {toString: function() { mutationLaterCalls++; return 'x'; }};"
+        "var mutationErrorCaught = false;"
+        "try { mutation.initMutationEvent('DOMAttrModified', true, true, document, "
+        "throwingPrevious, laterMutationValue, 'name', 2); }"
+        "catch (caught) { mutationErrorCaught = caught === mutationError; }"
+        "var mutationUnchanged = mutation.prevValue === 'old' && "
+        "mutation.newValue === 'current' && mutation.attrName === 'title' && "
+        "mutation.attrChange === 1;"
+        "var plain = document.createEvent('Events');"
+        "plain.initEvent('ready', true, false);"
+        "var eventError = {};"
+        "var throwingEventType = {toString: function() { throw eventError; }};"
+        "var eventErrorCaught = false;"
+        "try { plain.initEvent(throwingEventType, false, true); }"
+        "catch (caught) { eventErrorCaught = caught === eventError; }"
+        "var plainUnchanged = plain.type === 'ready' && plain.bubbles && !plain.cancelable;"
+        "var text = document.createEvent('TextEvent');"
+        "text.initTextEvent('textInput', true, false, window, 'old');"
+        "var textError = {};"
+        "var textLaterCalls = 0;"
+        "var throwingTextType = {toString: function() { throw textError; }};"
+        "var laterTextData = {toString: function() { textLaterCalls++; return 'new'; }};"
+        "var textErrorCaught = false;"
+        "try { text.initTextEvent(throwingTextType, false, true, window, laterTextData); }"
+        "catch (caught) { textErrorCaught = caught === textError; }"
+        "var textUnchanged = text.type === 'textInput' && text.data === 'old';"
+        "[mouseErrorCaught, laterCalls === 0, mouseUnchanged, uiErrorCaught, "
+        "uiUnchanged, keyErrorCaught, locationCalls === 0, keyUnchanged, "
+        "mutationErrorCaught, mutationLaterCalls === 0, mutationUnchanged, "
+        "eventErrorCaught, plainUnchanged, textErrorCaught, textLaterCalls === 0, "
+        "textUnchanged].join(',');");
+    if (eventStringExceptionResult.toString() !=
+        "true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true")
+    {
+        fprintf(stderr, "Event initializer continued after a string coercion exception: %s\n",
+                eventStringExceptionResult.toString().latin1());
+        return 1;
+    }
+
     return 0;
 }

@@ -338,9 +338,15 @@ Value DOMEventProtoFunc::tryCall(ExecState *exec, Object & thisObj, const List &
     case DOMEvent::PreventDefault:
       event.preventDefault();
       return Undefined();
-    case DOMEvent::InitEvent:
-      event.initEvent(args[0].toString(exec).string(),args[1].toBoolean(exec),args[2].toBoolean(exec));
+    case DOMEvent::InitEvent: {
+      const UString type = args[0].toString(exec);
+      if (exec->hadException())
+        return Undefined();
+      const bool canBubble = args[1].toBoolean(exec);
+      const bool cancelable = args[2].toBoolean(exec);
+      event.initEvent(type.string(), canBubble, cancelable);
       return Undefined();
+    }
   };
   return Undefined();
 }
@@ -519,12 +525,17 @@ Value DOMUIEventProtoFunc::tryCall(ExecState *exec, Object &thisObj, const List 
   DOM::UIEvent uiEvent = static_cast<DOMUIEvent *>(thisObj.imp())->toUIEvent();
   switch (id) {
     case DOMUIEvent::InitUIEvent: {
-      DOM::AbstractView v = toAbstractView(args[3]);
-      static_cast<DOM::UIEvent>(uiEvent).initUIEvent(args[0].toString(exec).string(),
-                                                     args[1].toBoolean(exec),
-                                                     args[2].toBoolean(exec),
-                                                     v,
-                                                     args[4].toInteger(exec));
+      const UString type = args[0].toString(exec);
+      if (exec->hadException())
+        return Undefined();
+      const bool canBubble = args[1].toBoolean(exec);
+      const bool cancelable = args[2].toBoolean(exec);
+      const DOM::AbstractView view = toAbstractView(args[3]);
+      const int detail = args[4].toInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      static_cast<DOM::UIEvent>(uiEvent).initUIEvent(
+          type.string(), canBubble, cancelable, view, detail);
       }
       return Undefined();
   }
@@ -660,23 +671,41 @@ Value DOMMouseEventProtoFunc::tryCall(ExecState *exec, Object &thisObj, const Li
   KJS_CHECK_THIS( KJS::DOMMouseEvent, thisObj );
   DOM::MouseEvent mouseEvent = static_cast<DOMMouseEvent *>(thisObj.imp())->toMouseEvent();
   switch (id) {
-    case DOMMouseEvent::InitMouseEvent:
-      mouseEvent.initMouseEvent(args[0].toString(exec).string(), // typeArg
-                                args[1].toBoolean(exec), // canBubbleArg
-                                args[2].toBoolean(exec), // cancelableArg
-                                toAbstractView(args[3]), // viewArg
-                                args[4].toInteger(exec), // detailArg
-                                args[5].toInteger(exec), // screenXArg
-                                args[6].toInteger(exec), // screenYArg
-                                args[7].toInteger(exec), // clientXArg
-                                args[8].toInteger(exec), // clientYArg
-                                args[9].toBoolean(exec), // ctrlKeyArg
-                                args[10].toBoolean(exec), // altKeyArg
-                                args[11].toBoolean(exec), // shiftKeyArg
-                                args[12].toBoolean(exec), // metaKeyArg
-                                args[13].toInteger(exec), // buttonArg
-                                toNode(args[14])); // relatedTargetArg
+    case DOMMouseEvent::InitMouseEvent: {
+      const UString type = args[0].toString(exec);
+      if (exec->hadException())
+        return Undefined();
+      const bool canBubble = args[1].toBoolean(exec);
+      const bool cancelable = args[2].toBoolean(exec);
+      const DOM::AbstractView view = toAbstractView(args[3]);
+      const int detail = args[4].toInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      const int screenX = args[5].toInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      const int screenY = args[6].toInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      const int clientX = args[7].toInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      const int clientY = args[8].toInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      const bool ctrlKey = args[9].toBoolean(exec);
+      const bool altKey = args[10].toBoolean(exec);
+      const bool shiftKey = args[11].toBoolean(exec);
+      const bool metaKey = args[12].toBoolean(exec);
+      const unsigned short button = static_cast<unsigned short>(args[13].toUInt32(exec));
+      if (exec->hadException())
+        return Undefined();
+      const DOM::Node relatedTarget = toNode(args[14]);
+      mouseEvent.initMouseEvent(type.string(), canBubble, cancelable, view, detail,
+                                screenX, screenY, clientX, clientY, ctrlKey, altKey,
+                                shiftKey, metaKey, button, relatedTarget);
       return Undefined();
+    }
   }
   return Undefined();
 }
@@ -782,14 +811,20 @@ Value DOMTextEventProtoFunc::tryCall(ExecState *exec, Object &thisObj, const Lis
   KJS_CHECK_THIS( KJS::DOMTextEvent, thisObj );
   DOM::TextEventImpl* keyEvent = static_cast<DOMTextEvent *>(thisObj.imp())->impl();
   switch (id) {
-    case DOMTextEvent::InitTextEvent:
-      keyEvent->initTextEvent(args[0].toString(exec).string(), // typeArg
-                            args[1].toBoolean(exec), // canBubbleArg
-                            args[2].toBoolean(exec), // cancelableArg
-                            toAbstractView(args[3]), // viewArg
-                            args[4].toString(exec).string()); // dataArg
-
+    case DOMTextEvent::InitTextEvent: {
+      const UString type = args[0].toString(exec);
+      if (exec->hadException())
+        return Undefined();
+      const bool canBubble = args[1].toBoolean(exec);
+      const bool cancelable = args[2].toBoolean(exec);
+      const DOM::AbstractView view = toAbstractView(args[3]);
+      const UString data = args[4].toString(exec);
+      if (exec->hadException())
+        return Undefined();
+      keyEvent->initTextEvent(type.string(), canBubble, cancelable, view,
+                              data.string());
       return Undefined();
+    }
   }
   return Undefined();
 }
@@ -844,15 +879,27 @@ Value DOMKeyboardEventProtoFunc::tryCall(ExecState *exec, Object &thisObj, const
   KJS_CHECK_THIS( KJS::DOMKeyboardEvent, thisObj );
   DOM::KeyboardEventImpl* keyEvent = static_cast<DOMKeyboardEvent *>(thisObj.imp())->impl();
   switch (id) {
-    case DOMKeyboardEvent::InitKeyboardEvent:
-      keyEvent->initKeyboardEvent(args[0].toString(exec).string(), // typeArg
-                            args[1].toBoolean(exec), // canBubbleArg
-                            args[2].toBoolean(exec), // cancelableArg
-                            toAbstractView(args[3]), // viewArg
-                            args[4].toString(exec).string(), // keyIdentifierArg
-                            args[5].toInteger(exec),         // keyLocationArg
-                            args[6].toString(exec).string()); //modifiersList
+    case DOMKeyboardEvent::InitKeyboardEvent: {
+      const UString type = args[0].toString(exec);
+      if (exec->hadException())
+        return Undefined();
+      const bool canBubble = args[1].toBoolean(exec);
+      const bool cancelable = args[2].toBoolean(exec);
+      const DOM::AbstractView view = toAbstractView(args[3]);
+      const UString keyIdentifier = args[4].toString(exec);
+      if (exec->hadException())
+        return Undefined();
+      const unsigned long keyLocation = args[5].toUInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      const UString modifiersList = args[6].toString(exec);
+      if (exec->hadException())
+        return Undefined();
+      keyEvent->initKeyboardEvent(type.string(), canBubble, cancelable, view,
+                                  keyIdentifier.string(), keyLocation,
+                                  modifiersList.string());
       break;
+    }
     case DOMKeyboardEvent::GetModifierState:
       return Boolean(keyEvent->getModifierState(args[0].toString(exec).string()));
   }
@@ -975,16 +1022,32 @@ Value DOMMutationEventProtoFunc::tryCall(ExecState *exec, Object &thisObj, const
   KJS_CHECK_THIS( KJS::DOMMutationEvent, thisObj );
   DOM::MutationEvent mutationEvent = static_cast<DOMMutationEvent *>(thisObj.imp())->toMutationEvent();
   switch (id) {
-    case DOMMutationEvent::InitMutationEvent:
-      mutationEvent.initMutationEvent(args[0].toString(exec).string(), // typeArg,
-                                      args[1].toBoolean(exec), // canBubbleArg
-                                      args[2].toBoolean(exec), // cancelableArg
-                                      toNode(args[3]), // relatedNodeArg
-                                      args[4].toString(exec).string(), // prevValueArg
-                                      args[5].toString(exec).string(), // newValueArg
-                                      args[6].toString(exec).string(), // attrNameArg
-                                      args[7].toInteger(exec)); // attrChangeArg
+    case DOMMutationEvent::InitMutationEvent: {
+      const UString type = args[0].toString(exec);
+      if (exec->hadException())
+        return Undefined();
+      const bool canBubble = args[1].toBoolean(exec);
+      const bool cancelable = args[2].toBoolean(exec);
+      const DOM::Node relatedNode = toNode(args[3]);
+      const UString previousValue = args[4].toString(exec);
+      if (exec->hadException())
+        return Undefined();
+      const UString newValue = args[5].toString(exec);
+      if (exec->hadException())
+        return Undefined();
+      const UString attributeName = args[6].toString(exec);
+      if (exec->hadException())
+        return Undefined();
+      const unsigned short attributeChange =
+          static_cast<unsigned short>(args[7].toUInt32(exec));
+      if (exec->hadException())
+        return Undefined();
+      mutationEvent.initMutationEvent(type.string(), canBubble, cancelable,
+                                      relatedNode, previousValue.string(),
+                                      newValue.string(), attributeName.string(),
+                                      attributeChange);
       return Undefined();
+    }
   }
   return Undefined();
 }
