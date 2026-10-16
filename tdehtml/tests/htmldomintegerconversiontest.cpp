@@ -28,6 +28,7 @@ int main(int argc, char **argv)
     part.begin(KURL("about:blank"));
     part.write("<html><body><div id='first'></div><div id='second'></div>"
                "<input id='input' value='abcde'><textarea id='textarea'>abcde</textarea>"
+               "<select id='select'><option>one</option><option>two</option></select>"
                "<table id='table'><colgroup><col id='column' span='2147483648'>"
                "<col id='defaultColumn'></colgroup><tbody id='section'>"
                "<tr id='row'><td id='cell' colspan='2147483648' "
@@ -53,6 +54,28 @@ int main(int argc, char **argv)
         "var inputStartZero = input.selectionStart === 0;"
         "input.selectionEnd = 4294967296;"
         "var inputEndZero = input.selectionEnd === 0;"
+        "input.tabIndex = 1e100;"
+        "var inputTabIndexZero = input.tabIndex === 0;"
+        "input.maxLength = 1e100;"
+        "var inputMaxLengthZero = input.maxLength === 0;"
+        "input.maxLength = 5;"
+        "var maxLengthNegativeRejected = false;"
+        "try { input.maxLength = -1; } catch (error) { maxLengthNegativeRejected = true; }"
+        "var maxLengthNegativePreserved = input.maxLength === 5;"
+        "var maxLengthOverflowRejected = false;"
+        "try { input.maxLength = 2147483648; }"
+        "catch (error) { maxLengthOverflowRejected = true; }"
+        "var maxLengthOverflowPreserved = input.maxLength === 5;"
+        "var select = document.getElementById('select');"
+        "select.selectedIndex = 1;"
+        "select.selectedIndex = 1e100;"
+        "var selectedIndexZero = select.selectedIndex === 0;"
+        "select.options.selectedIndex = 1e100;"
+        "var optionsSelectedIndexZero = select.options.selectedIndex === 0;"
+        "select.options.selectedIndex = 4294967297;"
+        "var optionsSelectedIndexWrapped = select.options.selectedIndex === 1;"
+        "select.options.selectedIndex = Infinity;"
+        "var optionsSelectedIndexInfinityZero = select.options.selectedIndex === 0;"
         "var textarea = document.getElementById('textarea');"
         "textarea.setSelectionRange(Infinity, Infinity);"
         "var textareaZero = textarea.selectionStart === 0 && textarea.selectionEnd === 0;"
@@ -66,12 +89,16 @@ int main(int argc, char **argv)
         "iteratorOne.nextNode() === document.body, walkerZero.nextNode() === null, "
         "walkerOne.nextNode() === document.getElementById('first'), inputZero, "
         "inputWrapped, inputStartZero, inputEndZero, textareaZero, textareaWrapped, "
-        "textareaStartZero, textareaEndZero].join(',');");
+        "textareaStartZero, textareaEndZero, inputTabIndexZero, inputMaxLengthZero, "
+        "maxLengthNegativeRejected, maxLengthNegativePreserved, maxLengthOverflowRejected, "
+        "maxLengthOverflowPreserved, selectedIndexZero, "
+        "optionsSelectedIndexZero && optionsSelectedIndexWrapped && "
+        "optionsSelectedIndexInfinityZero].join(',');");
 
     if (result.toString() != "true,true,true,true,true,true,true,true,true,true,"
-                              "true,true,true,true")
+                              "true,true,true,true,true,true,true,true,true,true,true,true")
     {
-        fprintf(stderr, "DOM unsigned long arguments did not use Web IDL conversion: %s\n",
+        fprintf(stderr, "DOM integer arguments did not use Web IDL conversion: %s\n",
                 result.toString().latin1());
         return 1;
     }
@@ -222,6 +249,8 @@ int main(int argc, char **argv)
     const TQVariant selectionExceptionResult = part.executeScript(
         "var input = document.getElementById('input');"
         "input.setSelectionRange(1, 3);"
+        "var initialInputStart = input.selectionStart;"
+        "var initialInputEnd = input.selectionEnd;"
         "var selectionError = {};"
         "var laterConversionRan = false;"
         "var abruptOrder = '';"
@@ -231,10 +260,14 @@ int main(int argc, char **argv)
         "var sameSelectionError = false;"
         "try { input.setSelectionRange(badStart, laterEnd); }"
         "catch (error) { sameSelectionError = error === selectionError; }"
+        "var inputAfterMethodError = input.selectionStart === initialInputStart && "
+        "input.selectionEnd === initialInputEnd;"
         "var propertyError = {};"
         "var propertyExceptionPreserved = false;"
         "try { input.selectionStart = {valueOf: function() { throw propertyError; }}; }"
         "catch (error) { propertyExceptionPreserved = error === propertyError; }"
+        "var inputAfterValueThrow = input.selectionStart === initialInputStart && "
+        "input.selectionEnd === initialInputEnd;"
         "var stringError = {};"
         "var stringExceptionPreserved = false;"
         "var caughtStringError = null;"
@@ -242,6 +275,8 @@ int main(int argc, char **argv)
         "toString: function() { throw stringError; }}; }"
         "catch (error) { caughtStringError = error; "
         "stringExceptionPreserved = error === stringError; }"
+        "var inputAfterStringThrow = input.selectionStart === initialInputStart && "
+        "input.selectionEnd === initialInputEnd;"
         "var conversionOrder = '';"
         "input.selectionStart = {valueOf: function() { conversionOrder += 'v'; return 2; }, "
         "toString: function() { conversionOrder += 's'; return '2'; }};"
@@ -252,11 +287,13 @@ int main(int argc, char **argv)
         "try { textarea.setSelectionRange({valueOf: function() { throw textareaError; }}, "
         "{valueOf: function() { laterConversionRan = true; return 4; }}); }"
         "catch (error) { textareaExceptionPreserved = error === textareaError; }"
-        "[sameSelectionError, laterConversionRan, propertyExceptionPreserved, "
-        "stringExceptionPreserved, conversionOrder, textareaExceptionPreserved, "
-        "textarea.selectionStart, textarea.selectionEnd, input.selectionStart, "
-        "input.selectionEnd, caughtStringError === stringError, abruptOrder].join(',');");
-    if (selectionExceptionResult.toString() != "true,false,true,true,v,true,1,3,2,2,true,v")
+        "[sameSelectionError, !laterConversionRan, inputAfterMethodError, "
+        "propertyExceptionPreserved, inputAfterValueThrow, stringExceptionPreserved, "
+        "inputAfterStringThrow, conversionOrder === 'v', abruptOrder === 'v', "
+        "textareaExceptionPreserved, textarea.selectionStart === 1, "
+        "textarea.selectionEnd === 3, caughtStringError === stringError].join(',');");
+    if (selectionExceptionResult.toString() !=
+        "true,true,true,true,true,true,true,true,true,true,true,true,true")
     {
         fprintf(stderr, "Selection conversion order/state is wrong: %s\n",
                 selectionExceptionResult.toString().latin1());
@@ -437,6 +474,164 @@ int main(int argc, char **argv)
     {
         fprintf(stderr, "ordered-list indices did not apply ToInt32: %s\n",
                 listValues.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant textareaDimensions = part.executeScript(
+        "var textarea = document.getElementById('textarea');"
+        "var defaults = textarea.cols === 20 && textarea.rows === 2;"
+        "textarea.setAttribute('cols', '0');"
+        "var zeroFallback = textarea.cols === 20;"
+        "textarea.setAttribute('cols', '2147483648');"
+        "var overflowFallback = textarea.cols === 20;"
+        "textarea.cols = 1e100;"
+        "var colsSetterFallback = textarea.cols === 20;"
+        "textarea.setAttribute('rows', '0');"
+        "var rowsZeroFallback = textarea.rows === 2;"
+        "textarea.setAttribute('rows', '2147483648');"
+        "var rowsOverflowFallback = textarea.rows === 2;"
+        "textarea.rows = 4294967297;"
+        "var rowsWrapped = textarea.rows === 1;"
+        "textarea.rows = Infinity;"
+        "textarea.cols = 25;"
+        "var dimensionError = {};"
+        "var dimensionErrorPreserved = false;"
+        "try { textarea.cols = {valueOf: function() { throw dimensionError; }}; }"
+        "catch (error) { dimensionErrorPreserved = error === dimensionError; }"
+        "[defaults, zeroFallback, overflowFallback, colsSetterFallback, "
+        "rowsZeroFallback, rowsOverflowFallback, rowsWrapped, textarea.rows, "
+        "dimensionErrorPreserved, textarea.cols].join(',');");
+    if (textareaDimensions.toString() != "true,true,true,true,true,true,true,2,true,25")
+    {
+        fprintf(stderr, "textarea dimensions did not follow reflected IDL rules: %s\n",
+                textareaDimensions.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant selectSize = part.executeScript(
+        "var select = document.getElementById('select');"
+        "var defaultSize = select.size === 0;"
+        "select.setAttribute('size', '-1');"
+        "var negativeDefault = select.size === 0;"
+        "select.setAttribute('size', '2junk');"
+        "var parsedPrefix = select.size === 2;"
+        "select.size = 1e100;"
+        "var hugeInputFallback = select.size === 0;"
+        "select.size = 4294967297;"
+        "var wrapped = select.size === 1;"
+        "select.size = 2147483648;"
+        "defaultSize && negativeDefault && parsedPrefix && hugeInputFallback && "
+        "wrapped && select.size === 0;");
+    if (selectSize.toString() != "true")
+    {
+        fprintf(stderr, "select size did not follow reflected IDL rules: %s\n",
+                selectSize.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant inputSize = part.executeScript(
+        "var input = document.getElementById('input');"
+        "var defaultSize = input.size === 20;"
+        "input.setAttribute('size', '-1');"
+        "var negativeDefault = input.size === 20;"
+        "input.setAttribute('size', '2147483648');"
+        "var overflowDefault = input.size === 20;"
+        "input.setAttribute('size', '2junk');"
+        "var parsedPrefix = input.size === 2;"
+        "input.size = 2147483648;"
+        "var setterOverflowDefault = input.size === 20;"
+        "input.size = 4294967297;"
+        "var wrapped = input.size === 1;"
+        "var zeroRejected = false;"
+        "try { input.size = 0; } catch (error) { zeroRejected = true; }"
+        "var hugeToZeroRejected = false;"
+        "try { input.size = 1e100; } catch (error) { hugeToZeroRejected = true; }"
+        "input.size = 7;"
+        "var sizeError = {};"
+        "var sizeExceptionPreserved = false;"
+        "try { input.size = {valueOf: function() { throw sizeError; }}; }"
+        "catch (error) { sizeExceptionPreserved = error === sizeError; }"
+        "defaultSize && negativeDefault && overflowDefault && parsedPrefix && "
+        "setterOverflowDefault && wrapped && zeroRejected && hugeToZeroRejected && "
+        "sizeExceptionPreserved && input.size === 7;");
+    if (inputSize.toString() != "true")
+    {
+        fprintf(stderr, "input size did not follow reflected IDL rules: %s\n",
+                inputSize.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant inputMaxLengthExceptions = part.executeScript(
+        "var input = document.getElementById('input');"
+        "input.maxLength = 5;"
+        "var valueError = {};"
+        "var toStringCalls = 0;"
+        "var valueExceptionPreserved = false;"
+        "try { input.maxLength = {valueOf: function() { throw valueError; }, "
+        "toString: function() { toStringCalls++; return '9'; }}; }"
+        "catch (error) { valueExceptionPreserved = error === valueError; }"
+        "var valueStatePreserved = input.maxLength === 5;"
+        "var stringError = {};"
+        "var stringExceptionPreserved = false;"
+        "try { input.maxLength = {valueOf: function() { return {}; }, "
+        "toString: function() { throw stringError; }}; }"
+        "catch (error) { stringExceptionPreserved = error === stringError; }"
+        "var stringStatePreserved = input.maxLength === 5;"
+        "[valueExceptionPreserved, toStringCalls === 0, valueStatePreserved, "
+        "stringExceptionPreserved, stringStatePreserved].join(',');");
+    if (inputMaxLengthExceptions.toString() != "true,true,true,true,true")
+    {
+        fprintf(stderr, "maxLength coercion changed state after an exception: %s\n",
+                inputMaxLengthExceptions.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant selectLength = part.executeScript(
+        "var select = document.getElementById('select');"
+        "select.selectedIndex = 1;"
+        "var selectedError = {};"
+        "var selectedExceptionPreserved = false;"
+        "try { select.selectedIndex = {valueOf: function() { throw selectedError; }}; }"
+        "catch (error) { selectedExceptionPreserved = error === selectedError; }"
+        "var selectedStatePreserved = select.selectedIndex === 1;"
+        "var optionsError = {};"
+        "var optionsExceptionPreserved = false;"
+        "try { select.options.selectedIndex = {valueOf: function() { throw optionsError; }}; }"
+        "catch (error) { optionsExceptionPreserved = error === optionsError; }"
+        "var optionsStatePreserved = select.selectedIndex === 1;"
+        "select.length = 1;"
+        "var lengthCoercionOrder = '';"
+        "select.length = {valueOf: function() { lengthCoercionOrder += 'v'; return 2; }, "
+        "toString: function() { lengthCoercionOrder += 's'; return '2'; }};"
+        "var lengthConvertedNumericallyFirst = lengthCoercionOrder === 'v';"
+        "var conversions = 0;"
+        "var lengthValue = {valueOf: function() { return ++conversions; }};"
+        "select.length = lengthValue;"
+        "var convertedOnce = conversions === 1 && select.length === 1;"
+        "select.length = 1e100;"
+        "var largeValueWrapped = select.length === 0;"
+        "select.length = 2;"
+        "select.length = 4294967297;"
+        "var moduloValueWrapped = select.length === 1;"
+        "var negativeRejected = false;"
+        "try { select.length = -1; } catch (error) { negativeRejected = true; }"
+        "var excessiveRejected = false;"
+        "try { select.length = 10000; } catch (error) { excessiveRejected = true; }"
+        "var conversionError = {};"
+        "var throwingLengthValue = {valueOf: function() { throw conversionError; }};"
+        "var conversionErrorPreserved = false;"
+        "try { select.length = throwingLengthValue; }"
+        "catch (error) { conversionErrorPreserved = error === conversionError; }"
+        "selectedExceptionPreserved && selectedStatePreserved && "
+        "optionsExceptionPreserved && optionsStatePreserved && "
+        "lengthConvertedNumericallyFirst && "
+        "convertedOnce && largeValueWrapped && moduloValueWrapped && "
+        "negativeRejected && excessiveRejected && conversionErrorPreserved && "
+        "select.length === 1;");
+    if (selectLength.toString() != "true")
+    {
+        fprintf(stderr, "select length value was not converted exactly once: %s\n",
+                selectLength.toString().latin1());
         return 1;
     }
 

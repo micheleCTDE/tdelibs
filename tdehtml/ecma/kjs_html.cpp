@@ -1356,7 +1356,13 @@ Value KJS::HTMLElement::getValueProperty(ExecState *exec, int token) const
     case SelectDisabled:        return Boolean(select.disabled());
     case SelectMultiple:        return Boolean(select.multiple());
     case SelectName:            return String(select.name());
-    case SelectSize:            return Number(select.size());
+    case SelectSize: {
+      unsigned int size;
+      if (!parseNonNegativeInteger(select.getAttribute("size"), 2147483647U, size) ||
+          size > 2147483647U)
+        size = 0;
+      return Number(size);
+    }
     case SelectTabIndex:        return Number(select.tabIndex());
     }
   }
@@ -1399,7 +1405,13 @@ Value KJS::HTMLElement::getValueProperty(ExecState *exec, int token) const
     case InputMaxLength:       return Number(input.maxLength());
     case InputName:            return String(input.name()); // NOT getString (IE gives empty string)
     case InputReadOnly:        return Boolean(input.readOnly());
-    case InputSize:            return Number(input.getSize());
+    case InputSize: {
+      unsigned int size;
+      if (!parseNonNegativeInteger(input.getAttribute("size"), 2147483647U, size) ||
+          size < 1 || size > 2147483647U)
+        size = 20;
+      return Number(size);
+    }
     case InputSrc:             return String(input.src());
     case InputTabIndex:        return Number(input.tabIndex());
     case InputType:            return String(input.type());
@@ -1428,11 +1440,23 @@ Value KJS::HTMLElement::getValueProperty(ExecState *exec, int token) const
     case TextAreaDefaultValue:    return String(textarea.defaultValue());
     case TextAreaForm:            return getDOMNode(exec,textarea.form()); // type HTMLFormElement
     case TextAreaAccessKey:       return String(textarea.accessKey());
-    case TextAreaCols:            return Number(textarea.cols());
+    case TextAreaCols: {
+      unsigned int cols;
+      if (!parseNonNegativeInteger(textarea.getAttribute("cols"), 2147483647U, cols) ||
+          cols < 1 || cols > 2147483647U)
+        cols = 20;
+      return Number(cols);
+    }
     case TextAreaDisabled:        return Boolean(textarea.disabled());
     case TextAreaName:            return String(textarea.name());
     case TextAreaReadOnly:        return Boolean(textarea.readOnly());
-    case TextAreaRows:            return Number(textarea.rows());
+    case TextAreaRows: {
+      unsigned int rows;
+      if (!parseNonNegativeInteger(textarea.getAttribute("rows"), 2147483647U, rows) ||
+          rows < 1 || rows > 2147483647U)
+        rows = 2;
+      return Number(rows);
+    }
     case TextAreaTabIndex:        return Number(textarea.tabIndex());
     case TextAreaType:            return String(textarea.type());
     case TextAreaValue:           return String(textarea.value());
@@ -2529,6 +2553,42 @@ void KJS::HTMLElement::tryPut(ExecState *exec, const Identifier &propertyName, c
 void KJS::HTMLElement::putValueProperty(ExecState *exec, int token, const Value& value, int)
 {
   DOM::HTMLElement element = static_cast<DOM::HTMLElement>(node);
+  if (element.elementId() == ID_SELECT) {
+    DOM::HTMLSelectElement select = element;
+    if (token == SelectSelectedIndex || token == SelectTabIndex) {
+      const int index = value.toInt32(exec);
+      if (exec->hadException())
+        return;
+      if (token == SelectSelectedIndex)
+        select.setSelectedIndex(index);
+      else
+        select.setTabIndex(index);
+      return;
+    }
+    if (token == SelectSize) {
+      const unsigned int size = value.toUInt32(exec);
+      if (exec->hadException())
+        return;
+      select.setSize(size <= 2147483647U ? size : 0);
+      return;
+    }
+    if (token == SelectLength) {
+      Object collection = Object::dynamicCast(
+          getSelectHTMLCollection(exec, select.options(), select));
+      if (collection.isValid()) {
+        const unsigned int length = value.toUInt32(exec);
+        if (exec->hadException())
+          return;
+        if (length >= MAX_SELECT_LENGTH) {
+          Object error = Error::create(exec, RangeError);
+          exec->setException(error);
+        }
+        else
+          collection.put(exec, "length", Number(length));
+      }
+      return;
+    }
+  }
   if (element.elementId() == ID_COL || element.elementId() == ID_COLGROUP) {
     if (token == TableColSpan) {
       unsigned int span = value.toUInt32(exec);
@@ -2576,6 +2636,28 @@ void KJS::HTMLElement::putValueProperty(ExecState *exec, int token, const Value&
 
   if (element.elementId() == ID_INPUT) {
     DOM::HTMLInputElement input = element;
+    if (token == InputSize) {
+      const unsigned int size = value.toUInt32(exec);
+      if (exec->hadException())
+        return;
+      if (size == 0)
+        throw DOM::DOMException(DOM::DOMException::INDEX_SIZE_ERR);
+      input.setSize(size <= 2147483647U ? size : 20);
+      return;
+    }
+    if (token == InputMaxLength || token == InputTabIndex) {
+      const int number = value.toInt32(exec);
+      if (exec->hadException())
+        return;
+      if (token == InputMaxLength) {
+        if (number < 0)
+          throw DOM::DOMException(DOM::DOMException::INDEX_SIZE_ERR);
+        input.setMaxLength(number);
+      }
+      else
+        input.setTabIndex(number);
+      return;
+    }
     if (token == InputSelectionStart || token == InputSelectionEnd) {
       const unsigned long offset = value.toUInt32(exec);
       if (exec->hadException())
@@ -2589,6 +2671,23 @@ void KJS::HTMLElement::putValueProperty(ExecState *exec, int token, const Value&
   }
   else if (element.elementId() == ID_TEXTAREA) {
     DOM::HTMLTextAreaElement textarea = element;
+    if (token == TextAreaCols || token == TextAreaRows) {
+      const unsigned int number = value.toUInt32(exec);
+      if (exec->hadException())
+        return;
+      if (token == TextAreaCols)
+        textarea.setCols(number > 0 && number <= 2147483647U ? number : 20);
+      else
+        textarea.setRows(number > 0 && number <= 2147483647U ? number : 2);
+      return;
+    }
+    if (token == TextAreaTabIndex) {
+      const int tabIndex = value.toInt32(exec);
+      if (exec->hadException())
+        return;
+      textarea.setTabIndex(tabIndex);
+      return;
+    }
     if (token == TextAreaSelectionStart || token == TextAreaSelectionEnd) {
       const unsigned long offset = value.toUInt32(exec);
       if (exec->hadException())
@@ -2599,6 +2698,13 @@ void KJS::HTMLElement::putValueProperty(ExecState *exec, int token, const Value&
         textarea.setSelectionEnd(offset);
       return;
     }
+  }
+  else if (element.elementId() == ID_BUTTON && token == ButtonTabIndex) {
+    const int tabIndex = value.toInt32(exec);
+    if (exec->hadException())
+      return;
+    static_cast<DOM::HTMLButtonElement>(element).setTabIndex(tabIndex);
+    return;
   }
 
   DOM::DOMString str = value.isA(NullType) ? DOM::DOMString() : value.toString(exec).string();
@@ -2724,27 +2830,12 @@ void KJS::HTMLElement::putValueProperty(ExecState *exec, int token, const Value&
       DOM::HTMLSelectElement select = element;
       switch (token) {
       // read-only: type
-      case SelectSelectedIndex:   { select.setSelectedIndex(value.toInteger(exec)); return; }
       case SelectValue:           { select.setValue(str); return; }
-      case SelectLength:          { // read-only according to the NS spec, but webpages need it writeable
-                                         Object coll = Object::dynamicCast( getSelectHTMLCollection(exec, select.options(), select) );
-                                         if ( coll.isValid() ) {
-                                           if (value.toInteger(exec) >= MAX_SELECT_LENGTH) {
-                                             Object err = Error::create(exec, RangeError);
-                                             exec->setException(err);
-                                           } else {
-                                             coll.put(exec, "length", value);
-                                           }
-                                         }
-                                         return;
-                                       }
       // read-only: form
       // read-only: options
       case SelectDisabled:        { select.setDisabled(value.toBoolean(exec)); return; }
       case SelectMultiple:        { select.setMultiple(value.toBoolean(exec)); return; }
       case SelectName:            { select.setName(str); return; }
-      case SelectSize:            { select.setSize(value.toInteger(exec)); return; }
-      case SelectTabIndex:        { select.setTabIndex(value.toInteger(exec)); return; }
       }
     }
     break;
@@ -2800,17 +2891,12 @@ void KJS::HTMLElement::putValueProperty(ExecState *exec, int token, const Value&
       case InputChecked:         { input.setChecked(value.toBoolean(exec)); return; }
       case InputIndeterminate:   { input.setIndeterminate(value.toBoolean(exec)); return; }
       case InputDisabled:        { input.setDisabled(value.toBoolean(exec)); return; }
-      case InputMaxLength:       { input.setMaxLength(value.toInteger(exec)); return; }
       case InputName:            { input.setName(str); return; }
       case InputReadOnly:        { input.setReadOnly(value.toBoolean(exec)); return; }
-      case InputSize:            { input.setSize(value.toInteger(exec)); return; }
       case InputSrc:             { input.setSrc(str); return; }
-      case InputTabIndex:        { input.setTabIndex(value.toInteger(exec)); return; }
       case InputType:            { input.setType(str); return; }
       case InputUseMap:          { input.setUseMap(str); return; }
       case InputValue:           { input.setValue(str); return; }
-      case InputSelectionStart:  { input.setSelectionStart(value.toUInt32(exec)); return; }
-      case InputSelectionEnd:    { input.setSelectionEnd  (value.toUInt32(exec)); return; }
       }
     }
     break;
@@ -2820,16 +2906,11 @@ void KJS::HTMLElement::putValueProperty(ExecState *exec, int token, const Value&
       case TextAreaDefaultValue:    { textarea.setDefaultValue(str); return; }
       // read-only: form
       case TextAreaAccessKey:       { textarea.setAccessKey(str); return; }
-      case TextAreaCols:            { textarea.setCols(value.toInteger(exec)); return; }
       case TextAreaDisabled:        { textarea.setDisabled(value.toBoolean(exec)); return; }
       case TextAreaName:            { textarea.setName(str); return; }
       case TextAreaReadOnly:        { textarea.setReadOnly(value.toBoolean(exec)); return; }
-      case TextAreaRows:            { textarea.setRows(value.toInteger(exec)); return; }
-      case TextAreaTabIndex:        { textarea.setTabIndex(value.toInteger(exec)); return; }
       // read-only: type
       case TextAreaValue:           { textarea.setValue(str); return; }
-      case TextAreaSelectionStart:  { textarea.setSelectionStart(value.toUInt32(exec)); return; }
-      case TextAreaSelectionEnd:    { textarea.setSelectionEnd  (value.toUInt32(exec)); return; }
       }
     }
     break;
@@ -2840,7 +2921,6 @@ void KJS::HTMLElement::putValueProperty(ExecState *exec, int token, const Value&
       case ButtonAccessKey:       { button.setAccessKey(str); return; }
       case ButtonDisabled:        { button.setDisabled(value.toBoolean(exec)); return; }
       case ButtonName:            { button.setName(str); return; }
-      case ButtonTabIndex:        { button.setTabIndex(value.toInteger(exec)); return; }
       // read-only: type
       case ButtonValue:           { button.setValue(str); return; }
       }
@@ -3020,7 +3100,6 @@ void KJS::HTMLElement::putValueProperty(ExecState *exec, int token, const Value&
       case AnchorRel:             { anchor.setRel(str); return; }
       case AnchorRev:             { anchor.setRev(str); return; }
       case AnchorShape:           { anchor.setShape(str); return; }
-      case AnchorTabIndex:        { anchor.setTabIndex(value.toInteger(exec)); return; }
       case AnchorTarget:          { anchor.setTarget(str); return; }
       case AnchorType:            { anchor.setType(str); return; }
       }
@@ -3061,7 +3140,6 @@ void KJS::HTMLElement::putValueProperty(ExecState *exec, int token, const Value&
       case ObjectHspace:          { object.setHspace(value.toInteger(exec)); return; }
       case ObjectName:            { object.setName(str); return; }
       case ObjectStandby:         { object.setStandby(str); return; }
-      case ObjectTabIndex:        { object.setTabIndex(value.toInteger(exec)); return; }
       case ObjectType:            { object.setType(str); return; }
       case ObjectUseMap:          { object.setUseMap(str); return; }
       case ObjectVspace:          { object.setVspace(value.toInteger(exec)); return; }
@@ -3113,7 +3191,6 @@ void KJS::HTMLElement::putValueProperty(ExecState *exec, int token, const Value&
       case AreaHref:            { area.setHref(str); return; }
       case AreaNoHref:          { area.setNoHref(value.toBoolean(exec)); return; }
       case AreaShape:           { area.setShape(str); return; }
-      case AreaTabIndex:        { area.setTabIndex(value.toInteger(exec)); return; }
       case AreaTarget:          { area.setTarget(str); return; }
       }
     }
@@ -3900,7 +3977,10 @@ void KJS::HTMLSelectCollection::tryPut(ExecState *exec, const Identifier &proper
   kdDebug(6070) << "KJS::HTMLSelectCollection::tryPut " << propertyName.qstring() << endl;
 #endif
   if ( propertyName == "selectedIndex" ) {
-    element.setSelectedIndex( value.toInteger( exec ) );
+    const int index = value.toInt32(exec);
+    if (exec->hadException())
+      return;
+    element.setSelectedIndex(index);
     return;
   }
   // resize ?
