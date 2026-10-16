@@ -52,6 +52,48 @@ using namespace tdehtml;
 
 // -------------------------------------------------------------------------
 
+static bool validImageDimensionAttribute(const DOMString &attribute)
+{
+    const TQString text = attribute.string();
+    int position = 0;
+    while (position < text.length()) {
+        const ushort character = text[position].unicode();
+        if (character != 0x09 && character != 0x0a && character != 0x0c &&
+            character != 0x0d && character != 0x20)
+            break;
+        ++position;
+    }
+
+    bool negative = false;
+    if (position < text.length() && text[position] == '-') {
+        negative = true;
+        ++position;
+    }
+    else if (position < text.length() && text[position] == '+')
+        ++position;
+
+    if (position == text.length() || text[position] < '0' || text[position] > '9')
+        return false;
+
+    bool nonzero = false;
+    unsigned int value = 0;
+    bool overflow = false;
+    while (position < text.length() && text[position] >= '0' && text[position] <= '9') {
+        const unsigned int digit = text[position].unicode() - '0';
+        nonzero = nonzero || digit != 0;
+        if (!overflow) {
+            if (value > 429496729U ||
+                (value == 429496729U && digit > 5U))
+                overflow = true;
+            else
+                value = value * 10 + digit;
+        }
+        ++position;
+    }
+
+    return !overflow && (!negative || !nonzero);
+}
+
 HTMLImageElementImpl::HTMLImageElementImpl(DocumentImpl *doc, HTMLFormElementImpl *f)
     : HTMLElementImpl(doc), ismap(false), loadEventSent(true), m_image(0), m_form(f)
 {
@@ -274,9 +316,9 @@ long HTMLImageElementImpl::width() const
 {
     if (!m_render) {
         DOMString widthAttr = getAttribute(ATTR_WIDTH);
-        if (!widthAttr.isNull())
+        if (!widthAttr.isNull() && validImageDimensionAttribute(widthAttr))
             return widthAttr.toInt();
-        else if (m_image && m_image->pixmap_size().isValid())
+        if (m_image && m_image->pixmap_size().isValid())
             return m_image->pixmap_size().width();
         else
             return 0;
@@ -297,9 +339,9 @@ long HTMLImageElementImpl::height() const
 {
     if (!m_render) {
         DOMString heightAttr = getAttribute(ATTR_HEIGHT);
-        if (!heightAttr.isNull())
+        if (!heightAttr.isNull() && validImageDimensionAttribute(heightAttr))
             return heightAttr.toInt();
-        else if (m_image && m_image->pixmap_size().isValid())
+        if (m_image && m_image->pixmap_size().isValid())
             return m_image->pixmap_size().height();
         else
             return 0;

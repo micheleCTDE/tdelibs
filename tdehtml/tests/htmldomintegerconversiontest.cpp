@@ -38,6 +38,50 @@ int main(int argc, char **argv)
                "</body></html>");
     part.end();
 
+    part.executeScript(
+        "var naturalImage = document.createElement('img');"
+        "naturalImage.src = 'data:image/png;base64,"
+        "iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAEElEQVR4nGP4z8AARAwoFABE0AX7pM/egAAAAABJRU5ErkJggg==';"
+        "true;");
+    for (int attempt = 0; attempt < 40; ++attempt) {
+        if (part.executeScript("naturalImage.complete").toBool())
+            break;
+        app.processEvents(50);
+    }
+    const TQVariant naturalFallbackResult = part.executeScript(
+        "var naturalImageReady = naturalImage.complete;"
+        "var observed = 'ready=' + naturalImageReady;"
+        "observed += ',missing=' + naturalImage.width + ',' + naturalImage.height;"
+        "naturalImage.setAttribute('width', '5');"
+        "naturalImage.setAttribute('height', '7');"
+        "observed += ',valid=' + naturalImage.width + ',' + naturalImage.height;"
+        "naturalImage.setAttribute('width', 'invalid');"
+        "observed += ',invalid-width=' + naturalImage.width + ',' + naturalImage.height;"
+        "naturalImage.removeAttribute('width');"
+        "naturalImage.setAttribute('height', 'invalid');"
+        "observed += ',invalid-height=' + naturalImage.width + ',' + naturalImage.height;"
+        "naturalImage.setAttribute('width', '-1');"
+        "naturalImage.removeAttribute('height');"
+        "observed += ',negative-width=' + naturalImage.width + ',' + naturalImage.height;"
+        "naturalImage.removeAttribute('width');"
+        "naturalImage.setAttribute('height', '-1');"
+        "observed += ',negative-height=' + naturalImage.width + ',' + naturalImage.height;"
+        "naturalImage.setAttribute('width', '4294967296');"
+        "naturalImage.removeAttribute('height');"
+        "observed += ',overflow-width=' + naturalImage.width + ',' + naturalImage.height;"
+        "naturalImage.removeAttribute('width');"
+        "naturalImage.setAttribute('height', '4294967296');"
+        "observed += ',overflow-height=' + naturalImage.width + ',' + naturalImage.height;"
+        "observed;");
+    if (naturalFallbackResult.toString() !=
+        "ready=true,missing=2,3,valid=5,7,invalid-width=2,7,invalid-height=2,3,"
+        "negative-width=2,3,negative-height=2,3,overflow-width=2,3,overflow-height=2,3")
+    {
+        fprintf(stderr, "image natural dimension fallback failed: %s\n",
+                naturalFallbackResult.toString().latin1());
+        return 1;
+    }
+
     const TQVariant result = part.executeScript(
         "var first = document.body.item(Infinity) === document.getElementById('first');"
         "var second = document.body.item(4294967297) === document.getElementById('second');"
