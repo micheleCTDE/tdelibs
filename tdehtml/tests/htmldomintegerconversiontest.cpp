@@ -26,7 +26,11 @@ int main(int argc, char **argv)
     TDEHTMLPart part;
     part.setJScriptEnabled(true);
     part.begin(KURL("about:blank"));
-    part.write("<html><body><div id='first'></div><div id='second'></div>"
+    part.write("<html><head><style id='sheet'>"
+               "p { color: blue; width: 2px; font-family: serif, sans-serif; }"
+               "@media screen { span { color: green; } }</style></head><body>"
+               "<div id='first' style='color: blue; background-color: white'></div>"
+               "<div id='second'></div>"
                "<input id='input' value='abcde'><textarea id='textarea'>abcde</textarea>"
                "</body></html>");
     part.end();
@@ -257,6 +261,197 @@ int main(int argc, char **argv)
         return 1;
     }
 
+
+    const TQVariant cssFloatConversionResult = part.executeScript(
+        "var primitive = document.styleSheets.item(0).cssRules.item(0).style"
+        ".getPropertyCSSValue('width');"
+        "var initial = primitive.getFloatValue(5);"
+        "function rejectsFloat(value) {"
+        "  try { primitive.setFloatValue(5, value); }"
+        "  catch (error) { return error instanceof TypeError; }"
+        "  return false;"
+        "}"
+        "var nanRejected = rejectsFloat(NaN);"
+        "var infinityRejected = rejectsFloat(Infinity);"
+        "var finiteOverflowRejected = rejectsFloat(1e100);"
+        "var unchanged = primitive.getFloatValue(5) === initial;"
+        "var roundedFiniteAccepted = false;"
+        "try { primitive.setFloatValue(5, 3.4028235e38);"
+        "  roundedFiniteAccepted = primitive.getFloatValue(5) === "
+        "      3.4028234663852886e38;"
+        "} catch (error) {}"
+        "primitive.setFloatValue(5, initial);"
+        "[nanRejected, infinityRejected, finiteOverflowRejected, unchanged, "
+        "roundedFiniteAccepted].join(',');");
+    if (cssFloatConversionResult.toString() != "true,true,true,true,true")
+    {
+        fprintf(stderr, "CSS float arguments were not converted safely: %s\n",
+                cssFloatConversionResult.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant cssAbruptConversionResult = part.executeScript(
+        "var sheet = document.styleSheets.item(0);"
+        "var media = sheet.cssRules.item(1);"
+        "var initialSheetRuleCount = sheet.cssRules.length;"
+        "var initialMediaRuleCount = media.cssRules.length;"
+        "var insertError = {};"
+        "var indexCalls = 0;"
+        "var throwingRule = {toString: function() { throw insertError; }};"
+        "var index = {valueOf: function() { indexCalls++; return 0; }};"
+        "var insertErrorPreserved = false;"
+        "try { sheet.insertRule(throwingRule, index); }"
+        "catch (error) { insertErrorPreserved = error === insertError; }"
+        "var mediaError = {};"
+        "var mediaErrorPreserved = false;"
+        "try { media.insertRule({toString: function() { throw mediaError; }}, index); }"
+        "catch (error) { mediaErrorPreserved = error === mediaError; }"
+        "var valueError = {};"
+        "var valueErrorPreserved = false;"
+        "var primitive = sheet.cssRules.item(0).style.getPropertyCSSValue('width');"
+        "try { primitive.setStringValue(19, {toString: function() { throw valueError; }}); }"
+        "catch (error) { valueErrorPreserved = error === valueError; }"
+        "[insertErrorPreserved, mediaErrorPreserved, indexCalls === 0, "
+        "sheet.cssRules.length === initialSheetRuleCount, "
+        "media.cssRules.length === initialMediaRuleCount, "
+        "valueErrorPreserved, primitive.getFloatValue(5) === 2].join(',');");
+    if (cssAbruptConversionResult.toString() != "true,true,true,true,true,true,true")
+    {
+        fprintf(stderr, "CSS conversion continued after an exception: %s\n",
+                cssAbruptConversionResult.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant cssPropertyResult = part.executeScript(
+        "var style = document.getElementById('first').style;"
+        "style.item(1e100) === style.item(0) && "
+        "style.item(Infinity) === style.item(0) && "
+        "style.item(NaN) === style.item(0);");
+    if (cssPropertyResult.toString() != "true")
+    {
+        fprintf(stderr, "CSS property indices did not use safe unsigned conversion: %s\n",
+                cssPropertyResult.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant cssRuleResult = part.executeScript(
+        "var sheet = document.styleSheets.item(0);"
+        "var wrappedSheet = document.styleSheets.item(1e100);"
+        "var sheetListIndexWrapped = wrappedSheet.cssRules.length === 2 && "
+        "document.styleSheets.item(Infinity) === sheet;"
+        "var firstRule = sheet.cssRules.item(1e100);"
+        "var listIndexWrapped = firstRule.type === 1 && "
+        "sheet.cssRules.item(Infinity) === sheet.cssRules.item(0);"
+        "var conversionError = {};"
+        "var throwingIndex = {valueOf: function() { throw conversionError; }};"
+        "var sheetListErrorPreserved = false;"
+        "try { document.styleSheets.item(throwingIndex); }"
+        "catch (error) { sheetListErrorPreserved = error === conversionError; }"
+        "var conversionErrorPreserved = false;"
+        "try { sheet.cssRules.item(throwingIndex); }"
+        "catch (error) { conversionErrorPreserved = error === conversionError; }"
+        "var conversions = 0;"
+        "var rule = {toString: function() { conversions++; return 'div { color: red; }'; }};"
+        "sheet.insertRule(rule, 1e100);"
+        "var inserted = conversions === 1 && sheet.cssRules.length === 3;"
+        "sheet.deleteRule(4294967296);"
+        "var media = sheet.cssRules.item(1);"
+        "var initialMediaRules = media.cssRules.length;"
+        "var mediaList = media.media;"
+        "var firstMedium = mediaList.item(0);"
+        "var mediaListIndexWrapped = firstMedium !== null && "
+        "firstMedium === mediaList.item(1e100) && "
+        "firstMedium === mediaList.item(NaN);"
+        "media.insertRule('div { color: red; }', 1e100);"
+        "var mediaInserted = media.cssRules.length === initialMediaRules + 1;"
+        "media.deleteRule(4294967296);"
+        "sheetListIndexWrapped && listIndexWrapped && sheetListErrorPreserved && "
+        "conversionErrorPreserved && inserted && "
+        "sheet.cssRules.length === 2 && mediaListIndexWrapped && mediaInserted && "
+        "media.cssRules.length === initialMediaRules;");
+    if (cssRuleResult.toString() != "true")
+    {
+        fprintf(stderr, "CSS rule indices did not use safe unsigned conversion: %s\n",
+                cssRuleResult.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant legacyCssRuleResult = part.executeScript(
+        "var sheet = document.styleSheets.item(0);"
+        "var conversions = '';"
+        "var selector = {toString: function() { conversions += 's'; return 'em'; }};"
+        "var declarations = {toString: function() { conversions += 'd'; "
+        "return 'color: orange'; }};"
+        "var index = {valueOf: function() { conversions += 'i'; return 1e100; }};"
+        "sheet.addRule(selector, declarations, index);"
+        "var addRuleConverted = conversions === 'sdi' && sheet.cssRules.length === 3 && "
+        "sheet.cssRules.item(0).selectorText === 'em';"
+        "sheet.removeRule(4294967296);"
+        "var removeRuleWrapped = sheet.cssRules.length === 2;"
+        "var conversionError = {};"
+        "var throwingIndex = {valueOf: function() { throw conversionError; }};"
+        "var errorPreserved = false;"
+        "try { sheet.removeRule(throwingIndex); }"
+        "catch (error) { errorPreserved = error === conversionError; }"
+        "var styleConverted = false;"
+        "var throwingSelector = {toString: function() { throw conversionError; }};"
+        "var unconvertedStyle = {toString: function() { styleConverted = true; return ''; }};"
+        "var addRuleErrorCaught = false;"
+        "try { sheet.addRule(throwingSelector, unconvertedStyle, 0); }"
+        "catch (error) { addRuleErrorCaught = true; }"
+        "[addRuleConverted, removeRuleWrapped, errorPreserved, "
+        "addRuleErrorCaught, !styleConverted, sheet.cssRules.length === 2].join(',');");
+    if (legacyCssRuleResult.toString() != "true,true,true,true,true,true")
+    {
+        fprintf(stderr, "legacy CSS rule indices did not use safe conversion: %s\n",
+                legacyCssRuleResult.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant cssValueListResult = part.executeScript(
+        "var values = document.styleSheets.item(0).cssRules.item(0).style"
+        ".getPropertyCSSValue('font-family');"
+        "var wrappedIndex = values.length > 1 && "
+        "values.item(1e100).cssText === values.item(0).cssText && "
+        "values.item(Infinity).cssText === values.item(0).cssText;"
+        "var conversionError = {};"
+        "var throwingIndex = {valueOf: function() { throw conversionError; }};"
+        "var errorPreserved = false;"
+        "try { values.item(throwingIndex); }"
+        "catch (error) { errorPreserved = error === conversionError; }"
+        "wrappedIndex && errorPreserved;");
+    if (cssValueListResult.toString() != "true")
+    {
+        fprintf(stderr, "CSS value-list indices did not use safe conversion: %s\n",
+                cssValueListResult.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant cssPrimitiveResult = part.executeScript(
+        "var primitive = document.styleSheets.item(0).cssRules.item(0).style"
+        ".getPropertyCSSValue('width');"
+        "var exceptionRaised = false;"
+        "try { primitive.getFloatValue(1e100); }"
+        "catch (error) { exceptionRaised = true; }"
+        "var wrappedUnit = primitive.getFloatValue(65541) === 2;"
+        "var order = '';"
+        "var unit = {valueOf: function() { order += 'u'; return 5; }};"
+        "var number = {valueOf: function() { order += 'n'; return 7; }};"
+        "primitive.setFloatValue(unit, number);"
+        "var setFloatOrder = order === 'un' && primitive.getFloatValue(5) === 7;"
+        "var stringType = {valueOf: function() { order += 't'; return 1e100; }};"
+        "var stringValue = {toString: function() { order += 's'; return 'value'; }};"
+        "var stringException = false;"
+        "try { primitive.setStringValue(stringType, stringValue); }"
+        "catch (error) { stringException = true; }"
+        "exceptionRaised && wrappedUnit && setFloatOrder && stringException && "
+        "order === 'unts';");
+    if (cssPrimitiveResult.toString() != "true")
+    {
+        fprintf(stderr, "CSS primitive unit conversion did not raise an exception: %s\n",
+                cssPrimitiveResult.toString().latin1());
+        return 1;
+    }
 
     return 0;
 }

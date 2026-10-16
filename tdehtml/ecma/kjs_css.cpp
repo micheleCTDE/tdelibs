@@ -30,6 +30,9 @@
 
 #include <kdebug.h>
 
+#include <cmath>
+#include <limits>
+
 namespace KJS {
 
 static TQString cssPropertyName( const Identifier &p, bool& hadPixelPrefix )
@@ -218,8 +221,12 @@ Value DOMCSSStyleDeclarationProtoFunc::tryCall(ExecState *exec, Object &thisObj,
                             args[1].toString(exec).string(),
                             args[2].toString(exec).string());
       return Undefined();
-    case DOMCSSStyleDeclaration::Item:
-      return String(styleDecl.item(args[0].toInteger(exec)));
+    case DOMCSSStyleDeclaration::Item: {
+      const unsigned long index = args[0].toUInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      return String(styleDecl.item(index));
+    }
     default:
       return Undefined();
   }
@@ -427,8 +434,12 @@ Value DOMStyleSheetListFunc::tryCall(ExecState *exec, Object &thisObj, const Lis
 {
   KJS_CHECK_THIS( KJS::DOMStyleSheetList, thisObj );
   DOM::StyleSheetList styleSheetList = static_cast<DOMStyleSheetList *>(thisObj.imp())->toStyleSheetList();
-  if (id == DOMStyleSheetList::Item)
-    return getDOMStyleSheet(exec, styleSheetList.item(args[0].toInteger(exec)));
+  if (id == DOMStyleSheetList::Item) {
+    const unsigned long index = args[0].toUInt32(exec);
+    if (exec->hadException())
+      return Undefined();
+    return getDOMStyleSheet(exec, styleSheetList.item(index));
+  }
   return Undefined();
 }
 
@@ -492,8 +503,12 @@ Value KJS::DOMMediaListProtoFunc::tryCall(ExecState *exec, Object &thisObj, cons
   KJS_CHECK_THIS( KJS::DOMMediaList, thisObj );
   DOM::MediaList mediaList = static_cast<DOMMediaList *>(thisObj.imp())->toMediaList();
   switch (id) {
-    case DOMMediaList::Item:
-      return String(mediaList.item(args[0].toInteger(exec)));
+    case DOMMediaList::Item: {
+      const unsigned long index = args[0].toUInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      return String(mediaList.item(index));
+    }
     case DOMMediaList::DeleteMedium:
       mediaList.deleteMedium(args[0].toString(exec).string());
       return Undefined();
@@ -551,24 +566,48 @@ Value DOMCSSStyleSheetProtoFunc::tryCall(ExecState *exec, Object &thisObj, const
   DOM::CSSStyleSheet styleSheet = static_cast<DOMCSSStyleSheet *>(thisObj.imp())->toCSSStyleSheet();
 
   switch (id) {
-    case DOMCSSStyleSheet::InsertRule:
-      return Number(styleSheet.insertRule(args[0].toString(exec).string(),(long unsigned int)args[1].toInteger(exec)));
-    case DOMCSSStyleSheet::DeleteRule:
-      styleSheet.deleteRule(args[0].toInteger(exec));
+    case DOMCSSStyleSheet::InsertRule: {
+      const UString rule = args[0].toString(exec);
+      if (exec->hadException())
+        return Undefined();
+      const unsigned long index = args[1].toUInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      return Number(styleSheet.insertRule(rule.string(), index));
+    }
+    case DOMCSSStyleSheet::DeleteRule: {
+      const unsigned long index = args[0].toUInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      styleSheet.deleteRule(index);
       return Undefined();
+    }
     // IE extensions
     case DOMCSSStyleSheet::AddRule: {
       //Unpassed/-1 means append. Since insertRule is picky (throws exceptions)
       //we adjust it to the desired length
-      unsigned long index  = args[2].toInteger(exec);
-      unsigned long length = styleSheet.cssRules().length();
-      if (args[2].type() == UndefinedType) index = length;
-      if (index > length)                  index = length;
-      DOM::DOMString str = args[0].toString(exec).string() + " { " + args[1].toString(exec).string() + " } ";
+      const UString selector = args[0].toString(exec);
+      if (exec->hadException())
+        return Undefined();
+      const UString declarations = args[1].toString(exec);
+      if (exec->hadException())
+        return Undefined();
+      unsigned long index = styleSheet.cssRules().length();
+      if (args[2].type() != UndefinedType) {
+        index = args[2].toUInt32(exec);
+        if (exec->hadException())
+          return Undefined();
+      }
+      const unsigned long length = styleSheet.cssRules().length();
+      if (index > length)
+        index = length;
+      const DOM::DOMString str = selector.string() + " { " + declarations.string() + " } ";
       return Number(styleSheet.insertRule(str,index));
     }
     case DOMCSSStyleSheet::RemoveRule: {
-      int index = args.size() > 0 ? args[0].toInteger(exec) : 0 /*first one*/;
+      const unsigned long index = args.size() > 0 ? args[0].toUInt32(exec) : 0;
+      if (exec->hadException())
+        return Undefined();
       styleSheet.deleteRule(index);
       return Undefined();
     }
@@ -619,8 +658,12 @@ Value DOMCSSRuleListFunc::tryCall(ExecState *exec, Object &thisObj, const List &
   KJS_CHECK_THIS( KJS::DOMCSSRuleList, thisObj );
   DOM::CSSRuleList cssRuleList = static_cast<DOMCSSRuleList *>(thisObj.imp())->toCSSRuleList();
   switch (id) {
-    case DOMCSSRuleList::Item:
-      return getDOMCSSRule(exec,cssRuleList.item(args[0].toInteger(exec)));
+    case DOMCSSRuleList::Item: {
+      const unsigned long index = args[0].toUInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      return getDOMCSSRule(exec, cssRuleList.item(index));
+    }
     default:
       return Undefined();
   }
@@ -824,10 +867,20 @@ Value DOMCSSRuleFunc::tryCall(ExecState *exec, Object &thisObj, const List &args
 
   if (cssRule.type() == DOM::CSSRule::MEDIA_RULE) {
     DOM::CSSMediaRule rule = static_cast<DOM::CSSMediaRule>(cssRule);
-    if (id == DOMCSSRule::Media_InsertRule)
-      return Number(rule.insertRule(args[0].toString(exec).string(),args[1].toInteger(exec)));
-    else if (id == DOMCSSRule::Media_DeleteRule)
-      rule.deleteRule(args[0].toInteger(exec));
+    if (id == DOMCSSRule::Media_InsertRule) {
+      const UString cssText = args[0].toString(exec);
+      if (exec->hadException())
+        return Undefined();
+      const unsigned long index = args[1].toUInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      return Number(rule.insertRule(cssText.string(), index));
+    } else if (id == DOMCSSRule::Media_DeleteRule) {
+      const unsigned long index = args[0].toUInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      rule.deleteRule(index);
+    }
   }
 
   return Undefined();
@@ -1038,14 +1091,50 @@ Value DOMCSSPrimitiveValueProtoFunc::tryCall(ExecState *exec, Object &thisObj, c
   KJS_CHECK_THIS( KJS::DOMCSSPrimitiveValue, thisObj );
   DOM::CSSPrimitiveValue val = static_cast<DOMCSSPrimitiveValue *>(thisObj.imp())->toCSSPrimitiveValue();
   switch (id) {
-    case DOMCSSPrimitiveValue::SetFloatValue:
-      val.setFloatValue(args[0].toInteger(exec),args[1].toNumber(exec));
+    case DOMCSSPrimitiveValue::SetFloatValue: {
+      const unsigned short unitType = static_cast<unsigned short>(args[0].toUInt32(exec));
+      if (exec->hadException())
+        return Undefined();
+      const double floatValue = args[1].toNumber(exec);
+      if (exec->hadException())
+        return Undefined();
+
+      // Web IDL float conversion rejects non-finite values and values that
+      // round to the overflow sentinel at 2^128.
+      const double overflowLimit = std::ldexp(1.0, 128) - std::ldexp(1.0, 103);
+      if (floatValue != floatValue || floatValue >= overflowLimit ||
+          floatValue <= -overflowLimit) {
+        exec->setException(Error::create(exec, TypeError));
+        return Undefined();
+      }
+
+      const double maxFloat = std::numeric_limits<float>::max();
+      float convertedValue;
+      if (floatValue > maxFloat)
+        convertedValue = std::numeric_limits<float>::max();
+      else if (floatValue < -maxFloat)
+        convertedValue = -std::numeric_limits<float>::max();
+      else
+        convertedValue = static_cast<float>(floatValue);
+      val.setFloatValue(unitType, convertedValue);
       return Undefined();
-    case DOMCSSPrimitiveValue::GetFloatValue:
-      return Number(val.getFloatValue(args[0].toInteger(exec)));
-    case DOMCSSPrimitiveValue::SetStringValue:
-      val.setStringValue(args[0].toInteger(exec),args[1].toString(exec).string());
+    }
+    case DOMCSSPrimitiveValue::GetFloatValue: {
+      const unsigned short unitType = static_cast<unsigned short>(args[0].toUInt32(exec));
+      if (exec->hadException())
+        return Undefined();
+      return Number(val.getFloatValue(unitType));
+    }
+    case DOMCSSPrimitiveValue::SetStringValue: {
+      const unsigned short stringType = static_cast<unsigned short>(args[0].toUInt32(exec));
+      if (exec->hadException())
+        return Undefined();
+      const DOM::DOMString stringValue = args[1].toString(exec).string();
+      if (exec->hadException())
+        return Undefined();
+      val.setStringValue(stringType, stringValue);
       return Undefined();
+    }
     case DOMCSSPrimitiveValue::GetStringValue:
       return String(val.getStringValue());
     case DOMCSSPrimitiveValue::GetCounterValue:
@@ -1148,8 +1237,12 @@ Value DOMCSSValueListFunc::tryCall(ExecState *exec, Object &thisObj, const List 
   KJS_CHECK_THIS( KJS::DOMCSSValueList, thisObj );
   DOM::CSSValueList valueList = static_cast<DOMCSSValueList *>(thisObj.imp())->toValueList();
   switch (id) {
-    case DOMCSSValueList::Item:
-      return getDOMCSSValue(exec,valueList.item(args[0].toInteger(exec)));
+    case DOMCSSValueList::Item: {
+      const unsigned long index = args[0].toUInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      return getDOMCSSValue(exec,valueList.item(index));
+    }
     default:
       return Undefined();
   }
