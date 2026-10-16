@@ -66,6 +66,49 @@
 
 namespace KJS {
 
+static bool parseNonNegativeInteger(const DOM::DOMString &attribute, unsigned int maximum,
+                                   unsigned int &value)
+{
+  const TQString text = attribute.string();
+  int position = 0;
+  while (position < text.length()) {
+    const ushort character = text[position].unicode();
+    if (character != 0x09 && character != 0x0a && character != 0x0c &&
+        character != 0x0d && character != 0x20)
+      break;
+    ++position;
+  }
+
+  bool negative = false;
+  if (position < text.length() && text[position] == '-') {
+    negative = true;
+    ++position;
+  }
+  else if (position < text.length() && text[position] == '+')
+    ++position;
+
+  if (position == text.length() || text[position] < '0' || text[position] > '9')
+    return false;
+
+  // Saturate above the largest value callers can return after range clamping.
+  const unsigned int limit = maximum + 1;
+  bool nonzero = false;
+  value = 0;
+  while (position < text.length() && text[position] >= '0' && text[position] <= '9') {
+    const unsigned int digit = text[position].unicode() - '0';
+    nonzero = nonzero || digit != 0;
+    if (value < limit) {
+      if (value > (limit - digit) / 10)
+        value = limit;
+      else
+        value = value * 10 + digit;
+    }
+    ++position;
+  }
+
+  return !negative || !nonzero;
+}
+
 KJS_DEFINE_PROTOTYPE_WITH_PROTOTYPE(HTMLDocumentProto, DOMDocumentProto)
 IMPLEMENT_PROTOFUNC_DOM(HTMLDocFunction)
 KJS_IMPLEMENT_PROTOTYPE("HTMLDocument", HTMLDocumentProto, HTMLDocFunction)
@@ -1790,7 +1833,16 @@ Value KJS::HTMLElement::getValueProperty(ExecState *exec, int token) const
     case TableColAlign:           return String(tableCol.align());
     case TableColCh:              return String(tableCol.ch());
     case TableColChOff:           return String(tableCol.chOff());
-    case TableColSpan:            return Number(tableCol.span());
+    case TableColSpan: {
+      unsigned int span;
+      if (!parseNonNegativeInteger(tableCol.getAttribute("span"), 1000, span))
+        span = 1;
+      if (span < 1)
+        span = 1;
+      else if (span > 1000)
+        span = 1000;
+      return Number(span);
+    }
     case TableColVAlign:          return String(tableCol.vAlign());
     case TableColWidth:           return String(tableCol.width());
     }
@@ -1834,11 +1886,27 @@ Value KJS::HTMLElement::getValueProperty(ExecState *exec, int token) const
     case TableCellBgColor:         return String(tableCell.bgColor());
     case TableCellCh:              return String(tableCell.ch());
     case TableCellChOff:           return String(tableCell.chOff());
-    case TableCellColSpan:         return Number(tableCell.colSpan());
+    case TableCellColSpan: {
+      unsigned int span;
+      if (!parseNonNegativeInteger(tableCell.getAttribute("colspan"), 1000, span))
+        span = 1;
+      if (span < 1)
+        span = 1;
+      else if (span > 1000)
+        span = 1000;
+      return Number(span);
+    }
     case TableCellHeaders:         return String(tableCell.headers());
     case TableCellHeight:          return String(tableCell.height());
     case TableCellNoWrap:          return Boolean(tableCell.noWrap());
-    case TableCellRowSpan:         return Number(tableCell.rowSpan());
+    case TableCellRowSpan: {
+      unsigned int span;
+      if (!parseNonNegativeInteger(tableCell.getAttribute("rowspan"), 65534, span))
+        span = 1;
+      if (span > 65534)
+        span = 65534;
+      return Number(span);
+    }
     case TableCellScope:           return String(tableCell.scope());
     case TableCellVAlign:          return String(tableCell.vAlign());
     case TableCellWidth:           return String(tableCell.width());
@@ -2325,10 +2393,17 @@ Value KJS::HTMLElementFunction::tryCall(ExecState *exec, Object &thisObj, const 
         table.deleteCaption();
         return Undefined();
       }
-      else if (id == KJS::HTMLElement::TableInsertRow)
-        return getDOMNode(exec,table.insertRow(args[0].toInteger(exec)));
+      else if (id == KJS::HTMLElement::TableInsertRow) {
+        const int index = args[0].toInt32(exec);
+        if (exec->hadException())
+          return Undefined();
+        return getDOMNode(exec,table.insertRow(index));
+      }
       else if (id == KJS::HTMLElement::TableDeleteRow) {
-        table.deleteRow(args[0].toInteger(exec));
+        const int index = args[0].toInt32(exec);
+        if (exec->hadException())
+          return Undefined();
+        table.deleteRow(index);
         return Undefined();
       }
     }
@@ -2337,20 +2412,34 @@ Value KJS::HTMLElementFunction::tryCall(ExecState *exec, Object &thisObj, const 
     case ID_TBODY:
     case ID_TFOOT: {
       DOM::HTMLTableSectionElement tableSection = element;
-      if (id == KJS::HTMLElement::TableSectionInsertRow)
-        return getDOMNode(exec,tableSection.insertRow(args[0].toInteger(exec)));
+      if (id == KJS::HTMLElement::TableSectionInsertRow) {
+        const int index = args[0].toInt32(exec);
+        if (exec->hadException())
+          return Undefined();
+        return getDOMNode(exec,tableSection.insertRow(index));
+      }
       else if (id == KJS::HTMLElement::TableSectionDeleteRow) {
-        tableSection.deleteRow(args[0].toInteger(exec));
+        const int index = args[0].toInt32(exec);
+        if (exec->hadException())
+          return Undefined();
+        tableSection.deleteRow(index);
         return Undefined();
       }
     }
     break;
     case ID_TR: {
       DOM::HTMLTableRowElement tableRow = element;
-      if (id == KJS::HTMLElement::TableRowInsertCell)
-        return getDOMNode(exec,tableRow.insertCell(args[0].toInteger(exec)));
+      if (id == KJS::HTMLElement::TableRowInsertCell) {
+        const int index = args[0].toInt32(exec);
+        if (exec->hadException())
+          return Undefined();
+        return getDOMNode(exec,tableRow.insertCell(index));
+      }
       else if (id == KJS::HTMLElement::TableRowDeleteCell) {
-        tableRow.deleteCell(args[0].toInteger(exec));
+        const int index = args[0].toInt32(exec);
+        if (exec->hadException())
+          return Undefined();
+        tableRow.deleteCell(index);
         return Undefined();
       }
       break;
@@ -2440,6 +2529,51 @@ void KJS::HTMLElement::tryPut(ExecState *exec, const Identifier &propertyName, c
 void KJS::HTMLElement::putValueProperty(ExecState *exec, int token, const Value& value, int)
 {
   DOM::HTMLElement element = static_cast<DOM::HTMLElement>(node);
+  if (element.elementId() == ID_COL || element.elementId() == ID_COLGROUP) {
+    if (token == TableColSpan) {
+      unsigned int span = value.toUInt32(exec);
+      if (exec->hadException())
+        return;
+      if (span < 1 || span > 2147483647U)
+        span = 1;
+      static_cast<DOM::HTMLTableColElement>(element).setSpan(span);
+      return;
+    }
+  }
+  else if (element.elementId() == ID_TH || element.elementId() == ID_TD) {
+    DOM::HTMLTableCellElement cell = element;
+    if (token == TableCellColSpan || token == TableCellRowSpan) {
+      unsigned int span = value.toUInt32(exec);
+      if (exec->hadException())
+        return;
+      if (token == TableCellColSpan) {
+        if (span < 1 || span > 2147483647U)
+          span = 1;
+        cell.setColSpan(span);
+      }
+      else {
+        if (span > 2147483647U)
+          span = 1;
+        cell.setRowSpan(span);
+      }
+      return;
+    }
+  }
+  else if (element.elementId() == ID_OL && token == OListStart) {
+    const int start = value.toInt32(exec);
+    if (exec->hadException())
+      return;
+    static_cast<DOM::HTMLOListElement>(element).setStart(start);
+    return;
+  }
+  else if (element.elementId() == ID_LI && token == LIValue) {
+    const int itemValue = value.toInt32(exec);
+    if (exec->hadException())
+      return;
+    static_cast<DOM::HTMLLIElement>(element).setValue(itemValue);
+    return;
+  }
+
   if (element.elementId() == ID_INPUT) {
     DOM::HTMLInputElement input = element;
     if (token == InputSelectionStart || token == InputSelectionEnd) {
@@ -2747,7 +2881,6 @@ void KJS::HTMLElement::putValueProperty(ExecState *exec, int token, const Value&
       DOM::HTMLOListElement oList = element;
       switch (token) {
       case OListCompact:         { oList.setCompact(value.toBoolean(exec)); return; }
-      case OListStart:           { oList.setStart(value.toInteger(exec)); return; }
       case OListType:            { oList.setType(str); return; }
       }
     }
@@ -2777,7 +2910,6 @@ void KJS::HTMLElement::putValueProperty(ExecState *exec, int token, const Value&
       DOM::HTMLLIElement li = element;
       switch (token) {
       case LIType:            { li.setType(str); return; }
-      case LIValue:           { li.setValue(value.toInteger(exec)); return; }
       }
     }
     break;
@@ -3033,7 +3165,6 @@ void KJS::HTMLElement::putValueProperty(ExecState *exec, int token, const Value&
       case TableColAlign:           { tableCol.setAlign(str); return; }
       case TableColCh:              { tableCol.setCh(str); return; }
       case TableColChOff:           { tableCol.setChOff(str); return; }
-      case TableColSpan:            { tableCol.setSpan(value.toInteger(exec)); return; }
       case TableColVAlign:          { tableCol.setVAlign(str); return; }
       case TableColWidth:           { tableCol.setWidth(str); return; }
       }
@@ -3077,11 +3208,9 @@ void KJS::HTMLElement::putValueProperty(ExecState *exec, int token, const Value&
       case TableCellBgColor:         { tableCell.setBgColor(str); return; }
       case TableCellCh:              { tableCell.setCh(str); return; }
       case TableCellChOff:           { tableCell.setChOff(str); return; }
-      case TableCellColSpan:         { tableCell.setColSpan(value.toInteger(exec)); return; }
       case TableCellHeaders:         { tableCell.setHeaders(str); return; }
       case TableCellHeight:          { tableCell.setHeight(str); return; }
       case TableCellNoWrap:          { tableCell.setNoWrap(value.toBoolean(exec)); return; }
-      case TableCellRowSpan:         { tableCell.setRowSpan(value.toInteger(exec)); return; }
       case TableCellScope:           { tableCell.setScope(str); return; }
       case TableCellVAlign:          { tableCell.setVAlign(str); return; }
       case TableCellWidth:           { tableCell.setWidth(str); return; }

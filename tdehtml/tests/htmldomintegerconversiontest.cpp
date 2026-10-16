@@ -28,6 +28,12 @@ int main(int argc, char **argv)
     part.begin(KURL("about:blank"));
     part.write("<html><body><div id='first'></div><div id='second'></div>"
                "<input id='input' value='abcde'><textarea id='textarea'>abcde</textarea>"
+               "<table id='table'><colgroup><col id='column' span='2147483648'>"
+               "<col id='defaultColumn'></colgroup><tbody id='section'>"
+               "<tr id='row'><td id='cell' colspan='2147483648' "
+               "rowspan='999999999999999999999999999'>one</td></tr>"
+               "<tr><td>two</td></tr></tbody></table>"
+               "<ol id='ordered'><li id='item'>one</li></ol>"
                "</body></html>");
     part.end();
 
@@ -257,6 +263,182 @@ int main(int argc, char **argv)
         return 1;
     }
 
+
+    const TQVariant tableRows = part.executeScript(
+        "var table = document.getElementById('table');"
+        "var insertedRow = table.insertRow(1e100);"
+        "var rowInserted = table.rows.length === 3 && table.rows.item(0) === insertedRow;"
+        "table.deleteRow(1e100);"
+        "var tableRowsConverted = rowInserted && table.rows.length === 2 && "
+        "table.rows.item(0).id === 'row';"
+        "var section = document.getElementById('section');"
+        "var insertedSectionRow = section.insertRow(4294967297);"
+        "var sectionRowInserted = section.rows.length === 3 && "
+        "section.rows.item(1) === insertedSectionRow;"
+        "section.deleteRow(4294967297);"
+        "var sectionRowsConverted = sectionRowInserted && section.rows.length === 2 && "
+        "section.rows.item(0).id === 'row';"
+        "var row = document.getElementById('row');"
+        "var insertedCell = row.insertCell(1e100);"
+        "var cellInserted = row.cells.length === 2 && row.cells.item(0) === insertedCell;"
+        "row.deleteCell(1e100);"
+        "tableRowsConverted && sectionRowsConverted && cellInserted && "
+        "row.cells.length === 1 && row.cells.item(0).innerHTML === 'one';");
+    if (tableRows.toString() != "true")
+    {
+        fprintf(stderr, "table indices did not apply ToInt32: %s\n",
+                tableRows.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant tableExceptionMethods = part.executeScript(
+        "var table = document.getElementById('table');"
+        "var section = document.getElementById('section');"
+        "var row = document.getElementById('row');"
+        "var rowsBefore = table.rows.length;"
+        "var sectionRowsBefore = section.rows.length;"
+        "var cellsBefore = row.cells.length;"
+        "var conversionError = {};"
+        "var valueOfCalls = 0;"
+        "var toStringCalls = 0;"
+        "var throwingIndex = {valueOf: function() { valueOfCalls++; "
+        "throw conversionError; }, toString: function() { toStringCalls++; return '0'; }};"
+        "var tableInsertPreserved = false;"
+        "try { table.insertRow(throwingIndex); }"
+        "catch (error) { tableInsertPreserved = error === conversionError; }"
+        "var tableDeletePreserved = false;"
+        "try { table.deleteRow(throwingIndex); }"
+        "catch (error) { tableDeletePreserved = error === conversionError; }"
+        "var sectionInsertPreserved = false;"
+        "try { section.insertRow(throwingIndex); }"
+        "catch (error) { sectionInsertPreserved = error === conversionError; }"
+        "var sectionDeletePreserved = false;"
+        "try { section.deleteRow(throwingIndex); }"
+        "catch (error) { sectionDeletePreserved = error === conversionError; }"
+        "var cellInsertPreserved = false;"
+        "try { row.insertCell(throwingIndex); }"
+        "catch (error) { cellInsertPreserved = error === conversionError; }"
+        "var cellDeletePreserved = false;"
+        "try { row.deleteCell(throwingIndex); }"
+        "catch (error) { cellDeletePreserved = error === conversionError; }"
+        "tableInsertPreserved && tableDeletePreserved && sectionInsertPreserved && "
+        "sectionDeletePreserved && cellInsertPreserved && cellDeletePreserved && "
+        "valueOfCalls === 6 && toStringCalls === 0 && table.rows.length === rowsBefore && "
+        "section.rows.length === sectionRowsBefore && row.cells.length === cellsBefore;");
+    if (tableExceptionMethods.toString() != "true")
+    {
+        fprintf(stderr, "table operations continued after argument coercion threw: %s\n",
+                tableExceptionMethods.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant reflectedTableValues = part.executeScript(
+        "var cell = document.getElementById('cell');"
+        "var colSpanRaw = cell.colSpan === 1000;"
+        "var rowSpanRaw = cell.rowSpan === 65534;"
+        "cell.colSpan = 1e100;"
+        "var colSpanWrapped = cell.colSpan === 1;"
+        "cell.rowSpan = 1e100;"
+        "var rowSpanWrapped = cell.rowSpan === 0;"
+        "cell.colSpan = 1001;"
+        "var colSpanClamped = cell.colSpan === 1000;"
+        "cell.rowSpan = 2147483648;"
+        "var rowSpanIntOverflow = cell.rowSpan === 1 && cell.getAttribute('rowspan') === '1';"
+        "cell.rowSpan = 4294967295;"
+        "var rowSpanUintMax = cell.rowSpan === 1 && cell.getAttribute('rowspan') === '1';"
+        "cell.rowSpan = -1;"
+        "var rowSpanNegative = cell.rowSpan === 1 && cell.getAttribute('rowspan') === '1';"
+        "var rowSpanError = {};"
+        "var rowSpanExceptionPreserved = false;"
+        "try { cell.rowSpan = {valueOf: function() { throw rowSpanError; }, "
+        "toString: function() { return '9'; }}; }"
+        "catch (error) { rowSpanExceptionPreserved = error === rowSpanError; }"
+        "var rowSpanUnchangedAfterThrow = cell.rowSpan === 1 && "
+        "cell.getAttribute('rowspan') === '1';"
+        "var stringError = {};"
+        "var rowSpanStringExceptionPreserved = false;"
+        "try { cell.rowSpan = {valueOf: function() { return {}; }, "
+        "toString: function() { throw stringError; }}; }"
+        "catch (error) { rowSpanStringExceptionPreserved = error === stringError; }"
+        "var rowSpanUnchangedAfterStringThrow = cell.rowSpan === 1 && "
+        "cell.getAttribute('rowspan') === '1';"
+        "var rowsBeforeThrow = table.rows.length;"
+        "var tableError = {};"
+        "var tableExceptionPreserved = false;"
+        "try { table.insertRow({valueOf: function() { throw tableError; }, "
+        "toString: function() { return '0'; }}); }"
+        "catch (error) { tableExceptionPreserved = error === tableError; }"
+        "cell.rowSpan = 65535;"
+        "var rowSpanClamped = cell.rowSpan === 65534;"
+        "var rowSpanAttributePreserved = cell.getAttribute('rowspan') === '65535';"
+        "var column = document.getElementById('column');"
+        "var defaultColumn = document.getElementById('defaultColumn');"
+        "var columnRaw = column.span === 1000 && defaultColumn.span === 1;"
+        "var columnAttributeBeforeThrow = column.getAttribute('span');"
+        "var columnError = {};"
+        "var columnExceptionPreserved = false;"
+        "try { column.span = {valueOf: function() { throw columnError; }, "
+        "toString: function() { return '9'; }}; }"
+        "catch (error) { columnExceptionPreserved = error === columnError; }"
+        "var columnUnchangedAfterThrow = column.getAttribute('span') === "
+        "columnAttributeBeforeThrow;"
+        "column.span = 1e100;"
+        "var columnWrapped = column.span === 1;"
+        "column.span = 1001;"
+        "var columnClamped = column.span === 1000;"
+        "var columnAttributePreserved = column.getAttribute('span') === '1001';"
+        "column.span = 0;"
+        "var rowSpanInfinity = (cell.rowSpan = Infinity, cell.rowSpan === 0 && "
+        "cell.getAttribute('rowspan') === '0');"
+        "cell.rowSpan = 65535;"
+        "[colSpanRaw, rowSpanRaw, colSpanWrapped, rowSpanWrapped, colSpanClamped, "
+        "rowSpanClamped, rowSpanIntOverflow, rowSpanUintMax, rowSpanNegative, "
+        "rowSpanExceptionPreserved, rowSpanUnchangedAfterThrow, "
+        "rowSpanStringExceptionPreserved, rowSpanUnchangedAfterStringThrow, "
+        "rowSpanInfinity, rowSpanAttributePreserved, columnAttributePreserved, "
+        "tableExceptionPreserved, table.rows.length === rowsBeforeThrow, columnRaw, "
+        "columnExceptionPreserved, columnUnchangedAfterThrow, columnWrapped, "
+        "columnClamped, column.span === 1].join(',');");
+    if (reflectedTableValues.toString().contains("false"))
+    {
+        fprintf(stderr, "table span reflection failed: %s\n",
+                reflectedTableValues.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant listValues = part.executeScript(
+        "var ordered = document.getElementById('ordered');"
+        "var item = document.getElementById('item');"
+        "ordered.start = 4;"
+        "item.value = 5;"
+        "var listError = {};"
+        "var listExceptionPreserved = false;"
+        "try { ordered.start = {valueOf: function() { throw listError; }, "
+        "toString: function() { return '9'; }}; }"
+        "catch (error) { listExceptionPreserved = error === listError; }"
+        "var listStatePreserved = ordered.start === 4;"
+        "var itemError = {};"
+        "var itemExceptionPreserved = false;"
+        "try { item.value = {valueOf: function() { throw itemError; }, "
+        "toString: function() { return '9'; }}; }"
+        "catch (error) { itemExceptionPreserved = error === itemError; }"
+        "var itemStatePreserved = item.value === 5;"
+        "item.value = 1e100;"
+        "ordered.start = 1e100;"
+        "var wrappedListValues = item.value === 0 && ordered.start === 0;"
+        "item.value = 2147483648;"
+        "var itemSignedBoundary = item.value === -2147483648;"
+        "ordered.start = 4294967295;"
+        "var startSignedBoundary = ordered.start === -1;"
+        "listExceptionPreserved && listStatePreserved && itemExceptionPreserved && "
+        "itemStatePreserved && wrappedListValues && itemSignedBoundary && "
+        "startSignedBoundary;");
+    if (listValues.toString() != "true")
+    {
+        fprintf(stderr, "ordered-list indices did not apply ToInt32: %s\n",
+                listValues.toString().latin1());
+        return 1;
+    }
 
     return 0;
 }
