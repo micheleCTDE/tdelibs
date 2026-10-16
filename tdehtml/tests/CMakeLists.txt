@@ -17,6 +17,13 @@ tde_add_check_executable( tdehtmlselectremoveconversiontest
 
 add_dependencies( tdehtmlselectremoveconversiontest tdebuildsycoca )
 
+tde_add_check_executable( tdehtmldomintegerconversiontest
+  SOURCES htmldomintegerconversiontest.cpp
+  LINK tdehtml-shared
+)
+
+add_dependencies( tdehtmldomintegerconversiontest tdebuildsycoca )
+
 set( _select_remove_test_home "${CMAKE_CURRENT_BINARY_DIR}/select-remove-test-home" )
 add_test( NAME tdehtmlselectremoveconversiontest-sycoca
   COMMAND ${CMAKE_COMMAND} -E env
@@ -32,4 +39,12 @@ add_test( NAME tdehtml/tdehtmlselectremoveconversiontest
     "TMPDIR=${CMAKE_CURRENT_BINARY_DIR}"
     $<TARGET_FILE:tdehtmlselectremoveconversiontest> )
 set_tests_properties( tdehtml/tdehtmlselectremoveconversiontest PROPERTIES
+  FIXTURES_REQUIRED tdehtmlselectremoveconversiontest_home )
+
+add_test( NAME tdehtml/tdehtmldomintegerconversiontest
+  COMMAND ${CMAKE_COMMAND} -E env
+    "TDEHOME=${_select_remove_test_home}"
+    "TMPDIR=${CMAKE_CURRENT_BINARY_DIR}"
+    $<TARGET_FILE:tdehtmldomintegerconversiontest> )
+set_tests_properties( tdehtml/tdehtmldomintegerconversiontest PROPERTIES
   FIXTURES_REQUIRED tdehtmlselectremoveconversiontest_home )

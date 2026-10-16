@@ -2204,10 +2204,10 @@ Value KJS::HTMLElementFunction::tryCall(ExecState *exec, Object &thisObj, const 
         return Undefined();
       }
       else if (id == KJS::HTMLElement::SelectRemove) {
-        const double indexValue = args[0].toNumber(exec);
+        const int index = args[0].toInt32(exec);
         if (exec->hadException())
           return Undefined();
-        select.remove(int(indexValue));
+        select.remove(index);
         return Undefined();
       }
       else if (id == KJS::HTMLElement::SelectBlur) {
@@ -2239,7 +2239,13 @@ Value KJS::HTMLElementFunction::tryCall(ExecState *exec, Object &thisObj, const 
         return Undefined();
       }
       else if (id == KJS::HTMLElement::InputSetSelectionRange) {
-        input.setSelectionRange(args[0].toNumber(exec), args[1].toNumber(exec));
+        const unsigned long start = args[0].toUInt32(exec);
+        if (exec->hadException())
+          return Undefined();
+        const unsigned long end = args[1].toUInt32(exec);
+        if (exec->hadException())
+          return Undefined();
+        input.setSelectionRange(start, end);
         return Undefined();
       }
     }
@@ -2271,7 +2277,13 @@ Value KJS::HTMLElementFunction::tryCall(ExecState *exec, Object &thisObj, const 
         return Undefined();
       }
       else if (id == KJS::HTMLElement::TextAreaSetSelectionRange) {
-        textarea.setSelectionRange(args[0].toNumber(exec), args[1].toNumber(exec));
+        const unsigned long start = args[0].toUInt32(exec);
+        if (exec->hadException())
+          return Undefined();
+        const unsigned long end = args[1].toUInt32(exec);
+        if (exec->hadException())
+          return Undefined();
+        textarea.setSelectionRange(start, end);
         return Undefined();
       }
 
@@ -2427,12 +2439,39 @@ void KJS::HTMLElement::tryPut(ExecState *exec, const Identifier &propertyName, c
 
 void KJS::HTMLElement::putValueProperty(ExecState *exec, int token, const Value& value, int)
 {
+  DOM::HTMLElement element = static_cast<DOM::HTMLElement>(node);
+  if (element.elementId() == ID_INPUT) {
+    DOM::HTMLInputElement input = element;
+    if (token == InputSelectionStart || token == InputSelectionEnd) {
+      const unsigned long offset = value.toUInt32(exec);
+      if (exec->hadException())
+        return;
+      if (token == InputSelectionStart)
+        input.setSelectionStart(offset);
+      else
+        input.setSelectionEnd(offset);
+      return;
+    }
+  }
+  else if (element.elementId() == ID_TEXTAREA) {
+    DOM::HTMLTextAreaElement textarea = element;
+    if (token == TextAreaSelectionStart || token == TextAreaSelectionEnd) {
+      const unsigned long offset = value.toUInt32(exec);
+      if (exec->hadException())
+        return;
+      if (token == TextAreaSelectionStart)
+        textarea.setSelectionStart(offset);
+      else
+        textarea.setSelectionEnd(offset);
+      return;
+    }
+  }
+
   DOM::DOMString str = value.isA(NullType) ? DOM::DOMString() : value.toString(exec).string();
   DOMNode *kjsNode = new DOMNode(exec, KJS::toNode(value));
   // Need to create a Value wrapper to avoid leaking the KJS::DOMNode
   Value nodeValue(kjsNode);
   DOM::Node n = kjsNode->toNode();
-  DOM::HTMLElement element = static_cast<DOM::HTMLElement>(node);
 #ifdef KJS_VERBOSE
   kdDebug(6070) << "KJS::HTMLElement::putValueProperty "
                 << " thisTag=" << element.tagName().string()
@@ -2636,8 +2675,8 @@ void KJS::HTMLElement::putValueProperty(ExecState *exec, int token, const Value&
       case InputType:            { input.setType(str); return; }
       case InputUseMap:          { input.setUseMap(str); return; }
       case InputValue:           { input.setValue(str); return; }
-      case InputSelectionStart:  { input.setSelectionStart(value.toInteger(exec)); return; }
-      case InputSelectionEnd:    { input.setSelectionEnd  (value.toInteger(exec)); return; }
+      case InputSelectionStart:  { input.setSelectionStart(value.toUInt32(exec)); return; }
+      case InputSelectionEnd:    { input.setSelectionEnd  (value.toUInt32(exec)); return; }
       }
     }
     break;
@@ -2655,8 +2694,8 @@ void KJS::HTMLElement::putValueProperty(ExecState *exec, int token, const Value&
       case TextAreaTabIndex:        { textarea.setTabIndex(value.toInteger(exec)); return; }
       // read-only: type
       case TextAreaValue:           { textarea.setValue(str); return; }
-      case TextAreaSelectionStart:  { textarea.setSelectionStart(value.toInteger(exec)); return; }
-      case TextAreaSelectionEnd:    { textarea.setSelectionEnd  (value.toInteger(exec)); return; }
+      case TextAreaSelectionStart:  { textarea.setSelectionStart(value.toUInt32(exec)); return; }
+      case TextAreaSelectionEnd:    { textarea.setSelectionEnd  (value.toUInt32(exec)); return; }
       }
     }
     break;

@@ -283,6 +283,9 @@ Object NumberImp::toObject(ExecState *exec) const
 
 bool NumberImp::toUInt32(unsigned& uint32) const
 {
+  if (!(val >= 0.0 && val <= 4294967295.0))
+    return false;
+
   uint32 = (unsigned)val;
   return (double)uint32 == val;
 }

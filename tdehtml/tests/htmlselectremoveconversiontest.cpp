@@ -57,5 +57,19 @@ int main(int argc, char **argv)
         return 1;
     }
 
+    const TQVariant conversionResult = part.executeScript(
+        "s.remove(Infinity);"
+        "var nonFinite = s.options.length == 2 && s.options[0].text == 'b';"
+        "s.remove(4294967297);"
+        "var wrapped = s.options.length == 1 && s.options[0].text == 'b';"
+        "s.remove(NaN);"
+        "nonFinite && wrapped && s.options.length == 0;");
+
+    if (!conversionResult.toBool())
+    {
+        fprintf(stderr, "HTMLSelectElement.remove did not apply Web IDL long conversion\n");
+        return 1;
+    }
+
     return 0;
 }

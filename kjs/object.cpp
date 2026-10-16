@@ -311,12 +311,16 @@ Value ObjectImp::defaultValue(ExecState *exec, Type hint) const
     v = get(exec,toStringPropertyName);
   else
     v = get(exec,valueOfPropertyName);
+  if (exec->hadException())
+    return v;
 
   if (v.type() == ObjectType) {
     Object o = Object(static_cast<ObjectImp*>(v.imp()));
     if (o.implementsCall()) { // spec says "not primitive type" but ...
       Object thisObj = Object(const_cast<ObjectImp*>(this));
       Value def = o.call(exec,thisObj,List::empty());
+      if (exec->hadException())
+        return def;
       Type defType = def.type();
       if (defType == UnspecifiedType || defType == UndefinedType ||
           defType == NullType || defType == BooleanType ||
@@ -330,12 +334,16 @@ Value ObjectImp::defaultValue(ExecState *exec, Type hint) const
     v = get(exec,valueOfPropertyName);
   else
     v = get(exec,toStringPropertyName);
+  if (exec->hadException())
+    return v;
 
   if (v.type() == ObjectType) {
     Object o = Object(static_cast<ObjectImp*>(v.imp()));
     if (o.implementsCall()) { // spec says "not primitive type" but ...
       Object thisObj = Object(const_cast<ObjectImp*>(this));
       Value def = o.call(exec,thisObj,List::empty());
+      if (exec->hadException())
+        return def;
       Type defType = def.type();
       if (defType == UnspecifiedType || defType == UndefinedType ||
           defType == NullType || defType == BooleanType ||

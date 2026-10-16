@@ -629,7 +629,7 @@ Value DOMNodeProtoFunc::tryCall(ExecState *exec, Object &thisObj, const List &ar
       return Undefined();
     }
     case DOMNode::Item:
-      return getDOMNode(exec, node.childNodes().item(static_cast<unsigned long>(args[0].toNumber(exec))));
+      return getDOMNode(exec, node.childNodes().item(args[0].toUInt32(exec)));
   }
 
   return Undefined();
@@ -1059,7 +1059,7 @@ Value DOMDocumentProtoFunc::tryCall(ExecState *exec, Object &thisObj, const List
         DOM::NodeFilter filter;
         return getDOMNodeIterator(exec,
                                   doc.createNodeIterator(toNode(args[0]),
-                                                         (long unsigned int)(args[1].toNumber(exec)),
+                                                         args[1].toUInt32(exec),
                                                          filter,args[3].toBoolean(exec)));
     }
     else {
@@ -1070,12 +1070,12 @@ Value DOMDocumentProtoFunc::tryCall(ExecState *exec, Object &thisObj, const List
         DOM::NodeFilter filter = DOM::NodeFilter::createCustom(customFilter);
         return getDOMNodeIterator(exec,
           doc.createNodeIterator(
-            toNode(args[0]),(long unsigned int)(args[1].toNumber(exec)),
+            toNode(args[0]),args[1].toUInt32(exec),
             filter,args[3].toBoolean(exec)));
       }// else?
     }
   case DOMDocument::CreateTreeWalker:
-    return getDOMTreeWalker(exec,doc.createTreeWalker(toNode(args[0]),(long unsigned int)(args[1].toNumber(exec)),
+    return getDOMTreeWalker(exec,doc.createTreeWalker(toNode(args[0]),args[1].toUInt32(exec),
              toNodeFilter(args[2]),args[3].toBoolean(exec)));
   case DOMDocument::CreateEvent:
     return getDOMEvent(exec,doc.createEvent(s));
@@ -1791,23 +1791,52 @@ Value DOMCharacterDataProtoFunc::tryCall(ExecState *exec, Object &thisObj, const
   KJS_CHECK_THIS( KJS::DOMCharacterData, thisObj );
   DOM::CharacterData data = static_cast<DOMCharacterData *>(thisObj.imp())->toData();
   switch(id) {
-    case DOMCharacterData::SubstringData:
-      return String(data.substringData(args[0].toInteger(exec),args[1].toInteger(exec)));
+    case DOMCharacterData::SubstringData: {
+      const unsigned long offset = args[0].toUInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      const unsigned long count = args[1].toUInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      return String(data.substringData(offset, count));
+    }
     case DOMCharacterData::AppendData:
       data.appendData(args[0].toString(exec).string());
       return Undefined();
       break;
-    case DOMCharacterData::InsertData:
-      data.insertData(args[0].toInteger(exec),args[1].toString(exec).string());
+    case DOMCharacterData::InsertData: {
+      const unsigned long offset = args[0].toUInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      const UString value = args[1].toString(exec);
+      if (exec->hadException())
+        return Undefined();
+      data.insertData(offset, value.string());
       return  Undefined();
-      break;
-    case DOMCharacterData::DeleteData:
-      data.deleteData(args[0].toInteger(exec),args[1].toInteger(exec));
+    }
+    case DOMCharacterData::DeleteData: {
+      const unsigned long offset = args[0].toUInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      const unsigned long count = args[1].toUInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      data.deleteData(offset, count);
       return  Undefined();
-      break;
-    case DOMCharacterData::ReplaceData:
-      data.replaceData(args[0].toInteger(exec),args[1].toInteger(exec),args[2].toString(exec).string());
+    }
+    case DOMCharacterData::ReplaceData: {
+      const unsigned long offset = args[0].toUInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      const unsigned long count = args[1].toUInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      const UString value = args[2].toString(exec);
+      if (exec->hadException())
+        return Undefined();
+      data.replaceData(offset, count, value.string());
       return Undefined();
+    }
     default:
       break;
   }
@@ -1843,8 +1872,12 @@ Value DOMTextProtoFunc::tryCall(ExecState *exec, Object &thisObj, const List &ar
   KJS_CHECK_THIS( KJS::DOMText, thisObj );
   DOM::Text text = static_cast<DOMText *>(thisObj.imp())->toText();
   switch(id) {
-    case DOMText::SplitText:
-      return getDOMNode(exec,text.splitText(args[0].toInteger(exec)));
+    case DOMText::SplitText: {
+      const unsigned long offset = args[0].toUInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      return getDOMNode(exec,text.splitText(offset));
+    }
     default:
       break;
   }

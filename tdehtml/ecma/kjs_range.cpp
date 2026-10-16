@@ -105,14 +105,24 @@ Value DOMRangeProtoFunc::tryCall(ExecState *exec, Object &thisObj, const List &a
   Value result;
 
   switch (id) {
-    case DOMRange::SetStart:
-      range.setStart(toNode(args[0]),args[1].toInteger(exec));
+    case DOMRange::SetStart: {
+      DOM::Node node = toNode(args[0]);
+      const unsigned long offset = args[1].toUInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      range.setStart(node, offset);
       result = Undefined();
       break;
-    case DOMRange::SetEnd:
-      range.setEnd(toNode(args[0]),args[1].toInteger(exec));
+    }
+    case DOMRange::SetEnd: {
+      DOM::Node node = toNode(args[0]);
+      const unsigned long offset = args[1].toUInt32(exec);
+      if (exec->hadException())
+        return Undefined();
+      range.setEnd(node, offset);
       result = Undefined();
       break;
+    }
     case DOMRange::SetStartBefore:
       range.setStartBefore(toNode(args[0]));
       result = Undefined();
@@ -142,8 +152,14 @@ Value DOMRangeProtoFunc::tryCall(ExecState *exec, Object &thisObj, const List &a
       result = Undefined();
       break;
     case DOMRange::CompareBoundaryPoints:
-      result = Number(range.compareBoundaryPoints(static_cast<DOM::Range::CompareHow>(args[0].toInteger(exec)),toRange(args[1])));
+    {
+      const unsigned short how = static_cast<unsigned short>(args[0].toUInt32(exec));
+      if (exec->hadException())
+        return Undefined();
+      result = Number(range.compareBoundaryPoints(
+          static_cast<DOM::Range::CompareHow>(how), toRange(args[1])));
       break;
+    }
     case DOMRange::DeleteContents:
       range.deleteContents();
       result = Undefined();
