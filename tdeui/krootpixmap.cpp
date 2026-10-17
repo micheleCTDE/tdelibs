@@ -37,6 +37,7 @@ class KRootPixmapData
 {
 public:
     TQWidget *toplevel;
+    TQRect pixmapRect;
 #ifdef TQ_WS_X11
     TWinModule *twin;
 #endif
@@ -68,6 +69,7 @@ void KRootPixmap::init()
     m_bCustomPaint = false;
 
     connect(tdeApp, TQ_SIGNAL(backgroundChanged(int)), TQ_SLOT(slotBackgroundChanged(int)));
+    connect(m_pWidget, TQ_SIGNAL(destroyed()), TQ_SLOT(slotWidgetDestroyed()));
     connect(m_pTimer, TQ_SIGNAL(timeout()), TQ_SLOT(repaint()));
 #ifdef TQ_WS_X11
     connect(m_pPixmap, TQ_SIGNAL(done(bool)), TQ_SLOT(slotDone(bool)));
@@ -104,7 +106,7 @@ int KRootPixmap::currentDesktop() const
 
 void KRootPixmap::start()
 {
-    if (m_bActive)
+    if (m_bActive || !m_pWidget)
 	return;
 
     m_bActive = true;
@@ -145,8 +147,14 @@ void KRootPixmap::setBlurEffect(double radius, double sigma)
     m_BlurSigma = sigma;
 }
 
-bool KRootPixmap::eventFilter(TQObject *, TQEvent *event)
+bool KRootPixmap::eventFilter(TQObject *object, TQEvent *event)
 {
+    if ((event->type() == TQEvent::Destroy) && (object == m_pWidget))
+    {
+	slotWidgetDestroyed();
+	return false;
+    }
+
     // Initialise after the first show or paint event on the managed widget.
     if (!m_bInit && ((event->type() == TQEvent::Show) || (event->type() == TQEvent::Paint)))
     {
@@ -181,8 +189,21 @@ bool KRootPixmap::eventFilter(TQObject *, TQEvent *event)
     return false; // always continue processing
 }
 
+void KRootPixmap::slotWidgetDestroyed()
+{
+    m_pTimer->stop();
+    m_bActive = false;
+    if (d->toplevel && (d->toplevel != m_pWidget))
+	d->toplevel->removeEventFilter(this);
+    d->toplevel = 0;
+    m_pWidget = 0;
+}
+
 void KRootPixmap::desktopChanged(int desktop)
 {
+    if (!m_pWidget)
+	return;
+
     if (wallpaperForDesktop(m_Desk) == wallpaperForDesktop(desktop) &&
 	!wallpaperForDesktop(m_Desk).isNull())
 	return;
@@ -196,6 +217,9 @@ void KRootPixmap::desktopChanged(int desktop)
 
 void KRootPixmap::desktopChanged( WId window, unsigned int properties )
 {
+    if (!m_pWidget)
+	return;
+
 #ifdef TQ_WS_X11
     if( !(properties & NET::WMDesktop) ||
 	(window != m_pWidget->topLevelWidget()->winId()))
@@ -214,6 +238,9 @@ void KRootPixmap::repaint()
 
 void KRootPixmap::repaint(bool force)
 {
+    if (!m_pWidget)
+	return;
+
     TQPoint p1 = m_pWidget->mapToGlobal(m_pWidget->rect().topLeft());
     TQPoint p2 = m_pWidget->mapToGlobal(m_pWidget->rect().bottomRight());
     if (!force && (m_Rect == TQRect(p1, p2)))
@@ -239,7 +266,8 @@ void KRootPixmap::repaint(bool force)
     }
 
     // TDESharedPixmap will correctly generate a tile for us.
-    m_pPixmap->loadFromShared(pixmapName(m_Desk), m_Rect);
+    if (m_pPixmap->loadFromShared(pixmapName(m_Desk), m_Rect))
+	d->pixmapRect = m_Rect;
 #else
 	m_Desk = currentDesktop();
     // !x11 note: tile is not generated!
@@ -299,8 +327,16 @@ void KRootPixmap::slotDone(bool success)
     if (!success)
     {
 	kdWarning(270) << k_lineinfo << "loading of desktop background failed.\n";
+    }
+
+    if (m_bActive && (m_Rect != d->pixmapRect))
+    {
+	repaint(true);
 	return;
     }
+
+    if (!success)
+	return;
 
     // We need to test active as the pixmap might become available
     // after the widget has been destroyed.

@@ -47,3 +47,31 @@ set( check_PROGS
 foreach( PROG ${test_PROGS} )
   tde_add_check_executable( ${PROG} AUTOMOC LINK tdeui-shared )
 endforeach( PROG ${test_PROGS} )
+
+
+##### shared pixmap lifecycle test ################
+
+find_package( X11 REQUIRED )
+find_program( XVFB_RUN_EXECUTABLE xvfb-run )
+find_program( XAUTH_EXECUTABLE xauth )
+
+include_directories( ${X11_INCLUDE_DIR} )
+
+if( NOT XVFB_RUN_EXECUTABLE OR NOT XAUTH_EXECUTABLE )
+  message( FATAL_ERROR
+    "BUILD_TDEUI_TESTS requires xvfb-run and xauth for the shared pixmap tests." )
+endif( )
+
+tde_add_check_executable( ksharedpixmap_lifecycle_test AUTOMOC
+  LINK tdeui-shared ${X11_LIBRARIES} )
+
+set( _sharedpixmap_test_scenarios
+  valid invalid-geometry bad-type bad-format bad-size property-new-value
+  geometry-pending destroy-pending kroot-geometry-pending
+  kroot-destroy-pending )
+
+foreach( _scenario ${_sharedpixmap_test_scenarios} )
+  add_test( NAME "tdeui/ksharedpixmap_${_scenario}"
+    COMMAND ${XVFB_RUN_EXECUTABLE} -a
+      $<TARGET_FILE:ksharedpixmap_lifecycle_test> ${_scenario} )
+endforeach( _scenario ${_sharedpixmap_test_scenarios} )

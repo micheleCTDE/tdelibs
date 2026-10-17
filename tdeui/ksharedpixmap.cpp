@@ -97,22 +97,22 @@ bool TDESharedPixmap::isAvailable(const TQString & name) const
 
 bool TDESharedPixmap::loadFromShared(const TQString & name, const TQRect & rect)
 {
-    d->rect = rect;
     if (d->selection != None)
 	// already active
 	return false;
 
-    TQPixmap::resize(0, 0); // invalidate
-
     TQString str = TQString("KDESHPIXMAP:%1").arg(name);
-    d->selection = XInternAtom(tqt_xdisplay(), str.latin1(), true);
-    if (d->selection == None)
+
+    Atom selection = XInternAtom(tqt_xdisplay(), str.latin1(), true);
+    if (selection == None)
 	return false;
-    if (XGetSelectionOwner(tqt_xdisplay(), d->selection) == None)
-    {
-	d->selection = None;
+
+    if (XGetSelectionOwner(tqt_xdisplay(), selection) == None)
 	return false;
-    }
+
+    d->rect = rect;
+    TQPixmap::resize(0, 0); // invalidate
+    d->selection = selection;
 
     XConvertSelection(tqt_xdisplay(), d->selection, d->pixmap, d->target,
 	    winId(), CurrentTime);
@@ -129,10 +129,11 @@ bool TDESharedPixmap::x11Event(XEvent *event)
     if (ev->selection != d->selection)
 	return false;
 
-    if ((ev->target != d->pixmap) || (ev->property == None))
+    if ((ev->target != d->pixmap) || (ev->property != d->target))
     {
 	kdWarning(270) << k_funcinfo << "illegal selection notify event.\n";
 	d->selection = None;
+	XDeleteProperty(tqt_xdisplay(), winId(), d->target);
 	emit done(false);
 	return true;
     }
@@ -144,13 +145,20 @@ bool TDESharedPixmap::x11Event(XEvent *event)
     unsigned char *pixmap_id = nullptr;
     Atom type;
 
-    XGetWindowProperty(tqt_xdisplay(), winId(), ev->property, 0, 1, false,
-	    d->pixmap, &type, &format, &nitems, &ldummy,
+    const int property_status = XGetWindowProperty(tqt_xdisplay(), winId(),
+	    d->target, 0, 1, false, d->pixmap, &type, &format, &nitems, &ldummy,
 	    &pixmap_id);
 
-    if (nitems != 1 || !pixmap_id)
+    if (property_status != Success || type != d->pixmap || format != 32 ||
+	nitems != 1 || ldummy != 0 || !pixmap_id)
     {
-	kdWarning(270) << k_funcinfo << "could not read property, nitems = " << nitems << "\n";
+	kdWarning(270) << k_funcinfo << "could not read pixmap property, status = "
+	    << property_status << ", type = " << type << ", format = " << format
+	    << ", nitems = " << nitems << ", bytes_after = " << ldummy << "\n";
+	if (pixmap_id)
+	    XFree(pixmap_id);
+	d->selection = None;
+	XDeleteProperty(tqt_xdisplay(), winId(), d->target);
 	emit done(false);
 	return true;
     }
@@ -160,8 +168,13 @@ bool TDESharedPixmap::x11Event(XEvent *event)
     void *drawable_id = (void *) pixmap_id;
     Drawable pixmap = *(Drawable*) drawable_id;
 
-    if (!XGetGeometry(tqt_xdisplay(), pixmap, &root, &dummy, &dummy, &width, &height, &udummy, &udummy)) {
-        return false;
+    if (!XGetGeometry(tqt_xdisplay(), pixmap, &root, &dummy, &dummy, &width,
+	    &height, &udummy, &udummy) || !width || !height) {
+	XFree(pixmap_id);
+	d->selection = None;
+	XDeleteProperty(tqt_xdisplay(), winId(), d->target);
+	emit done(false);
+	return true;
     }
 
     if (d->rect.isEmpty())
@@ -171,7 +184,7 @@ bool TDESharedPixmap::x11Event(XEvent *event)
 		0, 0, width, height, 0, 0);
 
         XFree(pixmap_id);
-	XDeleteProperty(tqt_xdisplay(), winId(), ev->property);
+	XDeleteProperty(tqt_xdisplay(), winId(), d->target);
 	d->selection = None;
 	emit done(true);
 	return true;
@@ -217,7 +230,7 @@ bool TDESharedPixmap::x11Event(XEvent *event)
     XFree(pixmap_id);
 
     d->selection = None;
-    XDeleteProperty(tqt_xdisplay(), winId(), ev->property);
+    XDeleteProperty(tqt_xdisplay(), winId(), d->target);
     emit done(true);
     return true;
 }
