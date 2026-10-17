@@ -2394,9 +2394,12 @@ Value KJS::HTMLElementFunction::tryCall(ExecState *exec, Object &thisObj, const 
         return Undefined();
       }
       else if (id == KJS::HTMLElement::TableInsertRow) {
-        const int index = args[0].toInt32(exec);
-        if (exec->hadException())
-          return Undefined();
+        int index = -1;
+        if (args.size() && !args[0].isA(UndefinedType)) {
+          index = args[0].toInt32(exec);
+          if (exec->hadException())
+            return Undefined();
+        }
         return getDOMNode(exec,table.insertRow(index));
       }
       else if (id == KJS::HTMLElement::TableDeleteRow) {
@@ -2413,9 +2416,12 @@ Value KJS::HTMLElementFunction::tryCall(ExecState *exec, Object &thisObj, const 
     case ID_TFOOT: {
       DOM::HTMLTableSectionElement tableSection = element;
       if (id == KJS::HTMLElement::TableSectionInsertRow) {
-        const int index = args[0].toInt32(exec);
-        if (exec->hadException())
-          return Undefined();
+        int index = -1;
+        if (args.size() && !args[0].isA(UndefinedType)) {
+          index = args[0].toInt32(exec);
+          if (exec->hadException())
+            return Undefined();
+        }
         return getDOMNode(exec,tableSection.insertRow(index));
       }
       else if (id == KJS::HTMLElement::TableSectionDeleteRow) {
@@ -2430,9 +2436,12 @@ Value KJS::HTMLElementFunction::tryCall(ExecState *exec, Object &thisObj, const 
     case ID_TR: {
       DOM::HTMLTableRowElement tableRow = element;
       if (id == KJS::HTMLElement::TableRowInsertCell) {
-        const int index = args[0].toInt32(exec);
-        if (exec->hadException())
-          return Undefined();
+        int index = -1;
+        if (args.size() && !args[0].isA(UndefinedType)) {
+          index = args[0].toInt32(exec);
+          if (exec->hadException())
+            return Undefined();
+        }
         return getDOMNode(exec,tableRow.insertCell(index));
       }
       else if (id == KJS::HTMLElement::TableRowDeleteCell) {

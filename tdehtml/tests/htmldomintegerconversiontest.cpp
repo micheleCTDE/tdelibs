@@ -33,6 +33,10 @@ int main(int argc, char **argv)
                "<tr id='row'><td id='cell' colspan='2147483648' "
                "rowspan='999999999999999999999999999'>one</td></tr>"
                "<tr><td>two</td></tr></tbody></table>"
+               "<table id='insertionTable'><tbody id='insertionSection'>"
+               "<tr id='insertionRow'><td>A</td><td>B</td></tr>"
+               "<tr id='insertionSecondRow'><td>C</td></tr>"
+               "</tbody></table>"
                "<ol id='ordered'><li id='item'>one</li></ol>"
                "</body></html>");
     part.end();
@@ -291,6 +295,91 @@ int main(int argc, char **argv)
         return 1;
     }
 
+    const TQVariant optionalTableIndices = part.executeScript(
+        "var optionalTable = document.getElementById('insertionTable');"
+        "var optionalSection = document.getElementById('insertionSection');"
+        "var optionalRow = document.getElementById('insertionRow');"
+        "var omittedRow = optionalTable.insertRow();"
+        "var omittedTableAppends = optionalTable.rows.length === 3 && "
+        "optionalTable.rows.item(2) === omittedRow;"
+        "var undefinedRow = optionalTable.insertRow(undefined);"
+        "var undefinedTableAppends = optionalTable.rows.length === 4 && "
+        "optionalTable.rows.item(3) === undefinedRow;"
+        "var negativeOneRow = optionalTable.insertRow(-1);"
+        "var negativeOneAppends = optionalTable.rows.item(4) === negativeOneRow;"
+        "var indexedRow = optionalTable.insertRow(1);"
+        "var validIndexInserts = optionalTable.rows.item(1) === indexedRow;"
+        "var omittedSectionRow = optionalSection.insertRow();"
+        "var omittedSectionAppends = optionalSection.rows.item("
+        "optionalSection.rows.length - 1) === omittedSectionRow;"
+        "var undefinedSectionRow = optionalSection.insertRow(undefined);"
+        "var undefinedSectionAppends = optionalSection.rows.item("
+        "optionalSection.rows.length - 1) === undefinedSectionRow;"
+        "var omittedCell = optionalRow.insertCell();"
+        "var omittedCellAppends = optionalRow.cells.item(2) === omittedCell;"
+        "var undefinedCell = optionalRow.insertCell(undefined);"
+        "var undefinedCellAppends = optionalRow.cells.item(3) === undefinedCell;"
+        "var negativeOneCell = optionalRow.insertCell(-1);"
+        "var negativeOneCellAppends = optionalRow.cells.item(4) === negativeOneCell;"
+        "var indexedCell = optionalRow.insertCell(1);"
+        "var validCellIndexInserts = optionalRow.cells.item(1) === indexedCell;"
+        "[omittedTableAppends, undefinedTableAppends, negativeOneAppends, "
+        "validIndexInserts, omittedSectionAppends, undefinedSectionAppends, "
+        "omittedCellAppends, undefinedCellAppends, negativeOneCellAppends, "
+        "validCellIndexInserts].join(',');");
+    if (optionalTableIndices.toString() !=
+        "true,true,true,true,true,true,true,true,true,true")
+    {
+        fprintf(stderr, "optional table insertion indices did not default to -1: %s\n",
+                optionalTableIndices.toString().latin1());
+        return 1;
+    }
+
+    const TQVariant tableInsertionBoundaries = part.executeScript(
+        "var table = document.getElementById('insertionTable');"
+        "var section = document.getElementById('insertionSection');"
+        "var row = document.getElementById('insertionRow');"
+        "var nanRow = table.insertRow(NaN);"
+        "var nanRowAtZero = table.rows.item(0) === nanRow;"
+        "var infinityRow = table.insertRow(Infinity);"
+        "var infinityRowAtZero = table.rows.item(0) === infinityRow;"
+        "var fractionalRow = table.insertRow(1.9);"
+        "var fractionalRowAtOne = table.rows.item(1) === fractionalRow;"
+        "var wrappedNegativeRow = table.insertRow(4294967295);"
+        "var wrappedNegativeAppends = table.rows.item(table.rows.length - 1) === "
+        "wrappedNegativeRow;"
+        "var rowsBeforeSignedBoundary = table.rows.length;"
+        "var signedBoundaryRejected = false;"
+        "try { table.insertRow(2147483648); }"
+        "catch (error) { signedBoundaryRejected = true; }"
+        "var tableStateUnchanged = table.rows.length === rowsBeforeSignedBoundary;"
+        "var nanCell = row.insertCell(NaN);"
+        "var nanCellAtZero = row.cells.item(0) === nanCell;"
+        "var infinityCell = row.insertCell(Infinity);"
+        "var infinityCellAtZero = row.cells.item(0) === infinityCell;"
+        "var fractionalCell = row.insertCell(1.9);"
+        "var fractionalCellAtOne = row.cells.item(1) === fractionalCell;"
+        "var wrappedNegativeCell = row.insertCell(4294967295);"
+        "var wrappedNegativeCellAppends = row.cells.item(row.cells.length - 1) === "
+        "wrappedNegativeCell;"
+        "var cellsBeforeSignedBoundary = row.cells.length;"
+        "var cellSignedBoundaryRejected = false;"
+        "try { row.insertCell(2147483648); }"
+        "catch (error) { cellSignedBoundaryRejected = true; }"
+        "[nanRowAtZero, infinityRowAtZero, fractionalRowAtOne, "
+        "wrappedNegativeAppends, signedBoundaryRejected, tableStateUnchanged, "
+        "nanCellAtZero, infinityCellAtZero, fractionalCellAtOne, "
+        "wrappedNegativeCellAppends, cellSignedBoundaryRejected, "
+        "row.cells.length === cellsBeforeSignedBoundary, "
+        "section.rows.length === table.rows.length].join(',');");
+    if (tableInsertionBoundaries.toString() !=
+        "true,true,true,true,true,true,true,true,true,true,true,true,true")
+    {
+        fprintf(stderr, "table insertion integer boundaries failed: %s\n",
+                tableInsertionBoundaries.toString().latin1());
+        return 1;
+    }
+
     const TQVariant tableExceptionMethods = part.executeScript(
         "var table = document.getElementById('table');"
         "var section = document.getElementById('section');"
@@ -299,10 +388,16 @@ int main(int argc, char **argv)
         "var sectionRowsBefore = section.rows.length;"
         "var cellsBefore = row.cells.length;"
         "var conversionError = {};"
+        "var stringConversionError = {};"
         "var valueOfCalls = 0;"
         "var toStringCalls = 0;"
+        "var stringValueOfCalls = 0;"
+        "var stringToStringCalls = 0;"
         "var throwingIndex = {valueOf: function() { valueOfCalls++; "
         "throw conversionError; }, toString: function() { toStringCalls++; return '0'; }};"
+        "var throwingStringIndex = {valueOf: function() { stringValueOfCalls++; "
+        "return {}; }, toString: function() { stringToStringCalls++; "
+        "throw stringConversionError; }};"
         "var tableInsertPreserved = false;"
         "try { table.insertRow(throwingIndex); }"
         "catch (error) { tableInsertPreserved = error === conversionError; }"
@@ -318,12 +413,24 @@ int main(int argc, char **argv)
         "var cellInsertPreserved = false;"
         "try { row.insertCell(throwingIndex); }"
         "catch (error) { cellInsertPreserved = error === conversionError; }"
+        "var tableStringInsertPreserved = false;"
+        "try { table.insertRow(throwingStringIndex); }"
+        "catch (error) { tableStringInsertPreserved = error === stringConversionError; }"
+        "var sectionStringInsertPreserved = false;"
+        "try { section.insertRow(throwingStringIndex); }"
+        "catch (error) { sectionStringInsertPreserved = error === stringConversionError; }"
+        "var cellStringInsertPreserved = false;"
+        "try { row.insertCell(throwingStringIndex); }"
+        "catch (error) { cellStringInsertPreserved = error === stringConversionError; }"
         "var cellDeletePreserved = false;"
         "try { row.deleteCell(throwingIndex); }"
         "catch (error) { cellDeletePreserved = error === conversionError; }"
         "tableInsertPreserved && tableDeletePreserved && sectionInsertPreserved && "
         "sectionDeletePreserved && cellInsertPreserved && cellDeletePreserved && "
+        "tableStringInsertPreserved && sectionStringInsertPreserved && "
+        "cellStringInsertPreserved && "
         "valueOfCalls === 6 && toStringCalls === 0 && table.rows.length === rowsBefore && "
+        "stringValueOfCalls === 3 && stringToStringCalls === 3 && "
         "section.rows.length === sectionRowsBefore && row.cells.length === cellsBefore;");
     if (tableExceptionMethods.toString() != "true")
     {
