@@ -1254,7 +1254,7 @@ void RenderSelect::updateSelection()
     }
     else {
         bool found = false;
-        unsigned firstOption = listItems.size();
+        int selectedIndex = -1;
         i = listItems.size();
         while (i--)
             if (listItems[i]->id() == ID_OPTION) {
@@ -1262,12 +1262,15 @@ void RenderSelect::updateSelection()
                     static_cast<HTMLOptionElementImpl*>(listItems[i])->m_selected = false;
                 else if (static_cast<HTMLOptionElementImpl*>(listItems[i])->selected()) {
                     static_cast<KComboBox*>( m_widget )->setCurrentItem(i);
+                    selectedIndex = i;
                     found = true;
                 }
-                firstOption = i;
             }
 
-        Q_ASSERT(firstOption == listItems.size() || found);
+        KComboBox *comboBox = static_cast<KComboBox*>(m_widget);
+        if (!found)
+            comboBox->clearCurrentItem();
+        Q_ASSERT(comboBox->currentItem() == selectedIndex);
     }
 
     m_selectionChanged = false;
