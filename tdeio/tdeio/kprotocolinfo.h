@@ -105,7 +105,7 @@ public:
   /**
    * Returns the library / executable to open for the protocol @p protocol
    * Example : "tdeio_ftp", meaning either the executable "tdeio_ftp" or
-   * the library "tdeio_ftp.la" (recommended), whichever is available.
+   * the library "tdeio_ftp.so" (recommended), whichever is available.
    *
    * This corresponds to the "exec=" field in the protocol description file.
    * @param protocol the protocol to check

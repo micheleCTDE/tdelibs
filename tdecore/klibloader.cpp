@@ -333,43 +333,67 @@ KLibLoader::~KLibLoader()
     d = 0L;
 }
 
-static inline TQCString makeLibName( const char* name )
+static TQStringList makeLibraryCandidates( const TQCString& name )
 {
-    TQCString libname(name);
-    // only append ".la" if there is no extension
-    // this allows to load non-libtool libraries as well
-    // (mhk, 20000228)
-    int pos = libname.findRev('/');
+    // Build the list of possible file names for a library.
+    // Native shared objects (.so) are preferred; the legacy libtool
+    // .la indirection is kept as a fallback for compatibility.
+    // Only append an extension if there is none, this allows
+    // to load non-libtool libraries as well (mhk, 20000228)
+    TQStringList candidates;
+    int pos = name.findRev('/');
     if (pos < 0)
+    {
       pos = 0;
-    if (libname.find('.', pos) < 0)
-      libname += ".la";
-    return libname;
+    }
+    if (name.find('.', pos) < 0)
+    {
+      // no extension given
+      candidates << TQString(name) + ".so" << TQString(name) + ".la";
+    }
+    else if (name.right(3) == ".la")
+    {
+      // legacy libtool name passed explicitly: prefer the .so variant
+      candidates << TQString(name.left(name.length() - 3)) + ".so" << TQString(name);
+    }
+    else
+    {
+      // explicit extension (e.g. ".so"): use the name as given
+      candidates << TQString(name);
+    }
+    return candidates;
 }
 
 //static
 TQString KLibLoader::findLibrary( const char * name, const TDEInstance * instance )
 {
-    TQCString libname = makeLibName( name );
+    const TQStringList candidates = makeLibraryCandidates( name );
 
-    // only look up the file if it is not an absolute filename
-    // (mhk, 20000228)
-    TQString libfile;
-    if (!TQDir::isRelativePath(libname))
-      libfile = TQFile::decodeName( libname );
-    else
+    // do not look up the file if it is an absolute filename (mhk, 20000228)
+    if (!TQDir::isRelativePath(candidates[0]))
     {
-      libfile = instance->dirs()->findResource( "module", libname );
-      if ( libfile.isEmpty() )
+      return TQFile::decodeName(candidates[0].local8Bit());
+    }
+
+    for (const TQString &candidate : candidates)
+    {
+      TQString libfile = instance->dirs()->findResource("module", candidate);
+      if (libfile.isEmpty())
       {
-        libfile = instance->dirs()->findResource( "lib", libname );
+        libfile = instance->dirs()->findResource("lib", candidate);
 #ifndef NDEBUG
-        if ( !libfile.isEmpty() && libname.left(3) == "lib" ) // don't warn for tdeinit modules
-          kdDebug(150) << "library " << libname << " not found under 'module' but under 'lib'" << endl;
+        if (!libfile.isEmpty() && candidate.left(3) == "lib") // don't warn for tdeinit modules
+        {
+          kdDebug(150) << "library " << candidate << " not found under 'module' but under 'lib'" << endl;
+        }
 #endif
       }
+      if (!libfile.isEmpty())
+      {
+        return libfile;
+      }
     }
-    return libfile;
+    return TQString::null;
 }
 
 
@@ -420,11 +444,10 @@ KLibrary* KLibLoader::library( const char *name )
       TQString libfile = findLibrary( name );
       if ( libfile.isEmpty() )
       {
-        const TQCString libname = makeLibName( name );
 #ifndef NDEBUG
-        kdDebug(150) << "library=" << name << ": No file named " << libname << " found in paths." << endl;
+        kdDebug(150) << "library=" << name << ": No file named " << name << ".{so,la} found in paths." << endl;
 #endif
-        d->errorMessage = i18n("Library files for \"%1\" not found in paths.").arg(TQString(libname));
+        d->errorMessage = i18n("Library files for \"%1\" not found in paths.").arg(TQString(name));
         return 0;
       }
 

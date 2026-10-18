@@ -54,7 +54,7 @@ namespace KUnitTest
     void Runner::loadModules(const TQString &folder, const TQString &query)
     {
         TQRegExp reQuery(query);
-        TQDir dir(folder, "tdeunittest_*.la");
+        TQDir dir(folder, "tdeunittest_*.so");
 
         // Add the folder to the "module" resource such that the KLibLoader can
         // find the modules in this folder.
@@ -71,7 +71,7 @@ namespace KUnitTest
 
             if ( reQuery.search(module) != -1 )
             {
-                // strip the .la extension
+                // strip the .so extension
                 module.truncate(module.length()-3);
                 KLibFactory *factory = KLibLoader::self()->factory(module.local8Bit());
                 if ( factory )

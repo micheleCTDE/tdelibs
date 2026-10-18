@@ -427,14 +427,6 @@ TQString TDEStandardDirs::findResourceDir( const char *type,
     for (TQStringList::ConstIterator it = candidates.begin();
       it != candidates.end(); ++it) {
       if (exists(*it + filename)) {
-#ifdef TQ_WS_WIN //this ensures we're using installed .la files
-          if ((*it).isEmpty() && filename.right(3)==".la") {
-#ifndef NDEBUG
-              fprintf(stderr, "TDEStandardDirs::findResourceDir() found .la in cwd: skipping. (fname=%s)\n", filename.ascii());
-#endif
-              continue;
-          }
-#endif //TQ_WS_WIN
           return *it;
       }
     }

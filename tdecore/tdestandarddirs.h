@@ -210,11 +210,11 @@ public:
 	 * @li All absolute paths (most recent first).
 	 *
 	 * The filename should be a filename relative to the base dir
-	 * for resources. So is a way to get the path to libtdecore.la
-	 * to findResource("lib", "libtdecore.la"). TDEStandardDirs will
+	 * for resources. So is a way to get the path to libtdecore.so
+	 * to findResource("lib", "libtdecore.so"). TDEStandardDirs will
 	 * then look into the subdir lib of all elements of all prefixes
-	 * ($TDEDIRS) for a file libtdecore.la and return the path to
-	 * the first one it finds (e.g. /opt/trinity/lib/libtdecore.la)
+	 * ($TDEDIRS) for a file libtdecore.so and return the path to
+	 * the first one it finds (e.g. /opt/trinity/lib/libtdecore.so)
 	 *
 	 * @param type The type of the wanted resource
 	 * @param filename A relative filename of the resource.
@@ -286,8 +286,8 @@ public:
 	 * that have been installed into the same directory without
 	 * having to look for each file.
 	 *
-	 * findResourceDir("lib", "libtdecore.la") would return the
-	 * path of the subdir libtdecore.la is found first in
+	 * findResourceDir("lib", "libtdecore.so") would return the
+	 * path of the subdir libtdecore.so is found first in
 	 * (e.g. /opt/trinity/lib/)
 	 *
 	 * @param type The type of the wanted resource

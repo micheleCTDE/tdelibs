@@ -67,7 +67,7 @@ public:
 
     /**
      * Returns the file name of the library.
-     * @return The filename of the library, for example "/opt/kde2&/lib/libkspread.la"
+     * @return The filename of the library, for example "/opt/trinity/lib/libkspread.so"
      */
     TQString fileName() const;
 
@@ -159,15 +159,8 @@ public:
      * This is a convenience function that returns the factory immediately
      * @param libname  This is the library name without extension. Usually that is something like
      *                 "libkspread". The function will then search for a file named
-     *                 "libkspread.la" in the KDE library paths.
-     *                 The *.la files are created by libtool and contain
-     *                 important information especially about the libraries dependencies
-     *                 on other shared libs. Loading a "libfoo.so" could not solve the
-     *                 dependencies problem.
-     *
-     *                 You can, however, give a library name ending in ".so"
-     *                 (or whatever is used on your platform), and the library
-     *                 will be loaded without resolving dependencies. Use with caution.
+     *                 "libname.so" in the TDE library paths, falling back to the
+     *                 legacy libtool file "libname.la" for compatibility.
      * @return the KLibFactory, or 0 if the library does not exist or it does
      *         not have a factory
      * @see library
@@ -180,15 +173,8 @@ public:
      *
      * @param libname  This is the library name without extension. Usually that is something like
      *                 "libkspread". The function will then search for a file named
-     *                 "libkspread.la" in the KDE library paths.
-     *                 The *.la files are created by libtool and contain
-     *                 important information especially about the libraries dependencies
-     *                 on other shared libs. Loading a "libfoo.so" could not solve the
-     *                 dependencies problem.
-     *
-     *                 You can, however, give a library name ending in ".so"
-     *                 (or whatever is used on your platform), and the library
-     *                 will be loaded without resolving dependencies. Use with caution.
+     *                 "libname.so" in the TDE library paths, falling back to the
+     *                 legacy libtool file "libname.la" for compatibility.
      * @return KLibrary is invalid (0) when the library couldn't be dlopened. in such
      * a case you can retrieve the error message by calling KLibLoader::lastErrorMessage()
      *
@@ -202,17 +188,10 @@ public:
      * globally accessible so libraries with dependencies can be loaded
      * sequentially.
      *
-     * @param name     This is the library name without extension. Usually that is something like
+     * @param libname  This is the library name without extension. Usually that is something like
      *                 "libkspread". The function will then search for a file named
-     *                 "libkspread.la" in the KDE library paths.
-     *                 The *.la files are created by libtool and contain
-     *                 important information especially about the libraries dependencies
-     *                 on other shared libs. Loading a "libfoo.so" could not solve the
-     *                 dependencies problem.
-     *
-     *                 You can, however, give a library name ending in ".so"
-     *                 (or whatever is used on your platform), and the library
-     *                 will be loaded without resolving dependencies. Use with caution.
+     *                 "libname.so" in the TDE library paths, falling back to the
+     *                 legacy libtool file "libname.la" for compatibility.
      * @return KLibrariy is invalid (0) when the library couldn't be dlopened. in such
      * a case you can retrieve the error message by calling KLibLoader::lastErrorMessage()
      *
@@ -233,15 +212,8 @@ public:
      * Unloads the library with the given name.
      * @param libname  This is the library name without extension. Usually that is something like
      *                 "libkspread". The function will then search for a file named
-     *                 "libkspread.la" in the KDE library paths.
-     *                 The *.la files are created by libtool and contain
-     *                 important information especially about the libraries dependencies
-     *                 on other shared libs. Loading a "libfoo.so" could not solve the
-     *                 dependencies problem.
-     *
-     *                 You can, however, give a library name ending in ".so"
-     *                 (or whatever is used on your platform), and the library
-     *                 will be loaded without resolving dependencies. Use with caution.
+     *                 "libname.so" in the TDE library paths, falling back to the
+     *                 legacy libtool file "libname.la" for compatibility.
      */
     virtual void unloadLibrary( const char *libname );
 
@@ -270,7 +242,8 @@ public:
      * wants to open modules.
      * @param name of the library. If it is not a path, the function searches in
      *             the "module" and "lib" resources. If there is no extension,
-     *             ".la" will be appended.
+     *             ".so" will be appended (the legacy ".la" is also tried as
+     *             a fallback).
      * @param instance a TDEInstance used to get the standard paths
      */
     static TQString findLibrary( const char * name, const TDEInstance * instance = TDEGlobal::instance() );

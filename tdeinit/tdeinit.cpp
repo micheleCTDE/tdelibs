@@ -444,11 +444,16 @@ static pid_t launch(int argc, const char *_name, const char *args,
   TQCString execpath;
   if (_name[0] != '/')
   {
-     /* Relative name without '.la' */
+     /* Relative name without extension: try .so, fall back to legacy .la */
      name = _name;
-     lib = name + ".la";
+     lib = name + ".so";
      exec = name;
      libpath = TQFile::encodeName(KLibLoader::findLibrary( lib, s_instance ));
+     if (libpath.isEmpty())
+     {
+        lib = name + ".la";
+        libpath = TQFile::encodeName(KLibLoader::findLibrary( lib, s_instance ));
+     }
      execpath = execpath_avoid_loops( exec, envc, envs, avoid_loops );
   }
   else
@@ -457,7 +462,7 @@ static pid_t launch(int argc, const char *_name, const char *args,
      name = _name;
      name = name.mid( name.findRev('/') + 1);
      exec = _name;
-     if (lib.right(3) == ".la")
+     if (lib.right(3) == ".so" || lib.right(3) == ".la")
         libpath = lib;
      else
         execpath = exec;
@@ -1799,7 +1804,7 @@ int main(int argc, char **argv, char **envp)
 #ifndef __CYGWIN__
    if (!d.suicide && !getenv("TDE_IS_PRELINKED"))
    {
-      TQString konq = locate("lib", "libkonq.la", s_instance);
+      TQString konq = KLibLoader::findLibrary("libkonq", s_instance);
       if (!konq.isEmpty())
 	  (void) lt_dlopen(TQFile::encodeName(konq).data());
    }

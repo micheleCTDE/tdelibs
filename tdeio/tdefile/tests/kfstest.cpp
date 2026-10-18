@@ -141,7 +141,7 @@ int main(int argc, char **argv)
     else {
 	KFileDialog dlg(startDir,
 			TQString::fromLatin1("*|All Files\n"
-					    "*.lo *.o *.la|All libtool Files"),
+					    "*.lo *.o *.so *.la|All libtool Files"),
 			0, 0, true);
 //    dlg.setFilter( "*.tdevelop" );
 	dlg.setMode( (KFile::Mode) (KFile::Files |

@@ -5,7 +5,7 @@ start programs via tdeinit.
 
 E.g. You can make a symbolic link from $TDEDIR/bin/konsole to 
 $TDEDIR/bin/tdeinit_wrapper. Typing 'konsole' on the command line 
-will then start 'konsole.la' through tdeinit instead.
+will then start 'konsole' through tdeinit instead.
 
 tdeinit_wrapper is the simplest for, it only passes the program
 and arguments to tdeinit, nothing else
