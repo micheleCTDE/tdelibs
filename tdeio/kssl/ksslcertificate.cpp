@@ -1216,7 +1216,7 @@ bool KSSLCertificate::subjAltIPMatches(const TQByteArray& address) const {
 
 		ASN1_OCTET_STRING *ipAddress = name->d.iPAddress;
 		const int length = d->kossl->ASN1_STRING_length(ipAddress);
-		const unsigned char *data = d->kossl->ASN1_STRING_data((ASN1_STRING*)ipAddress);
+		const unsigned char *data = d->kossl->ASN1_STRING_get0_data_for_identity((ASN1_STRING*)ipAddress);
 		if (length == address.size() && data && memcmp(data, address.data(), length) == 0) {
 			matched = true;
 			break;

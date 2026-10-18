@@ -221,6 +221,7 @@ static int (*K_X509_NAME_add_entry_by_txt)(X509_NAME*, char*, int, unsigned char
 static X509_NAME *(*K_X509_NAME_new)() = nullptr;
 static int (*K_X509_REQ_set_subject_name)(X509_REQ*,X509_NAME*) = nullptr;
 static unsigned char *(*K_ASN1_STRING_data)(ASN1_STRING*) = nullptr;
+static const unsigned char *(*K_ASN1_STRING_get0_data_for_identity)(const ASN1_STRING*) = nullptr;
 static const unsigned char *(*K_ASN1_STRING_get0_data)(const ASN1_STRING*) = nullptr;
 static int (*K_ASN1_STRING_length)(const ASN1_STRING*) = nullptr;
 static ASN1_OCTET_STRING *(*K_ASN1_OCTET_STRING_new)() = nullptr;
@@ -570,6 +571,7 @@ TDEConfig *cfg;
       K_X509_NAME_new = (X509_NAME *(*)()) GET_CRYPTOLIB_SYMBOL("X509_NAME_new");
       K_X509_REQ_set_subject_name = (int (*)(X509_REQ*,X509_NAME*)) GET_CRYPTOLIB_SYMBOL("X509_REQ_set_subject_name");
       K_ASN1_STRING_data = (unsigned char *(*)(ASN1_STRING*)) GET_CRYPTOLIB_SYMBOL("ASN1_STRING_data");
+      K_ASN1_STRING_get0_data_for_identity = (const unsigned char *(*)(const ASN1_STRING*)) GET_CRYPTOLIB_SYMBOL("ASN1_STRING_get0_data");
       K_ASN1_STRING_get0_data = (const unsigned char *(*)(const ASN1_STRING*)) GET_CRYPTOLIB_SYMBOL("ASN1_STRING_get0_data");
       K_ASN1_STRING_length = (int (*)(const ASN1_STRING*)) GET_CRYPTOLIB_SYMBOL("ASN1_STRING_length");
       K_ASN1_OCTET_STRING_new = (ASN1_OCTET_STRING *(*)()) GET_CRYPTOLIB_SYMBOL("ASN1_OCTET_STRING_new");
@@ -1316,6 +1318,18 @@ void KOpenSSLProxy::OPENSSL_sk_free(STACK *s) {
    else kdWarning() << "OPENSSL_sk_free not defined!" << endl;
 }
 
+
+void KOpenSSLProxy::GENERAL_NAME_free(GENERAL_NAME *name) {
+   if (K_GENERAL_NAME_free) (K_GENERAL_NAME_free)(name);
+   else kdWarning() << "GENERAL_NAME_free not defined!" << endl;
+}
+
+const unsigned char *KOpenSSLProxy::ASN1_STRING_get0_data_for_identity(const ASN1_STRING *x) {
+   if (K_ASN1_STRING_get0_data_for_identity) return (K_ASN1_STRING_get0_data_for_identity)(x);
+   if (K_ASN1_STRING_data) return (K_ASN1_STRING_data)((ASN1_STRING*)x);
+   kdWarning() << "ASN1_STRING data access not defined!" << endl;
+   return nullptr;
+}
 
 int KOpenSSLProxy::OPENSSL_sk_num(STACK *s) {
    if (K_sk_num) return (K_sk_num)(s);
