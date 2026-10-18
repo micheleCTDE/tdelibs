@@ -52,6 +52,30 @@ tde_setup_compiler_flags( )
 enable_testing( )
 find_package( TQt )
 
+# RenderSelect needs the explicit empty-selection API introduced in TQt.
+# Check both the header and the linked library; the TQt pkg-config version may
+# remain unchanged across patch-level API additions.
+find_library( TQT_COMBOBOX_CLEAR_LIBRARY NAMES tqt-mt
+  HINTS ${TQT_LIBRARY_DIRS} NO_DEFAULT_PATH )
+if( NOT TQT_COMBOBOX_CLEAR_LIBRARY )
+  message( FATAL_ERROR "Unable to locate the TQt library reported by pkg-config" )
+endif( )
+
+tde_save_and_set( CMAKE_REQUIRED_INCLUDES ${TQT_INCLUDE_DIRS} )
+tde_save_and_set( CMAKE_REQUIRED_LIBRARIES ${TQT_COMBOBOX_CLEAR_LIBRARY} )
+tde_save_and_set( CMAKE_REQUIRED_FLAGS "${TQT_CXX_FLAGS}" )
+check_cxx_source_compiles( "#include <tqcombobox.h>
+  int main() {
+    TQComboBox *combo = 0;
+    combo->clearCurrentItem();
+    return 0;
+  }"
+  TQT_HAS_TQCOMBOBOX_CLEARCURRENTITEM )
+tde_restore( CMAKE_REQUIRED_INCLUDES CMAKE_REQUIRED_LIBRARIES CMAKE_REQUIRED_FLAGS )
+if( NOT TQT_HAS_TQCOMBOBOX_CLEARCURRENTITEM )
+  message( FATAL_ERROR "TDELibs requires a TQt header and library exporting TQComboBox::clearCurrentItem()" )
+endif( )
+
 list( APPEND TDECORE_LIBRARY_DIRS ${TQT_LIBRARY_DIRS} )
 
 
