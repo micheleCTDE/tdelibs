@@ -92,6 +92,7 @@ static void (*K_X509_STORE_free) (X509_STORE *) = nullptr;
 static X509_STORE *(*K_X509_STORE_new) (void) = nullptr;
 static void (*K_X509_free) (X509 *) = nullptr;
 static void (*K_GENERAL_NAME_free) (GENERAL_NAME *) = nullptr;
+static const unsigned char *(*K_ASN1_STRING_get0_data_for_identity)(const ASN1_STRING*) = nullptr;
 static void (*K_X509_CRL_free) (X509_CRL *) = nullptr;
 static char *(*K_X509_NAME_oneline) (X509_NAME *,char *,int) = nullptr;
 static X509_NAME *(*K_X509_get_subject_name) (X509 *) = nullptr;
@@ -221,7 +222,6 @@ static int (*K_X509_NAME_add_entry_by_txt)(X509_NAME*, char*, int, unsigned char
 static X509_NAME *(*K_X509_NAME_new)() = nullptr;
 static int (*K_X509_REQ_set_subject_name)(X509_REQ*,X509_NAME*) = nullptr;
 static unsigned char *(*K_ASN1_STRING_data)(ASN1_STRING*) = nullptr;
-static const unsigned char *(*K_ASN1_STRING_get0_data_for_identity)(const ASN1_STRING*) = nullptr;
 static const unsigned char *(*K_ASN1_STRING_get0_data)(const ASN1_STRING*) = nullptr;
 static int (*K_ASN1_STRING_length)(const ASN1_STRING*) = nullptr;
 static ASN1_OCTET_STRING *(*K_ASN1_OCTET_STRING_new)() = nullptr;
@@ -432,6 +432,8 @@ TDEConfig *cfg;
    if (_cryptoLib) {
 #ifdef KSSL_HAVE_SSL
       K_X509_free = (void (*) (X509 *)) GET_CRYPTOLIB_SYMBOL("X509_free");
+      K_GENERAL_NAME_free = (void (*) (GENERAL_NAME *)) GET_CRYPTOLIB_SYMBOL("GENERAL_NAME_free");
+      K_ASN1_STRING_get0_data_for_identity = (const unsigned char *(*)(const ASN1_STRING*)) GET_CRYPTOLIB_SYMBOL("ASN1_STRING_get0_data");
       K_X509_CRL_free = (void (*) (X509_CRL *)) GET_CRYPTOLIB_SYMBOL("X509_CRL_free");
       K_RAND_egd = (int (*)(const char *)) GET_CRYPTOLIB_SYMBOL("RAND_egd");
       K_RAND_load_file = (int (*)(const char *, long)) GET_CRYPTOLIB_SYMBOL("RAND_load_file");
@@ -571,7 +573,6 @@ TDEConfig *cfg;
       K_X509_NAME_new = (X509_NAME *(*)()) GET_CRYPTOLIB_SYMBOL("X509_NAME_new");
       K_X509_REQ_set_subject_name = (int (*)(X509_REQ*,X509_NAME*)) GET_CRYPTOLIB_SYMBOL("X509_REQ_set_subject_name");
       K_ASN1_STRING_data = (unsigned char *(*)(ASN1_STRING*)) GET_CRYPTOLIB_SYMBOL("ASN1_STRING_data");
-      K_ASN1_STRING_get0_data_for_identity = (const unsigned char *(*)(const ASN1_STRING*)) GET_CRYPTOLIB_SYMBOL("ASN1_STRING_get0_data");
       K_ASN1_STRING_get0_data = (const unsigned char *(*)(const ASN1_STRING*)) GET_CRYPTOLIB_SYMBOL("ASN1_STRING_get0_data");
       K_ASN1_STRING_length = (int (*)(const ASN1_STRING*)) GET_CRYPTOLIB_SYMBOL("ASN1_STRING_length");
       K_ASN1_OCTET_STRING_new = (ASN1_OCTET_STRING *(*)()) GET_CRYPTOLIB_SYMBOL("ASN1_OCTET_STRING_new");
@@ -1318,7 +1319,6 @@ void KOpenSSLProxy::OPENSSL_sk_free(STACK *s) {
    else kdWarning() << "OPENSSL_sk_free not defined!" << endl;
 }
 
-
 void KOpenSSLProxy::GENERAL_NAME_free(GENERAL_NAME *name) {
    if (K_GENERAL_NAME_free) (K_GENERAL_NAME_free)(name);
    else kdWarning() << "GENERAL_NAME_free not defined!" << endl;
@@ -1328,8 +1328,9 @@ const unsigned char *KOpenSSLProxy::ASN1_STRING_get0_data_for_identity(const ASN
    if (K_ASN1_STRING_get0_data_for_identity) return (K_ASN1_STRING_get0_data_for_identity)(x);
    if (K_ASN1_STRING_data) return (K_ASN1_STRING_data)((ASN1_STRING*)x);
    kdWarning() << "ASN1_STRING data access not defined!" << endl;
-   return nullptr;
+   return 0L;
 }
+
 
 int KOpenSSLProxy::OPENSSL_sk_num(STACK *s) {
    if (K_sk_num) return (K_sk_num)(s);
