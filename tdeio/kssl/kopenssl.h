@@ -636,6 +636,8 @@ public:
 
    void OPENSSL_sk_free(void *s) { OPENSSL_sk_free(reinterpret_cast<STACK*>(s)); }
 
+   void GENERAL_NAME_free(GENERAL_NAME *name);
+
    /* 
     *  Number of elements in the stack
     */

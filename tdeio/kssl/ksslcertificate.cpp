@@ -1186,6 +1186,9 @@ TQStringList KSSLCertificate::subjAltNames() const {
 			rc += s;
 		}
 	}
+	for (int i = 0; i < cnt; ++i) {
+		d->kossl->GENERAL_NAME_free((GENERAL_NAME *)d->kossl->OPENSSL_sk_value(names, i));
+	}
 	d->kossl->OPENSSL_sk_free(names);
 #endif
 	return rc;
@@ -1204,7 +1207,8 @@ bool KSSLCertificate::subjAltIPMatches(const TQByteArray& address) const {
 		return false;
 	}
 
-	for (int i = 0; i < d->kossl->OPENSSL_sk_num((OPENSSL_STACK*)names); ++i) {
+	const int count = d->kossl->OPENSSL_sk_num((OPENSSL_STACK*)names);
+	for (int i = 0; i < count; ++i) {
 		const GENERAL_NAME *name = (const GENERAL_NAME *)d->kossl->OPENSSL_sk_value((OPENSSL_STACK*)names, i);
 		if (name->type != GEN_IPADD) {
 			continue;
@@ -1217,6 +1221,9 @@ bool KSSLCertificate::subjAltIPMatches(const TQByteArray& address) const {
 			matched = true;
 			break;
 		}
+	}
+	for (int i = 0; i < count; ++i) {
+		d->kossl->GENERAL_NAME_free((GENERAL_NAME *)d->kossl->OPENSSL_sk_value((OPENSSL_STACK*)names, i));
 	}
 	d->kossl->OPENSSL_sk_free((OPENSSL_STACK*)names);
 #endif

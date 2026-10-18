@@ -36,6 +36,26 @@ EOF
 	"$OPENSSL" x509 -in "$TEST_DIR/$name.pem" -outform DER | "$OPENSSL" base64 -A > "$TEST_DIR/$name.b64"
 }
 
+make_raw_san_cert() {
+	name=$1
+	cn=$2
+	der=$3
+	cat > "$TEST_DIR/$name.cnf" <<EOF
+[ req ]
+distinguished_name = dn
+x509_extensions = server
+prompt = no
+[ dn ]
+CN = $cn
+[ server ]
+basicConstraints = CA:false
+subjectAltName = DER:$der
+EOF
+	"$OPENSSL" req -new -x509 -key "$TEST_DIR/key.pem" -out "$TEST_DIR/$name.pem" -days 2 \
+		-config "$TEST_DIR/$name.cnf" >/dev/null 2>&1
+	"$OPENSSL" x509 -in "$TEST_DIR/$name.pem" -outform DER | "$OPENSSL" base64 -A > "$TEST_DIR/$name.b64"
+}
+
 check() {
 	name=$1
 	host=$2
@@ -100,6 +120,15 @@ check_openssl wildcard-valid nested.chat.example.test no-match
 make_cert wildcard-invalid unrelated.example.test DNS:api.*.example.test
 check wildcard-invalid api.chat.example.test no-match
 check_openssl wildcard-invalid api.chat.example.test no-match
+
+make_cert prohibited-dns unrelated.example.test DNS:bad_name.example.test
+check prohibited-dns bad_name.example.test no-match
+
+# dNSName is an IA5String; embedded NULs and truncated DER must fail closed.
+make_raw_san_cert embedded-nul unrelated.example.test 30:04:82:02:61:00
+check embedded-nul a no-match
+make_raw_san_cert malformed-sans unrelated.example.test 30:03:82:02:61
+check malformed-sans a no-match
 
 make_cert idn unrelated.example.test DNS:xn--bcher-kva.de
 check idn xn--bcher-kva.de match

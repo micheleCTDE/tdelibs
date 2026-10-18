@@ -91,6 +91,7 @@ static X509_STORE_CTX *(*K_X509_STORE_CTX_new) (void) = nullptr;
 static void (*K_X509_STORE_free) (X509_STORE *) = nullptr;
 static X509_STORE *(*K_X509_STORE_new) (void) = nullptr;
 static void (*K_X509_free) (X509 *) = nullptr;
+static void (*K_GENERAL_NAME_free) (GENERAL_NAME *) = nullptr;
 static void (*K_X509_CRL_free) (X509_CRL *) = nullptr;
 static char *(*K_X509_NAME_oneline) (X509_NAME *,char *,int) = nullptr;
 static X509_NAME *(*K_X509_get_subject_name) (X509 *) = nullptr;
