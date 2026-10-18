@@ -373,6 +373,7 @@ public:
 private:
 	TDEIO_EXPORT friend int operator!=(KSSLCertificate& x, KSSLCertificate& y);
 	TDEIO_EXPORT friend int operator==(KSSLCertificate& x, KSSLCertificate& y);
+	bool subjAltIPMatches(const TQByteArray& address) const;
 
 	KSSLCertificatePrivate *d;
 	int purposeToOpenSSL(KSSLPurpose p) const;

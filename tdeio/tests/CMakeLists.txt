@@ -13,11 +13,13 @@ include_directories(
   ${TQT_INCLUDE_DIRS}
   ${CMAKE_BINARY_DIR}
   ${CMAKE_CURRENT_BINARY_DIR}
+  ${CMAKE_BINARY_DIR}/tdeio/kssl
   ${CMAKE_SOURCE_DIR}/dcop
   ${CMAKE_BINARY_DIR}/tdecore
   ${CMAKE_SOURCE_DIR}/tdecore
   ${CMAKE_SOURCE_DIR}/tdeui
   ${CMAKE_SOURCE_DIR}/tdeio
+  ${CMAKE_SOURCE_DIR}/tdeio/kssl
   ${CMAKE_SOURCE_DIR}/tdeio/tdefile
   ${CMAKE_SOURCE_DIR}/tdeio/tdeio
 )
@@ -73,6 +75,20 @@ set( TESTS dataprotocoltest kacltest )
 foreach( _check ${TESTS} )
     tde_add_check_executable( ${_check} AUTOMOC LINK tdeio-shared TEST)
 endforeach( )
+
+
+##### kssl peer identity test ###################
+
+tde_add_check_executable( ksslpeerinfotest LINK tdeio-shared )
+
+find_program( OPENSSL_EXECUTABLE openssl )
+if( NOT OPENSSL_EXECUTABLE )
+  message( FATAL_ERROR "OpenSSL is required for the KSSL peer identity test" )
+endif( )
+configure_file( ksslpeerinfotest.sh.cmake ksslpeerinfotest.sh @ONLY )
+add_test( NAME "tdeio/ksslpeerinfotest"
+    COMMAND sh "${CMAKE_CURRENT_BINARY_DIR}/ksslpeerinfotest.sh" )
+set_tests_properties( "tdeio/ksslpeerinfotest" PROPERTIES TIMEOUT 60 )
 
 
 configure_file( kmimetypetest.sh.cmake kmimetypetest.sh @ONLY )

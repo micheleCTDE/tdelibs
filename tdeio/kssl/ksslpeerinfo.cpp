@@ -24,6 +24,14 @@
 
 #include <tqregexp.h>
 
+#ifdef TQ_WS_WIN
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#define inet_pton InetPtonA
+#else
+#include <arpa/inet.h>
+#endif
+
 #include "ksslpeerinfo.h"
 #include <kdebug.h>
 
@@ -33,8 +41,6 @@
 #ifndef TQ_WS_WIN //TODO kresolver not ported
 #include "kresolver.h"
 #endif
-
-#include "ksslx509map.h"
 
 class KSSLPeerInfoPrivate {
 public:
@@ -71,12 +77,36 @@ void KSSLPeerInfo::setPeerHost(TQString realHost) {
 
 bool KSSLPeerInfo::certMatchesAddress() {
 #ifdef KSSL_HAVE_SSL
-	KSSLX509Map certinfo(m_cert.getSubject());
-	TQStringList cns = TQStringList::split(TQRegExp("[ \n\r]"), certinfo.getValue("CN"));
-	cns += m_cert.subjAltNames();
+	TQString host = d->peerHost;
+	bool isIP = false;
+	if (host.startsWith("[") && host.endsWith("]")) {
+		host = host.mid(1, host.length() - 2);
+		isIP = true;
+	} else if (host.contains(":")) {
+		isIP = true;
+	} else if (TQRegExp("^[0-9]+(\\.[0-9]+)+$").exactMatch(host)) {
+		isIP = true;
+	}
 
-	for (TQStringList::Iterator cn = cns.begin(); cn != cns.end(); ++cn) {
-		if (cnMatchesAddress((*cn).stripWhiteSpace().lower()))
+	if (isIP) {
+		TQByteArray address;
+		address.resize(16);
+		int addressLength = 0;
+		if (inet_pton(AF_INET, host.latin1(), address.data()) == 1) {
+			addressLength = 4;
+		} else if (inet_pton(AF_INET6, host.latin1(), address.data()) == 1) {
+			addressLength = 16;
+		} else {
+			return false;
+		}
+		address.resize(addressLength);
+		return m_cert.subjAltIPMatches(address);
+	}
+
+	TQStringList names = m_cert.subjAltNames();
+
+	for (TQStringList::Iterator name = names.begin(); name != names.end(); ++name) {
+		if (cnMatchesAddress((*name).stripWhiteSpace().lower()))
 			return true;
 	}
 
@@ -88,7 +118,8 @@ bool KSSLPeerInfo::certMatchesAddress() {
 
 bool KSSLPeerInfo::cnMatchesAddress(TQString cn) {
 #ifdef KSSL_HAVE_SSL
-	TQRegExp rx;
+	cn = cn.stripWhiteSpace().lower();
+	TQString host = d->peerHost.lower();
 
 	kdDebug(7029) << "Matching CN=[" << cn << "] to ["
 		      << d->peerHost << "]" << endl;
@@ -107,53 +138,21 @@ bool KSSLPeerInfo::cnMatchesAddress(TQString cn) {
 	if (cn.isEmpty())
 		return false;
 
-	// Check for IPv4 address
-	rx.setPattern("[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}");
-	if (rx.exactMatch(d->peerHost))
-		return d->peerHost == cn;
-
-	// Check for IPv6 address here...
-	rx.setPattern("^\\[.*\\]$");
-	if (rx.exactMatch(d->peerHost))
-		return d->peerHost == cn;
-
 	if (cn.contains('*')) {
-		// First make sure that there are at least two valid parts
-		// after the wildcard (*).
-		TQStringList parts = TQStringList::split('.', cn, false);
-
-		while (parts.count() > 2)
-			parts.remove(parts.begin());
-
-		if (parts.count() != 2) {
-			return false;  // we don't allow *.root - that's bad
-		}
-
-		if (parts[0].contains('*') || parts[1].contains('*')) {
+		// RFC 9525 permits a wildcard only as the complete left-most label.
+		if (!cn.startsWith("*.") || cn.mid(2).contains('*')) {
 			return false;
 		}
-
-		// RFC2818 says that *.example.com should match against
-		// foo.example.com but not bar.foo.example.com
-		// (ie. they must have the same number of parts)
-		if (TQRegExp(cn, false, true).exactMatch(d->peerHost) &&
-		    TQStringList::split('.', cn, false).count() ==
-		    TQStringList::split('.', d->peerHost, false).count())
-			return true;
-
-		// *.example.com must match example.com also.  Sigh..
-		if (cn.startsWith("*.")) {
-			TQString chopped = cn.mid(2);
-			if (chopped == d->peerHost) {
-				return true;
-			}
-		}
-		return false;
+		TQString suffix = TQString(".") + cn.mid(2);
+		if (!host.endsWith(suffix))
+			return false;
+		TQString leftmost = host.left(host.length() - suffix.length());
+		return !leftmost.isEmpty() && !leftmost.contains('.');
 	}
 
 	// We must have an exact match in this case (insensitive though)
 	// (note we already did .lower())
-	if (cn == d->peerHost)
+	if (cn == host)
 		return true;
 #endif
 	return false;

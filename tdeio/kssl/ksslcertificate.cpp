@@ -42,6 +42,7 @@
 #include <tdetempfile.h>
 
 #include <sys/types.h>
+#include <string.h>
 
 #ifdef HAVE_SYS_STAT_H
 #include <sys/stat.h>
@@ -1188,6 +1189,38 @@ TQStringList KSSLCertificate::subjAltNames() const {
 	d->kossl->OPENSSL_sk_free(names);
 #endif
 	return rc;
+}
+
+
+bool KSSLCertificate::subjAltIPMatches(const TQByteArray& address) const {
+	bool matched = false;
+#ifdef KSSL_HAVE_SSL
+	if (!d->m_cert || (address.size() != 4 && address.size() != 16)) {
+		return false;
+	}
+
+	STACK_OF(GENERAL_NAME) *names = (STACK_OF(GENERAL_NAME)*)d->kossl->X509_get_ext_d2i(d->m_cert, NID_subject_alt_name, 0, 0);
+	if (!names) {
+		return false;
+	}
+
+	for (int i = 0; i < d->kossl->OPENSSL_sk_num((OPENSSL_STACK*)names); ++i) {
+		const GENERAL_NAME *name = (const GENERAL_NAME *)d->kossl->OPENSSL_sk_value((OPENSSL_STACK*)names, i);
+		if (name->type != GEN_IPADD) {
+			continue;
+		}
+
+		ASN1_OCTET_STRING *ipAddress = name->d.iPAddress;
+		const int length = d->kossl->ASN1_STRING_length(ipAddress);
+		const unsigned char *data = d->kossl->ASN1_STRING_data((ASN1_STRING*)ipAddress);
+		if (length == address.size() && data && memcmp(data, address.data(), length) == 0) {
+			matched = true;
+			break;
+		}
+	}
+	d->kossl->OPENSSL_sk_free((OPENSSL_STACK*)names);
+#endif
+	return matched;
 }
 
 

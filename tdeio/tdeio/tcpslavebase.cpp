@@ -44,9 +44,6 @@
 #include <ksslall.h>
 #include <ksslcertdlg.h>
 #include <tdemessagebox.h>
-#ifndef TQ_WS_WIN //temporary
-#include <kresolver.h>
-#endif
 
 #include <tdelocale.h>
 #include <dcopclient.h>
@@ -761,22 +758,9 @@ int TCPSlaveBase::verifyCertificate()
     KSSLCertificate::KSSLValidationList ksvl = pc.validateVerbose(KSSLCertificate::SSLServer);
 
    _IPmatchesCN = d->kssl->peerInfo().certMatchesAddress();
-   if (!_IPmatchesCN) {
-#ifndef TQ_WS_WIN //temporary
-      KNetwork::KResolverResults res = KNetwork::KResolver::resolve(d->kssl->peerInfo().peerHost(), "80", KNetwork::KResolver::CanonName);
-      if (!res.isEmpty()) {
-         TQString old = d->kssl->peerInfo().peerHost();
-         d->kssl->peerInfo().setPeerHost(res[0].canonicalName());
-         _IPmatchesCN = d->kssl->peerInfo().certMatchesAddress();
-         if (!_IPmatchesCN) {
-            d->kssl->peerInfo().setPeerHost(old);
-         }
-      }
-#endif
-      if (!_IPmatchesCN && !d->militantSSL) { // force this if the user wants it
-         if (d->cc->getHostList(pc).contains(ourHost)) {
-            _IPmatchesCN = true;
-         }
+   if (!_IPmatchesCN && !d->militantSSL) { // force this if the user wants it
+      if (d->cc->getHostList(pc).contains(ourHost)) {
+         _IPmatchesCN = true;
       }
    }
 
