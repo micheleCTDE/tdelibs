@@ -991,7 +991,11 @@ void QXEmbed::embed(WId w)
             for (int i=0; i < 10000; ++i) {
                 if (wstate_withdrawn(window)) {
                     Window parent = 0;
-                    get_parent(w, &parent);
+                    if (!get_parent(w, &parent)) {
+                        // The client may have disappeared while being withdrawn.
+                        window = 0;
+                        return;
+                    }
                     if (parent == tqt_xrootwin()) break;
                 }
                 USLEEP(1000);
