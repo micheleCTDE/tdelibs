@@ -953,6 +953,8 @@ TQString TDEIconLoader::moviePath(const TQString& name, TDEIcon::Group group, in
 	if (size == 0)
 	    size = d->mpGroups[group].size;
 
+	size = effectiveIconSize(size);
+
         TDEIcon icon;
 
 	for ( TDEIconThemeNode *themeNode = d->links.first() ; themeNode ;
@@ -997,6 +999,7 @@ TQStringList TDEIconLoader::loadAnimated(const TQString& name, TDEIcon::Group gr
     {
 	if (size == 0)
 	    size = d->mpGroups[group].size;
+	size = effectiveIconSize(size);
 	TDEIcon icon = findMatchingIcon(file, size);
 	file = icon.isValid() ? icon.path : TQString::null;
 
