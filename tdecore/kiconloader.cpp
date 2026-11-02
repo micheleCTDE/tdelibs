@@ -19,6 +19,7 @@
 #include <tqintdict.h>
 #include <tqpixmap.h>
 #include <tqpixmapcache.h>
+#include <tqapplication.h>
 #include <tqimage.h>
 #include <tqfileinfo.h>
 #include <tqdir.h>
@@ -54,6 +55,16 @@
 #include <kimageeffect.h>
 
 #include "kiconloader_p.h"
+
+// TDEIconLoader sizes are logical UI dimensions. Keep non-positive values
+// unchanged because zero and negative values have sentinel/encoded meanings
+// in its public API.
+static int effectiveIconSize(int logicalSize)
+{
+    return logicalSize > 0
+        ? TQApplication::scaleUiDimension(logicalSize)
+        : logicalSize;
+}
 
 /*** TDEIconThemeNode: A node in the icon theme dependancy tree. ***/
 
@@ -556,6 +567,8 @@ TQString TDEIconLoader::iconPath(const TQString& _name, int group_or_size,
     else
 	size = -group_or_size;
 
+    size = effectiveIconSize(size);
+
     if (_name.isEmpty()) {
         if (canReturnNull)
             return TQString::null;
@@ -604,6 +617,7 @@ TQPixmap TDEIconLoader::loadIcon(const TQString& _name, TDEIcon::Group group, in
     // Special case for "User" icons.
     if (group == TDEIcon::User)
     {
+	size = effectiveIconSize(size);
 	key = "$kicou_";
         key += TQString::number(size); key += '_';
 	key += name;
@@ -674,7 +688,9 @@ TQPixmap TDEIconLoader::loadIcon(const TQString& _name, TDEIcon::Group group, in
     {
 	size = d->mpGroups[group].size;
     }
-    favIconOverlay = favIconOverlay && size > 22;
+    const int logicalSize = size;
+    size = effectiveIconSize(size);
+    favIconOverlay = favIconOverlay && size > effectiveIconSize(22);
 
     // Generate a unique cache key for the icon.
 
@@ -725,7 +741,7 @@ TQPixmap TDEIconLoader::loadIcon(const TQString& _name, TDEIcon::Group group, in
             {
                 // Try "User" icon too. Some apps expect this.
                 if (!name.isEmpty())
-                    pix = loadIcon(name, TDEIcon::User, size, state, path_store, true);
+                    pix = loadIcon(name, TDEIcon::User, logicalSize, state, path_store, true);
                 if (!pix.isNull() || canReturnNull) {
                     TQPixmapCache::insert(key, pix);
                     return pix;
@@ -819,8 +835,12 @@ TQPixmap TDEIconLoader::loadIcon(const TQString& _name, TDEIcon::Group group, in
 	}
     }
 
-    // Scale the icon and apply effects if necessary
-    if (iconType == TDEIcon::Scalable && size != img->width())
+    // Scalable assets always follow the requested target. Fixed raster assets
+    // keep their legacy natural size at 100%, but when HiDPI is active the
+    // selected best-match source must still fit the effective target size.
+    const bool scaleFixedRaster = TQApplication::uiScaleFactor() != 1.0 &&
+                                  iconType == TDEIcon::Fixed;
+    if ((iconType == TDEIcon::Scalable || scaleFixedRaster) && size != img->width())
     {
         *img = img->smoothScale(size, size);
     }
@@ -1047,6 +1067,8 @@ TQStringList TDEIconLoader::queryIconsByContext(int group_or_size,
     else
 	size = -group_or_size;
 
+    size = effectiveIconSize(size);
+
     for ( TDEIconThemeNode *themeNode = d->links.first() ; themeNode ;
             themeNode = d->links.next() )
        themeNode->queryIconsByContext(&result, size, context);
@@ -1086,6 +1108,8 @@ TQStringList TDEIconLoader::queryIcons(int group_or_size, TDEIcon::Context conte
 	size = d->mpGroups[group_or_size].size;
     else
 	size = -group_or_size;
+
+    size = effectiveIconSize(size);
 
     for ( TDEIconThemeNode *themeNode = d->links.first() ; themeNode ;
             themeNode = d->links.next() )

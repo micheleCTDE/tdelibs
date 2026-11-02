@@ -2,12 +2,140 @@
 #include <tqdatetime.h>
 #include <stdio.h>
 #include <tdeapplication.h>
+#include <tdeinstance.h>
+#include <tqapplication.h>
+#include <tqimage.h>
+#include <tqwidget.h>
 #include <stdlib.h>
 #include <kdebug.h>
+#include <tdeconfig.h>
+#include <tdestandarddirs.h>
+#include <sys/stat.h>
+#include <twin.h>
+
+static bool createHiDPIIconTheme(TDEInstance *instance, char *icon16Path,
+                                char *icon32Path, size_t pathSize)
+{
+  const char *tmpdir = getenv("TMPDIR");
+  if (!tmpdir || !tmpdir[0]) tmpdir = "/tmp";
+  char iconRoot[4096];
+  char themeRoot[4096];
+  char apps16[4096];
+  char apps32[4096];
+  char indexPath[4096];
+  snprintf(iconRoot, sizeof(iconRoot), "%s/icons", tmpdir);
+  snprintf(themeRoot, sizeof(themeRoot), "%s/tde-hidpi-test", iconRoot);
+  snprintf(apps16, sizeof(apps16), "%s/16x16/apps", themeRoot);
+  snprintf(apps32, sizeof(apps32), "%s/32x32/apps", themeRoot);
+  snprintf(indexPath, sizeof(indexPath), "%s/index.theme", themeRoot);
+  snprintf(icon16Path, pathSize, "%s/scale-source.png", apps16);
+  snprintf(icon32Path, pathSize, "%s/scale-source.png", apps32);
+
+  if (mkdir(iconRoot, 0700) || mkdir(themeRoot, 0700) ||
+      mkdir((TQString(themeRoot) + "/16x16").latin1(), 0700) ||
+      mkdir((TQString(themeRoot) + "/32x32").latin1(), 0700) ||
+      mkdir(apps16, 0700) || mkdir(apps32, 0700)) {
+    fprintf(stderr, "could not create temporary icon theme directories\n");
+    return false;
+  }
+
+  FILE *index = fopen(indexPath, "w");
+  if (!index) return false;
+  fprintf(index,
+          "[Icon Theme]\nName=TDE HiDPI Test\nComment=Temporary test theme\n"
+          "Directories=16x16/apps,32x32/apps\n"
+          "DesktopDefault=16\nToolbarDefault=16\nMainToolbarDefault=16\n"
+          "SmallDefault=16\nPanelDefault=16\n\n"
+          "[16x16/apps]\nSize=16\nContext=Applications\nType=Fixed\n\n"
+          "[32x32/apps]\nSize=32\nContext=Applications\nType=Fixed\n");
+  fclose(index);
+
+  TQImage image16(16, 16, 32);
+  TQImage image32(32, 32, 32);
+  image16.fill(0xffff0000);
+  image32.fill(0xff0000ff);
+  const TQString xapp16Path = TQString(apps16) + "/xapp.png";
+  const TQString xapp32Path = TQString(apps32) + "/xapp.png";
+  if (!image16.save(icon16Path, "PNG") || !image32.save(icon32Path, "PNG") ||
+      !image16.save(xapp16Path, "PNG") || !image32.save(xapp32Path, "PNG"))
+    return false;
+
+  instance->dirs()->addResourceDir("icon", iconRoot);
+  TDEConfig *config = instance->config();
+  config->setGroup("Icons");
+  config->writeEntry("Theme", "tde-hidpi-test");
+  config->sync();
+  TDEIconTheme::reconfigure();
+  return true;
+}
+
+static int checkHiDPIIconSizes(TDEIconLoader *loader,
+                              const char *icon16Path, const char *icon32Path,
+                              WId testWindow)
+{
+  const bool use32PixelSource = TQApplication::uiScaleFactor() != 1.0;
+  const int expectedSize = TQApplication::scaleUiDimension(16);
+  const TQString selectedPath = loader->iconPath("scale-source", -16, true);
+  const char *expectedSource = use32PixelSource ? icon32Path : icon16Path;
+  if (selectedPath != TQString::fromLatin1(expectedSource)) {
+    fprintf(stderr, "icon resolution selection mismatch: got %s, expected %s\n",
+            selectedPath.latin1(), expectedSource);
+    return 1;
+  }
+
+  TQPixmap themeLoad = loader->loadIcon("scale-source", TDEIcon::NoGroup, 16,
+                                        TDEIcon::DefaultState, 0, true);
+  TQPixmap repeatedLoad = loader->loadIcon("scale-source", TDEIcon::NoGroup, 16,
+                                           TDEIcon::DefaultState, 0, true);
+  TQPixmap userLoad = loader->loadIcon(icon16Path, TDEIcon::User, 16,
+                                       TDEIcon::DefaultState, 0, true);
+  TQPixmap nativeLoad = loader->loadIcon(icon16Path, TDEIcon::User, 0,
+                                         TDEIcon::DefaultState, 0, true);
+  TQPixmap kwinFallback = KWin::icon(testWindow, 16, 16, true, KWin::XApp);
+  const TQImage sourcePixels = themeLoad.convertToImage();
+  const bool sourceColorMatches = !themeLoad.isNull() && (use32PixelSource
+      ? (tqBlue(sourcePixels.pixel(0, 0)) > tqRed(sourcePixels.pixel(0, 0)))
+      : (tqRed(sourcePixels.pixel(0, 0)) > tqBlue(sourcePixels.pixel(0, 0))));
+
+  if (themeLoad.width() != expectedSize || themeLoad.height() != expectedSize ||
+      repeatedLoad.width() != expectedSize || repeatedLoad.height() != expectedSize ||
+      userLoad.width() != expectedSize || userLoad.height() != expectedSize ||
+      nativeLoad.width() != 16 || nativeLoad.height() != 16 ||
+      kwinFallback.width() != expectedSize || kwinFallback.height() != expectedSize ||
+      !sourceColorMatches) {
+    fprintf(stderr, "icon result mismatch: expected %d px from %s, regular %dx%d, repeat %dx%d, user %dx%d, native %dx%d, KWin %dx%d\n",
+            expectedSize, use32PixelSource ? "32px source" : "16px source",
+            themeLoad.width(), themeLoad.height(), repeatedLoad.width(), repeatedLoad.height(),
+            userLoad.width(), userLoad.height(), nativeLoad.width(), nativeLoad.height(),
+            kwinFallback.width(), kwinFallback.height());
+    return 1;
+  }
+
+  printf("TDEIconLoader selected %s raster and returned %d px; User size-zero stayed 16 px; KWin fallback %dx%d\n",
+         use32PixelSource ? "32px" : "16px", expectedSize,
+         kwinFallback.width(), kwinFallback.height());
+  return 0;
+}
 
 int main(int argc, char *argv[])
 {
-  TDEApplication app(argc,argv,TQCString("kiconloadertest")/*,false,false*/);
+  const bool hidpiSizeCheck = argc > 1 && !strcmp(argv[1], "--hidpi-size-check");
+  if (hidpiSizeCheck) {
+      TQApplication app(argc, argv);
+      TDEInstance instance(TQCString("kiconloadertest"));
+      char icon16Path[4096];
+      char icon32Path[4096];
+      if (!createHiDPIIconTheme(&instance, icon16Path, icon32Path,
+                                sizeof(icon16Path)))
+          return 1;
+      TQWidget testWindow;
+      testWindow.show();
+      app.processEvents();
+      return checkHiDPIIconSizes(instance.iconLoader(), icon16Path, icon32Path,
+                                 testWindow.winId());
+  }
+
+  TDEApplication app(argc, argv, TQCString("kiconloadertest")/*,false,false*/);
 
   TDEIconLoader * mpLoader = TDEGlobal::iconLoader();
   TDEIcon::Context mContext = TDEIcon::Application;

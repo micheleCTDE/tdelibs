@@ -73,6 +73,12 @@ class TDEIconEffect;
  * Icons in these directories can be loaded by using the special group
  * "User".
  *
+ * When TQt UI scaling is enabled, positive icon sizes are logical targets;
+ * TDEIconLoader selects an asset and returns the corresponding effective
+ * pixel size. HiDPI-enabled TDELibs requires a TQt library exporting
+ * TQApplication::scaleUiDimension(int). Loading this TDELibs build with an
+ * older TQt may fail because that symbol is unavailable.
+ *
  */
 class TDECORE_EXPORT TDEIconLoader
 {
@@ -115,8 +121,11 @@ public:
      * @param name The name of the icon, without extension.
      * @param group The icon group. This will specify the size of and effects to
      * be applied to the icon.
-     * @param size If nonzero, this overrides the size specified by @p group.
-     *             See TDEIcon::StdSizes.
+     * @param size If nonzero, this overrides the logical size specified by
+     *             @p group. TDEIconLoader converts positive logical sizes to
+     *             output pixels with TQApplication::scaleUiDimension(). The
+     *             size-zero automatic/default behavior is preserved. See
+     *             TDEIcon::StdSizes.
      * @param state The icon state: @p DefaultState, @p ActiveState or
      * @p DisabledState. Depending on the user's preferences, the iconloader
      * may apply a visual effect to hint about its state.
@@ -137,7 +146,9 @@ public:
      * @param name The name of the icon, without extension.
      * @param group The icon group. This will specify the size of and effects to
      * be applied to the icon.
-     * @param size If nonzero, this overrides the size specified by @p group.
+     * @param size If nonzero, this overrides the logical size specified by
+     *             @p group; positive sizes are converted to output pixels by
+     *             TDEIconLoader. Size zero retains the group-default behavior.
      *             See TDEIcon::StdSizes.
      * @param canReturnNull Can return a null iconset? If false, iconset
      * containing the "unknown" pixmap is returned when no appropriate icon has
@@ -190,9 +201,10 @@ public:
      * @param name The name of the icon, without extension. If an absolute
      * path is supplied for this parameter, iconPath will return it
      * directly.
-     * @param group_or_size If positive, search icons whose size is
-     * specified by the icon group @p group_or_size. If negative, search
-     * icons whose size is - @p group_or_size.
+     * @param group_or_size If positive, search icons whose logical size is
+     * specified by the icon group @p group_or_size. If negative, search icons
+     * whose logical size is - @p group_or_size. Positive logical sizes are
+     * converted for icon resolution selection by TDEIconLoader.
      *             See TDEIcon::Group and TDEIcon::StdSizes
      * @param canReturnNull Can return a null string? If not, a path to the
      *                      "unknown" icon will be returned.
@@ -238,10 +250,11 @@ public:
     /**
      * Queries all available icons for a specific group, having a specific
      * context.
-     * @param group_or_size If positive, search icons whose size is
-     * specified by the icon group @p group_or_size. If negative, search
-     * icons whose size is - @p group_or_size.
-     *             See TDEIcon::Group and TDEIcon::StdSizes
+     * @param group_or_size If positive, search icons whose logical size is
+     * specified by the icon group @p group_or_size. If negative, search icons
+     * whose logical size is - @p group_or_size. Positive logical sizes are
+     * converted for resolution selection by TDEIconLoader.
+     * See TDEIcon::Group and TDEIcon::StdSizes.
      * @param context The icon context.
      * @return a list of all icons
      */
@@ -249,7 +262,7 @@ public:
 
     /**
      * Queries all available icons for a specific context.
-     * @param group_or_size The icon preferred group or size. If available
+     * @param group_or_size The icon preferred group or logical size. If available
      * at this group or size, those icons will be returned, in other case,
      * icons of undefined size will be returned. Positive numbers are groups,
      * negative numbers are negated sizes. See TDEIcon::Group and
@@ -279,6 +292,8 @@ public:
      * Returns the current size of the group.
      * @param group the group to check.
      * @return the current size for an icon group.
+     *         This is the configured logical size; use loadIcon() to obtain
+     *         the effective pixel size.
      */
     int currentSize(TDEIcon::Group group) const;
 

@@ -27,6 +27,7 @@
 #endif
 
 #include <tdeuniqueapplication.h>
+#include <tqapplication.h>
 #include <tqbitmap.h>
 #include <tqimage.h>
 #include <tqwhatsthis.h>
@@ -398,6 +399,11 @@ TQPixmap KWin::icon( WId win, int width, int height, bool scale )
 
 TQPixmap KWin::icon( WId win, int width, int height, bool scale, int flags )
 {
+    // width/height are logical UI targets. Client-provided X icons are already
+    // raster data, so select and resample them to the same effective target
+    // used by TDEIconLoader for fallback theme icons.
+    const int targetWidth = width > 0 ? TQApplication::scaleUiDimension(width) : width;
+    const int targetHeight = height > 0 ? TQApplication::scaleUiDimension(height) : height;
 #ifdef TQ_WS_X11
     KXErrorHandler handler; // ignore badwindow
 #endif
@@ -405,12 +411,12 @@ TQPixmap KWin::icon( WId win, int width, int height, bool scale, int flags )
 #ifdef TQ_WS_X11
     if( flags & NETWM ) {
         NETWinInfo info( tqt_xdisplay(), win, tqt_xrootwin(), NET::WMIcon );
-        NETIcon ni = info.icon( width, height );
+        NETIcon ni = info.icon( targetWidth, targetHeight );
         if ( ni.data && ni.size.width > 0 && ni.size.height > 0 ) {
 	    TQImage img( (uchar*) ni.data, (int) ni.size.width, (int) ni.size.height, 32, nullptr, 0, TQImage::IgnoreEndian );
 	    img.setAlphaBuffer( true );
-	    if ( scale && width > 0 && height > 0 &&img.size() != TQSize( width, height ) && !img.isNull() )
-	        img = TQImage(img).smoothScale( width, height );
+	    if ( scale && targetWidth > 0 && targetHeight > 0 && img.size() != TQSize( targetWidth, targetHeight ) && !img.isNull() )
+	        img = TQImage(img).smoothScale( targetWidth, targetHeight );
 	    if ( !img.isNull() )
 	        result.convertFromImage( img );
 	    return result;
@@ -453,9 +459,9 @@ TQPixmap KWin::icon( WId win, int width, int height, bool scale, int flags )
 			      0, 0, w, h, 0, 0);
 		    pm.setMask(bm);
 	        }
-	        if ( scale && width > 0 && height > 0 && !pm.isNull() &&
-		     ( (int) w != width || (int) h != height) ){
-		    result.convertFromImage( TQImage(pm.convertToImage()).smoothScale( width, height ) );
+	        if ( scale && targetWidth > 0 && targetHeight > 0 && !pm.isNull() &&
+		     ( (int) w != targetWidth || (int) h != targetHeight) ){
+		    result.convertFromImage( TQImage(pm.convertToImage()).smoothScale( targetWidth, targetHeight ) );
 	        } else {
 		    result = pm;
 	        }
@@ -484,9 +490,10 @@ TQPixmap KWin::icon( WId win, int width, int height, bool scale, int flags )
 	        TQString className = hint.res_class;
 
 	        TQPixmap pm = TDEGlobal::instance()->iconLoader()->loadIcon( className.lower(), TDEIcon::Small, iconWidth,
-								          TDEIcon::DefaultState, nullptr, true );
-	        if( scale && !pm.isNull() )
-		    result.convertFromImage( TQImage(pm.convertToImage()).smoothScale( width, height ) );
+									          TDEIcon::DefaultState, nullptr, true );
+	        if( scale && !pm.isNull() &&
+	            (pm.width() != targetWidth || pm.height() != targetHeight) )
+		    result.convertFromImage( TQImage(pm.convertToImage()).smoothScale( targetWidth, targetHeight ) );
 	        else
 		    result = pm;
 
@@ -502,8 +509,9 @@ TQPixmap KWin::icon( WId win, int width, int height, bool scale, int flags )
 	if ( result.isNull() ) {
 	    TQPixmap pm = TDEGlobal::instance()->iconLoader()->loadIcon(  "xapp", TDEIcon::Small, iconWidth,
 								       TDEIcon::DefaultState, nullptr, true );
-	    if( scale && !pm.isNull() )
-		result.convertFromImage( TQImage(pm.convertToImage()).smoothScale( width, height ) );
+	    if( scale && !pm.isNull() &&
+	        (pm.width() != targetWidth || pm.height() != targetHeight) )
+		result.convertFromImage( TQImage(pm.convertToImage()).smoothScale( targetWidth, targetHeight ) );
 	    else
 		result = pm;
 	}

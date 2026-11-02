@@ -205,15 +205,17 @@ public:
     /**
      * Returns an icon for window @p win.
      *
-     * If  @p width and @p height are specified, the best icon for the requested
-     * size is returned.
+     * If @p width and @p height are specified, the best icon for the requested
+     * size is returned. With TQt UI scaling enabled, positive dimensions are
+     * logical targets and the effective pixel dimensions are selected using
+     * the process UI scale factor.
      *
      * If @p scale is true, the icon is smooth-scaled to have exactly
      * the requested size.
      *
      * @param win the id of the window
-     * @param width the desired width, or -1
-     * @param height the desired height, or -1
+     * @param width the desired logical width, or -1
+     * @param height the desired logical height, or -1
      * @param scale if true the icon will be scaled to the desired size. Otherwise the
      *        icon will not be modified.
      * @return the icon of the window
@@ -241,8 +243,8 @@ public:
      * an icon.
      *
      * @param win the id of the window
-     * @param width the desired width, or -1
-     * @param height the desired height, or -1
+     * @param width the desired logical width, or -1
+     * @param height the desired logical height, or -1
      * @param scale if true the icon will be scaled to the desired size. Otherwise the
      *        icon will not be modified.
      * @param flags OR-ed flags from the IconSource enum
