@@ -22,11 +22,21 @@ run_scale()
     disabled=${2:-}
     isolation=$(mktemp -d "${TMPDIR:-/tmp}/tde-iconloader-hidpi.XXXXXX")
     chmod 700 "$isolation"
-    mkdir -m 700 "$isolation/home" "$isolation/runtime" "$isolation/tdehome"
+    mkdir -m 700 "$isolation/home" "$isolation/runtime" "$isolation/tdehome" \
+        "$isolation/var" "$isolation/tde-tmp"
     trap 'rm -rf "$isolation"' EXIT HUP INT TERM
+
+    # TDE's cache and socket helpers otherwise fall back to shared /var/tmp paths.
+    for temp_kind in cache tmp socket; do
+        env -i PATH="$PATH" HOME="$isolation/home" TMPDIR="$isolation" \
+            TDEHOME="$isolation/tdehome" TDEVARTMP="$isolation/var" \
+            TDETMP="$isolation/tde-tmp" \
+            /opt/trinity/bin/lnusertemp "$temp_kind" >/dev/null
+    done
 
     set -- env -i PATH="$PATH" HOME="$isolation/home" TMPDIR="$isolation" \
         TDEHOME="$isolation/tdehome" XDG_RUNTIME_DIR="$isolation/runtime" \
+        TDEVARTMP="$isolation/var" TDETMP="$isolation/tde-tmp" \
         LC_NUMERIC=pt_BR.UTF-8 LD_LIBRARY_PATH="$library_path" \
         TQT_UI_SCALE="$scale"
     if [ -n "$disabled" ]; then
