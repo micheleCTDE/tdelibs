@@ -11,6 +11,7 @@
 #include <tqstylefactory.h>
 #include <tqstyle.h>
 #include <tqpopupmenu.h>
+#include <tqwidget.h>
 #include <tqmenudata.h>
 #include <tqiconset.h>
 #include <tqcursor.h>
@@ -30,6 +31,18 @@ static bool save(const char *directory, const char *name, const TQPixmap &image)
         TQString::fromLatin1("%1/%2.png").arg(directory).arg(name), "PNG");
 }
 
+static int pixelDifference(const TQPixmap &first, const TQPixmap &second)
+{
+    if (first.size() != second.size()) return -1;
+    const TQImage a = first.convertToImage();
+    const TQImage b = second.convertToImage();
+    int changed = 0;
+    for (int y = 0; y < a.height(); ++y)
+        for (int x = 0; x < a.width(); ++x)
+            if (a.pixel(x, y) != b.pixel(x, y)) ++changed;
+    return changed;
+}
+
 class DemoCustomMenuItem : public TQCustomMenuItem
 {
 public:
@@ -38,6 +51,13 @@ public:
         p->fillRect(x + 3, y + 3, 9, 9, TQColor(0, 0, 255));
     }
     TQSize sizeHint() { return TQSize(92, 24); }
+};
+
+class TestPopupMenu : public TQPopupMenu
+{
+public:
+    TestPopupMenu(TQWidget *parent) : TQPopupMenu(parent) {}
+    void sendKeyPress(TQKeyEvent *event) { keyPressEvent(event); }
 };
 
 int main(int argc, char **argv)
@@ -55,7 +75,14 @@ int main(int argc, char **argv)
     if (!style) return 2;
     app.setStyle(style);
 
-    TQPopupMenu menu;
+    TQWidget owner;
+    owner.resize(200, 100);
+    owner.show();
+    TestPopupMenu menu(&owner);
+    TQWidget activationMarker;
+    TQWidget plainActivationMarker;
+    activationMarker.resize(10, 10);
+    plainActivationMarker.resize(10, 10);
     menu.setCheckable(true);
     const int plainId = menu.insertItem("Plain item");
     TQPixmap iconPixmap(16, 16);
@@ -69,6 +96,8 @@ int main(int argc, char **argv)
     submenu.insertItem("Submenu child");
     const int submenuId = menu.insertItem("Submenu", &submenu);
     const int customId = menu.insertItem(new DemoCustomMenuItem);
+    menu.connectItem(iconId, &activationMarker, TQ_SLOT(show()));
+    menu.connectItem(plainId, &plainActivationMarker, TQ_SLOT(show()));
     menu.show();
     app.processEvents();
 
@@ -130,6 +159,37 @@ int main(int argc, char **argv)
         return 4;
     }
 
+    // Keyboard navigation is exercised through TQPopupMenu's key handler;
+    // the configured accelerator is verified as menu data and painted text.
+    menu.hide();
+    activationMarker.hide();
+    plainActivationMarker.hide();
+    // From the unselected state, the first Down selects the first row and the
+    // second selects the icon row; Enter must activate that item.
+    activationMarker.hide();
+    menu.show();
+    menu.setActiveItem(plainId);
+    TQKeyEvent down(TQEvent::KeyPress, TQt::Key_Down, 0, TQt::NoButton);
+    menu.sendKeyPress(&down);
+    menu.sendKeyPress(&down);
+    app.sendPostedEvents();
+    app.processEvents();
+    const TQPixmap keyboardActive = TQPixmap::grabWidget(&menu);
+    if (keyboardActive.isNull() || pixelDifference(normal, keyboardActive) == 0 ||
+        !save(capture, "menu-keyboard-active", keyboardActive)) {
+        fprintf(stderr, "Plastik keyboard navigation did not paint an active row\n");
+        return 11;
+    }
+    TQKeyEvent enter(TQEvent::KeyPress, TQt::Key_Return, '\r', TQt::NoButton, "\r");
+    menu.sendKeyPress(&enter);
+    app.sendPostedEvents();
+    app.processEvents();
+    if (!activationMarker.isVisible() || menu.isVisible()) {
+        fprintf(stderr, "Plastik Down/Enter activation markers icon/plain=%d/%d visible=%d\n",
+                activationMarker.isVisible(), plainActivationMarker.isVisible(), menu.isVisible());
+        return 12;
+    }
+
     TQApplication::setReverseLayout(true);
     menu.hide();
     menu.show();
@@ -158,7 +218,7 @@ int main(int argc, char **argv)
         return 6;
     }
     TQApplication::setReverseLayout(false);
-    printf("Plastik popup items plain=%dx%d icon=%dx%d separator=%dx%d checked=%dx%d submenu=%dx%d custom=%dx%d accel=passed active=captured rtl=passed click=passed\n",
+    printf("Plastik popup items plain=%dx%d icon=%dx%d separator=%dx%d checked=%dx%d submenu=%dx%d custom=%dx%d accel=displayed keyboard=Downx2/Enter active=captured rtl=passed click=passed\n",
            plain.width(), plain.height(), icon.width(), icon.height(), separator.width(), separator.height(),
            checked.width(), checked.height(), sub.width(), sub.height(), custom.width(), custom.height());
     return 0;
