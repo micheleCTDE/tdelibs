@@ -1267,6 +1267,17 @@ void PlastikStyle::drawTDEStylePrimitive(TDEStylePrimitive kpe,
     switch( kpe ) {
         case KPE_SliderGroove: {
             bool horizontal = ceData.orientation == TQt::Horizontal;
+            const double scale = TQApplication::uiScaleFactor();
+            p->save();
+            if (horizontal) {
+                p->translate(0, r.y() + r.height() / 2);
+                p->scale(1, scale);
+                p->translate(0, -(r.y() + r.height() / 2));
+            } else {
+                p->translate(r.x() + r.width() / 2, 0);
+                p->scale(scale, 1);
+                p->translate(-(r.x() + r.width() / 2), 0);
+            }
 
             if (horizontal) {
                 int center = r.y()+r.height()/2;
@@ -1279,6 +1290,7 @@ void PlastikStyle::drawTDEStylePrimitive(TDEStylePrimitive kpe,
                               cg.background(), cg.background().dark(enabled?150:130),
                               Draw_Left|Draw_Right|Draw_Top|Draw_Bottom);
             }
+            p->restore();
             break;
         }
 
@@ -1292,6 +1304,15 @@ void PlastikStyle::drawTDEStylePrimitive(TDEStylePrimitive kpe,
 
                 int xcenter = (r.left()+r.right()) / 2;
                 int ycenter = (r.top()+r.bottom()) / 2;
+
+                // Scale the complete fixed-coordinate Plastik handle motif as
+                // one unit.  The subcontrol rectangle (and therefore slider
+                // hit testing) is sized by PM_SliderLength below.
+                p->save();
+                const double scale = TQApplication::uiScaleFactor();
+                p->translate(xcenter, ycenter);
+                p->scale(scale, scale);
+                p->translate(-xcenter, -ycenter);
 
                 if (horizontal) {
                     renderContour(p, TQRect(xcenter-5, ycenter-6, 11, 10),
@@ -1341,8 +1362,8 @@ void PlastikStyle::drawTDEStylePrimitive(TDEStylePrimitive kpe,
                     renderSurface(p, TQRect(xcenter-4, ycenter-5, 9, 13),
                                 cg.background(), surface, getColor(cg,MouseOverHighlight),
                                 _contrast+3, surfaceFlags);
-                    renderDot(p, TQPoint(xcenter-3, ycenter-3), surface, false, true );
-                    renderDot(p, TQPoint(xcenter+2,   ycenter-3), surface, false, true );
+                    renderDot(p, TQPoint(xcenter-3, ycenter-3), surface, false, true, false );
+                    renderDot(p, TQPoint(xcenter+2,   ycenter-3), surface, false, true, false );
                     p->setClipping(false);
                 } else {
                     renderContour(p, TQRect(xcenter-6, ycenter-5, 10, 11),
@@ -1392,10 +1413,12 @@ void PlastikStyle::drawTDEStylePrimitive(TDEStylePrimitive kpe,
                     renderSurface(p, TQRect(xcenter-5, ycenter-4, 13, 9),
                                 cg.background(), surface, getColor(cg,MouseOverHighlight),
                                 _contrast+3, surfaceFlags);
-                    renderDot(p, TQPoint(xcenter-3, ycenter-3), surface, false, true );
-                    renderDot(p, TQPoint(xcenter-3,   ycenter+2), surface, false, true );
+                    renderDot(p, TQPoint(xcenter-3, ycenter-3), surface, false, true, false );
+                    renderDot(p, TQPoint(xcenter-3,   ycenter+2), surface, false, true, false );
                     p->setClipping(false);
                 }
+
+                p->restore();
 
                 break;
             }
@@ -3483,7 +3506,10 @@ int PlastikStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &ce
     // SLIDER
     // ------
         case PM_SliderLength:
-            return 11;
+            return TQApplication::scaleUiDimension(11);
+
+        case PM_SliderThickness:
+            return TQApplication::scaleUiDimension(24);
 
     // MENU INDICATOR
     // --------------
