@@ -2937,7 +2937,7 @@ void PlastikStyle::drawComplexControl(ComplexControl control,
     // COMBOBOX
     // --------
         case CC_ComboBox: {
-            static const unsigned int handleWidth = 15;
+            const int handleWidth = TQApplication::scaleUiDimension(15);
 
             const TQComboBox *cb = dynamic_cast<const TQComboBox *>(widget);
             bool editable = false;
@@ -2993,15 +2993,25 @@ void PlastikStyle::drawComplexControl(ComplexControl control,
             //extend the contour: between input and handler...
             p->setPen(alphaBlendColors(cg.background(), getColor(cg, ButtonContour, enabled), 50) );
             if(reverseLayout) {
-                p->drawLine(r.left()+1+handleWidth, r.top()+1, r.left()+1+handleWidth, r.bottom()-1);
+                p->drawLine(r.left()+TQApplication::scaleUiDimension(1)+handleWidth,
+                            r.top()+TQApplication::scaleUiDimension(1),
+                            r.left()+TQApplication::scaleUiDimension(1)+handleWidth,
+                            r.bottom()-TQApplication::scaleUiDimension(1));
             } else {
-                p->drawLine(r.right()-handleWidth-1, r.top()+1, r.right()-handleWidth-1, r.bottom()-1);
+                p->drawLine(r.right()-handleWidth-TQApplication::scaleUiDimension(1),
+                            r.top()+TQApplication::scaleUiDimension(1),
+                            r.right()-handleWidth-TQApplication::scaleUiDimension(1),
+                            r.bottom()-TQApplication::scaleUiDimension(1));
             }
 
-            const TQRect RbuttonSurface(reverseLayout?r.left()+1:r.right()-handleWidth, r.top()+1,
-                                        handleWidth, r.height()-2);
-            const TQRect RcontentSurface(reverseLayout?r.left()+1+handleWidth+1:r.left()+1, r.top()+1,
-                                         r.width()-handleWidth-3, r.height()-2);
+            const int one = TQApplication::scaleUiDimension(1);
+            const TQRect RbuttonSurface(reverseLayout?r.left()+one:r.right()-handleWidth,
+                                        r.top()+one, handleWidth,
+                                        r.height()-TQApplication::scaleUiDimension(2));
+            const TQRect RcontentSurface(reverseLayout?r.left()+one+handleWidth+one:r.left()+one,
+                                         r.top()+one,
+                                         r.width()-handleWidth-TQApplication::scaleUiDimension(3),
+                                         r.height()-TQApplication::scaleUiDimension(2));
 
             // handler
 
@@ -3067,12 +3077,13 @@ void PlastikStyle::drawComplexControl(ComplexControl control,
                 }
                 p->drawLine(reverseLayout?RcontentSurface.x():RcontentSurface.x()+1, RcontentSurface.bottom(),
                         reverseLayout?RcontentSurface.right()-1:RcontentSurface.right(), RcontentSurface.bottom() );
-                p->drawLine(RcontentSurface.right(), RcontentSurface.top()+1,
-                        RcontentSurface.right(), RcontentSurface.bottom()-1 );
+                    p->drawLine(RcontentSurface.right(), RcontentSurface.top()+one,
+                        RcontentSurface.right(), RcontentSurface.bottom()-one );
 
                 // input area
-                p->fillRect(RcontentSurface.x()+1, RcontentSurface.y()+1,
-                        RcontentSurface.width()-2, RcontentSurface.height()-2, inputColor );
+                p->fillRect(RcontentSurface.x()+one, RcontentSurface.y()+one,
+                        RcontentSurface.width()-TQApplication::scaleUiDimension(2),
+                        RcontentSurface.height()-TQApplication::scaleUiDimension(2), inputColor );
             }
 
             p->setPen(cg.foreground());
@@ -3345,9 +3356,21 @@ TQRect PlastikStyle::querySubControlMetrics(ComplexControl control,
     switch (control) {
         case CC_ComboBox: {
             switch (subcontrol) {
+                case SC_ComboBoxArrow: {
+                    const int two = TQApplication::scaleUiDimension(2);
+                    const int hitWidth = TQApplication::scaleUiDimension(16);
+                    return TQRect(r.right()-TQApplication::scaleUiDimension(17),
+                        r.top()+two, hitWidth,
+                        r.height()-TQApplication::scaleUiDimension(4));
+                }
                 case SC_ComboBoxEditField: {
-                    // TODO: is the handler width in pixelmetric?
-                    return TQRect(r.left()+2, r.top()+2, r.width()-4-15-1, r.height()-4);
+                    const int two = TQApplication::scaleUiDimension(2);
+                    const int handleWidth = TQApplication::scaleUiDimension(15);
+                    const int left = TQApplication::reverseLayout() ?
+                        r.left()+handleWidth+two : r.left()+two;
+                    return TQRect(left, r.top()+two,
+                        r.width()-TQApplication::scaleUiDimension(4+15+1),
+                        r.height()-TQApplication::scaleUiDimension(4));
                 }
                 default: {
                     return TDEStyle::querySubControlMetrics(control, ceData, elementFlags, subcontrol, opt, widget);

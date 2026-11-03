@@ -46,6 +46,7 @@ set( check_PROGS
   plastikhidpiindicatortest plastikhidpitabtest plastikhidpibuttontest
   plastikhidpiscrollbartest
   plastikhidpimenutest
+  plastikhidpicomboboxtest
   highcontrasthidpiindicatortest
 )
 
@@ -61,4 +62,5 @@ tde_add_check_executable( plastikhidpitabtest AUTOMOC LINK tdeui-shared )
 tde_add_check_executable( plastikhidpibuttontest AUTOMOC LINK tdeui-shared )
 tde_add_check_executable( plastikhidpiscrollbartest AUTOMOC LINK tdeui-shared )
 tde_add_check_executable( plastikhidpimenutest AUTOMOC LINK tdeui-shared )
+tde_add_check_executable( plastikhidpicomboboxtest AUTOMOC LINK tdeui-shared )
 tde_add_check_executable( highcontrasthidpiindicatortest AUTOMOC LINK tdeui-shared )
