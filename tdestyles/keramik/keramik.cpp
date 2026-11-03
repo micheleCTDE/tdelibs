@@ -622,6 +622,8 @@ void KeramikStyle::drawPrimitive( PrimitiveElement pe,
 				Keramik::RectTilePainter(keramik_toolbar_clk).draw(p, r, cg.button(), cg.background());
 			}
 			else {
+				const int inset1 = TQApplication::scaleUiDimension(1);
+				const int inset2 = TQApplication::scaleUiDimension(2);
 				if (flags & Style_MouseOver)
 				{
 				Keramik::GradientPainter::renderGradient( p,
@@ -634,14 +636,14 @@ void KeramikStyle::drawPrimitive( PrimitiveElement pe,
 						cg.button(), flags & Style_Horizontal, false );
 
 				p->setPen(cg.button().light(70));
-				p->drawLine(x, y, x2-1, y);
-				p->drawLine(x, y, x, y2-1);
-				p->drawLine(x+2, y2-1, x2-1, y2-1);
-				p->drawLine(x2-1, y+2, x2-1, y2-2);
+				p->drawLine(x, y, x2-inset1, y);
+				p->drawLine(x, y, x, y2-inset1);
+				p->drawLine(x+inset2, y2-inset1, x2-inset1, y2-inset1);
+				p->drawLine(x2-inset1, y+inset2, x2-inset1, y2-inset2);
 
 				p->setPen(Keramik::ColorUtil::lighten(cg.button(), 115) );
-				p->drawLine(x+1, y+1, x2-1, y+1);
-				p->drawLine(x+1, y+1, x+1, y2);
+				p->drawLine(x+inset1, y+inset1, x2-inset1, y+inset1);
+				p->drawLine(x+inset1, y+inset1, x+inset1, y2);
 				p->drawLine(x, y2, x2, y2);
 				p->drawLine(x2, y, x2, y2);
 			}
@@ -2342,7 +2344,8 @@ void KeramikStyle::drawComplexControl( ComplexControl control,
 
 			if ((elementFlags & CEF_HasFocus) && !(elementFlags & CEF_HasFocusProxy)) {
 				TQRect fr = ceData.rect;
-				fr.addCoords(3, 3, -3, -3);
+				const int focusInset = TQApplication::scaleUiDimension(3);
+				fr.addCoords(focusInset, focusInset, -focusInset, -focusInset);
 				drawPrimitive(PE_FocusRect, p, ceData, elementFlags, fr, cg);
 			}
 
@@ -2502,7 +2505,8 @@ TQSize KeramikStyle::sizeFromContents( ContentsType contents,
 			{
 				int w = contentSize.width();
 				int h = contentSize.height();
-				return TQSize( w + 12, h + 10 );
+				return TQSize( w + TQApplication::scaleUiDimension(12),
+				              h + TQApplication::scaleUiDimension(10) );
 			}
 			else
 			{
