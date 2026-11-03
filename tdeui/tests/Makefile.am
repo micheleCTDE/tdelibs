@@ -42,7 +42,8 @@ check_PROGRAMS = kaboutdialogtest kblendtest kbuttonboxtest kcharselecttest \
 	kdocktest qxembedtest ksqueezedtextlabeltest \
 	kpixmapregionselectordialogtest kjanuswidgettest tdetoolbarlabelactiontest \
 	kpanelhidpitest tdetoolbarhidpitest kmessageboxhidpitest \
-	plastikhidpiindicatortest
+	plastikhidpiindicatortest \
+	highcontrasthidpiindicatortest
 
 METASOURCES = AUTO
 
@@ -109,3 +110,4 @@ kpanelhidpitest_SOURCES = kpanelhidpitest.cpp
 tdetoolbarhidpitest_SOURCES = tdetoolbarhidpitest.cpp
 kmessageboxhidpitest_SOURCES = kmessageboxhidpitest.cpp
 plastikhidpiindicatortest_SOURCES = plastikhidpiindicatortest.cpp
+highcontrasthidpiindicatortest_SOURCES = highcontrasthidpiindicatortest.cpp

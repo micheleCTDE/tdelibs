@@ -481,6 +481,8 @@ void HighContrastStyle::drawPrimitive (PrimitiveElement pe,
 		// -------------------------------------------------------------------
 		case PE_Indicator: {
 			setColorsText (p, cg, flags);
+			const int lineWidth = TQApplication::scaleUiDimension(basicLineWidth);
+			p->setPen(TQPen(p->pen().color(), lineWidth, p->pen().style()));
 
 			//Draw the outer rect
 			drawRect (p, r);
@@ -488,7 +490,7 @@ void HighContrastStyle::drawPrimitive (PrimitiveElement pe,
 			if (!(flags & Style_Off))
 			{
 				TQRect r2 (r);
-				addOffset (&r2, basicLineWidth);
+				addOffset (&r2, lineWidth);
 				if (flags & Style_On)
 				{
 					p->drawLine (r2.topLeft(), r2.bottomRight());
@@ -524,12 +526,14 @@ void HighContrastStyle::drawPrimitive (PrimitiveElement pe,
 		// -------------------------------------------------------------------
 		case PE_ExclusiveIndicator: {
 			setColorsText (p, cg, flags);
+			const int lineWidth = TQApplication::scaleUiDimension(basicLineWidth);
+			p->setPen(TQPen(p->pen().color(), lineWidth, p->pen().style()));
 			drawEllipse (p, r);
 
 			// Indicator "dot"
 			if (flags & Style_On) {
 				p->setBackgroundColor (p->pen().color());
-				drawEllipse (p, r, 2*p->pen().width());
+				drawEllipse (p, r, TQApplication::scaleUiDimension(2*basicLineWidth));
 			}
 
 			break;
@@ -1653,10 +1657,11 @@ int HighContrastStyle::pixelMetric(PixelMetric m, const TQStyleControlElementDat
 			if (widget)
 				h = TQFontMetrics(ceData.font).lineSpacing()-2*basicLineWidth;
 			
-			if (h > 6*basicLineWidth)
+			const int minimumIndicator = TQApplication::scaleUiDimension(6*basicLineWidth);
+			if (h > minimumIndicator)
 				return h;
 			else
-				return 6*basicLineWidth;
+				return minimumIndicator;
 		}
 		
 		case PM_DockWindowSeparatorExtent: {
