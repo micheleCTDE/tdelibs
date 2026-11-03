@@ -111,9 +111,12 @@ int main(int argc, char **argv)
     const TQSize hint = style->sizeFromContents(TQStyle::CT_ToolButton, &button, content);
     const TQSize expected(content.width() + TQApplication::scaleUiDimension(12),
                          content.height() + TQApplication::scaleUiDimension(10));
-    if (hint != expected) {
-        fprintf(stderr, "Keramik toolbutton contents=%dx%d expected=%dx%d\n",
-                hint.width(), hint.height(), expected.width(), expected.height());
+    const int menuIndicator = style->pixelMetric(TQStyle::PM_MenuButtonIndicator, &button);
+    const int expectedMenuIndicator = TQApplication::scaleUiDimension(13);
+    if (hint != expected || menuIndicator != expectedMenuIndicator) {
+        fprintf(stderr, "Keramik toolbutton contents=%dx%d expected=%dx%d menuIndicator=%d expected=%d\n",
+                hint.width(), hint.height(), expected.width(), expected.height(),
+                menuIndicator, expectedMenuIndicator);
         return 3;
     }
 

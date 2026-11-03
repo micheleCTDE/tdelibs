@@ -2436,6 +2436,9 @@ int KeramikStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &ce
 				return TQApplication::scaleUiDimension(1);
 			return 1;
 
+		case PM_MenuButtonIndicator:
+			return TQApplication::scaleUiDimension(13);
+
 		case PM_TabBarTabVSpace:
 			return 12;
 
