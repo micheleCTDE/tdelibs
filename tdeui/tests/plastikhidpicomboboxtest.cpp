@@ -19,6 +19,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include "hidpi_private_runner_guard.h"
 
 static void click(TQApplication &app, TQComboBox &combo, const TQRect &rect)
 {
@@ -43,6 +44,10 @@ static void dismiss(TQApplication &app, TQComboBox &combo)
 
 int main(int argc, char **argv)
 {
+    if (!tdeHidpiPrivateRunnerIsActive()) {
+        fprintf(stderr, "fixture must be launched by run-private-desktop\n");
+        return 86;
+    }
     TQApplication app(argc, argv);
     const char *pluginPath = getenv("TDE_HIDPI_STYLE_PLUGIN_PATH");
     if (!pluginPath || !*pluginPath) return 1;
@@ -54,7 +59,7 @@ int main(int argc, char **argv)
 
     TQWidget window;
     window.resize(360, 120);
-    TQComboBox combo(false, &window);
+    TQComboBox combo(true, &window);
     combo.setGeometry(20, 24, 280, 32);
     combo.insertItem("First choice");
     combo.insertItem("Second choice");
@@ -91,13 +96,42 @@ int main(int argc, char **argv)
     }
     click(app, combo, arrow);
     if (!combo.listBox() || !combo.listBox()->isVisible()) {
-        fprintf(stderr, "Plastik combo arrow did not open its list\n");
+        fprintf(stderr, "Plastik editable combo arrow did not open its list\n");
         return 5;
     }
-    dismiss(app, combo);
+    TQListBox *list = combo.listBox();
+    TQRect firstItem = list->itemRect(list->item(0));
+    TQRect secondItem = list->itemRect(list->item(1));
+    TQRect thirdItem = list->itemRect(list->item(2));
+    if (firstItem.isEmpty() || secondItem.isEmpty() || thirdItem.isEmpty() ||
+        firstItem.bottom() >= secondItem.top() || secondItem.bottom() >= thirdItem.top() ||
+        !list->rect().contains(firstItem.topLeft()) || !list->rect().contains(thirdItem.bottomRight()) ||
+        list->itemAt(secondItem.center()) != list->item(1)) {
+        fprintf(stderr, "Plastik combo popup rows overlap, clip or miss hit-test\n");
+        return 8;
+    }
+    const TQPixmap popup = TQPixmap::grabWidget(list);
+    if (popup.isNull() || (capture && *capture &&
+        !popup.save(TQString::fromLatin1("%1/combo-popup.png").arg(capture), "PNG"))) {
+        fprintf(stderr, "Plastik combo popup capture failed\n");
+        return 9;
+    }
+    const TQPoint itemPoint = secondItem.center();
+    TQMouseEvent itemPress(TQEvent::MouseButtonPress, itemPoint,
+                          TQt::LeftButton, TQt::LeftButton);
+    TQApplication::sendEvent(list, &itemPress);
+    TQMouseEvent itemRelease(TQEvent::MouseButtonRelease, itemPoint,
+                            TQt::LeftButton, TQt::NoButton);
+    TQApplication::sendEvent(list, &itemRelease);
+    app.sendPostedEvents();
+    app.processEvents();
+    if (combo.currentItem() != 1 || combo.currentText() != "Second choice") {
+        fprintf(stderr, "Plastik editable combo did not select second popup row\n");
+        return 10;
+    }
 
     TQApplication::setReverseLayout(true);
-    TQComboBox rtlCombo(false, &window);
+    TQComboBox rtlCombo(true, &window);
     rtlCombo.setGeometry(20, 68, 280, 32);
     rtlCombo.insertItem("First choice");
     rtlCombo.insertItem("Second choice");
@@ -122,7 +156,7 @@ int main(int argc, char **argv)
     }
     dismiss(app, rtlCombo);
     TQApplication::setReverseLayout(false);
-    printf("Plastik combo edit=%dx%d arrow=%dx%d rtl=%dx%d click=open LTR/RTL\n",
+    printf("Plastik combo edit=%dx%d arrow=%dx%d rtl=%dx%d editable=1 selection=1 popup-rows=nonoverlap click=open LTR/RTL\n",
            edit.width(), edit.height(), arrow.width(), arrow.height(),
            rtlArrow.width(), rtlArrow.height());
     return 0;
