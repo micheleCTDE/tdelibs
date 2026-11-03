@@ -39,6 +39,7 @@
  */
 
 #include <tqimage.h>
+#include <tqwmatrix.h>
 #include <tqstylefactory.h>
 #include <tqpointarray.h>
 #include <tqpainter.h>
@@ -123,6 +124,17 @@ static const unsigned char radiomark_dark_bits[] = {
 static const unsigned char radiomark_light_bits[] = {
    0x00, 0x00, 0x00, 0x00, 0x38, 0x00, 0x0c, 0x00, 0x04, 0x00, 0x04, 0x00,
    0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+
+static TQBitmap scaledIndicatorBitmap(const TQBitmap &bitmap, const TQSize &size)
+{
+    if (bitmap.size() == size)
+        return bitmap;
+
+    TQWMatrix transform;
+    transform.scale((double)size.width() / bitmap.width(),
+                    (double)size.height() / bitmap.height());
+    return bitmap.xForm(transform);
+}
 
 // popupmenu item constants...
 static const int itemHMargin = 6;
@@ -1743,7 +1755,8 @@ void PlastikStyle::drawPrimitive(PrimitiveElement pe,
             TQColor contentColor = enabled?cg.base():cg.background();
 
             TQBitmap bmp;
-            bmp = TQBitmap(13, 13, radiobutton_mask_bits, true);
+            bmp = scaledIndicatorBitmap(
+                TQBitmap(13, 13, radiobutton_mask_bits, true), r.size());
             // first the surface...
             uint surfaceFlags = Draw_Left|Draw_Right|Draw_Top|Draw_Bottom|Is_Horizontal;
             if(!enabled) {
@@ -1758,28 +1771,33 @@ void PlastikStyle::drawPrimitive(PrimitiveElement pe,
 
             // ...then contour, anti-alias, mouseOver...
             // contour
-            bmp = TQBitmap(13, 13, radiobutton_contour_bits, true);
+            bmp = scaledIndicatorBitmap(
+                TQBitmap(13, 13, radiobutton_contour_bits, true), r.size());
             bmp.setMask(bmp);
             p->setPen(alphaBlendColors(cg.background(), contourColor, 50) );
             p->drawPixmap(x, y, bmp);
             // anti-alias outside
-            bmp = TQBitmap(13, 13, radiobutton_aa_outside_bits, true);
+            bmp = scaledIndicatorBitmap(
+                TQBitmap(13, 13, radiobutton_aa_outside_bits, true), r.size());
             bmp.setMask(bmp);
             p->setPen(alphaBlendColors(cg.background(), contourColor, 150) );
             p->drawPixmap(x, y, bmp);
             // highlighting...
             if(mouseOver) {
-                bmp = TQBitmap(13, 13, radiobutton_highlight1_bits, true);
+                bmp = scaledIndicatorBitmap(
+                    TQBitmap(13, 13, radiobutton_highlight1_bits, true), r.size());
                 bmp.setMask(bmp);
                 p->setPen(alphaBlendColors(contentColor, getColor(cg,MouseOverHighlight), 80) );
                 p->drawPixmap(x, y, bmp);
-                bmp = TQBitmap(13, 13, radiobutton_highlight2_bits, true);
+                bmp = scaledIndicatorBitmap(
+                    TQBitmap(13, 13, radiobutton_highlight2_bits, true), r.size());
                 bmp.setMask(bmp);
                 p->setPen(alphaBlendColors(contentColor, getColor(cg,MouseOverHighlight), 150) );
                 p->drawPixmap(x, y, bmp);
             }
             // anti-alias inside, "above" the higlighting!
-            bmp = TQBitmap(13, 13, radiobutton_aa_inside_bits, true);
+            bmp = scaledIndicatorBitmap(
+                TQBitmap(13, 13, radiobutton_aa_inside_bits, true), r.size());
             bmp.setMask(bmp);
             if(mouseOver) {
                 p->setPen(alphaBlendColors(getColor(cg,MouseOverHighlight), contourColor, 180) );
@@ -1796,18 +1814,27 @@ void PlastikStyle::drawPrimitive(PrimitiveElement pe,
 
             // draw the radio mark
             if (flags & Style_On || flags & Style_Down) {
-                bmp = TQBitmap(CHECKMARKSIZE, CHECKMARKSIZE, radiomark_dark_bits, true);
+                const int markSize = TQApplication::scaleUiDimension(RADIOMARKSIZE);
+                const int markX = x + (r.width() - markSize) / 2;
+                const int markY = y + (r.height() - markSize) / 2;
+                bmp = scaledIndicatorBitmap(
+                    TQBitmap(RADIOMARKSIZE, RADIOMARKSIZE, radiomark_dark_bits, true),
+                    TQSize(markSize, markSize));
                 bmp.setMask(bmp);
                 p->setPen(alphaBlendColors(contentColor, checkmarkColor.dark(150), 50) );
-                p->drawPixmap(x+2, y+2, bmp);
-                bmp = TQBitmap(CHECKMARKSIZE, CHECKMARKSIZE, radiomark_light_bits, true);
+                p->drawPixmap(markX, markY, bmp);
+                bmp = scaledIndicatorBitmap(
+                    TQBitmap(RADIOMARKSIZE, RADIOMARKSIZE, radiomark_light_bits, true),
+                    TQSize(markSize, markSize));
                 bmp.setMask(bmp);
                 p->setPen(alphaBlendColors(contentColor, checkmarkColor.dark(125), 50) );
-                p->drawPixmap(x+2, y+2, bmp);
-                bmp = TQBitmap(CHECKMARKSIZE, CHECKMARKSIZE, radiomark_aa_bits, true);
+                p->drawPixmap(markX, markY, bmp);
+                bmp = scaledIndicatorBitmap(
+                    TQBitmap(RADIOMARKSIZE, RADIOMARKSIZE, radiomark_aa_bits, true),
+                    TQSize(markSize, markSize));
                 bmp.setMask(bmp);
                 p->setPen(alphaBlendColors(contentColor, checkmarkColor.dark(150), 150) );
-                p->drawPixmap(x+2, y+2, bmp);
+                p->drawPixmap(markX, markY, bmp);
             }
 
             break;
@@ -1817,7 +1844,8 @@ void PlastikStyle::drawPrimitive(PrimitiveElement pe,
             p->fillRect(r, color0);
 
             TQBitmap bmp;
-            bmp = TQBitmap(13, 13, radiobutton_mask_bits, true);
+            bmp = scaledIndicatorBitmap(
+                TQBitmap(13, 13, radiobutton_mask_bits, true), r.size());
             bmp.setMask(bmp);
             p->setPen(color1);
             p->drawPixmap(x, y, bmp);
@@ -2041,25 +2069,35 @@ void PlastikStyle::drawPrimitive(PrimitiveElement pe,
                 checkmarkColor = alphaBlendColors(contentColor, checkmarkColor, 150);
             }
 
-            int x = r.center().x() - 4, y = r.center().y() - 4;
+            const int markSize = TQApplication::scaleUiDimension(CHECKMARKSIZE);
+            int x = r.center().x() - markSize / 2;
+            int y = r.center().y() - markSize / 2;
             TQBitmap bmp;
             if( flags & Style_On ) {
-                bmp = TQBitmap(CHECKMARKSIZE, CHECKMARKSIZE, checkmark_dark_bits, true);
+                bmp = scaledIndicatorBitmap(
+                    TQBitmap(CHECKMARKSIZE, CHECKMARKSIZE, checkmark_dark_bits, true),
+                    TQSize(markSize, markSize));
                 bmp.setMask(bmp);
                 p->setPen(alphaBlendColors(contentColor, checkmarkColor.dark(150), 50) );
                 p->drawPixmap(x, y, bmp);
-                bmp = TQBitmap(CHECKMARKSIZE, CHECKMARKSIZE, checkmark_light_bits, true);
+                bmp = scaledIndicatorBitmap(
+                    TQBitmap(CHECKMARKSIZE, CHECKMARKSIZE, checkmark_light_bits, true),
+                    TQSize(markSize, markSize));
                 bmp.setMask(bmp);
                 p->setPen(alphaBlendColors(contentColor, checkmarkColor.dark(125), 50) );
                 p->drawPixmap(x, y, bmp);
-                bmp = TQBitmap(CHECKMARKSIZE, CHECKMARKSIZE, checkmark_aa_bits, true);
+                bmp = scaledIndicatorBitmap(
+                    TQBitmap(CHECKMARKSIZE, CHECKMARKSIZE, checkmark_aa_bits, true),
+                    TQSize(markSize, markSize));
                 bmp.setMask(bmp);
                 p->setPen(alphaBlendColors(contentColor, checkmarkColor.dark(150), 150) );
                 p->drawPixmap(x, y, bmp);
             } else if ( flags & Style_Off ) {
                 // empty
             } else { // tristate
-                bmp = TQBitmap(CHECKMARKSIZE, CHECKMARKSIZE, checkmark_tristate_bits, true);
+                bmp = scaledIndicatorBitmap(
+                    TQBitmap(CHECKMARKSIZE, CHECKMARKSIZE, checkmark_tristate_bits, true),
+                    TQSize(markSize, markSize));
                 bmp.setMask(bmp);
                 p->setPen(alphaBlendColors(contentColor, checkmarkColor.dark(150), 50) );
                 p->drawPixmap(x, y, bmp);
@@ -3335,7 +3373,7 @@ int PlastikStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &ce
         case PM_ExclusiveIndicatorHeight:   // 13x13
         case PM_IndicatorWidth:             // Checkbox size
         case PM_IndicatorHeight:            // 13x13
-            return 13;
+            return TQApplication::scaleUiDimension(13);
 
     // FRAMES
     // ------
