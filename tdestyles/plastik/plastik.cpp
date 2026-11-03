@@ -957,8 +957,22 @@ void PlastikStyle::renderTab(TQPainter *p,
                             const bool bottom,
                             const TabPosition pos,
                             const bool triangular,
-                            const bool cornerWidget) const
+                            const bool cornerWidget,
+                            const bool logicalCoordinates) const
 {
+    const double scale = TQApplication::uiScaleFactor();
+    if (!logicalCoordinates && scale != 1.0) {
+        p->save();
+        p->translate(r.x(), r.y());
+        p->scale(scale, scale);
+        const TQRect logicalRect(0, 0,
+            tqRound(r.width() / scale), tqRound(r.height() / scale));
+        renderTab(p, logicalRect, g, mouseOver, selected, bottom, pos,
+                  triangular, cornerWidget, true);
+        p->restore();
+        return;
+    }
+
     const bool reverseLayout = TQApplication::reverseLayout();
 
     const bool isFirst = (pos == First) || (pos == Single);
@@ -3313,16 +3327,19 @@ int PlastikStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &ce
     switch(m) {
     // TABS
     // ----
+        case PM_TabBarTabHSpace:
+            return TQApplication::scaleUiDimension(24);
+
         case PM_TabBarTabVSpace: {
             if (ceData.tabBarData.shape == TQTabBar::RoundedAbove ||
                 ceData.tabBarData.shape == TQTabBar::RoundedBelow)
-                return 12;
+                return TQApplication::scaleUiDimension(12);
             else
-                return 4;
+                return TQApplication::scaleUiDimension(4);
         }
 
         case PM_TabBarTabOverlap: {
-            return 1;
+            return TQApplication::scaleUiDimension(1);
         }
 
     // extra space between menubar items

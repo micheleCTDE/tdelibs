@@ -261,7 +261,8 @@ protected:
                    const bool bottom = false,
                    const TabPosition pos = Middle,
                    const bool triangular = false,
-                   const bool cornerWidget = false) const;
+                   const bool cornerWidget = false,
+                   const bool logicalCoordinates = false) const;
 
     virtual void renderMenuBlendPixmap( KPixmap& pix, const TQColorGroup& cg, 
                                         const TQPopupMenu* popup ) const;
