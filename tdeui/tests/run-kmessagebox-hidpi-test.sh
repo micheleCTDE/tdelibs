@@ -1,5 +1,5 @@
 #!/bin/sh
-set -eu
+set -euo pipefail
 
 binary=${1:?Pass the isolated kmessageboxhidpitest binary}
 result_root=${2:?Pass a private result directory}
@@ -17,6 +17,7 @@ run_case()
     set -- env -i HOME="$isolation/home" TDEHOME="$isolation/tdehome" \
         TDETMP="$isolation/tmp" TDEVARTMP="$isolation/tmp" TMPDIR="$isolation/tmp" \
         XDG_RUNTIME_DIR="$isolation/runtime" ICEAUTHORITY="$isolation/iceauthority" \
+        TDE_HIDPI_CAPTURE_DIR="$isolation" \
         DCOPSERVER='' PATH=/usr/bin:/bin \
         LD_LIBRARY_PATH=/home/sguerra/tmp/tde-hidpi-r1418/build/tdelibs-integrated/tdeui:/home/sguerra/tmp/tde-hidpi-r1418/build/tdelibs-integrated/tdecore:/home/sguerra/tmp/tde-hidpi-r1418/build/tdelibs-integrated/dcop:/home/sguerra/tmp/tde-hidpi-r1418/build/tdelibs-integrated/tdefx:/home/sguerra/tmp/tde-hidpi-r1418/prefix/integrated/lib
     if [ -n "$scale" ]; then set -- "$@" "TQT_UI_SCALE=$scale"; fi
