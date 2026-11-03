@@ -2155,8 +2155,12 @@ void PlastikStyle::drawPrimitive(PrimitiveElement pe,
 			int x, y, w, h;
 			r.rect( &x, &y, &w, &h );
 			int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, nullptr, nullptr);
-			TQRect cr = visualRect( TQRect( x + 2, y + 2, checkcol - 1, h - 4 ), r );
-			qDrawShadePanel( p, cr.x(), cr.y(), cr.width(), cr.height(), cg, true, 1, &cg.brush(TQColorGroup::Midlight) );
+			TQRect cr = visualRect( TQRect( x + TQApplication::scaleUiDimension(2),
+			    y + TQApplication::scaleUiDimension(2),
+			    checkcol - TQApplication::scaleUiDimension(1),
+			    h - TQApplication::scaleUiDimension(4) ), r );
+			qDrawShadePanel( p, cr.x(), cr.y(), cr.width(), cr.height(), cg, true,
+			                 TQApplication::scaleUiDimension(1), &cg.brush(TQColorGroup::Midlight) );
 			break;
 		}
 	case PE_MenuItemIndicatorIconFrame:
@@ -2164,8 +2168,12 @@ void PlastikStyle::drawPrimitive(PrimitiveElement pe,
 			int x, y, w, h;
 			r.rect( &x, &y, &w, &h );
 			int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, nullptr, nullptr);
-			TQRect cr = visualRect( TQRect( x + 2, y + 2, checkcol - 1, h - 4 ), r );
-			qDrawShadePanel( p, cr.x(), cr.y(), cr.width(), cr.height(), cg, true, 1, &cg.brush(TQColorGroup::Midlight) );
+			TQRect cr = visualRect( TQRect( x + TQApplication::scaleUiDimension(2),
+			    y + TQApplication::scaleUiDimension(2),
+			    checkcol - TQApplication::scaleUiDimension(1),
+			    h - TQApplication::scaleUiDimension(4) ), r );
+			qDrawShadePanel( p, cr.x(), cr.y(), cr.width(), cr.height(), cg, true,
+			                 TQApplication::scaleUiDimension(1), &cg.brush(TQColorGroup::Midlight) );
 			break;
 		}
 	case PE_MenuItemIndicatorCheck:
@@ -2173,7 +2181,10 @@ void PlastikStyle::drawPrimitive(PrimitiveElement pe,
 			int x, y, w, h;
 			r.rect( &x, &y, &w, &h );
 			int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, nullptr, nullptr);
-			TQRect cr = visualRect( TQRect( x + 2, y + 2, checkcol - 1, h - 4 ), r );
+			TQRect cr = visualRect( TQRect( x + TQApplication::scaleUiDimension(2),
+			    y + TQApplication::scaleUiDimension(2),
+			    checkcol - TQApplication::scaleUiDimension(1),
+			    h - TQApplication::scaleUiDimension(4) ), r );
 			// Draw the checkmark
 			SFlags cflags = Style_On;
 			if (enabled)
@@ -2607,6 +2618,11 @@ void PlastikStyle::drawControl(ControlElement element,
     // POPUPMENU ITEM (highlighted on mouseover)
     // ------------------------------------------
         case CE_PopupMenuItem: {
+            const int itemHMargin = TQApplication::scaleUiDimension(6);
+            const int itemFrame = TQApplication::scaleUiDimension(2);
+            const int arrowHMargin = TQApplication::scaleUiDimension(6);
+            const int rightBorder = TQApplication::scaleUiDimension(12);
+            const int two = TQApplication::scaleUiDimension(2);
             TQMenuItem *mi = opt.menuItem();
 
             if ( !mi )
@@ -2626,7 +2642,7 @@ void PlastikStyle::drawControl(ControlElement element,
             bool etchtext   = styleHint( SH_EtchDisabledText, ceData, elementFlags );
             bool reverse    = TQApplication::reverseLayout();
             if ( checkable )
-                checkcol = TQMAX( checkcol, 20 );
+                checkcol = TQMAX( checkcol, TQApplication::scaleUiDimension(20) );
 
             // Draw the menu item background
             if (active) {
@@ -2652,13 +2668,21 @@ void PlastikStyle::drawControl(ControlElement element,
             if ( mi->isSeparator() )
             {
                 p->setPen( cg.mid() );
-                p->drawLine( r.x()+5, r.y() + 1, r.right()-5, r.y() + 1 );
+                p->drawLine( r.x()+TQApplication::scaleUiDimension(5),
+                             r.y()+TQApplication::scaleUiDimension(1),
+                             r.right()-TQApplication::scaleUiDimension(5),
+                             r.y()+TQApplication::scaleUiDimension(1) );
                 p->setPen( cg.light() );
-                p->drawLine( r.x()+5, r.y() + 2, r.right()-5 , r.y() + 2 );
+                p->drawLine( r.x()+TQApplication::scaleUiDimension(5),
+                             r.y()+TQApplication::scaleUiDimension(2),
+                             r.right()-TQApplication::scaleUiDimension(5),
+                             r.y()+TQApplication::scaleUiDimension(2) );
                 break;
             }
 
-            TQRect cr = visualRect( TQRect( r.x() + 2, r.y() + 2, checkcol - 1, r.height() - 4 ), r );
+            TQRect cr = visualRect( TQRect( r.x() + two, r.y() + two,
+                checkcol - TQApplication::scaleUiDimension(1),
+                r.height() - TQApplication::scaleUiDimension(4) ), r );
             // Do we have an icon?
             if ( mi->iconSet() )
             {
@@ -2693,16 +2717,19 @@ void PlastikStyle::drawControl(ControlElement element,
             }
 
             // Time to draw the menu item label...
-            int xm = 2 + checkcol + 2; // X position margin
+            int xm = TQApplication::scaleUiDimension(4) + checkcol; // X position margin
 
             int xp = reverse ? // X position
-                    r.x() + tab + rightBorder + itemHMargin + itemFrame - 1 :
+                    r.x() + tab + rightBorder + itemHMargin + itemFrame -
+                        TQApplication::scaleUiDimension(1) :
                     r.x() + xm;
 
-            int offset = reverse ? -1 : 1; // Shadow offset for etched text
+            int offset = reverse ? -TQApplication::scaleUiDimension(1) :
+                                   TQApplication::scaleUiDimension(1); // Etched text
 
             // Label width (minus the width of the accelerator portion)
-            int tw = r.width() - xm - tab - arrowHMargin - itemHMargin * 3 - itemFrame + 1;
+            int tw = r.width() - xm - tab - arrowHMargin - itemHMargin * 3 - itemFrame +
+                     TQApplication::scaleUiDimension(1);
 
             // Set the color for enabled and disabled text
             // (used for both active and inactive menu items)
@@ -2714,7 +2741,7 @@ void PlastikStyle::drawControl(ControlElement element,
 
             // Does the menu item draw it's own label?
             if ( mi->custom() ) {
-                int m = 2;
+                int m = two;
                 // Save the painter state in case the custom
                 // paint method changes it in some way
                 p->save();
@@ -2722,7 +2749,8 @@ void PlastikStyle::drawControl(ControlElement element,
                 // Draw etched text if we're inactive and the menu item is disabled
                 if ( etchtext && !enabled && !active ) {
                     p->setPen( cg.light() );
-                    mi->custom()->paint( p, cg, active, enabled, xp+offset, r.y()+m+1, tw, r.height()-2*m );
+                    mi->custom()->paint( p, cg, active, enabled, xp+offset,
+                        r.y()+m+TQApplication::scaleUiDimension(1), tw, r.height()-2*m );
                     p->setPen( discol );
                 }
                 mi->custom()->paint( p, cg, active, enabled, xp, r.y()+m, tw, r.height()-2*m );
@@ -2734,7 +2762,7 @@ void PlastikStyle::drawControl(ControlElement element,
                 // Does the menu item have a text label?
                 if ( !s.isNull() ) {
                     int t = s.find( '\t' );
-                    int m = 2;
+                    int m = two;
                     int text_flags = AlignVCenter | ShowPrefix | DontClip | SingleLine;
                     text_flags |= reverse ? AlignRight : AlignLeft;
 
@@ -2752,7 +2780,9 @@ void PlastikStyle::drawControl(ControlElement element,
                         if ( etchtext && !enabled ) {
                             // Draw etched text if we're inactive and the menu item is disabled
                             p->setPen( cg.light() );
-                            p->drawText( tabx+offset, r.y()+m+1, tab, r.height()-2*m, text_flags, s.mid( t+1 ) );
+                            p->drawText( tabx+offset,
+                                r.y()+m+TQApplication::scaleUiDimension(1),
+                                tab, r.height()-2*m, text_flags, s.mid( t+1 ) );
                             p->setPen( discol );
                         }
                         p->drawText( tabx, r.y()+m, tab, r.height()-2*m, text_flags, s.mid( t+1 ) );
@@ -2764,7 +2794,9 @@ void PlastikStyle::drawControl(ControlElement element,
                     if ( etchtext && !enabled ) {
                         // Etched text again for inactive disabled menu items...
                         p->setPen( cg.light() );
-                        p->drawText( xp+offset, r.y()+m+1, tw, r.height()-2*m, text_flags, s, t );
+                        p->drawText( xp+offset,
+                            r.y()+m+TQApplication::scaleUiDimension(1),
+                            tw, r.height()-2*m, text_flags, s, t );
                         p->setPen( discol );
                     }
 
@@ -2786,7 +2818,8 @@ void PlastikStyle::drawControl(ControlElement element,
 
                     int diffw = ( ( r.width() - pixmap->width() ) / 2 )
                                     + ( ( r.width() - pixmap->width() ) % 2 );
-                    p->drawPixmap( r.x()+diffw, r.y()+1, *pixmap );
+                    p->drawPixmap( r.x()+diffw,
+                                   r.y()+TQApplication::scaleUiDimension(1), *pixmap );
 
                     if ( pixmap->depth() == 1 )
                         p->setBackgroundMode( TQt::TransparentMode );
@@ -2796,8 +2829,10 @@ void PlastikStyle::drawControl(ControlElement element,
             // Does the menu item have a submenu?
             if ( mi->popup() ) {
                 PrimitiveElement arrow = reverse ? PE_ArrowLeft : PE_ArrowRight;
-                int dim = pixelMetric(PM_MenuButtonIndicator, ceData, elementFlags) - 1;
-                TQRect vr = visualRect( TQRect( r.x() + r.width() - 5 - 1 - dim,
+                int dim = pixelMetric(PM_MenuButtonIndicator, ceData, elementFlags) -
+                          TQApplication::scaleUiDimension(1);
+                TQRect vr = visualRect( TQRect( r.x() + r.width() -
+                            TQApplication::scaleUiDimension(6) - dim,
                             r.y() + r.height() / 2 - dim / 2, dim, dim), r );
 
                 // Draw an arrow at the far end of the menu item
@@ -3392,7 +3427,7 @@ int PlastikStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &ce
 
     // extra space between menubar items
         case PM_MenuBarItemSpacing: {
-            return 6;
+            return TQApplication::scaleUiDimension(6);
         }
 
 //     // extra space between toolbar items
@@ -3430,7 +3465,7 @@ int PlastikStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &ce
     // MENU INDICATOR
     // --------------
         case PM_MenuButtonIndicator:
-            return 8;
+            return TQApplication::scaleUiDimension(8);
 
     // CHECKBOXES / RADIO BUTTONS
     // --------------------------
@@ -3472,7 +3507,7 @@ int PlastikStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &ce
         case PM_MenuIndicatorFrameVBorder:
         case PM_MenuIconIndicatorFrameHBorder:
         case PM_MenuIconIndicatorFrameVBorder:
-            return 2;
+            return TQApplication::scaleUiDimension(2);
 
         default:
             return TDEStyle::pixelMetric(m, ceData, elementFlags, widget);
@@ -3489,6 +3524,10 @@ TQSize PlastikStyle::sizeFromContents(ContentsType t,
 {
     switch (t) {
         case CT_PopupMenuItem: {
+            const int itemHMargin = TQApplication::scaleUiDimension(6);
+            const int itemFrame = TQApplication::scaleUiDimension(2);
+            const int arrowHMargin = TQApplication::scaleUiDimension(6);
+            const int rightBorder = TQApplication::scaleUiDimension(12);
             if (!widget || opt.isDefault())
                 return s;
 
@@ -3502,39 +3541,42 @@ TQSize PlastikStyle::sizeFromContents(ContentsType t,
                 w = mi->custom()->sizeHint().width();
                 h = mi->custom()->sizeHint().height();
                 if (!mi->custom()->fullSpan() )
-                    h += 4;
+                    h += TQApplication::scaleUiDimension(4);
             } else if (mi->widget()) {
             // don't change the size in this case.
             } else if (mi->isSeparator()) {
-                w = 20;
-                h = 2;
+                w = TQApplication::scaleUiDimension(20);
+                h = TQApplication::scaleUiDimension(2);
             } else {
                 if (mi->pixmap()) {
-                    h = TQMAX(h, mi->pixmap()->height() + 2);
+                    h = TQMAX(h, mi->pixmap()->height() + TQApplication::scaleUiDimension(2));
                 } else {
-                    h = TQMAX(h, 16 + 2 );
-                    h = TQMAX(h, popup->fontMetrics().height() + 4 );
+                    h = TQMAX(h, TQApplication::scaleUiDimension(18) );
+                    h = TQMAX(h, popup->fontMetrics().height() +
+                                      TQApplication::scaleUiDimension(4) );
                 }
 
                 if (mi->iconSet()) {
-                    h = TQMAX(h, mi->iconSet()->pixmap(TQIconSet::Small, TQIconSet::Normal).height() + 2);
+                    h = TQMAX(h, mi->iconSet()->pixmap(TQIconSet::Small, TQIconSet::Normal).height() +
+                                      TQApplication::scaleUiDimension(2));
                 }
             }
 
             if (!mi->text().isNull() && (mi->text().find('\t') >= 0)) {
-                w += itemHMargin + itemFrame*2 + 7;
+                w += itemHMargin + itemFrame*2 + TQApplication::scaleUiDimension(7);
             } else if (mi->popup()) {
                 w += 2 * arrowHMargin;
             }
 
             if (maxpmw) {
-                w += maxpmw + 6;
+                w += maxpmw + TQApplication::scaleUiDimension(6);
             }
-            if (checkable && maxpmw < 20) {
-                w += 20 - maxpmw;
+            const int checkColumnMin = TQApplication::scaleUiDimension(20);
+            if (checkable && maxpmw < checkColumnMin) {
+                w += checkColumnMin - maxpmw;
             }
             if (checkable || maxpmw > 0) {
-                w += 12;
+                w += TQApplication::scaleUiDimension(12);
             }
 
             w += rightBorder;
@@ -3587,7 +3629,7 @@ int PlastikStyle::styleHint( StyleHint stylehint,
 		bool checkable = (elementFlags & CEF_IsCheckable);
 	
 		if ( checkable )
-                	checkcol = TQMAX( checkcol, 20 );
+			checkcol = TQMAX( checkcol, TQApplication::scaleUiDimension(20) );
 	
 		return checkcol;
 	}
