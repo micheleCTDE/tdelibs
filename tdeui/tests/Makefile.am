@@ -40,7 +40,8 @@ check_PROGRAMS = kaboutdialogtest kblendtest kbuttonboxtest kcharselecttest \
 	tdeactiontest kdatetimewidgettest ktimewidgettest \
 	tdespelltest kinputdialogtest ktabwidgettest kwordwraptest \
 	kdocktest qxembedtest ksqueezedtextlabeltest \
-	kpixmapregionselectordialogtest kjanuswidgettest tdetoolbarlabelactiontest
+	kpixmapregionselectordialogtest kjanuswidgettest tdetoolbarlabelactiontest \
+	kpanelhidpitest
 
 METASOURCES = AUTO
 
@@ -103,3 +104,4 @@ ksqueezedtextlabeltest_SOURCES = ksqueezedtextlabeltest.cpp
 kjanuswidgettest_SOURCES = kjanuswidgettest.cpp
 kpixmapregionselectordialogtest_SOURCES = kpixmapregionselectordialogtest.cpp
 tdetoolbarlabelactiontest_SOURCES = tdetoolbarlabelactiontest.cpp
+kpanelhidpitest_SOURCES = kpanelhidpitest.cpp

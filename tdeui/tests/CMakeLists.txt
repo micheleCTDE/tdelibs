@@ -42,8 +42,11 @@ set( check_PROGS
   tdespelltest kinputdialogtest ktabwidgettest kwordwraptest
   kdocktest qxembedtest ksqueezedtextlabeltest
   kpixmapregionselectordialogtest kjanuswidgettest tdetoolbarlabelactiontest
+  kpanelhidpitest
 )
 
 foreach( PROG ${test_PROGS} )
   tde_add_check_executable( ${PROG} AUTOMOC LINK tdeui-shared )
 endforeach( PROG ${test_PROGS} )
+
+tde_add_check_executable( kpanelhidpitest AUTOMOC LINK tdeui-shared )

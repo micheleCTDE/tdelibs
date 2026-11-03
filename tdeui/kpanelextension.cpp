@@ -22,6 +22,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ******************************************************************/
 
 #include <tqpopupmenu.h>
+#include <tqapplication.h>
 
 #include <tdeconfig.h>
 
@@ -120,21 +121,22 @@ int KPanelExtension::sizeInPixels() const
 {
   if (d->_size == SizeTiny)
   {
-    return 24;
+    return TQApplication::scaleUiDimension(24);
   }
   else if (d->_size == SizeSmall)
   {
-    return 30;
+    return TQApplication::scaleUiDimension(30);
   }
   else if (d->_size == SizeNormal)
   {
-    return 46;
+    return TQApplication::scaleUiDimension(46);
   }
   else if (d->_size == SizeLarge)
   {
-    return 58;
+    return TQApplication::scaleUiDimension(58);
   }
 
+  // A custom panel thickness is an explicit user constraint, not a preset.
   return d->_customSize;
 }
 
