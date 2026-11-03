@@ -45,6 +45,7 @@ check_PROGRAMS = kaboutdialogtest kblendtest kbuttonboxtest kcharselecttest \
 	plastikhidpiindicatortest \
 	plastikhidpitabtest \
 	plastikhidpibuttontest \
+	plastikhidpiscrollbartest \
 	highcontrasthidpiindicatortest
 
 METASOURCES = AUTO
@@ -114,4 +115,5 @@ kmessageboxhidpitest_SOURCES = kmessageboxhidpitest.cpp
 plastikhidpiindicatortest_SOURCES = plastikhidpiindicatortest.cpp
 plastikhidpitabtest_SOURCES = plastikhidpitabtest.cpp
 plastikhidpibuttontest_SOURCES = plastikhidpibuttontest.cpp
+plastikhidpiscrollbartest_SOURCES = plastikhidpiscrollbartest.cpp
 highcontrasthidpiindicatortest_SOURCES = highcontrasthidpiindicatortest.cpp

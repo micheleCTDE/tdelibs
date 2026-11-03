@@ -799,8 +799,19 @@ void PlastikStyle::renderDot(TQPainter *p,
                              const TQPoint &point,
                              const TQColor &baseColor,
                              const bool thick,
-                             const bool sunken) const
+                             const bool sunken,
+                             const bool scaleForUi) const
 {
+    const double scale = TQApplication::uiScaleFactor();
+    if (scaleForUi && scale != 1.0) {
+        p->save();
+        p->translate(point.x(), point.y());
+        p->scale(scale, scale);
+        renderDot(p, TQPoint(0, 0), baseColor, thick, sunken, false);
+        p->restore();
+        return;
+    }
+
     const TQColor topColor = alphaBlendColors(baseColor, sunken?baseColor.dark(130):baseColor.light(150), 70);
     const TQColor bottomColor = alphaBlendColors(baseColor, sunken?baseColor.light(150):baseColor.dark(130), 70);
     p->setPen(topColor );
@@ -1617,30 +1628,35 @@ void PlastikStyle::drawPrimitive(PrimitiveElement pe,
             // set contour-like color for the case _scrollBarLines is set and we paint lines instead of dots.
             p->setPen(alphaBlendColors(cg.background(), surface.dark(enabled?140:120), 50) );
 
-            const int d = 4;
-            int n = ((horiz?r.width():r.height())-8)/d;
+            const int d = TQApplication::scaleUiDimension(4);
+            int n = ((horiz?r.width():r.height())-
+                     TQApplication::scaleUiDimension(8))/d;
             if(n>5) n=5;
             if(!horiz) {
                 for(int j = 0; j < n; j++) {
-                    int yPos = r.center().y()-(n*d)/2+d*j+1;
+                    int yPos = r.center().y()-(n*d)/2+d*j+
+                               TQApplication::scaleUiDimension(1);
                     if(_scrollBarLines)
                         p->drawLine(r.x()+1, yPos, r.right()-1, yPos);
                     else
                     {
                         for(int k = 3; k <= 13; k+=4) {
-                            renderDot(p, TQPoint(k, yPos), surface, false, true );
+                            renderDot(p, TQPoint(r.x()+TQApplication::scaleUiDimension(k), yPos),
+                                      surface, false, true, true );
                         }
                     }
                 }
             } else {
                 for(int j = 0; j < n; j++) {
-                    int xPos = r.center().x()-(n*d)/2+d*j+1;
+                    int xPos = r.center().x()-(n*d)/2+d*j+
+                               TQApplication::scaleUiDimension(1);
                     if(_scrollBarLines)
                         p->drawLine(xPos, r.y()+1, xPos, r.bottom()-1);
                     else
                     {
                         for(int k = 3; k <= 13; k+=4) {
-                            renderDot(p, TQPoint(xPos, k), surface, false, true );
+                            renderDot(p, TQPoint(xPos, r.y()+TQApplication::scaleUiDimension(k)),
+                                      surface, false, true, true );
                         }
                     }
                 }
@@ -2225,6 +2241,17 @@ void PlastikStyle::drawPrimitive(PrimitiveElement pe,
                     a.translate(0, 0);
             }
 
+            const double scale = TQApplication::uiScaleFactor();
+            const TQPen oldPen(p->pen());
+            if (scale != 1.0) {
+                const TQPoint center(r.x()+r.width()/2, r.y()+r.height()/2);
+                for (uint i = 0; i < a.size(); ++i) {
+                    const TQPoint point = a.point(i);
+                    a.setPoint(i, center.x()+tqRound((point.x()-center.x())*scale),
+                               center.y()+tqRound((point.y()-center.y())*scale));
+                }
+            }
+
             if (p->pen() == TQt::NoPen) {
                 if (flags & Style_Enabled) {
                     p->setPen(cg.buttonText());
@@ -2232,10 +2259,17 @@ void PlastikStyle::drawPrimitive(PrimitiveElement pe,
                     p->setPen(cg.highlightedText());
                 }
             }
+            if (scale != 1.0 && p->pen().width() == 1) {
+                TQPen pen = p->pen();
+                pen.setWidth(TQApplication::scaleUiDimension(1));
+                p->setPen(pen);
+            }
             p->drawLineSegments(a, 0, 3);
             p->drawPoint(a[6]);
 
             p->setWorldMatrix( oldMatrix );
+            if (scale != 1.0)
+                p->setPen(oldPen);
 
             break;
         }
@@ -3368,10 +3402,10 @@ int PlastikStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &ce
 
     // SCROLL BAR
         case PM_ScrollBarSliderMin: {
-            return 21;
+            return TQApplication::scaleUiDimension(21);
         }
         case PM_ScrollBarExtent: {
-            return 16;
+            return TQApplication::scaleUiDimension(16);
         }
 
         case PM_DockWindowSeparatorExtent:

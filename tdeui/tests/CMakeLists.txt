@@ -44,6 +44,7 @@ set( check_PROGS
   kpixmapregionselectordialogtest kjanuswidgettest tdetoolbarlabelactiontest
   kpanelhidpitest tdetoolbarhidpitest kmessageboxhidpitest
   plastikhidpiindicatortest plastikhidpitabtest plastikhidpibuttontest
+  plastikhidpiscrollbartest
   highcontrasthidpiindicatortest
 )
 
@@ -57,4 +58,5 @@ tde_add_check_executable( kmessageboxhidpitest AUTOMOC LINK tdeui-shared )
 tde_add_check_executable( plastikhidpiindicatortest AUTOMOC LINK tdeui-shared )
 tde_add_check_executable( plastikhidpitabtest AUTOMOC LINK tdeui-shared )
 tde_add_check_executable( plastikhidpibuttontest AUTOMOC LINK tdeui-shared )
+tde_add_check_executable( plastikhidpiscrollbartest AUTOMOC LINK tdeui-shared )
 tde_add_check_executable( highcontrasthidpiindicatortest AUTOMOC LINK tdeui-shared )

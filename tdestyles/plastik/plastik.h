@@ -246,7 +246,8 @@ protected:
                    const TQPoint &point,
                    const TQColor &baseColor,
                    const bool thick = false,
-                   const bool sunken = false) const;
+            const bool sunken = false,
+            const bool scaleForUi = false) const;
 
     void renderGradient(TQPainter *p,
                         const TQRect &r,
