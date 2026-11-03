@@ -197,18 +197,23 @@ void TDEToolBarButton::modeChange()
   if (!d->m_iconName.isNull())
     setIcon(d->m_iconName);
 
-  // we'll start with the size of our pixmap
-  int pix_width  = d->m_iconSize;
-  if ( d->m_iconSize == 0 ) {
+  // Named TDE icons may already be in physical UI pixels. Explicit pixmaps
+  // keep the legacy toolbar sizing policy and are not scaled by TDEIconLoader.
+  TQPixmap iconPixmap = iconSet().pixmap(TQIconSet::Small, TQIconSet::Normal);
+  const bool loadedTDEIcon = !d->m_iconName.isNull() && !iconPixmap.isNull();
+  int logicalIconSize = d->m_iconSize;
+  if ( logicalIconSize == 0 ) {
       if (d->m_parent && !strcmp(d->m_parent->name(), "mainToolBar"))
-          pix_width = IconSize( TDEIcon::MainToolbar );
+          logicalIconSize = IconSize( TDEIcon::MainToolbar );
       else
-          pix_width = IconSize( TDEIcon::Toolbar );
+          logicalIconSize = IconSize( TDEIcon::Toolbar );
   }
-  int pix_height = pix_width;
+  int pix_width = loadedTDEIcon ? iconPixmap.width() : logicalIconSize;
+  int pix_height = loadedTDEIcon ? iconPixmap.height() : logicalIconSize;
 
   int text_height = 0;
   int text_width = 0;
+  const int textIconGap = TQApplication::scaleUiDimension(4);
 
   TQToolTip::remove(this);
   if (d->m_iconText != TDEToolBar::IconOnly)
@@ -236,15 +241,17 @@ void TDEToolBarButton::modeChange()
     break;
 
   case TDEToolBar::IconTextRight:
-    mysize = TQSize(pix_width + text_width + 4, pix_height);
+    mysize = TQSize(pix_width + text_width + textIconGap, pix_height);
     break;
 
   case TDEToolBar::TextOnly:
-    mysize = TQSize(text_width + 4, text_height);
+    mysize = TQSize(text_width + textIconGap, text_height);
     break;
 
   case TDEToolBar::IconTextBottom:
-    mysize = TQSize((text_width + 4 > pix_width) ? text_width + 4 : pix_width, pix_height + text_height);
+    mysize = TQSize((text_width + textIconGap > pix_width) ?
+                    text_width + textIconGap : pix_width,
+                    pix_height + text_height);
     break;
 
   default:
