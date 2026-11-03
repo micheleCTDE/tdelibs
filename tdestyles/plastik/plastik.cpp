@@ -731,8 +731,22 @@ void PlastikStyle::renderButton(TQPainter *p,
                                bool mouseOver,
                                bool horizontal,
                                bool enabled,
-                               bool tdehtmlMode) const
+                               bool tdehtmlMode,
+                               bool logicalCoordinates) const
 {
+    const double scale = TQApplication::uiScaleFactor();
+    if (!logicalCoordinates && scale != 1.0) {
+        p->save();
+        p->translate(r.x(), r.y());
+        p->scale(scale, scale);
+        const TQRect logicalRect(0, 0,
+            tqRound(r.width() / scale), tqRound(r.height() / scale));
+        renderButton(p, logicalRect, g, sunken, mouseOver, horizontal,
+                     enabled, tdehtmlMode, true);
+        p->restore();
+        return;
+    }
+
     // small fix for the kicker buttons...
     if(kickerMode) enabled = true;
 
@@ -3412,12 +3426,12 @@ int PlastikStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &ce
         }
 
         case PM_ButtonMargin: {
-            return 2;
+            return TQApplication::scaleUiDimension(2);
         }
 
         case PM_ButtonShiftVertical:
         case PM_ButtonShiftHorizontal: {
-            return 1;
+            return TQApplication::scaleUiDimension(1);
         }
 
         case PM_MenuIndicatorFrameHBorder:
@@ -3502,13 +3516,15 @@ TQSize PlastikStyle::sizeFromContents(ContentsType t,
             int h = s.height() + 2 * pixelMetric(PM_ButtonMargin, ceData, elementFlags, widget);
             if ( btn->text().isEmpty() && s.width() < 32 ) return TQSize(w, h);
 
-            return TQSize( w+25, h+5 );
+            return TQSize( w+TQApplication::scaleUiDimension(25),
+                          h+TQApplication::scaleUiDimension(5) );
         }
 
         case CT_ToolButton:
         {
             if(widget->parent() && ::tqt_cast<TQToolBar*>(widget->parent()) )
-                return TQSize( s.width()+2*4, s.height()+2*4 );
+                return TQSize( s.width()+2*TQApplication::scaleUiDimension(4),
+                              s.height()+2*TQApplication::scaleUiDimension(4) );
             else
                 return TDEStyle::sizeFromContents (t, ceData, elementFlags, s, opt, widget);
         }
