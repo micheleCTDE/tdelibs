@@ -637,8 +637,18 @@ void HighColorStyle::drawPrimitive( PrimitiveElement pe,
 				xBmp.setMask(xBmp);
 			}
 
+			const bool scaled = TQApplication::uiScaleFactor() != 1.0;
+			if (scaled) {
+				p->save();
+				p->translate(r.x(), r.y());
+				p->scale(r.width() / 13.0, r.height() / 13.0);
+			}
+
 			int x,y,w,h;
-			x=r.x(); y=r.y(); w=r.width(); h=r.height();
+			x = scaled ? 0 : r.x();
+			y = scaled ? 0 : r.y();
+			w = scaled ? 13 : r.width();
+			h = scaled ? 13 : r.height();
 			int x2 = x+w-1;
 			int y2 = y+h-1;
 
@@ -678,6 +688,8 @@ void HighColorStyle::drawPrimitive( PrimitiveElement pe,
 					p->drawLine(x+3, (y+h)/2+2, x+w-4, (y+h)/2+2);
 				}
 			}
+			if (scaled)
+				p->restore();
 			break;
 		}
 
@@ -685,7 +697,15 @@ void HighColorStyle::drawPrimitive( PrimitiveElement pe,
 		// RADIOBUTTON (exclusive indicator)
 		// -------------------------------------------------------------------
 		case PE_ExclusiveIndicator: {
-			
+			const bool scaled = TQApplication::uiScaleFactor() != 1.0;
+			if (scaled) {
+				p->save();
+				p->translate(r.x(), r.y());
+				p->scale(r.width() / 13.0, r.height() / 13.0);
+			}
+			const int x = scaled ? 0 : r.x();
+			const int y = scaled ? 0 : r.y();
+
 			if (lightBmp.isNull()) {
 				lightBmp  = TQBitmap(13, 13, radiooff_light_bits,  true);
 				grayBmp   = TQBitmap(13, 13, radiooff_gray_bits,   true);
@@ -695,7 +715,7 @@ void HighColorStyle::drawPrimitive( PrimitiveElement pe,
 			}
 
 			// Bevel
-			kColorBitmaps(p, cg, r.x(), r.y(), &lightBmp , &grayBmp,
+			kColorBitmaps(p, cg, x, y, &lightBmp , &grayBmp,
 						  nullptr, &dgrayBmp);
 			
 			// The center fill of the indicator (grayed out when disabled)
@@ -703,7 +723,7 @@ void HighColorStyle::drawPrimitive( PrimitiveElement pe,
 				p->setPen( down ? cg.button() : cg.base() );
 			else
 				p->setPen( cg.background() );
-			p->drawPixmap( r.x(), r.y(), centerBmp );
+			p->drawPixmap( x, y, centerBmp );
 
 			// Indicator "dot"
 			if ( on ) {
@@ -718,6 +738,8 @@ void HighColorStyle::drawPrimitive( PrimitiveElement pe,
 				p->fillRect(5, 5, 3, 3, color);
 			}
 
+			if (scaled)
+				p->restore();
 			break;
 		}
 
@@ -729,9 +751,17 @@ void HighColorStyle::drawPrimitive( PrimitiveElement pe,
 				maskBmp = TQBitmap(13, 13, radiomask_bits, true);
 				maskBmp.setMask(maskBmp);
 			}
-				
+
+			const bool scaled = TQApplication::uiScaleFactor() != 1.0;
+			if (scaled) {
+				p->save();
+				p->translate(r.x(), r.y());
+				p->scale(r.width() / 13.0, r.height() / 13.0);
+			}
 			p->setPen(TQt::color1);
-			p->drawPixmap(r.x(), r.y(), maskBmp);
+			p->drawPixmap(scaled ? 0 : r.x(), scaled ? 0 : r.y(), maskBmp);
+			if (scaled)
+				p->restore();
 			break;
 		}
 
@@ -1846,7 +1876,7 @@ int HighColorStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &
 		case PM_ExclusiveIndicatorHeight:
 		case PM_IndicatorWidth:				// Checkbox size
 		case PM_IndicatorHeight: {
-			return 13;						// 13x13
+			return TQApplication::scaleUiDimension(13);
 		}
 
 		case PM_MenuIndicatorFrameHBorder:

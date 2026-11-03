@@ -47,7 +47,7 @@ set( check_PROGS
   plastikhidpiscrollbartest
   plastikhidpimenutest
   plastikhidpicomboboxtest
-  highcontrasthidpiindicatortest keramikhidpiindicatortest
+  highcontrasthidpiindicatortest keramikhidpiindicatortest highcolorhidpiindicatortest
 )
 
 foreach( PROG ${test_PROGS} )
@@ -65,3 +65,4 @@ tde_add_check_executable( plastikhidpimenutest AUTOMOC LINK tdeui-shared )
 tde_add_check_executable( plastikhidpicomboboxtest AUTOMOC LINK tdeui-shared )
 tde_add_check_executable( highcontrasthidpiindicatortest AUTOMOC LINK tdeui-shared )
 tde_add_check_executable( keramikhidpiindicatortest AUTOMOC LINK tdeui-shared )
+tde_add_check_executable( highcolorhidpiindicatortest AUTOMOC LINK tdeui-shared )
