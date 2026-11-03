@@ -2390,7 +2390,7 @@ int KeramikStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &ce
 		// BUTTONS
 		// -------------------------------------------------------------------
 		case PM_ButtonMargin:				// Space btw. frame and label
-			return 4;
+			return TQApplication::scaleUiDimension(4);
 
 		case PM_SliderLength:
 			return 12;
@@ -2402,8 +2402,7 @@ int KeramikStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &ce
 		case PM_ButtonShiftHorizontal:
 			return 0;
 		case PM_ButtonShiftVertical: // Offset by 1
-			return 1;
-
+			return TQApplication::scaleUiDimension(1);
 
 		// CHECKBOXES / RADIO BUTTONS
 		// -------------------------------------------------------------------
@@ -2426,12 +2425,13 @@ int KeramikStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &ce
 			return loader.size( keramik_scrollbar_vbar + KeramikSlider1 ).height() +
                         loader.size( keramik_scrollbar_vbar + KeramikSlider3 ).height();
 
-		case PM_SpinBoxFrameWidth:		
-		case PM_DefaultFrameWidth:
+		case PM_SpinBoxFrameWidth:
 			return 1;
 
-		case PM_MenuButtonIndicator:
-			return 13;
+		case PM_DefaultFrameWidth:
+			if (ceData.widgetObjectTypes.contains("TQPushButton"))
+				return TQApplication::scaleUiDimension(1);
+			return 1;
 
 		case PM_TabBarTabVSpace:
 			return 12;
@@ -2491,7 +2491,8 @@ TQSize KeramikStyle::sizeFromContents( ContentsType contents,
 			//if ( (elementFlags & CEF_IsDefault) || (elementFlags & CEF_AutoDefault) )
 			//            w = TQMAX( w, 40 );
 
-			return TQSize( w + 30, h + 5 ); //MX: No longer blank space -- can make a bit smaller
+			return TQSize( w + TQApplication::scaleUiDimension(30),
+			              h + TQApplication::scaleUiDimension(5) ); //MX: No longer blank space -- can make a bit smaller
 		}
 
 		case CT_ToolButton:
