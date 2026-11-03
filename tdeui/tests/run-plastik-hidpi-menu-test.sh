@@ -6,6 +6,14 @@ plugin_path=${2:?Pass the real Plastik plugin search path}
 library_path=${3:?Pass the private LD_LIBRARY_PATH}
 result_root=${4:?Pass a private result directory}
 prefix=${5:-}
+tqt_source=${TQT_SOURCE_ROOT:-${TQT_BUILD_ROOT:-}}
+private_desktop=${TDE_HIDPI_PRIVATE_DESKTOP:-}
+if [ -z "$private_desktop" ]; then
+    [ -n "$tqt_source" ] || { echo "Set TQT_SOURCE_ROOT or TQT_BUILD_ROOT" >&2; exit 2; }
+    private_desktop=$("$tqt_source/tests/auto/hidpi/resolve-private-desktop.sh" "$tqt_source")
+fi
+[ -x "$private_desktop" ] || { echo "private desktop runner is not executable: $private_desktop" >&2; exit 2; }
+
 mkdir -p "$result_root"
 
 run_case()
@@ -18,7 +26,7 @@ run_case()
     mkdir -m 700 "$isolation/home" "$isolation/runtime" \
         "$isolation/tdehome" "$isolation/var" "$isolation/tde-tmp" \
         "$isolation/tmp"
-    pd=(/home/sguerra/tmp/tde-hidpi-r1418/tools/run-private-desktop
+    pd=("$private_desktop"
         --run-dir "$result_root"
         --env "TDEDIRS=$prefix"
         --env "TDE_HIDPI_STYLE_PLUGIN_PATH=$plugin_path"

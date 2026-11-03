@@ -3,6 +3,15 @@ set -euo pipefail
 
 binary=${1:?Pass the isolated kmessageboxhidpitest binary}
 result_root=${2:?Pass a private result directory}
+tqt_library_path=${3:?Pass the experimental TQt/TDELibs LD_LIBRARY_PATH}
+tqt_source=${TQT_SOURCE_ROOT:-${TQT_BUILD_ROOT:-}}
+private_desktop=${TDE_HIDPI_PRIVATE_DESKTOP:-}
+if [ -z "$private_desktop" ]; then
+    [ -n "$tqt_source" ] || { echo "Set TQT_SOURCE_ROOT or TQT_BUILD_ROOT" >&2; exit 2; }
+    private_desktop=$("$tqt_source/tests/auto/hidpi/resolve-private-desktop.sh" "$tqt_source")
+fi
+[ -x "$private_desktop" ] || { echo "private desktop runner is not executable: $private_desktop" >&2; exit 2; }
+
 mkdir -p "$result_root"
 
 run_case()
@@ -12,10 +21,10 @@ run_case()
     disabled=$3
     isolation=$(mktemp -d "$result_root/private.XXXXXX")
     chmod 700 "$isolation"
-    pd=(/home/sguerra/tmp/tde-hidpi-r1418/tools/run-private-desktop
+    pd=("$private_desktop"
         --run-dir "$result_root" --screen 800x600x24 --session-root "$isolation"
         --env "TDE_HIDPI_CAPTURE_DIR=$isolation"
-        --env LD_LIBRARY_PATH=/home/sguerra/tmp/tde-hidpi-r1418/build/validated-tqt/source/lib:/home/sguerra/tmp/tde-hidpi-r1418/build/tdelibs-integrated/tdeui:/home/sguerra/tmp/tde-hidpi-r1418/build/tdelibs-integrated/tdecore:/home/sguerra/tmp/tde-hidpi-r1418/build/tdelibs-integrated/dcop:/home/sguerra/tmp/tde-hidpi-r1418/build/tdelibs-integrated/tdefx:/home/sguerra/tmp/tde-hidpi-r1418/prefix/integrated/lib)
+        --env "LD_LIBRARY_PATH=$tqt_library_path")
     if [ -n "$scale" ]; then pd+=(--env "TQT_UI_SCALE=$scale"); fi
     if [ -n "$disabled" ]; then pd+=(--env TQT_UI_SCALE_DISABLE=1); fi
     "${pd[@]}" -- "$binary" "$arg" | tee "$isolation/result.log"
