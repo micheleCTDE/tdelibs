@@ -2396,11 +2396,11 @@ int KeramikStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &ce
 			return TQApplication::scaleUiDimension(4);
 
 		case PM_SliderLength:
-			return 12;
+			return TQApplication::scaleUiDimension(12);
 		case PM_SliderControlThickness:
-			return loader.size( keramik_slider ).height() - 4;
+			return TQApplication::scaleUiDimension(loader.size( keramik_slider ).height() - 4);
 		case PM_SliderThickness:
-			return loader.size( keramik_slider ).height();
+			return TQApplication::scaleUiDimension(loader.size( keramik_slider ).height());
 
 		case PM_ButtonShiftHorizontal:
 			return 0;

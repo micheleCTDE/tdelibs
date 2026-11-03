@@ -6,6 +6,8 @@ plugin_path=${2:?Pass the real Plastik plugin search path}
 library_path=${3:?Pass the private LD_LIBRARY_PATH}
 result_root=${4:?Pass a private result directory}
 prefix=${5:-}
+style_name=${6:-Plastik}
+style_module=${7:-plastik}
 
 private_desktop=${TDE_HIDPI_PRIVATE_DESKTOP:-}
 if [ -z "$private_desktop" ]; then
@@ -26,6 +28,8 @@ run_case()
     pd=("$private_desktop" --run-dir "$result_root" --screen 800x600x24
         --env "TDEDIRS=$prefix"
         --env "TDE_HIDPI_STYLE_PLUGIN_PATH=$plugin_path"
+        --env "TDE_HIDPI_STYLE_NAME=$style_name"
+        --env "TDE_HIDPI_STYLE_MODULE=$style_module"
         --env "TDE_HIDPI_CAPTURE_DIR=$isolation"
         --env "LD_LIBRARY_PATH=$library_path" --env LC_ALL=C.UTF-8)
     if [ -n "$scale" ]; then pd+=(--env "TQT_UI_SCALE=$scale"); fi

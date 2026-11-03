@@ -21,14 +21,16 @@
 #include <string>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "hidpi_private_runner_guard.h"
 
-static bool loadedPlastikModule(const char *path)
+static bool loadedStyleModule(const char *path, const char *module)
 {
+    const std::string wanted = std::string(module) + ".so";
     std::ifstream maps("/proc/self/maps");
     std::string line;
     while (std::getline(maps, line))
-        if (line.find(path) != std::string::npos && line.find("plastik.so") != std::string::npos)
+        if (line.find(path) != std::string::npos && line.find(wanted) != std::string::npos)
             return true;
     return false;
 }
@@ -155,12 +157,16 @@ int main(int argc, char **argv)
     }
     TQApplication app(argc, argv);
     const char *pluginPath = getenv("TDE_HIDPI_STYLE_PLUGIN_PATH");
+    const char *styleName = getenv("TDE_HIDPI_STYLE_NAME");
+    if (!styleName || !*styleName) styleName = "Plastik";
+    const char *styleModule = getenv("TDE_HIDPI_STYLE_MODULE");
+    if (!styleModule || !*styleModule) styleModule = "plastik";
     if (!pluginPath || !*pluginPath) return 1;
     TQApplication::addLibraryPath(pluginPath);
     TDEInstance instance("plastikhidpislidertest");
-    TQStyle *style = TQStyleFactory::create("Plastik");
-    if (!style || !loadedPlastikModule(pluginPath)) {
-        fprintf(stderr, "requested real Plastik module was not loaded from %s\n", pluginPath);
+    TQStyle *style = TQStyleFactory::create(styleName);
+    if (!style || !loadedStyleModule(pluginPath, styleModule)) {
+        fprintf(stderr, "requested real %s module was not loaded from %s\n", styleName, pluginPath);
         return 2;
     }
     app.setStyle(style);
@@ -222,13 +228,28 @@ int main(int argc, char **argv)
     // Tick offset is derived from the explicitly configured widget extent and
     // PM_SliderControlThickness.  It must not be scaled a second time.
     const int expectedTickOffset = (horizontal.height() - controlThickness) / 2;
-    printf("style=Plastik sliderLength=%d sliderThickness=%d controlThickness=%d tickOffset=%d scale=%0.2f\n",
-           sliderLength, sliderThickness, controlThickness, tickOffset, TQApplication::uiScaleFactor());
-    if (sliderLength != expectedLength || sliderThickness != expectedThickness ||
-        tickOffset != expectedTickOffset) {
-        fprintf(stderr, "scaled slider metrics mismatch: got %d/%d/%d expected %d/%d/%d\n",
-                sliderLength, sliderThickness, tickOffset, expectedLength, expectedThickness,
-                expectedTickOffset);
+    printf("style=%s sliderLength=%d sliderThickness=%d controlThickness=%d tickOffset=%d scale=%0.2f\n",
+           styleName, sliderLength, sliderThickness, controlThickness, tickOffset,
+           TQApplication::uiScaleFactor());
+    int expectedStyleLength = expectedLength;
+    int expectedStyleThickness = expectedThickness;
+    int expectedStyleControlThickness = controlThickness;
+    if (strcmp(styleName, "Keramik") == 0) {
+        expectedStyleLength = TQApplication::scaleUiDimension(12);
+        expectedStyleThickness = TQApplication::scaleUiDimension(19);
+        expectedStyleControlThickness = TQApplication::scaleUiDimension(15);
+    }
+    if (strcmp(styleName, "Plastik") == 0 || strcmp(styleName, "Keramik") == 0) {
+        if (sliderLength != expectedStyleLength || sliderThickness != expectedStyleThickness ||
+            controlThickness != expectedStyleControlThickness || tickOffset != expectedTickOffset) {
+            fprintf(stderr, "scaled slider metrics mismatch: got %d/%d/%d/%d expected %d/%d/%d/%d\n",
+                    sliderLength, sliderThickness, controlThickness, tickOffset,
+                    expectedStyleLength, expectedStyleThickness, expectedStyleControlThickness,
+                    expectedTickOffset);
+            return 4;
+        }
+    } else if (sliderLength <= 0 || sliderThickness <= 0 || controlThickness <= 0) {
+        fprintf(stderr, "%s slider metrics are not positive\n", styleName);
         return 4;
     }
 
