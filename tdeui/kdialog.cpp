@@ -38,6 +38,7 @@
 #include <tqlabel.h>
 #include <tqstyle.h>
 #include <tqimage.h>
+#include <tqapplication.h>
 #include <tqpushbutton.h>
 
 #include "config.h"
@@ -103,13 +104,13 @@ void KDialog::keyPressEvent(TQKeyEvent *e)
 
 int KDialog::marginHint()
 {
-  return mMarginSize;
+  return TQApplication::scaleUiDimension(mMarginSize);
 }
 
 
 int KDialog::spacingHint()
 {
-  return mSpacingSize;
+  return TQApplication::scaleUiDimension(mSpacingSize);
 }
 
 // KDE4: Remove me
