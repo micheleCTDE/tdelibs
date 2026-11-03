@@ -19,6 +19,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include "hidpi_private_runner_guard.h"
 
 static int changedPixels(const TQPixmap &first, const TQPixmap &second)
 {
@@ -56,6 +57,10 @@ static void clickTab(TQApplication &app, TQTabBar *bar, const TQRect &rect)
 
 int main(int argc, char **argv)
 {
+    if (!tdeHidpiPrivateRunnerIsActive()) {
+        fprintf(stderr, "fixture must be launched by run-private-desktop\n");
+        return 86;
+    }
     TQApplication app(argc, argv);
     const char *stylePath = getenv("TDE_HIDPI_STYLE_PLUGIN_PATH");
     if (!stylePath || !*stylePath) {

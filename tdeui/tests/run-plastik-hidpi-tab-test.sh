@@ -18,24 +18,16 @@ run_case()
     mkdir -m 700 "$isolation/home" "$isolation/runtime" \
         "$isolation/tdehome" "$isolation/var" "$isolation/tde-tmp" \
         "$isolation/tmp"
-    set -- env -i PATH=/usr/bin:/bin HOME="$isolation/home" \
-        TMPDIR="$isolation/tmp" TDEHOME="$isolation/tdehome" \
-        TDETMP="$isolation/tde-tmp" TDEVARTMP="$isolation/var" \
-        XDG_RUNTIME_DIR="$isolation/runtime" \
-        XDG_CONFIG_HOME="$isolation/home/.config" \
-        XDG_CACHE_HOME="$isolation/home/.cache" \
-        XDG_DATA_HOME="$isolation/home/.local/share" \
-        XDG_CONFIG_DIRS="$isolation/config" XDG_DATA_DIRS="$isolation/data" \
-        ICEAUTHORITY="$isolation/ice/authority" \
-        DBUS_SYSTEM_BUS_ADDRESS="unix:path=$isolation/system-bus" \
-        DCOPSERVER='' TDEDIRS="$prefix" \
-        TDE_HIDPI_STYLE_PLUGIN_PATH="$plugin_path" \
-        TDE_HIDPI_CAPTURE_DIR="$isolation" \
-        LD_LIBRARY_PATH="$library_path" LC_ALL=C.UTF-8
-    if [ -n "$scale" ]; then set -- "$@" "TQT_UI_SCALE=$scale"; fi
-    if [ -n "$disabled" ]; then set -- "$@" TQT_UI_SCALE_DISABLE=1; fi
-    "$@" dbus-run-session -- xvfb-run -a -s '-screen 0 800x600x24' \
-        "$binary" | tee "$isolation/result.log"
+    pd=(/home/sguerra/tmp/tde-hidpi-r1418/tools/run-private-desktop
+        --run-dir "$result_root"
+        --env "TDEDIRS=$prefix"
+        --env "TDE_HIDPI_STYLE_PLUGIN_PATH=$plugin_path"
+        --env "TDE_HIDPI_CAPTURE_DIR=$isolation"
+        --env "LD_LIBRARY_PATH=$library_path"
+        --env LC_ALL=C.UTF-8)
+    if [ -n "$scale" ]; then pd+=(--env "TQT_UI_SCALE=$scale"); fi
+    if [ -n "$disabled" ]; then pd+=(--env TQT_UI_SCALE_DISABLE=1); fi
+    "${pd[@]}" -- "$binary" | tee "$isolation/result.log"
     printf 'ARTIFACTS=%s\n' "$isolation"
 }
 
