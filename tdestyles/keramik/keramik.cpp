@@ -2408,13 +2408,17 @@ int KeramikStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &ce
 		// CHECKBOXES / RADIO BUTTONS
 		// -------------------------------------------------------------------
 		case PM_ExclusiveIndicatorWidth:	// Radiobutton size
-			return loader.size( keramik_radiobutton_on ).width();
+			return TQApplication::scaleUiDimension(
+				loader.size( keramik_radiobutton_on ).width());
 		case PM_ExclusiveIndicatorHeight:
-			return loader.size( keramik_radiobutton_on ).height();
+			return TQApplication::scaleUiDimension(
+				loader.size( keramik_radiobutton_on ).height());
 		case PM_IndicatorWidth:				// Checkbox size
-			return loader.size( keramik_checkbox_on ).width();
+			return TQApplication::scaleUiDimension(
+				loader.size( keramik_checkbox_on ).width());
 		case PM_IndicatorHeight:
-			return loader.size( keramik_checkbox_on) .height();
+			return TQApplication::scaleUiDimension(
+				loader.size( keramik_checkbox_on).height());
 
 		case PM_ScrollBarExtent:
 			return loader.size( keramik_scrollbar_vbar + KeramikGroove1).width();
