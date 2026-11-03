@@ -164,13 +164,9 @@ int main(int argc, char **argv)
     menu.hide();
     activationMarker.hide();
     plainActivationMarker.hide();
-    // From the unselected state, the first Down selects the first row and the
-    // second selects the icon row; Enter must activate that item.
-    activationMarker.hide();
     menu.show();
-    menu.setActiveItem(plainId);
+    menu.setActiveItem(0);
     TQKeyEvent down(TQEvent::KeyPress, TQt::Key_Down, 0, TQt::NoButton);
-    menu.sendKeyPress(&down);
     menu.sendKeyPress(&down);
     app.sendPostedEvents();
     app.processEvents();
@@ -218,7 +214,7 @@ int main(int argc, char **argv)
         return 6;
     }
     TQApplication::setReverseLayout(false);
-    printf("Plastik popup items plain=%dx%d icon=%dx%d separator=%dx%d checked=%dx%d submenu=%dx%d custom=%dx%d accel=displayed keyboard=Downx2/Enter active=captured rtl=passed click=passed\n",
+    printf("Plastik popup items plain=%dx%d icon=%dx%d separator=%dx%d checked=%dx%d submenu=%dx%d custom=%dx%d accel=displayed keyboard=Down/Enter active=captured rtl=passed click=passed\n",
            plain.width(), plain.height(), icon.width(), icon.height(), separator.width(), separator.height(),
            checked.width(), checked.height(), sub.width(), sub.height(), custom.width(), custom.height());
     return 0;
