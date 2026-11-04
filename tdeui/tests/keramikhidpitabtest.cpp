@@ -135,15 +135,25 @@ int main(int argc, char **argv)
                                                   TQIconSet::Normal).size();
     const int iconWidth = second->rect().width() -
         bar.fontMetrics().width(second->text()) - paintedIconSize.width();
+    const int layoutTextWidth = bar.fontMetrics().width(second->text());
+    const int layoutIconGap = TQApplication::scaleUiDimension(4);
+    const TQSize tabContents(layoutTextWidth + hSpace + paintedIconSize.width() + layoutIconGap,
+                             TQMAX(bar.fontMetrics().height(), paintedIconSize.height()) + vSpace);
+    const TQSize styleTabSize = style->sizeFromContents(TQStyle::CT_TabBarTab, &bar,
+                                                        tabContents, TQStyleOption(second));
     if (hSpace != expectedHSpace || vSpace != expectedVSpace ||
         overlap != expectedOverlap || firstGap != -expectedOverlap ||
         secondGap != -expectedOverlap || firstPadding != expectedHSpace ||
         firstVerticalPadding != expectedVSpace ||
         iconWidth != expectedHSpace + TQApplication::scaleUiDimension(4)) {
         fprintf(stderr, "Keramik tabs metric=%d/%d/%d expected=%d/%d/%d "
-                "gaps=%d/%d padding=%d/%d\n", hSpace, vSpace, overlap,
+                "gaps=%d/%d padding=%d/%d icon=%d expectedIcon=%d tab=%d text=%d pixmap=%d scale4=%d styleSize=%d/%d contents=%d/%d label='%s'\n", hSpace, vSpace, overlap,
                 expectedHSpace, expectedVSpace, expectedOverlap,
-                firstGap, secondGap, firstPadding, firstVerticalPadding);
+                firstGap, secondGap, firstPadding, firstVerticalPadding,
+                iconWidth, expectedHSpace + TQApplication::scaleUiDimension(4),
+                second->rect().width(), bar.fontMetrics().width(second->text()), paintedIconSize.width(),
+                TQApplication::scaleUiDimension(4), styleTabSize.width(), styleTabSize.height(),
+                tabContents.width(), tabContents.height(), second->text().latin1());
         return 3;
     }
 
@@ -200,6 +210,19 @@ int main(int argc, char **argv)
     if (bar.currentTab() != ids[1]) {
         fprintf(stderr, "Keramik tab hit geometry did not select the clicked tab\n");
         return 5;
+    }
+
+    bar.setCurrentTab(ids[0]);
+    bar.setFocus();
+    TQKeyEvent nextTab(TQEvent::KeyPress, TQt::Key_Right, 0, TQt::NoButton);
+    TQApplication::sendEvent(&bar, &nextTab);
+    app.sendPostedEvents();
+    app.processEvents();
+    const TQPixmap keyboardSelected = TQPixmap::grabWidget(&bar);
+    if (bar.currentTab() != ids[1] || keyboardSelected.isNull() ||
+        !saveCapture(captureDirectory, "tabs-keyboard-selected", keyboardSelected)) {
+        fprintf(stderr, "Keramik focused tab bar did not select the next tab with Right\n");
+        return 10;
     }
 
     const TQTabBar::Shape shapes[] = {
