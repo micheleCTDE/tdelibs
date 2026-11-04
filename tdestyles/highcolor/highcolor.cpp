@@ -98,6 +98,51 @@ static const int arrowHMargin    = 6;
 static const int rightBorder     = 12;
 static const char* kdeToolbarWidget = "tde toolbar widget";
 
+// HighColor's command button bevel is drawn from a small set of local pixel
+// rings. Keep these offsets in the style's logical coordinate system so the
+// bevel follows the same opt-in scale as its button metrics. The received
+// rectangle is already widget geometry and must not itself be scaled.
+static void drawHighColorBeButton(TQPainter *p, int x, int y, int w, int h,
+                                  const TQColorGroup &g, bool sunken,
+                                  bool shadowFrame = false)
+{
+	TQPen oldPen = p->pen();
+	const int one = TQApplication::scaleUiDimension(1);
+	const int two = TQApplication::scaleUiDimension(2);
+	const int three = TQApplication::scaleUiDimension(3);
+	const int four = TQApplication::scaleUiDimension(4);
+	const int x2 = x+w-1;
+	const int y2 = y+h-1;
+	const TQColor frameColor = shadowFrame ? g.shadow() : g.dark();
+	if (one > 1) p->setPen(TQPen(frameColor, one));
+	else p->setPen(frameColor);
+	p->drawLine(x+one, y, x2-one, y);
+	p->drawLine(x, y+one, x, y2-one);
+	p->drawLine(x+one, y2, x2-one, y2);
+	p->drawLine(x2, y+one, x2, y2-one);
+
+	const TQColor topColor = sunken ? g.mid() : g.light();
+	if (one > 1) p->setPen(TQPen(topColor, one));
+	else p->setPen(topColor);
+	p->drawLine(x+two, y+two, x2-one, y+two);
+	p->drawLine(x+two, y+three, x2-two, y+three);
+	p->drawLine(x+two, y+four, x+two, y2-one);
+	p->drawLine(x+three, y+four, x+three, y2-two);
+
+	const TQColor lowerColor = sunken ? g.light() : g.mid();
+	if (one > 1) p->setPen(TQPen(lowerColor, one));
+	else p->setPen(lowerColor);
+	p->drawLine(x2-one, y+two, x2-one, y2-one);
+	p->drawLine(x+two, y2-one, x2-one, y2-one);
+	if (one > 1) p->setPen(TQPen(g.mid(), one));
+	else p->setPen(g.mid());
+	p->drawLine(x+one, y+one, x2-one, y+one);
+	p->drawLine(x+one, y+two, x+one, y2-one);
+	p->drawLine(x2-two, y+three, x2-two, y2-two);
+
+	p->setPen(oldPen);
+}
+
 // ---------------------------------------------------------------------------
 
 GradientSet::GradientSet(const TQColor &baseColor)
@@ -292,23 +337,30 @@ void HighColorStyle::drawPrimitive( PrimitiveElement pe,
 			int x2 = x+w-1;
 			int y2 = y+h-1;
 			TQPen oldPen = p->pen();
+			const int one = TQApplication::scaleUiDimension(1);
+			const int two = TQApplication::scaleUiDimension(2);
 
 			// Outer frame (round style)
-			p->setPen(cg.shadow());
-			p->drawLine(x+1,y,x2-1,y);
-			p->drawLine(x,y+1,x,y2-1);
-			p->drawLine(x+1,y2,x2-1,y2);
-			p->drawLine(x2,y+1,x2,y2-1);
+			if (one > 1) p->setPen(TQPen(cg.shadow(), one));
+			else p->setPen(cg.shadow());
+			p->drawLine(x+one,y,x2-one,y);
+			p->drawLine(x,y+one,x,y2-one);
+			p->drawLine(x+one,y2,x2-one,y2);
+			p->drawLine(x2,y+one,x2,y2-one);
 
 			// Bevel
-			p->setPen(sunken ? cg.mid() : cg.light());
-			p->drawLine(x+1, y+1, x2-1, y+1);
-			p->drawLine(x+1, y+1, x+1, y2-1);
-			p->setPen(sunken ? cg.light() : cg.mid());
-			p->drawLine(x+2, y2-1, x2-1, y2-1);
-			p->drawLine(x2-1, y+2, x2-1, y2-1);
+			const TQColor upper = sunken ? cg.mid() : cg.light();
+			if (one > 1) p->setPen(TQPen(upper, one));
+			else p->setPen(upper);
+			p->drawLine(x+one, y+one, x2-one, y+one);
+			p->drawLine(x+one, y+one, x+one, y2-one);
+			const TQColor lower = sunken ? cg.light() : cg.mid();
+			if (one > 1) p->setPen(TQPen(lower, one));
+			else p->setPen(lower);
+			p->drawLine(x+two, y2-one, x2-one, y2-one);
+			p->drawLine(x2-one, y+two, x2-one, y2-one);
 
-			p->fillRect(x+2, y+2, w-4, h-4, cg.button());
+			p->fillRect(x+two, y+two, w-2*two, h-2*two, cg.button());
 
 			p->setPen( oldPen );
 			break;
@@ -325,12 +377,21 @@ void HighColorStyle::drawPrimitive( PrimitiveElement pe,
 			int y2 = y+h-1;
 
 			if ( sunken )
-				kDrawBeButton( p, x, y, w, h, cg, true,
-						&cg.brush(TQColorGroup::Mid) );
+			{
+				drawHighColorBeButton(p, x, y, w, h, cg, true);
+				p->fillRect(x+TQApplication::scaleUiDimension(4),
+						y+TQApplication::scaleUiDimension(4),
+						w-TQApplication::scaleUiDimension(6),
+						h-TQApplication::scaleUiDimension(6), cg.brush(TQColorGroup::Mid));
+			}
 
 			else if ( flags & Style_MouseOver && !flat ) {
 				TQBrush brush(cg.button().light(110));
-				kDrawBeButton( p, x, y, w, h, cg, false, &brush );
+				drawHighColorBeButton(p, x, y, w, h, cg, false);
+				p->fillRect(x+TQApplication::scaleUiDimension(4),
+						y+TQApplication::scaleUiDimension(4),
+						w-TQApplication::scaleUiDimension(6),
+						h-TQApplication::scaleUiDimension(6), brush);
 			}
 
 			// "Flat" button
@@ -350,33 +411,21 @@ void HighColorStyle::drawPrimitive( PrimitiveElement pe,
 
 			else if( highcolor )
 			{
-				int x2 = x+w-1;
-				int y2 = y+h-1;
-				p->setPen(cg.shadow());
-				p->drawLine(x+1, y, x2-1, y);
-				p->drawLine(x+1, y2, x2-1, y2);
-				p->drawLine(x, y+1, x, y2-1);
-				p->drawLine(x2, y+1, x2, y2-1);
-
-				p->setPen(cg.light());
-				p->drawLine(x+2, y+2, x2-1, y+2);
-				p->drawLine(x+2, y+3, x2-2, y+3);
-				p->drawLine(x+2, y+4, x+2, y2-1);
-				p->drawLine(x+3, y+4, x+3, y2-2);
-
-				p->setPen(cg.mid());
-				p->drawLine(x2-1, y+2, x2-1, y2-1);
-				p->drawLine(x+2, y2-1, x2-1, y2-1);
-
-				p->drawLine(x+1, y+1, x2-1, y+1);
-				p->drawLine(x+1, y+2, x+1, y2-1);
-				p->drawLine(x2-2, y+3, x2-2, y2-2);
-
-				renderGradient(p, TQRect(x+4, y+4, w-6, h-6),
+				drawHighColorBeButton(p, x, y, w, h, cg, false, true);
+				const int inset = TQApplication::scaleUiDimension(4);
+				const int gradientWidth = w-TQApplication::scaleUiDimension(6);
+				const int gradientHeight = h-TQApplication::scaleUiDimension(6);
+				renderGradient(p, TQRect(x+inset, y+inset, gradientWidth, gradientHeight),
 								cg.button(), false);
-			} else
-				kDrawBeButton(p, x, y, w, h, cg, false,
-							  &cg.brush(TQColorGroup::Button));
+			}
+			else
+			{
+				drawHighColorBeButton(p, x, y, w, h, cg, false);
+				p->fillRect(x+TQApplication::scaleUiDimension(4),
+						y+TQApplication::scaleUiDimension(4),
+						w-TQApplication::scaleUiDimension(6),
+						h-TQApplication::scaleUiDimension(6), cg.brush(TQColorGroup::Button));
+			}
 			break;
 		}
 

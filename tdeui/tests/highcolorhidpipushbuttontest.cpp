@@ -92,6 +92,52 @@ int main(int argc, char **argv)
         return 6;
     }
 
+    // Inspect the locally drawn bevel independently from widget layout. The
+    // rectangle below is explicit already-sized geometry; only its internal
+    // border rings should follow the UI factor.
+    const int scale = TQApplication::scaleUiDimension(1);
+    TQPixmap bevel(TQApplication::scaleUiDimension(110),
+                  TQApplication::scaleUiDimension(52));
+    bevel.fill(TQt::white);
+    const TQRect bevelRect(TQApplication::scaleUiDimension(5),
+                          TQApplication::scaleUiDimension(5),
+                          TQApplication::scaleUiDimension(90),
+                          TQApplication::scaleUiDimension(34));
+    TQPainter bevelPainter(&bevel);
+    const TQColorGroup bevelColors = TQApplication::palette().active();
+    style->drawPrimitive(TQStyle::PE_ButtonCommand, &bevelPainter, bevelRect,
+                         bevelColors, TQStyle::Style_Enabled | TQStyle::Style_Raised);
+    bevelPainter.end();
+    const TQImage bevelImage = bevel.convertToImage();
+    const int bevelCenterX = bevelRect.center().x();
+    const int bevelTop = bevelRect.top();
+    if (bevelImage.pixel(bevelCenterX, bevelTop) != bevelColors.shadow().rgb() ||
+        bevelImage.pixel(bevelCenterX, bevelTop + scale) != bevelColors.mid().rgb() ||
+        bevelImage.pixel(bevelCenterX, bevelTop + TQApplication::scaleUiDimension(2)) != bevelColors.light().rgb() ||
+        !saveCapture(getenv("TDE_HIDPI_CAPTURE_DIR"), "push-bevel", bevel)) {
+        fprintf(stderr, "HighColor command bevel rings do not follow logical offsets: scale=%d\n", scale);
+        return 9;
+    }
+
+    TQPixmap toolBevel(TQApplication::scaleUiDimension(68),
+                      TQApplication::scaleUiDimension(48));
+    toolBevel.fill(TQt::white);
+    const TQRect toolBevelRect(TQApplication::scaleUiDimension(5),
+                              TQApplication::scaleUiDimension(5),
+                              TQApplication::scaleUiDimension(56),
+                              TQApplication::scaleUiDimension(36));
+    TQPainter toolBevelPainter(&toolBevel);
+    style->drawPrimitive(TQStyle::PE_ButtonTool, &toolBevelPainter, toolBevelRect,
+                         bevelColors, TQStyle::Style_Enabled | TQStyle::Style_Raised);
+    toolBevelPainter.end();
+    const TQImage toolBevelImage = toolBevel.convertToImage();
+    if (toolBevelImage.pixel(toolBevelRect.center().x(), toolBevelRect.top()) != bevelColors.shadow().rgb() ||
+        toolBevelImage.pixel(toolBevelRect.center().x(), toolBevelRect.top() + scale) != bevelColors.light().rgb() ||
+        !saveCapture(getenv("TDE_HIDPI_CAPTURE_DIR"), "tool-bevel", toolBevel)) {
+        fprintf(stderr, "HighColor tool bevel rings do not follow logical offsets: scale=%d\n", scale);
+        return 10;
+    }
+
     TQWidget window;
     window.resize(TQApplication::scaleUiDimension(420),
                   TQApplication::scaleUiDimension(170));
@@ -102,6 +148,14 @@ int main(int argc, char **argv)
                   TQApplication::scaleUiDimension(44));
     button.move(TQApplication::scaleUiDimension(12),
                 TQApplication::scaleUiDimension(12));
+    TQToolButton toolButton(&window);
+    toolButton.setTextLabel("HighColor tool");
+    toolButton.setUsesTextLabel(true);
+    toolButton.setToggleButton(true);
+    toolButton.resize(TQApplication::scaleUiDimension(100),
+                      TQApplication::scaleUiDimension(44));
+    toolButton.move(TQApplication::scaleUiDimension(12),
+                    TQApplication::scaleUiDimension(68));
     window.show();
     app.processEvents();
 
@@ -187,15 +241,42 @@ int main(int argc, char **argv)
     button.setEnabled(false);
     app.processEvents();
     const TQPixmap disabled = TQPixmap::grabWidget(&button);
+    const TQPixmap toolNormal = TQPixmap::grabWidget(&toolButton);
+    toolButton.setDown(true);
+    app.processEvents();
+    const TQPixmap toolPressed = TQPixmap::grabWidget(&toolButton);
+    toolButton.setDown(false);
+    TQEvent toolEnter(TQEvent::Enter);
+    TQApplication::sendEvent(&toolButton, &toolEnter);
+    app.processEvents();
+    const TQPixmap toolHover = TQPixmap::grabWidget(&toolButton);
+    TQEvent toolLeave(TQEvent::Leave);
+    TQApplication::sendEvent(&toolButton, &toolLeave);
+    toolButton.setFocus();
+    app.processEvents();
+    const TQPixmap toolFocus = TQPixmap::grabWidget(&toolButton);
+    toolButton.clearFocus();
+    toolButton.setEnabled(false);
+    app.processEvents();
+    const TQPixmap toolDisabled = TQPixmap::grabWidget(&toolButton);
     if (normal.isNull() || pressed.isNull() || hover.isNull() ||
         focused.isNull() || disabled.isNull() ||
+        toolNormal.isNull() || toolPressed.isNull() || toolHover.isNull() ||
+        toolFocus.isNull() || toolDisabled.isNull() ||
         changedPixels(normal, pressed) <= 0 ||
         changedPixels(normal, disabled) <= 0 ||
+        changedPixels(toolNormal, toolPressed) <= 0 ||
+        changedPixels(toolNormal, toolDisabled) <= 0 ||
         !saveCapture(captureDirectory, "push-normal", normal) ||
         !saveCapture(captureDirectory, "push-pressed", pressed) ||
         !saveCapture(captureDirectory, "push-hover", hover) ||
         !saveCapture(captureDirectory, "push-focus", focused) ||
-        !saveCapture(captureDirectory, "push-disabled", disabled)) {
+        !saveCapture(captureDirectory, "push-disabled", disabled) ||
+        !saveCapture(captureDirectory, "tool-normal", toolNormal) ||
+        !saveCapture(captureDirectory, "tool-pressed", toolPressed) ||
+        !saveCapture(captureDirectory, "tool-hover", toolHover) ||
+        !saveCapture(captureDirectory, "tool-focus", toolFocus) ||
+        !saveCapture(captureDirectory, "tool-disabled", toolDisabled)) {
         fprintf(stderr, "HighColor button states did not paint or capture correctly\n");
         return 4;
     }
@@ -207,7 +288,13 @@ int main(int argc, char **argv)
         fprintf(stderr, "HighColor push button did not toggle on pointer input\n");
         return 5;
     }
-    printf("style=HighColor button margin=%d shift=%d,%d menu=%d minimum=%dx%d hint=%dx%d click=on\n",
+    toolButton.setEnabled(true);
+    clickWidget(app, &toolButton);
+    if (!toolButton.isOn()) {
+        fprintf(stderr, "HighColor tool button did not toggle on pointer input\n");
+        return 11;
+    }
+    printf("style=HighColor button margin=%d shift=%d,%d menu=%d minimum=%dx%d hint=%dx%d click=on tool-click=on\n",
            margin, shiftH, shiftV, menuIndicator, minimum.width(), minimum.height(), hint.width(), hint.height());
     return 0;
 }
