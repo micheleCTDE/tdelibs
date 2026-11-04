@@ -2475,7 +2475,10 @@ int KeramikStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &ce
 			return TQApplication::scaleUiDimension(13);
 
 		case PM_TabBarTabVSpace:
-			return 12;
+			return TQApplication::scaleUiDimension(12);
+
+		case PM_TabBarTabHSpace:
+			return TQApplication::scaleUiDimension(24);
 
 		case PM_TabBarTabOverlap:
 			return 0;
@@ -2489,7 +2492,7 @@ int KeramikStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &ce
 					return 0;
 			}
 			
-			return 2; //For top, or if not sure
+			return TQApplication::scaleUiDimension(2); //For top, or if not sure
 		}
 			
 
