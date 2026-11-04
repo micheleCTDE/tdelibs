@@ -731,6 +731,19 @@ void PlastikStyle::renderButton(TQPainter *p,
                                bool mouseOver,
                                bool horizontal,
                                bool enabled,
+                               bool tdehtmlMode) const
+{
+    renderButtonWithLogicalCoordinates(p, r, g, sunken, mouseOver, horizontal,
+                                       enabled, tdehtmlMode, false);
+}
+
+void PlastikStyle::renderButtonWithLogicalCoordinates(TQPainter *p,
+                               const TQRect &r,
+                               const TQColorGroup &g,
+                               bool sunken,
+                               bool mouseOver,
+                               bool horizontal,
+                               bool enabled,
                                bool tdehtmlMode,
                                bool logicalCoordinates) const
 {
@@ -741,8 +754,8 @@ void PlastikStyle::renderButton(TQPainter *p,
         p->scale(scale, scale);
         const TQRect logicalRect(0, 0,
             tqRound(r.width() / scale), tqRound(r.height() / scale));
-        renderButton(p, logicalRect, g, sunken, mouseOver, horizontal,
-                     enabled, tdehtmlMode, true);
+        renderButtonWithLogicalCoordinates(p, logicalRect, g, sunken, mouseOver, horizontal,
+                                           enabled, tdehtmlMode, true);
         p->restore();
         return;
     }
@@ -799,6 +812,15 @@ void PlastikStyle::renderDot(TQPainter *p,
                              const TQPoint &point,
                              const TQColor &baseColor,
                              const bool thick,
+                             const bool sunken) const
+{
+    renderDotWithUiScale(p, point, baseColor, thick, sunken, false);
+}
+
+void PlastikStyle::renderDotWithUiScale(TQPainter *p,
+                             const TQPoint &point,
+                             const TQColor &baseColor,
+                             const bool thick,
                              const bool sunken,
                              const bool scaleForUi) const
 {
@@ -807,7 +829,7 @@ void PlastikStyle::renderDot(TQPainter *p,
         p->save();
         p->translate(point.x(), point.y());
         p->scale(scale, scale);
-        renderDot(p, TQPoint(0, 0), baseColor, thick, sunken, false);
+        renderDotWithUiScale(p, TQPoint(0, 0), baseColor, thick, sunken, false);
         p->restore();
         return;
     }
@@ -982,6 +1004,20 @@ void PlastikStyle::renderTab(TQPainter *p,
                             const bool bottom,
                             const TabPosition pos,
                             const bool triangular,
+                            const bool cornerWidget) const
+{
+    renderTabWithLogicalCoordinates(p, r, g, mouseOver, selected, bottom, pos,
+                                    triangular, cornerWidget, false);
+}
+
+void PlastikStyle::renderTabWithLogicalCoordinates(TQPainter *p,
+                            const TQRect &r,
+                            const TQColorGroup &g,
+                            bool mouseOver,
+                            const bool selected,
+                            const bool bottom,
+                            const TabPosition pos,
+                            const bool triangular,
                             const bool cornerWidget,
                             const bool logicalCoordinates) const
 {
@@ -992,8 +1028,8 @@ void PlastikStyle::renderTab(TQPainter *p,
         p->scale(scale, scale);
         const TQRect logicalRect(0, 0,
             tqRound(r.width() / scale), tqRound(r.height() / scale));
-        renderTab(p, logicalRect, g, mouseOver, selected, bottom, pos,
-                  triangular, cornerWidget, true);
+        renderTabWithLogicalCoordinates(p, logicalRect, g, mouseOver, selected, bottom, pos,
+                                        triangular, cornerWidget, true);
         p->restore();
         return;
     }
@@ -1362,8 +1398,8 @@ void PlastikStyle::drawTDEStylePrimitive(TDEStylePrimitive kpe,
                     renderSurface(p, TQRect(xcenter-4, ycenter-5, 9, 13),
                                 cg.background(), surface, getColor(cg,MouseOverHighlight),
                                 _contrast+3, surfaceFlags);
-                    renderDot(p, TQPoint(xcenter-3, ycenter-3), surface, false, true, false );
-                    renderDot(p, TQPoint(xcenter+2,   ycenter-3), surface, false, true, false );
+                    renderDot(p, TQPoint(xcenter-3, ycenter-3), surface, false, true );
+                    renderDot(p, TQPoint(xcenter+2,   ycenter-3), surface, false, true );
                     p->setClipping(false);
                 } else {
                     renderContour(p, TQRect(xcenter-6, ycenter-5, 10, 11),
@@ -1413,8 +1449,8 @@ void PlastikStyle::drawTDEStylePrimitive(TDEStylePrimitive kpe,
                     renderSurface(p, TQRect(xcenter-5, ycenter-4, 13, 9),
                                 cg.background(), surface, getColor(cg,MouseOverHighlight),
                                 _contrast+3, surfaceFlags);
-                    renderDot(p, TQPoint(xcenter-3, ycenter-3), surface, false, true, false );
-                    renderDot(p, TQPoint(xcenter-3,   ycenter+2), surface, false, true, false );
+                    renderDot(p, TQPoint(xcenter-3, ycenter-3), surface, false, true );
+                    renderDot(p, TQPoint(xcenter-3,   ycenter+2), surface, false, true );
                     p->setClipping(false);
                 }
 
@@ -1664,8 +1700,8 @@ void PlastikStyle::drawPrimitive(PrimitiveElement pe,
                     else
                     {
                         for(int k = 3; k <= 13; k+=4) {
-                            renderDot(p, TQPoint(r.x()+TQApplication::scaleUiDimension(k), yPos),
-                                      surface, false, true, true );
+                            renderDotWithUiScale(p, TQPoint(r.x()+TQApplication::scaleUiDimension(k), yPos),
+                                                 surface, false, true, true );
                         }
                     }
                 }
@@ -1678,8 +1714,8 @@ void PlastikStyle::drawPrimitive(PrimitiveElement pe,
                     else
                     {
                         for(int k = 3; k <= 13; k+=4) {
-                            renderDot(p, TQPoint(xPos, r.y()+TQApplication::scaleUiDimension(k)),
-                                      surface, false, true, true );
+                            renderDotWithUiScale(p, TQPoint(xPos, r.y()+TQApplication::scaleUiDimension(k)),
+                                                 surface, false, true, true );
                         }
                     }
                 }

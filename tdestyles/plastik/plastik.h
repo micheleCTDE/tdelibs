@@ -233,8 +233,7 @@ protected:
                       bool mouseOver = false,
                       bool horizontal = true,
                       bool enabled = true,
-                      bool tdehtmlMode = false,
-                      bool logicalCoordinates = false) const;
+                      bool tdehtmlMode = false) const;
 
     void renderPanel(TQPainter *p,
                      const TQRect &r,
@@ -246,8 +245,7 @@ protected:
                    const TQPoint &point,
                    const TQColor &baseColor,
                    const bool thick = false,
-            const bool sunken = false,
-            const bool scaleForUi = false) const;
+                   const bool sunken = false) const;
 
     void renderGradient(TQPainter *p,
                         const TQRect &r,
@@ -263,8 +261,7 @@ protected:
                    const bool bottom = false,
                    const TabPosition pos = Middle,
                    const bool triangular = false,
-                   const bool cornerWidget = false,
-                   const bool logicalCoordinates = false) const;
+                   const bool cornerWidget = false) const;
 
     virtual void renderMenuBlendPixmap( KPixmap& pix, const TQColorGroup& cg, 
                                         const TQPopupMenu* popup ) const;
@@ -281,6 +278,32 @@ protected slots:
     inline TQColor getColor(const TQColorGroup &cg, const ColorType t, const bool enabled = true)const;
     inline TQColor getColor(const TQColorGroup &cg, const ColorType t, const WidgetState s)const;
 private:
+    void renderButtonWithLogicalCoordinates(TQPainter *p,
+                      const TQRect &r,
+                      const TQColorGroup &g,
+                      bool sunken,
+                      bool mouseOver,
+                      bool horizontal,
+                      bool enabled,
+                      bool tdehtmlMode,
+                      bool logicalCoordinates) const;
+    void renderDotWithUiScale(TQPainter *p,
+                   const TQPoint &point,
+                   const TQColor &baseColor,
+                   const bool thick,
+                   const bool sunken,
+                   const bool scaleForUi) const;
+    void renderTabWithLogicalCoordinates(TQPainter *p,
+                   const TQRect &r,
+                   const TQColorGroup &g,
+                   bool mouseOver,
+                   const bool selected,
+                   const bool bottom,
+                   const TabPosition pos,
+                   const bool triangular,
+                   const bool cornerWidget,
+                   const bool logicalCoordinates) const;
+
 // Disable copy constructor and = operator
     PlastikStyle( const PlastikStyle & );
     PlastikStyle& operator=( const PlastikStyle & );
