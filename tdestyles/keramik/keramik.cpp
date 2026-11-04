@@ -1981,13 +1981,13 @@ void KeramikStyle::drawControlMask( ControlElement element,
 
 bool KeramikStyle::isSizeConstrainedCombo(const TQStyleControlElementData &ceData, const ControlElementFlags elementFlags, const TQComboBox* combo) const
 {
-	if (ceData.rect.width() >= 80)
+	if (ceData.rect.width() >= TQApplication::scaleUiDimension(80))
 		return false;
 
 	if (combo) {
 		int suggestedWidth = combo->sizeHint().width();
 
-		if (ceData.rect.width() - suggestedWidth < -5)
+		if (ceData.rect.width() - suggestedWidth < -TQApplication::scaleUiDimension(5))
 			return true;
 
 		return false;
@@ -2046,8 +2046,9 @@ void KeramikStyle::drawComplexControl( ComplexControl control,
 			}
 
 
-			if ( br.width() >= 28 && br.height() > 20 && !compact )
-				br.addCoords( 0, -2, 0, 0 );
+			if ( br.width() >= TQApplication::scaleUiDimension(28) &&
+			     br.height() > TQApplication::scaleUiDimension(20) && !compact )
+				br.addCoords( 0, -TQApplication::scaleUiDimension(2), 0, 0 );
 				
 			//When in compact mode, we force the shadow-less bevel mode,
 			//but that also alters height and not just width.
@@ -2057,8 +2058,9 @@ void KeramikStyle::drawComplexControl( ComplexControl control,
 			if ( compact )
 			{
 				forceSmallMode = true;
-				br.setHeight( br.height() - 2);
-				p->fillRect ( r.x(), r.y() + br.height(), r.width(), 2, cg.background());
+				const int compactInset = TQApplication::scaleUiDimension(2);
+				br.setHeight( br.height() - compactInset);
+				p->fillRect ( r.x(), r.y() + br.height(), r.width(), compactInset, cg.background());
 			}
 				
 				
@@ -2085,36 +2087,48 @@ void KeramikStyle::drawComplexControl( ComplexControl control,
 													 SC_ComboBoxArrow, TQStyleOption::Default, widget );
 				if (!compact)
 				{
-					ar.setWidth(ar.width()-13);
-					TQRect rr = visualRect( TQRect( ar.x(), ar.y() + 4,
-							loader.size(keramik_ripple ).width(), ar.height() - 8 ),
+					ar.setWidth(ar.width()-TQApplication::scaleUiDimension(13));
+					const int rippleWidth = TQApplication::scaleUiDimension(loader.size(keramik_ripple).width());
+					const int arrowGap = TQApplication::scaleUiDimension(4);
+					TQRect rr = visualRect( TQRect( ar.x(), ar.y() + arrowGap,
+							rippleWidth, ar.height() - TQApplication::scaleUiDimension(8) ),
 							ceData, elementFlags );
 
-					ar = visualRect( TQRect( ar.x() + loader.size( keramik_ripple ).width() + 4, ar.y(), 
-											11, ar.height() ), 
+					ar = visualRect( TQRect( ar.x() + rippleWidth + arrowGap, ar.y(),
+											TQApplication::scaleUiDimension(11), ar.height() ),
 									ceData, elementFlags );
 
 					TQPointArray a;
 	
 					a.setPoints(TQCOORDARRLEN(keramik_combo_arrow), keramik_combo_arrow);
 	
-					a.translate( ar.x() + ar.width() / 2, ar.y() + ar.height() / 2 );
+					const int arrowCenterX = ar.x() + ar.width() / 2;
+					const int arrowCenterY = ar.y() + ar.height() / 2;
 					p2->setPen( cg.buttonText() );
+					p2->save();
+					p2->translate(arrowCenterX, arrowCenterY);
+					p2->scale(TQApplication::uiScaleFactor(), TQApplication::uiScaleFactor());
 					p2->drawLineSegments( a );
+					p2->restore();
 	
 					Keramik::ScaledPainter( keramik_ripple ).draw( p2, rr, cg.button(), TQt::black, disabled, Keramik::TilePainter::PaintFullBlend );
 				}
 				else //Size-constrained combo -- loose the ripple.
 				{
-					ar.setWidth(ar.width() - 7);
-					ar = visualRect( TQRect( ar.x(), ar.y(), 11, ar.height() ), ceData, elementFlags);
+					ar.setWidth(ar.width() - TQApplication::scaleUiDimension(7));
+					ar = visualRect( TQRect( ar.x(), ar.y(), TQApplication::scaleUiDimension(11), ar.height() ), ceData, elementFlags);
 					TQPointArray a;
 	
 					a.setPoints(TQCOORDARRLEN(keramik_combo_arrow), keramik_combo_arrow);
 	
-					a.translate( ar.x() + ar.width() / 2, ar.y() + ar.height() / 2 );
+					const int arrowCenterX = ar.x() + ar.width() / 2;
+					const int arrowCenterY = ar.y() + ar.height() / 2;
 					p2->setPen( cg.buttonText() );
+					p2->save();
+					p2->translate(arrowCenterX, arrowCenterY);
+					p2->scale(TQApplication::uiScaleFactor(), TQApplication::uiScaleFactor());
 					p2->drawLineSegments( a );
+					p2->restore();
 				}
 			}
 
@@ -2123,17 +2137,22 @@ void KeramikStyle::drawComplexControl( ComplexControl control,
 				if ( elementFlags & CEF_IsEditable )
 				{
 					TQRect er = visualRect( querySubControlMetrics( CC_ComboBox, ceData, elementFlags, SC_ComboBoxEditField, TQStyleOption::Default, widget ), ceData, elementFlags );
-					er.addCoords( -2, -2, 2, 2 );
+					const int editInset = TQApplication::scaleUiDimension(2);
+					er.addCoords( -editInset, -editInset, editInset, editInset );
 					p2->fillRect( er, cg.base() );
 					drawPrimitive( PE_PanelLineEdit, p2, ceData, elementFlags, er, cg );
-					Keramik::RectTilePainter( keramik_frame_shadow, false, false, 2, 2 ).draw( p2, er, cg.button(),
+					Keramik::RectTilePainter( keramik_frame_shadow, false, false,
+						TQApplication::scaleUiDimension(2), TQApplication::scaleUiDimension(2) ).draw( p2, er, cg.button(),
 						TQt::black, false, pmodeFullBlend() );
 				}
 				else if ( elementFlags & CEF_HasFocus )
 				{
 					TQRect re = TQStyle::visualRect(subRect(SR_ComboBoxFocusRect, ceData, elementFlags, cb), ceData, elementFlags);
 					if ( compact )
-						re.addCoords( 3, 3, 0, -3 );
+					{
+						const int focusInset = TQApplication::scaleUiDimension(3);
+						re.addCoords( focusInset, focusInset, 0, -focusInset );
+					}
 					p2->fillRect( re, cg.brush( TQColorGroup::Highlight ) );
 					drawPrimitive( PE_FocusRect, p2, ceData, elementFlags, re, cg,
 					Style_FocusAtBorder, TQStyleOption( cg.highlight() ) );
@@ -2518,9 +2537,10 @@ TQSize KeramikStyle::sizeFromContents( ContentsType contents,
 		}
 
 		case CT_ComboBox: {
-			int arrow = 11 + loader.size( keramik_ripple ).width();
-			return TQSize( contentSize.width() + arrow + ((elementFlags & CEF_IsEditable) ? 26 : 22),
-					contentSize.height() + 10 );
+			int arrow = TQApplication::scaleUiDimension(11 + loader.size( keramik_ripple ).width());
+			return TQSize( contentSize.width() + arrow +
+					TQApplication::scaleUiDimension((elementFlags & CEF_IsEditable) ? 26 : 22),
+					contentSize.height() + TQApplication::scaleUiDimension(10) );
 		}
 
 		// POPUPMENU ITEM SIZE
@@ -2623,28 +2643,52 @@ TQRect KeramikStyle::querySubControlMetrics( ComplexControl control,
 				compact = true;
 				
 			if ( compact )
-				arrow = 11;
+				arrow = TQApplication::scaleUiDimension(11);
 			else
-				arrow = 11 + loader.size( keramik_ripple ).width();
+				arrow = TQApplication::scaleUiDimension(11 + loader.size( keramik_ripple ).width());
+			int arrowX = ceData.rect.width() - arrow -
+				TQApplication::scaleUiDimension(compact ? 7 : 14);
 				
 			switch ( subcontrol )
 			{
 				case SC_ComboBoxArrow:
 					if ( compact )
-						return TQRect( ceData.rect.width() - arrow - 7, 0, arrow + 6, ceData.rect.height() );
+						return TQRect( ceData.rect.width() - arrow - TQApplication::scaleUiDimension(7), 0,
+							arrow + TQApplication::scaleUiDimension(6), ceData.rect.height() );
 					else
-						return TQRect( ceData.rect.width() - arrow - 14, 0, arrow + 13, ceData.rect.height() );
+						return TQRect( ceData.rect.width() - arrow - TQApplication::scaleUiDimension(14), 0,
+							arrow + TQApplication::scaleUiDimension(13), ceData.rect.height() );
 
 				case SC_ComboBoxEditField:
 				{
-					if ( compact )
-						return TQRect( 2, 4, ceData.rect.width() - arrow - 2 - 7, ceData.rect.height() - 8 );
-					else if ( ceData.rect.width() < 36 || ceData.rect.height() < 22 )
-						return TQRect( 4, 3, ceData.rect.width() - arrow - 20, ceData.rect.height() - 6 );
-					else if ( elementFlags & CEF_IsEditable )
-						return TQRect( 8, 4, ceData.rect.width() - arrow - 26, ceData.rect.height() - 11 );
-					else
-						return TQRect( 6, 4, ceData.rect.width() - arrow - 22, ceData.rect.height() - 9 );
+					int x, y, width, height;
+					if ( compact ) {
+						x = TQApplication::scaleUiDimension(2);
+						y = TQApplication::scaleUiDimension(4);
+						width = ceData.rect.width() - arrow - TQApplication::scaleUiDimension(2 + 7);
+						height = ceData.rect.height() - TQApplication::scaleUiDimension(8);
+					}
+					else if ( ceData.rect.width() < TQApplication::scaleUiDimension(36) ||
+					          ceData.rect.height() < TQApplication::scaleUiDimension(22) ) {
+						x = TQApplication::scaleUiDimension(4);
+						y = TQApplication::scaleUiDimension(3);
+						width = ceData.rect.width() - arrow - TQApplication::scaleUiDimension(20);
+						height = ceData.rect.height() - TQApplication::scaleUiDimension(6);
+					}
+					else if ( elementFlags & CEF_IsEditable ) {
+						x = TQApplication::scaleUiDimension(8);
+						y = TQApplication::scaleUiDimension(4);
+						width = ceData.rect.width() - arrow - TQApplication::scaleUiDimension(26);
+						height = ceData.rect.height() - TQApplication::scaleUiDimension(11);
+					}
+					else {
+						x = TQApplication::scaleUiDimension(6);
+						y = TQApplication::scaleUiDimension(4);
+						width = ceData.rect.width() - arrow - TQApplication::scaleUiDimension(22);
+						height = ceData.rect.height() - TQApplication::scaleUiDimension(9);
+					}
+					width = TQMAX(0, TQMIN(width, arrowX - x));
+					return TQRect(x, y, width, TQMAX(0, height));
 				}
 
 				case SC_ComboBoxListBoxPopup:
@@ -2653,10 +2697,13 @@ TQRect KeramikStyle::querySubControlMetrics( ComplexControl control,
 					//box, so we don't get any recursion
 					int suggestedWidth = widget->sizeHint().width(); 
 					TQRect def = opt.rect();
-					def.addCoords( 4, -4, -6, 4 );
+					def.addCoords( TQApplication::scaleUiDimension(4), -TQApplication::scaleUiDimension(4),
+						-TQApplication::scaleUiDimension(6), TQApplication::scaleUiDimension(4) );
 					
-					if ((def.width() - suggestedWidth < -12) && (def.width() < 80))
-						def.setWidth(TQMIN(80, suggestedWidth - 10));
+					if ((def.width() - suggestedWidth < -TQApplication::scaleUiDimension(12)) &&
+					    (def.width() < TQApplication::scaleUiDimension(80)))
+						def.setWidth(TQMIN(TQApplication::scaleUiDimension(80),
+							suggestedWidth - TQApplication::scaleUiDimension(10)));
 
 					return def;
 				}
