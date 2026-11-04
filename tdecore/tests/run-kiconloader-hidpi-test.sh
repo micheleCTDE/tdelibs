@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 # Copyright (C) 2026 Trinity Desktop Project
 # This file is part of the Trinity Desktop Environment.
 
@@ -7,46 +7,49 @@ set -eu
 test_binary=${1:?Pass the built kiconloadertest executable}
 library_path=${TDE_HIDPI_TEST_LIBRARY_PATH:?Set isolated TDELibs and TQt library paths}
 tqt_library_dir=${TDE_HIDPI_TQT_LIBRARY_DIR:?Set the freshly built TQt library directory}
+result_root=${TDE_HIDPI_RESULT_DIR:?Set a private result directory}
+prefix=${5:-}
+tqt_source=${TQT_SOURCE_ROOT:-${TQT_BUILD_ROOT:-}}
+private_desktop=${TDE_HIDPI_PRIVATE_DESKTOP:-}
+if [ -z "$private_desktop" ]; then
+    [ -n "$tqt_source" ] || { echo "Set TQT_SOURCE_ROOT or TQT_BUILD_ROOT" >&2; exit 2; }
+    private_desktop=$("$tqt_source/tests/auto/hidpi/resolve-private-desktop.sh" "$tqt_source")
+fi
+[ -x "$private_desktop" ] || { echo "private desktop runner is not executable: $private_desktop" >&2; exit 2; }
 
 test_binary=$(realpath "$test_binary")
-resolved_tqt=$(LD_LIBRARY_PATH="$library_path" ldd "$test_binary" |
-    sed -n 's/.*libtqt-mt\.so[^ ]* => \([^ ]*\).*/\1/p')
-case "$resolved_tqt" in
-    "$tqt_library_dir"/libtqt-mt.so*) ;;
-    *) echo "Test did not resolve the freshly built TQt library: $resolved_tqt" >&2; exit 1 ;;
-esac
+[ -x "$test_binary" ] || { echo "test binary is not executable: $test_binary" >&2; exit 2; }
+expected_tqt=$(realpath "$tqt_library_dir/libtqt-mt.so.3")
+resolved_tqt=
+old_ifs=$IFS
+IFS=:
+for directory in $library_path; do
+    if [ -f "$directory/libtqt-mt.so.3" ]; then
+        resolved_tqt=$(realpath "$directory/libtqt-mt.so.3")
+        break
+    fi
+done
+IFS=$old_ifs
+[ -n "$resolved_tqt" ] && [ "$resolved_tqt" = "$expected_tqt" ] || {
+    echo "LD_LIBRARY_PATH selects $resolved_tqt, expected $expected_tqt" >&2
+    exit 1
+}
+mkdir -p "$result_root"
 
 run_scale()
 {
     scale=$1
     disabled=${2:-}
-    isolation=$(mktemp -d "${TMPDIR:-/tmp}/tde-iconloader-hidpi.XXXXXX")
+    isolation=$(mktemp -d "$result_root/$scale.XXXXXX")
     chmod 700 "$isolation"
-    mkdir -m 700 "$isolation/home" "$isolation/runtime" "$isolation/tdehome" \
-        "$isolation/var" "$isolation/tde-tmp"
-    trap 'rm -rf "$isolation"' EXIT HUP INT TERM
-
-    # TDE's cache and socket helpers otherwise fall back to shared /var/tmp paths.
-    for temp_kind in cache tmp socket; do
-        env -i PATH="$PATH" HOME="$isolation/home" TMPDIR="$isolation" \
-            TDEHOME="$isolation/tdehome" TDEVARTMP="$isolation/var" \
-            TDETMP="$isolation/tde-tmp" \
-            /opt/trinity/bin/lnusertemp "$temp_kind" >/dev/null
-    done
-
-    set -- env -i PATH="$PATH" HOME="$isolation/home" TMPDIR="$isolation" \
-        TDEHOME="$isolation/tdehome" XDG_RUNTIME_DIR="$isolation/runtime" \
-        TDEVARTMP="$isolation/var" TDETMP="$isolation/tde-tmp" \
-        LC_NUMERIC=pt_BR.UTF-8 LD_LIBRARY_PATH="$library_path" \
-        TQT_UI_SCALE="$scale"
-    if [ -n "$disabled" ]; then
-        set -- "$@" TQT_UI_SCALE_DISABLE=1
-    fi
-    timeout 45 "$@" dbus-run-session -- xvfb-run -a -s '-screen 0 800x600x24' \
-        "$test_binary" --hidpi-size-check
-
-    rm -rf "$isolation"
-    trap - EXIT HUP INT TERM
+    args=("$private_desktop" --run-dir "$result_root" --timeout 45 --screen 800x600x24
+        --env "TDE_HIDPI_CAPTURE_DIR=$isolation"
+        --env "LD_LIBRARY_PATH=$library_path" --env LC_NUMERIC=pt_BR.UTF-8
+        --env "TQT_UI_SCALE=$scale")
+    if [ -n "$prefix" ]; then args+=(--env "TDEDIRS=$prefix"); fi
+    if [ -n "$disabled" ]; then args+=(--env TQT_UI_SCALE_DISABLE=1); fi
+    "${args[@]}" -- "$test_binary" --hidpi-size-check | tee "$isolation/result.log"
+    printf 'ARTIFACTS=%s\n' "$isolation"
 }
 
 run_scale 1.0
@@ -56,4 +59,4 @@ run_scale 1.75
 run_scale 2.0
 run_scale 1.75 TQT_UI_SCALE_DISABLE=1
 
-echo "Loaded TQt library: $resolved_tqt"
+echo "Expected TQt canonical path: $expected_tqt; runtime mapping is recorded by run-private-desktop"

@@ -13,6 +13,7 @@
 #include <sys/stat.h>
 #include <twin.h>
 #include <config.h>
+#include "hidpi_private_runner_guard.h"
 
 static bool createHiDPIIconTheme(TDEInstance *instance, char *icon16Path,
                                 char *icon32Path, size_t pathSize)
@@ -185,6 +186,10 @@ int main(int argc, char *argv[])
 {
   const bool hidpiSizeCheck = argc > 1 && !strcmp(argv[1], "--hidpi-size-check");
   if (hidpiSizeCheck) {
+      if (!tdeHidpiPrivateRunnerIsActive()) {
+          fprintf(stderr, "fixture must be launched by run-private-desktop\n");
+          return 86;
+      }
       TQApplication app(argc, argv);
       TDEInstance instance(TQCString("kiconloadertest"));
       char icon16Path[4096];

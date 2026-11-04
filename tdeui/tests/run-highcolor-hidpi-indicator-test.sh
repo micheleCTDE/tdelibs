@@ -29,7 +29,7 @@ run_case()
     pd=("$private_desktop"
         --run-dir "$result_root"
         --env "TDEDIRS=$prefix"
-        --env "TDE_HIDPI_STYLE_PLUGIN_PATH=$plugin_path"
+        --env "TDE_HIDPI_STYLE_PLUGIN_PATH=$plugin_path" --env "TDE_HIDPI_EXPECT_STYLE_PLUGIN=$plugin_path/styles/highcolor.so"
         --env "TDE_HIDPI_CAPTURE_DIR=$isolation"
         --env "LD_LIBRARY_PATH=$library_path"
         --env LC_ALL=C.UTF-8)

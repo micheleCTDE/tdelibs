@@ -54,6 +54,10 @@ int main(int argc, char **argv)
     TQApplication::addLibraryPath(pluginPath);
     TDEInstance instance("plastikhidpicomboboxtest");
     TQStyle *style = TQStyleFactory::create("Plastik");
+    if (!tdeHidpiPrivateExpectedStylePluginIsMapped()) {
+        fprintf(stderr, "requested style plugin is not mapped at its canonical path\n");
+        return 2;
+    }
     if (!style) return 2;
     app.setStyle(style);
 

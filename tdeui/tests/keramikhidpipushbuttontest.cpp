@@ -62,6 +62,10 @@ int main(int argc, char **argv)
     TQApplication::addLibraryPath(stylePath);
     TDEInstance instance("keramikhidpipushbuttontest");
     TQStyle *style = TQStyleFactory::create("Keramik");
+    if (!tdeHidpiPrivateExpectedStylePluginIsMapped()) {
+        fprintf(stderr, "requested style plugin is not mapped at its canonical path\n");
+        return 2;
+    }
     if (!style) return 2;
     app.setStyle(style);
 

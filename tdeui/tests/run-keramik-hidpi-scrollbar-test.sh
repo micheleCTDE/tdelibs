@@ -18,7 +18,7 @@ for row in "disabled::" "100:1.0:" "125:1.25:" "150:1.5:" "175:1.75:" "200:2.0:"
   capture=$(mktemp -d "$result_root/$label.XXXXXX")
   chmod 700 "$capture"
   args=("$private_desktop" --run-dir "$result_root" --screen 800x600x24
-        --env "TDEDIRS=$prefix" --env "TDE_HIDPI_STYLE_PLUGIN_PATH=$plugin_path"
+        --env "TDEDIRS=$prefix" --env "TDE_HIDPI_STYLE_PLUGIN_PATH=$plugin_path" --env "TDE_HIDPI_EXPECT_STYLE_PLUGIN=$plugin_path/styles/keramik.so"
         --env "TDE_HIDPI_CAPTURE_DIR=$capture" --env "LD_LIBRARY_PATH=$library_path" --env LC_ALL=C.UTF-8)
   if [[ -n "$scale" ]]; then args+=(--env "TQT_UI_SCALE=$scale"); fi
   if [[ -n "$disabled" ]]; then args+=(--env TQT_UI_SCALE_DISABLE=1); fi

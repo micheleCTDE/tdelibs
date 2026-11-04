@@ -33,7 +33,7 @@ run_case()
         --run-dir "$result_root"
         --session-root "$isolation"
         --env "TDEDIRS=$prefix"
-        --env "TDE_HIDPI_STYLE_PLUGIN_PATH=$plugin_path"
+        --env "TDE_HIDPI_STYLE_PLUGIN_PATH=$plugin_path" --env "TDE_HIDPI_EXPECT_STYLE_PLUGIN=$plugin_path/styles/highcontrast.so"
         --env "TDE_HIDPI_CAPTURE_DIR=$isolation/captures"
         --env "TDE_HIDPI_HIGHCONTRAST_WIDE_LINES=$wide"
         --env "LD_LIBRARY_PATH=$library_path"

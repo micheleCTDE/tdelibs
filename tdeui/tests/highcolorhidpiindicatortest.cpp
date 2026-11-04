@@ -74,6 +74,10 @@ int main(int argc, char **argv)
     TQApplication::addLibraryPath(stylePath);
     TDEInstance instance("highcolorhidpiindicatortest");
     TQStyle *style = TQStyleFactory::create("HighColor");
+    if (!tdeHidpiPrivateExpectedStylePluginIsMapped()) {
+        fprintf(stderr, "requested style plugin is not mapped at its canonical path\n");
+        return 2;
+    }
     if (!style) {
         fprintf(stderr, "real HighColor style plugin did not load from %s\n", stylePath);
         return 2;

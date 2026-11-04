@@ -27,7 +27,7 @@ run_case()
     chmod 700 "$isolation"
     pd=("$private_desktop" --run-dir "$result_root" --screen 800x600x24
         --env "TDEDIRS=$prefix"
-        --env "TDE_HIDPI_STYLE_PLUGIN_PATH=$plugin_path"
+        --env "TDE_HIDPI_STYLE_PLUGIN_PATH=$plugin_path" --env "TDE_HIDPI_EXPECT_STYLE_PLUGIN=$plugin_path/styles/$style_module.so"
         --env "TDE_HIDPI_STYLE_NAME=$style_name"
         --env "TDE_HIDPI_STYLE_MODULE=$style_module"
         --env "TDE_HIDPI_CAPTURE_DIR=$isolation"

@@ -165,6 +165,10 @@ int main(int argc, char **argv)
     TQApplication::addLibraryPath(pluginPath);
     TDEInstance instance("plastikhidpislidertest");
     TQStyle *style = TQStyleFactory::create(styleName);
+    if (!tdeHidpiPrivateExpectedStylePluginIsMapped()) {
+        fprintf(stderr, "requested style plugin is not mapped at its canonical path\n");
+        return 2;
+    }
     if (!style || !loadedStyleModule(pluginPath, styleModule)) {
         fprintf(stderr, "requested real %s module was not loaded from %s\n", styleName, pluginPath);
         return 2;

@@ -86,6 +86,10 @@ int main(int argc, char **argv)
     TQApplication::addLibraryPath(stylePath);
     TDEInstance instance("highcontrasthidpibuttontest");
     TQStyle *style = TQStyleFactory::create("HighContrast");
+    if (!tdeHidpiPrivateExpectedStylePluginIsMapped()) {
+        fprintf(stderr, "requested style plugin is not mapped at its canonical path\n");
+        return 2;
+    }
     if (!style) return 3;
     app.setStyle(style);
 

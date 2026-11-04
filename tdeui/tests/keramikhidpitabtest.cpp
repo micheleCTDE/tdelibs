@@ -96,6 +96,10 @@ int main(int argc, char **argv)
     TQApplication::addLibraryPath(stylePath);
     TDEInstance instance("keramikhidpitabtest");
     TQStyle *style = TQStyleFactory::create("Keramik");
+    if (!tdeHidpiPrivateExpectedStylePluginIsMapped()) {
+        fprintf(stderr, "requested style plugin is not mapped at its canonical path\n");
+        return 2;
+    }
     if (!style || !moduleLoaded(stylePath)) {
         fprintf(stderr, "real Keramik style plugin did not load from %s\n", stylePath);
         return 2;
