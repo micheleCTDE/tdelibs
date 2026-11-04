@@ -84,15 +84,25 @@ void Resource::writeConfig( TDEConfig* config )
 
 bool Resource::open()
 {
-  d->mIsOpen = true;
 #ifdef TQT_THREAD_SUPPORT
   TQMutexLocker guard( &(d->mMutex) );
 #endif
+
+  if ( d->mIsOpen ) {
+    ++d->mOpenCount;
+    return true;
+  }
+
   if ( !d->mOpenCount ) {
     kdDebug(5650) << "Opening resource " << resourceName() << endl;
     d->mIsOpen = doOpen();
+    if ( d->mIsOpen ) {
+      ++d->mOpenCount;
+    } else {
+      tqWarning("Failed to open resource %s", resourceName().latin1());
+    }
   }
-  d->mOpenCount++;
+
   return d->mIsOpen;
 }
 
@@ -101,11 +111,13 @@ void Resource::close()
 #ifdef TQT_THREAD_SUPPORT
   TQMutexLocker guard( &(d->mMutex) );
 #endif
-  if ( !d->mOpenCount ) {
-    kdDebug(5650) << "ERROR: Resource " << resourceName() << " closed more times than previously opened" << endl;
+
+  if ( d->mOpenCount <= 0 ) {
+    tqWarning("Resource '%s' closed more times than previously opened", resourceName().latin1());
     return;
   }
-  d->mOpenCount--;
+
+  --d->mOpenCount;
   if ( !d->mOpenCount ) {
     kdDebug(5650) << "Closing resource " << resourceName() << endl;
     doClose();
