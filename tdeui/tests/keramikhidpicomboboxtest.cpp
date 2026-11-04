@@ -171,6 +171,17 @@ int main(int argc, char **argv)
     click(app, *list, second);
     if (editable.currentItem() != 1 || editable.currentText() != "Second choice") return 10;
 
+    fixed.setCurrentItem(0);
+    TQKeyEvent comboDown(TQEvent::KeyPress, TQt::Key_Down, 0, TQt::NoButton);
+    TQApplication::sendEvent(&fixed, &comboDown);
+    app.sendPostedEvents();
+    app.processEvents();
+    if (fixed.currentItem() != 1 || fixed.currentText() != "Second choice") {
+        fprintf(stderr, "Keramik combo keyboard navigation did not select the next item: index=%d text=%s\n",
+                fixed.currentItem(), fixed.currentText().latin1());
+        return 14;
+    }
+
     TQApplication::setReverseLayout(true);
     TQComboBox rtl(true, &window);
     rtl.setGeometry(16, 148, 280, 32);
@@ -184,7 +195,7 @@ int main(int argc, char **argv)
     click(app, rtl, rtlArrow);
     if (!rtl.listBox() || !rtl.listBox()->isVisible()) return 13;
 
-    printf("style=Keramik module=%s sizeHint=%dx%d editable-selection=1 popup-rows=valid rtl-click=open\n",
+    printf("style=Keramik module=%s sizeHint=%dx%d editable-selection=1 fixed-keyboard=Down popup-rows=valid rtl-click=open\n",
            pluginPath, recommended.width(), recommended.height());
     return 0;
 }

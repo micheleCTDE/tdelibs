@@ -156,6 +156,19 @@ int main(int argc, char **argv)
         return 5;
     }
 
+    bar.setCurrentTab(ids[0]);
+    bar.setFocus();
+    TQKeyEvent nextTab(TQEvent::KeyPress, TQt::Key_Right, 0, TQt::NoButton);
+    TQApplication::sendEvent(&bar, &nextTab);
+    app.sendPostedEvents();
+    app.processEvents();
+    const TQPixmap keyboardSelected = TQPixmap::grabWidget(&bar);
+    if (bar.currentTab() != ids[1] || keyboardSelected.isNull() ||
+        !saveCapture(captureDirectory, "tabs-keyboard-selected", keyboardSelected)) {
+        fprintf(stderr, "Plastik focused tab bar did not select the next tab with Right\n");
+        return 8;
+    }
+
     TQApplication::setReverseLayout(true);
     bar.resize(571, 44);
     bar.resize(570, 44);

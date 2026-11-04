@@ -84,7 +84,7 @@ int main(int argc, char **argv)
     activationMarker.resize(10, 10);
     plainActivationMarker.resize(10, 10);
     menu.setCheckable(true);
-    const int plainId = menu.insertItem("Plain item");
+    const int plainId = menu.insertItem("&Plain item");
     TQPixmap iconPixmap(16, 16);
     iconPixmap.fill(TQColor(255, 0, 0));
     const int iconId = menu.insertItem(TQIconSet(iconPixmap), "Icon item");
@@ -186,6 +186,40 @@ int main(int argc, char **argv)
         return 12;
     }
 
+    plainActivationMarker.hide();
+    menu.show();
+    menu.setActiveItem(plainId);
+    TQKeyEvent mnemonic(TQEvent::KeyPress, TQt::Key_P, 'p', TQt::NoButton, "p");
+    menu.sendKeyPress(&mnemonic);
+    app.sendPostedEvents();
+    app.processEvents();
+    if (!plainActivationMarker.isVisible() || menu.isVisible()) {
+        fprintf(stderr, "Plastik P mnemonic did not activate its item\n");
+        return 13;
+    }
+
+    menu.show();
+    app.processEvents();
+    const TQPixmap withAccelerator = TQPixmap::grabWidget(&menu);
+    const TQSize withAcceleratorSize = menu.size();
+    menu.setAccel(TQKeySequence(), iconId);
+    app.sendPostedEvents();
+    app.processEvents();
+    const TQPixmap withoutAccelerator = TQPixmap::grabWidget(&menu);
+    const TQSize withoutAcceleratorSize = menu.size();
+    const bool acceleratorVisible = withAcceleratorSize != withoutAcceleratorSize ||
+        (withAccelerator.size() == withoutAccelerator.size() &&
+         pixelDifference(withAccelerator, withoutAccelerator) > 0);
+    menu.setAccel(TQKeySequence(TQt::CTRL | TQt::Key_I), iconId);
+    app.sendPostedEvents();
+    app.processEvents();
+    if (!acceleratorVisible || !save(capture, "menu-without-accelerator", withoutAccelerator)) {
+        fprintf(stderr, "Plastik Ctrl+I label was not painted distinctly: with=%dx%d without=%dx%d\n",
+                withAcceleratorSize.width(), withAcceleratorSize.height(),
+                withoutAcceleratorSize.width(), withoutAcceleratorSize.height());
+        return 14;
+    }
+
     TQApplication::setReverseLayout(true);
     menu.hide();
     menu.show();
@@ -214,7 +248,7 @@ int main(int argc, char **argv)
         return 6;
     }
     TQApplication::setReverseLayout(false);
-    printf("Plastik popup items plain=%dx%d icon=%dx%d separator=%dx%d checked=%dx%d submenu=%dx%d custom=%dx%d accel=displayed keyboard=Down/Enter active=captured rtl=passed click=passed\n",
+    printf("Plastik popup items plain=%dx%d icon=%dx%d separator=%dx%d checked=%dx%d submenu=%dx%d custom=%dx%d accel=label-rendered mnemonic=P keyboard=Down/Enter active=captured rtl=passed click=passed\n",
            plain.width(), plain.height(), icon.width(), icon.height(), separator.width(), separator.height(),
            checked.width(), checked.height(), sub.width(), sub.height(), custom.width(), custom.height());
     return 0;
