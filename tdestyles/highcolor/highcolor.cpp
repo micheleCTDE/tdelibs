@@ -973,16 +973,18 @@ void HighColorStyle::drawPrimitive( PrimitiveElement pe,
 				if ( flags & Style_Down )
 					p->translate( pixelMetric( PM_ButtonShiftHorizontal, ceData, elementFlags ),
 								  pixelMetric( PM_ButtonShiftVertical, ceData, elementFlags ) );
+				p->translate(r.x() + r.width() / 2, r.y() + r.height() / 2);
+				p->scale(TQApplication::uiScaleFactor(), TQApplication::uiScaleFactor());
 
 				if ( flags & Style_Enabled ) {
-					a.translate( r.x() + r.width() / 2, r.y() + r.height() / 2 );
 					p->setPen( cg.buttonText() );
 					p->drawLineSegments( a );
 				} else {
-					a.translate( r.x() + r.width() / 2 + 1, r.y() + r.height() / 2 + 1 );
+					p->save();
+					p->translate(1, 1);
 					p->setPen( cg.light() );
 					p->drawLineSegments( a );
-					a.translate( -1, -1 );
+					p->restore();
 					p->setPen( cg.mid() );
 					p->drawLineSegments( a );
 				}
@@ -1854,7 +1856,11 @@ int HighColorStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &
 		// BUTTONS
 		// -------------------------------------------------------------------
 		case PM_ButtonMargin:				// Space btw. frame and label
-			return 4;
+			return TQApplication::scaleUiDimension(4);
+
+		case PM_ButtonShiftHorizontal:
+		case PM_ButtonShiftVertical:
+			return TQApplication::scaleUiDimension(1);
 
 		case PM_ButtonDefaultIndicator: {
 			if ( type == HighColor )
@@ -1865,9 +1871,9 @@ int HighColorStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &
 
 		case PM_MenuButtonIndicator: {		// Arrow width
 			if ( type != B3 )
-				return 8;
+				return TQApplication::scaleUiDimension(8);
 			else
-				return 7;
+				return TQApplication::scaleUiDimension(7);
 		}
 										
 		// CHECKBOXES / RADIO BUTTONS
@@ -1932,13 +1938,13 @@ TQSize HighColorStyle::sizeFromContents( ContentsType contents,
 			int bm = pixelMetric( PM_ButtonMargin, ceData, elementFlags, widget );
 			int fw = pixelMetric( PM_DefaultFrameWidth, ceData, elementFlags, widget ) * 2;
 
-			w += bm + fw + 6;	// ### Add 6 to make way for bold font.
+			w += bm + fw + TQApplication::scaleUiDimension(6);	// ### Add space to make way for bold font.
 			h += bm + fw;
 
 			// Ensure we stick to standard width and heights.
 			if ((elementFlags & CEF_IsDefault) || (elementFlags & CEF_AutoDefault)) {
-				if ( w < 80 && !ceData.text.isEmpty() )
-					w = 80;
+				if ( w < TQApplication::scaleUiDimension(80) && !ceData.text.isEmpty() )
+					w = TQApplication::scaleUiDimension(80);
 
 				if ( type != HighColor ) {
 					// Compensate for default indicator
@@ -1948,8 +1954,8 @@ TQSize HighColorStyle::sizeFromContents( ContentsType contents,
 				}
 			}
 
-			if ( h < 22 )
-				h = 22;
+			if ( h < TQApplication::scaleUiDimension(22) )
+				h = TQApplication::scaleUiDimension(22);
 
 			return TQSize( w, h );
 		}
