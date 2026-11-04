@@ -48,7 +48,7 @@ set( check_PROGS
   plastikhidpislidertest
   plastikhidpimenutest
   plastikhidpicomboboxtest
-  highcontrasthidpiindicatortest keramikhidpiindicatortest highcolorhidpiindicatortest
+  highcontrasthidpiindicatortest highcontrasthidpibuttontest keramikhidpiindicatortest highcolorhidpiindicatortest
   keramikhidpipushbuttontest keramikhidpitoolbuttontest
   keramikhidpicomboboxtest keramikhidpiscrollbartest keramikhidpitabtest
   highcolorhidpipushbuttontest
@@ -69,6 +69,7 @@ tde_add_check_executable( plastikhidpislidertest AUTOMOC LINK tdeui-shared )
 tde_add_check_executable( plastikhidpimenutest AUTOMOC LINK tdeui-shared )
 tde_add_check_executable( plastikhidpicomboboxtest AUTOMOC LINK tdeui-shared )
 tde_add_check_executable( highcontrasthidpiindicatortest AUTOMOC LINK tdeui-shared )
+tde_add_check_executable( highcontrasthidpibuttontest AUTOMOC LINK tdeui-shared )
 tde_add_check_executable( keramikhidpiindicatortest AUTOMOC LINK tdeui-shared )
 tde_add_check_executable( keramikhidpipushbuttontest AUTOMOC LINK tdeui-shared )
 tde_add_check_executable( keramikhidpitoolbuttontest AUTOMOC LINK tdeui-shared )

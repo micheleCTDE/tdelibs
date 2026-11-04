@@ -1718,13 +1718,14 @@ TQSize HighContrastStyle::sizeFromContents( ContentsType contents,
 			int bm = pixelMetric( PM_ButtonMargin, ceData, elementFlags, widget );
 			int fw = pixelMetric( PM_DefaultFrameWidth, ceData, elementFlags, widget ) * 2;
 
-			w += bm + fw + 6;	// ### Add 6 to make way for bold font.
+			w += bm + fw + TQApplication::scaleUiDimension(6); // ### Add space to make way for bold font.
 			h += bm + fw;
 
 			// Ensure we stick to standard width and heights.
 			if (( button->isDefault() || button->autoDefault() ) && (button->isEnabled())) {
-				if ( w < 80 && !button->text().isEmpty() )
-					w = 80;
+				const int minimumWidth = TQApplication::scaleUiDimension(80);
+				if ( w < minimumWidth && !button->text().isEmpty() )
+					w = minimumWidth;
 
 				// Compensate for default indicator
 				int di = pixelMetric( PM_ButtonDefaultIndicator, ceData, elementFlags );
@@ -1732,8 +1733,9 @@ TQSize HighContrastStyle::sizeFromContents( ContentsType contents,
 				h += di * 2;
 			}
 
-			if ( h < 22 )
-				h = 22;
+			const int minimumHeight = TQApplication::scaleUiDimension(22);
+			if ( h < minimumHeight )
+				h = minimumHeight;
 
 			return TQSize( w + basicLineWidth*2, h + basicLineWidth*2 );
 		}
@@ -1743,7 +1745,8 @@ TQSize HighContrastStyle::sizeFromContents( ContentsType contents,
 		case CT_ToolButton: {
 			int w  = contentSize.width();
 			int h  = contentSize.height();
-			return TQSize(w + basicLineWidth*2 + 6, h + basicLineWidth*2 + 5);
+			return TQSize(w + basicLineWidth*2 + TQApplication::scaleUiDimension(6),
+					h + basicLineWidth*2 + TQApplication::scaleUiDimension(5));
 			break;
 		}
 
