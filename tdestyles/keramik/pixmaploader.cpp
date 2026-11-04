@@ -592,11 +592,13 @@ ScrollBarPainter::ScrollBarPainter( int type, int count, bool horizontal )
 {
 	for (int c=0; c<5; c++)
 	{
-		if ( !m_horizontal || !( c % 2 ) ) colMde[c] = Fixed;
-		else colMde[c] =  Tiled;
+		if ( !m_horizontal ) colMde[c] = Scaled;
+		else if ( !( c % 2 ) ) colMde[c] = Fixed;
+		else colMde[c] = Tiled;
 
-		if ( m_horizontal || !( c % 2 ) ) rowMde[c] = Fixed;
-		else rowMde[c] =  Tiled;
+		if ( m_horizontal ) rowMde[c] = Scaled;
+		else if ( !( c % 2 ) ) rowMde[c] = Fixed;
+		else rowMde[c] = Tiled;
 	}
 
 	m_columns = m_horizontal ? m_count : 1;

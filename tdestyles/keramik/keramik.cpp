@@ -123,6 +123,15 @@ namespace
 
 namespace
 {
+	void drawScaledArrowPoints(TQPainter *p, const TQPointArray &points, int x, int y)
+	{
+		p->save();
+		p->translate(x, y);
+		p->scale(TQApplication::uiScaleFactor(), TQApplication::uiScaleFactor());
+		p->drawLineSegments(points);
+		p->restore();
+	}
+
 	void drawKeramikArrow(TQPainter* p, TQColorGroup cg, TQRect r, TQStyle::PrimitiveElement pe, bool down, bool enabled)
 	{
 		TQPointArray a;
@@ -153,20 +162,21 @@ namespace
 
 		if ( enabled ) {
 			//CHECKME: Why is the -1 needed?
-			a.translate( r.x() + r.width() / 2 - 1, r.y() + r.height() / 2 );
+			const int centerX = r.x() + r.width() / 2 - 1;
+			const int centerY = r.y() + r.height() / 2;
 
 			if (!down)
 				p->setPen( cg.buttonText() );
 			else
 				p->setPen ( cg.button() );
-			p->drawLineSegments( a );
+			drawScaledArrowPoints(p, a, centerX, centerY);
 		} else {
-			a.translate( r.x() + r.width() / 2, r.y() + r.height() / 2 + 1 );
+			const int centerX = r.x() + r.width() / 2;
+			const int centerY = r.y() + r.height() / 2 + 1;
 			p->setPen( cg.light() );
-			p->drawLineSegments( a );
-			a.translate( -1, -1 );
+			drawScaledArrowPoints(p, a, centerX, centerY);
 			p->setPen( cg.mid() );
-			p->drawLineSegments( a );
+			drawScaledArrowPoints(p, a, centerX - 1, centerY - 1);
 		}
 		p->restore();
 	}
@@ -784,14 +794,16 @@ void KeramikStyle::drawPrimitive( PrimitiveElement pe,
 
 			if ( horizontal )
 			{
-				if ( w > ( loader.size( keramik_scrollbar_hbar+KeramikSlider1 ).width() +
+				if ( w > TQApplication::scaleUiDimension(
+					           loader.size( keramik_scrollbar_hbar+KeramikSlider1 ).width() +
 				           loader.size( keramik_scrollbar_hbar+KeramikSlider4 ).width() +
-				           loader.size( keramik_scrollbar_hbar+KeramikSlider3 ).width() + 2 ) )
+				           loader.size( keramik_scrollbar_hbar+KeramikSlider3 ).width() + 2) )
 					count = 5;
 			}
-			else if ( h > ( loader.size( keramik_scrollbar_vbar+KeramikSlider1 ).height() +
+			else if ( h > TQApplication::scaleUiDimension(
+			                loader.size( keramik_scrollbar_vbar+KeramikSlider1 ).height() +
 			                loader.size( keramik_scrollbar_vbar+KeramikSlider4 ).height() +
-			                loader.size( keramik_scrollbar_vbar+KeramikSlider3 ).height() + 2 ) )
+			                loader.size( keramik_scrollbar_vbar+KeramikSlider3 ).height() + 2) )
 					count = 5;
 
 			TQColor col = cg.highlight();
@@ -813,12 +825,14 @@ void KeramikStyle::drawPrimitive( PrimitiveElement pe,
 
 			if ( flags & Style_Horizontal )
 			{
-				Keramik::CenteredPainter painter(  keramik_scrollbar_hbar_arrow2 );
+				Keramik::ScaledPainter painter(  keramik_scrollbar_hbar_arrow2 );
 				painter.draw( p, r, down? cg.buttonText() : cg.button(), cg.background(), disabled, pmode() );
 
 				p->setPen( cg.buttonText() );
-				p->drawLine(r.x()+r.width()/2 - 1, r.y() + r.height()/2 - 3,
-				            r.x()+r.width()/2 - 1, r.y() + r.height()/2 + 3);
+				const int dividerX = TQApplication::scaleUiDimension(1);
+				const int dividerY = TQApplication::scaleUiDimension(3);
+				p->drawLine(r.x()+r.width()/2 - dividerX, r.y() + r.height()/2 - dividerY,
+				            r.x()+r.width()/2 - dividerX, r.y() + r.height()/2 + dividerY);
 
 
 				drawKeramikArrow(p, cg, TQRect(r.x(), r.y(), r.width()/2, r.height()), PE_ArrowLeft, down, !disabled);
@@ -828,12 +842,12 @@ void KeramikStyle::drawPrimitive( PrimitiveElement pe,
 			}
 			else
 			{
-				Keramik::CenteredPainter painter(  keramik_scrollbar_vbar_arrow2 );
+				Keramik::ScaledPainter painter(  keramik_scrollbar_vbar_arrow2 );
 				painter.draw( p, r, down? cg.buttonText() : cg.button(), cg.background(), disabled, pmode() );
 
 				p->setPen( cg.buttonText() );
-				p->drawLine(r.x()+r.width()/2 - 4, r.y()+r.height()/2,
-				            r.x()+r.width()/2 + 2, r.y()+r.height()/2);
+				p->drawLine(r.x()+r.width()/2 - TQApplication::scaleUiDimension(4), r.y()+r.height()/2,
+				            r.x()+r.width()/2 + TQApplication::scaleUiDimension(2), r.y()+r.height()/2);
 
 
 				drawKeramikArrow(p, cg, TQRect(r.x(), r.y(), r.width(), r.height()/2), PE_ArrowUp, down, !disabled);
@@ -853,14 +867,14 @@ void KeramikStyle::drawPrimitive( PrimitiveElement pe,
 
 			if ( flags & Style_Horizontal )
 			{
-				Keramik::CenteredPainter painter(keramik_scrollbar_hbar_arrow1 );
+				Keramik::ScaledPainter painter(keramik_scrollbar_hbar_arrow1 );
 				painter.draw( p, r, down? cg.buttonText() : cg.button(), cg.background(), disabled, pmode() );
 				drawKeramikArrow(p, cg, r, PE_ArrowLeft, down, !disabled);
 
 			}
 			else
 			{
-				Keramik::CenteredPainter painter( keramik_scrollbar_vbar_arrow1 );
+				Keramik::ScaledPainter painter( keramik_scrollbar_vbar_arrow1 );
 				painter.draw( p, r, down? cg.buttonText() : cg.button(), cg.background(), disabled, pmode() );
 				drawKeramikArrow(p, cg, r, PE_ArrowUp, down, !disabled);
 			}
@@ -2442,10 +2456,12 @@ int KeramikStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &ce
 				loader.size( keramik_checkbox_on).height());
 
 		case PM_ScrollBarExtent:
-			return loader.size( keramik_scrollbar_vbar + KeramikGroove1).width();
+			return TQApplication::scaleUiDimension(
+				loader.size( keramik_scrollbar_vbar + KeramikGroove1).width());
 		case PM_ScrollBarSliderMin:
-			return loader.size( keramik_scrollbar_vbar + KeramikSlider1 ).height() +
-                        loader.size( keramik_scrollbar_vbar + KeramikSlider3 ).height();
+			return TQApplication::scaleUiDimension(
+				loader.size( keramik_scrollbar_vbar + KeramikSlider1 ).height() +
+				loader.size( keramik_scrollbar_vbar + KeramikSlider3 ).height());
 
 		case PM_SpinBoxFrameWidth:
 			return 1;
@@ -2719,15 +2735,15 @@ TQRect KeramikStyle::querySubControlMetrics( ComplexControl control,
 			int addline, subline, sliderpos, sliderlen, maxlen, slidermin;
 			if ( horizontal )
 			{
-				subline = loader.size( keramik_scrollbar_hbar_arrow1 ).width();
-				addline = loader.size( keramik_scrollbar_hbar_arrow2 ).width();
-				maxlen = ceData.rect.width() - subline - addline + 2;
+				subline = TQApplication::scaleUiDimension(loader.size( keramik_scrollbar_hbar_arrow1 ).width());
+				addline = TQApplication::scaleUiDimension(loader.size( keramik_scrollbar_hbar_arrow2 ).width());
+				maxlen = ceData.rect.width() - subline - addline + TQApplication::scaleUiDimension(2);
 			}
 			else
 			{
-				subline = loader.size( keramik_scrollbar_vbar_arrow1 ).height();
-				addline = loader.size( keramik_scrollbar_vbar_arrow2 ).height();
-				maxlen = ceData.rect.height() - subline - addline + 2;
+				subline = TQApplication::scaleUiDimension(loader.size( keramik_scrollbar_vbar_arrow1 ).height());
+				addline = TQApplication::scaleUiDimension(loader.size( keramik_scrollbar_vbar_arrow2 ).height());
+				maxlen = ceData.rect.height() - subline - addline + TQApplication::scaleUiDimension(2);
 			}
 			sliderpos = ceData.startStep;
 			if ( ceData.minSteps != ceData.maxSteps )
