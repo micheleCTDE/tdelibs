@@ -15,6 +15,7 @@
 #include <tqevent.h>
 #include <tqpixmap.h>
 #include <tqimage.h>
+#include <tqiconset.h>
 #include <tdeinstance.h>
 
 #include <stdio.h>
@@ -52,6 +53,19 @@ static bool saveCapture(const char *directory, const char *name,
 {
     return !directory || !*directory || pixmap.save(
         TQString::fromLatin1("%1/%2.png").arg(directory).arg(name), "PNG");
+}
+
+static TQRect colorBounds(const TQPixmap &pixmap, const TQColor &color)
+{
+    const TQImage image = pixmap.convertToImage();
+    TQRect bounds;
+    for (int y = 0; y < image.height(); ++y)
+        for (int x = 0; x < image.width(); ++x)
+            if (image.pixel(x, y) == color.rgb()) {
+                const TQRect pixel(x, y, 1, 1);
+                bounds = bounds.isNull() ? pixel : bounds.unite(pixel);
+            }
+    return bounds;
 }
 
 static void clickTab(TQApplication &app, TQTabBar *bar, const TQRect &rect)
@@ -93,9 +107,12 @@ int main(int argc, char **argv)
     TQTabBar bar(&window);
     bar.setGeometry(8, 8, 570, 44);
     bar.setShape(TQTabBar::RoundedAbove);
+    TQPixmap iconPixmap(12, 12);
+    iconPixmap.fill(TQt::red);
+    TQIconSet iconSet(iconPixmap);
     const int ids[] = {
         bar.addTab(new TQTab("General")),
-        bar.addTab(new TQTab("Appearance")),
+        bar.addTab(new TQTab(iconSet, "Appearance")),
         bar.addTab(new TQTab("Details"))
     };
     window.show();
@@ -114,10 +131,15 @@ int main(int argc, char **argv)
     const int secondGap = third->rect().left() - second->rect().right() - 1;
     const int firstPadding = first->rect().width() - bar.fontMetrics().width(first->text());
     const int firstVerticalPadding = first->rect().height() - bar.fontMetrics().height();
+    const TQSize paintedIconSize = iconSet.pixmap(TQIconSet::Small,
+                                                  TQIconSet::Normal).size();
+    const int iconWidth = second->rect().width() -
+        bar.fontMetrics().width(second->text()) - paintedIconSize.width();
     if (hSpace != expectedHSpace || vSpace != expectedVSpace ||
         overlap != expectedOverlap || firstGap != -expectedOverlap ||
         secondGap != -expectedOverlap || firstPadding != expectedHSpace ||
-        firstVerticalPadding != expectedVSpace) {
+        firstVerticalPadding != expectedVSpace ||
+        iconWidth != expectedHSpace + TQApplication::scaleUiDimension(4)) {
         fprintf(stderr, "Keramik tabs metric=%d/%d/%d expected=%d/%d/%d "
                 "gaps=%d/%d padding=%d/%d\n", hSpace, vSpace, overlap,
                 expectedHSpace, expectedVSpace, expectedOverlap,
@@ -127,6 +149,15 @@ int main(int argc, char **argv)
 
     const char *captureDirectory = getenv("TDE_HIDPI_CAPTURE_DIR");
     const TQPixmap unselected = TQPixmap::grabWidget(&bar);
+    const TQRect iconBounds = colorBounds(unselected, TQt::red);
+    if (iconBounds.size() != paintedIconSize ||
+        iconBounds.left() < second->rect().left() ||
+        iconBounds.right() > second->rect().right()) {
+        fprintf(stderr, "Keramik tab icon clipped/mis-sized: bounds=%d,%d %dx%d expected=%dx%d\n",
+                iconBounds.x(), iconBounds.y(), iconBounds.width(), iconBounds.height(),
+                paintedIconSize.width(), paintedIconSize.height());
+        return 8;
+    }
     bar.setCurrentTab(ids[1]);
     app.processEvents();
     const TQPixmap selected = TQPixmap::grabWidget(&bar);
@@ -169,6 +200,28 @@ int main(int argc, char **argv)
     if (bar.currentTab() != ids[1]) {
         fprintf(stderr, "Keramik tab hit geometry did not select the clicked tab\n");
         return 5;
+    }
+
+    const TQTabBar::Shape shapes[] = {
+        TQTabBar::RoundedAbove, TQTabBar::RoundedBelow,
+        TQTabBar::TriangularAbove, TQTabBar::TriangularBelow
+    };
+    for (unsigned int i = 0; i < sizeof(shapes) / sizeof(shapes[0]); ++i) {
+        bar.setShape(shapes[i]);
+        bar.setCurrentTab(ids[0]);
+        app.processEvents();
+        const int shift = style->pixelMetric(TQStyle::PM_TabBarTabShiftVertical, &bar);
+        const int expectedShift = (shapes[i] == TQTabBar::RoundedBelow ||
+                                   shapes[i] == TQTabBar::TriangularBelow)
+                                      ? 0 : TQApplication::scaleUiDimension(2);
+        const TQRect rect = bar.tabAt(1)->rect();
+        const TQRect icon = colorBounds(TQPixmap::grabWidget(&bar), TQt::red);
+        const int expectedY = rect.center().y() - icon.height() / 2 + expectedShift;
+        if (shift != expectedShift || icon.isNull() || icon.y() != expectedY) {
+            fprintf(stderr, "Keramik tab shape %u shift/icon y=%d/%d expected=%d/%d\n",
+                    i, shift, icon.y(), expectedShift, expectedY);
+            return 9;
+        }
     }
 
     TQApplication::setReverseLayout(true);
