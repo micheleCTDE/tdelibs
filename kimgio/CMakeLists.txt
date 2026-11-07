@@ -182,7 +182,7 @@ tde_add_kpart( ${target}
 
 ##### kimg_webp #################################
 
-if( HAVE_WEBP )
+if( WITH_WEBP )
   set( target kimg_webp )
   tde_add_kpart( ${target}
     SOURCES webp.cpp
@@ -194,7 +194,7 @@ if( HAVE_WEBP )
     DESTINATION ${SERVICES_INSTALL_DIR}
     PO_DIR mimetypes
   )
-endif( HAVE_WEBP )
+endif( WITH_WEBP )
 
 
 ##### other data ################################
