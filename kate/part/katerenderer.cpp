@@ -637,7 +637,22 @@ void KateRenderer::paintTextLine(TQPainter& paint, const KateLineRange* range, i
           else
           {
             // Here's where the money is...
-            paint.drawText(oldXPos-xStart, y, textString, blockStartCol, nextCol-blockStartCol);
+            if (fs->fixedPitch() && (currentHL.bold() || currentHL.italic()))
+            {
+              // The bold/italic face may have different glyph advances than the
+              // regular face. Layout uses the regular cell width, so draw each
+              // character on its own cell to keep everything aligned.
+              int cx = oldXPos - xStart;
+              for (uint c = blockStartCol; c < nextCol; )
+              {
+                const int n = textString[c].isHighSurrogate() ? 2 : 1;
+                paint.drawText(cx, y, textString, c, n);
+                cx += fs->myFontMetrics.charWidth(textString, c);
+                c += n;
+              }
+            }
+            else
+              paint.drawText(oldXPos-xStart, y, textString, blockStartCol, nextCol-blockStartCol);
 
             // Draw preedit's underline
             if (isIMEdit) {

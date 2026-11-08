@@ -66,7 +66,12 @@ class KateFontStruct
     {
       if (text[col] == TQChar('\t'))
         return tabWidth * myFontMetrics.width(' ');
-    
+
+      // fixed pitch fonts: bold/italic faces must occupy the same cell width
+      // as the regular face, otherwise the columns do not line up
+      if (m_fixedPitch)
+        return myFontMetrics.charWidth(text, col);
+
       return (bold) ?
         ( (italic) ?
           myFontMetricsBI.charWidth(text, col) :
@@ -80,7 +85,11 @@ class KateFontStruct
     {
       if (c == TQChar('\t'))
         return tabWidth * myFontMetrics.width(' ');
-    
+
+      // see above: same cell width for all styles of a fixed pitch font
+      if (m_fixedPitch)
+        return myFontMetrics.width(c);
+
       return (bold) ?
         ( (italic) ?
           myFontMetricsBI.width(c) :
