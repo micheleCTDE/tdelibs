@@ -34,6 +34,37 @@
 #include <tqpainter.h>
 #include <tqpopupmenu.h>
 
+/**
+ * Returns true if @p c cannot be drawn on its own, because its glyph depends on
+ * the neighbouring characters (shaping context): combining marks, characters of
+ * joining or right-to-left scripts, Indic/Southeast-Asian/Jamo scripts, joiner
+ * controls, variation selectors and UTF-16 surrogates.
+ */
+static inline bool kateNeedsShapingContext(const TQChar &c)
+{
+  const ushort u = c.unicode();
+
+  if (u < 0x0300)
+    return false;                                  // Latin, no marks
+
+  if ((u & 0xF800) == 0xD800)
+    return true;                                   // surrogates
+  if (u >= 0x0900 && u <= 0x1DFF)
+    return true;                                   // Indic, Thai, Khmer, Jamo, ...
+  if (u >= 0x200B && u <= 0x200F)
+    return true;                                   // ZW(N)J, ZWSP, LRM/RLM
+  if (u >= 0xFE00 && u <= 0xFE0F)
+    return true;                                   // variation selectors
+  if (u >= 0xFB1D)                                 // presentation forms, etc.
+    return c.isMark() || c.direction() != TQChar::DirL;
+
+  return c.isMark()
+      || c.joining() != TQChar::OtherJoining
+      || c.direction() == TQChar::DirR
+      || c.direction() == TQChar::DirAL
+      || c.direction() == TQChar::DirAN;
+}
+
 KateRenderer::KateRenderer(KateDocument* doc, KateView *view)
   : m_doc(doc), m_view (view), m_caretStyle(KateRenderer::Insert)
     , m_drawCaret(true)
@@ -642,13 +673,23 @@ void KateRenderer::paintTextLine(TQPainter& paint, const KateLineRange* range, i
               // The bold/italic face may have different glyph advances than the
               // regular face. Layout uses the regular cell width, so draw each
               // character on its own cell to keep everything aligned.
+              //
+              // Characters that depend on their neighbours for shaping (combining
+              // marks, Arabic/Indic/... joining scripts, ZWJ/ZWNJ, surrogates) must
+              // stay in ONE drawText() call, otherwise contextual forms are lost and
+              // marks get detached from their base. So draw cluster-wise, and advance
+              // by the same per-column widths the layout uses.
               int cx = oldXPos - xStart;
               for (uint c = blockStartCol; c < nextCol; )
               {
-                const int n = textString[c].isHighSurrogate() ? 2 : 1;
-                paint.drawText(cx, y, textString, c, n);
-                cx += fs->myFontMetrics.charWidth(textString, c);
-                c += n;
+                uint e = c + 1;
+                while (e < nextCol && kateNeedsShapingContext(textString[e]))
+                  ++e;
+
+                paint.drawText(cx, y, textString, c, e - c);
+
+                for (; c < e; ++c)
+                  cx += fs->myFontMetrics.charWidth(textString, c);
               }
             }
             else
