@@ -422,9 +422,13 @@ TQString KMWIppPrinter::resolveDeviceURI(cups_dest_t *dest, http_t **http,
 	if (!dest)
 		return TQString::null;
 
-	const char *device_uri = cupsGetOption("device-uri", dest->num_options, dest->options);
-	if (!device_uri || !*device_uri)
+	const char *deviceUriOption = cupsGetOption("device-uri", dest->num_options, dest->options);
+	if (!deviceUriOption || !*deviceUriOption)
 		return TQString::null;
+	// cupsConnectDest() may replace destination options. Keep the URI in storage
+	// owned by this stack frame before allowing it to mutate the destination.
+	const TQCString deviceUri(deviceUriOption);
+	const char *device_uri = deviceUri.data();
 
 	// A discovered destination can use an ipp(s) URI whose host is still a
 	// DNS-SD service name (for example, printer._ipps._tcp.local).  Let
@@ -439,7 +443,9 @@ TQString KMWIppPrinter::resolveDeviceURI(cups_dest_t *dest, http_t **http,
 	                        resource, resourcesize, NULL, NULL);
 	if (*http)
 	{
-		const char *scheme = (strstr(device_uri, "._ipps._tcp") ? "ipps" : "ipp");
+		// Use the established connection's encryption state as the authority,
+		// including for dnssd:// destinations without an explicit ipp(s) URI.
+		const char *scheme = httpIsEncrypted(*http) ? "ipps" : "ipp";
 		int port = httpAddrPort(httpGetAddress(*http));
 		httpGetHostname(*http, hostname, sizeof(hostname));
 
