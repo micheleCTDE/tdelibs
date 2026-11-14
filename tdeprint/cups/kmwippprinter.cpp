@@ -152,9 +152,12 @@ private:
 };
 #endif
 
-KMWIppPrinter::KMWIppPrinter(TQWidget *parent, const char *name)
-: KMWizardPage(parent,name)
+KMWIppPrinter::KMWIppPrinter(KMWizard *wizard, const char *name)
+: KMWizardPage(wizard,name)
 {
+#ifdef TDEPRINT_HAVE_CUPS_DEST_DISCOVERY
+	m_wizard = wizard;
+#endif
 	m_title = i18n("IPP Printer Information");
 	m_ID = KMWizard::Custom+1;
 	m_nextpage = KMWizard::Driver;
@@ -330,7 +333,7 @@ void KMWIppPrinter::slotScanStarted()
 	m_selectedUri = TQString::null;
 	m_discover->setEnabled(false);
 	m_info->setText(i18n("Searching for available IPP printers..."));
-	static_cast<KMWizard*>(parent())->disableWizard();
+	m_wizard->disableWizard();
 
 	cupsFreeDests(m_numdests, m_dests);
 	m_numdests = 0;
@@ -376,7 +379,7 @@ void KMWIppPrinter::customEvent(TQCustomEvent *event)
 	}
 
 	m_discover->setEnabled(true);
-	static_cast<KMWizard*>(parent())->enableWizard();
+	m_wizard->enableWizard();
 }
 
 void KMWIppPrinter::populateDestinationList()

@@ -31,6 +31,7 @@ class TQTextView;
 class TQPushButton;
 class TQCustomEvent;
 class NetworkScanner;
+class KMWizard;
 
 #if CUPS_VERSION_MAJOR > 2 || \
     (CUPS_VERSION_MAJOR == 2 && (CUPS_VERSION_MINOR > 2 || \
@@ -46,7 +47,7 @@ class KMWIppPrinter : public KMWizardPage
 {
 	TQ_OBJECT
 public:
-	KMWIppPrinter(TQWidget *parent = nullptr, const char *name = nullptr);
+	KMWIppPrinter(KMWizard *wizard, const char *name = nullptr);
 	~KMWIppPrinter();
 
 	bool isValid(TQString&);
@@ -73,6 +74,7 @@ private:
 
 	TDEListView	*m_list;
 #ifdef TDEPRINT_HAVE_CUPS_DEST_DISCOVERY
+	KMWizard	*m_wizard;
 	TQPushButton	*m_discover;
 	CupsDestDiscoveryWorker *m_discoveryWorker;
 	int		m_numdests;
