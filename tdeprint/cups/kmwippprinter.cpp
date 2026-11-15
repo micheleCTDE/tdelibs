@@ -443,9 +443,23 @@ TQString KMWIppPrinter::resolveDeviceURI(cups_dest_t *dest, http_t **http,
 	                        resource, resourcesize, NULL, NULL);
 	if (*http)
 	{
-		// Use the established connection's encryption state as the authority,
-		// including for dnssd:// destinations without an explicit ipp(s) URI.
-		const char *scheme = httpIsEncrypted(*http) ? "ipps" : "ipp";
+		// cupsConnectDest() resolves DNS-SD device URIs by replacing the
+		// device-uri option. Use that owned URI's scheme: TLS may be negotiated
+		// for an ipp:// destination without changing its advertised URI scheme.
+		const char *resolvedDeviceUriOption = cupsGetOption("device-uri",
+		                                                   dest->num_options,
+		                                                   dest->options);
+		if (!resolvedDeviceUriOption || !*resolvedDeviceUriOption)
+			return TQString::null;
+		const TQCString resolvedDeviceUri(resolvedDeviceUriOption);
+		const char *resolved_device_uri = resolvedDeviceUri.data();
+		const char *scheme = NULL;
+		if (!strncmp(resolved_device_uri, "ipps://", 7))
+			scheme = "ipps";
+		else if (!strncmp(resolved_device_uri, "ipp://", 6))
+			scheme = "ipp";
+		else
+			return TQString::null;
 		int port = httpAddrPort(httpGetAddress(*http));
 		httpGetHostname(*http, hostname, sizeof(hostname));
 
