@@ -51,13 +51,13 @@ ConnectionManager::ConnectionManager( TQObject * parent, const char * name ) : D
 	initialise();
 }
 
-ConnectionManager *ConnectionManager::s_self = 0L;
+ConnectionManager *ConnectionManager::s_self = nullptr;
 
 ConnectionManager *ConnectionManager::self()
 {
 	static KStaticDeleter<ConnectionManager> deleter;
 	if(!s_self)
-		deleter.setObject( s_self, new ConnectionManager( 0, "connection_manager" ) );
+		deleter.setObject( s_self, new ConnectionManager( nullptr, "connection_manager" ) );
 	return s_self;	
 }
 

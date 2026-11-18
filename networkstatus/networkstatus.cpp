@@ -201,7 +201,7 @@ Network * NetworkStatusModule::networkForHost( const TQString & host ) const
 {
 	// return a null pointer if no networks are registered
 	if ( d->networks.isEmpty() )
-		return 0;
+		return nullptr;
 	
 	NetworkList::const_iterator it = d->networks.begin();
 	Network * bestNetwork = *(it++);
@@ -242,7 +242,7 @@ void NetworkStatusModule::setNetworkStatus( const TQString & networkName, int st
 {
 	kdDebug() << k_funcinfo << endl;
 	NetworkStatus::EnumStatus status = (NetworkStatus::EnumStatus)st;
-	Network * net = 0;
+	Network * net = nullptr;
 	NetworkList::iterator it = d->networks.begin();
 	NetworkList::iterator end = d->networks.end();
 	for ( ; it != end; ++it )

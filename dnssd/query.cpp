@@ -59,7 +59,7 @@ enum BrowserType { Types, Services };
 class QueryPrivate
 {
 public:
-	QueryPrivate(const TQString& type, const TQString& domain) : m_finished(false), m_browser(0),
+	QueryPrivate(const TQString& type, const TQString& domain) : m_finished(false), m_browser(nullptr),
 	m_running(false), m_domain(domain), m_type(type) {}
 
 	bool m_finished;

@@ -41,7 +41,7 @@ class RsyncConfigDialog : public KDialogBase
   
 
     public:
-        RsyncConfigDialog(TQWidget* parent = 0, const char* name = 0,
+        RsyncConfigDialog(TQWidget* parent = nullptr, const char* name = nullptr,
                         const TQString& caption = TQString(),
                         const TQString& text = TQString(),
                         const TQString& localfolder = TQString(),

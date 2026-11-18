@@ -186,7 +186,7 @@ void PublicService::stop()
 bool PublicService::fillEntryGroup()
 {
 #ifdef HAVE_DNSSD
-    AvahiStringList *s=0;
+    AvahiStringList *s=nullptr;
     TQMap<TQString,TQString>::ConstIterator itEnd = m_textData.end();
     for (TQMap<TQString,TQString>::ConstIterator it = m_textData.begin(); it!=itEnd ; ++it)
 	s = avahi_string_list_add_pair(s, it.key().utf8(),it.data().utf8());

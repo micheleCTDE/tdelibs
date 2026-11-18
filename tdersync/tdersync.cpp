@@ -61,7 +61,7 @@
 #define CONFIGURATION_FILE_SEPARATOR ';'
 
 TDE_EXPORT KRsync::KRsync (TQObject* parent, const char* name)
-                : TQObject (parent, name), m_progressDialog(0), m_progressDialogExists(false), m_bSettingsLoaded(false), m_bInSpecialSync(false)
+                : TQObject (parent, name), m_progressDialog(nullptr), m_progressDialogExists(false), m_bSettingsLoaded(false), m_bInSpecialSync(false)
 {
     loadSettings();
 
@@ -70,7 +70,7 @@ TDE_EXPORT KRsync::KRsync (TQObject* parent, const char* name)
     firstLogin = true;
     connectionAuth.keepPassword = true;
     outBufPos = -1;
-    outBuf = NULL;
+    outBuf = nullptr;
     outBufLen = 0;
     isStat = false; // FIXME: just a workaround for konq deficiencies
     redirectUser = ""; // FIXME: just a workaround for konq deficiencies
@@ -107,7 +107,7 @@ Reference Manual for Version 2.2.x of the GNU C Library */
     if (grantpt(master) < 0 || unlockpt(master) < 0) goto close_master;
 
     name = ptsname(master);
-    if (name == NULL) goto close_master;
+    if (!name) goto close_master;
 
     slave = open(name, O_RDWR);
     if (slave == -1) goto close_master;
@@ -140,7 +140,7 @@ close_master:
     ti.c_cflag = CLOCAL|CREAD|CS8;
     ti.c_cc[VMIN] = 1;
 
-    return openpty(fd,fd+1,NULL,&ti,NULL);
+    return openpty(fd,fd+1,nullptr,&ti,nullptr);
 #else
 #ifdef __GNUC__
 #warning "No tty support available. Password dialog won't work."
@@ -239,7 +239,7 @@ TDE_EXPORT bool KRsync::syncUnidirectional(TQString synccommand, TQString syncfl
         struct timeval timeout;
         timeout.tv_sec = 0;
         timeout.tv_usec = 1000;
-        rc = select(childFd+1, &rfds, &wfds, NULL, &timeout);
+        rc = select(childFd+1, &rfds, &wfds, nullptr, &timeout);
         if (rc < 0) {
             if (errno == EINTR)
                 continue;
@@ -264,7 +264,7 @@ TDE_EXPORT bool KRsync::syncUnidirectional(TQString synccommand, TQString syncfl
             }
             if (outBufPos >= outBufLen) {
                 outBufPos = -1;
-                outBuf = NULL;
+                outBuf = nullptr;
                 outBufLen = 0;
             }
         }
@@ -378,7 +378,7 @@ TDE_EXPORT bool KRsync::syncBidirectional(TQString synccommand, TQString syncfla
         struct timeval timeout;
         timeout.tv_sec = 0;
         timeout.tv_usec = 1000;
-        rc = select(childFd+1, &rfds, &wfds, NULL, &timeout);
+        rc = select(childFd+1, &rfds, &wfds, nullptr, &timeout);
         if (rc < 0) {
             if (errno == EINTR)
                 continue;
@@ -403,7 +403,7 @@ TDE_EXPORT bool KRsync::syncBidirectional(TQString synccommand, TQString syncfla
             }
             if (outBufPos >= outBufLen) {
                 outBufPos = -1;
-                outBuf = NULL;
+                outBuf = nullptr;
                 outBufLen = 0;
             }
         }
@@ -467,14 +467,14 @@ TDE_EXPORT int KRsync::establishConnectionRsync(char *buffer, TDEIO::fileoffset_
             continue;
         //if (str.contains("rsync error:")) {
         if (str.contains("rsync:") || str.contains("failed.") || (str.contains("Could not") && str.endsWith("."))) {
-            KMessageBox::error(NULL, str, i18n("Remote Folder Synchronization"));
+            KMessageBox::error(nullptr, str, i18n("Remote Folder Synchronization"));
         }
         else if (!str.isEmpty()) {
             thisFn += str;
             if ((buf.endsWith(":") == false) && (buf.endsWith("?") == false)) {
                 // Display a nice little progress bar with text box
                 if (m_progressDialogExists == false) {
-                    m_progressDialog = new KProgressBoxDialog(0, "rsyncProgress", i18n("Synchronizing Folder..."), i18n("Synchronizing Folder..."), true);
+                    m_progressDialog = new KProgressBoxDialog(nullptr, "rsyncProgress", i18n("Synchronizing Folder..."), i18n("Synchronizing Folder..."), true);
                     m_progressDialog->progressBar()->setFormat("%v / %m");
                     m_progressDialog->setAutoClose(true);
                     m_progressDialog->progressBar()->setTotalSteps(2);
@@ -500,7 +500,7 @@ TDE_EXPORT int KRsync::establishConnectionRsync(char *buffer, TDEIO::fileoffset_
                 connectionAuth.prompt = thisFn+buf;
                 connectionAuth.password = TQString(); // don't prefill
                 TQString thispass;
-                if (KPasswordDialog::getPassword (thispass, i18n("Remote authorization required") + TQString("\n") + i18n("Please input") + TQString(" ") + TQString(buf), NULL) != 1) {
+                if (KPasswordDialog::getPassword (thispass, i18n("Remote authorization required") + TQString("\n") + i18n("Please input") + TQString(" ") + TQString(buf), nullptr) != 1) {
                     shutdownConnection(true, false);
                     return -1;
                 }
@@ -515,7 +515,7 @@ TDE_EXPORT int KRsync::establishConnectionRsync(char *buffer, TDEIO::fileoffset_
             return 0;
         }
         else if (buf.endsWith("?")) {
-            int rc = KMessageBox::questionYesNo(NULL, thisFn+buf, i18n("Remote Folder Synchronization"));
+            int rc = KMessageBox::questionYesNo(nullptr, thisFn+buf, i18n("Remote Folder Synchronization"));
             if (rc == KMessageBox::Yes) {
                 writeChild("yes\n",4);
             } else {
@@ -582,7 +582,7 @@ TDE_EXPORT int KRsync::establishConnectionUnison(char *buffer, TDEIO::fileoffset
             continue;
         //if (str.contains("rsync error:")) {
         if (((str.contains("rsync:") || str.contains("failed.") || str.contains("Could not")) && str.endsWith("."))) {
-            KMessageBox::error(NULL, str, i18n("Remote Folder Synchronization"));
+            KMessageBox::error(nullptr, str, i18n("Remote Folder Synchronization"));
         }
         else if (str.startsWith("Fatal error")) {
             TQString fullError = str + buf;
@@ -591,14 +591,14 @@ TDE_EXPORT int KRsync::establishConnectionUnison(char *buffer, TDEIO::fileoffset
             fullError.replace(": unable", ":<br>Unable");
             fullError.replace(")", ")</i><br>");
             fullError.replace("(", "<br><i>(");
-            KMessageBox::error(NULL, fullError, i18n("Remote Folder Synchronization"));
+            KMessageBox::error(nullptr, fullError, i18n("Remote Folder Synchronization"));
         }
         else if (!str.isEmpty()) {
             thisFn += str;
             if ((buf.endsWith(":") == false) && (buf.endsWith("?") == false)) {
                 // Display a nice little progress bar with text box
                 if (m_progressDialogExists == false) {
-                    m_progressDialog = new KProgressBoxDialog(0, "rsyncProgress", i18n("Synchronizing Folder..."), i18n("Synchronizing Folder..."), true);
+                    m_progressDialog = new KProgressBoxDialog(nullptr, "rsyncProgress", i18n("Synchronizing Folder..."), i18n("Synchronizing Folder..."), true);
                     m_progressDialog->progressBar()->setFormat("%v / %m");
                     m_progressDialog->progressBar()->setTotalSteps(0);
                     m_progressDialog->setAutoClose(true);
@@ -623,7 +623,7 @@ TDE_EXPORT int KRsync::establishConnectionUnison(char *buffer, TDEIO::fileoffset
                 connectionAuth.prompt = thisFn+buf;
                 connectionAuth.password = TQString(); // don't prefill
                 TQString thispass;
-                if (KPasswordDialog::getPassword (thispass, i18n("Remote authorization required") + TQString("\n") + i18n("Please input") + TQString(" ") + TQString(buf), NULL) != 1) {
+                if (KPasswordDialog::getPassword (thispass, i18n("Remote authorization required") + TQString("\n") + i18n("Please input") + TQString(" ") + TQString(buf), nullptr) != 1) {
                     slotUnisonCancelled();
                     return -1;
                 }
@@ -644,7 +644,7 @@ TDE_EXPORT int KRsync::establishConnectionUnison(char *buffer, TDEIO::fileoffset
                     writeChild("y\n",3);
                 }
                 else {
-                    int rc = KMessageBox::questionYesNo(NULL, buf, i18n("Remote Folder Synchronization"));
+                    int rc = KMessageBox::questionYesNo(nullptr, buf, i18n("Remote Folder Synchronization"));
                     if (rc == KMessageBox::Yes) {
                         writeChild("y\n",3);
                     } else {
@@ -657,7 +657,7 @@ TDE_EXPORT int KRsync::establishConnectionUnison(char *buffer, TDEIO::fileoffset
                     writeChild("y\n",3);
                 }
                 else {
-                    int rc = KMessageBox::questionYesNo(NULL, buf, i18n("Remote Folder Synchronization"));
+                    int rc = KMessageBox::questionYesNo(nullptr, buf, i18n("Remote Folder Synchronization"));
                     if (rc == KMessageBox::Yes) {
                         writeChild("yes\n",4);
                     } else {
@@ -686,14 +686,14 @@ TDE_EXPORT int KRsync::establishConnectionUnison(char *buffer, TDEIO::fileoffset
             file_name = file_name.stripWhiteSpace();
             if (localfolder.endsWith("Press return to continue.[]")) localfolder.truncate(localfolder.length()-TQString("Press return to continue.[]").length());
             if (remotepath.endsWith("Press return to continue.[]")) remotepath.truncate(remotepath.length()-TQString("Press return to continue.[]").length());
-            KDialogBase *dialog= new KDialogBase(i18n("User Intervention Required"), KDialogBase::Yes | KDialogBase::No | KDialogBase::Cancel, KDialogBase::Yes, KDialogBase::Cancel, NULL, "warningYesNoCancel", true, true, i18n("Use &Local File"), i18n("Use &Remote File"), i18n("&Ignore"));
+            KDialogBase *dialog= new KDialogBase(i18n("User Intervention Required"), KDialogBase::Yes | KDialogBase::No | KDialogBase::Cancel, KDialogBase::Yes, KDialogBase::Cancel, nullptr, "warningYesNoCancel", true, true, i18n("Use &Local File"), i18n("Use &Remote File"), i18n("&Ignore"));
             TQString prettyremotepath = remotepath;
             TQString prettylocalfolder = localfolder;
             if (!prettyremotepath.endsWith("/")) prettyremotepath = prettyremotepath + "/";
             if (!prettylocalfolder.endsWith("/")) prettylocalfolder = prettylocalfolder + "/";
             prettyremotepath = prettyremotepath.stripWhiteSpace();
             prettylocalfolder = prettylocalfolder.stripWhiteSpace();
-            int rc = KMessageBox::createKMessageBox(dialog, TQMessageBox::Warning, TQString("<b>") + i18n("WARNING: Both the local and remote file have been modified") + TQString("</b><p>") + i18n("Local") + TQString(": ") + prettylocalfolder + file_name + TQString("<br>") + i18n("Remote") + TQString(": ") + prettyremotepath + file_name + TQString("<p>") + i18n("Please select the file to duplicate (the other will be overwritten)") + TQString("<br>") + i18n("Or, select Ignore to skip synchronization of this file for now"), TQStringList(), TQString(), NULL, 1);
+            int rc = KMessageBox::createKMessageBox(dialog, TQMessageBox::Warning, TQString("<b>") + i18n("WARNING: Both the local and remote file have been modified") + TQString("</b><p>") + i18n("Local") + TQString(": ") + prettylocalfolder + file_name + TQString("<br>") + i18n("Remote") + TQString(": ") + prettyremotepath + file_name + TQString("<p>") + i18n("Please select the file to duplicate (the other will be overwritten)") + TQString("<br>") + i18n("Or, select Ignore to skip synchronization of this file for now"), TQStringList(), TQString(), nullptr, 1);
             if (rc == KDialogBase::Yes) {
                 writeChild(">\n",3);
             }
@@ -764,7 +764,7 @@ TDE_EXPORT void KRsync::shutdownConnection(bool forced, bool wait){
         }
     }
     outBufPos = -1;
-    outBuf = NULL;
+    outBuf = nullptr;
     outBufLen = 0;
     isLoggedIn = false;
 }
@@ -824,7 +824,7 @@ TDE_EXPORT TQString KRsync::findLocalFolderByName(TQString folderurl)
 		i++;
 	}
   }
-  return NULL;
+  return nullptr;
 }
 
 TDE_EXPORT TQString KRsync::findSyncMethodByName(TQString folderurl)
@@ -843,7 +843,7 @@ TDE_EXPORT TQString KRsync::findSyncMethodByName(TQString folderurl)
 		i++;
 	}
   }
-  return NULL;
+  return nullptr;
 }
 
 TDE_EXPORT TQString KRsync::findLoginSyncEnabledByName(TQString folderurl)
@@ -862,7 +862,7 @@ TDE_EXPORT TQString KRsync::findLoginSyncEnabledByName(TQString folderurl)
 		i++;
 	}
   }
-  return NULL;
+  return nullptr;
 }
 
 TDE_EXPORT TQString KRsync::findLogoutSyncEnabledByName(TQString folderurl)
@@ -881,7 +881,7 @@ TDE_EXPORT TQString KRsync::findLogoutSyncEnabledByName(TQString folderurl)
 		i++;
 	}
   }
-  return NULL;
+  return nullptr;
 }
 
 TDE_EXPORT TQString KRsync::findTimedSyncEnabledByName(TQString folderurl)
@@ -900,7 +900,7 @@ TDE_EXPORT TQString KRsync::findTimedSyncEnabledByName(TQString folderurl)
 		return (*i);
 	}
   }
-  return NULL;
+  return nullptr;
 }
 
 TDE_EXPORT int KRsync::deleteLocalFolderByName(TQString folderurl)
@@ -952,7 +952,7 @@ TDE_EXPORT void KRsync::slotSetup()
 	TQString remotefolder = findLocalFolderByName(url.directory(true, true) + TQString("/") + url.fileName(true));
 	TQString syncmethod = findSyncMethodByName(url.directory(true, true) + TQString("/") + url.fileName(true));
 	int syncint = 1;
-	if (syncmethod == NULL) {
+	if (!syncmethod) {
 		syncint = 1;
 	}
 	else if (syncmethod == "rsync_upload") {
@@ -965,7 +965,7 @@ TDE_EXPORT void KRsync::slotSetup()
 		syncint = 3;
 	}
 
-	m_configDialog = new RsyncConfigDialog(0, "rsyncConfig", i18n("Remote Folder Synchronization"), i18n("Configuring Remote Folder Synchronization"), localfolder, remotefolder, syncint, true);
+	m_configDialog = new RsyncConfigDialog(nullptr, "rsyncConfig", i18n("Remote Folder Synchronization"), i18n("Configuring Remote Folder Synchronization"), localfolder, remotefolder, syncint, true);
 
 	// Handle autosync flags
 	if (localfolder != "") {
@@ -1051,7 +1051,7 @@ TDE_EXPORT void KRsync::slotSync()
 	KURL url = m_pURL;
 
 	TQString syncmethod = findSyncMethodByName(url.directory(true, true) + TQString("/") + url.fileName(true));
-	if (syncmethod == NULL) {
+	if (!syncmethod) {
 		// Do nothing
 	}
 	else if (syncmethod == "rsync_upload") {

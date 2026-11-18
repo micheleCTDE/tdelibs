@@ -32,7 +32,7 @@ namespace DNSSD
 {
 
 static KStaticDeleter<Responder> responder_sd;
-Responder* Responder::m_self = 0;
+Responder* Responder::m_self = nullptr;
 
 #ifdef HAVE_DNSSD
 void client_callback(AvahiClient *, AvahiClientState s, void* u)

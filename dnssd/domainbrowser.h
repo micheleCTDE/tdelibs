@@ -47,7 +47,7 @@ public:
 	All changes in configuration are applied immediately.
 	@param parent Parent object.
 	 */
-	DomainBrowser(TQObject *parent=0);
+	DomainBrowser(TQObject *parent=nullptr);
 	
 	/**
 	Constructor that creates browser for domain list. This does not use global
@@ -57,7 +57,7 @@ public:
 	@param parent Parent object.
 	This process is recursive.
 	 */
-	DomainBrowser(const TQStringList& domains, bool recursive=false, TQObject *parent=0);
+	DomainBrowser(const TQStringList& domains, bool recursive=false, TQObject *parent=nullptr);
 
 	~DomainBrowser();
 	

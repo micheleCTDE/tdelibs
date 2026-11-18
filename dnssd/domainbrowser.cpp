@@ -144,7 +144,7 @@ void DomainBrowser::domainListChanged(int message,int)
 #ifdef HAVE_DNSSD
 	if (d->m_browser) {
 	    avahi_domain_browser_free(d->m_browser);  // LAN query
-	    d->m_browser=0;
+	    d->m_browser=nullptr;
 	}
 #endif
 	d->m_started = false;
