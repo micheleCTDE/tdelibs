@@ -73,9 +73,9 @@ class KDirOperator::KDirOperatorPrivate
 public:
     KDirOperatorPrivate() {
         onlyDoubleClickSelectsFiles = false;
-        progressDelayTimer = 0L;
+        progressDelayTimer = nullptr;
         dirHighlighting = false;
-        config = 0L;
+        config = nullptr;
         dropOptions = 0;
     }
 
@@ -97,11 +97,11 @@ public:
 KDirOperator::KDirOperator(const KURL& _url,
                            TQWidget *parent, const char* _name)
     : TQWidget(parent, _name),
-      dir(0),
-      m_fileView(0),
-      progress(0)
+      dir(nullptr),
+      m_fileView(nullptr),
+      progress(nullptr)
 {
-    myPreview = 0L;
+    myPreview = nullptr;
     myMode = KFile::File;
     m_viewKind = KFile::Simple;
     mySorting = static_cast<TQDir::SortSpec>(TQDir::Name | TQDir::DirsFirst);
@@ -158,7 +158,7 @@ KDirOperator::~KDirOperator()
             m_fileView->writeConfig( d->config, d->configGroup );
 
         delete m_fileView;
-        m_fileView = 0L;
+        m_fileView = nullptr;
     }
 
     delete myPreview;
@@ -265,7 +265,7 @@ void KDirOperator::updateSelectionDependentActions()
 
 void KDirOperator::setPreviewWidget(const TQWidget *w)
 {
-    if(w != 0L)
+    if(w)
         m_viewKind = (m_viewKind | KFile::PreviewContents);
     else
         m_viewKind = (m_viewKind & ~KFile::PreviewContents);
@@ -274,8 +274,8 @@ void KDirOperator::setPreviewWidget(const TQWidget *w)
     myPreview = w;
 
     TDEToggleAction *preview = static_cast<TDEToggleAction*>(myActionCollection->action("preview"));
-    preview->setEnabled( w != 0L );
-    preview->setChecked( w != 0L );
+    preview->setEnabled( w != nullptr );
+    preview->setChecked( w != nullptr );
     setView( static_cast<KFile::FileView>(m_viewKind) );
 }
 
@@ -415,7 +415,7 @@ bool KDirOperator::mkdir( const TQString& directory, bool enterDirectory )
     for ( ; it != dirs.end(); ++it )
     {
         url.addPath( *it );
-        exists = TDEIO::NetAccess::exists( url, false, 0 );
+        exists = TDEIO::NetAccess::exists( url, false, nullptr );
         writeOk = !exists && TDEIO::NetAccess::mkdir( url, topLevelWidget() );
     }
 
@@ -449,7 +449,7 @@ TDEIO::DeleteJob * KDirOperator::del( const KFileItemList& items,
         KMessageBox::information( parent,
                                 i18n("You did not select a file to delete."),
                                 i18n("Nothing to Delete") );
-        return 0L;
+        return nullptr;
     }
 
     KURL::List urls;
@@ -491,7 +491,7 @@ TDEIO::DeleteJob * KDirOperator::del( const KFileItemList& items,
         return job;
     }
 
-    return 0L;
+    return nullptr;
 }
 
 void KDirOperator::deleteSelected()
@@ -512,7 +512,7 @@ TDEIO::CopyJob * KDirOperator::trash( const KFileItemList& items,
         KMessageBox::information( parent,
                                 i18n("You did not select a file to trash."),
                                 i18n("Nothing to Trash") );
-        return 0L;
+        return nullptr;
     }
 
     KURL::List urls;
@@ -554,7 +554,7 @@ TDEIO::CopyJob * KDirOperator::trash( const KFileItemList& items,
         return job;
     }
 
-    return 0L;
+    return nullptr;
 }
 
 void KDirOperator::trashSelected(TDEAction::ActivationReason reason, TQt::ButtonState state)
@@ -885,19 +885,19 @@ bool KDirOperator::checkPreviewInternal() const
 
 KFileView* KDirOperator::createView( TQWidget* parent, KFile::FileView view )
 {
-    KFileView* new_view = 0L;
+    KFileView* new_view = nullptr;
     bool separateDirs = KFile::isSeparateDirs( view );
     bool preview = ( KFile::isPreviewInfo(view) || KFile::isPreviewContents( view ) );
 
     if ( separateDirs || preview ) {
-        KCombiView *combi = 0L;
+        KCombiView *combi = nullptr;
         if (separateDirs)
         {
             combi = new KCombiView( parent, "combi view" );
             combi->setOnlyDoubleClickSelectsFiles(d->onlyDoubleClickSelectsFiles);
         }
 
-        KFileView* v = 0L;
+        KFileView* v = nullptr;
         if ( KFile::isSimpleView( view ) )
             v = createView( combi, KFile::Simple );
         else
@@ -1054,7 +1054,7 @@ void KDirOperator::connectView(KFileView *view)
         (static_cast<TQScrollView *>(m_fileView->widget()))->viewport()->installEventFilter(this);
     }
     m_fileView->setDropOptions(d->dropOptions);
-    viewActionCollection = 0L;
+    viewActionCollection = nullptr;
     KFileViewSignaler *sig = view->signaler();
 
     connect(sig, TQ_SIGNAL( activatedMenu(const KFileItem *, const TQPoint& ) ),
@@ -1198,7 +1198,7 @@ void KDirOperator::selectFile(const KFileItem *item)
 void KDirOperator::setCurrentItem( const TQString& filename )
 {
     if ( m_fileView ) {
-        const KFileItem *item = 0L;
+        const KFileItem *item = nullptr;
 
         if ( !filename.isNull() )
             item = static_cast<KFileItem *>(dir->findByName( filename ));
@@ -1532,7 +1532,7 @@ void KDirOperator::writeConfig( TDEConfig *kc, const TQString& group )
     if ( myPreview ) {
         TQWidget *preview = const_cast<TQWidget*>( myPreview ); // grmbl
         KFileMetaPreview *tmp = dynamic_cast<KFileMetaPreview*>( preview );
-        appSpecificPreview = (tmp == 0L);
+        appSpecificPreview = (tmp == nullptr);
     }
 
     if ( !appSpecificPreview ) {
@@ -1700,7 +1700,7 @@ bool KDirOperator::isReadable( const KURL& url )
     if (readable) { // further checks
 	DIR *test;
 	test = opendir( TQFile::encodeName( ts )); // we do it just to test here
-	readable = (test != 0);
+	readable = (test != nullptr);
 	if (test)
 	    closedir(test);
     }

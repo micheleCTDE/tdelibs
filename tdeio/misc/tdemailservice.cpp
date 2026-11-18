@@ -22,7 +22,7 @@
 
 static const TDECmdLineOptions options[] =
 {
-    { "+url", 0, 0 },
+    { "+url", nullptr, nullptr },
     TDECmdLineLastOption
 };
 

@@ -61,9 +61,9 @@ public:
 KGzipFilter::KGzipFilter()
 {
     d = new KGzipFilterPrivate;
-    d->zStream.zalloc = (alloc_func)0;
-    d->zStream.zfree = (free_func)0;
-    d->zStream.opaque = (voidpf)0;
+    d->zStream.zalloc = (alloc_func)nullptr;
+    d->zStream.zfree = (free_func)nullptr;
+    d->zStream.opaque = (voidpf)nullptr;
 }
 
 
@@ -214,7 +214,7 @@ bool KGzipFilter::writeHeader( const TQCString & fileName )
     *p++ = 0x8b;
     *p++ = Z_DEFLATED;
     *p++ = ORIG_NAME;
-    put_long( time( 0L ) ); // Modification time (in unix format)
+    put_long( time( nullptr ) ); // Modification time (in unix format)
     *p++ = 0; // Extra flags (2=max compress, 4=fastest compress)
     *p++ = 3; // Unix
 

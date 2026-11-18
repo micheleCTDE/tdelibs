@@ -42,8 +42,8 @@ class KCookieDetail : public TQGroupBox
     TQ_OBJECT
 
 public :
-    KCookieDetail( KHttpCookieList cookieList, int cookieCount, TQWidget *parent=0,
-                   const char *name=0 );
+    KCookieDetail( KHttpCookieList cookieList, int cookieCount, TQWidget *parent=nullptr,
+                   const char *name=nullptr );
     ~KCookieDetail();
 
 private :

@@ -356,7 +356,7 @@ KBookmark KBookmark::standaloneBookmark( const TQString & text, const KURL & url
     TQDomElement elem = doc.createElement("xbel");
     doc.appendChild( elem );
     KBookmarkGroup grp( elem );
-    grp.addBookmark( 0L, text, url, icon, false );
+    grp.addBookmark( nullptr, text, url, icon, false );
     return grp.first();
 }
 

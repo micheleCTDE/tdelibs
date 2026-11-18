@@ -55,7 +55,7 @@ KServiceGroupFactory::KServiceGroupFactory()
 
 KServiceGroupFactory::~KServiceGroupFactory()
 {
-   _self = 0L;
+   _self = nullptr;
    delete m_baseGroupDict;
 }
 
@@ -68,14 +68,14 @@ KServiceGroupFactory * KServiceGroupFactory::self()
 
 KServiceGroup * KServiceGroupFactory::findGroupByDesktopPath(const TQString &_name, bool deep)
 {
-   if (!m_sycocaDict) return 0; // Error!
+   if (!m_sycocaDict) return nullptr; // Error!
 
    // Warning : this assumes we're NOT building a database
    // But since findServiceByName isn't called in that case...
    // [ see KServiceTypeFactory for how to do it if needed ]
 
    int offset = m_sycocaDict->find_string( _name );
-   if (!offset) return 0; // Not found
+   if (!offset) return nullptr; // Not found
 
    KServiceGroup * newGroup = createGroup(offset, deep);
 
@@ -84,21 +84,21 @@ KServiceGroup * KServiceGroupFactory::findGroupByDesktopPath(const TQString &_na
    {
       // No it wasn't...
       delete newGroup;
-      newGroup = 0; // Not found
+      newGroup = nullptr; // Not found
    }
    return newGroup;
 }
 
 KServiceGroup * KServiceGroupFactory::findBaseGroup(const TQString &_baseGroupName, bool deep)
 {
-   if (!m_baseGroupDict) return 0; // Error!
+   if (!m_baseGroupDict) return nullptr; // Error!
 
    // Warning : this assumes we're NOT building a database
    // But since findServiceByName isn't called in that case...
    // [ see KServiceTypeFactory for how to do it if needed ]
 
    int offset = m_baseGroupDict->find_string( _baseGroupName );
-   if (!offset) return 0; // Not found
+   if (!offset) return nullptr; // Not found
 
    KServiceGroup * newGroup = createGroup(offset, deep);
 
@@ -107,14 +107,14 @@ KServiceGroup * KServiceGroupFactory::findBaseGroup(const TQString &_baseGroupNa
    {
       // No it wasn't...
       delete newGroup;
-      newGroup = 0; // Not found
+      newGroup = nullptr; // Not found
    }
    return newGroup;
 }
 
 KServiceGroup* KServiceGroupFactory::createGroup(int offset, bool deep)
 {
-   KServiceGroup * newEntry = 0L;
+   KServiceGroup * newEntry = nullptr;
    KSycocaType type;
    TQDataStream *str = KSycoca::self()->findEntry(offset, type);
    switch(type)
@@ -125,13 +125,13 @@ KServiceGroup* KServiceGroupFactory::createGroup(int offset, bool deep)
 
      default:
         kdError(7011) << TQString(TQString("KServiceGroupFactory: unexpected object entry in KSycoca database (type = %1)").arg((int)type)) << endl;
-        return 0;
+        return nullptr;
    }
    if (!newEntry->isValid())
    {
       kdError(7011) << "KServiceGroupFactory: corrupt object in KSycoca database!\n" << endl;
       delete newEntry;
-      newEntry = 0;
+      newEntry = nullptr;
    }
    return newEntry;
 }
@@ -141,7 +141,7 @@ KServiceGroup* KServiceGroupFactory::createEntry(int offset)
    return createGroup(offset, true);
 }
 
-KServiceGroupFactory *KServiceGroupFactory::_self = 0;
+KServiceGroupFactory *KServiceGroupFactory::_self = nullptr;
 
 void KServiceGroupFactory::virtual_hook( int id, void* data )
 { KSycocaFactory::virtual_hook( id, data ); }

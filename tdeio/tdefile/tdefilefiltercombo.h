@@ -33,7 +33,7 @@ class TDEIO_EXPORT KFileFilterCombo : public KComboBox
     TQ_OBJECT
 
  public:
-    KFileFilterCombo(TQWidget *parent= 0, const char *name= 0);
+    KFileFilterCombo(TQWidget *parent= nullptr, const char *name= nullptr);
     ~KFileFilterCombo();
 
     void setFilter(const TQString& filter);

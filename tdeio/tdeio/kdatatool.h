@@ -142,7 +142,7 @@ public:
      * @param name the name of the TQObject, can be 0
      * @return a pointer to the created data tool or 0 on error.
      */
-    KDataTool* createTool( TQObject* parent = 0, const char* name = 0 ) const;
+    KDataTool* createTool( TQObject* parent = nullptr, const char* name = nullptr ) const;
 
     /**
      * The KDataToolInfo's service that is represented by this class.
@@ -205,7 +205,7 @@ public:
      * @param parent This action's parent.
      * @param name An internal name for this action.
      */
-    KDataToolAction( const TQString & text, const KDataToolInfo & info, const TQString & command, TQObject * parent = 0, const char * name = 0);
+    KDataToolAction( const TQString & text, const KDataToolInfo & info, const TQString & command, TQObject * parent = nullptr, const char * name = nullptr);
 
     /**
      * Creates a list of actions from a list of information about data-tools.
@@ -262,7 +262,7 @@ public:
      * @param parent the parent of the TQObject (or 0 for parent-less KDataTools)
      * @param name the name of the TQObject, can be 0
      */
-    KDataTool( TQObject* parent = 0, const char* name = 0 );
+    KDataTool( TQObject* parent = nullptr, const char* name = nullptr );
 
     /**
      * @internal. Do not use under any circumstance (including bad weather).

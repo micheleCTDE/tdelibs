@@ -32,7 +32,7 @@ TDEIO::PasteDialog::PasteDialog( const TQString &caption, const TQString &label,
                                const TQString &value, const TQStringList& items,
                                TQWidget *parent,
                                bool clipboard )
-    : KDialogBase( parent, 0 /*name*/, true, caption, Ok|Cancel, Ok, true )
+    : KDialogBase( parent, nullptr /*name*/, true, caption, Ok|Cancel, Ok, true )
 {
     TQFrame *frame = makeMainWidget();
     TQVBoxLayout *layout = new TQVBoxLayout( frame, 0, spacingHint() );

@@ -111,7 +111,7 @@ private:
 		//! copied in different ways.
 		void (*assignBytes)(Layer& layer, uint i, uint j);
 
-		Layer(void) : name(0) {}
+		Layer(void) : name(nullptr) {}
 		~Layer(void) { delete[] name; }
 	};
 

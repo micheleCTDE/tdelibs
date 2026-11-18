@@ -76,9 +76,9 @@ void KURLCompletionTest::setup( bool setDirAsURL )
 void KURLCompletionTest::teardown()
 {
     delete m_completion;
-    m_completion = 0;
+    m_completion = nullptr;
     delete m_tempDir;
-    m_tempDir = 0;
+    m_tempDir = nullptr;
 }
 void KURLCompletionTest::waitForCompletion()
 {
@@ -165,7 +165,7 @@ void KURLCompletionTest::testLocalURL()
 int main( int argc, char **argv )
 {
     TDEApplication::disableAutoDcopRegistration();
-    TDECmdLineArgs::init(argc,argv,"kurlcompletiontest", 0, 0, 0, 0);
+    TDECmdLineArgs::init(argc,argv,"kurlcompletiontest", nullptr, nullptr, nullptr, 0);
     TDEApplication app(/*styles=*/false, /*gui=*/false);
 
     {

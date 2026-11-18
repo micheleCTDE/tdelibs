@@ -113,7 +113,7 @@ bool KRun::isExecutableFile( const KURL& url, const TQString &mimetype )
 
 pid_t KRun::runURL( const KURL& u, const TQString& _mimetype, bool tempFile, bool runExecutables, const TQString& suggestedFileName )
 {
-    return runURL( u, _mimetype, NULL, "", tempFile, runExecutables, suggestedFileName );
+    return runURL( u, _mimetype, nullptr, "", tempFile, runExecutables, suggestedFileName );
 }
 
 // This is called by foundMimeType, since it knows the mimetype of the URL
@@ -216,16 +216,16 @@ bool KRun::displayOpenWithDialog( const KURL::List& lst, bool tempFiles, const T
     if (kapp && !kapp->authorizeTDEAction("openwith"))
     {
        // TODO: Better message, i18n freeze :-(
-       KMessageBox::sorry(0L, i18n("You are not authorized to open this file."));
+       KMessageBox::sorry(nullptr, i18n("You are not authorized to open this file."));
        return false;
     }
 
-    KOpenWithDlg l( lst, i18n("Open with:"), TQString::null, 0L );
+    KOpenWithDlg l( lst, i18n("Open with:"), TQString::null, nullptr );
     if ( l.exec() )
     {
       KService::Ptr service = l.service();
       if ( !!service )
-        return KRun::run( *service, lst, 0 /*window*/, tempFiles, suggestedFileName );
+        return KRun::run( *service, lst, nullptr /*window*/, tempFiles, suggestedFileName );
 
       kdDebug(7010) << "No service set, running " << l.text() << endl;
       return KRun::run( l.text(), lst, suggestedFileName ); // TODO handle tempFiles
@@ -646,9 +646,9 @@ bool KRun::checkStartupNotify( const TQString& /*binName*/, const KService* serv
 #endif
       }
   }
-  if( silent_arg != NULL )
+  if( silent_arg )
       *silent_arg = silent;
-  if( wmclass_arg != NULL )
+  if( wmclass_arg )
       *wmclass_arg = wmclass;
   return true;
 }
@@ -734,7 +734,7 @@ static KURL::List resolveURLs( const KURL::List& _urls, const KService& _service
       if ((!supported) && (KProtocolInfo::protocolClass(url.protocol()) == ":local"))
       {
         // Maybe we can resolve to a local URL?
-        KURL localURL = TDEIO::NetAccess::mostLocalURL( url, 0 );
+        KURL localURL = TDEIO::NetAccess::mostLocalURL( url, nullptr );
         if ( localURL != url ) {
           *it = localURL;
           kdDebug(7010) << "Changed to " << localURL << endl;
@@ -748,12 +748,12 @@ static KURL::List resolveURLs( const KURL::List& _urls, const KService& _service
 // BIC merge methods below
 pid_t KRun::run( const KService& _service, const KURL::List& _urls )
 {
-    return run( _service, _urls, 0, false, TQString::null );
+    return run( _service, _urls, nullptr, false, TQString::null );
 }
 
 pid_t KRun::run( const KService& _service, const KURL::List& _urls, bool tempFiles )
 {
-    return run( _service, _urls, 0, tempFiles, TQString::null );
+    return run( _service, _urls, nullptr, tempFiles, TQString::null );
 }
 
 pid_t KRun::run( const KService& _service, const KURL::List& _urls, TQWidget* window, bool tempFiles )
@@ -811,7 +811,7 @@ pid_t KRun::run( const KService& _service, const KURL::List& _urls, TQWidget* wi
 
   TQCString myasn = asn;
   // startServiceByDesktopPath() doesn't take TQWidget*, add it to the startup info now
-  if( window != NULL )
+  if( window )
   {
     if( myasn.isEmpty())
         myasn = TDEStartupInfo::createNewStartupId();
@@ -826,7 +826,7 @@ pid_t KRun::run( const KService& _service, const KURL::List& _urls, TQWidget* wi
   }
 
   int i = TDEApplication::startServiceByDesktopPath(
-        _service.desktopEntryPath(), urls.toStringList(), &error, 0L, &pid, myasn
+        _service.desktopEntryPath(), urls.toStringList(), &error, nullptr, &pid, myasn
         );
 
   if (i != 0)
@@ -851,12 +851,12 @@ pid_t KRun::run( const TQString& _exec, const KURL::List& _urls, const TQString&
 
 pid_t KRun::runCommand( TQString cmd )
 {
-  return KRun::runCommand( cmd, TQString::null, TQString::null, NULL, "" );
+  return KRun::runCommand( cmd, TQString::null, TQString::null, nullptr, "" );
 }
 
 pid_t KRun::runCommand( const TQString& cmd, const TQString &execName, const TQString & iconName )
 {
-  return KRun::runCommand( cmd, execName, iconName, NULL, "" );
+  return KRun::runCommand( cmd, execName, iconName, nullptr, "" );
 }
 
 pid_t KRun::runCommand( const TQString& cmd, const TQString &execName, const TQString & iconName,
@@ -876,21 +876,21 @@ pid_t KRun::runCommand( const TQString& cmd, const TQString &execName, const TQS
 }
 
 KRun::KRun( const KURL& url, mode_t mode, bool isLocalFile, bool showProgressInfo )
-     :m_timer(0,"KRun::timer")
+     :m_timer(nullptr,"KRun::timer")
 {
-  init (url, 0, "", mode, isLocalFile, showProgressInfo);
+  init (url, nullptr, "", mode, isLocalFile, showProgressInfo);
 }
 
 KRun::KRun( const KURL& url, TQWidget* window, mode_t mode, bool isLocalFile,
             bool showProgressInfo )
-     :m_timer(0,"KRun::timer")
+     :m_timer(nullptr,"KRun::timer")
 {
   init (url, window, "", mode, isLocalFile, showProgressInfo);
 }
 
 KRun::KRun( const KURL& url, TQWidget* window, const TQCString& asn, mode_t mode, bool isLocalFile,
             bool showProgressInfo )
-     :m_timer(0,"KRun::timer")
+     :m_timer(nullptr,"KRun::timer")
 {
   init (url, window, asn, mode, isLocalFile, showProgressInfo);
 }
@@ -902,7 +902,7 @@ void KRun::init ( const KURL& url, TQWidget* window, const TQCString& asn, mode_
   m_bAutoDelete = true;
   m_bProgressInfo = showProgressInfo;
   m_bFinished = false;
-  m_job = 0L;
+  m_job = nullptr;
   m_strURL = url;
   m_bScanFile = false;
   m_bIsDirectory = false;
@@ -956,7 +956,7 @@ void KRun::init()
                 nEndPos++;
             aVarName = aValue.mid( nDollarPos+1, nEndPos-nDollarPos-1 );
           }
-          const char* pEnv = 0;
+          const char* pEnv = nullptr;
           if (!aVarName.isEmpty())
                pEnv = getenv( aVarName.ascii() );
           if( pEnv ) {
@@ -1029,7 +1029,7 @@ void KRun::init()
     }
 
     KMimeType::Ptr mime = KMimeType::findByURL( m_strURL, m_mode, m_bIsLocalFile );
-    assert( mime != 0L );
+    assert(mime);
     kdDebug(7010) << "MIME TYPE is " << mime->name() << endl;
     foundMimeType( mime->name() );
     return;
@@ -1133,7 +1133,7 @@ void KRun::scanFile()
   if ( m_strURL.query().isEmpty() )
   {
     KMimeType::Ptr mime = KMimeType::findByURL( m_strURL );
-    assert( mime != 0L );
+    assert(mime);
     if ( mime->name() != "application/octet-stream" || m_bIsLocalFile )
     {
       kdDebug(7010) << "Scanfile: MIME TYPE is " << mime->name() << endl;
@@ -1207,7 +1207,7 @@ void KRun::slotTimeout()
 
 void KRun::slotStatResult( TDEIO::Job * job )
 {
-  m_job = 0L;
+  m_job = nullptr;
   if (job->error())
   {
     d->m_showingError = true;
@@ -1270,12 +1270,12 @@ void KRun::slotScanMimeType( TDEIO::Job *, const TQString &mimetype )
   if ( mimetype.isEmpty() )
     kdWarning(7010) << "KRun::slotScanFinished : MimetypeJob didn't find a mimetype! Probably a tdeioslave bug." << endl;
   foundMimeType( mimetype );
-  m_job = 0;
+  m_job = nullptr;
 }
 
 void KRun::slotScanFinished( TDEIO::Job *job )
 {
-  m_job = 0;
+  m_job = nullptr;
   if (job->error())
   {
     d->m_showingError = true;
@@ -1311,7 +1311,7 @@ void KRun::foundMimeType( const TQString& type )
       TQString tmp = i18n( "Malformed URL" );
       tmp += "\n";
       tmp += m_strURL.url();
-      KMessageBoxWrapper::error( 0L, tmp );
+      KMessageBoxWrapper::error( nullptr, tmp );
       return;
     }
 
@@ -1353,7 +1353,7 @@ void KRun::foundMimeType( const TQString& type )
   {
      job->putOnHold();
      TDEIO::Scheduler::publishSlaveOnHold();
-     m_job = 0;
+     m_job = nullptr;
   }
 
   Q_ASSERT( !m_bFinished );
@@ -1404,7 +1404,7 @@ void KRun::killJob()
   {
     kdDebug(7010) << "KRun::killJob run=" << this << " m_job=" << m_job << endl;
     m_job->kill();
-    m_job = 0L;
+    m_job = nullptr;
   }
 }
 
@@ -1541,7 +1541,7 @@ TDEProcessRunner::slotProcessExited(TDEProcess * p)
     if ( !TQFile( binName ).exists() && TDEStandardDirs::findExe( binName ).isEmpty() )
     {
       kapp->ref();
-      KMessageBox::sorry( 0L, i18n("Could not find the program '%1'").arg( binName ) );
+      KMessageBox::sorry( nullptr, i18n("Could not find the program '%1'").arg( binName ) );
       kapp->deref();
     }
   }

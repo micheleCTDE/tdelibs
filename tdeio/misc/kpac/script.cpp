@@ -109,7 +109,7 @@ namespace
 
         static const tm* getTime( ExecState* exec, const List& args )
         {
-            time_t now = std::time( 0 );
+            time_t now = std::time( nullptr );
             if ( args[ args.size() - 1 ].toString( exec ).toLower() == "gmt" )
                 return std::gmtime( &now );
             else return std::localtime( &now );
@@ -258,7 +258,7 @@ namespace
         {
             if ( args.size() < 1 || args.size() > 3 ) return Undefined();
             static const char* const days[] =
-                { "sun", "mon", "tue", "wed", "thu", "fri", "sat", 0 };
+                { "sun", "mon", "tue", "wed", "thu", "fri", "sat", nullptr };
             int d1 = findString( args[ 0 ].toString( exec ), days );
             if ( d1 == -1 ) return Undefined();
 
@@ -285,7 +285,7 @@ namespace
         {
             if ( args.size() < 1 || args.size() > 7 ) return Undefined();
             static const char* const months[] =
-                { "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "nov", "dec", 0 };
+                { "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "nov", "dec", nullptr };
 
             std::vector< int > values;
             for ( int i = 0; i < args.size(); ++i )

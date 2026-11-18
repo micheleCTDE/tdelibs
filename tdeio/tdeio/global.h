@@ -271,7 +271,7 @@ namespace TDEIO
    * @return the created error string
    */
   TDEIO_EXPORT TQString buildHTMLErrorString(int errorCode, const TQString &errorText,
-                                const KURL *reqUrl = 0L, int method = -1 );
+                                const KURL *reqUrl = nullptr, int method = -1 );
 
   /**
    * Returns translated error details for @p errorCode using the
@@ -290,7 +290,7 @@ namespace TDEIO
    * @li TQStringList solutions - a liso of solutions for the error
    */
   TDEIO_EXPORT TQByteArray rawErrorDetail(int errorCode, const TQString &errorText,
-                                const KURL *reqUrl = 0L, int method = -1 );
+                                const KURL *reqUrl = nullptr, int method = -1 );
 
   /**
    * Returns an appropriate error message if the given command @p cmd

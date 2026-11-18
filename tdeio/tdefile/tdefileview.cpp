@@ -43,7 +43,7 @@ class KFileView::KFileViewPrivate
 public:
     KFileViewPrivate()
     {
-        actions = 0;
+        actions = nullptr;
         dropOptions = 0;
     }
 
@@ -68,7 +68,7 @@ KFileView::KFileView()
     sig = new KFileViewSignaler();
     sig->setName("view-signaller");
 
-    m_selectedList = 0L;
+    m_selectedList = nullptr;
     filesNumber = 0;
     dirsNumber = 0;
 
@@ -282,7 +282,7 @@ void KFileView::setCurrentItem(const TQString &filename )
 
 const KFileItemList * KFileView::items() const
 {
-    KFileItem *item = 0L;
+    KFileItem *item = nullptr;
 
     // only ever use m_itemList in this method!
     m_itemList.clear();
@@ -314,7 +314,7 @@ void KFileView::selectAll()
     if (selection_mode == KFile::NoSelection || selection_mode== KFile::Single)
         return;
 
-    KFileItem *item = 0L;
+    KFileItem *item = nullptr;
     for ( (item = firstFileItem()); item; item = nextItem( item ) )
         setSelected( item, true );
 }
@@ -322,7 +322,7 @@ void KFileView::selectAll()
 
 void KFileView::invertSelection()
 {
-    KFileItem *item = 0L;
+    KFileItem *item = nullptr;
     for ( (item = firstFileItem()); item; item = nextItem( item ) )
         setSelected( item, !isSelected( item ) );
 }

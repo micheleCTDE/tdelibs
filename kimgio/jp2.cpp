@@ -45,11 +45,11 @@ typedef struct {
 jas_image_t*
 read_image( const TQImageIO* io )
 {
-    jas_stream_t* in = 0;
+    jas_stream_t* in = nullptr;
     // for TQIODevice's other than TQFile, a temp. file is used.
-    KTempFile* tempf = 0;
+    KTempFile* tempf = nullptr;
 
-    TQFile* qf = 0;
+    TQFile* qf = nullptr;
     if( ( qf = dynamic_cast<TQFile*>( io->ioDevice() ) ) ) {
         // great, it's a TQFile. Let's just take the filename.
         in = jas_stream_fopen( TQFile::encodeName( qf->name() ), "rb" );
@@ -80,7 +80,7 @@ read_image( const TQImageIO* io )
         return nullptr;
     } // if
 
-    jas_image_t* image = jas_image_decode( in, -1, 0 );
+    jas_image_t* image = jas_image_decode( in, -1, nullptr );
     jas_stream_close( in );
     delete tempf;
 
@@ -308,10 +308,10 @@ kimgio_jp2_write( TQImageIO* io )
 
 	// open the stream. we write directly to the file if possible, to a
 	// temporary file otherwise.
-	jas_stream_t* stream = 0;
+	jas_stream_t* stream = nullptr;
 
-	TQFile* qf = 0;
-	KTempFile* ktempf = 0;
+	TQFile* qf = nullptr;
+	KTempFile* ktempf = nullptr;
 	if( ( qf = dynamic_cast<TQFile*>( io->ioDevice() ) ) ) {
 		// jas_stream_fdopen works here, but not when reading...
 		stream = jas_stream_fdopen( dup( qf->handle() ), "w" );

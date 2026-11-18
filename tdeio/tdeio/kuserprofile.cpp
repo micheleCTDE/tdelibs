@@ -38,7 +38,7 @@ typedef TQPtrList<KServiceTypeProfile> KServiceTypeProfileList;
  *
  *********************************************/
 
-KServiceTypeProfileList* KServiceTypeProfile::s_lstProfiles = 0L;
+KServiceTypeProfileList* KServiceTypeProfile::s_lstProfiles = nullptr;
 static KStaticDeleter< KServiceTypeProfileList > profileDeleter;
 bool KServiceTypeProfile::s_configurationMode = false;
 
@@ -101,7 +101,7 @@ void KServiceTypeProfile::clear()
     // HACK tdesycoca may open the dummy db, in such case the first call to tdesycoca
     // in initStatic() leads to closing the dummy db and clear() being called
     // in the middle of it, making s_lstProfiles be NULL
-    if( s_lstProfiles == NULL || s_lstProfiles->count() == 0 )
+    if( !s_lstProfiles || s_lstProfiles->count() == 0 )
         return;
     profileDeleter.destructObject();
 }
@@ -253,7 +253,7 @@ KServiceTypeProfile* KServiceTypeProfile::serviceTypeProfile( const TQString& _s
         ( it.current()->m_strGenericServiceType == _genservicetype))
       return it.current();
 
-  return 0;
+  return nullptr;
 }
 
 
@@ -312,7 +312,7 @@ KService::Ptr KServiceTypeProfile::preferredService( const TQString & _serviceTy
     return (*itOff).service();
 
   //kdDebug(7014) << "No offers, or none allowed as default" << endl;
-  return 0L;
+  return nullptr;
 }
 
 /*********************************************

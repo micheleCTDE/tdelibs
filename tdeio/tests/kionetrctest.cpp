@@ -40,7 +40,7 @@ int main(int argc, char **argv)
     const char *description = "Unit test for .netrc and kionetrc parser.";
     TDECmdLineOptions options[] =
     {
-        { "+command", "[url1,url2 ,...]", 0 },
+        { "+command", "[url1,url2 ,...]", nullptr },
         TDECmdLineLastOption
     };
 

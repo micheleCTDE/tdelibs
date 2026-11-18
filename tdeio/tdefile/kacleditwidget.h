@@ -39,7 +39,7 @@ class KACLEditWidget : TQWidget
   TQ_OBJECT
   
 public:
-  KACLEditWidget( TQWidget *parent = 0, const char *name = 0 );
+  KACLEditWidget( TQWidget *parent = nullptr, const char *name = nullptr );
   KACL getACL() const;
   KACL getDefaultACL() const;
   void setACL( const KACL & );

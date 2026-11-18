@@ -25,7 +25,7 @@ SMTP::SMTP(char *serverhost, unsigned short int port, int timeout)
     connected = false;
     finished = false;
 
-    sock = 0L;
+    sock = nullptr;
     state = INIT;
     serverState = NONE;
 
@@ -50,7 +50,7 @@ SMTP::~SMTP()
 {
     if(sock){
         delete sock;
-        sock = 0L;
+        sock = nullptr;
     }
     connectTimer.stop();
     timeOutTimer.stop();
@@ -156,13 +156,13 @@ void SMTP::connectTimerTick(void)
 
     if(sock){
         delete sock;
-        sock = 0L;
+        sock = nullptr;
     }
 
     kdDebug() << "connecting to " << serverHost << ":" << hostPort << " ..... " << endl;
     sock = new TDESocket(serverHost.ascii(), hostPort);
 
-    if(sock == 0L || sock->socket() < 0) {
+    if(!sock || sock->socket() < 0) {
         timeOutTimer.stop();
         kdDebug() << "connection failed!" << endl;
         socketClose(sock);
@@ -211,7 +211,7 @@ void SMTP::socketRead(TDESocket *socket)
     kdDebug() << "socketRead() called..." << endl;
     interactTimer.stop();
 
-    if(socket == 0L || socket->socket() < 0)
+    if(!socket || socket->socket() < 0)
         return;
     n = read(socket->socket(), readBuffer, SMTP_READ_BUFFER_SIZE-1 );
 
@@ -240,8 +240,8 @@ void SMTP::socketClose(TDESocket *socket)
     connected = false;
     if(socket){
         delete socket;
-        socket = 0L;
-        sock = 0L;
+        socket = nullptr;
+        sock = nullptr;
     }
     emit connectionClosed();
 }

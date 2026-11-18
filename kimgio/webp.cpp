@@ -29,9 +29,9 @@ TDE_EXPORT void kimgio_webp_read( TQImageIO* io )
   // Based on code in jp2.cpp
   
   // for QIODevice's other than TQFile, a temp. file is used.
-  KTempFile* tempf = 0;
+  KTempFile* tempf = nullptr;
   
-  TQFile* qf = 0;
+  TQFile* qf = nullptr;
   if( ( qf = dynamic_cast<TQFile*>( io->ioDevice() ) ) ) {
     // great, it's a TQFile. Let's just take the filename.
     in = fopen( TQFile::encodeName( qf->name() ), "rb" );

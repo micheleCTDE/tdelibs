@@ -93,7 +93,7 @@ void Slave::accept(TDESocket *socket)
     slaveconn.init(socket);
 #endif
     delete serv;
-    serv = 0;
+    serv = nullptr;
     slaveconn.connect(this, TQ_SLOT(gotInput()));
     unlinkSocket();
 }
@@ -112,7 +112,7 @@ void Slave::timeout()
    kdDebug(7002) << "slave failed to connect to application pid=" << m_pid << " protocol=" << m_protocol << endl;
    if (m_pid && (::kill(m_pid, 0) == 0))
    {
-      int delta_t = (int) difftime(time(0), contact_started);
+      int delta_t = (int) difftime(time(nullptr), contact_started);
       kdDebug(7002) << "slave is slow... pid=" << m_pid << " t=" << delta_t << endl;
       if (delta_t < SLAVE_CONNECTION_TIMEOUT_MAX)
       {
@@ -122,7 +122,7 @@ void Slave::timeout()
    }
    kdDebug(7002) << "Houston, we lost our slave, pid=" << m_pid << endl;
    delete serv;
-   serv = 0;
+   serv = nullptr;
    unlinkSocket();
    dead = true;
    TQString arg = m_protocol;
@@ -147,7 +147,7 @@ Slave::Slave(TDEServerSocket *socket, const TQString &protocol, const TQString &
     m_slaveProtocol = protocol;
     m_socket = socketname;
     dead = false;
-    contact_started = time(0);
+    contact_started = time(nullptr);
     idle_since = contact_started;
     m_pid = 0;
     m_port = 0;
@@ -168,11 +168,11 @@ Slave::Slave(bool /*derived*/, TDEServerSocket *socket, const TQString &protocol
     m_slaveProtocol = protocol;
     m_socket = socketname;
     dead = false;
-    contact_started = time(0);
+    contact_started = time(nullptr);
     idle_since = contact_started;
     m_pid = 0;
     m_port = 0;
-    if (serv != 0) {
+    if (serv) {
 #ifndef TQ_WS_WIN
       connect(serv, TQ_SIGNAL(accepted( TDESocket* )),
         TQ_SLOT(accept(TDESocket*) ) );
@@ -183,14 +183,14 @@ Slave::Slave(bool /*derived*/, TDEServerSocket *socket, const TQString &protocol
 Slave::~Slave()
 {
     // kdDebug(7002) << "destructing slave object pid = " << m_pid << endl;
-    if (serv != 0) {
+    if (serv) {
         delete serv;
-        serv = 0;
+        serv = nullptr;
     }
     unlinkSocket();
     m_pid = 99999;
     delete d;
-    d = 0;
+    d = nullptr;
 }
 
 void Slave::setProtocol(const TQString & protocol)
@@ -200,12 +200,12 @@ void Slave::setProtocol(const TQString & protocol)
 
 void Slave::setIdle()
 {
-    idle_since = time(0);
+    idle_since = time(nullptr);
 }
 
 time_t Slave::idleTime()
 {
-    return (time_t) difftime(time(0), idle_since);
+    return (time_t) difftime(time(nullptr), idle_since);
 }
 
 void Slave::setPID(pid_t pid)
@@ -254,7 +254,7 @@ void Slave::hold(const KURL &url)
 void Slave::suspend()
 {
    if (d->derived) {		// TODO: clean up before KDE 4
-     virtual_hook(VIRTUAL_SUSPEND, 0);
+     virtual_hook(VIRTUAL_SUSPEND, nullptr);
      return;
    }/*end if*/
 
@@ -264,7 +264,7 @@ void Slave::suspend()
 void Slave::resume()
 {
    if (d->derived) {		// TODO: clean up before KDE 4
-     virtual_hook(VIRTUAL_RESUME, 0);
+     virtual_hook(VIRTUAL_RESUME, nullptr);
      return;
    }/*end if*/
 
@@ -369,7 +369,7 @@ Slave* Slave::createSlave( const TQString &protocol, const KURL& url, int& error
     {
 	error_text = i18n("Unable to create io-slave: %1").arg(strerror(errno));
 	error = TDEIO::ERR_CANNOT_LAUNCH_PROCESS;
-	return 0;
+	return nullptr;
     }
 
 #ifdef __CYGWIN__
@@ -381,7 +381,7 @@ Slave* Slave::createSlave( const TQString &protocol, const KURL& url, int& error
 
     Slave *slave = new Slave(kss, protocol, socketfile.name());
 #else
-    Slave *slave = 0;
+    Slave *slave = nullptr;
 #endif
 
     // WABA: if the dcopserver is running under another uid we don't ask
@@ -401,14 +401,14 @@ Slave* Slave::createSlave( const TQString &protocol, const KURL& url, int& error
           error_text = i18n("Unknown protocol '%1'.").arg(protocol);
           error = TDEIO::ERR_CANNOT_LAUNCH_PROCESS;
           delete slave;
-          return 0;
+          return nullptr;
        }
        TQString lib_path = KLibLoader::findLibrary(_name.latin1());
        if (lib_path.isEmpty())
        {
           error_text = i18n("Can not find io-slave for protocol '%1'.").arg(protocol);
           error = TDEIO::ERR_CANNOT_LAUNCH_PROCESS;
-          return 0;
+          return nullptr;
        }
 
        TDEProcess proc;
@@ -437,7 +437,7 @@ Slave* Slave::createSlave( const TQString &protocol, const KURL& url, int& error
 	error_text = i18n("Cannot talk to tdelauncher");
 	error = TDEIO::ERR_SLAVE_DEFINED;
         delete slave;
-        return 0;
+        return nullptr;
     }
     TQDataStream stream2(reply, IO_ReadOnly);
     TQString errorStr;
@@ -448,7 +448,7 @@ Slave* Slave::createSlave( const TQString &protocol, const KURL& url, int& error
         error_text = i18n("Unable to create io-slave:\ntdelauncher said: %1").arg(errorStr);
         error = TDEIO::ERR_CANNOT_LAUNCH_PROCESS;
         delete slave;
-        return 0;
+        return nullptr;
     }
 #ifndef TQ_WS_WIN
     slave->setPID(pid);
@@ -462,7 +462,7 @@ Slave* Slave::holdSlave( const TQString &protocol, const KURL& url )
     //kdDebug(7002) << "holdSlave '" << protocol << "' for " << url.prettyURL() << endl;
     // Firstly take into account all special slaves
     if (protocol == "data")
-        return 0;
+        return nullptr;
 
     DCOPClient *client = kapp->dcopClient();
     if (!client->isAttached())
@@ -471,7 +471,7 @@ Slave* Slave::holdSlave( const TQString &protocol, const KURL& url )
     TQString prefix = locateLocal("socket", TDEGlobal::instance()->instanceName());
     KTempFile socketfile(prefix, TQString::fromLatin1(".slave-socket"));
     if ( socketfile.status() != 0 )
-	return 0;
+	return nullptr;
 
 #ifdef __CYGWIN__
    socketfile.close();
@@ -483,7 +483,7 @@ Slave* Slave::holdSlave( const TQString &protocol, const KURL& url )
 
     Slave *slave = new Slave(kss, protocol, socketfile.name());
 #else
-    Slave *slave = 0;
+    Slave *slave = nullptr;
 #endif
 
     TQByteArray params, reply;
@@ -495,7 +495,7 @@ Slave* Slave::holdSlave( const TQString &protocol, const KURL& url )
     if (!client->call(launcher, launcher, "requestHoldSlave(KURL,TQString)",
         params, replyType, reply)) {
         delete slave;
-        return 0;
+        return nullptr;
     }
     TQDataStream stream2(reply, IO_ReadOnly);
     pid_t pid;
@@ -503,7 +503,7 @@ Slave* Slave::holdSlave( const TQString &protocol, const KURL& url )
     if (!pid)
     {
         delete slave;
-        return 0;
+        return nullptr;
     }
 #ifndef TQ_WS_WIN
     slave->setPID(pid);

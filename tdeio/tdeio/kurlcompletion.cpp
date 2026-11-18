@@ -197,7 +197,7 @@ void DirectoryListThread::run()
 	// Also see (for POSIX functions):
 	// http://www.opengroup.org/onlinepubs/009695399/functions/xsh_chap02_09.html
 
-	DIR *dir = 0;
+	DIR *dir = nullptr;
 
 	for ( TQStringList::ConstIterator it = m_dirList.begin();
 	      it != m_dirList.end() && !terminationRequested();
@@ -225,7 +225,7 @@ void DirectoryListThread::run()
 		// Solaris and IRIX dirent structures do not allocate space for d_name. On
 		// systems that do (Linux), we overallocate space but that's ok.
 #ifndef HAVE_READDIR_R
-		struct dirent *dirEntry = 0;
+		struct dirent *dirEntry = nullptr;
 		while ( !terminationRequested() &&
 		        (dirEntry = ::readdir( dir)))
 #else
@@ -233,7 +233,7 @@ void DirectoryListThread::run()
 #define MAXPATHLEN UCHAR_MAX
 #endif
 		struct dirent *dirPosition = (struct dirent *) malloc( sizeof( struct dirent ) + MAXPATHLEN + 1 );
-		struct dirent *dirEntry = 0;
+		struct dirent *dirEntry = nullptr;
 		while ( !terminationRequested() &&
 		        ::readdir_r( dir, dirPosition, &dirEntry ) == 0 && dirEntry )
 #endif 
@@ -294,7 +294,7 @@ void DirectoryListThread::run()
 		TQDir::setCurrent( path );
 
 		::closedir( dir );
-		dir = 0;
+		dir = nullptr;
 #ifdef HAVE_READDIR_R
 		free( dirPosition );
 #endif
@@ -428,8 +428,8 @@ class KURLCompletionPrivate
 {
 public:
 	KURLCompletionPrivate() : url_auto_completion(true),
-	                          userListThread(0),
-	                          dirListThread(0) {}
+	                          userListThread(nullptr),
+	                          dirListThread(nullptr) {}
 	~KURLCompletionPrivate();
 
 	TQValueList<KURL*> list_urls;
@@ -513,7 +513,7 @@ void KURLCompletion::init()
 	d->replace_env = true;
 	d->last_no_hidden = false;
 	d->last_compl_type = 0;
-	d->list_job = 0L;
+	d->list_job = nullptr;
 	d->mode = KURLCompletion::FileCompletion;
 
 	// Read settings
@@ -682,7 +682,7 @@ void KURLCompletion::stop()
 {
 	if ( d->list_job ) {
 		d->list_job->kill();
-		d->list_job = 0L;
+		d->list_job = nullptr;
 	}
 
 	if ( !d->list_urls.isEmpty() ) {
@@ -694,7 +694,7 @@ void KURLCompletion::stop()
 
 	if ( d->dirListThread ) {
 		d->dirListThread->requestTermination();
-		d->dirListThread = 0;
+		d->dirListThread = nullptr;
 	}
 }
 
@@ -1208,7 +1208,7 @@ void KURLCompletion::listURLs(
 		bool no_hidden )
 {
 	assert( d->list_urls.isEmpty() );
-	assert( d->list_job == 0L );
+	assert(!d->list_job);
 
 	d->list_urls = urls;
 	d->list_urls_filter = filter;
@@ -1222,7 +1222,7 @@ void KURLCompletion::listURLs(
 	// This will start a new list job as long as there
 	// are urls in d->list_urls
 	//
-	slotIOFinished(0L);
+	slotIOFinished(nullptr);
 }
 
 /*
@@ -1313,7 +1313,7 @@ void KURLCompletion::slotIOFinished( TDEIO::Job * job )
 
 	if ( d->list_urls.isEmpty() ) {
 
-		d->list_job = 0L;
+		d->list_job = nullptr;
 
 		finished(); // will call TDECompletion::makeCompletion()
 
@@ -1436,10 +1436,10 @@ void KURLCompletion::customEvent(TQCustomEvent *e)
 		setListedURL( CTUser );
 
 		if ( d->userListThread == event->completionThread() )
-			d->userListThread = 0;
+			d->userListThread = nullptr;
 
 		if ( d->dirListThread == event->completionThread() )
-			d->dirListThread = 0;
+			d->dirListThread = nullptr;
 
 		delete event->completionThread();
 	}

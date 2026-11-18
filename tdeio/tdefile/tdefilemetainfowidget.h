@@ -38,11 +38,11 @@ public:
       Reserve = 0xff
     };
   
-    KFileMetaInfoWidget(KFileMetaInfoItem item, TQValidator* val = 0,
-                        TQWidget* parent = 0, const char* name = 0);
+    KFileMetaInfoWidget(KFileMetaInfoItem item, TQValidator* val = nullptr,
+                        TQWidget* parent = nullptr, const char* name = nullptr);
 
-    KFileMetaInfoWidget(KFileMetaInfoItem item, Mode mode, TQValidator* val = 0,
-                        TQWidget* parent = 0, const char* name = 0);
+    KFileMetaInfoWidget(KFileMetaInfoItem item, Mode mode, TQValidator* val = nullptr,
+                        TQWidget* parent = nullptr, const char* name = nullptr);
 
     virtual ~KFileMetaInfoWidget();
 

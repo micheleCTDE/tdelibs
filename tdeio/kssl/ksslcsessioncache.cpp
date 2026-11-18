@@ -57,7 +57,7 @@
 typedef TQPair<TQString,TQString> KSSLCSession;
 typedef TQPtrList<KSSLCSession> KSSLCSessions;
 
-static KSSLCSessions *sessions = 0L;
+static KSSLCSessions *sessions = nullptr;
 static KStaticDeleter<KSSLCSessions> med;
 
 

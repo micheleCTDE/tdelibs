@@ -75,7 +75,7 @@ class TDEIO_EXPORT KDirWatch : public TQObject
     * @param parent the parent of the TQObject (or 0 for parent-less KDataTools)
     * @param name the name of the TQObject, can be 0
     */
-   KDirWatch (TQObject* parent = 0, const char* name = 0);
+   KDirWatch (TQObject* parent = nullptr, const char* name = nullptr);
 
    /**
     * Destructor.

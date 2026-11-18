@@ -127,7 +127,7 @@ public:
    * @return the pixmap of the mime type, can be a default icon if not found
    */
   virtual TQPixmap pixmap( TDEIcon::Group group, int force_size = 0, int state = 0,
-                          TQString * path = 0L ) const;
+                          TQString * path = nullptr ) const;
 
   /**
    * Find the pixmap for a given file of this mimetype.
@@ -146,7 +146,7 @@ public:
    * @return the pixmap of the URL, can be a default icon if not found
    */
   virtual TQPixmap pixmap( const KURL& _url, TDEIcon::Group _group, int _force_size = 0,
-	    int _state = 0, TQString * _path = 0L ) const;
+	    int _state = 0, TQString * _path = nullptr ) const;
 
   /**
    * Convenience method to find the pixmap for a URL.
@@ -167,7 +167,7 @@ public:
    * @return the pixmap of the URL, can be a default icon if not found
    */
   static TQPixmap pixmapForURL( const KURL & _url, mode_t _mode = 0, TDEIcon::Group _group = TDEIcon::Desktop,
-                               int _force_size = 0, int _state = 0, TQString * _path = 0L );
+                               int _force_size = 0, int _state = 0, TQString * _path = nullptr );
 
 
   /**
@@ -342,7 +342,7 @@ public:
    * @return a pointer to the KMimeType. application/octet-stream's KMimeType of the
    *         type can not be found this way.
    */
-  static Ptr findByContent( const TQByteArray &data, int *accuracy=0 );
+  static Ptr findByContent( const TQByteArray &data, int *accuracy=nullptr );
 
   /**
    * Tries to find out the MIME type of a file by looking for
@@ -357,7 +357,7 @@ public:
    * @return a pointer to the KMimeType. application/octet-stream's KMimeType of the
    *         type can not be found this way.
    */
-  static Ptr findByFileContent( const TQString &fileName, int *accuracy=0 );
+  static Ptr findByFileContent( const TQString &fileName, int *accuracy=nullptr );
 
   struct Format{
      bool text : 1;
@@ -538,7 +538,7 @@ public:
   virtual TQString icon( const TQString& _url, bool _is_local ) const;
   virtual TQString icon( const KURL& _url, bool _is_local ) const;
   virtual TQPixmap pixmap( const KURL& _url, TDEIcon::Group _group, int _force_size = 0,
-                          int _state = 0, TQString * _path = 0L ) const;
+                          int _state = 0, TQString * _path = nullptr ) const;
   virtual TQString comment( const TQString& _url, bool _is_local ) const;
   virtual TQString comment( const KURL& _url, bool _is_local ) const;
 
@@ -604,7 +604,7 @@ public:
 
 protected:
   virtual TQPixmap pixmap( TDEIcon::Group group, int force_size = 0, int state = 0,
-                          TQString * path = 0L ) const
+                          TQString * path = nullptr ) const
      { return KMimeType::pixmap( group, force_size, state, path ); }
 
   static pid_t runFSDevice( const KURL& _url, const KSimpleConfig &cfg );

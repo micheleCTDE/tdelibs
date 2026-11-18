@@ -33,7 +33,7 @@
 
 #include "tdefiletreeviewtest.moc"
 
-testFrame::testFrame():TDEMainWindow(0,"Test FileTreeView"),
+testFrame::testFrame():TDEMainWindow(nullptr,"Test FileTreeView"),
 		       dirOnlyMode(false)
 
 {

@@ -410,7 +410,7 @@ bool KService::hasServiceType( const TQString& _servicetype ) const
 
   KMimeType::Ptr mimePtr = KMimeType::mimeType( _servicetype );
   if ( mimePtr && mimePtr == KMimeType::defaultMimeTypePtr() )
-      mimePtr = 0;
+      mimePtr = nullptr;
 
   bool isNumber;
   // For each service type we are associated with, if it doesn't
@@ -466,7 +466,7 @@ int KService::initialPreferenceForMimeType( const TQString& mimeType ) const
 
   KMimeType::Ptr mimePtr = KMimeType::mimeType( mimeType );
   if ( mimePtr && mimePtr == KMimeType::defaultMimeTypePtr() )
-      mimePtr = 0;
+      mimePtr = nullptr;
 
   // Try its parent service types.
   it = m_lstServiceTypes.begin();

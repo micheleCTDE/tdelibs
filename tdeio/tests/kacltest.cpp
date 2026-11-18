@@ -68,7 +68,7 @@ static bool check(const TQString& txt, T a, T b)
 int main(int argc, char *argv[])
 {
     TDEApplication::disableAutoDcopRegistration();
-    TDECmdLineArgs::init(argc,argv,"kacltest", 0, 0, 0, 0);
+    TDECmdLineArgs::init(argc,argv,"kacltest", nullptr, nullptr, nullptr, 0);
     TDEApplication app(/*styles=*/false, /*gui=*/false);
 
     KACLTest test;

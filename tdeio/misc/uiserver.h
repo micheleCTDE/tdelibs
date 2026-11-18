@@ -61,7 +61,7 @@ class TDEIO_EXPORT ListProgress : public TDEListView {
 
 public:
 
-  ListProgress (TQWidget *parent = 0, const char *name = 0 );
+  ListProgress (TQWidget *parent = nullptr, const char *name = nullptr );
 
   virtual ~ListProgress();
 

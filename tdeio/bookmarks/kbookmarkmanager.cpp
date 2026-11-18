@@ -47,7 +47,7 @@ public:
     TQString m_editorCaption;
     bool m_browserEditor;
 };
-template<> TQPtrDict<KBookmarkManagerPrivate>* dPtrTemplate<KBookmarkManager, KBookmarkManagerPrivate>::d_ptr = 0;
+template<> TQPtrDict<KBookmarkManagerPrivate>* dPtrTemplate<KBookmarkManager, KBookmarkManagerPrivate>::d_ptr = nullptr;
 
 KBookmarkManagerPrivate* KBookmarkManager::dptr() const {
     return KBookmarkManagerPrivate::d( this );
@@ -73,7 +73,7 @@ private:
     KBookmarkManager *m_manager;
 };
 
-static KBookmarkMap *s_bk_map = 0;
+static KBookmarkMap *s_bk_map = nullptr;
 
 KBookmarkMap::KBookmarkMap( KBookmarkManager *manager ) {
     m_manager = manager;
@@ -372,7 +372,7 @@ bool KBookmarkManager::saveAs( const TQString & filename, bool toolbarCache ) co
                              "which is most likely a full hard drive.")
                         .arg(filename).arg(TQString::fromLocal8Bit(strerror(file.status())));
         if (tqApp->type() != TQApplication::Tty)
-            KMessageBox::error( 0L, error );
+            KMessageBox::error( nullptr, error );
         else
             kdError() << error << endl;
     }
@@ -507,7 +507,7 @@ KBookmarkGroup KBookmarkManager::addBookmarkDialog(
 
     if ( url.isEmpty() )
     {
-        KMessageBox::error( 0L, i18n("Cannot add bookmark with empty URL."));
+        KMessageBox::error( nullptr, i18n("Cannot add bookmark with empty URL."));
         return KBookmarkGroup();
     }
 
@@ -702,7 +702,7 @@ KBookmarkManager* KBookmarkManager::userBookmarksManager()
    return KBookmarkManager::managerForFile( userBookmarksFile() );
 }
 
-KBookmarkSettings* KBookmarkSettings::s_self = 0;
+KBookmarkSettings* KBookmarkSettings::s_self = nullptr;
 
 void KBookmarkSettings::readSettings()
 {

@@ -67,7 +67,7 @@ class TDEIO_EXPORT KFileTreeView : public TDEListView
 {
     TQ_OBJECT
 public:
-    KFileTreeView( TQWidget *parent, const char *name = 0 );
+    KFileTreeView( TQWidget *parent, const char *name = nullptr );
     virtual ~KFileTreeView();
 
     /**

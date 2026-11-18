@@ -73,8 +73,8 @@ public:
      * @param parent The parent object of this widget.
      * @param name The name of this widget.
      */
-    KURLComboBox( Mode mode, TQWidget *parent=0, const char *name=0 );
-    KURLComboBox( Mode mode, bool rw, TQWidget *parent=0, const char *name=0 );
+    KURLComboBox( Mode mode, TQWidget *parent=nullptr, const char *name=nullptr );
+    KURLComboBox( Mode mode, bool rw, TQWidget *parent=nullptr, const char *name=nullptr );
     /**
      * Destructs the combo box.
      */

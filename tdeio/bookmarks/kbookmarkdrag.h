@@ -27,11 +27,11 @@ class TDEIO_EXPORT KBookmarkDrag : public TQUriDrag
 {
 public:
     static KBookmarkDrag * newDrag( const TQValueList<KBookmark> & bookmarks,
-                                    TQWidget * dragSource = 0,
-                                    const char * name = 0 );
+                                    TQWidget * dragSource = nullptr,
+                                    const char * name = nullptr );
     static KBookmarkDrag * newDrag( const KBookmark & bookmark,
-                                    TQWidget * dragSource = 0,
-                                    const char * name = 0 );
+                                    TQWidget * dragSource = nullptr,
+                                    const char * name = nullptr );
 protected:
     KBookmarkDrag( const TQValueList<KBookmark> & bookmarks,
                    const TQStrList & urls,

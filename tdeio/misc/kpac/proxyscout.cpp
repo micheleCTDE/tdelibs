@@ -42,8 +42,8 @@ namespace KPAC
     ProxyScout::ProxyScout( const TQCString& name )
         : KDEDModule( name ),
           m_instance( new TDEInstance( "proxyscout" ) ),
-          m_downloader( 0 ),
-          m_script( 0 ),
+          m_downloader( nullptr ),
+          m_script( nullptr ),
           m_suspendTime( 0 )
     {
     }
@@ -58,7 +58,7 @@ namespace KPAC
     {
         if ( m_suspendTime )
         {
-            if ( std::time( 0 ) - m_suspendTime < 300 ) return "DIRECT";
+            if ( std::time( nullptr ) - m_suspendTime < 300 ) return "DIRECT";
             m_suspendTime = 0;
         }
 
@@ -77,15 +77,15 @@ namespace KPAC
 
     ASYNC ProxyScout::blackListProxy( const TQString& proxy )
     {
-        m_blackList[ proxy ] = std::time( 0 );
+        m_blackList[ proxy ] = std::time( nullptr );
     }
 
     ASYNC ProxyScout::reset()
     {
         delete m_script;
-        m_script = 0;
+        m_script = nullptr;
         delete m_downloader;
-        m_downloader = 0;
+        m_downloader = nullptr;
         m_blackList.clear();
         m_suspendTime = 0;
         KProtocolManager::reparseConfiguration();
@@ -139,9 +139,9 @@ namespace KPAC
         }
         m_requestQueue.clear();
         m_downloader->deleteLater();
-        m_downloader = 0;
+        m_downloader = nullptr;
         // Suppress further attempts for 5 minutes
-        if ( !success ) m_suspendTime = std::time( 0 );
+        if ( !success ) m_suspendTime = std::time( nullptr );
     }
 
     TQString ProxyScout::handleRequest( const KURL& url )
@@ -166,7 +166,7 @@ namespace KPAC
                         proxy.prepend("http://");
                     BlackList::Iterator it = m_blackList.find( proxy );
                     if ( it == m_blackList.end() ) return proxy;
-                    else if ( std::time( 0 ) - *it > 1800 ) // 30 minutes
+                    else if ( std::time( nullptr ) - *it > 1800 ) // 30 minutes
                     {
                         // black listing expired
                         m_blackList.remove( it );

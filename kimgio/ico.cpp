@@ -299,11 +299,11 @@ extern "C" TDE_EXPORT void kimgio_ico_read( TQImageIO* io )
     TQImage icon;
     if ( loadFromDIB( stream, *selected, icon ) )
     {
-        icon.setText( "X-Index", 0, TQString::number( selected - icons.begin() ) );
+        icon.setText( "X-Index", nullptr, TQString::number( selected - icons.begin() ) );
         if ( header.type == IcoHeader::Cursor )
         {
-            icon.setText( "X-HotspotX", 0, TQString::number( selected->hotspotX ) );
-            icon.setText( "X-HotspotY", 0, TQString::number( selected->hotspotY ) );
+            icon.setText( "X-HotspotX", nullptr, TQString::number( selected->hotspotX ) );
+            icon.setText( "X-HotspotY", nullptr, TQString::number( selected->hotspotY ) );
         }
         io->setImage(icon);
         io->setStatus(0);

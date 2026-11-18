@@ -75,8 +75,8 @@ public:
      * @param modal if true the dialog is model
      * @return the KScanDialog, or 0 if the function failed
      */
-    static KScanDialog * getScanDialog( TQWidget *parent=0L,
-					const char *name=0, bool modal=false );
+    static KScanDialog * getScanDialog( TQWidget *parent=nullptr,
+					const char *name=nullptr, bool modal=false );
     /**
      * Destructs the scan dialog.
      */
@@ -106,7 +106,7 @@ protected:
      * @see KDialogBase
      */
     KScanDialog( int dialogFace=Tabbed, int buttonMask = Close|Help,
-		 TQWidget *parent=0L, const char *name=0, bool modal=false );
+		 TQWidget *parent=nullptr, const char *name=nullptr, bool modal=false );
 
     /**
      * Returns the current id for an image. You can use that in your subclass
@@ -191,7 +191,7 @@ public:
      * @param name the name of the TQObject, can be 0
      * @param modal if true the dialog is model
      */
-    virtual KScanDialog * createDialog( TQWidget *parent=0, const char *name=0,
+    virtual KScanDialog * createDialog( TQWidget *parent=nullptr, const char *name=nullptr,
 					bool modal=false ) = 0;
 
 protected:
@@ -200,9 +200,9 @@ protected:
      * @param parent the TQWidget's parent, or 0
      * @param name the name of the TQObject, can be 0
      */
-    KScanDialogFactory( TQObject *parent=0, const char *name=0 );
+    KScanDialogFactory( TQObject *parent=nullptr, const char *name=nullptr );
 
-    virtual TQObject* createObject( TQObject* parent = 0, const char* name = 0,
+    virtual TQObject* createObject( TQObject* parent = nullptr, const char* name = nullptr,
                                    const char* classname = "TQObject",
                                    const TQStringList &args = TQStringList() );
 
@@ -248,8 +248,8 @@ public:
      * @param modal if true the dialog is model
      * @return the KOCRDialog, or 0 if the function failed
      */
-    static KOCRDialog * getOCRDialog( TQWidget *parent=0L,
-					const char *name=0, bool modal=false );
+    static KOCRDialog * getOCRDialog( TQWidget *parent=nullptr,
+					const char *name=nullptr, bool modal=false );
     ~KOCRDialog();
 
 protected:
@@ -265,7 +265,7 @@ protected:
      * @param modal if true the dialog is model
      */
     KOCRDialog( int dialogFace=Tabbed, int buttonMask = Close|Help,
-		 TQWidget *parent=0L, const char *name=0, bool modal=false );
+		 TQWidget *parent=nullptr, const char *name=nullptr, bool modal=false );
 
     /**
      * Returns the current id for an image. You can use that in your subclass
@@ -327,7 +327,7 @@ public:
      * @param name the name of the TQObject, can be 0
      * @param modal if true the dialog is model
      */
-    virtual KOCRDialog * createDialog( TQWidget *parent=0, const char *name=0,
+    virtual KOCRDialog * createDialog( TQWidget *parent=nullptr, const char *name=nullptr,
 					bool modal=false ) = 0;
 
 protected:
@@ -336,9 +336,9 @@ protected:
      * @param parent the TQWidget's parent, or 0
      * @param name the name of the TQObject, can be 0
      */
-    KOCRDialogFactory( TQObject *parent=0, const char *name=0 );
+    KOCRDialogFactory( TQObject *parent=nullptr, const char *name=nullptr );
 
-    virtual TQObject* createObject( TQObject* parent = 0, const char* name = 0,
+    virtual TQObject* createObject( TQObject* parent = nullptr, const char* name = nullptr,
                                    const char* className = "TQObject",
                                    const TQStringList &args = TQStringList() );
 

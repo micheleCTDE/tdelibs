@@ -50,7 +50,7 @@ public:
 	 *  @param name the internal name of this instance
 	 *  @param modal true if the dialog should be modal
 	 */
-	KSSLKeyGen(TQWidget *parent=0L, const char *name=0L, bool modal=false);
+	KSSLKeyGen(TQWidget *parent=nullptr, const char *name=nullptr, bool modal=false);
 
 	/**
 	 *  Destroy this dialog.

@@ -130,7 +130,7 @@ public:
    * @see icon()
    */
   TQPixmap pixmap( TDEIcon::Group _group, int _force_size = 0, int _state = 0,
-                  TQString * _path = 0L ) const;
+                  TQString * _path = nullptr ) const;
   /**
    * Checks whethe the service should be run in a terminal.
    * @return true if the service is to be run in a terminal.
@@ -508,8 +508,8 @@ public:
    * @since 3.2
    */
   static TQString newServicePath(bool showInMenu, const TQString &suggestedName,
-                                TQString *menuId = 0,
-                                const TQStringList *reservedMenuIds = 0);
+                                TQString *menuId = nullptr,
+                                const TQStringList *reservedMenuIds = nullptr);
 
 
   /**

@@ -115,7 +115,7 @@ bool KProtocolInfo::isKnownProtocol( const TQString &protocol )
 {
   // We call the findProtocol (const TQString&) to bypass any proxy settings.
   KProtocolInfo::Ptr prot = KProtocolInfoFactory::self()->findProtocol(protocol);
-  return ( prot != 0);
+  return ( prot != nullptr);
 }
 
 bool KProtocolInfo::supportsListing( const KURL &url )

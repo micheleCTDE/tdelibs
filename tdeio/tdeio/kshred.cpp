@@ -33,7 +33,7 @@ KShred::KShred(TQString fileName)
   if (fileName.isEmpty())
   {
     kdError() << "KShred: missing file name in constructor" << endl;
-    file = 0L;
+    file = nullptr;
   }
   else
   {
@@ -42,7 +42,7 @@ KShred::KShred(TQString fileName)
     if (!file->open(IO_ReadWrite))
     {
       kdError() << "KShred: cannot open file '" << fileName.local8Bit().data() << "' for writing\n" << endl;
-      file = 0L;
+      file = nullptr;
       fileSize = 0;
     }
     else
@@ -59,7 +59,7 @@ KShred::KShred(TQString fileName)
 
 KShred::~KShred()
 {
-  if (file != 0L)
+  if (file)
     delete file;
 }
 
@@ -81,7 +81,7 @@ KShred::fill0s()
 bool
 KShred::fillbyte(unsigned int byte)
 {
-  if (file == 0L)
+  if (!file)
     return false;
   unsigned char buff[4096];
   memset((void *) buff, byte, 4096);
@@ -102,7 +102,7 @@ KShred::fillbyte(unsigned int byte)
 bool
 KShred::fillpattern(unsigned char *data, unsigned int size)
 {
-  if (file == 0L)
+  if (!file)
     return false;
 
   unsigned int n;
@@ -121,7 +121,7 @@ KShred::fillpattern(unsigned char *data, unsigned int size)
 bool
 KShred::fillrandom()
 {
-  if (file == 0L)
+  if (!file)
     return false;
 
   long int buff[4096 / sizeof(long int)];
@@ -187,7 +187,7 @@ KShred::writeData(unsigned char *data, unsigned int size)
 bool
 KShred::flush()
 {
-  if (file == 0L)
+  if (!file)
     return false;
 
   file->flush();
@@ -269,7 +269,7 @@ KShred::shred()
 
   if (!file->remove())
     return false;
-  file = 0L;
+  file = nullptr;
   emit processedSize(fileSize);
   return true;
 }

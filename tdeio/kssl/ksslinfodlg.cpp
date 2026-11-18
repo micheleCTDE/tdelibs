@@ -198,7 +198,7 @@ void KSSLInfoDlg::setup(KSSLCertificate *cert,
         int cnt = 0;
         TQPtrList<KSSLCertificate> cl = cert->chain().getChain();
         cl.setAutoDelete(true);
-        for (KSSLCertificate *c = cl.first(); c != 0; c = cl.next()) {
+        for (KSSLCertificate *c = cl.first(); c != nullptr; c = cl.next()) {
             KSSLX509Map map(c->getSubject());
             TQString id;
             id = map.getValue("CN");
@@ -380,9 +380,9 @@ KSSLCertBox *KSSLInfoDlg::certInfoWidget(TQWidget *parent, const TQString &certN
 KSSLCertBox::KSSLCertBox(TQWidget *parent, const char *name, WFlags f)
 : TQScrollView(parent, name, f)
 {
-    _frame = 0L;
+    _frame = nullptr;
     setBackgroundMode(TQWidget::PaletteButton);
-    setValues(TQString::null, 0L);
+    setValues(TQString::null, nullptr);
 }
 
 
@@ -408,7 +408,7 @@ void KSSLCertBox::setValues(TQString certName, TQWidget *mailCatcher) {
     _frame = new TQFrame(this);
     TQGridLayout *grid = new TQGridLayout(_frame, 1, 2, KDialog::marginHint(), KDialog::spacingHint());
     grid->setAutoAdd(true);
-    TQLabel *label = 0L;
+    TQLabel *label = nullptr;
     if (!(tmp = cert.getValue("O")).isEmpty()) {
         label = new TQLabel(i18n("Organization:"), _frame);
         label->setAlignment(TQt::AlignLeft | TQt::AlignTop);

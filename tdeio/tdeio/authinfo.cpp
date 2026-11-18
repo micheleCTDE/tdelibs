@@ -99,7 +99,7 @@ TQDataStream& TDEIO::operator>> (TQDataStream& s, AuthInfo& a)
 }
 
 
-NetRC* NetRC::instance = 0L;
+NetRC* NetRC::instance = nullptr;
 
 NetRC::NetRC()
 {
@@ -109,7 +109,7 @@ NetRC::NetRC()
 NetRC::~NetRC()
 {
     delete instance;
-    instance = 0L;
+    instance = nullptr;
 }
 
 NetRC* NetRC::self()
@@ -258,7 +258,7 @@ bool NetRC::parse( int fd )
   char* buf = new char[NETRC_READ_BUF_SIZE];
   FILE* fstream = KDE_fdopen( fd,"rb" );
 
-  while ( fgets (buf, NETRC_READ_BUF_SIZE, fstream) != 0L )
+  while (fgets (buf, NETRC_READ_BUF_SIZE, fstream))
   {
     int pos = 0;
 

@@ -37,7 +37,7 @@ class TDEIO_EXPORT TDEIconCanvas: public TDEIconView
     TQ_OBJECT
 
 public:
-    TDEIconCanvas(TQWidget *parent=0L, const char *name=0L);
+    TDEIconCanvas(TQWidget *parent=nullptr, const char *name=nullptr);
     ~TDEIconCanvas();
 
     /**
@@ -96,12 +96,12 @@ public:
     /**
      * Constructs an icon selection dialog using the global iconloader.
      */
-    TDEIconDialog(TQWidget *parent=0L, const char *name=0L);
+    TDEIconDialog(TQWidget *parent=nullptr, const char *name=nullptr);
     /**
      * Constructs an icon selection dialog using a specific iconloader.
      */
-    TDEIconDialog(TDEIconLoader *loader, TQWidget *parent=0,
-	    const char *name=0);
+    TDEIconDialog(TDEIconLoader *loader, TQWidget *parent=nullptr,
+	    const char *name=nullptr);
     /**
      * Destructs the dialog.
      */
@@ -203,7 +203,7 @@ public:
     static TQString getIcon(TDEIcon::Group group=TDEIcon::Desktop,
                            TDEIcon::Context context=TDEIcon::Application,
                            bool strictIconSize=false, int iconSize = 0,
-                           bool user=false, TQWidget *parent=0,
+                           bool user=false, TQWidget *parent=nullptr,
                            const TQString &caption=TQString::null);
 
 signals:
@@ -265,12 +265,12 @@ public:
     /**
      * Constructs a TDEIconButton using the global iconloader.
      */
-    TDEIconButton(TQWidget *parent=0L, const char *name=0L);
+    TDEIconButton(TQWidget *parent=nullptr, const char *name=nullptr);
 
     /**
      * Constructs a TDEIconButton using a specific TDEIconLoader.
      */
-    TDEIconButton(TDEIconLoader *loader, TQWidget *parent, const char *name=0L);
+    TDEIconButton(TDEIconLoader *loader, TQWidget *parent, const char *name=nullptr);
     /**
      * Destructs the button.
      */

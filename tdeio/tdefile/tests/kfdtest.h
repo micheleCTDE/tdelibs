@@ -15,7 +15,7 @@ class KFDTest : public TQObject
     TQ_OBJECT
 
 public:
-    KFDTest( const TQString& startDir, TQObject *parent = 0, const char *name = 0);
+    KFDTest( const TQString& startDir, TQObject *parent = nullptr, const char *name = nullptr);
 
 public slots:
     void doit();

@@ -41,7 +41,7 @@
 class MetaPropsScrollView : public TQScrollView
 {
 public:
-    MetaPropsScrollView(TQWidget* parent = 0, const char* name = 0)
+    MetaPropsScrollView(TQWidget* parent = nullptr, const char* name = nullptr)
         : TQScrollView(parent, name)
     {
       setFrameStyle(TQFrame::NoFrame);
@@ -173,7 +173,7 @@ void KFileMetaPropsPlugin::createLayout()
                 readItems.append( item );
         }
 
-        KFileMetaInfoWidget* w = 0L;
+        KFileMetaInfoWidget* w = nullptr;
         // then first add the editable items to the layout
         for (TQValueList<KFileMetaInfoItem>::Iterator iit= editItems.begin(); 
                 iit!=editItems.end(); ++iit)
@@ -193,7 +193,7 @@ void KFileMetaPropsPlugin::createLayout()
         {
             TQLabel* l = new TQLabel((*iit).translatedKey() + ":", groupBox);
             l->setAlignment( AlignAuto | AlignTop | ExpandTabs );
-            (new KFileMetaInfoWidget(*iit, KFileMetaInfoWidget::ReadOnly, 0L, groupBox));
+            (new KFileMetaInfoWidget(*iit, KFileMetaInfoWidget::ReadOnly, nullptr, groupBox));
         }
     }
 

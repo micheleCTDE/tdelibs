@@ -15,7 +15,7 @@ KFDTest::KFDTest( const TQString& startDir, TQObject *parent, const char *name )
 
 void KFDTest::doit()
 {
-    KFileDialog *dlg = new KFileDialog( m_startDir, TQString::null, 0L,
+    KFileDialog *dlg = new KFileDialog( m_startDir, TQString::null, nullptr,
                                         "file dialog", true );
     dlg->setMode( KFile::File);
     dlg->setOperationMode( KFileDialog::Saving );
@@ -25,7 +25,7 @@ void KFDTest::doit()
 
     if ( dlg->exec() == KDialog::Accepted )
     {
-        KMessageBox::information(0, TQString::fromLatin1("You selected the file: %1").arg( dlg->selectedURL().prettyURL() ));
+        KMessageBox::information(nullptr, TQString::fromLatin1("You selected the file: %1").arg( dlg->selectedURL().prettyURL() ));
     }
     
 //     tqApp->quit();

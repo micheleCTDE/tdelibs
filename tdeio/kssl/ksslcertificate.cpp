@@ -96,8 +96,8 @@ KSSLCertificate::KSSLCertificate() {
 	d->m_stateCached = false;
 	TDEGlobal::dirs()->addResourceType("kssl", TDEStandardDirs::kde_default("data") + "kssl");
 	#ifdef KSSL_HAVE_SSL
-		d->m_cert = NULL;
-		d->m_cert_crl = NULL;
+		d->m_cert = nullptr;
+		d->m_cert_crl = nullptr;
 	#endif
 }
 
@@ -107,8 +107,8 @@ KSSLCertificate::KSSLCertificate(const KSSLCertificate& x) {
 	d->m_stateCached = false;
 	TDEGlobal::dirs()->addResourceType("kssl", TDEStandardDirs::kde_default("data") + "kssl");
 	#ifdef KSSL_HAVE_SSL
-		d->m_cert = NULL;
-		d->m_cert_crl = NULL;
+		d->m_cert = nullptr;
+		d->m_cert_crl = nullptr;
 		setCert(KOSSL::self()->X509_dup(const_cast<KSSLCertificate&>(x).getCert()));
 		KSSLCertChain *c = x.d->_chain.replicate();
 		setChain(c->rawChain());
@@ -137,7 +137,7 @@ KSSLCertChain& KSSLCertificate::chain() {
 
 
 KSSLCertificate *KSSLCertificate::fromX509(X509 *x5) {
-KSSLCertificate *n = NULL;
+KSSLCertificate *n = nullptr;
 #ifdef KSSL_HAVE_SSL
 	if (x5) {
 		n = new KSSLCertificate;
@@ -149,17 +149,17 @@ return n;
 
 
 KSSLCertificate *KSSLCertificate::fromString(TQCString cert) {
-KSSLCertificate *n = NULL;
+KSSLCertificate *n = nullptr;
 #ifdef KSSL_HAVE_SSL
 	if (cert.length() == 0)
-		return NULL;
+		return nullptr;
 
 	TQByteArray qba, qbb = cert.copy();
 	KCodecs::base64Decode(qbb, qba);
 	unsigned char *qbap = reinterpret_cast<unsigned char *>(qba.data());
-	X509 *x5c = KOSSL::self()->d2i_X509(NULL, &qbap, qba.size());
+	X509 *x5c = KOSSL::self()->d2i_X509(nullptr, &qbap, qba.size());
 	if (!x5c) {
-		return NULL;
+		return nullptr;
 	}
 
 	n = new KSSLCertificate;
@@ -169,17 +169,17 @@ return n;
 }
 
 KSSLCertificate *KSSLCertificate::crlFromString(TQCString cert) {
-KSSLCertificate *n = NULL;
+KSSLCertificate *n = nullptr;
 #ifdef KSSL_HAVE_SSL
 	if (cert.length() == 0)
-		return NULL;
+		return nullptr;
 
 	TQByteArray qba, qbb = cert.copy();
 	KCodecs::base64Decode(qbb, qba);
 	unsigned char *qbap = reinterpret_cast<unsigned char *>(qba.data());
-	X509_CRL *x5c = KOSSL::self()->d2i_X509_CRL(NULL, &qbap, qba.size());
+	X509_CRL *x5c = KOSSL::self()->d2i_X509_CRL(nullptr, &qbap, qba.size());
 	if (!x5c) {
-		return NULL;
+		return nullptr;
 	}
 
 	n = new KSSLCertificate;
@@ -194,7 +194,7 @@ TQString KSSLCertificate::getSubject() const {
 TQString rc = "";
 
 #ifdef KSSL_HAVE_SSL
-	char *t = d->kossl->X509_NAME_oneline(d->kossl->X509_get_subject_name(d->m_cert), 0, 0);
+	char *t = d->kossl->X509_NAME_oneline(d->kossl->X509_get_subject_name(d->m_cert), nullptr, 0);
 	if (!t)
 		return rc;
 	rc = t;
@@ -225,8 +225,8 @@ TQString rc = "";
 char *s;
 int n, i;
 
-	const ASN1_BIT_STRING *signature = 0L;
-	const X509_ALGOR *sig_alg = 0L;
+	const ASN1_BIT_STRING *signature = nullptr;
+	const X509_ALGOR *sig_alg = nullptr;
 	d->kossl->X509_get0_signature(&signature, &sig_alg, d->m_cert);
 	i = d->kossl->OBJ_obj2nid(sig_alg->algorithm);
 	rc = i18n("Signature Algorithm: ");
@@ -360,7 +360,7 @@ return rc;
 
 TQString KSSLCertificate::getPublicKeyText() const {
 TQString rc = "";
-char *x = NULL;
+char *x = nullptr;
 
 #ifdef KSSL_HAVE_SSL
 	EVP_PKEY *pkey = d->kossl->X509_get_pubkey(d->m_cert);
@@ -371,9 +371,9 @@ char *x = NULL;
 				rc = i18n("Key type: RSA (%1 bit)") + "\n";
 
 				RSA *pkey_rsa = d->kossl->EVP_PKEY_get0_RSA(pkey);
-				const BIGNUM *bn_n = 0L;
-				const BIGNUM *bn_e = 0L;
-				d->kossl->RSA_get0_key(pkey_rsa, &bn_n, &bn_e, NULL);
+				const BIGNUM *bn_n = nullptr;
+				const BIGNUM *bn_e = nullptr;
+				d->kossl->RSA_get0_key(pkey_rsa, &bn_n, &bn_e, nullptr);
 				x = d->kossl->BN_bn2hex(bn_n);
 				rc += i18n("Modulus: ");
 				rc = rc.arg(strlen(x)*4);
@@ -397,12 +397,12 @@ char *x = NULL;
 				rc = i18n("Key type: DSA (%1 bit)") + "\n";
 
 				DSA *pkey_dsa = d->kossl->EVP_PKEY_get0_DSA(pkey);
-				const BIGNUM *bn_p = 0L;
-				const BIGNUM *bn_q = 0L;
-				const BIGNUM *bn_g = 0L;
-				const BIGNUM *bn_pub_key = 0L;
+				const BIGNUM *bn_p = nullptr;
+				const BIGNUM *bn_q = nullptr;
+				const BIGNUM *bn_g = nullptr;
+				const BIGNUM *bn_pub_key = nullptr;
 				d->kossl->DSA_get0_pqg(pkey_dsa, &bn_p, &bn_q, &bn_g);
-				d->kossl->DSA_get0_key(pkey_dsa, &bn_pub_key, NULL);
+				d->kossl->DSA_get0_key(pkey_dsa, &bn_pub_key, nullptr);
 
 				x = d->kossl->BN_bn2hex(bn_p);
 				rc += i18n("Prime: ");
@@ -468,7 +468,7 @@ TQString KSSLCertificate::getIssuer() const {
 TQString rc = "";
 
 #ifdef KSSL_HAVE_SSL
-	char *t = d->kossl->X509_NAME_oneline(d->kossl->X509_get_issuer_name(d->m_cert), 0, 0);
+	char *t = d->kossl->X509_NAME_oneline(d->kossl->X509_get_issuer_name(d->m_cert), nullptr, 0);
 
 	if (!t)
 		return rc;
@@ -601,7 +601,7 @@ X509 *KSSLCertificate::getCert() {
 #ifdef KSSL_HAVE_SSL
 	return d->m_cert;
 #endif
-return 0;
+return nullptr;
 }
 
 // pull in the callback.  It's common across multiple files but we want
@@ -660,7 +660,7 @@ KSSLCertificate::KSSLValidation KSSLCertificate::validate(KSSLCertificate::KSSLP
 // CRL files?  we don't do that yet
 KSSLCertificate::KSSLValidationList KSSLCertificate::validateVerbose(KSSLCertificate::KSSLPurpose purpose) 
 {
-	return validateVerbose(purpose, 0);
+	return validateVerbose(purpose, nullptr);
 }
 
 KSSLCertificate::KSSLValidationList KSSLCertificate::validateVerbose(KSSLCertificate::KSSLPurpose purpose, KSSLCertificate *ca)
@@ -740,7 +740,7 @@ KSSLCertificate::KSSLValidationList KSSLCertificate::validateVerbose(KSSLCertifi
 			continue;
 		}
 
-		d->kossl->X509_STORE_CTX_init(certStoreCTX, certStore, d->m_cert, NULL);
+		d->kossl->X509_STORE_CTX_init(certStoreCTX, certStore, d->m_cert, nullptr);
 		if (d->_chain.isValid()) {
 			d->kossl->X509_STORE_CTX_set0_untrusted(certStoreCTX, (STACK_OF(X509)*)d->_chain.rawChain());
 		}
@@ -750,7 +750,7 @@ KSSLCertificate::KSSLValidationList KSSLCertificate::validateVerbose(KSSLCertifi
 
 		d->kossl->X509_STORE_CTX_set_purpose(certStoreCTX, purposeToOpenSSL(purpose));
 
-		KSSL_X509CallBack_ca = ca ? ca->d->m_cert : 0;
+		KSSL_X509CallBack_ca = ca ? ca->d->m_cert : nullptr;
 		KSSL_X509CallBack_ca_found = false;
 
 		d->kossl->X509_STORE_CTX_set_error(certStoreCTX, X509_V_OK);
@@ -921,7 +921,7 @@ return TQString::null;
 
 TQDateTime KSSLCertificate::getQDTNotBefore() const {
 #ifdef KSSL_HAVE_SSL
-return ASN1_UTCTIME_QDateTime(d->kossl->X509_getm_notBefore(d->m_cert), NULL);
+return ASN1_UTCTIME_QDateTime(d->kossl->X509_getm_notBefore(d->m_cert), nullptr);
 #else
 return TQDateTime::currentDateTime();
 #endif
@@ -930,7 +930,7 @@ return TQDateTime::currentDateTime();
 
 TQDateTime KSSLCertificate::getQDTNotAfter() const {
 #ifdef KSSL_HAVE_SSL
-return ASN1_UTCTIME_QDateTime(d->kossl->X509_getm_notAfter(d->m_cert), NULL);
+return ASN1_UTCTIME_QDateTime(d->kossl->X509_getm_notAfter(d->m_cert), nullptr);
 #else
 return TQDateTime::currentDateTime();
 #endif
@@ -939,7 +939,7 @@ return TQDateTime::currentDateTime();
 
 TQDateTime KSSLCertificate::getQDTLastUpdate() const {
 #ifdef KSSL_HAVE_SSL
-return ASN1_UTCTIME_QDateTime((ASN1_UTCTIME*)d->kossl->X509_CRL_get0_lastUpdate(d->m_cert_crl), NULL);
+return ASN1_UTCTIME_QDateTime((ASN1_UTCTIME*)d->kossl->X509_CRL_get0_lastUpdate(d->m_cert_crl), nullptr);
 #else
 return TQDateTime::currentDateTime();
 #endif
@@ -948,7 +948,7 @@ return TQDateTime::currentDateTime();
 
 TQDateTime KSSLCertificate::getQDTNextUpdate() const {
 #ifdef KSSL_HAVE_SSL
-return ASN1_UTCTIME_QDateTime((ASN1_UTCTIME*)d->kossl->X509_CRL_get0_nextUpdate(d->m_cert_crl), NULL);
+return ASN1_UTCTIME_QDateTime((ASN1_UTCTIME*)d->kossl->X509_CRL_get0_nextUpdate(d->m_cert_crl), nullptr);
 #else
 return TQDateTime::currentDateTime();
 #endif
@@ -1027,7 +1027,7 @@ return i18n("The certificate is invalid.");
 TQByteArray KSSLCertificate::toDer() {
 TQByteArray qba;
 #ifdef KSSL_HAVE_SSL
-unsigned int certlen = d->kossl->i2d_X509(getCert(), NULL);
+unsigned int certlen = d->kossl->i2d_X509(getCert(), nullptr);
 unsigned char *cert = new unsigned char[certlen];
 unsigned char *p = cert;
 	// FIXME: return code!
@@ -1140,7 +1140,7 @@ bool KSSLCertificate::setCert(TQString& cert) {
 TQByteArray qba, qbb = cert.local8Bit().copy();
 	KCodecs::base64Decode(qbb, qba);
 	unsigned char *qbap = reinterpret_cast<unsigned char *>(qba.data());
-	X509 *x5c = KOSSL::self()->d2i_X509(NULL, &qbap, qba.size());
+	X509 *x5c = KOSSL::self()->d2i_X509(nullptr, &qbap, qba.size());
 	if (x5c) {
 		setCert(x5c);
 		return true;
@@ -1164,7 +1164,7 @@ TQStringList KSSLCertificate::subjAltNames() const {
 	TQStringList rc;
 #ifdef KSSL_HAVE_SSL
 	STACK_OF(GENERAL_NAME) *names;
-	names = (STACK_OF(GENERAL_NAME)*)d->kossl->X509_get_ext_d2i(d->m_cert, NID_subject_alt_name, 0, 0);
+	names = (STACK_OF(GENERAL_NAME)*)d->kossl->X509_get_ext_d2i(d->m_cert, NID_subject_alt_name, nullptr, nullptr);
 
 	if (!names) {
 		return rc;
@@ -1195,7 +1195,7 @@ TQDataStream& operator<<(TQDataStream& s, const KSSLCertificate& r) {
 TQStringList qsl;
 TQPtrList<KSSLCertificate> cl = const_cast<KSSLCertificate&>(r).chain().getChain();
 
-	for (KSSLCertificate *c = cl.first(); c != 0; c = cl.next()) {
+	for (KSSLCertificate *c = cl.first(); c != nullptr; c = cl.next()) {
 		qsl << c->toString();
 	}
 

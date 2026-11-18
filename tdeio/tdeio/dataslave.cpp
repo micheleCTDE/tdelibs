@@ -57,7 +57,7 @@ using namespace TDEIO;
 
 
 DataSlave::DataSlave() :
-	Slave(true, 0, "data", TQString::null)
+	Slave(true, nullptr, "data", TQString::null)
 {
   //kdDebug() << this << k_funcinfo << endl;
   _suspended = false;

@@ -35,8 +35,8 @@
 
 #define STRINGIFY(x) #x
 
-#define GET_CRYPTOLIB_SYMBOL(a) ((_cryptoLib->hasSymbol(a)) ? _cryptoLib->symbol(a) : NULL)
-#define GET_SSLLIB_SYMBOL(a) ((_sslLib->hasSymbol(a)) ? _sslLib->symbol(a) : NULL)
+#define GET_CRYPTOLIB_SYMBOL(a) ((_cryptoLib->hasSymbol(a)) ? _cryptoLib->symbol(a) : nullptr)
+#define GET_SSLLIB_SYMBOL(a) ((_sslLib->hasSymbol(a)) ? _sslLib->symbol(a) : nullptr)
 
 // taken from OpenSSL 1.1 header, used to call OPENSSL_init_crypto
 #if !defined(OPENSSL_INIT_ADD_ALL_CIPHERS)
@@ -47,215 +47,215 @@
 
 extern "C" {
 #ifdef KSSL_HAVE_SSL
-static int (*K_SSL_connect)     (SSL *) = 0L;
-static int (*K_SSL_accept)      (SSL *) = 0L;
-static int (*K_SSL_read)        (SSL *, void *, int) = 0L;
-static int (*K_SSL_write)       (SSL *, const void *, int) = 0L;
-static SSL *(*K_SSL_new)        (SSL_CTX *) = 0L;
-static void (*K_SSL_free)       (SSL *) = 0L;
-static int (*K_SSL_shutdown)    (SSL *) = 0L;
-static SSL_CTX *(*K_SSL_CTX_new)(SSL_METHOD *) = 0L;
-static void (*K_SSL_CTX_free)   (SSL_CTX *) = 0L;
-static int (*K_SSL_set_fd)      (SSL *, int) = 0L;
-static int (*K_SSL_pending)     (SSL *) = 0L;
-static int (*K_SSL_peek)        (SSL *, void *, int) = 0L;
-static int (*K_SSL_CTX_set_cipher_list)(SSL_CTX *, const char *) = 0L;
+static int (*K_SSL_connect)     (SSL *) = nullptr;
+static int (*K_SSL_accept)      (SSL *) = nullptr;
+static int (*K_SSL_read)        (SSL *, void *, int) = nullptr;
+static int (*K_SSL_write)       (SSL *, const void *, int) = nullptr;
+static SSL *(*K_SSL_new)        (SSL_CTX *) = nullptr;
+static void (*K_SSL_free)       (SSL *) = nullptr;
+static int (*K_SSL_shutdown)    (SSL *) = nullptr;
+static SSL_CTX *(*K_SSL_CTX_new)(SSL_METHOD *) = nullptr;
+static void (*K_SSL_CTX_free)   (SSL_CTX *) = nullptr;
+static int (*K_SSL_set_fd)      (SSL *, int) = nullptr;
+static int (*K_SSL_pending)     (SSL *) = nullptr;
+static int (*K_SSL_peek)        (SSL *, void *, int) = nullptr;
+static int (*K_SSL_CTX_set_cipher_list)(SSL_CTX *, const char *) = nullptr;
 static void (*K_SSL_CTX_set_verify)(SSL_CTX *, int,
-                         int (*)(int, X509_STORE_CTX *)) = 0L;
-static int (*K_SSL_use_certificate)(SSL *, X509 *) = 0L;
-static SSL_CIPHER *(*K_SSL_get_current_cipher)(SSL *) = 0L;
-static long (*K_SSL_set_options)(SSL *ssl, long options) = 0L;
-static int (*K_SSL_session_reused)(SSL *ssl) = 0L;
-static long (*K_SSL_ctrl)       (SSL *,int, long, void *) = 0L;
-static int (*K_RAND_egd)        (const char *) = 0L;
-static const char* (*K_RAND_file_name) (char *, size_t) = 0L;
-static int (*K_RAND_load_file)  (const char *, long) = 0L;
-static int (*K_RAND_write_file) (const char *) = 0L;
-static SSL_METHOD * (*K_TLSv1_client_method) () = 0L;
-static SSL_METHOD * (*K_SSLv2_client_method) () = 0L;
-static SSL_METHOD * (*K_SSLv3_client_method) () = 0L;
-static SSL_METHOD * (*K_TLS_client_method) () = 0L;
-static X509 * (*K_SSL_get_peer_certificate) (SSL *) = 0L;
-static int (*K_SSL_CIPHER_get_bits) (SSL_CIPHER *,int *) = 0L;
-static char * (*K_SSL_CIPHER_get_version) (SSL_CIPHER *) = 0L;
-static const char * (*K_SSL_CIPHER_get_name) (SSL_CIPHER *) = 0L;
-static char * (*K_SSL_CIPHER_description) (SSL_CIPHER *, char *, int) = 0L;
-static X509 * (*K_d2i_X509) (X509 **,unsigned char **,long) = 0L;
-static X509_CRL * (*K_d2i_X509_CRL) (X509_CRL **,unsigned char **,long) = 0L;
-static int (*K_i2d_X509) (X509 *,unsigned char **) = 0L;
-static int (*K_X509_cmp) (X509 *, X509 *) = 0L;
-static int (*K_X509_subject_name_cmp) (const X509 *, const X509 *) = 0L;
-static void (*K_X509_STORE_CTX_free) (X509_STORE_CTX *) = 0L;
-static int (*K_X509_verify_cert) (X509_STORE_CTX *) = 0L;
-static X509_STORE_CTX *(*K_X509_STORE_CTX_new) (void) = 0L;
-static void (*K_X509_STORE_free) (X509_STORE *) = 0L;
-static X509_STORE *(*K_X509_STORE_new) (void) = 0L;
-static void (*K_X509_free) (X509 *) = 0L;
-static void (*K_X509_CRL_free) (X509_CRL *) = 0L;
-static char *(*K_X509_NAME_oneline) (X509_NAME *,char *,int) = 0L;
-static X509_NAME *(*K_X509_get_subject_name) (X509 *) = 0L;
-static X509_NAME *(*K_X509_get_issuer_name) (X509 *) = 0L;
-static X509_LOOKUP *(*K_X509_STORE_add_lookup) (X509_STORE *, X509_LOOKUP_METHOD *) = 0L;
-static X509_LOOKUP_METHOD *(*K_X509_LOOKUP_file)(void) = 0L;
-static void (*K_X509_LOOKUP_free)(X509_LOOKUP *) = 0L;
-static int (*K_X509_LOOKUP_ctrl)(X509_LOOKUP *, int, const char *, long, char **) = 0L;
-static void (*K_X509_STORE_CTX_init)(X509_STORE_CTX *, X509_STORE *, X509 *, STACK_OF(X509) *) = 0L;
-static void (*K_CRYPTO_free)       (void *) = 0L;
-static X509* (*K_X509_dup)         (X509 *) = 0L;
+                         int (*)(int, X509_STORE_CTX *)) = nullptr;
+static int (*K_SSL_use_certificate)(SSL *, X509 *) = nullptr;
+static SSL_CIPHER *(*K_SSL_get_current_cipher)(SSL *) = nullptr;
+static long (*K_SSL_set_options)(SSL *ssl, long options) = nullptr;
+static int (*K_SSL_session_reused)(SSL *ssl) = nullptr;
+static long (*K_SSL_ctrl)       (SSL *,int, long, void *) = nullptr;
+static int (*K_RAND_egd)        (const char *) = nullptr;
+static const char* (*K_RAND_file_name) (char *, size_t) = nullptr;
+static int (*K_RAND_load_file)  (const char *, long) = nullptr;
+static int (*K_RAND_write_file) (const char *) = nullptr;
+static SSL_METHOD * (*K_TLSv1_client_method) () = nullptr;
+static SSL_METHOD * (*K_SSLv2_client_method) () = nullptr;
+static SSL_METHOD * (*K_SSLv3_client_method) () = nullptr;
+static SSL_METHOD * (*K_TLS_client_method) () = nullptr;
+static X509 * (*K_SSL_get_peer_certificate) (SSL *) = nullptr;
+static int (*K_SSL_CIPHER_get_bits) (SSL_CIPHER *,int *) = nullptr;
+static char * (*K_SSL_CIPHER_get_version) (SSL_CIPHER *) = nullptr;
+static const char * (*K_SSL_CIPHER_get_name) (SSL_CIPHER *) = nullptr;
+static char * (*K_SSL_CIPHER_description) (SSL_CIPHER *, char *, int) = nullptr;
+static X509 * (*K_d2i_X509) (X509 **,unsigned char **,long) = nullptr;
+static X509_CRL * (*K_d2i_X509_CRL) (X509_CRL **,unsigned char **,long) = nullptr;
+static int (*K_i2d_X509) (X509 *,unsigned char **) = nullptr;
+static int (*K_X509_cmp) (X509 *, X509 *) = nullptr;
+static int (*K_X509_subject_name_cmp) (const X509 *, const X509 *) = nullptr;
+static void (*K_X509_STORE_CTX_free) (X509_STORE_CTX *) = nullptr;
+static int (*K_X509_verify_cert) (X509_STORE_CTX *) = nullptr;
+static X509_STORE_CTX *(*K_X509_STORE_CTX_new) (void) = nullptr;
+static void (*K_X509_STORE_free) (X509_STORE *) = nullptr;
+static X509_STORE *(*K_X509_STORE_new) (void) = nullptr;
+static void (*K_X509_free) (X509 *) = nullptr;
+static void (*K_X509_CRL_free) (X509_CRL *) = nullptr;
+static char *(*K_X509_NAME_oneline) (X509_NAME *,char *,int) = nullptr;
+static X509_NAME *(*K_X509_get_subject_name) (X509 *) = nullptr;
+static X509_NAME *(*K_X509_get_issuer_name) (X509 *) = nullptr;
+static X509_LOOKUP *(*K_X509_STORE_add_lookup) (X509_STORE *, X509_LOOKUP_METHOD *) = nullptr;
+static X509_LOOKUP_METHOD *(*K_X509_LOOKUP_file)(void) = nullptr;
+static void (*K_X509_LOOKUP_free)(X509_LOOKUP *) = nullptr;
+static int (*K_X509_LOOKUP_ctrl)(X509_LOOKUP *, int, const char *, long, char **) = nullptr;
+static void (*K_X509_STORE_CTX_init)(X509_STORE_CTX *, X509_STORE *, X509 *, STACK_OF(X509) *) = nullptr;
+static void (*K_CRYPTO_free)       (void *) = nullptr;
+static X509* (*K_X509_dup)         (X509 *) = nullptr;
 static void (*K_X509_get0_signature)(const ASN1_BIT_STRING **psig,
-                                     const X509_ALGOR **palg, const X509 *x) = 0L;
-static BIO_METHOD *(*K_BIO_s_mem) (void) = 0L;
-static BIO* (*K_BIO_new) (BIO_METHOD *) = 0L;
-static BIO* (*K_BIO_new_fp)   (FILE *, int) = 0L;
-static BIO* (*K_BIO_new_mem_buf) (void *, int) = 0L;
-static int  (*K_BIO_free)           (BIO *) = 0L;
-static long (*K_BIO_ctrl) (BIO *,int,long,void *) = 0L;
-static int  (*K_BIO_write) (BIO *b, const void *data, int len) = 0L;
-static void* (*K_BIO_get_data) (BIO *a) = 0L;
+                                     const X509_ALGOR **palg, const X509 *x) = nullptr;
+static BIO_METHOD *(*K_BIO_s_mem) (void) = nullptr;
+static BIO* (*K_BIO_new) (BIO_METHOD *) = nullptr;
+static BIO* (*K_BIO_new_fp)   (FILE *, int) = nullptr;
+static BIO* (*K_BIO_new_mem_buf) (void *, int) = nullptr;
+static int  (*K_BIO_free)           (BIO *) = nullptr;
+static long (*K_BIO_ctrl) (BIO *,int,long,void *) = nullptr;
+static int  (*K_BIO_write) (BIO *b, const void *data, int len) = nullptr;
+static void* (*K_BIO_get_data) (BIO *a) = nullptr;
 static int (*K_PEM_ASN1_write_bio) (int (*)(),const char *,BIO *,char *,
                                    const EVP_CIPHER *,unsigned char *,int ,
-                                            pem_password_cb *, void *) = 0L;
-static int (*K_ASN1_item_i2d_fp)(ASN1_ITEM *,FILE *,unsigned char *) = 0L;
-static ASN1_ITEM *K_NETSCAPE_X509_it = 0L;
-static int (*K_X509_print_fp)  (FILE *, X509*) = 0L;
-static int (*K_i2d_PKCS12)  (PKCS12*, unsigned char**) = 0L;
-static int (*K_i2d_PKCS12_fp)  (FILE *, PKCS12*) = 0L;
-static int (*K_PKCS12_newpass) (PKCS12*, char*, char*) = 0L;
-static PKCS12* (*K_d2i_PKCS12_fp) (FILE*, PKCS12**) = 0L;
-static PKCS12* (*K_PKCS12_new) (void) = 0L;
-static void (*K_PKCS12_free) (PKCS12 *) = 0L;
+                                            pem_password_cb *, void *) = nullptr;
+static int (*K_ASN1_item_i2d_fp)(ASN1_ITEM *,FILE *,unsigned char *) = nullptr;
+static ASN1_ITEM *K_NETSCAPE_X509_it = nullptr;
+static int (*K_X509_print_fp)  (FILE *, X509*) = nullptr;
+static int (*K_i2d_PKCS12)  (PKCS12*, unsigned char**) = nullptr;
+static int (*K_i2d_PKCS12_fp)  (FILE *, PKCS12*) = nullptr;
+static int (*K_PKCS12_newpass) (PKCS12*, char*, char*) = nullptr;
+static PKCS12* (*K_d2i_PKCS12_fp) (FILE*, PKCS12**) = nullptr;
+static PKCS12* (*K_PKCS12_new) (void) = nullptr;
+static void (*K_PKCS12_free) (PKCS12 *) = nullptr;
 static int (*K_PKCS12_parse) (PKCS12*, const char *, EVP_PKEY**,
-                                             X509**, STACK_OF(X509)**) = 0L;
-static void (*K_EVP_PKEY_free) (EVP_PKEY *) = 0L;
-static EVP_PKEY* (*K_EVP_PKEY_new) () = 0L;
-static int (*K_EVP_PKEY_base_id)(const EVP_PKEY *pkey) = 0L;
-static RSA* (*K_EVP_PKEY_get0_RSA)(EVP_PKEY *pkey) = 0L;
-static DSA* (*K_EVP_PKEY_get0_DSA)(EVP_PKEY *pkey) = 0L;
-static void (*K_X509_REQ_free) (X509_REQ *) = 0L;
-static X509_REQ* (*K_X509_REQ_new) () = 0L;
-static int (*K_SSL_CTX_use_PrivateKey) (SSL_CTX*, EVP_PKEY*) = 0L;
-static int (*K_SSL_CTX_use_certificate) (SSL_CTX*, X509*) = 0L;
-static int (*K_SSL_get_error) (SSL*, int) = 0L;
-static STACK_OF(X509)* (*K_SSL_get_peer_cert_chain) (SSL*) = 0L;
-static void (*K_X509_STORE_CTX_set0_untrusted) (X509_STORE_CTX *, STACK_OF(X509)*) = 0L;
-static void (*K_X509_STORE_CTX_set_purpose) (X509_STORE_CTX *, int) = 0L;
-static void (*K_sk_free) (STACK*) = 0L;
-static int (*K_sk_num) (STACK*) = 0L;
-static char* (*K_sk_pop) (STACK*) = 0L;
-static char* (*K_sk_value) (STACK*, int) = 0L;
-static STACK* (*K_sk_new) (int (*)()) = 0L;
-static int (*K_sk_push) (STACK*, char*) = 0L;
-static STACK* (*K_sk_dup) (const STACK *) = 0L;
-static char * (*K_i2s_ASN1_INTEGER) (X509V3_EXT_METHOD *, ASN1_INTEGER *) =0L;
-static ASN1_INTEGER * (*K_X509_get_serialNumber) (X509 *) = 0L;
-static EVP_PKEY *(*K_X509_get_pubkey)(X509 *) = 0L;
-static int (*K_i2d_PublicKey)(EVP_PKEY *, unsigned char **) = 0L;
-static int (*K_X509_check_private_key)(X509 *, EVP_PKEY *) = 0L;
-static char * (*K_BN_bn2hex)(const BIGNUM *) = 0L;
-static int (*K_X509_digest)(const X509 *,const EVP_MD *, unsigned char *, unsigned int *) = 0L;
-static EVP_MD* (*K_EVP_md5)() = 0L;
-static void (*K_ASN1_INTEGER_free)(ASN1_INTEGER *) = 0L;
-static int (*K_OBJ_obj2nid)(ASN1_OBJECT *) = 0L;
-static const char * (*K_OBJ_nid2ln)(int) = 0L;
-static int (*K_X509_get_ext_count)(X509*) = 0L;
-static int (*K_X509_get_ext_by_NID)(X509*, int, int) = 0L;
-static int (*K_X509_get_ext_by_OBJ)(X509*,ASN1_OBJECT*,int) = 0L;
-static X509_EXTENSION *(*K_X509_get_ext)(X509*, int loc) = 0L;
-static X509_EXTENSION *(*K_X509_delete_ext)(X509*, int) = 0L;
-static int (*K_X509_add_ext)(X509*, X509_EXTENSION*, int) = 0L;
-static void *(*K_X509_get_ext_d2i)(X509*, int, int*, int*) = 0L;
-static char *(*K_i2s_ASN1_OCTET_STRING)(X509V3_EXT_METHOD*, ASN1_OCTET_STRING*) = 0L;
-static int (*K_ASN1_BIT_STRING_get_bit)(ASN1_BIT_STRING*, int) = 0L;
-static PKCS7 *(*K_PKCS7_new)() = 0L;
-static void (*K_PKCS7_free)(PKCS7*) = 0L;
-static void (*K_PKCS7_content_free)(PKCS7*) = 0L;
-static int (*K_i2d_PKCS7)(PKCS7*, unsigned char**) = 0L;
-static PKCS7 *(*K_d2i_PKCS7)(PKCS7**, unsigned char**,long) = 0L;
-static int (*K_i2d_PKCS7_fp)(FILE*,PKCS7*) = 0L;
-static PKCS7* (*K_d2i_PKCS7_fp)(FILE*,PKCS7**) = 0L;
-static int (*K_i2d_PKCS7_bio)(BIO *bp,PKCS7 *p7) = 0L;
-static PKCS7 *(*K_d2i_PKCS7_bio)(BIO *bp,PKCS7 **p7) = 0L;
-static PKCS7* (*K_PKCS7_dup)(PKCS7*) = 0L;
-static STACK_OF(X509_NAME) *(*K_SSL_load_client_CA_file)(const char*) = 0L;
-static STACK_OF(X509_INFO) *(*K_PEM_X509_INFO_read)(FILE*, STACK_OF(X509_INFO)*, pem_password_cb*, void*) = 0L;
-static char *(*K_ASN1_d2i_fp)(char *(*)(),char *(*)(),FILE*,unsigned char**) = 0L;
-static X509 *(*K_X509_new)() = 0L;
-static int (*K_X509_PURPOSE_get_count)() = 0L;
-static int (*K_X509_PURPOSE_get_id)(X509_PURPOSE *) = 0L;
-static int (*K_X509_check_purpose)(X509*,int,int) = 0L;
-static X509_PURPOSE* (*K_X509_PURPOSE_get0)(int) = 0L;
-static int (*K_EVP_PKEY_assign)(EVP_PKEY*, int, char*) = 0L;
-static int (*K_X509_REQ_set_pubkey)(X509_REQ*, EVP_PKEY*) = 0L;
-static void (*K_RSA_get0_key)(const RSA *r, const BIGNUM **n, const BIGNUM **e, const BIGNUM **d) = 0L;
-static RSA *(*K_RSA_generate_key)(int, unsigned long, void (*)(int,int,void *), void *) = 0L;
-static void (*K_DSA_get0_pqg)(const DSA *d, const BIGNUM **p, const BIGNUM **q, const BIGNUM **g) = 0L;
-static void (*K_DSA_get0_key)(const DSA *d, const BIGNUM **pub_key, const BIGNUM **priv_key) = 0L;
-static int (*K_i2d_X509_REQ_fp)(FILE*, X509_REQ*) = 0L;
-static void (*K_ERR_clear_error)() = 0L;
-static unsigned long (*K_ERR_get_error)() = 0L;
-static void (*K_ERR_print_errors_fp)(FILE*) = 0L;
-static PKCS7 *(*K_PKCS7_sign)(X509*, EVP_PKEY*, STACK_OF(X509)*, BIO*, int) = 0L;
-static int (*K_PKCS7_verify)(PKCS7*,STACK_OF(X509)*,X509_STORE*,BIO*,BIO*,int) = 0L;
-static STACK_OF(X509) *(*K_PKCS7_get0_signers)(PKCS7 *, STACK_OF(X509) *, int) = 0L;
-static PKCS7 *(*K_PKCS7_encrypt)(STACK_OF(X509) *, BIO *, EVP_CIPHER *, int) = 0L;
-static int (*K_PKCS7_decrypt)(PKCS7 *, EVP_PKEY *, X509 *, BIO *, int) = 0L;
-static SSL_SESSION* (*K_SSL_get1_session)(SSL*) = 0L;
-static void (*K_SSL_SESSION_free)(SSL_SESSION*) = 0L;
-static int (*K_SSL_set_session)(SSL*,SSL_SESSION*) = 0L;
-static SSL_SESSION* (*K_d2i_SSL_SESSION)(SSL_SESSION**,unsigned char**, long) = 0L;
-static int (*K_i2d_SSL_SESSION)(SSL_SESSION*,unsigned char**) = 0L;
-static STACK *(*K_X509_get1_email)(X509 *x) = 0L;
-static void (*K_X509_email_free)(STACK *sk) = 0L;
-static EVP_CIPHER *(*K_EVP_des_ede3_cbc)() = 0L;
-static EVP_CIPHER *(*K_EVP_des_cbc)() = 0L;
-static EVP_CIPHER *(*K_EVP_rc2_cbc)() = 0L;
-static EVP_CIPHER *(*K_EVP_rc2_64_cbc)() = 0L;
-static EVP_CIPHER *(*K_EVP_rc2_40_cbc)() = 0L;
-static int (*K_i2d_PrivateKey_fp)(FILE*,EVP_PKEY*) = 0L;
-static int (*K_i2d_PKCS8PrivateKey_fp)(FILE*, EVP_PKEY*, const EVP_CIPHER*, char*, int, pem_password_cb*, void*) = 0L;
-static void (*K_RSA_free)(RSA*) = 0L;
-static EVP_CIPHER *(*K_EVP_bf_cbc)() = 0L;
-static int (*K_X509_REQ_sign)(X509_REQ*, EVP_PKEY*, const EVP_MD*) = 0L;
-static int (*K_X509_NAME_add_entry_by_txt)(X509_NAME*, char*, int, unsigned char*, int, int, int) = 0L;
-static X509_NAME *(*K_X509_NAME_new)() = 0L;
-static int (*K_X509_REQ_set_subject_name)(X509_REQ*,X509_NAME*) = 0L;
-static unsigned char *(*K_ASN1_STRING_data)(ASN1_STRING*) = 0L;
-static const unsigned char *(*K_ASN1_STRING_get0_data)(const ASN1_STRING*) = 0L;
-static int (*K_ASN1_STRING_length)(const ASN1_STRING*) = 0L;
-static ASN1_OCTET_STRING *(*K_ASN1_OCTET_STRING_new)() = 0L;
-static void (*K_ASN1_OCTET_STRING_free)(ASN1_OCTET_STRING *) = 0L;
-static int (*K_ASN1_OCTET_STRING_set)(ASN1_OCTET_STRING *, const unsigned char *, int) = 0L;
-static STACK_OF(SSL_CIPHER) *(*K_SSL_get_ciphers)(const SSL *ssl) = 0L;
-static const ASN1_TIME* (*K_X509_CRL_get0_lastUpdate)(const X509_CRL *crl) = 0L;
-static const ASN1_TIME* (*K_X509_CRL_get0_nextUpdate)(const X509_CRL *crl) = 0L;
-static X509* (*K_X509_STORE_CTX_get_current_cert)(X509_STORE_CTX *ctx) = 0L;
-static int (*K_X509_STORE_CTX_get_error)(X509_STORE_CTX *ctx) = 0L;
-static int (*K_X509_STORE_CTX_get_error_depth)(X509_STORE_CTX *ctx) = 0L;
-static void (*K_X509_STORE_CTX_set_error)(X509_STORE_CTX *ctx, int s) = 0L;
+                                             X509**, STACK_OF(X509)**) = nullptr;
+static void (*K_EVP_PKEY_free) (EVP_PKEY *) = nullptr;
+static EVP_PKEY* (*K_EVP_PKEY_new) () = nullptr;
+static int (*K_EVP_PKEY_base_id)(const EVP_PKEY *pkey) = nullptr;
+static RSA* (*K_EVP_PKEY_get0_RSA)(EVP_PKEY *pkey) = nullptr;
+static DSA* (*K_EVP_PKEY_get0_DSA)(EVP_PKEY *pkey) = nullptr;
+static void (*K_X509_REQ_free) (X509_REQ *) = nullptr;
+static X509_REQ* (*K_X509_REQ_new) () = nullptr;
+static int (*K_SSL_CTX_use_PrivateKey) (SSL_CTX*, EVP_PKEY*) = nullptr;
+static int (*K_SSL_CTX_use_certificate) (SSL_CTX*, X509*) = nullptr;
+static int (*K_SSL_get_error) (SSL*, int) = nullptr;
+static STACK_OF(X509)* (*K_SSL_get_peer_cert_chain) (SSL*) = nullptr;
+static void (*K_X509_STORE_CTX_set0_untrusted) (X509_STORE_CTX *, STACK_OF(X509)*) = nullptr;
+static void (*K_X509_STORE_CTX_set_purpose) (X509_STORE_CTX *, int) = nullptr;
+static void (*K_sk_free) (STACK*) = nullptr;
+static int (*K_sk_num) (STACK*) = nullptr;
+static char* (*K_sk_pop) (STACK*) = nullptr;
+static char* (*K_sk_value) (STACK*, int) = nullptr;
+static STACK* (*K_sk_new) (int (*)()) = nullptr;
+static int (*K_sk_push) (STACK*, char*) = nullptr;
+static STACK* (*K_sk_dup) (const STACK *) = nullptr;
+static char * (*K_i2s_ASN1_INTEGER) (X509V3_EXT_METHOD *, ASN1_INTEGER *) =nullptr;
+static ASN1_INTEGER * (*K_X509_get_serialNumber) (X509 *) = nullptr;
+static EVP_PKEY *(*K_X509_get_pubkey)(X509 *) = nullptr;
+static int (*K_i2d_PublicKey)(EVP_PKEY *, unsigned char **) = nullptr;
+static int (*K_X509_check_private_key)(X509 *, EVP_PKEY *) = nullptr;
+static char * (*K_BN_bn2hex)(const BIGNUM *) = nullptr;
+static int (*K_X509_digest)(const X509 *,const EVP_MD *, unsigned char *, unsigned int *) = nullptr;
+static EVP_MD* (*K_EVP_md5)() = nullptr;
+static void (*K_ASN1_INTEGER_free)(ASN1_INTEGER *) = nullptr;
+static int (*K_OBJ_obj2nid)(ASN1_OBJECT *) = nullptr;
+static const char * (*K_OBJ_nid2ln)(int) = nullptr;
+static int (*K_X509_get_ext_count)(X509*) = nullptr;
+static int (*K_X509_get_ext_by_NID)(X509*, int, int) = nullptr;
+static int (*K_X509_get_ext_by_OBJ)(X509*,ASN1_OBJECT*,int) = nullptr;
+static X509_EXTENSION *(*K_X509_get_ext)(X509*, int loc) = nullptr;
+static X509_EXTENSION *(*K_X509_delete_ext)(X509*, int) = nullptr;
+static int (*K_X509_add_ext)(X509*, X509_EXTENSION*, int) = nullptr;
+static void *(*K_X509_get_ext_d2i)(X509*, int, int*, int*) = nullptr;
+static char *(*K_i2s_ASN1_OCTET_STRING)(X509V3_EXT_METHOD*, ASN1_OCTET_STRING*) = nullptr;
+static int (*K_ASN1_BIT_STRING_get_bit)(ASN1_BIT_STRING*, int) = nullptr;
+static PKCS7 *(*K_PKCS7_new)() = nullptr;
+static void (*K_PKCS7_free)(PKCS7*) = nullptr;
+static void (*K_PKCS7_content_free)(PKCS7*) = nullptr;
+static int (*K_i2d_PKCS7)(PKCS7*, unsigned char**) = nullptr;
+static PKCS7 *(*K_d2i_PKCS7)(PKCS7**, unsigned char**,long) = nullptr;
+static int (*K_i2d_PKCS7_fp)(FILE*,PKCS7*) = nullptr;
+static PKCS7* (*K_d2i_PKCS7_fp)(FILE*,PKCS7**) = nullptr;
+static int (*K_i2d_PKCS7_bio)(BIO *bp,PKCS7 *p7) = nullptr;
+static PKCS7 *(*K_d2i_PKCS7_bio)(BIO *bp,PKCS7 **p7) = nullptr;
+static PKCS7* (*K_PKCS7_dup)(PKCS7*) = nullptr;
+static STACK_OF(X509_NAME) *(*K_SSL_load_client_CA_file)(const char*) = nullptr;
+static STACK_OF(X509_INFO) *(*K_PEM_X509_INFO_read)(FILE*, STACK_OF(X509_INFO)*, pem_password_cb*, void*) = nullptr;
+static char *(*K_ASN1_d2i_fp)(char *(*)(),char *(*)(),FILE*,unsigned char**) = nullptr;
+static X509 *(*K_X509_new)() = nullptr;
+static int (*K_X509_PURPOSE_get_count)() = nullptr;
+static int (*K_X509_PURPOSE_get_id)(X509_PURPOSE *) = nullptr;
+static int (*K_X509_check_purpose)(X509*,int,int) = nullptr;
+static X509_PURPOSE* (*K_X509_PURPOSE_get0)(int) = nullptr;
+static int (*K_EVP_PKEY_assign)(EVP_PKEY*, int, char*) = nullptr;
+static int (*K_X509_REQ_set_pubkey)(X509_REQ*, EVP_PKEY*) = nullptr;
+static void (*K_RSA_get0_key)(const RSA *r, const BIGNUM **n, const BIGNUM **e, const BIGNUM **d) = nullptr;
+static RSA *(*K_RSA_generate_key)(int, unsigned long, void (*)(int,int,void *), void *) = nullptr;
+static void (*K_DSA_get0_pqg)(const DSA *d, const BIGNUM **p, const BIGNUM **q, const BIGNUM **g) = nullptr;
+static void (*K_DSA_get0_key)(const DSA *d, const BIGNUM **pub_key, const BIGNUM **priv_key) = nullptr;
+static int (*K_i2d_X509_REQ_fp)(FILE*, X509_REQ*) = nullptr;
+static void (*K_ERR_clear_error)() = nullptr;
+static unsigned long (*K_ERR_get_error)() = nullptr;
+static void (*K_ERR_print_errors_fp)(FILE*) = nullptr;
+static PKCS7 *(*K_PKCS7_sign)(X509*, EVP_PKEY*, STACK_OF(X509)*, BIO*, int) = nullptr;
+static int (*K_PKCS7_verify)(PKCS7*,STACK_OF(X509)*,X509_STORE*,BIO*,BIO*,int) = nullptr;
+static STACK_OF(X509) *(*K_PKCS7_get0_signers)(PKCS7 *, STACK_OF(X509) *, int) = nullptr;
+static PKCS7 *(*K_PKCS7_encrypt)(STACK_OF(X509) *, BIO *, EVP_CIPHER *, int) = nullptr;
+static int (*K_PKCS7_decrypt)(PKCS7 *, EVP_PKEY *, X509 *, BIO *, int) = nullptr;
+static SSL_SESSION* (*K_SSL_get1_session)(SSL*) = nullptr;
+static void (*K_SSL_SESSION_free)(SSL_SESSION*) = nullptr;
+static int (*K_SSL_set_session)(SSL*,SSL_SESSION*) = nullptr;
+static SSL_SESSION* (*K_d2i_SSL_SESSION)(SSL_SESSION**,unsigned char**, long) = nullptr;
+static int (*K_i2d_SSL_SESSION)(SSL_SESSION*,unsigned char**) = nullptr;
+static STACK *(*K_X509_get1_email)(X509 *x) = nullptr;
+static void (*K_X509_email_free)(STACK *sk) = nullptr;
+static EVP_CIPHER *(*K_EVP_des_ede3_cbc)() = nullptr;
+static EVP_CIPHER *(*K_EVP_des_cbc)() = nullptr;
+static EVP_CIPHER *(*K_EVP_rc2_cbc)() = nullptr;
+static EVP_CIPHER *(*K_EVP_rc2_64_cbc)() = nullptr;
+static EVP_CIPHER *(*K_EVP_rc2_40_cbc)() = nullptr;
+static int (*K_i2d_PrivateKey_fp)(FILE*,EVP_PKEY*) = nullptr;
+static int (*K_i2d_PKCS8PrivateKey_fp)(FILE*, EVP_PKEY*, const EVP_CIPHER*, char*, int, pem_password_cb*, void*) = nullptr;
+static void (*K_RSA_free)(RSA*) = nullptr;
+static EVP_CIPHER *(*K_EVP_bf_cbc)() = nullptr;
+static int (*K_X509_REQ_sign)(X509_REQ*, EVP_PKEY*, const EVP_MD*) = nullptr;
+static int (*K_X509_NAME_add_entry_by_txt)(X509_NAME*, char*, int, unsigned char*, int, int, int) = nullptr;
+static X509_NAME *(*K_X509_NAME_new)() = nullptr;
+static int (*K_X509_REQ_set_subject_name)(X509_REQ*,X509_NAME*) = nullptr;
+static unsigned char *(*K_ASN1_STRING_data)(ASN1_STRING*) = nullptr;
+static const unsigned char *(*K_ASN1_STRING_get0_data)(const ASN1_STRING*) = nullptr;
+static int (*K_ASN1_STRING_length)(const ASN1_STRING*) = nullptr;
+static ASN1_OCTET_STRING *(*K_ASN1_OCTET_STRING_new)() = nullptr;
+static void (*K_ASN1_OCTET_STRING_free)(ASN1_OCTET_STRING *) = nullptr;
+static int (*K_ASN1_OCTET_STRING_set)(ASN1_OCTET_STRING *, const unsigned char *, int) = nullptr;
+static STACK_OF(SSL_CIPHER) *(*K_SSL_get_ciphers)(const SSL *ssl) = nullptr;
+static const ASN1_TIME* (*K_X509_CRL_get0_lastUpdate)(const X509_CRL *crl) = nullptr;
+static const ASN1_TIME* (*K_X509_CRL_get0_nextUpdate)(const X509_CRL *crl) = nullptr;
+static X509* (*K_X509_STORE_CTX_get_current_cert)(X509_STORE_CTX *ctx) = nullptr;
+static int (*K_X509_STORE_CTX_get_error)(X509_STORE_CTX *ctx) = nullptr;
+static int (*K_X509_STORE_CTX_get_error_depth)(X509_STORE_CTX *ctx) = nullptr;
+static void (*K_X509_STORE_CTX_set_error)(X509_STORE_CTX *ctx, int s) = nullptr;
 static void (*K_X509_STORE_set_verify_cb)(X509_STORE *ctx,
-                                          X509_STORE_CTX_verify_cb verify_cb) = 0L;
-static STACK_OF(X509_OBJECT)* (*K_X509_STORE_get0_objects)(X509_STORE *v) = 0L;
-static X509_LOOKUP_TYPE (*K_X509_OBJECT_get_type)(const X509_OBJECT *a) = 0L;
-static X509* (*K_X509_OBJECT_get0_X509)(const X509_OBJECT *a) = 0L;
-static ASN1_TIME* (*K_X509_getm_notAfter)(const X509 *x) = 0L;
-static ASN1_TIME* (*K_X509_getm_notBefore)(const X509 *x) = 0L;
+                                          X509_STORE_CTX_verify_cb verify_cb) = nullptr;
+static STACK_OF(X509_OBJECT)* (*K_X509_STORE_get0_objects)(X509_STORE *v) = nullptr;
+static X509_LOOKUP_TYPE (*K_X509_OBJECT_get_type)(const X509_OBJECT *a) = nullptr;
+static X509* (*K_X509_OBJECT_get0_X509)(const X509_OBJECT *a) = nullptr;
+static ASN1_TIME* (*K_X509_getm_notAfter)(const X509 *x) = nullptr;
+static ASN1_TIME* (*K_X509_getm_notBefore)(const X509 *x) = nullptr;
 #endif
 }
 
 
 bool KOpenSSLProxy::hasLibSSL() const {
-   return _sslLib != 0L;
+   return _sslLib != nullptr;
 }
 
 
 bool KOpenSSLProxy::hasLibCrypto() const {
-   return _cryptoLib != 0L;
+   return _cryptoLib != nullptr;
 }
 
 
 void KOpenSSLProxy::destroy() {
   delete this;
-  _me = 0L;
+  _me = nullptr;
 }
 
 #ifdef __OpenBSD__
@@ -269,13 +269,13 @@ static TQString findMostRecentLib(TQString dir, TQString name)
        TQString filter = "lib"+name+".so.*";
        TQDir d(dir, filter);
        if (!d.exists())
-               return 0L;
+               return TQString::null;
        TQStringList l = d.entryList();
 
        // Find the best one
        int bestmaj = -1;
        int bestmin = -1;
-       TQString best = 0L;
+       TQString best = TQString::null;
        // where do we start
        uint s = filter.length()-1;
        for (TQStringList::Iterator it = l.begin(); it != l.end(); ++it) {
@@ -297,7 +297,7 @@ static TQString findMostRecentLib(TQString dir, TQString name)
                }
        }
        if (best.isNull())
-               return 0L;
+               return TQString::null;
        else
                return dir+"/"+best;
 }
@@ -310,8 +310,8 @@ _ok = false;
 TQStringList libpaths, libnamesc, libnamess;
 TDEConfig *cfg;
 
-   _cryptoLib = 0L;
-   _sslLib = 0L;
+   _cryptoLib = nullptr;
+   _sslLib = nullptr;
 
    cfg = new TDEConfig("cryptodefaults", false, false);
    cfg->setGroup("OpenSSL");
@@ -675,12 +675,12 @@ TDEConfig *cfg;
       if (x) {
         // OpenSSL >= 1.1
         if (_cryptoLib) {
-          ((int (*)(unsigned long long, void*))x)(0, NULL);
+          ((int (*)(unsigned long long, void*))x)(0, nullptr);
           x = GET_CRYPTOLIB_SYMBOL("OPENSSL_init_crypto");
           if (x) ((int (*)(unsigned long long, void*))x)(OPENSSL_INIT_ADD_ALL_CIPHERS
                                                     | OPENSSL_INIT_ADD_ALL_DIGESTS
                                                     | OPENSSL_INIT_LOAD_CONFIG,
-                                                    NULL);
+                                                    nullptr);
         }
       }
       else {
@@ -722,7 +722,7 @@ TDEConfig *cfg;
 }
 
 
-KOpenSSLProxy* KOpenSSLProxy::_me = 0L;
+KOpenSSLProxy* KOpenSSLProxy::_me = nullptr;
 static KStaticDeleter<KOpenSSLProxy> medProxy;
 
 
@@ -734,7 +734,7 @@ KOpenSSLProxy::~KOpenSSLProxy() {
    if (_cryptoLib) {
 	_cryptoLib->unload();
    }
-   medProxy.setObject(0);
+   medProxy.setObject(nullptr);
 }
 
 
@@ -790,7 +790,7 @@ int KOpenSSLProxy::SSL_write(SSL *ssl, const void *buf, int num) {
 SSL *KOpenSSLProxy::SSL_new(SSL_CTX *ctx) {
    if (K_SSL_new) return (K_SSL_new)(ctx);
    kdWarning() << "SSL_new not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -810,7 +810,7 @@ int KOpenSSLProxy::SSL_shutdown(SSL *ssl) {
 SSL_CTX *KOpenSSLProxy::SSL_CTX_new(SSL_METHOD *method) {
    if (K_SSL_CTX_new) return (K_SSL_CTX_new)(method);
    kdWarning() << "SSL_CTX_new not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -858,7 +858,7 @@ int KOpenSSLProxy::SSL_use_certificate(SSL *ssl, X509 *x) {
 SSL_CIPHER *KOpenSSLProxy::SSL_get_current_cipher(SSL *ssl) {
    if (K_SSL_get_current_cipher) return (K_SSL_get_current_cipher)(ssl);
    kdWarning() << "SSL_get_current_cipher not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -893,35 +893,35 @@ int KOpenSSLProxy::RAND_egd(const char *path) {
 SSL_METHOD *KOpenSSLProxy::TLSv1_client_method() {
    if (K_TLSv1_client_method) return (K_TLSv1_client_method)();
    kdWarning() << "TLSv1_client_method not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 SSL_METHOD *KOpenSSLProxy::SSLv2_client_method() {
    if (K_SSLv2_client_method) return (K_SSLv2_client_method)();
    kdWarning() << "SSLv2_client_method not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 SSL_METHOD *KOpenSSLProxy::SSLv3_client_method() {
    if (K_SSLv3_client_method) return (K_SSLv3_client_method)();
    kdWarning() << "SSLv3_client_method not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 SSL_METHOD *KOpenSSLProxy::TLS_client_method() {
    if (K_TLS_client_method) return (K_TLS_client_method)();
    kdWarning() << "TLS_client_method not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 X509 *KOpenSSLProxy::SSL_get_peer_certificate(SSL *s) {
    if (K_SSL_get_peer_certificate) return (K_SSL_get_peer_certificate)(s);
    kdWarning() << "SSL_get_peer_certificate not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -935,35 +935,35 @@ int KOpenSSLProxy::SSL_CIPHER_get_bits(SSL_CIPHER *c,int *alg_bits) {
 char * KOpenSSLProxy::SSL_CIPHER_get_version(SSL_CIPHER *c) {
    if (K_SSL_CIPHER_get_version) return (K_SSL_CIPHER_get_version)(c);
    kdWarning() << "SSL_CIPHER_get_version not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 const char * KOpenSSLProxy::SSL_CIPHER_get_name(SSL_CIPHER *c) {
    if (K_SSL_CIPHER_get_name) return (K_SSL_CIPHER_get_name)(c);
    kdWarning() << "SSL_CIPHER_get_name not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 char * KOpenSSLProxy::SSL_CIPHER_description(SSL_CIPHER *c,char *buf,int size) {
    if (K_SSL_CIPHER_description) return (K_SSL_CIPHER_description)(c,buf,size);
    kdWarning() << "SSL_CIPHER_description not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 X509 * KOpenSSLProxy::d2i_X509(X509 **a,unsigned char **pp,long length) {
    if (K_d2i_X509) return (K_d2i_X509)(a,pp,length);
    kdWarning() << "d2i_X509 not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 X509_CRL * KOpenSSLProxy::d2i_X509_CRL(X509_CRL **a,unsigned char **pp,long length) {
    if (K_d2i_X509_CRL) return (K_d2i_X509_CRL)(a,pp,length);
    kdWarning() << "d2i_X509_CRL not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -991,7 +991,7 @@ int KOpenSSLProxy::X509_subject_name_cmp(const X509 *a, const X509 *b) {
 X509_STORE *KOpenSSLProxy::X509_STORE_new(void) {
    if (K_X509_STORE_new) return (K_X509_STORE_new)();
    kdWarning() << "X509_STORE_new not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1004,7 +1004,7 @@ void KOpenSSLProxy::X509_STORE_free(X509_STORE *v) {
 X509_STORE_CTX *KOpenSSLProxy::X509_STORE_CTX_new(void) {
    if (K_X509_STORE_CTX_new) return (K_X509_STORE_CTX_new)();
    kdWarning() << "X509_STORE_CTX_new not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1036,35 +1036,35 @@ void KOpenSSLProxy::X509_CRL_free(X509_CRL *a) {
 char *KOpenSSLProxy::X509_NAME_oneline(X509_NAME *a,char *buf,int size) {
    if (K_X509_NAME_oneline) return (K_X509_NAME_oneline)(a,buf,size);
    kdWarning() << "X509_NAME_online not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 X509_NAME *KOpenSSLProxy::X509_get_subject_name(X509 *a) {
    if (K_X509_get_subject_name) return (K_X509_get_subject_name)(a);
    kdWarning() << "X509_get_subject not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 X509_NAME *KOpenSSLProxy::X509_get_issuer_name(X509 *a) {
    if (K_X509_get_issuer_name) return (K_X509_get_issuer_name)(a);
    kdWarning() << "X509_get_issuer not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 X509_LOOKUP *KOpenSSLProxy::X509_STORE_add_lookup(X509_STORE *v, X509_LOOKUP_METHOD *m) {
    if (K_X509_STORE_add_lookup) return (K_X509_STORE_add_lookup)(v,m);
    kdWarning() << "X509_STORE_add_lookup not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 X509_LOOKUP_METHOD *KOpenSSLProxy::X509_LOOKUP_file(void) {
    if (K_X509_LOOKUP_file) return (K_X509_LOOKUP_file)();
    kdWarning() << "X509_LOOKUP_file not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1096,7 +1096,7 @@ void KOpenSSLProxy::CRYPTO_free(void *x) {
 X509 *KOpenSSLProxy::X509_dup(X509 *x509) {
    if (K_X509_dup) return (K_X509_dup)(x509);
    kdWarning() << "X509_dup not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1113,28 +1113,28 @@ void KOpenSSLProxy::X509_get0_signature(const ASN1_BIT_STRING **psig,
 BIO *KOpenSSLProxy::BIO_new(BIO_METHOD *type) {
     if (K_BIO_new) return (K_BIO_new)(type);
     kdWarning() << "BIO_new not defined!" << endl;
-    return 0L;
+    return nullptr;
 }
 
 
 BIO_METHOD *KOpenSSLProxy::BIO_s_mem(void) {
     if (K_BIO_s_mem) return (K_BIO_s_mem)();
     kdWarning() << "BIO_s_mem not defined!" << endl;
-    return 0L;
+    return nullptr;
 }
 
 
 BIO *KOpenSSLProxy::BIO_new_fp(FILE *stream, int close_flag) {
    if (K_BIO_new_fp) return (K_BIO_new_fp)(stream, close_flag);
    kdWarning() << "BIO_new_fp not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 BIO *KOpenSSLProxy::BIO_new_mem_buf(void *buf, int len) {
     if (K_BIO_new_mem_buf) return (K_BIO_new_mem_buf)(buf,len);
     kdWarning() << "BIO_new_mem_buf not defined!" << endl;
-    return 0L;
+    return nullptr;
 }
 
 
@@ -1162,12 +1162,12 @@ int KOpenSSLProxy::BIO_write(BIO *b, const void *data, int len) {
 void *KOpenSSLProxy::BIO_get_data(BIO *a) {
     if (K_BIO_get_data) return (K_BIO_get_data)(a);
     kdWarning() << "BIO_get_data not defined!" << endl;
-    return 0L;
+    return nullptr;
 }
 
 
 int KOpenSSLProxy::PEM_write_bio_X509(BIO *bp, X509 *x) {
-   if (K_PEM_ASN1_write_bio) return (K_PEM_ASN1_write_bio) ((int (*)())K_i2d_X509, PEM_STRING_X509, bp, (char *)x, 0L, 0L, 0, 0L, 0L);
+   if (K_PEM_ASN1_write_bio) return (K_PEM_ASN1_write_bio) ((int (*)())K_i2d_X509, PEM_STRING_X509, bp, (char *)x, nullptr, nullptr, 0, nullptr, nullptr);
    kdWarning() << "PEM_write_bio_X509 not defined!" << endl;
    return -1;
 }
@@ -1189,7 +1189,7 @@ int KOpenSSLProxy::X509_print(FILE *fp, X509 *x) {
 PKCS12 *KOpenSSLProxy::d2i_PKCS12_fp(FILE *fp, PKCS12 **p12) {
    if (K_d2i_PKCS12_fp) return (K_d2i_PKCS12_fp)(fp, p12);
    kdWarning() << "d2i_PKCS12_fp not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1217,7 +1217,7 @@ int KOpenSSLProxy::i2d_PKCS12_fp(FILE *fp, PKCS12 *p12) {
 PKCS12 *KOpenSSLProxy::PKCS12_new(void) {
    if (K_PKCS12_new) return (K_PKCS12_new)();
    kdWarning() << "PKCS12_new not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1244,7 +1244,7 @@ void KOpenSSLProxy::EVP_PKEY_free(EVP_PKEY *x) {
 EVP_PKEY* KOpenSSLProxy::EVP_PKEY_new() {
    if (K_EVP_PKEY_new) return (K_EVP_PKEY_new)();
    kdWarning() << "EVP_PKEY_new not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1258,14 +1258,14 @@ int KOpenSSLProxy::EVP_PKEY_base_id(const EVP_PKEY *pkey) {
 RSA* KOpenSSLProxy::EVP_PKEY_get0_RSA(EVP_PKEY *pkey) {
    if (K_EVP_PKEY_get0_RSA) return (K_EVP_PKEY_get0_RSA)(pkey);
    kdWarning() << "EVP_PKEY_get0_RSA not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 DSA* KOpenSSLProxy::EVP_PKEY_get0_DSA(EVP_PKEY *pkey) {
    if (K_EVP_PKEY_get0_DSA) return (K_EVP_PKEY_get0_DSA)(pkey);
    kdWarning() << "EVP_PKEY_get0_DSA not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1278,7 +1278,7 @@ void KOpenSSLProxy::X509_REQ_free(X509_REQ *x) {
 X509_REQ* KOpenSSLProxy::X509_REQ_new() {
    if (K_X509_REQ_new) return (K_X509_REQ_new)();
    kdWarning() << "X509_REQ_new not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1306,7 +1306,7 @@ int KOpenSSLProxy::SSL_get_error(SSL *ssl, int rc) {
 STACK_OF(X509) *KOpenSSLProxy::SSL_get_peer_cert_chain(SSL *s) {
    if (K_SSL_get_peer_cert_chain) return (K_SSL_get_peer_cert_chain)(s);
    kdWarning() << "SSL_get_peer_cert_chain not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1326,14 +1326,14 @@ int KOpenSSLProxy::OPENSSL_sk_num(STACK *s) {
 char *KOpenSSLProxy::OPENSSL_sk_pop(STACK *s) {
    if (K_sk_pop) return (K_sk_pop)(s);
    kdWarning() << "OPENSSL_sk_pop not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 char *KOpenSSLProxy::OPENSSL_sk_value(STACK *s, int n) {
    if (K_sk_value) return (K_sk_value)(s, n);
    kdWarning() << "OPENSSL_sk_value not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1351,14 +1351,14 @@ void KOpenSSLProxy::X509_STORE_CTX_set_purpose(X509_STORE_CTX *v, int purpose) {
 STACK* KOpenSSLProxy::OPENSSL_sk_dup(const STACK *s) {
    if (K_sk_dup) return (K_sk_dup)(s);
    kdWarning() << "OPENSSL_sk_dup not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 STACK* KOpenSSLProxy::OPENSSL_sk_new(int (*cmp)()) {
    if (K_sk_new) return (K_sk_new)(cmp);
    kdWarning() << "OPENSSL_sk_new not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1372,21 +1372,21 @@ int KOpenSSLProxy::OPENSSL_sk_push(STACK* s, char* d) {
 char *KOpenSSLProxy::i2s_ASN1_INTEGER(X509V3_EXT_METHOD *meth, ASN1_INTEGER *aint) {
    if (K_i2s_ASN1_INTEGER) return (K_i2s_ASN1_INTEGER)(meth, aint);
    kdWarning() << "i2s_ANS1_INTEGER not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 ASN1_INTEGER *KOpenSSLProxy::X509_get_serialNumber(X509 *x) {
    if (K_X509_get_serialNumber) return (K_X509_get_serialNumber)(x);
    kdWarning() << "X509_get_serialNumber not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 EVP_PKEY *KOpenSSLProxy::X509_get_pubkey(X509 *x) {
    if (K_X509_get_pubkey) return (K_X509_get_pubkey)(x);
    kdWarning() << "X59_get_pubkey not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1407,7 +1407,7 @@ int KOpenSSLProxy::X509_check_private_key(X509 *x, EVP_PKEY *p) {
 char *KOpenSSLProxy::BN_bn2hex(const BIGNUM *a) {
    if (K_BN_bn2hex) return (K_BN_bn2hex)(a);
    kdWarning() << "BN_bn2hex not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1421,7 +1421,7 @@ int KOpenSSLProxy::X509_digest(const X509 *x,const EVP_MD *t, unsigned char *md,
 EVP_MD *KOpenSSLProxy::EVP_md5() {
    if (K_EVP_md5) return (K_EVP_md5)();
    kdWarning() << "EVP_md5 not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1441,7 +1441,7 @@ int KOpenSSLProxy::OBJ_obj2nid(ASN1_OBJECT *o) {
 const char * KOpenSSLProxy::OBJ_nid2ln(int n) {
    if (K_OBJ_nid2ln) return (K_OBJ_nid2ln)(n);
    kdWarning() << "OBJ_nid2ln not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1469,14 +1469,14 @@ int KOpenSSLProxy::X509_get_ext_by_OBJ(X509 *x,ASN1_OBJECT *obj,int lastpos) {
 X509_EXTENSION *KOpenSSLProxy::X509_get_ext(X509 *x, int loc) {
    if (K_X509_get_ext) return (K_X509_get_ext)(x,loc);
    kdWarning() << "X509_get_ext not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 X509_EXTENSION *KOpenSSLProxy::X509_delete_ext(X509 *x, int loc) {
    if (K_X509_delete_ext) return (K_X509_delete_ext)(x,loc);
    kdWarning() << "X509_delete_ext not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1490,14 +1490,14 @@ int KOpenSSLProxy::X509_add_ext(X509 *x, X509_EXTENSION *ex, int loc) {
 void *KOpenSSLProxy::X509_get_ext_d2i(X509 *x, int nid, int *crit, int *idx) {
    if (K_X509_get_ext_d2i) return (K_X509_get_ext_d2i)(x,nid,crit,idx);
    kdWarning() << "X509_get_ext_d2i not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 char *KOpenSSLProxy::i2s_ASN1_OCTET_STRING(X509V3_EXT_METHOD *method, ASN1_OCTET_STRING *ia5) {
    if (K_i2s_ASN1_OCTET_STRING) return (K_i2s_ASN1_OCTET_STRING)(method,ia5);
    kdWarning() << "i2s_ANS1_OCTET_STRING not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1511,7 +1511,7 @@ int KOpenSSLProxy::ASN1_BIT_STRING_get_bit(ASN1_BIT_STRING *a, int n) {
 PKCS7 *KOpenSSLProxy::PKCS7_new(void) {
    if (K_PKCS7_new) return (K_PKCS7_new)();
    kdWarning() << "PKCS7_new not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1537,7 +1537,7 @@ int KOpenSSLProxy::i2d_PKCS7(PKCS7 *a, unsigned char **pp) {
 PKCS7 *KOpenSSLProxy::d2i_PKCS7(PKCS7 **a, unsigned char **pp,long length) {
    if (K_d2i_PKCS7) return (K_d2i_PKCS7)(a,pp,length);
    kdWarning() << "d2i_PKCS7 not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1551,7 +1551,7 @@ int KOpenSSLProxy::i2d_PKCS7_fp(FILE *fp,PKCS7 *p7) {
 PKCS7 *KOpenSSLProxy::d2i_PKCS7_fp(FILE *fp,PKCS7 **p7) {
    if (K_d2i_PKCS7_fp) return (K_d2i_PKCS7_fp)(fp,p7);
    kdWarning() << "d2i_PKCS7_fp not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1565,14 +1565,14 @@ int KOpenSSLProxy::i2d_PKCS7_bio(BIO *bp,PKCS7 *p7) {
 PKCS7 *KOpenSSLProxy::d2i_PKCS7_bio(BIO *bp,PKCS7 **p7) {
     if (K_d2i_PKCS7_bio) return (K_d2i_PKCS7_bio)(bp, p7);
     kdWarning() << "d2i_PKCS7_bio not defined!" << endl;
-    return 0L;
+    return nullptr;
 }
 
 
 PKCS7 *KOpenSSLProxy::PKCS7_dup(PKCS7 *p7) {
    if (K_PKCS7_dup) return (K_PKCS7_dup)(p7);
    kdWarning() << "PKCS7_dup not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1580,7 +1580,7 @@ PKCS7 *KOpenSSLProxy::PKCS7_sign(X509 *signcert, EVP_PKEY *pkey, STACK_OF(X509) 
 				 BIO *data, int flags) {
     if (K_PKCS7_sign) return (K_PKCS7_sign)(signcert,pkey,certs,data,flags);
     kdWarning() << "PKCS7_sign not defined!" << endl;
-    return 0L;
+    return nullptr;
 }
 
 
@@ -1594,7 +1594,7 @@ int KOpenSSLProxy::PKCS7_verify(PKCS7* p, STACK_OF(X509)* st, X509_STORE* s, BIO
 STACK_OF(X509) *KOpenSSLProxy::PKCS7_get0_signers(PKCS7 *p7, STACK_OF(X509) *certs, int flags) {
     if (K_PKCS7_get0_signers) return (K_PKCS7_get0_signers)(p7,certs,flags);
     kdWarning() << "PKCS7_get0_signers not defined!" << endl;
-    return 0L;
+    return nullptr;
 }
 
 
@@ -1602,7 +1602,7 @@ PKCS7 *KOpenSSLProxy::PKCS7_encrypt(STACK_OF(X509) *certs, BIO *in, EVP_CIPHER *
 				    int flags) {
     if (K_PKCS7_encrypt) return (K_PKCS7_encrypt)(certs,in,cipher,flags);
     kdWarning() << "PKCS7_encrypt not defined!" << endl;
-    return 0L;
+    return nullptr;
 }
 
 
@@ -1616,21 +1616,21 @@ int KOpenSSLProxy::PKCS7_decrypt(PKCS7 *p7, EVP_PKEY *pkey, X509 *cert, BIO *dat
 STACK_OF(X509_NAME) *KOpenSSLProxy::SSL_load_client_CA_file(const char *file) {
    if (K_SSL_load_client_CA_file) return (K_SSL_load_client_CA_file)(file);
    kdWarning() << "SSL_load_client_CA_file not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 STACK_OF(X509_INFO) *KOpenSSLProxy::PEM_X509_INFO_read(FILE *fp, STACK_OF(X509_INFO) *sk, pem_password_cb *cb, void *u) {
    if (K_PEM_X509_INFO_read) return (K_PEM_X509_INFO_read)(fp,sk,cb,u);
    kdWarning() << "PEM_X509_INFO_read not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
 X509 *KOpenSSLProxy::X509_d2i_fp(FILE *out, X509** buf) {
    if (K_ASN1_d2i_fp) return reinterpret_cast<X509 *>((K_ASN1_d2i_fp)(reinterpret_cast<char *(*)()>(K_X509_new), reinterpret_cast<char *(*)()>(K_d2i_X509), out, reinterpret_cast<unsigned char **>(buf)));
    kdWarning() << "X509_d2i_fp not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1644,7 +1644,7 @@ int KOpenSSLProxy::SSL_peek(SSL *ssl,void *buf,int num) {
 const char *KOpenSSLProxy::RAND_file_name(char *buf, size_t num) {
    if (K_RAND_file_name) return (K_RAND_file_name)(buf, num);
    kdWarning() << "RAND_file_name not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1686,7 +1686,7 @@ int KOpenSSLProxy::X509_check_purpose(X509 *x, int id, int ca) {
 X509_PURPOSE *KOpenSSLProxy::X509_PURPOSE_get0(int idx) {
    if (K_X509_PURPOSE_get0) return (K_X509_PURPOSE_get0)(idx);
    kdWarning() << "X509_PURPOSE_get0 not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1718,7 +1718,7 @@ RSA* KOpenSSLProxy::RSA_generate_key(int bits, unsigned long e, void
                         (*callback)(int,int,void *), void *cb_arg) {
    if (K_RSA_generate_key) return (K_RSA_generate_key)(bits, e, callback, cb_arg);
    kdWarning() << "RSA_generate_key not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1745,7 +1745,7 @@ void KOpenSSLProxy::DSA_get0_key(const DSA *d,
 STACK *KOpenSSLProxy::X509_get1_email(X509 *x) {
    if (K_X509_get1_email) return (K_X509_get1_email)(x);
    kdWarning() << "X509_get1_email not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 void KOpenSSLProxy::X509_email_free(STACK *sk) {
@@ -1756,31 +1756,31 @@ void KOpenSSLProxy::X509_email_free(STACK *sk) {
 EVP_CIPHER *KOpenSSLProxy::EVP_des_ede3_cbc() {
     if (K_EVP_des_ede3_cbc) return (K_EVP_des_ede3_cbc)();
     kdWarning() << "EVM_des_ede3_cbc not defined!" << endl;
-    return 0L;
+    return nullptr;
 }
 
 EVP_CIPHER *KOpenSSLProxy::EVP_des_cbc() {
     if (K_EVP_des_cbc) return (K_EVP_des_cbc)();
     kdWarning() << "EVP_des_cbc not defined!" << endl;
-    return 0L;
+    return nullptr;
 }
 
 EVP_CIPHER *KOpenSSLProxy::EVP_rc2_cbc() {
     if (K_EVP_rc2_cbc) return (K_EVP_rc2_cbc)();
     kdWarning() << "EVP_rc2_cbc not defined!" << endl;
-    return 0L;
+    return nullptr;
 }
 
 EVP_CIPHER *KOpenSSLProxy::EVP_rc2_64_cbc() {
     if (K_EVP_rc2_64_cbc) return (K_EVP_rc2_64_cbc)();
     kdWarning() << "EVP_rc2_64_cbc not defined!" << endl;
-    return 0L;
+    return nullptr;
 }
 
 EVP_CIPHER *KOpenSSLProxy::EVP_rc2_40_cbc() {
     if (K_EVP_rc2_40_cbc) return (K_EVP_rc2_40_cbc)();
     kdWarning() << "EVP_rc2_40_cbc not defined!" << endl;
-    return 0L;
+    return nullptr;
 }
 
 int KOpenSSLProxy::i2d_X509_REQ_fp(FILE *fp, X509_REQ *x) {
@@ -1812,7 +1812,7 @@ void KOpenSSLProxy::ERR_print_errors_fp(FILE* fp) {
 SSL_SESSION *KOpenSSLProxy::SSL_get1_session(SSL *ssl) {
    if (K_SSL_get1_session) return (K_SSL_get1_session)(ssl);
    kdWarning() << "SSL_get1_session not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1832,7 +1832,7 @@ int KOpenSSLProxy::SSL_set_session(SSL *ssl, SSL_SESSION *session) {
 SSL_SESSION *KOpenSSLProxy::d2i_SSL_SESSION(SSL_SESSION **a, unsigned char **pp, long length) {
    if (K_d2i_SSL_SESSION) return (K_d2i_SSL_SESSION)(a, pp, length);
    kdWarning() << "d2i_SSL_SESSION not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1866,7 +1866,7 @@ void KOpenSSLProxy::RSA_free(RSA *rsa) {
 EVP_CIPHER *KOpenSSLProxy::EVP_bf_cbc() {
    if (K_EVP_bf_cbc) return (K_EVP_bf_cbc)();
    kdWarning() << "EVP_bf_cbc not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1888,7 +1888,7 @@ int KOpenSSLProxy::X509_NAME_add_entry_by_txt(X509_NAME *name, char *field,
 X509_NAME *KOpenSSLProxy::X509_NAME_new() {
    if (K_X509_NAME_new) return (K_X509_NAME_new)();
    kdWarning() << "X509_NAME_new not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 
@@ -1902,13 +1902,13 @@ int KOpenSSLProxy::X509_REQ_set_subject_name(X509_REQ *req,X509_NAME *name) {
 unsigned char *KOpenSSLProxy::ASN1_STRING_data(ASN1_STRING *x) {
    if (K_ASN1_STRING_data) return (K_ASN1_STRING_data)(x);
    kdWarning() << "ASN1_STRING_data not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 const unsigned char *KOpenSSLProxy::ASN1_STRING_get0_data(const ASN1_STRING *x) {
    if (K_ASN1_STRING_get0_data) return (K_ASN1_STRING_get0_data)(x);
    kdWarning() << "ASN1_STRING_get0_data not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 int KOpenSSLProxy::ASN1_STRING_length(const ASN1_STRING *x) {
@@ -1920,7 +1920,7 @@ int KOpenSSLProxy::ASN1_STRING_length(const ASN1_STRING *x) {
 ASN1_OCTET_STRING *KOpenSSLProxy::ASN1_OCTET_STRING_new() {
    if (K_ASN1_OCTET_STRING_new) return (K_ASN1_OCTET_STRING_new)();
    kdWarning() << "ASN1_OCTET_STRING_new not defined!" << endl;
-   return 0L;
+   return nullptr;
 }
 
 void KOpenSSLProxy::ASN1_OCTET_STRING_free(ASN1_OCTET_STRING *x) {
@@ -1937,25 +1937,25 @@ int KOpenSSLProxy::ASN1_OCTET_STRING_set(ASN1_OCTET_STRING *str, const unsigned 
 STACK_OF(SSL_CIPHER) *KOpenSSLProxy::SSL_get_ciphers(const SSL* ssl) {
   if (K_SSL_get_ciphers) return (K_SSL_get_ciphers)(ssl);
   kdWarning() << "SSL_get_ciphers not defined!" << endl;
-  return 0L;
+  return nullptr;
 }
 
 const ASN1_TIME* KOpenSSLProxy::X509_CRL_get0_lastUpdate(const X509_CRL *crl) {
   if (K_X509_CRL_get0_lastUpdate) return (K_X509_CRL_get0_lastUpdate)(crl);
   kdWarning() << "X509_CRL_get_lastUpdate not defined!" << endl;
-  return 0L;
+  return nullptr;
 }
 
 const ASN1_TIME* KOpenSSLProxy::X509_CRL_get0_nextUpdate(const X509_CRL *crl) {
   if (K_X509_CRL_get0_nextUpdate) return (K_X509_CRL_get0_nextUpdate)(crl);
   kdWarning() << "X509_CRL_get_nextUpdate not defined!" << endl;
-  return 0L;
+  return nullptr;
 }
 
 X509* KOpenSSLProxy::X509_STORE_CTX_get_current_cert(X509_STORE_CTX *ctx) {
   if (K_X509_STORE_CTX_get_current_cert) return (K_X509_STORE_CTX_get_current_cert)(ctx);
   kdWarning() << "X509_STORE_CTX_get_current_cert not defined!" << endl;
-  return 0L;
+  return nullptr;
 }
 
 int KOpenSSLProxy::X509_STORE_CTX_get_error(X509_STORE_CTX *ctx) {
@@ -1990,7 +1990,7 @@ void KOpenSSLProxy::X509_STORE_set_verify_cb(X509_STORE *ctx,
 STACK_OF(X509_OBJECT)* KOpenSSLProxy::X509_STORE_get0_objects(X509_STORE *v) {
   if (K_X509_STORE_get0_objects) return (K_X509_STORE_get0_objects)(v);
   kdWarning() << "X509_STORE_get0_objects not defined!" << endl;
-  return 0L;
+  return nullptr;
 }
 
 X509_LOOKUP_TYPE KOpenSSLProxy::X509_OBJECT_get_type(const X509_OBJECT *a) {
@@ -2002,20 +2002,20 @@ X509_LOOKUP_TYPE KOpenSSLProxy::X509_OBJECT_get_type(const X509_OBJECT *a) {
 X509* KOpenSSLProxy::X509_OBJECT_get0_X509(const X509_OBJECT *a) {
   if (K_X509_OBJECT_get0_X509) return (K_X509_OBJECT_get0_X509)(a);
   kdWarning() << "X509_OBJECT_get0_X509 not defined!" << endl;
-  return 0L;
+  return nullptr;
 }
 
 
 ASN1_TIME* KOpenSSLProxy::X509_getm_notAfter(const X509 *x) {
   if (K_X509_getm_notAfter) return (K_X509_getm_notAfter)(x);
   kdWarning() << "X509_get_notAfter not defined!" << endl;
-  return 0L;
+  return nullptr;
 }
 
 ASN1_TIME* KOpenSSLProxy::X509_getm_notBefore(const X509 *x) {
   if (K_X509_getm_notBefore) return (K_X509_getm_notBefore)(x);
   kdWarning() << "X509_get_notBefore not defined!" << endl;
-  return 0L;
+  return nullptr;
 }
 
 /* cover KOpenSSLProxy API compatibility */

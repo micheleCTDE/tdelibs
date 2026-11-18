@@ -164,7 +164,7 @@ public:
      * approved yet by the user but that will be included in the result
      * none the less.
      */
-    TQString findCookies(const TQString &_url, bool useDOMFormat, long windowId, KHttpCookieList *pendingCookies=0);
+    TQString findCookies(const TQString &_url, bool useDOMFormat, long windowId, KHttpCookieList *pendingCookies=nullptr);
 
     /**
      * This function parses cookie_headers and returns a linked list of

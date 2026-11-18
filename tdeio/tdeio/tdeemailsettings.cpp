@@ -34,7 +34,7 @@
 
 class KEMailSettingsPrivate {
 public:
-    KEMailSettingsPrivate() : m_pConfig( 0 ) {}
+    KEMailSettingsPrivate() : m_pConfig( nullptr ) {}
     ~KEMailSettingsPrivate() { delete m_pConfig; }
 	TDEConfig *m_pConfig;
 	TQStringList profiles;

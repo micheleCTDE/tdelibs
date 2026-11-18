@@ -115,10 +115,10 @@ void KDirWatchTest::allTests()
 {
   for(int loop=0; loop<3; ++loop) {
     d = new KDirWatch;
-    VERIFY (d != 0);
+    VERIFY (d != nullptr);
 
     TQDir* dir = new TQDir(m_workingDir);
-    VERIFY (dir != 0);
+    VERIFY (dir != nullptr);
 
     connect(d, TQ_SIGNAL (dirty( const TQString &)), TQ_SLOT( slotDirty( const TQString &)) );
     connect(d, TQ_SIGNAL (created( const TQString &)), TQ_SLOT( slotCreated( const TQString &)) );

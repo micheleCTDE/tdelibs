@@ -23,7 +23,7 @@
 #include <kdebug.h>
 
 KFilterBase::KFilterBase()
-    : m_dev( 0L ), m_bAutoDel( false )
+    : m_dev( nullptr ), m_bAutoDel( false )
 {
 }
 
@@ -59,7 +59,7 @@ KFilterBase * KFilterBase::findFilterByMimeType( const TQString & mimeType )
         if ((*it)->library().isEmpty()) { continue; }
         KLibFactory *factory = KLibLoader::self()->factory((*it)->library().latin1());
         if (!factory) { continue; }
-        KFilterBase *filter = static_cast<KFilterBase*>( factory->create(0, (*it)->desktopEntryName().latin1() ) );
+        KFilterBase *filter = static_cast<KFilterBase*>( factory->create(nullptr, (*it)->desktopEntryName().latin1() ) );
         if ( filter )
             return filter;
     }
@@ -67,7 +67,7 @@ KFilterBase * KFilterBase::findFilterByMimeType( const TQString & mimeType )
     if ( mimeType == "application/x-bzip2" || mimeType == "application/x-gzip" ) // #88574
         kdWarning(7005) << "KFilterBase::findFilterByMimeType : no filter found for " << mimeType << endl;
 
-    return 0L;
+    return nullptr;
 }
 
 void KFilterBase::virtual_hook( int, void* )

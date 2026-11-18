@@ -181,7 +181,7 @@ inline void KMimeTypeResolver<IconItem, Parent>::slotProcessMimeIcons()
 {
     //kdDebug(1203) << "KMimeTypeResolver::slotProcessMimeIcons() "
     //              << m_lstPendingMimeIconItems.count() << endl;
-    IconItem * item = 0L;
+    IconItem * item = nullptr;
     int nextDelay = 0;
 
     if ( m_lstPendingMimeIconItems.count() > 0 )
@@ -193,7 +193,7 @@ inline void KMimeTypeResolver<IconItem, Parent>::slotProcessMimeIcons()
     }
 
     // No more visible items.
-    if (0 == item)
+    if (!item)
     {
         // Do the unvisible ones, then, but with a bigger delay, if so configured
         if ( m_lstPendingMimeIconItems.count() > 0 )
@@ -249,7 +249,7 @@ inline IconItem * KMimeTypeResolver<IconItem, Parent>::findVisibleIcon()
         if (visibleContentsRect.intersects(it.current()->rect()))
             return it.current();
 
-    return 0L;
+    return nullptr;
 }
 
 #endif

@@ -81,7 +81,7 @@ int kdemain( int argc, char **argv )
 tdeio_isoProtocol::tdeio_isoProtocol( const TQCString &pool, const TQCString &app ) : SlaveBase( "iso", pool, app )
 {
   kdDebug() << "tdeio_isoProtocol::tdeio_isoProtocol" << endl;
-  m_isoFile = 0L;
+  m_isoFile = nullptr;
 }
 
 tdeio_isoProtocol::~tdeio_isoProtocol()
@@ -117,7 +117,7 @@ bool tdeio_isoProtocol::checkNewFile( TQString fullPath, TQString & path, int st
     {
         m_isoFile->close();
         delete m_isoFile;
-        m_isoFile = 0L;
+        m_isoFile = nullptr;
     }
 
     // Find where the iso file is in the full path
@@ -169,7 +169,7 @@ bool tdeio_isoProtocol::checkNewFile( TQString fullPath, TQString & path, int st
     {
         kdDebug()   << "Opening " << isoFile << " failed." << endl;
         delete m_isoFile;
-        m_isoFile = 0L;
+        m_isoFile = nullptr;
         return false;
     }
 
@@ -253,7 +253,7 @@ void tdeio_isoProtocol::listDir( const KURL & url )
         finished();
         // And let go of the iso file - for people who want to unmount a cdrom after that
         delete m_isoFile;
-        m_isoFile = 0L;
+        m_isoFile = nullptr;
         return;
     }
 
@@ -348,7 +348,7 @@ void tdeio_isoProtocol::stat( const KURL & url )
 
         // And let go of the iso file - for people who want to unmount a cdrom after that
         delete m_isoFile;
-        m_isoFile = 0L;
+        m_isoFile = nullptr;
         return;
     }
 
@@ -376,7 +376,7 @@ void tdeio_isoProtocol::getFile( const KIsoFile *isoFileEntry, const TQString &p
     unsigned long long size, pos = 0;
     bool mime=false,zlib=false;
     TQByteArray fileData, pointer_block, inbuf, outbuf;
-    char *pptr = 0;
+    char *pptr = nullptr;
     compressed_file_header *hdr;
     int block_shift;
     unsigned long nblocks;

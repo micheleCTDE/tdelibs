@@ -1377,7 +1377,7 @@ extern "C" void endvfsent( );
 #define ENDMNTENT endmntent
 #define STRUCT_MNTENT struct mntent *
 #define STRUCT_SETMNTENT FILE *
-#define GETMNTENT(file, var) ((var = getmntent(file)) != 0)
+#define GETMNTENT(file, var) ((var = getmntent(file)) != nullptr)
 #define MOUNTPOINT(var) var->mnt_dir
 #define MOUNTTYPE(var) var->mnt_type
 #define HASMNTOPT(var, opt) hasmntopt(var, opt)
@@ -1412,13 +1412,13 @@ TQString TDEIO::findDeviceMountPoint( const TQString& filename )
 	int len;
 	TQCString devname;
 
-	if( (volpath = volmgt_root()) == NULL ) {
+	if(!(volpath = volmgt_root())) {
 		kdDebug( 7007 ) << "findDeviceMountPoint: "
 			<< "VOLMGT: can't find volmgt root dir" << endl;
 		return TQString::null;
 	}
 
-	if( (mnttab = fopen( MNTTAB, "r" )) == NULL ) {
+	if(!(mnttab = fopen( MNTTAB, "r" ))) {
 		kdDebug( 7007 ) << "findDeviceMountPoint: "
 			<< "VOLMGT: can't open mnttab" << endl;
 		return TQString::null;
@@ -1463,7 +1463,7 @@ TQString TDEIO::findDeviceMountPoint( const TQString& filename )
 
     realname = TQFile::encodeName(filename);
     /* If the path contains symlinks, get the real name */
-    if (realpath(realname, realpath_buffer) != 0)
+    if (realpath(realname, realpath_buffer))
       // succes, use result from realpath
       realname = realpath_buffer;
 
@@ -1571,7 +1571,7 @@ TQString TDEIO::findDeviceMountPoint( const TQString& filename )
 
     /* Get the list of mounted file systems */
 
-    if ((mtab = SETMNTENT(MNTTAB, "r")) == 0) {
+    if (!(mtab = SETMNTENT(MNTTAB, "r"))) {
         perror("setmntent");
         return TQString::null;
     }
@@ -1600,7 +1600,7 @@ TQString TDEIO::findDeviceMountPoint( const TQString& filename )
 
       // If the path contains symlinks, get
       // the real name
-      if (realpath(device_name, realpath_buffer) != 0)
+      if (realpath(device_name, realpath_buffer))
           // succes, use result from realpath
          device_name = realpath_buffer;
 
@@ -1647,7 +1647,7 @@ static void check_mount_point(const char *mounttype,
 {
     bool nfs = !strcmp(mounttype, "nfs");
     bool autofs = !strcmp(mounttype, "autofs") || !strcmp(mounttype,"subfs");
-    bool pid = (strstr(fsname, ":(pid") != 0);
+    bool pid = (strstr(fsname, ":(pid") != nullptr);
 
     if (nfs && !pid)
         isslow = Right;
@@ -1679,7 +1679,7 @@ static TQString get_mount_info(const TQString& filename,
        MountState ismanual;
        TQString fstype;
     };
-    static struct cachedDevice_t *cachedDevice = 0;
+    static struct cachedDevice_t *cachedDevice = nullptr;
 
     if (!gotRoot)
     {
@@ -1721,7 +1721,7 @@ static TQString get_mount_info(const TQString& filename,
     memset(realname, 0, MAXPATHLEN);
 
     /* If the path contains symlinks, get the real name */
-    if (realpath(TQFile::encodeName(filename), realname) == 0) {
+    if (!realpath(TQFile::encodeName(filename), realname)) {
         if( strlcpy(realname, TQFile::encodeName(filename), MAXPATHLEN)>=MAXPATHLEN)
             return TQString::null;
     }
@@ -1859,7 +1859,7 @@ static TQString get_mount_info(const TQString& filename,
     STRUCT_SETMNTENT mtab;
     /* Get the list of mounted file systems */
 
-    if ((mtab = SETMNTENT(MNTTAB, "r")) == 0) {
+    if (!(mtab = SETMNTENT(MNTTAB, "r"))) {
         perror("setmntent");
         return TQString::null;
     }
@@ -1885,7 +1885,7 @@ static TQString get_mount_info(const TQString& filename,
                 TQCString mounttype_me = MOUNTTYPE(me);
 
                 STRUCT_SETMNTENT fstab;
-                if ((fstab = SETMNTENT(FSTAB, "r")) == 0) {
+                if (!(fstab = SETMNTENT(FSTAB, "r"))) {
                     continue;
                 }
 

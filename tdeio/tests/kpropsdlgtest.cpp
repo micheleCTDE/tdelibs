@@ -7,7 +7,7 @@
 
 static TDECmdLineOptions options[] =
 {
-    { "+url", "the path or url to the file/dir for which to show properties", 0 },
+    { "+url", "the path or url to the file/dir for which to show properties", nullptr },
     TDECmdLineLastOption
 };
 
@@ -28,7 +28,7 @@ int main ( int argc, char** argv )
     // documented to NOT work. Passing only a URL means a TDEIO::stat will happen,
     // and asking for the dialog to be modal too creates problems.
     // (A non-modal, URL-only dialog is the one kicker uses for app buttons, no problem there)
-    KPropertiesDialog* dlg = new KPropertiesDialog( u, 0, 0, true /*modal*/, false /*we do exec ourselves*/ );
+    KPropertiesDialog* dlg = new KPropertiesDialog( u, nullptr, nullptr, true /*modal*/, false /*we do exec ourselves*/ );
     dlg->exec();
 
     return 0;

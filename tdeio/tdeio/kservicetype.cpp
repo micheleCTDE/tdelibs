@@ -38,7 +38,7 @@ public:
 };
 
 KServiceType::KServiceType( const TQString & _fullpath)
- : KSycocaEntry(_fullpath), d(0)
+ : KSycocaEntry(_fullpath), d(nullptr)
 {
   KDesktopFile config( _fullpath );
 
@@ -46,7 +46,7 @@ KServiceType::KServiceType( const TQString & _fullpath)
 }
 
 KServiceType::KServiceType( KDesktopFile *config )
- : KSycocaEntry(config->fileName()), d(0)
+ : KSycocaEntry(config->fileName()), d(nullptr)
 {
   init(config);
 }
@@ -105,7 +105,7 @@ KServiceType::init( KDesktopFile *config)
 
 KServiceType::KServiceType( const TQString & _fullpath, const TQString& _type,
                             const TQString& _icon, const TQString& _comment )
- : KSycocaEntry(_fullpath), d(0)
+ : KSycocaEntry(_fullpath), d(nullptr)
 {
   m_strName = _type;
   m_strIcon = _icon;
@@ -114,7 +114,7 @@ KServiceType::KServiceType( const TQString & _fullpath, const TQString& _type,
 }
 
 KServiceType::KServiceType( TQDataStream& _str, int offset )
- : KSycocaEntry( _str, offset ), d(0)
+ : KSycocaEntry( _str, offset ), d(nullptr)
 {
   load( _str);
 }
@@ -259,7 +259,7 @@ KService::List KServiceType::offers( const TQString& _servicetype )
 
   // Find services associated with any mimetype parents. e.g. text/x-java -> text/plain    
   KMimeType::Ptr mime = dynamic_cast<KMimeType*>(static_cast<KServiceType *>(serv));
-  bool isAMimeType = (mime != 0);
+  bool isAMimeType = (mime != nullptr);
   if (mime)
   {
      while(true)
@@ -274,7 +274,7 @@ KService::List KServiceType::offers( const TQString& _servicetype )
         addUnique(lst, dict, KServiceFactory::self()->offers( mime->offset() ), false);
      }
   }
-  serv = mime = 0;
+  serv = mime = nullptr;
 
   //TQValueListIterator<KService::Ptr> it = lst.begin();
   //for( ; it != lst.end(); ++it )

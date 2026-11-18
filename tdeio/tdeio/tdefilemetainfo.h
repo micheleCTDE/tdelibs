@@ -392,7 +392,7 @@ public:
      *         creation failed
      */
     TQValidator * createValidator(const TQString& group, const TQString& key,
-                                 TQObject *parent = 0, const char *name = 0) const;
+                                 TQObject *parent = nullptr, const char *name = nullptr) const;
 
     /**
      * Returns the list of all groups that the plugin for this mimetype
@@ -1461,7 +1461,7 @@ public:
     {
         Q_UNUSED(mimeType); Q_UNUSED(group);Q_UNUSED(key);
         Q_UNUSED(parent);Q_UNUSED(name);
-        return 0;
+        return nullptr;
     }
 
 protected:
@@ -1679,7 +1679,7 @@ private:
     // The {} struct is CachedPluginInfo
     struct CachedPluginInfo
     {
-        CachedPluginInfo() : plugin( 0 ), mimeTypeInfo( 0 ), ownsPlugin( false ) {}
+        CachedPluginInfo() : plugin( nullptr ), mimeTypeInfo( nullptr ), ownsPlugin( false ) {}
         CachedPluginInfo( KFilePlugin* p, KFileMimeTypeInfo* i, bool owns )
             : plugin( p ), mimeTypeInfo( i ), ownsPlugin( owns ) {}
         // auto-delete behavior

@@ -119,7 +119,7 @@
 
 #define NO_NOTIFY (time_t) 0
 
-static KDirWatchPrivate* dwp_self = 0;
+static KDirWatchPrivate* dwp_self = nullptr;
 
 #ifdef HAVE_DNOTIFY
 
@@ -223,7 +223,7 @@ void KDirWatchPrivate::dnotify_sigio_handler(int sig, siginfo_t *si, void *p)
  */
 
 KDirWatchPrivate::KDirWatchPrivate()
-  : rescan_timer(0, "KDirWatchPrivate::rescan_timer")
+  : rescan_timer(nullptr, "KDirWatchPrivate::rescan_timer")
 {
   timer = new TQTimer(this, "KDirWatchPrivate::timer");
   connect (timer, TQ_SIGNAL(timeout()), this, TQ_SLOT(slotRescan()));
@@ -333,7 +333,7 @@ KDirWatchPrivate::KDirWatchPrivate()
 #ifdef SA_RESTART
        act.sa_flags |= SA_RESTART;
 #endif
-       sigaction(dnotify_signal, &act, NULL);
+       sigaction(dnotify_signal, &act, nullptr);
 
        act.sa_sigaction = KDirWatchPrivate::dnotify_sigio_handler;
        sigaction(SIGIO, &act, &old_sigio_act);
@@ -355,7 +355,7 @@ KDirWatchPrivate::~KDirWatchPrivate()
   timer->stop();
 
   /* remove all entries being watched */
-  removeEntries(0);
+  removeEntries(nullptr);
 
 #ifdef HAVE_FAM
   if (use_fam) {
@@ -435,9 +435,9 @@ void KDirWatchPrivate::slotActivated()
               kdDebug(7001) << "-->got deleteself signal for " << e->path << endl;
               e->m_status = NonExistent;
               if (e->isDir)
-                addEntry(0, TQDir::cleanDirPath(e->path.path()+"/.."), e, true);
+                addEntry(nullptr, TQDir::cleanDirPath(e->path.path()+"/.."), e, true);
               else
-                addEntry(0, TQFileInfo(e->path.path()).dirPath(true), e, true);
+                addEntry(nullptr, TQFileInfo(e->path.path()).dirPath(true), e, true);
             }
             if ( event->mask & IN_IGNORED ) {
               e->wd = 0;
@@ -448,7 +448,7 @@ void KDirWatchPrivate::slotActivated()
                 if (sub_entry->path == e->path.path() + "/" + path) break;
 
               if (sub_entry /*&& sub_entry->isDir*/) {
-                removeEntry(0,e->path.path(), sub_entry);
+                removeEntry(nullptr,e->path.path(), sub_entry);
                 KDE_struct_stat stat_buf;
                 TQCString tpath = TQFile::encodeName(path);
                 KDE_stat(tpath, &stat_buf);
@@ -549,7 +549,7 @@ KDirWatchPrivate::Entry* KDirWatchPrivate::entry(const KURL& _path)
 {
 // we only support absolute paths
   if (TQDir::isRelativePath(_path.path())) {
-    return 0;
+    return nullptr;
   }
 
   TQString path = _path.path();
@@ -559,7 +559,7 @@ KDirWatchPrivate::Entry* KDirWatchPrivate::entry(const KURL& _path)
 
   EntryMap::Iterator it = m_mapEntries.find( _path );
   if ( it == m_mapEntries.end() )
-    return 0;
+    return nullptr;
   else
     return &(*it);
 }
@@ -737,9 +737,9 @@ bool KDirWatchPrivate::useINotify( Entry* e )
 
   if ( e->m_status == NonExistent ) {
     if (e->isDir) 
-      addEntry(0, TQDir::cleanDirPath(e->path.path()+"/.."), e, true);
+      addEntry(nullptr, TQDir::cleanDirPath(e->path.path()+"/.."), e, true);
     else
-      addEntry(0, TQFileInfo(e->path.path()).dirPath(true), e, true);
+      addEntry(nullptr, TQFileInfo(e->path.path()).dirPath(true), e, true);
     return true;
   }
 
@@ -967,9 +967,9 @@ void KDirWatchPrivate::removeEntry( KDirWatch* instance,
     }
     else {
       if (e->isDir)
-	removeEntry(0, TQDir::cleanDirPath(e->path.path()+"/.."), e);
+	removeEntry(nullptr, TQDir::cleanDirPath(e->path.path()+"/.."), e);
       else
-	removeEntry(0, TQFileInfo(e->path.path()).dirPath(true), e);
+	removeEntry(nullptr, TQFileInfo(e->path.path()).dirPath(true), e);
     }
   }
 #endif
@@ -1037,8 +1037,8 @@ void KDirWatchPrivate::removeEntries( KDirWatch* instance )
       minfreq = (*it).freq;
   }
 
-  for(Entry* e=list.first();e;e=list.next())
-    removeEntry(instance, e->path, 0);
+  for(Entry* e=list.first();e != nullptr;e=list.next())
+    removeEntry(instance, e->path, nullptr);
 
   if (minfreq > freq) {
     // we can decrease the global polling frequency
@@ -1260,7 +1260,7 @@ void KDirWatchPrivate::emitEvent(Entry* e, int event, const KURL &fileName)
   {
     Client* c = cit.current();
 
-    if (c->instance==0 || c->count==0) continue;
+    if (!c->instance || c->count==0) continue;
 
     if (c->watchingStopped) {
       // add event to pending...
@@ -1299,8 +1299,8 @@ void KDirWatchPrivate::slotRemoveDelayed()
 {
   Entry* e;
   delayRemove = false;
-  for(e=removeList.first();e;e=removeList.next())
-    removeEntry(0, e->path, 0);
+  for(e=removeList.first();e != nullptr;e=removeList.next())
+    removeEntry(nullptr, e->path, nullptr);
   removeList.clear();
 }
 
@@ -1406,13 +1406,13 @@ void KDirWatchPrivate::slotRescan()
 #if defined(HAVE_DNOTIFY) || defined(HAVE_INOTIFY)
   // Scan parent of deleted directories for new creation
   Entry* e;
-  for(e=dList.first();e;e=dList.next()) {
-    addEntry(0, TQDir::cleanDirPath( e->path.path()+"/.."), e, true);
+  for(e=dList.first();e != nullptr;e=dList.next()) {
+    addEntry(nullptr, TQDir::cleanDirPath( e->path.path()+"/.."), e, true);
   }
 
   // Remove watch of parent of new created directories
-  for(e=cList.first();e;e=cList.next()) {
-    removeEntry(0, TQDir::cleanDirPath( e->path.path()+"/.."), e);
+  for(e=cList.first();e != nullptr;e=cList.next()) {
+    removeEntry(nullptr, TQDir::cleanDirPath( e->path.path()+"/.."), e);
   }
 #endif
 
@@ -1482,7 +1482,7 @@ void KDirWatchPrivate::checkFAMEvent(FAMEvent* fe)
   if ( isNoisyFile( fe->filename ) )
     return;
 
-  Entry* e = 0;
+  Entry* e = nullptr;
   EntryMap::Iterator it = m_mapEntries.begin();
   for( ; it != m_mapEntries.end(); ++it )
     if (FAMREQUEST_GETREQNUM(&( (*it).fr )) ==
@@ -1629,7 +1629,7 @@ void KDirWatchPrivate::statistics()
 //
 
 static KStaticDeleter<KDirWatch> sd_dw;
-KDirWatch* KDirWatch::s_pSelf = 0L;
+KDirWatch* KDirWatch::s_pSelf = nullptr;
 
 KDirWatch* KDirWatch::self()
 {
@@ -1642,7 +1642,7 @@ KDirWatch* KDirWatch::self()
 
 bool KDirWatch::exists()
 {
-  return s_pSelf != 0;
+  return s_pSelf != nullptr;
 }
 
 KDirWatch::KDirWatch (TQObject* parent, const char* name)
@@ -1670,7 +1670,7 @@ KDirWatch::~KDirWatch()
   {
     // delete it if it's the last one
     delete d;
-    dwp_self = 0L;
+    dwp_self = nullptr;
   }
 }
 
@@ -1681,7 +1681,7 @@ void KDirWatch::addDir( const TQString& _path, bool watchFiles, bool recursive)
   if (watchFiles || recursive) {
     kdDebug(7001) << "addDir - recursive/watchFiles not supported yet in TDE 3.x" << endl;
   }
-  if (d) d->addEntry(this, _path, 0, true);
+  if (d) d->addEntry(this, _path, nullptr, true);
 }
 
 // TODO: add watchFiles/recursive support
@@ -1690,12 +1690,12 @@ void KDirWatch::addDir( const KURL& _url, bool watchFiles, bool recursive)
   if (watchFiles || recursive) {
     kdDebug(7001) << "addDir - recursive/watchFiles not supported yet in TDE 3.x" << endl;
   }
-  if (d) d->addEntry(this, _url, 0, true);
+  if (d) d->addEntry(this, _url, nullptr, true);
 }
 
 void KDirWatch::addFile( const TQString& _path )
 {
-  if (d) d->addEntry(this, _path, 0, false);
+  if (d) d->addEntry(this, _path, nullptr, false);
 }
 
 TQDateTime KDirWatch::ctime( const TQString &_path )
@@ -1712,17 +1712,17 @@ TQDateTime KDirWatch::ctime( const TQString &_path )
 
 void KDirWatch::removeDir( const TQString& _path )
 {
-  if (d) d->removeEntry(this, _path, 0);
+  if (d) d->removeEntry(this, _path, nullptr);
 }
 
 void KDirWatch::removeDir( const KURL& _url )
 {
-  if (d) d->removeEntry(this, _url, 0);
+  if (d) d->removeEntry(this, _url, nullptr);
 }
 
 void KDirWatch::removeFile( const TQString& _path )
 {
-  if (d) d->removeEntry(this, _path, 0);
+  if (d) d->removeEntry(this, _path, nullptr);
 }
 
 bool KDirWatch::stopDirScan( const TQString& _path )

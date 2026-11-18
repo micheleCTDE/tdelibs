@@ -48,20 +48,20 @@ public:
     dirOnlyMode = false;
 
     autoErrorHandling = false;
-    errorParent = 0;
+    errorParent = nullptr;
 
     delayedMimeTypes = false;
 
-    rootFileItem = 0;
-    lstNewItems = 0;
-    lstRefreshItems = 0;
-    lstMimeFilteredItems = 0;
-    lstRemoveItems = 0;
+    rootFileItem = nullptr;
+    lstNewItems = nullptr;
+    lstRefreshItems = nullptr;
+    lstMimeFilteredItems = nullptr;
+    lstRemoveItems = nullptr;
     refreshItemWasFiltered = false;
 
     changes = NONE;
 
-    window = 0;
+    window = nullptr;
 
     lstFilters.setAutoDelete( true );
     oldFilters.setAutoDelete( true );
@@ -208,7 +208,7 @@ private slots:
   void slotUpdateResult( TDEIO::Job *job );
 
 private:
-  TDEIO::ListJob *jobForUrl( const TQString& url, TDEIO::ListJob *not_job = 0 );
+  TDEIO::ListJob *jobForUrl( const TQString& url, TDEIO::ListJob *not_job = nullptr );
   const KURL& joburl( TDEIO::ListJob *job );
 
   void killJob( TDEIO::ListJob *job );
@@ -240,7 +240,7 @@ private:
   struct DirItem
   {
     DirItem( const KURL &dir )
-      : url(dir), rootItem(0), lstItems(new KFileItemList)
+      : url(dir), rootItem(nullptr), lstItems(new KFileItemList)
     {
       autoUpdates = 0;
       complete = false;

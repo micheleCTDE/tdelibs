@@ -24,7 +24,7 @@ namespace TDEIO {
 ProgressBase::ProgressBase( TQWidget *parent )
   : TQWidget( parent )
 {
-  m_pJob = 0;
+  m_pJob = nullptr;
 
   // delete dialog after the job is finished / canceled
   m_bOnlyClean = false;
@@ -158,9 +158,9 @@ void ProgressBase::slotFinished( TDEIO::Job* ) {
 void ProgressBase::slotStop() {
   if ( m_pJob ) {
     m_pJob->kill(); // this will call slotFinished
-    m_pJob = 0L;
+    m_pJob = nullptr;
   } else {
-    slotFinished( 0 ); // here we call it ourselves
+    slotFinished( nullptr ); // here we call it ourselves
   }
 
   emit stopped();

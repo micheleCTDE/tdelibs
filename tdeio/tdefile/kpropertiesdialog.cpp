@@ -162,7 +162,7 @@ public:
   KPropertiesDialogPrivate()
   {
     m_aborted = false;
-    fileSharePage = 0;
+    fileSharePage = nullptr;
   }
   ~KPropertiesDialogPrivate()
   {
@@ -350,7 +350,7 @@ void KPropertiesDialog::setFileNameReadOnly( bool ro )
 {
     KPropsDlgPlugin *it;
 
-    for ( it=m_pageList.first(); it != 0L; it=m_pageList.next() )
+    for ( it=m_pageList.first(); it != nullptr; it=m_pageList.next() )
     {
         KFilePropsPlugin* plugin = dynamic_cast<KFilePropsPlugin*>(it);
         if ( plugin ) {
@@ -396,14 +396,14 @@ void KPropertiesDialog::slotOk()
   KPropsDlgPlugin *page;
   d->m_aborted = false;
 
-  KFilePropsPlugin * filePropsPlugin = 0L;
+  KFilePropsPlugin * filePropsPlugin = nullptr;
   if ( m_pageList.first()->isA("KFilePropsPlugin") )
     filePropsPlugin = static_cast<KFilePropsPlugin *>(m_pageList.first());
 
   // If any page is dirty, then set the main one (KFilePropsPlugin) as
   // dirty too. This is what makes it possible to save changes to a global
   // desktop file into a local one. In other cases, it doesn't hurt.
-  for ( page = m_pageList.first(); page != 0L; page = m_pageList.next() )
+  for ( page = m_pageList.first(); page != nullptr; page = m_pageList.next() )
     if ( page->isDirty() && filePropsPlugin )
     {
         filePropsPlugin->setDirty();
@@ -414,7 +414,7 @@ void KPropertiesDialog::slotOk()
   // This is because in case of renaming a file, KFilePropsPlugin will call
   // KPropertiesDialog::rename, so other tab will be ok with whatever order
   // BUT for file copied from templates, we need to do the renaming first !
-  for ( page = m_pageList.first(); page != 0L && !d->m_aborted; page = m_pageList.next() )
+  for ( page = m_pageList.first(); page != nullptr && !d->m_aborted; page = m_pageList.next() )
     if ( page->isDirty() )
     {
       kdDebug( 250 ) << "applying changes for " << page->className() << endl;
@@ -604,7 +604,7 @@ public:
 };
 
 KPropsDlgPlugin::KPropsDlgPlugin( KPropertiesDialog *_props )
-: TQObject( _props, 0L )
+: TQObject( _props, nullptr )
 {
   d = new KPropsDlgPluginPrivate;
   properties = _props;
@@ -633,7 +633,7 @@ bool KPropsDlgPlugin::isDesktopFile( KFileItem * _item )
 
   // only if readable
   FILE *f = fopen( TQFile::encodeName(t), "r" );
-  if ( f == 0L )
+  if ( !f )
     return false;
   fclose(f);
 
@@ -674,10 +674,10 @@ class KFilePropsPlugin::KFilePropsPluginPrivate
 public:
   KFilePropsPluginPrivate()
   {
-    dirSizeJob = 0L;
-    dirSizeUpdateTimer = 0L;
-    m_lined = 0;
-    m_freeSpaceLabel = 0;
+    dirSizeJob = nullptr;
+    dirSizeUpdateTimer = nullptr;
+    m_lined = nullptr;
+    m_freeSpaceLabel = nullptr;
   }
   ~KFilePropsPluginPrivate()
   {
@@ -1004,7 +1004,7 @@ KFilePropsPlugin::KFilePropsPlugin( KPropertiesDialog *_props )
     m_sizeLabel = new TQLabel( d->m_frame );
     grid->addWidget( m_sizeLabel, curRow++, 2 );
   } else {
-    m_sizeLabel = 0;
+    m_sizeLabel = nullptr;
   }
 
   if ( !hasDirs ) // Only files [and symlinks]
@@ -1013,8 +1013,8 @@ KFilePropsPlugin::KFilePropsPlugin( KPropertiesDialog *_props )
       m_sizeLabel->setText(TDEIO::convertSizeWithBytes(totalSize));
     }
 
-    m_sizeDetermineButton = 0L;
-    m_sizeStopButton = 0L;
+    m_sizeDetermineButton = nullptr;
+    m_sizeStopButton = nullptr;
   }
   else // Directory
   {
@@ -1262,9 +1262,9 @@ void KFilePropsPlugin::slotDirSizeFinished( TDEIO::Job * job )
   // just in case you change something and try again :)
   m_sizeDetermineButton->setText( i18n("Refresh") );
   m_sizeDetermineButton->setEnabled(true);
-  d->dirSizeJob = 0L;
+  d->dirSizeJob = nullptr;
   delete d->dirSizeUpdateTimer;
-  d->dirSizeUpdateTimer = 0L;
+  d->dirSizeUpdateTimer = nullptr;
 }
 
 void KFilePropsPlugin::slotSizeDetermine()
@@ -1305,7 +1305,7 @@ void KFilePropsPlugin::slotSizeStop()
   {
     m_sizeLabel->setText( i18n("Stopped") );
     d->dirSizeJob->kill();
-    d->dirSizeJob = 0;
+    d->dirSizeJob = nullptr;
   }
   if ( d->dirSizeUpdateTimer )
     d->dirSizeUpdateTimer->stop();
@@ -1353,7 +1353,7 @@ void KFilePropsPlugin::applyChanges()
     kdDebug(250) << "oldname = " << oldName << endl;
     kdDebug(250) << "newname = " << n << endl;
     if ( oldName != n || m_bFromTemplate ) { // true for any from-template file
-      TDEIO::Job * job = 0L;
+      TDEIO::Job * job = nullptr;
       KURL oldurl = properties->kurl();
 
       TQString newFileName = TDEIO::encodeFileName(n);
@@ -1384,7 +1384,7 @@ void KFilePropsPlugin::applyChanges()
       connect( job, TQ_SIGNAL( renamed( TDEIO::Job *, const KURL &, const KURL & ) ),
                TQ_SLOT( slotFileRenamed( TDEIO::Job *, const KURL &, const KURL & ) ) );
       // wait for job
-      TQWidget dummy(0,0,(WFlags)(WType_Dialog|WShowModal));
+      TQWidget dummy(nullptr,nullptr,(WFlags)(WType_Dialog|WShowModal));
       tqt_enter_modal(&dummy);
       tqApp->enter_loop();
       tqt_leave_modal(&dummy);
@@ -1398,7 +1398,7 @@ void KFilePropsPlugin::applyChanges()
   }
 
   // No job, keep going
-  slotCopyFinished( 0L );
+  slotCopyFinished( nullptr );
 }
 
 void KFilePropsPlugin::slotCopyFinished( TDEIO::Job * job )
@@ -1486,7 +1486,7 @@ void KFilePropsPlugin::applyIconChanges()
     if ( !sIcon.isEmpty() || f.exists() )
     {
         if ( !f.open( IO_ReadWrite ) ) {
-          KMessageBox::sorry( 0, i18n("<qt>Could not save properties. You do not "
+          KMessageBox::sorry( nullptr, i18n("<qt>Could not save properties. You do not "
 				      "have sufficient access to write to <b>%1</b>.</qt>").arg(path));
           return;
         }
@@ -1563,16 +1563,16 @@ const char *KFilePermissionsPropsPlugin::permissionsTexts[4][4] = {
   { I18N_NOOP("Forbidden"),
     I18N_NOOP("Can Read"),
     I18N_NOOP("Can Read & Write"),
-    0 },
+    nullptr },
   { I18N_NOOP("Forbidden"),
     I18N_NOOP("Can View Content"),
     I18N_NOOP("Can View & Modify Content"),
-    0 },
-  { 0, 0, 0, 0}, // no texts for links
+    nullptr },
+  { nullptr, nullptr, nullptr, nullptr}, // no texts for links
   { I18N_NOOP("Forbidden"),
     I18N_NOOP("Can View Content & Read"),
     I18N_NOOP("Can View/Read & Modify/Write"),
-    0 }
+    nullptr }
 };
 
 
@@ -1580,9 +1580,9 @@ KFilePermissionsPropsPlugin::KFilePermissionsPropsPlugin( KPropertiesDialog *_pr
   : KPropsDlgPlugin( _props )
 {
   d = new KFilePermissionsPropsPluginPrivate;
-  d->cbRecursive = 0L;
-  grpCombo = 0L; grpEdit = 0;
-  usrEdit = 0L;
+  d->cbRecursive = nullptr;
+  grpCombo = nullptr; grpEdit = nullptr;
+  usrEdit = nullptr;
   TQString path = properties->kurl().path(-1);
   TQString fname = properties->kurl().fileName();
   bool isLocal = properties->kurl().isLocalFile();
@@ -1648,7 +1648,7 @@ KFilePermissionsPropsPlugin::KFilePermissionsPropsPlugin( KPropertiesDialog *_pr
 
   if (isLocal && !strOwner.isEmpty()) { // local files, and all owned by the same person
     struct passwd *myself = getpwuid( geteuid() );
-    if ( myself != 0L )
+    if ( myself )
     {
       isMyFile = (strOwner == TQString::fromLocal8Bit(myself->pw_name));
     } else
@@ -1673,7 +1673,7 @@ KFilePermissionsPropsPlugin::KFilePermissionsPropsPlugin( KPropertiesDialog *_pr
   TQLabel *lbl;
   TQGroupBox *gb;
   TQGridLayout *gl;
-  TQPushButton* pbAdvancedPerm = 0;
+  TQPushButton* pbAdvancedPerm = nullptr;
 
   /* Group: Access Permissions */
   gb = new TQGroupBox ( 0, TQt::Vertical, i18n("Access Permissions"), d->m_frame );
@@ -1741,7 +1741,7 @@ KFilePermissionsPropsPlugin::KFilePermissionsPropsPlugin( KPropertiesDialog *_pr
     connect(pbAdvancedPerm, TQ_SIGNAL( clicked() ), this, TQ_SLOT( slotShowAdvancedPermissions() ));
   }
   else
-    d->extraCheckbox = 0;
+    d->extraCheckbox = nullptr;
 
 
   /**** Group: Ownership ****/
@@ -1774,7 +1774,7 @@ KFilePermissionsPropsPlugin::KFilePermissionsPropsPlugin( KPropertiesDialog *_pr
     TDECompletion *kcom = usrEdit->completionObject();
     kcom->setOrder(TDECompletion::Sorted);
     setpwent();
-    for (i=0; ((user = getpwent()) != 0L) && (i < maxEntries); i++)
+    for (i=0; ((user = getpwent()) != nullptr) && (i < maxEntries); i++)
       kcom->addItem(TQString::fromLatin1(user->pw_name));
     endpwent();
     usrEdit->setCompletionMode((i < maxEntries) ? TDEGlobalSettings::CompletionAuto :
@@ -1795,20 +1795,20 @@ KFilePermissionsPropsPlugin::KFilePermissionsPropsPlugin( KPropertiesDialog *_pr
   TQStringList groupList;
   TQCString strUser;
   user = getpwuid(geteuid());
-  if (user != 0L)
+  if (user)
     strUser = user->pw_name;
 
 #ifdef Q_OS_UNIX
-  gid_t *groups = NULL;
+  gid_t *groups = nullptr;
   int ng = 1;
   struct group *mygroup;
-  gid_t *newgroups = NULL;
+  gid_t *newgroups = nullptr;
 
   groups = (gid_t *) malloc(ng * sizeof(gid_t));
 
   if (getgrouplist(strUser, user->pw_gid, groups, &ng) == -1) {
 	  newgroups = (gid_t *) malloc(ng * sizeof(gid_t));
-	  if (newgroups != NULL) {
+	  if (newgroups) {
 	          free(groups);
 		  groups = newgroups;
 		  getgrouplist(strUser, user->pw_gid, groups, &ng);
@@ -1817,7 +1817,7 @@ KFilePermissionsPropsPlugin::KFilePermissionsPropsPlugin( KPropertiesDialog *_pr
 
   for (i = 0; i < ng; i++) {
 	  mygroup = getgrgid(groups[i]);
-	  if (mygroup != NULL) groupList += TQString::fromLocal8Bit(mygroup->gr_name);
+	  if (mygroup) groupList += TQString::fromLocal8Bit(mygroup->gr_name);
   }
 
   free(groups);
@@ -1914,7 +1914,7 @@ static bool fileSystemSupportsACL( const TQCString& pathCString )
     fileSystemSupportsACLs = ( statfs( pathCString.data(), &buf ) == 0 ) && ( buf.f_flags & MNT_ACLS );
 #else
     fileSystemSupportsACLs =
-      getxattr( pathCString.data(), "system.posix_acl_access", NULL, 0 ) >= 0
+      getxattr( pathCString.data(), "system.posix_acl_access", nullptr, 0 ) >= 0
 #ifdef ENODATA
 			|| (errno == ENODATA)
 #endif
@@ -1931,7 +1931,7 @@ static bool fileSystemSupportsACL( const TQCString& pathCString )
 void KFilePermissionsPropsPlugin::slotShowAdvancedPermissions() {
 
   bool isDir = (d->pmode == PermissionsOnlyDirs) || (d->pmode == PermissionsMixed);
-  KDialogBase dlg(properties, 0, true, i18n("Advanced Permissions"),
+  KDialogBase dlg(properties, nullptr, true, i18n("Advanced Permissions"),
 		  KDialogBase::Ok|KDialogBase::Cancel);
 
   TQLabel *l, *cl[3];
@@ -2138,7 +2138,7 @@ void KFilePermissionsPropsPlugin::slotShowAdvancedPermissions() {
   gl->setColStretch(6, 10);
 
 #ifdef USE_POSIX_ACL
-  KACLEditWidget *extendedACLs = 0;
+  KACLEditWidget *extendedACLs = nullptr;
 
   // FIXME make it work with partial entries
   if ( properties->items().count() == 1 ) {
@@ -2556,7 +2556,7 @@ void KFilePermissionsPropsPlugin::applyChanges()
     connect( job, TQ_SIGNAL( result( TDEIO::Job * ) ),
         TQ_SLOT( slotChmodResult( TDEIO::Job * ) ) );
     // Wait for job
-    TQWidget dummy(0,0,(WFlags)(WType_Dialog|WShowModal));
+    TQWidget dummy(nullptr,nullptr,(WFlags)(WType_Dialog|WShowModal));
     tqt_enter_modal(&dummy);
     tqApp->enter_loop();
     tqt_leave_modal(&dummy);
@@ -2572,7 +2572,7 @@ void KFilePermissionsPropsPlugin::applyChanges()
     connect( job, TQ_SIGNAL( result( TDEIO::Job * ) ),
         TQ_SLOT( slotChmodResult( TDEIO::Job * ) ) );
     // Wait for job
-    TQWidget dummy(0,0,(WFlags)(WType_Dialog|WShowModal));
+    TQWidget dummy(nullptr,nullptr,(WFlags)(WType_Dialog|WShowModal));
     tqt_enter_modal(&dummy);
     tqApp->enter_loop();
     tqt_leave_modal(&dummy);
@@ -2682,7 +2682,7 @@ void KURLPropsPlugin::applyChanges()
 
   TQFile f( path );
   if ( !f.open( IO_ReadWrite ) ) {
-    KMessageBox::sorry( 0, i18n("<qt>Could not save properties. You do not have "
+    KMessageBox::sorry( nullptr, i18n("<qt>Could not save properties. You do not have "
 				"sufficient access to write to <b>%1</b>.</qt>").arg(path));
     return;
   }
@@ -2839,7 +2839,7 @@ void KBindingPropsPlugin::applyChanges()
 
   if ( !f.open( IO_ReadWrite ) )
   {
-    KMessageBox::sorry( 0, i18n("<qt>Could not save properties. You do not have "
+    KMessageBox::sorry( nullptr, i18n("<qt>Could not save properties. You do not have "
 				"sufficient access to write to <b>%1</b>.</qt>").arg(path));
     return;
   }
@@ -3137,7 +3137,7 @@ void KDevicePropsPlugin::applyChanges()
   TQFile f( path );
   if ( !f.open( IO_ReadWrite ) )
   {
-    KMessageBox::sorry( 0, i18n("<qt>Could not save properties. You do not have sufficient "
+    KMessageBox::sorry( nullptr, i18n("<qt>Could not save properties. You do not have sufficient "
 				"access to write to <b>%1</b>.</qt>").arg(path));
     return;
   }
@@ -3421,7 +3421,7 @@ void KDesktopPropsPlugin::applyChanges()
   TQFile f( path );
 
   if ( !f.open( IO_ReadWrite ) ) {
-    KMessageBox::sorry( 0, i18n("<qt>Could not save properties. You do not have "
+    KMessageBox::sorry( nullptr, i18n("<qt>Could not save properties. You do not have "
 				"sufficient access to write to <b>%1</b>.</qt>").arg(path));
     return;
   }
@@ -3563,7 +3563,7 @@ void KDesktopPropsPlugin::slotAdvanced()
   struct passwd *pw;
   int i, maxEntries = 1000;
   setpwent();
-  for (i=0; ((pw = getpwent()) != 0L) && (i < maxEntries); i++)
+  for (i=0; ((pw = getpwent()) != nullptr) && (i < maxEntries); i++)
     kcom->addItem(TQString::fromLatin1(pw->pw_name));
   endpwent();
   if (i < maxEntries)
@@ -3748,7 +3748,7 @@ KExecPropsPlugin::KExecPropsPlugin( KPropertiesDialog *_props )
 						  TQString::fromLatin1("konsole"));
 
   int posOptions = 1;
-  d->nocloseonexitCheck = 0L;
+  d->nocloseonexitCheck = nullptr;
   if (preferredTerminal == "konsole")
   {
     posOptions = 2;
@@ -3837,7 +3837,7 @@ KExecPropsPlugin::KExecPropsPlugin( KPropertiesDialog *_props )
   struct passwd *pw;
   int i, maxEntries = 1000;
   setpwent();
-  for (i=0; ((pw = getpwent()) != 0L) && (i < maxEntries); i++)
+  for (i=0; ((pw = getpwent()) != nullptr) && (i < maxEntries); i++)
     kcom->addItem(TQString::fromLatin1(pw->pw_name));
   endpwent();
   if (i < maxEntries)
@@ -3917,7 +3917,7 @@ void KExecPropsPlugin::applyChanges()
   TQFile f( path );
 
   if ( !f.open( IO_ReadWrite ) ) {
-    KMessageBox::sorry( 0, i18n("<qt>Could not save properties. You do not have "
+    KMessageBox::sorry( nullptr, i18n("<qt>Could not save properties. You do not have "
 				"sufficient access to write to <b>%1</b>.</qt>").arg(path));
     return;
   }
@@ -4007,7 +4007,7 @@ TDEApplicationPropsPlugin::TDEApplicationPropsPlugin( KPropertiesDialog *_props 
   if ( d->m_kdesktopMode )
   {
       // in kdesktop the name field comes from the first tab
-      nameEdit = 0L;
+      nameEdit = nullptr;
   }
   else
   {
@@ -4160,7 +4160,7 @@ void TDEApplicationPropsPlugin::applyChanges()
   TQFile f( path );
 
   if ( !f.open( IO_ReadWrite ) ) {
-    KMessageBox::sorry( 0, i18n("<qt>Could not save properties. You do not "
+    KMessageBox::sorry( nullptr, i18n("<qt>Could not save properties. You do not "
 				"have sufficient access to write to <b>%1</b>.</qt>").arg(path));
     return;
   }

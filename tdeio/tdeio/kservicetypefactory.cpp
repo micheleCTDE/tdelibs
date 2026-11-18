@@ -66,7 +66,7 @@ KServiceTypeFactory::KServiceTypeFactory()
 
 KServiceTypeFactory::~KServiceTypeFactory()
 {
-  _self = 0L;
+  _self = nullptr;
   KServiceTypeProfile::clear();
 }
 
@@ -79,10 +79,10 @@ KServiceTypeFactory * KServiceTypeFactory::self()
 
 KServiceType * KServiceTypeFactory::findServiceTypeByName(const TQString &_name)
 {
-   if (!m_sycocaDict) return 0L; // Error!
+   if (!m_sycocaDict) return nullptr; // Error!
    assert (!KSycoca::self()->isBuilding());
    int offset = m_sycocaDict->find_string( _name );
-   if (!offset) return 0; // Not found
+   if (!offset) return nullptr; // Not found
    KServiceType * newServiceType = createEntry(offset);
 
    // Check whether the dictionary was right.
@@ -90,7 +90,7 @@ KServiceType * KServiceTypeFactory::findServiceTypeByName(const TQString &_name)
    {
      // No it wasn't...
      delete newServiceType;
-     newServiceType = 0; // Not found
+     newServiceType = nullptr; // Not found
    }
    return newServiceType;
 }
@@ -113,7 +113,7 @@ TQVariant::Type KServiceTypeFactory::findPropertyTypeByName(const TQString &_nam
 KMimeType * KServiceTypeFactory::findFromPattern(const TQString &_filename, TQString *match)
 {
    // Assume we're NOT building a database
-   if (!m_str) return 0;
+   if (!m_str) return nullptr;
 
    // Get stream to the header
    TQDataStream *str = m_str;
@@ -208,7 +208,7 @@ KMimeType * KServiceTypeFactory::findFromPattern(const TQString &_filename, TQSt
       return (KMimeType *) newServiceType;
    }
    else
-      return 0;
+      return nullptr;
 }
 
 KMimeType::List KServiceTypeFactory::allMimeTypes()
@@ -256,10 +256,10 @@ bool KServiceTypeFactory::checkMimeTypes()
 
 KServiceType * KServiceTypeFactory::createEntry(int offset)
 {
-   KServiceType *newEntry = 0;
+   KServiceType *newEntry = nullptr;
    KSycocaType type;
    TQDataStream *str = KSycoca::self()->findEntry(offset, type);
-   if (!str) return 0;
+   if (!str) return nullptr;
 
    switch(type)
    {
@@ -287,12 +287,12 @@ KServiceType * KServiceTypeFactory::createEntry(int offset)
    {
       kdError(7011) << "KServiceTypeFactory: corrupt object in KSycoca database!\n" << endl;
       delete newEntry;
-      newEntry = 0;
+      newEntry = nullptr;
    }
    return newEntry;
 }
 
-KServiceTypeFactory *KServiceTypeFactory::_self = 0;
+KServiceTypeFactory *KServiceTypeFactory::_self = nullptr;
 
 void KServiceTypeFactory::virtual_hook( int id, void* data )
 { KSycocaFactory::virtual_hook( id, data ); }

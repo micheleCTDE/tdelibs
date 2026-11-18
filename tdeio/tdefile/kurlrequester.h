@@ -65,13 +65,13 @@ public:
     /**
      * Constructs a KURLRequester widget.
      */
-    KURLRequester( TQWidget *parent=0, const char *name=0 );
+    KURLRequester( TQWidget *parent=nullptr, const char *name=nullptr );
 
     /**
      * Constructs a KURLRequester widget with the initial URL @p url.
      * // TODO KDE4: Use KURL instead
      */
-    KURLRequester( const TQString& url, TQWidget *parent=0, const char *name=0 );
+    KURLRequester( const TQString& url, TQWidget *parent=nullptr, const char *name=nullptr );
 
     /**
      * Special constructor, which creates a KURLRequester widget with a custom
@@ -79,7 +79,7 @@ public:
      * (or inherited thereof). Note: for geometry management reasons, the
      * edit-widget is reparented to have the KURLRequester as parent.
      */
-    KURLRequester( TQWidget *editWidget, TQWidget *parent, const char *name=0 );
+    KURLRequester( TQWidget *editWidget, TQWidget *parent, const char *name=nullptr );
     /**
      * Destructs the KURLRequester.
      */
@@ -294,7 +294,7 @@ public:
     /**
      * Constructs a KURLRequester widget with a combobox.
      */
-    KURLComboRequester( TQWidget *parent=0, const char *name=0 );
+    KURLComboRequester( TQWidget *parent=nullptr, const char *name=nullptr );
 };
 
 

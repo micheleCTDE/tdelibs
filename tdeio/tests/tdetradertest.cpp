@@ -24,10 +24,10 @@
 
 static TDECmdLineOptions options[] =
 {
-  { "+query", "the query", 0 },
-  { "+[genericServiceType]", "Application (default), or KParts/ReadOnlyPart", 0 },
-  { "+[constraint]", "constraint", 0 },
-  { "+[preference]", "preference", 0 },
+  { "+query", "the query", nullptr },
+  { "+[genericServiceType]", "Application (default), or KParts/ReadOnlyPart", nullptr },
+  { "+[constraint]", "constraint", nullptr },
+  { "+[preference]", "preference", nullptr },
   TDECmdLineLastOption
 };
 

@@ -51,7 +51,7 @@ TQStringList* NetAccess::tmpfiles;
 
 bool NetAccess::download(const KURL& u, TQString & target)
 {
-  return NetAccess::download (u, target, 0);
+  return NetAccess::download (u, target, nullptr);
 }
 
 bool NetAccess::download(const KURL& u, TQString & target, TQWidget* window)
@@ -88,7 +88,7 @@ bool NetAccess::download(const KURL& u, TQString & target, TQWidget* window)
 
 bool NetAccess::upload(const TQString& src, const KURL& target)
 {
-  return NetAccess::upload(src, target, 0);
+  return NetAccess::upload(src, target, nullptr);
 }
 
 bool NetAccess::upload(const TQString& src, const KURL& target, TQWidget* window)
@@ -111,7 +111,7 @@ bool NetAccess::upload(const TQString& src, const KURL& target, TQWidget* window
 
 bool NetAccess::copy( const KURL & src, const KURL & target )
 {
-  return NetAccess::file_copy( src, target, -1, false /*not overwrite*/, false, 0L );
+  return NetAccess::file_copy( src, target, -1, false /*not overwrite*/, false, nullptr );
 }
 
 bool NetAccess::copy( const KURL & src, const KURL & target, TQWidget* window )
@@ -138,7 +138,7 @@ bool NetAccess::file_move( const KURL& src, const KURL& target, int permissions,
 
 bool NetAccess::dircopy( const KURL & src, const KURL & target )
 {
-  return NetAccess::dircopy( src, target, 0 );
+  return NetAccess::dircopy( src, target, nullptr );
 }
 
 bool NetAccess::dircopy( const KURL & src, const KURL & target, TQWidget* window )
@@ -169,7 +169,7 @@ bool NetAccess::move( const KURL::List& srcList, const KURL& target, TQWidget* w
 
 bool NetAccess::exists( const KURL & url )
 {
-  return NetAccess::exists( url, false, 0 );
+  return NetAccess::exists( url, false, nullptr );
 }
 
 bool NetAccess::exists( const KURL & url, TQWidget* window )
@@ -179,7 +179,7 @@ bool NetAccess::exists( const KURL & url, TQWidget* window )
 
 bool NetAccess::exists( const KURL & url, bool source )
 {
-  return NetAccess::exists( url, source, 0 );
+  return NetAccess::exists( url, source, nullptr );
 }
 
 bool NetAccess::exists( const KURL & url, bool source, TQWidget* window )
@@ -198,7 +198,7 @@ KURL NetAccess::localURL(const KURL& url, TQWidget* window)
 
 bool NetAccess::stat( const KURL & url, TDEIO::UDSEntry & entry )
 {
-  return NetAccess::stat( url, entry, 0 );
+  return NetAccess::stat( url, entry, nullptr );
 }
 
 bool NetAccess::stat( const KURL & url, TDEIO::UDSEntry & entry, TQWidget* window )
@@ -250,7 +250,7 @@ KURL NetAccess::mostLocalURL(const KURL & url, TQWidget* window)
 
 bool NetAccess::del( const KURL & url )
 {
-  return NetAccess::del( url, 0 );
+  return NetAccess::del( url, nullptr );
 }
 
 bool NetAccess::del( const KURL & url, TQWidget* window )
@@ -261,7 +261,7 @@ bool NetAccess::del( const KURL & url, TQWidget* window )
 
 bool NetAccess::mkdir( const KURL & url, int permissions )
 {
-  return NetAccess::mkdir( url, 0, permissions );
+  return NetAccess::mkdir( url, nullptr, permissions );
 }
 
 bool NetAccess::mkdir( const KURL & url, TQWidget* window, int permissions )
@@ -286,7 +286,7 @@ bool NetAccess::synchronousRun( Job* job, TQWidget* window, TQByteArray* data,
 TQString NetAccess::mimetype( const KURL& url )
 {
   NetAccess kioNet;
-  return kioNet.mimetypeInternal( url, 0 );
+  return kioNet.mimetypeInternal( url, nullptr );
 }
 
 TQString NetAccess::mimetype( const KURL& url, TQWidget* window )
@@ -515,7 +515,7 @@ void tqt_leave_modal( TQWidget *widget );
 
 void NetAccess::enter_loop()
 {
-  TQWidget dummy(0,0,(WFlags)(WType_Dialog | WShowModal));
+  TQWidget dummy(nullptr,nullptr,(WFlags)(WType_Dialog | WShowModal));
   dummy.setFocusPolicy( TQWidget::NoFocus );
   tqt_enter_modal(&dummy);
   tqApp->enter_loop();

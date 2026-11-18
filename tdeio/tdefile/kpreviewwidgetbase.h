@@ -54,7 +54,7 @@ public:
      * @param parent The KFileDialog this preview widget is going to be used in
      * @param name The internal name of this object
      */
-    KPreviewWidgetBase(TQWidget *parent, const char *name=0);
+    KPreviewWidgetBase(TQWidget *parent, const char *name=nullptr);
     ~KPreviewWidgetBase();
 
 public slots:

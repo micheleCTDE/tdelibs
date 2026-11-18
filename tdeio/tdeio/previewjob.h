@@ -124,7 +124,7 @@ namespace TDEIO {
     private:
         void determineNextFile();
         void emitPreview(const TQImage &thumb);
-        void emitFailed(const KFileItem *item = 0);
+        void emitFailed(const KFileItem *item = nullptr);
 
     protected:
 	virtual void virtual_hook( int id, void* data );
@@ -152,7 +152,7 @@ namespace TDEIO {
      * @return the new PreviewJob
      * @see PreviewJob::availablePlugins()
      */
-    TDEIO_EXPORT PreviewJob *filePreview( const KFileItemList &items, int width, int height = 0, int iconSize = 0, int iconAlpha = 70, bool scale = true, bool save = true, const TQStringList *enabledPlugins = 0 );
+    TDEIO_EXPORT PreviewJob *filePreview( const KFileItemList &items, int width, int height = 0, int iconSize = 0, int iconAlpha = 70, bool scale = true, bool save = true, const TQStringList *enabledPlugins = nullptr );
 
     /**
      * Creates a PreviewJob to generate or retrieve a preview image 
@@ -174,7 +174,7 @@ namespace TDEIO {
      * @return the new PreviewJob
      * @see PreviewJob::availablePlugins()
      */
-    TDEIO_EXPORT PreviewJob *filePreview( const KURL::List &items, int width, int height = 0, int iconSize = 0, int iconAlpha = 70, bool scale = true, bool save = true, const TQStringList *enabledPlugins = 0 );
+    TDEIO_EXPORT PreviewJob *filePreview( const KURL::List &items, int width, int height = 0, int iconSize = 0, int iconAlpha = 70, bool scale = true, bool save = true, const TQStringList *enabledPlugins = nullptr );
 }
 
 #endif

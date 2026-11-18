@@ -44,7 +44,7 @@
 class KURLDragPushButton : public KPushButton
 {
 public:
-    KURLDragPushButton( TQWidget *parent, const char *name=0 )
+    KURLDragPushButton( TQWidget *parent, const char *name=nullptr )
 	: KPushButton( parent, name ) {
     	setDragEnabled( true );
     }
@@ -65,7 +65,7 @@ public:
 protected:
     virtual TQDragObject *dragObject() {
 	if ( m_urls.isEmpty() )
-	    return 0L;
+	    return nullptr;
 
 	TQDragObject *drag = new KURLDrag( m_urls, this, "url drag" );
 	return drag;
@@ -85,8 +85,8 @@ class KURLRequester::KURLRequesterPrivate
 {
 public:
     KURLRequesterPrivate() {
-	edit = 0L;
-	combo = 0L;
+	edit = nullptr;
+	combo = nullptr;
         fileDialogMode = KFile::File | KFile::ExistingOnly | KFile::LocalOnly;
     }
 
@@ -199,7 +199,7 @@ KURLRequester::~KURLRequester()
 
 void KURLRequester::init()
 {
-    myFileDialog    = 0L;
+    myFileDialog    = nullptr;
     myShowLocalProt = false;
 
     if ( !d->combo && !d->edit )

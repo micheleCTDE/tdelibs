@@ -90,7 +90,7 @@ class Job::JobPrivate
 {
 public:
     JobPrivate() : m_autoErrorHandling(false), m_autoWarningHandling(true),
-                   m_interactive(true), m_errorParentWidgetGP(0), m_parentJob(0L),
+                   m_interactive(true), m_errorParentWidgetGP(nullptr), m_parentJob(nullptr),
                    m_extraFlags(0), m_processedSize(0), m_userTimestamp(0)
                    {}
 
@@ -120,13 +120,13 @@ static TQObject* __getJobRoot()
 {
     if (!__job_root_obj)
     {
-        __job_root_obj = new TQObject(0, "jobroot");
+        __job_root_obj = new TQObject(nullptr, "jobroot");
     }
     return __job_root_obj;
 }
 
 Job::Job(bool showProgressInfo) : TQObject(__getJobRoot(), "job"), m_error(0), m_percent(0)
-   , m_progressId(0), m_speedTimer(0), d( new JobPrivate )
+   , m_progressId(0), m_speedTimer(nullptr), d( new JobPrivate )
 {
     // All jobs delete themselves after emiting 'result'.
 
@@ -404,7 +404,7 @@ unsigned long Job::userTimestamp() const
 
 void Job::setParentJob(Job* job)
 {
-  Q_ASSERT(d->m_parentJob == 0L);
+  Q_ASSERT(!d->m_parentJob);
   Q_ASSERT(job);
   d->m_parentJob = job;
 }
@@ -458,7 +458,7 @@ MetaData Job::outgoingMetaData() const
 
 SimpleJob::SimpleJob(const KURL& url, int command, const TQByteArray &packedArgs,
                      bool showProgressInfo )
-  : Job(showProgressInfo), m_slave(0), m_packedArgs(packedArgs),
+  : Job(showProgressInfo), m_slave(nullptr), m_packedArgs(packedArgs),
     m_url(url), m_command(command), m_totalSize(0)
 {
     if (m_url.hasSubURL())
@@ -486,7 +486,7 @@ SimpleJob::SimpleJob(const KURL& url, int command, const TQByteArray &packedArgs
 void SimpleJob::kill( bool quietly )
 {
     Scheduler::cancelJob( this ); // deletes the slave if not 0
-    m_slave = 0; // -> set to 0
+    m_slave = nullptr; // -> set to 0
     Job::kill( quietly );
 }
 
@@ -496,7 +496,7 @@ void SimpleJob::putOnHold()
     if ( m_slave )
     {
         Scheduler::putSlaveOnHold(this, m_url);
-        m_slave = 0;
+        m_slave = nullptr;
     }
     kill(true);
 }
@@ -516,7 +516,7 @@ SimpleJob::~SimpleJob()
         Scheduler::jobFinished( this, m_slave ); // deletes the slave
 #endif
         Scheduler::cancelJob( this );
-        m_slave = 0; // -> set to 0
+        m_slave = nullptr; // -> set to 0
     }
 }
 
@@ -599,7 +599,7 @@ void SimpleJob::slaveDone()
    if (!m_slave) return;
    disconnect(m_slave); // Remove all signals between slave and job
    Scheduler::jobFinished( this, m_slave );
-   m_slave = 0;
+   m_slave = nullptr;
 }
 
 void SimpleJob::slotFinished( )
@@ -650,7 +650,7 @@ void SimpleJob::slotWarning( const TQString & errorText )
         if ( msgBoxDisplayed == 0 ) // don't bomb the user with message boxes, only one at a time
         {
             msgBoxDisplayed++;
-            KMessageBox::information( 0L, errorText );
+            KMessageBox::information( nullptr, errorText );
             msgBoxDisplayed--;
         }
         // otherwise just discard it.
@@ -985,7 +985,7 @@ TransferJob::TransferJob( const KURL& url, int command,
 {
     m_suspended = false;
     m_errorPage = false;
-    m_subJob = 0L;
+    m_subJob = nullptr;
     if ( showProgressInfo )
         Observer::self()->slotTransferring( this, url );
 }
@@ -1275,7 +1275,7 @@ void TransferJob::slotResult( TDEIO::Job *job)
 
    if (job == m_subJob)
    {
-      m_subJob = 0; // No action required
+      m_subJob = nullptr; // No action required
       resume(); // Make sure we get the remaining data.
    }
    removeSubjob( job, false, false ); // Remove job, but don't kill this job.
@@ -1381,7 +1381,7 @@ TransferJob *TDEIO::http_post( const KURL& url, const TQByteArray &postData, boo
     if( _error )
     {
 	static bool override_loaded = false;
-	static TQValueList< int >* overriden_ports = NULL;
+	static TQValueList< int >* overriden_ports = nullptr;
 	if( !override_loaded )
 	{
 	    TDEConfig cfg( "tdeio_httprc", true );
@@ -1629,12 +1629,12 @@ FileCopyJob::FileCopyJob( const KURL& src, const KURL& dest, int permissions,
       Observer::self()->slotMoving( this, src, dest );
 
     //kdDebug(7007) << "FileCopyJob::FileCopyJob()" << endl;
-    m_moveJob = 0;
-    m_copyJob = 0;
-    m_getJob = 0;
-    m_putJob = 0;
+    m_moveJob = nullptr;
+    m_copyJob = nullptr;
+    m_getJob = nullptr;
+    m_putJob = nullptr;
     d = new FileCopyJobPrivate;
-    d->m_delJob = 0;
+    d->m_delJob = nullptr;
     d->m_sourceSize = (TDEIO::filesize_t) -1;
     d->m_modificationTime = static_cast<time_t>( -1 );
     TQTimer::singleShot(0, this, TQ_SLOT(slotStart()));
@@ -1790,7 +1790,7 @@ void FileCopyJob::startDataPump()
 
     m_canResume = false;
     m_resumeAnswerSent = false;
-    m_getJob = 0L; // for now
+    m_getJob = nullptr; // for now
     m_putJob = put( m_dest, m_permissions, m_overwrite, m_resume, false /* no GUI */);
     if ( d->m_modificationTime != static_cast<time_t>( -1 ) ) {
         TQDateTime dt; dt.setTime_t( d->m_modificationTime );
@@ -1949,27 +1949,27 @@ void FileCopyJob::slotResult( TDEIO::Job *job)
    {
       if ((job == m_moveJob) && (job->error() == ERR_UNSUPPORTED_ACTION))
       {
-         m_moveJob = 0;
+         m_moveJob = nullptr;
          startBestCopyMethod();
          removeSubjob(job);
          return;
       }
       else if ((job == m_copyJob) && (job->error() == ERR_UNSUPPORTED_ACTION))
       {
-         m_copyJob = 0;
+         m_copyJob = nullptr;
          startDataPump();
          removeSubjob(job);
          return;
       }
       else if (job == m_getJob)
       {
-        m_getJob = 0L;
+        m_getJob = nullptr;
         if (m_putJob)
           m_putJob->kill(true);
       }
       else if (job == m_putJob)
       {
-        m_putJob = 0L;
+        m_putJob = nullptr;
         if (m_getJob)
           m_getJob->kill(true);
       }
@@ -1981,12 +1981,12 @@ void FileCopyJob::slotResult( TDEIO::Job *job)
 
    if (job == m_moveJob)
    {
-      m_moveJob = 0; // Finished
+      m_moveJob = nullptr; // Finished
    }
 
    if (job == m_copyJob)
    {
-      m_copyJob = 0;
+      m_copyJob = nullptr;
       if (m_move)
       {
          d->m_delJob = file_delete( m_src, false/*no GUI*/ ); // Delete source
@@ -1996,7 +1996,7 @@ void FileCopyJob::slotResult( TDEIO::Job *job)
 
    if (job == m_getJob)
    {
-      m_getJob = 0; // No action required
+      m_getJob = nullptr; // No action required
       if (m_putJob)
          m_putJob->resume();
    }
@@ -2004,7 +2004,7 @@ void FileCopyJob::slotResult( TDEIO::Job *job)
    if (job == m_putJob)
    {
       //kdDebug(7007) << "FileCopyJob: m_putJob finished " << endl;
-      m_putJob = 0;
+      m_putJob = nullptr;
       if (m_getJob)
       {
          kdWarning(7007) << "WARNING ! Get still going on..." << endl;
@@ -2019,7 +2019,7 @@ void FileCopyJob::slotResult( TDEIO::Job *job)
 
    if (job == d->m_delJob)
    {
-      d->m_delJob = 0; // Finished
+      d->m_delJob = nullptr; // Finished
    }
    removeSubjob(job);
 }
@@ -2283,7 +2283,7 @@ CopyJob::CopyJob( const KURL::List& src, const KURL& dest, CopyMode mode, bool a
     m_srcList(src), m_currentStatSrc(m_srcList.begin()),
     m_bCurrentOperationIsLink(false), m_bSingleFileCopy(false), m_bOnlyRenames(mode==Move),
     m_dest(dest), m_bAutoSkip( false ), m_bOverwriteAll( false ),
-    m_conflictError(0), m_reportTimer(0)
+    m_conflictError(0), m_reportTimer(nullptr)
 {
     d = new CopyJobPrivate;
     d->m_globalDest = dest;
@@ -2500,7 +2500,7 @@ void CopyJob::slotResultStating( Job *job )
 void CopyJob::slotReport()
 {
     // If showProgressInfo was set, m_progressId is > 0.
-    Observer * observer = m_progressId ? Observer::self() : 0L;
+    Observer * observer = m_progressId ? Observer::self() : nullptr;
     switch (state) {
         case STATE_COPYING_FILES:
             emit processedFiles( this, m_processedFiles );
@@ -2773,7 +2773,7 @@ void CopyJob::statCurrentSrc()
         if (m_mode == Move && !KProtocolInfo::supportsDeleting(m_currentSrcURL)) {
             TQGuardedPtr<CopyJob> that = this;
             if (isInteractive())
-                KMessageBox::information( 0, buildErrorString(ERR_CANNOT_DELETE, m_currentSrcURL.prettyURL()));
+                KMessageBox::information( nullptr, buildErrorString(ERR_CANNOT_DELETE, m_currentSrcURL.prettyURL()));
             if (that)
                 statNextSrc(); // we could use a loop instead of a recursive call :)
             return;
@@ -3394,7 +3394,7 @@ void CopyJob::copyNextFile()
             bOverwrite = shouldOverwrite( destFile );
 
         m_bCurrentOperationIsLink = false;
-        TDEIO::Job * newjob = 0L;
+        TDEIO::Job * newjob = nullptr;
         if ( m_mode == Link )
         {
             //kdDebug(7007) << "Linking" << endl;
@@ -4027,7 +4027,7 @@ CopyJob *TDEIO::trash(const KURL::List& srcList, bool showProgressInfo )
 DeleteJob::DeleteJob( const KURL::List& src, bool /*shred*/, bool showProgressInfo )
 : Job(showProgressInfo), m_totalSize( 0 ), m_processedSize( 0 ), m_fileProcessedSize( 0 ),
   m_processedFiles( 0 ), m_processedDirs( 0 ), m_totalFilesDirs( 0 ),
-  m_srcList(src), m_currentStat(m_srcList.begin()), m_reportTimer(0)
+  m_srcList(src), m_currentStat(m_srcList.begin()), m_reportTimer(nullptr)
 {
   if ( showProgressInfo ) {
 
@@ -4167,7 +4167,7 @@ void DeleteJob::statNextSrc()
             TQGuardedPtr<DeleteJob> that = this;
             ++m_currentStat;
             if (isInteractive())
-                KMessageBox::information( 0, buildErrorString(ERR_CANNOT_DELETE, m_currentURL.prettyURL()));
+                KMessageBox::information( nullptr, buildErrorString(ERR_CANNOT_DELETE, m_currentURL.prettyURL()));
             if (that)
                 statNextSrc();
             return;
@@ -4214,7 +4214,7 @@ void DeleteJob::deleteNextFile()
             // If local file, try do it directly
             if ( (*it).isLocalFile() && unlink( TQFile::encodeName((*it).path()) ) == 0 ) {
                 //kdDebug(7007) << "DeleteJob deleted " << (*it).path() << endl;
-                job = 0;
+                job = nullptr;
                 m_processedFiles++;
                 if ( m_processedFiles % 300 == 0 || m_totalFilesDirs < 300) { // update progress info every 300 files
                     m_currentURL = *it;
@@ -4285,7 +4285,7 @@ void DeleteJob::deleteNextDir()
         //kdDebug(7007) << "KDirNotify'ing FilesRemoved " << m_srcList.toStringList() << endl;
         allDirNotify.FilesRemoved( m_srcList );
     }
-    if (m_reportTimer!=0)
+    if (m_reportTimer)
        m_reportTimer->stop();
     emitResult();
 }
@@ -4467,7 +4467,7 @@ MultiGetJob::MultiGetJob(const KURL& url,
 {
    m_waitQueue.setAutoDelete(true);
    m_activeQueue.setAutoDelete(true);
-   m_currentEntry = 0;
+   m_currentEntry = nullptr;
 }
 
 void MultiGetJob::get(long id, const KURL &url, const MetaData &metaData)
@@ -4548,13 +4548,13 @@ bool MultiGetJob::findCurrentEntry()
             return true;
          }
       }
-      m_currentEntry = 0;
+      m_currentEntry = nullptr;
       return false;
    }
    else
    {
       m_currentEntry = m_activeQueue.first();
-      return (m_currentEntry != 0);
+      return (m_currentEntry != nullptr);
    }
 }
 

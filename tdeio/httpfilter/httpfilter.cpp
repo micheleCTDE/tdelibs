@@ -24,7 +24,7 @@
 #include "httpfilter.h"
 
 HTTPFilterBase::HTTPFilterBase()
- : last(0)
+ : last(nullptr)
 {
 }
 
@@ -42,7 +42,7 @@ HTTPFilterBase::chain(HTTPFilterBase *previous)
 }
 
 HTTPFilterChain::HTTPFilterChain()
- : first(0)
+ : first(nullptr)
 {
 }
 
@@ -55,7 +55,7 @@ HTTPFilterChain::addFilter(HTTPFilterBase *filter)
    }
    else
    {
-      disconnect(last, TQ_SIGNAL(output(const TQByteArray &)), 0, 0);
+      disconnect(last, TQ_SIGNAL(output(const TQByteArray &)), nullptr, nullptr);
       filter->chain(last);
    }
    last = filter;

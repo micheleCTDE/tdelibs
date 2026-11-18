@@ -282,7 +282,7 @@ static void removeDuplicateFromList(KHttpCookieList *list, KHttpCookie *cookiePt
     if (domain1.isEmpty())
        domain1 = cookiePtr->host();
 
-    for ( KHttpCookiePtr cookie=list->first(); cookie != 0; )
+    for ( KHttpCookiePtr cookie=list->first(); cookie != nullptr; )
     {
        TQString domain2 = cookie->domain();
        if (domain2.isEmpty())
@@ -355,7 +355,7 @@ TQString KCookieJar::findCookies(const TQString &_url, bool useDOMFormat, long w
        if (it == domains.end())
        {
           cookieList = pendingCookies; // Add pending cookies
-          pendingCookies = 0;
+          pendingCookies = nullptr;
           if (!cookieList)
              break;
        }
@@ -370,7 +370,7 @@ TQString KCookieJar::findCookies(const TQString &_url, bool useDOMFormat, long w
        if (cookieList->getAdvice() != KCookieDunno)
           advice = cookieList->getAdvice();
 
-       for ( cookie=cookieList->first(); cookie != 0; cookie=cookieList->next() )
+       for ( cookie=cookieList->first(); cookie != nullptr; cookie=cookieList->next() )
        {
           // If the we are setup to automatically accept all session cookies and to
           // treat all cookies as session cookies or the current cookie is a session
@@ -390,7 +390,7 @@ TQString KCookieJar::findCookies(const TQString &_url, bool useDOMFormat, long w
              continue;
 
           // Do not send expired cookies.
-          if ( cookie->isExpired (time(0)) )
+          if ( cookie->isExpired (time(nullptr)) )
           {
              // Note there is no need to actually delete the cookie here
              // since the cookieserver will invoke ::saveCookieJar because
@@ -417,13 +417,13 @@ TQString KCookieJar::findCookies(const TQString &_url, bool useDOMFormat, long w
     int cookieCount = 0;
 
     int protVersion=0; 
-    for ( cookie=allCookies.first(); cookie != 0; cookie=allCookies.next() )
+    for ( cookie=allCookies.first(); cookie; cookie=allCookies.next() )
     {
        if (cookie->protocolVersion() > protVersion)
           protVersion = cookie->protocolVersion();
     }
 
-    for ( cookie=allCookies.first(); cookie != 0; cookie=allCookies.next() )
+    for ( cookie=allCookies.first(); cookie; cookie=allCookies.next() )
     {
        if (useDOMFormat)
        {
@@ -716,7 +716,7 @@ KHttpCookieList KCookieJar::makeCookies(const TQString &_url,
 {
     KHttpCookieList cookieList;
     KHttpCookieList cookieList2;
-    KHttpCookiePtr lastCookie = 0;
+    KHttpCookiePtr lastCookie = nullptr;
     const char *cookieStr = cookie_headers.data();
     TQString Name;
     TQString Value;
@@ -821,7 +821,7 @@ KHttpCookieList KCookieJar::makeCookies(const TQString &_url,
                 if (max_age == 0)
                     lastCookie->mExpireDate = 1;
                 else
-                    lastCookie->mExpireDate = time(0)+max_age;
+                    lastCookie->mExpireDate = time(nullptr)+max_age;
             }
             else if (cName == "expires")
             {
@@ -886,7 +886,7 @@ KHttpCookieList KCookieJar::makeDOMCookies(const TQString &_url,
 {
     // A lot copied from above
     KHttpCookieList cookieList;
-    KHttpCookiePtr lastCookie = 0;
+    KHttpCookiePtr lastCookie = nullptr;
 
     const char *cookieStr = cookie_domstring.data();
     TQString Name;
@@ -948,7 +948,7 @@ static void makeRoom(KHttpCookieList *cookieList, KHttpCookiePtr &cookiePtr)
 void KCookieJar::addCookie(KHttpCookiePtr &cookiePtr)
 {
     TQStringList domains;
-    KHttpCookieList *cookieList = 0L;
+    KHttpCookieList *cookieList = nullptr;
 
     // We always need to do this to make sure that the
     // that cookies of type hostname == cookie-domainname
@@ -987,7 +987,7 @@ void KCookieJar::addCookie(KHttpCookiePtr &cookiePtr)
 
     // Add the cookie to the cookie list
     // The cookie list is sorted 'longest path first'
-    if (!cookiePtr->isExpired(time(0)))
+    if (!cookiePtr->isExpired(time(nullptr)))
     {
 #ifdef MAX_COOKIE_LIMIT
         if (cookieList->count() >= MAX_COOKIES_PER_HOST)
@@ -1000,7 +1000,7 @@ void KCookieJar::addCookie(KHttpCookiePtr &cookiePtr)
     {
         delete cookiePtr;
     }
-    cookiePtr = 0;
+    cookiePtr = nullptr;
 }
 
 //
@@ -1243,7 +1243,7 @@ void KCookieJar::eatSessionCookies( const TQString& fqdn, long windowId,
     if ( cookieList )
     {
         KHttpCookiePtr cookie=cookieList->first();
-        for (; cookie != 0;)
+        for (; cookie != nullptr;)
         {
             if ((cookie->expireDate() != 0) && !m_ignoreCookieExpirationDate)
             {
@@ -1277,7 +1277,7 @@ bool KCookieJar::saveCookies(const TQString &_filename)
 
     FILE *fStream = saveFile.fstream();
 
-    time_t curTime = time(0);
+    time_t curTime = time(nullptr);
 
     fprintf(fStream, "# KDE Cookie File v2\n#\n");
 
@@ -1294,7 +1294,7 @@ bool KCookieJar::saveCookies(const TQString &_filename)
         KHttpCookieList *cookieList = m_cookieDomains[domain];
         KHttpCookiePtr cookie=cookieList->last();
 
-        for (; cookie != 0;)
+        for (; cookie != nullptr;)
         {
             if (cookie->isExpired(curTime))
             {
@@ -1378,17 +1378,17 @@ static const char *parseField(charPtr &buffer, bool keepQuotes=false)
 bool KCookieJar::loadCookies(const TQString &_filename)
 {
     FILE *fStream = fopen( TQFile::encodeName(_filename), "r");
-    if (fStream == 0)
+    if (!fStream)
     {
         return false;
     }
 
-    time_t curTime = time(0);
+    time_t curTime = time(nullptr);
 
     char *buffer = new char[READ_BUFFER_SIZE];
 
     bool err = false;
-    err = (fgets(buffer, READ_BUFFER_SIZE, fStream) == 0);
+    err = (fgets(buffer, READ_BUFFER_SIZE, fStream) == nullptr);
 
     int version = 1;
     if (!err)
@@ -1405,7 +1405,7 @@ bool KCookieJar::loadCookies(const TQString &_filename)
 
     if (!err)
     {
-        while(fgets(buffer, READ_BUFFER_SIZE, fStream) != 0)
+        while(fgets(buffer, READ_BUFFER_SIZE, fStream))
         {
             char *line = buffer;
             // Skip lines which begin with '#' or '['
@@ -1417,16 +1417,16 @@ bool KCookieJar::loadCookies(const TQString &_filename)
             const char *path( parseField(line) );
             const char *expStr( parseField(line) );
             if (!expStr) continue;
-            int expDate  = (time_t) strtoul(expStr, 0, 10);
+            int expDate  = (time_t) strtoul(expStr, nullptr, 10);
             const char *verStr( parseField(line) );
             if (!verStr) continue;
-            int protVer  = (time_t) strtoul(verStr, 0, 10);
+            int protVer  = (time_t) strtoul(verStr, nullptr, 10);
             const char *name( parseField(line) );
             bool keepQuotes = false;
             bool secure = false;
             bool httpOnly = false;
             bool explicitPath = false;
-            const char *value = 0;
+            const char *value = nullptr;
             if ((version == 2) || (protVer >= 200))
             {
                 if (protVer >= 200)

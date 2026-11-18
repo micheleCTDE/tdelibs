@@ -237,7 +237,7 @@ public:
      * allow global/local item separation.
      */
     KURLBar( bool useGlobalItems,
-             TQWidget *parent = 0, const char *name = 0, WFlags f = 0 );
+             TQWidget *parent = nullptr, const char *name = nullptr, WFlags f = 0 );
     /**
      * Destroys the KURLBar.
      */
@@ -498,7 +498,7 @@ public:
     /**
      * Constructs a KURLBarListBox.
      */
-    KURLBarListBox( TQWidget *parent = 0, const char *name = 0 );
+    KURLBarListBox( TQWidget *parent = nullptr, const char *name = nullptr );
     /**
      * Destroys the box.
      */
@@ -579,7 +579,7 @@ public:
     static bool getInformation( bool allowGlobal, KURL& url,
                                 TQString& description, TQString& icon,
                                 bool& appLocal, int iconSize,
-                                TQWidget *parent = 0 );
+                                TQWidget *parent = nullptr );
 
     /**
      * Constructs a KURLBarItemDialog.
@@ -602,7 +602,7 @@ public:
                        const TQString& description, TQString icon,
                        bool appLocal = true,
                        int iconSize = TDEIcon::SizeMedium,
-                       TQWidget *parent = 0, const char *name = 0 );
+                       TQWidget *parent = nullptr, const char *name = nullptr );
     /**
      * Destroys the dialog.
      */

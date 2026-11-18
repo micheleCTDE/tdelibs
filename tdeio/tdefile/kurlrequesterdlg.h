@@ -86,7 +86,7 @@ public:
      * @param caption The caption to use for the dialog.
      */
     static KURL getURL(const TQString& url = TQString::null,
-            TQWidget *parent= 0, const TQString& caption = TQString::null);
+            TQWidget *parent= nullptr, const TQString& caption = TQString::null);
 
     /**
      * Returns a pointer to the file dialog used by the KURLRequester.

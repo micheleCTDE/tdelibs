@@ -30,13 +30,13 @@ KScanDialog * KScanDialog::getScanDialog( TQWidget *parent, const char *name,
 {
     TDETrader::OfferList offers = TDETrader::self()->query("KScan/KScanDialog");
     if ( offers.isEmpty() )
-	return 0L;
+	return nullptr;
 	
     KService::Ptr ptr = *(offers.begin());
     KLibFactory *factory = KLibLoader::self()->factory( TQFile::encodeName(ptr->library()) );
 
     if ( !factory )
-        return 0;
+        return nullptr;
 
     TQStringList args;
     args << TQString::number( (int)modal );
@@ -73,13 +73,13 @@ KOCRDialog * KOCRDialog::getOCRDialog( TQWidget *parent, const char *name,
 {
     TDETrader::OfferList offers = TDETrader::self()->query("KScan/KOCRDialog");
     if ( offers.isEmpty() )
-	return 0L;
+	return nullptr;
 	
     KService::Ptr ptr = *(offers.begin());
     KLibFactory *factory = KLibLoader::self()->factory( TQFile::encodeName(ptr->library()) );
 
     if ( !factory )
-        return 0;
+        return nullptr;
 
     TQStringList args;
     args << TQString::number( (int)modal );
@@ -109,7 +109,7 @@ KOCRDialog::~KOCRDialog()
 
 KScanDialogFactory::KScanDialogFactory( TQObject *parent, const char *name )
     : KLibFactory( parent, name ),
-      m_instance( 0L )
+      m_instance( nullptr )
 {
 }
 
@@ -123,10 +123,10 @@ TQObject *KScanDialogFactory::createObject( TQObject *parent, const char *name,
                                            const TQStringList &args )
 {
     if ( strcmp( classname, "KScanDialog" ) != 0 )
-        return 0;
+        return nullptr;
 
     if ( parent && !parent->isWidgetType() )
-       return 0;
+       return nullptr;
 
     bool modal = false;
 
@@ -142,7 +142,7 @@ TQObject *KScanDialogFactory::createObject( TQObject *parent, const char *name,
 
 KOCRDialogFactory::KOCRDialogFactory( TQObject *parent, const char *name )
     : KLibFactory( parent, name ),
-      m_instance( 0L )
+      m_instance( nullptr )
 {
 }
 
@@ -156,10 +156,10 @@ TQObject *KOCRDialogFactory::createObject( TQObject *parent, const char *name,
                                            const TQStringList &args )
 {
     if ( strcmp( classname, "KOCRDialog" ) != 0 )
-        return 0;
+        return nullptr;
 
     if ( parent && !parent->isWidgetType() )
-       return 0;
+       return nullptr;
 
     bool modal = false;
 

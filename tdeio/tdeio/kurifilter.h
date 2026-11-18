@@ -375,7 +375,7 @@ public:
      * @param name the name of the plugin, or 0 for no name
      * @param pri the priority of the plugin.
      */
-    KURIFilterPlugin( TQObject *parent = 0, const char *name = 0, double pri = 1.0 );
+    KURIFilterPlugin( TQObject *parent = nullptr, const char *name = nullptr, double pri = 1.0 );
 
     /**
      * Returns the filter's name.
@@ -410,7 +410,7 @@ public:
      *
      * @return A configuration module, 0 if the filter isn't configurable.
      */
-    virtual TDECModule *configModule( TQWidget*, const char* ) const { return 0; }
+    virtual TDECModule *configModule( TQWidget*, const char* ) const { return nullptr; }
 
     /**
      * Returns the name of the configuration module for the filter.

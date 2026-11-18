@@ -65,7 +65,7 @@ static bool check(const TQString& txt, TQString a, TQString b)
 int main(int argc, char *argv[])
 {
     TDEApplication::disableAutoDcopRegistration();
-    TDECmdLineArgs::init(argc,argv,"jobtest", 0, 0, 0, 0);
+    TDECmdLineArgs::init(argc,argv,"jobtest", nullptr, nullptr, nullptr, 0);
     TDEApplication app;
 
     JobTest test;
@@ -135,9 +135,9 @@ void JobTest::runAll()
 
 void JobTest::cleanup()
 {
-    TDEIO::NetAccess::del( homeTmpDir(), 0 );
-    TDEIO::NetAccess::del( otherTmpDir(), 0 );
-    TDEIO::NetAccess::del( systemTmpDir(), 0 );
+    TDEIO::NetAccess::del( homeTmpDir(), nullptr );
+    TDEIO::NetAccess::del( otherTmpDir(), nullptr );
+    TDEIO::NetAccess::del( systemTmpDir(), nullptr );
 }
 
 static void setTimeStamp( const TQString& path )
@@ -146,7 +146,7 @@ static void setTimeStamp( const TQString& path )
     // Put timestamp in the past so that we can check that the
     // copy actually preserves it.
     struct timeval tp;
-    gettimeofday( &tp, 0 );
+    gettimeofday( &tp, nullptr );
     struct utimbuf utbuf;
     utbuf.actime = tp.tv_sec - 30; // 30 seconds ago
     utbuf.modtime = tp.tv_sec - 60; // 60 second ago
@@ -236,7 +236,7 @@ void JobTest::copyLocalFile( const TQString& src, const TQString& dest )
 
     // cleanup and retry with TDEIO::copy()
     TQFile::remove( dest );
-    ok = TDEIO::NetAccess::dircopy( u, d, 0 );
+    ok = TDEIO::NetAccess::dircopy( u, d, nullptr );
     assert( ok );
     assert( TQFile::exists( dest ) );
     assert( TQFile::exists( src ) ); // still there
@@ -262,7 +262,7 @@ void JobTest::copyLocalDirectory( const TQString& src, const TQString& _dest, in
     else
         assert( !TQFile::exists( dest ) );
 
-    bool ok = TDEIO::NetAccess::dircopy( u, d, 0 );
+    bool ok = TDEIO::NetAccess::dircopy( u, d, nullptr );
     assert( ok );
 
     if ( flags & AlreadyExists ) {
@@ -347,7 +347,7 @@ void JobTest::moveLocalFile( const TQString& src, const TQString& dest )
     assert( !TQFile::exists( src ) ); // not there anymore
 
     // move it back with TDEIO::move()
-    ok = TDEIO::NetAccess::move( d, u, 0 );
+    ok = TDEIO::NetAccess::move( d, u, nullptr );
     assert( ok );
     assert( !TQFile::exists( dest ) );
     assert( TQFile::exists( src ) ); // it's back
@@ -371,7 +371,7 @@ static void moveLocalSymlink( const TQString& src, const TQString& dest )
     assert( !TQFile::exists( src ) ); // not there anymore
 
     // move it back with TDEIO::move()
-    ok = TDEIO::NetAccess::move( d, u, 0 );
+    ok = TDEIO::NetAccess::move( d, u, nullptr );
     assert( ok );
     assert ( KDE_lstat( TQFile::encodeName( dest ), &buf ) != 0 ); // doesn't exist anymore
     assert ( KDE_lstat( TQFile::encodeName( src ), &buf ) == 0 ); // it's back
@@ -388,7 +388,7 @@ void JobTest::moveLocalDirectory( const TQString& src, const TQString& dest )
     KURL d;
     d.setPath( dest );
 
-    bool ok = TDEIO::NetAccess::move( u, d, 0 );
+    bool ok = TDEIO::NetAccess::move( u, d, nullptr );
     assert( ok );
     assert( TQFile::exists( dest ) );
     assert( TQFileInfo( dest ).isDir() );
@@ -458,7 +458,7 @@ void JobTest::moveFileNoPermissions()
     TDEIO::CopyJob* job = TDEIO::move( u, d, 0 );
     job->setInteractive( false ); // no skip dialog, thanks
     TQMap<TQString, TQString> metaData;
-    bool ok = TDEIO::NetAccess::synchronousRun( job, 0, 0, 0, &metaData );
+    bool ok = TDEIO::NetAccess::synchronousRun( job, nullptr, nullptr, nullptr, &metaData );
     assert( !ok );
     assert( TDEIO::NetAccess::lastError() == TDEIO::ERR_ACCESS_DENIED );
     // OK this is fishy. Just like mv(1), TDEIO's behavior depends on whether
@@ -485,7 +485,7 @@ void JobTest::moveDirectoryNoPermissions()
     TDEIO::CopyJob* job = TDEIO::move( u, d, 0 );
     job->setInteractive( false ); // no skip dialog, thanks
     TQMap<TQString, TQString> metaData;
-    bool ok = TDEIO::NetAccess::synchronousRun( job, 0, 0, 0, &metaData );
+    bool ok = TDEIO::NetAccess::synchronousRun( job, nullptr, nullptr, nullptr, &metaData );
     assert( !ok );
     assert( TDEIO::NetAccess::lastError() == TDEIO::ERR_ACCESS_DENIED );
     assert( TQFile::exists( dest ) ); // see moveFileNoPermissions
@@ -500,7 +500,7 @@ void JobTest::listRecursive()
     TDEIO::ListJob* job = TDEIO::listRecursive( u );
     connect( job, TQ_SIGNAL( entries( TDEIO::Job*, const TDEIO::UDSEntryList& ) ),
              TQ_SLOT( slotEntries( TDEIO::Job*, const TDEIO::UDSEntryList& ) ) );
-    bool ok = TDEIO::NetAccess::synchronousRun( job, 0 );
+    bool ok = TDEIO::NetAccess::synchronousRun( job, nullptr );
     assert( ok );
     m_names.sort();
     check( "listRecursive", m_names.join( "," ), ".,..,"
@@ -567,7 +567,7 @@ void JobTest::copyFileToSystem( bool resolve_local_urls )
     TDEIO::FileCopyJob* job = TDEIO::file_copy( u, d );
     connect( job, TQ_SIGNAL(mimetype(TDEIO::Job*,const TQString&)),
              this, TQ_SLOT(slotMimetype(TDEIO::Job*,const TQString&)) );
-    bool ok = TDEIO::NetAccess::synchronousRun( job, 0 );
+    bool ok = TDEIO::NetAccess::synchronousRun( job, nullptr );
     assert( ok );
 
     TQString dest = realSystemPath() + "fileFromHome_copied";
@@ -589,7 +589,7 @@ void JobTest::copyFileToSystem( bool resolve_local_urls )
 
     // cleanup and retry with TDEIO::copy()
     TQFile::remove( dest );
-    ok = TDEIO::NetAccess::dircopy( u, d, 0 );
+    ok = TDEIO::NetAccess::dircopy( u, d, nullptr );
     assert( ok );
     assert( TQFile::exists( dest ) );
     assert( TQFile::exists( src ) ); // still there

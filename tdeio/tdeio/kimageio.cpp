@@ -35,8 +35,8 @@ KImageIOFormat::KImageIOFormat( const TQString &path)
   : KSycocaEntry(path)
 {
    bLibLoaded = false;
-   mReadFunc = 0;
-   mWriteFunc = 0;
+   mReadFunc = nullptr;
+   mWriteFunc = nullptr;
    TDEConfig config(path, true, false);
 
    config.setGroup("Image Format");
@@ -56,8 +56,8 @@ KImageIOFormat::KImageIOFormat( TQDataStream& _str, int offset) :
 	KSycocaEntry( _str, offset)
 {
    bLibLoaded = false;
-   mReadFunc = 0;
-   mWriteFunc = 0;
+   mReadFunc = nullptr;
+   mWriteFunc = nullptr;
    load( _str );
 }
 
@@ -110,7 +110,7 @@ KImageIOFormat::callLibFunc( bool read, TQImageIO *iio)
          return;
       }
       lt_dlhandle libhandle = lt_dlopen( TQFile::encodeName(libpath) );
-      if (libhandle == 0) {
+      if (!libhandle) {
          iio->setStatus(1); // error
          kdWarning() << "KImageIOFormat::callLibFunc: couldn't dlopen " << mLib << "(" << lt_dlerror() << ")" << endl;
          return;
@@ -122,7 +122,7 @@ KImageIOFormat::callLibFunc( bool read, TQImageIO *iio)
          funcName = "kimgio_"+mType.lower()+"_read";
          lt_ptr func = lt_dlsym(libhandle, funcName.ascii());
 
-         if (func == NULL) {
+         if (!func) {
             iio->setStatus(1); // error
             kdWarning() << "couln't find " << funcName << " (" << lt_dlerror() << ")" << endl;
          }
@@ -133,7 +133,7 @@ KImageIOFormat::callLibFunc( bool read, TQImageIO *iio)
          funcName = "kimgio_"+mType.lower()+"_write";
          lt_ptr func = lt_dlsym(libhandle, funcName.ascii());
 
-         if (func == NULL) {
+         if (!func) {
             iio->setStatus(1); // error
             kdWarning() << "couln't find " << funcName << " (" << lt_dlerror() << ")" << endl;
          }
@@ -154,8 +154,8 @@ KImageIOFormat::callLibFunc( bool read, TQImageIO *iio)
 }
 
 
-KImageIOFactory *KImageIOFactory::_self = 0;
-KImageIOFormatList *KImageIOFactory::formatList = 0;
+KImageIOFactory *KImageIOFactory::_self = nullptr;
+KImageIOFormatList *KImageIOFactory::formatList = nullptr;
 
 static KStaticDeleter<KImageIOFormatList> kiioflsd;
 
@@ -245,7 +245,7 @@ KImageIOFactory::readImage( TQImageIO *iio)
       fm = TQImageIO::imageFormat( iio->ioDevice());
    kdDebug() << "KImageIO: readImage() format = " <<  fm << endl;
 
-   KImageIOFormat *format = 0;
+   KImageIOFormat *format = nullptr;
    for( KImageIOFormatList::ConstIterator it = formatList->begin();
         it != formatList->end();
         ++it )
@@ -272,7 +272,7 @@ KImageIOFactory::writeImage( TQImageIO *iio)
       fm = TQImageIO::imageFormat( iio->ioDevice());
    kdDebug () << "KImageIO: writeImage() format = "<<  fm << endl;
 
-   KImageIOFormat *format = 0;
+   KImageIOFormat *format = nullptr;
    for( KImageIOFormatList::ConstIterator it = formatList->begin();
         it != formatList->end();
         ++it )
@@ -313,7 +313,7 @@ KImageIOFactory::load()
          if (format->mType == _format->mType)
          {
             // Already in list
-            format = 0;
+            format = nullptr;
             break;
          }
       }
@@ -326,11 +326,11 @@ KImageIOFactory::load()
          if (format->bRead)
             readFunc = readImage;
          else
-            readFunc = 0;
+            readFunc = nullptr;
          if (format->bWrite)
             writeFunc = writeImage;
          else
-            writeFunc = 0;
+            writeFunc = nullptr;
          TQImageIO::defineIOHandler( format->mType.ascii(),
                                     format->mHeader.ascii(),
                                     format->mFlags.ascii(),
@@ -342,7 +342,7 @@ KImageIOFactory::load()
 
 KImageIOFactory::~KImageIOFactory()
 {
-  _self = 0;
+  _self = nullptr;
 
   // We would like to:
   // * Free all KImageIOFormats.
@@ -356,7 +356,7 @@ KImageIOFactory::~KImageIOFactory()
 KSycocaEntry*
 KImageIOFactory::createEntry(int offset)
 {
-   KImageIOFormat *format = 0;
+   KImageIOFormat *format = nullptr;
    KSycocaType type;
    TQDataStream *str = KSycoca::self()->findEntry(offset, type);
    switch (type)
@@ -365,12 +365,12 @@ KImageIOFactory::createEntry(int offset)
        format = new KImageIOFormat(*str, offset);
        break;
      default:
-       return 0;
+       return nullptr;
    }
    if (!format->isValid())
    {
       delete format;
-      format = 0;
+      format = nullptr;
    }
    return format;
 }

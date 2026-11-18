@@ -61,15 +61,15 @@ class TDEWalletTransaction {
 	public:
 		TDEWalletTransaction() {
 			tType = Unknown;
-			transaction = 0L;
-			client = 0L;
+			transaction = nullptr;
+			client = nullptr;
 			modal = false;
 		}
 
 		~TDEWalletTransaction() {
 			// Don't delete these!
-			transaction = 0L;
-			client = 0L;
+			transaction = nullptr;
+			client = nullptr;
 		}
 
 		enum Type { Unknown, Open, ChangePassword, OpenFail };
@@ -86,7 +86,7 @@ class TDEWalletTransaction {
 
 TDEWalletD::TDEWalletD(const TQCString &name)
 : KDEDModule(name), _failed(0) {
-	srand(time(0));
+	srand(time(nullptr));
 	_showingFailureNotify = false;
 	_transactions.setAutoDelete(true);
 	_timeouts = new KTimeout(17);
@@ -108,7 +108,7 @@ TDEWalletD::TDEWalletD(const TQCString &name)
 
 TDEWalletD::~TDEWalletD() {
 	delete _timeouts;
-	_timeouts = 0;
+	_timeouts = nullptr;
 
 	closeAllWallets();
 	_transactions.clear();
@@ -310,7 +310,7 @@ void TDEWalletD::checkActiveDialog() {
 int TDEWalletD::doTransactionOpen(const TQCString& appid, const TQString& wallet, uint wId, bool modal) {
 	if (_firstUse && !wallets().contains(TDEWallet::Wallet::LocalWallet())) {
 		// First use wizard
-		TDEWalletWizard *wiz = new TDEWalletWizard(0);
+		TDEWalletWizard *wiz = new TDEWalletWizard(nullptr);
 		setupDialog( wiz, wId, appid, modal );
 		int rc = wiz->exec();
 		if (rc == TQDialog::Accepted) {
@@ -423,7 +423,7 @@ int TDEWalletD::internalOpen(const TQCString& appid, const TQString& wallet, boo
 		}
 
 		TDEWallet::Backend *b = new TDEWallet::Backend(wallet, isPath);
-		KPasswordDialog *kpd = 0L;
+		KPasswordDialog *kpd = nullptr;
 		bool emptyPass = false;
 		if ((isPath && TQFile::exists(wallet)) || (!isPath && TDEWallet::Backend::exists(wallet))) {
 			int pwless = b->open(TQByteArray());
@@ -634,7 +634,7 @@ void TDEWalletD::changePassword(const TQString& wallet, uint wId) {
 
 void TDEWalletD::doTransactionChangePassword(const TQCString& appid, const TQString& wallet, uint wId) {
 	TQIntDictIterator<TDEWallet::Backend> it(_wallets);
-	TDEWallet::Backend *w = 0L;
+	TDEWallet::Backend *w = nullptr;
 	int handle = -1;
 	bool reclose = false;
 
@@ -696,7 +696,7 @@ void TDEWalletD::doTransactionChangePassword(const TQCString& appid, const TQStr
 
 int TDEWalletD::close(const TQString& wallet, bool force) {
 	int handle = -1;
-	TDEWallet::Backend *w = 0L;
+	TDEWallet::Backend *w = nullptr;
 
 	for (TQIntDictIterator<TDEWallet::Backend> it(_wallets);
 						it.current();
@@ -799,14 +799,14 @@ bool TDEWalletD::isOpen(int handle) {
 
 	TDEWallet::Backend *rc = _wallets.find(handle);
 
-	if (rc == 0 && ++_failed > 5) {
+	if (!rc && ++_failed > 5) {
 		_failed = 0;
 		TQTimer::singleShot(0, this, TQ_SLOT(notifyFailures()));
-	} else if (rc != 0) {
+	} else if (rc) {
 		_failed = 0;
 	}
 
-	return rc != 0;
+	return rc != nullptr;
 }
 
 
@@ -820,7 +820,7 @@ TQStringList TDEWalletD::wallets() const {
 	const TQFileInfoList *list = dir.entryInfoList();
 	TQFileInfoListIterator it(*list);
 	TQFileInfo *fi;
-	while ((fi = it.current()) != 0L) {
+	while ((fi = it.current()) != nullptr) {
 		TQString fn = fi->fileName();
 		if (fn.endsWith(".kwl")) {
 			fn.truncate(fn.length()-4);
@@ -1209,7 +1209,7 @@ void TDEWalletD::invalidateHandle(int handle) {
 
 TDEWallet::Backend *TDEWalletD::getWallet(const TQCString& appid, int handle) {
 	if (handle == 0) {
-		return 0L;
+		return nullptr;
 	}
 
 	TDEWallet::Backend *w = _wallets.find(handle);
@@ -1232,14 +1232,14 @@ TDEWallet::Backend *TDEWalletD::getWallet(const TQCString& appid, int handle) {
 		TQTimer::singleShot(0, this, TQ_SLOT(notifyFailures()));
 	}
 
-	return 0L;
+	return nullptr;
 }
 
 
 void TDEWalletD::notifyFailures() {
 	if (!_showingFailureNotify) {
 		_showingFailureNotify = true;
-		KMessageBox::information(0, i18n("There have been repeated failed attempts to gain access to a wallet. An application may be misbehaving."), i18n("TDE Wallet Service"));
+		KMessageBox::information(nullptr, i18n("There have been repeated failed attempts to gain access to a wallet. An application may be misbehaving."), i18n("TDE Wallet Service"));
 		_showingFailureNotify = false;
 	}
 }

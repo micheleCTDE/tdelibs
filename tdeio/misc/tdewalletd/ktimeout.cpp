@@ -40,14 +40,14 @@ void KTimeout::clear() {
 
 void KTimeout::removeTimer(int id) {
 	TQTimer *t = _timers.find(id);
-	if (t != 0L) {
+	if (t) {
 		_timers.remove(id); // autodeletes
 	}
 }
 
 
 void KTimeout::addTimer(int id, int timeout) {
-	if (_timers.find(id) != 0L) {
+	if (_timers.find(id)) {
 		return;
 	}
 

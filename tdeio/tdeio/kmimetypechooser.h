@@ -60,11 +60,11 @@ class TDEIO_EXPORT KMimeTypeChooser : public TQVBox
      * @param name The internal name of this object
      */
     KMimeTypeChooser( const TQString& text=TQString::null,
-                      const TQStringList &selectedMimeTypes=0,
+                      const TQStringList &selectedMimeTypes=nullptr,
                       const TQString &defaultGroup=TQString::null,
                       const TQStringList &groupsToShow=TQStringList(),
                       int visuals=Comments|Patterns|EditButton,
-                      TQWidget *parent=0, const char *name=0 );
+                      TQWidget *parent=nullptr, const char *name=nullptr );
     ~KMimeTypeChooser();
 
     /**
@@ -155,7 +155,7 @@ class TDEIO_EXPORT KMimeTypeChooserDialog : public KDialogBase
                          const TQString &defaultGroup=TQString::null,
                          const TQStringList &groupsToShow=TQStringList(),
                          int visuals=KMimeTypeChooser::Comments|KMimeTypeChooser::Patterns|KMimeTypeChooser::EditButton,
-                         TQWidget *parent=0, const char *name=0 );
+                         TQWidget *parent=nullptr, const char *name=nullptr );
 
     /**
      * @overload
@@ -164,7 +164,7 @@ class TDEIO_EXPORT KMimeTypeChooserDialog : public KDialogBase
                          const TQString& text,
                          const TQStringList &selectedMimeTypes,
                          const TQString &defaultGroup,
-                         TQWidget *parent=0, const char *name=0 );
+                         TQWidget *parent=nullptr, const char *name=nullptr );
 
     ~KMimeTypeChooserDialog();
 

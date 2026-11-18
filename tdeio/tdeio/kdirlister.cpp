@@ -41,7 +41,7 @@
 #include <assert.h>
 #include <unistd.h>
 
-KDirListerCache* KDirListerCache::s_pSelf = 0;
+KDirListerCache* KDirListerCache::s_pSelf = nullptr;
 static KStaticDeleter<KDirListerCache> sd_KDirListerCache;
 
 // Enable this to get printDebug() called often, to see the contents of the cache
@@ -115,7 +115,7 @@ bool KDirListerCache::listDir( KDirLister *lister, const KURL& _u,
     // clear our internal list for lister
     forgetDirs( lister );
 
-    lister->d->rootFileItem = 0;
+    lister->d->rootFileItem = nullptr;
   }
   else if ( lister->d->lstDirs.find( _url ) != lister->d->lstDirs.end() )
   {
@@ -126,7 +126,7 @@ bool KDirListerCache::listDir( KDirLister *lister, const KURL& _u,
     forgetDirs( lister, _url, true );
 
     if ( lister->d->url == _url )
-      lister->d->rootFileItem = 0;
+      lister->d->rootFileItem = nullptr;
   }
 
   lister->d->lstDirs.append( _url );
@@ -230,7 +230,7 @@ bool KDirListerCache::listDir( KDirLister *lister, const KURL& _u,
 //        {
 
       if ( lister->d->url == _url ) {
-        lister->d->rootFileItem = 0;
+        lister->d->rootFileItem = nullptr;
       }
 
       TDEIO::ListJob* job = TDEIO::listDir( _url, false /* no default GUI */ );
@@ -547,7 +547,7 @@ void KDirListerCache::forgetDirs( KDirLister *lister, const KURL& _url, bool not
       else
       {
         delete item;
-        item = 0;
+        item = nullptr;
       }
     }
   }
@@ -577,7 +577,7 @@ void KDirListerCache::updateDirectory( const KURL& _dir )
 
   // restart the job for _dir if it is running already
   bool killed = false;
-  TQWidget *window = 0;
+  TQWidget *window = nullptr;
   TDEIO::ListJob *job = jobForUrl( urlStr + ":" + urlReferenceStr );
   if ( job )
   {
@@ -677,7 +677,7 @@ KFileItemList *KDirListerCache::itemsForDir( const KURL &_dir ) const
   if ( !item ) {
     item = itemsCached[ urlStr ];
   }
-  return item ? item->lstItems : 0;
+  return item ? item->lstItems : nullptr;
 }
 
 KFileItem *KDirListerCache::findByName( const KDirLister *lister, const TQString& _name ) const
@@ -693,7 +693,7 @@ KFileItem *KDirListerCache::findByName( const KDirLister *lister, const TQString
         return (*kit);
   }
 
-  return 0L;
+  return nullptr;
 }
 
 KFileItem *KDirListerCache::findByURL( const KDirLister *lister, const KURL& _u ) const
@@ -706,7 +706,7 @@ KFileItem *KDirListerCache::findByURL( const KDirLister *lister, const KURL& _u 
 
   // If lister is set, check that it contains this dir
   if ( lister && !lister->d->lstDirs.contains( parentDir ) )
-      return 0L;
+      return nullptr;
 
   KFileItemList *itemList = itemsForDir( parentDir );
   if ( itemList )
@@ -716,7 +716,7 @@ KFileItem *KDirListerCache::findByURL( const KDirLister *lister, const KURL& _u 
       if ( (*kit)->url() == _url )
         return (*kit);
   }
-  return 0L;
+  return nullptr;
 }
 
 void KDirListerCache::FilesAdded( const KURL &dir )
@@ -732,7 +732,7 @@ void KDirListerCache::FilesRemoved( const KURL::List &fileList )
   for ( ; it != fileList.end() ; ++it )
   {
     // emit the deleteItem signal if this file was shown in any view
-    KFileItem *fileitem = 0L;
+    KFileItem *fileitem = nullptr;
     KURL parentDir( *it );
     parentDir.setPath( parentDir.directory() );
     KFileItemList *lstItems = itemsForDir( parentDir );
@@ -782,7 +782,7 @@ void KDirListerCache::FilesChanged( const KURL::List &fileList )
     if ( ( *it ).isLocalFile() )
     {
       kdDebug(7004) << "KDirListerCache::FilesChanged " << *it << endl;
-      KFileItem *fileitem = findByURL( 0, *it );
+      KFileItem *fileitem = findByURL( nullptr, *it );
       if ( fileitem )
       {
           // we need to refresh the item, because e.g. the permissions can have changed.
@@ -826,7 +826,7 @@ void KDirListerCache::FileRenamed( const KURL &src, const KURL &dst )
   // Now update the KFileItem representing that file or dir (not exclusive with the above!)
   KURL oldurl( src );
   oldurl.adjustPath( -1 );
-  KFileItem *fileitem = findByURL( 0, oldurl );
+  KFileItem *fileitem = findByURL( nullptr, oldurl );
   if ( fileitem )
   {
     if ( !fileitem->isLocalFile() && !fileitem->localPath().isEmpty() ) // it uses UDS_LOCAL_PATH? ouch, needs an update then
@@ -898,7 +898,7 @@ KDirListerCache* KDirListerCache::self()
 
 bool KDirListerCache::exists()
 {
-  return s_pSelf != 0;
+  return s_pSelf != nullptr;
 }
  
 
@@ -945,7 +945,7 @@ void KDirListerCache::slotFileDirtyDelayed()
 
   KURL u;
   u.setPath( file );
-  KFileItem *item = findByURL( 0, u ); // search all items
+  KFileItem *item = findByURL( nullptr, u ); // search all items
   if ( item )
   {
     // we need to refresh the item, because e.g. the permissions can have changed.
@@ -1159,7 +1159,7 @@ void KDirListerCache::slotRedirection( TDEIO::Job *j, const KURL& url )
     // TODO: put in own method?
     if ( kdl->d->url.equals( oldUrl, true ) )
     {
-      kdl->d->rootFileItem = 0;
+      kdl->d->rootFileItem = nullptr;
       kdl->d->url = newUrl;
     }
 
@@ -1196,7 +1196,7 @@ void KDirListerCache::slotRedirection( TDEIO::Job *j, const KURL& url )
 
       if ( kdl->d->url.equals( oldUrl, true ) )
       {
-        kdl->d->rootFileItem = 0;
+        kdl->d->rootFileItem = nullptr;
         kdl->d->url = newUrl;
       }
 
@@ -1337,7 +1337,7 @@ void KDirListerCache::slotRedirection( TDEIO::Job *j, const KURL& url )
     kdDebug(7004) << "slotRedirection: " << newUrl.url() << " has not been listed yet." << endl;
 
     delete dir->rootItem;
-    dir->rootItem = 0;
+    dir->rootItem = nullptr;
     dir->lstItems->clear();
     dir->redirect( newUrl );
     itemsInUse.insert( newUrl.url() + ":" + newUrl.internalReferenceURL(), dir );
@@ -1606,7 +1606,7 @@ void KDirListerCache::slotUpdateResult( TDEIO::Job * j )
   static const TQString& dot = TDEGlobal::staticQString(".");
   static const TQString& dotdot = TDEGlobal::staticQString("..");
 
-  KFileItem *item = 0, *tmp;
+  KFileItem *item = nullptr, *tmp;
 
   TQValueList<TDEIO::UDSEntry> buf = jobs[job];
   TQValueListIterator<TDEIO::UDSEntry> it = buf.begin();
@@ -1637,7 +1637,7 @@ void KDirListerCache::slotUpdateResult( TDEIO::Job * j )
       if ( !dir->rootItem )
       {
         dir->rootItem = item;
-        item = 0;
+        item = nullptr;
 
         for ( KDirLister *kdl = listers->first(); kdl; kdl = listers->next() ) {
           if ( !kdl->d->rootFileItem && kdl->d->url == jobUrl ) {
@@ -1681,7 +1681,7 @@ void KDirListerCache::slotUpdateResult( TDEIO::Job * j )
       }
 
       // item used, we need a new one for the next iteration
-      item = 0;
+      item = nullptr;
     }
   }
 
@@ -1727,7 +1727,7 @@ TDEIO::ListJob *KDirListerCache::jobForUrl( const TQString& url, TDEIO::ListJob 
     }
     ++it;
   }
-  return 0;
+  return nullptr;
 }
 
 const KURL& KDirListerCache::joburl( TDEIO::ListJob *job )
@@ -1818,7 +1818,7 @@ void KDirListerCache::deleteDir( const KURL& dirUrl )
             if ( kdl->d->rootFileItem )
               emit kdl->deleteItem( kdl->d->rootFileItem );
             forgetDirs( kdl );
-            kdl->d->rootFileItem = 0;
+            kdl->d->rootFileItem = nullptr;
           }
           else
           {
@@ -1917,7 +1917,7 @@ KDirLister::KDirLister( bool _delayedMimeTypes )
   setDirOnlyMode( false );
   setShowingDotFiles( false );
 
-  setAutoErrorHandlingEnabled( true, 0 );
+  setAutoErrorHandlingEnabled( true, nullptr );
 }
 
 KDirLister::~KDirLister()
@@ -2493,16 +2493,16 @@ void KDirLister::addRefreshItem( const KFileItem *item )
 void KDirLister::emitItems()
 {
   KFileItemList *tmpNew = d->lstNewItems;
-  d->lstNewItems = 0;
+  d->lstNewItems = nullptr;
 
   KFileItemList *tmpMime = d->lstMimeFilteredItems;
-  d->lstMimeFilteredItems = 0;
+  d->lstMimeFilteredItems = nullptr;
 
   KFileItemList *tmpRefresh = d->lstRefreshItems;
-  d->lstRefreshItems = 0;
+  d->lstRefreshItems = nullptr;
 
   KFileItemList *tmpRemove = d->lstRemoveItems;
-  d->lstRemoveItems = 0;
+  d->lstRemoveItems = nullptr;
 
   if ( tmpNew )
   {

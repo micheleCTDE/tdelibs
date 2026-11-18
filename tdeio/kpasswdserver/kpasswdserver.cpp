@@ -75,7 +75,7 @@ KPasswdServer::KPasswdServer(const TQCString &name)
     m_authDict.setAutoDelete(true);
     m_authPending.setAutoDelete(true);
     m_seqNr = 0;
-    m_wallet = 0;
+    m_wallet = nullptr;
     connect(this, TQ_SIGNAL(windowUnregistered(long)),
             this, TQ_SLOT(removeAuthForWindowId(long)));
 }
@@ -301,12 +301,12 @@ KPasswdServer::openWallet( WId windowId )
 {
     if ( m_wallet && !m_wallet->isOpen() ) { // forced closed
         delete m_wallet;
-        m_wallet = 0;
+        m_wallet = nullptr;
     }
     if ( !m_wallet )
         m_wallet = TDEWallet::Wallet::openWallet(
             TDEWallet::Wallet::NetworkWallet(), windowId );
-    return m_wallet != 0;
+    return m_wallet != nullptr;
 }
 
 void
@@ -543,14 +543,14 @@ KPasswdServer::findAuthInfoItem(const TQString &key, const TDEIO::AuthInfo &info
 {
    AuthInfoList *authList = m_authDict.find(key);
    if (!authList)
-      return 0;
+      return nullptr;
 
    TQString path2 = info.url.directory(false, false);
    for(AuthInfo *current = authList->first();
        current; )
    {
        if ((current->expire == AuthInfo::expTime) &&
-          (difftime(time(0), current->expireTime) > 0))
+          (difftime(time(nullptr), current->expireTime) > 0))
        {
           authList->remove();
           current = authList->current();
@@ -573,7 +573,7 @@ KPasswdServer::findAuthInfoItem(const TQString &key, const TDEIO::AuthInfo &info
 
        current = authList->next();
    }
-   return 0;
+   return nullptr;
 }
 
 void
@@ -664,7 +664,7 @@ KPasswdServer::updateAuthExpire(const TQString &key, const AuthInfo *auth, long 
    }
    else if (current->expire == AuthInfo::expTime)
    {
-      current->expireTime = time(0)+10;
+      current->expireTime = time(nullptr)+10;
    }
 
    // Update mWindowIdList

@@ -58,10 +58,10 @@ class RenameDlg::RenameDlgPrivate
 {
  public:
   RenameDlgPrivate(){
-    bCancel = 0;
-    bRename = bSkip = bAutoSkip = bOverwrite = bOverwriteAll = 0;
-    bResume = bResumeAll = bSuggestNewName = 0;
-    m_pLineEdit = 0;
+    bCancel = nullptr;
+    bRename = bSkip = bAutoSkip = bOverwrite = bOverwriteAll = nullptr;
+    bResume = bResumeAll = bSuggestNewName = nullptr;
+    m_pLineEdit = nullptr;
   }
   KPushButton *bCancel;
   TQPushButton *bRename;
@@ -221,7 +221,7 @@ RenameDlg::RenameDlg(TQWidget *parent, const TQString & _caption,
 
         if( !d->plugin ){
             // No plugin found, build default dialog
-            TQGridLayout * gridLayout = new TQGridLayout( 0L, 9, 2, KDialog::marginHint(),
+            TQGridLayout * gridLayout = new TQGridLayout( nullptr, 9, 2, KDialog::marginHint(),
                                                         KDialog::spacingHint() );
             pLayout->addLayout(gridLayout);
             gridLayout->setColStretch(0,0);
@@ -559,7 +559,7 @@ RenameDlg_Result TDEIO::open_RenameDlg( const TQString & _caption,
 {
   Q_ASSERT(kapp);
 
-  RenameDlg dlg( 0L, _caption, _src, _dest, _mode,
+  RenameDlg dlg( nullptr, _caption, _src, _dest, _mode,
                  sizeSrc, sizeDest, ctimeSrc, ctimeDest, mtimeSrc, mtimeDest,
                  true /*modal*/ );
   int i = dlg.exec();

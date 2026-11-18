@@ -150,7 +150,7 @@ class KSSLCNode {
 		bool permanent;
 		TQDateTime expires;
 		TQStringList hosts;
-		KSSLCNode() { cert = 0L;
+		KSSLCNode() { cert = nullptr;
 				policy = KSSLCertificateCache::Unknown; 
 				permanent = false;
 			}
@@ -181,7 +181,7 @@ KSSLCNode *node;
 			TQPtrList<KSSLCertificate> cl =
 						node->cert->chain().getChain();
 			for (KSSLCertificate *c = cl.first();
-							c != 0;
+							c;
 							c = cl.next()) {
 				//kdDebug(7029) << "Certificate in chain: "
 				//	    <<  c->toString() << endl;

@@ -70,7 +70,7 @@ namespace TDEIO {
 	 * @see inited()
 	 */
 	void init(int fd_in, int fd_out); // Used by KDENOX
-	void connect(TQObject *receiver = 0, const char *member = 0);
+	void connect(TQObject *receiver = nullptr, const char *member = nullptr);
         /// Closes the connection.
 	void close();
 	
@@ -90,7 +90,7 @@ namespace TDEIO {
 	 * @return true if the initialized
 	 * @see init()
 	 */
-	bool inited() const { return (fd_in != -1) && (f_out != 0); }
+	bool inited() const { return (fd_in != -1) && (f_out != nullptr); }
 	
         /** 
 	 * Sends/queues the given command to be sent.

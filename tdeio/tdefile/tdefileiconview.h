@@ -250,7 +250,7 @@ private:
     inline KFileIconViewItem * viewItem( const KFileItem *item ) const {
         if ( item )
             return (KFileIconViewItem *) item->extraData( this );
-        return 0L;
+        return nullptr;
     }
 
     void initItem(KFileIconViewItem *item, const KFileItem *i,

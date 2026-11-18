@@ -144,7 +144,7 @@ static void genericsig_handler(int sigNumber)
    //kdDebug()<<"tdeioslave : exiting due to signal "<<sigNumber<<endl;
    //set the flag which will be checked in dispatchLoop() and which *should* be checked
    //in lengthy operations in the various slaves
-   if (globalSlave!=0)
+   if (globalSlave)
       globalSlave->setKillFlag();
    signal(SIGALRM,SIG_DFL);
    alarm(5);  //generate an alarm signal in 5 seconds, in this time the slave has to exit
@@ -156,7 +156,7 @@ static void genericsig_handler(int sigNumber)
 SlaveBase::SlaveBase( const TQCString &protocol,
                       const TQCString &pool_socket,
                       const TQCString &app_socket )
-    : mProtocol(protocol), m_pConnection(0),
+    : mProtocol(protocol), m_pConnection(nullptr),
       mPoolSocket( TQFile::decodeName(pool_socket)),
       mAppSocket( TQFile::decodeName(app_socket))
 {
@@ -192,7 +192,7 @@ SlaveBase::SlaveBase( const TQCString &protocol,
     act.sa_handler = sigpipe_handler;
     sigemptyset( &act.sa_mask );
     act.sa_flags = 0;
-    sigaction( SIGPIPE, &act, 0 );
+    sigaction( SIGPIPE, &act, nullptr );
 
     signal(SIGINT,&genericsig_handler);
     signal(SIGQUIT,&genericsig_handler);
@@ -204,7 +204,7 @@ SlaveBase::SlaveBase( const TQCString &protocol,
     appconn = new Connection();
     listEntryCurrentSize = 100;
     struct timeval tp;
-    gettimeofday(&tp, 0);
+    gettimeofday(&tp, nullptr);
     listEntry_sec = tp.tv_sec;
     listEntry_usec = tp.tv_usec;
     mConnectedToApp = true;
@@ -226,8 +226,8 @@ SlaveBase::SlaveBase( const TQCString &protocol,
     d->timeout = 0;
     connectSlave(mAppSocket);
 
-    d->dcopClient = 0;
-    d->remotefile = 0;
+    d->dcopClient = nullptr;
+    d->remotefile = nullptr;
 }
 
 SlaveBase::~SlaveBase()
@@ -256,7 +256,7 @@ void SlaveBase::dispatchLoop()
 
     while (true)
     {
-       if (d->timeout && (d->timeout < time(0)))
+       if (d->timeout && (d->timeout < time(nullptr)))
        {
           TQByteArray data = d->timeoutData;
           d->timeout = 0;
@@ -277,14 +277,14 @@ void SlaveBase::dispatchLoop()
 
        if (!d->timeout) // we can wait forever
        {
-          retval = select( maxfd + 1, &rfds, NULL, NULL, NULL);
+          retval = select( maxfd + 1, &rfds, nullptr, nullptr, nullptr);
        }
        else
        {
           struct timeval tv;
-          tv.tv_sec = kMax(d->timeout-time(0),(time_t) 1);
+          tv.tv_sec = kMax(d->timeout-time(nullptr),(time_t) 1);
           tv.tv_usec = 0;
-          retval = select( maxfd + 1, &rfds, NULL, NULL, &tv);
+          retval = select( maxfd + 1, &rfds, nullptr, nullptr, &tv);
        }
        if ((retval>0) && FD_ISSET(appconn->fd_from(), &rfds))
        { // dispatch application messages
@@ -400,7 +400,7 @@ void SlaveBase::sendMetaData()
 
 KRemoteEncoding *SlaveBase::remoteEncoding()
 {
-   if (d->remotefile != 0)
+   if (d->remotefile)
       return d->remotefile;
 
    return d->remotefile = new KRemoteEncoding(metaData("Charset").latin1());
@@ -488,7 +488,7 @@ void SlaveBase::totalSize( TDEIO::filesize_t _bytes )
 
     //this one is usually called before the first item is listed in listDir()
     struct timeval tp;
-    gettimeofday(&tp, 0);
+    gettimeofday(&tp, nullptr);
     listEntry_sec = tp.tv_sec;
     listEntry_usec = tp.tv_usec;
     d->totalSize=_bytes;
@@ -499,7 +499,7 @@ void SlaveBase::processedSize( TDEIO::filesize_t _bytes )
 {
     bool           emitSignal=false;
     struct timeval tv;
-    int            gettimeofday_res=gettimeofday( &tv, 0L );
+    int            gettimeofday_res=gettimeofday( &tv, nullptr );
 
     if( _bytes == d->totalSize )
         emitSignal=true;
@@ -662,7 +662,7 @@ void SlaveBase::listEntry( const UDSEntry& entry, bool _ready )
       pendingListEntries.append(entry);
 
       if (pendingListEntries.count() > listEntryCurrentSize) {
-         gettimeofday(&tp, 0);
+         gettimeofday(&tp, nullptr);
 
          long diff = ((tp.tv_sec - listEntry_sec) * 1000000 +
                       tp.tv_usec - listEntry_usec) / 1000;
@@ -688,7 +688,7 @@ void SlaveBase::listEntry( const UDSEntry& entry, bool _ready )
       listEntries( pendingListEntries );
       pendingListEntries.clear();
 
-      gettimeofday(&tp, 0);
+      gettimeofday(&tp, nullptr);
       listEntry_sec = tp.tv_sec;
       listEntry_usec = tp.tv_usec;
    }
@@ -994,7 +994,7 @@ int SlaveBase::readData( TQByteArray &buffer)
 void SlaveBase::setTimeoutSpecialCommand(int timeout, const TQByteArray &data)
 {
    if (timeout > 0)
-      d->timeout = time(0)+(time_t)timeout;
+      d->timeout = time(nullptr)+(time_t)timeout;
    else if (timeout == 0)
       d->timeout = 1; // Immediate timeout
    else
@@ -1061,7 +1061,7 @@ void SlaveBase::dispatch( int command, const TQByteArray &data )
         KSocks::setConfig(d->config);
 #endif
 	delete d->remotefile;
-	d->remotefile = 0;
+	d->remotefile = nullptr;
         break;
     case CMD_GET:
     {

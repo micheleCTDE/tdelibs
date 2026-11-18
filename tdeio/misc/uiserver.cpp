@@ -222,19 +222,19 @@ void ProgressItem::setTotalSize( TDEIO::filesize_t size ) {
   // It's already in the % column...
   //setText( listProgress->lv_total, TDEIO::convertSize( m_iTotalSize ) );
 
-  defaultProgress->slotTotalSize( 0, m_iTotalSize );
+  defaultProgress->slotTotalSize( nullptr, m_iTotalSize );
 }
 
 
 void ProgressItem::setTotalFiles( unsigned long files ) {
   m_iTotalFiles = files;
 
-  defaultProgress->slotTotalFiles( 0, m_iTotalFiles );
+  defaultProgress->slotTotalFiles( nullptr, m_iTotalFiles );
 }
 
 
 void ProgressItem::setTotalDirs( unsigned long dirs ) {
-  defaultProgress->slotTotalDirs( 0, dirs );
+  defaultProgress->slotTotalDirs( nullptr, dirs );
 }
 
 
@@ -243,7 +243,7 @@ void ProgressItem::setProcessedSize( TDEIO::filesize_t size ) {
 
   setText( ListProgress::TB_TOTAL, TDEIO::convertSize( size ) );
 
-  defaultProgress->slotProcessedSize( 0, size );
+  defaultProgress->slotProcessedSize( nullptr, size );
 }
 
 
@@ -253,12 +253,12 @@ void ProgressItem::setProcessedFiles( unsigned long files ) {
   TQString tmps = i18n("%1 / %2").arg( m_iProcessedFiles ).arg( m_iTotalFiles );
   setText( ListProgress::TB_COUNT, tmps );
 
-  defaultProgress->slotProcessedFiles( 0, m_iProcessedFiles );
+  defaultProgress->slotProcessedFiles( nullptr, m_iProcessedFiles );
 }
 
 
 void ProgressItem::setProcessedDirs( unsigned long dirs ) {
-  defaultProgress->slotProcessedDirs( 0, dirs );
+  defaultProgress->slotProcessedDirs( nullptr, dirs );
 }
 
 
@@ -266,7 +266,7 @@ void ProgressItem::setPercent( unsigned long percent ) {
   const TQString tmps = TDEIO::DefaultProgress::makePercentString( percent, m_iTotalSize, m_iTotalFiles );
   setText( ListProgress::TB_PROGRESS, tmps );
 
-  defaultProgress->slotPercent( 0, percent );
+  defaultProgress->slotPercent( nullptr, percent );
 }
 
 void ProgressItem::setInfoMessage( const TQString & msg ) {
@@ -275,7 +275,7 @@ void ProgressItem::setInfoMessage( const TQString & msg ) {
   plainTextMsg.replace( TQRegExp( "<img.*>" ), TQString() );
   setText( ListProgress::TB_PROGRESS, plainTextMsg );
 
-  defaultProgress->slotInfoMessage( 0, msg );
+  defaultProgress->slotInfoMessage( nullptr, msg );
 }
 
 void ProgressItem::setSpeed( unsigned long bytes_per_second ) {
@@ -293,7 +293,7 @@ void ProgressItem::setSpeed( unsigned long bytes_per_second ) {
   setText( ListProgress::TB_SPEED, tmps );
   setText( ListProgress::TB_REMAINING_TIME, tmps2 );
 
-  defaultProgress->slotSpeed( 0, m_iSpeed );
+  defaultProgress->slotSpeed( nullptr, m_iSpeed );
 }
 
 
@@ -302,7 +302,7 @@ void ProgressItem::setCopying( const KURL& from, const KURL& to ) {
    setText( ListProgress::TB_ADDRESS, from.url() );
    setText( ListProgress::TB_LOCAL_FILENAME, to.fileName() );
 
-  defaultProgress->slotCopying( 0, from, to );
+  defaultProgress->slotCopying( nullptr, from, to );
 }
 
 
@@ -311,7 +311,7 @@ void ProgressItem::setMoving( const KURL& from, const KURL& to ) {
    setText( ListProgress::TB_ADDRESS, from.url() );
    setText( ListProgress::TB_LOCAL_FILENAME, to.fileName() );
 
-  defaultProgress->slotMoving( 0, from, to );
+  defaultProgress->slotMoving( nullptr, from, to );
 }
 
 
@@ -320,7 +320,7 @@ void ProgressItem::setCreatingDir( const KURL& dir ) {
    setText( ListProgress::TB_ADDRESS, dir.url() );
    setText( ListProgress::TB_LOCAL_FILENAME, dir.fileName() );
 
-  defaultProgress->slotCreatingDir( 0, dir );
+  defaultProgress->slotCreatingDir( nullptr, dir );
 }
 
 
@@ -329,7 +329,7 @@ void ProgressItem::setDeleting( const KURL& url ) {
    setText( ListProgress::TB_ADDRESS, url.url() );
    setText( ListProgress::TB_LOCAL_FILENAME, url.fileName() );
 
-  defaultProgress->slotDeleting( 0, url );
+  defaultProgress->slotDeleting( nullptr, url );
 }
 
 void ProgressItem::setTransferring( const KURL& url ) {
@@ -337,7 +337,7 @@ void ProgressItem::setTransferring( const KURL& url ) {
    setText( ListProgress::TB_ADDRESS, url.url() );
    setText( ListProgress::TB_LOCAL_FILENAME, url.fileName() );
 
-  defaultProgress->slotTransferring( 0, url );
+  defaultProgress->slotTransferring( nullptr, url );
 }
 
 void ProgressItem::setText(ListProgress::ListProgressFields field, const TQString& text)
@@ -362,7 +362,7 @@ void ProgressItem::setStating( const KURL& url ) {
    setText( ListProgress::TB_ADDRESS, url.url() );
    setText( ListProgress::TB_LOCAL_FILENAME, url.fileName() );
 
-  defaultProgress->slotStating( 0, url );
+  defaultProgress->slotStating( nullptr, url );
 }
 
 void ProgressItem::setMounting( const TQString& dev, const TQString & point ) {
@@ -370,7 +370,7 @@ void ProgressItem::setMounting( const TQString& dev, const TQString & point ) {
    setText( ListProgress::TB_ADDRESS, point ); // ?
    setText( ListProgress::TB_LOCAL_FILENAME, dev ); // ?
 
-  defaultProgress->slotMounting( 0, dev, point );
+  defaultProgress->slotMounting( nullptr, dev, point );
 }
 
 void ProgressItem::setUnmounting( const TQString & point ) {
@@ -378,7 +378,7 @@ void ProgressItem::setUnmounting( const TQString & point ) {
    setText( ListProgress::TB_ADDRESS, point ); // ?
    setText( ListProgress::TB_LOCAL_FILENAME, "" ); // ?
 
-  defaultProgress->slotUnmounting( 0, point );
+  defaultProgress->slotUnmounting( nullptr, point );
 }
 
 void ProgressItem::setCanResume( TDEIO::filesize_t offset ) {
@@ -392,7 +392,7 @@ void ProgressItem::setCanResume( TDEIO::filesize_t offset ) {
   }
   setText( listProgress->lv_resume, tmps );
   */
-  defaultProgress->slotCanResume( 0, offset );
+  defaultProgress->slotCanResume( nullptr, offset );
 }
 
 
@@ -549,7 +549,7 @@ void ListProgress::columnWidthChanged(int column)
    //resqueeze if necessary
    if ((m_lpcc[TB_ADDRESS].enabled) && (column==m_lpcc[TB_ADDRESS].index))
    {
-      for (TQListViewItem* lvi=firstChild(); lvi!=0; lvi=lvi->nextSibling())
+      for (TQListViewItem* lvi=firstChild(); lvi != nullptr; lvi=lvi->nextSibling())
       {
          ProgressItem *pi=(ProgressItem*)lvi;
          pi->setText(TB_ADDRESS,pi->fullLengthAddress());
@@ -583,12 +583,12 @@ void ListProgress::writeSettings() {
 
 
 UIServer::UIServer()
-:TDEMainWindow(0, "")
+:TDEMainWindow(nullptr, "")
 ,DCOPObject("UIServer")
 ,m_shuttingDown(false)
-,m_configDialog(0)
-,m_contextMenu(0)
-,m_systemTray(0)
+,m_configDialog(nullptr)
+,m_contextMenu(nullptr)
+,m_systemTray(nullptr)
 {
 
   readSettings();
@@ -649,15 +649,15 @@ UIServer::~UIServer() {
 
 void UIServer::applySettings()
 {
-  if ((m_showSystemTray) && (m_systemTray==0))
+  if (m_showSystemTray && !m_systemTray)
   {
      m_systemTray=new UIServerSystemTray(this);
      m_systemTray->show();
   }
-  else if ((m_showSystemTray==false) && (m_systemTray!=0))
+  else if (!m_showSystemTray && m_systemTray)
   {
      delete m_systemTray;
-     m_systemTray=0;
+     m_systemTray=nullptr;
   }
 
   if (m_showStatusBar==false)
@@ -672,7 +672,7 @@ void UIServer::applySettings()
 
 void UIServer::slotShowContextMenu(TDEListView*, TQListViewItem* item, const TQPoint& pos)
 {
-   if (m_contextMenu==0)
+   if (!m_contextMenu)
    {
       m_contextMenu=new TQPopupMenu(this);
       m_idCancelItem = m_contextMenu->insertItem(i18n("Cancel Job"), this, TQ_SLOT(slotCancelCurrent()));
@@ -684,7 +684,7 @@ void UIServer::slotShowContextMenu(TDEListView*, TQListViewItem* item, const TQP
        item->setSelected( true );
    bool enabled = false;
    TQListViewItemIterator it( listProgress );
-   for ( ; it.current(); ++it ) {
+   for ( ; it.current() != nullptr; ++it ) {
      if ( it.current()->isSelected() ) {
        enabled = true;
        break;
@@ -704,9 +704,9 @@ void UIServer::slotRemoveSystemTrayIcon()
 
 void UIServer::slotConfigure()
 {
-   if (m_configDialog==0)
+   if (!m_configDialog)
    {
-      m_configDialog=new ProgressConfigDialog(0);
+      m_configDialog=new ProgressConfigDialog(nullptr);
 //      connect(m_configDialog,TQ_SIGNAL(cancelClicked()), this, TQ_SLOT(slotCancelConfig()));
       connect(m_configDialog,TQ_SIGNAL(okClicked()), this, TQ_SLOT(slotApplyConfig()));
       connect(m_configDialog,TQ_SIGNAL(applyClicked()), this, TQ_SLOT(slotApplyConfig()));
@@ -748,8 +748,8 @@ int UIServer::newJob( TQCString observerAppId, bool showProgress )
             << "Giving id=" << s_jobId+1 << endl;
 
   TQListViewItemIterator it( listProgress );
-  for ( ; it.current(); ++it ) {
-    if ( it.current()->itemBelow() == 0L ) { // this will find the end of list
+  for ( ; it.current() != nullptr; ++it ) {
+    if ( !it.current()->itemBelow() ) { // this will find the end of list
       break;
     }
   }
@@ -778,14 +778,14 @@ ProgressItem* UIServer::findItem( int id )
 
   ProgressItem *item;
 
-  for ( ; it.current(); ++it ) {
+  for ( ; it.current() != nullptr; ++it ) {
     item = (ProgressItem*) it.current();
     if ( item->jobId() == id ) {
       return item;
     }
   }
 
-  return 0L;
+  return nullptr;
 }
 
 
@@ -1079,7 +1079,7 @@ void UIServer::slotUpdate() {
   // count totals for statusbar
   TQListViewItemIterator it( listProgress );
 
-  for ( ; it.current(); ++it ) {
+  for ( ; it.current() != nullptr; ++it ) {
     item = (ProgressItem*) it.current();
     if ( item->totalSize() != 0 ) {
       iTotalSize += ( item->totalSize() - item->processedSize() );
@@ -1107,7 +1107,7 @@ void UIServer::setListMode( bool list )
 {
   m_bShowList = list;
   TQListViewItemIterator it( listProgress );
-  for ( ; it.current(); ++it ) {
+  for ( ; it.current() != nullptr; ++it ) {
     // When going to list mode -> hide all progress dialogs
     // When going back to separate dialogs -> show them all
     ((ProgressItem*) it.current())->setDefaultProgressVisible( !list );
@@ -1133,7 +1133,7 @@ void UIServer::slotToggleDefaultProgress( TQListViewItem *item ) {
 void UIServer::slotSelection() {
   TQListViewItemIterator it( listProgress );
 
-  for ( ; it.current(); ++it ) {
+  for ( ; it.current() != nullptr; ++it ) {
     if ( it.current()->isSelected() ) {
       toolBar()->setItemEnabled( TOOL_CANCEL, true);
       return;
@@ -1175,7 +1175,7 @@ void UIServer::showSSLInfoDialog(const TQString &url, const TDEIO::MetaData &met
 
 void UIServer::showSSLInfoDialog(const TQString &url, const TDEIO::MetaData &meta, int mainwindow)
 {
-   KSSLInfoDlg *kid = new KSSLInfoDlg(meta["ssl_in_use"].upper()=="TRUE", 0L /*parent?*/, 0L, true);
+   KSSLInfoDlg *kid = new KSSLInfoDlg(meta["ssl_in_use"].upper()=="TRUE", nullptr /*parent?*/, nullptr, true);
    KSSLCertificate *x = KSSLCertificate::fromString(meta["ssl_peer_certificate"].local8Bit());
    if (x) {
       // Set the chain back onto the certificate
@@ -1213,7 +1213,7 @@ void UIServer::showSSLInfoDialog(const TQString &url, const TDEIO::MetaData &met
       delete x;
       kdDebug(7024) << "SSL Info dialog closed" << endl;
    } else {
-      KMessageBox::information( 0L, // parent ?
+      KMessageBox::information( nullptr, // parent ?
                               i18n("The peer SSL certificate appears to be corrupt."), i18n("SSL") );
    }
    // Don't delete kid!!
@@ -1229,7 +1229,7 @@ KSSLCertDlgRet UIServer::showSSLCertDialog(const TQString& host, const TQStringL
    KSSLCertDlgRet rc;
    rc.ok = false;
    if (!certList.isEmpty()) {
-      KSSLCertDlg *kcd = new KSSLCertDlg(0L, 0L, true);
+      KSSLCertDlg *kcd = new KSSLCertDlg(nullptr, nullptr, true);
       kcd->setupDialog(certList);
       kcd->setHost(host);
       kdDebug(7024) << "Showing SSL certificate dialog" << endl;

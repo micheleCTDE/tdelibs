@@ -205,7 +205,7 @@ TDE_EXPORT void kimgio_eps_read (TQImageIO *image)
 
         ghostfd = popen (TQFile::encodeName(cmdBuf), "w");
 
-        if ( ghostfd == 0 ) {
+        if ( !ghostfd ) {
             kdError(399) << "kimgio EPS: no GhostScript?" << endl;
             return;
         }

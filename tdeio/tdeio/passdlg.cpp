@@ -72,7 +72,7 @@ void PasswordDialog::init( const TQString& prompt, const TQString& user,
     d = new PasswordDialogPrivate;
     d->keep = false;
     d->nRow = 0;
-    d->keepCheckBox = 0;
+    d->keepCheckBox = nullptr;
 
     TDEConfig* cfg = TDEGlobal::config();
     TDEConfigGroupSaver saver( cfg, "Passwords" );
@@ -82,7 +82,7 @@ void PasswordDialog::init( const TQString& prompt, const TQString& user,
 
     // Row 0: pixmap  prompt
     TQLabel* lbl;
-    TQPixmap pix( TDEGlobal::iconLoader()->loadIcon( "password", TDEIcon::NoGroup, TDEIcon::SizeHuge, 0, 0, true));
+    TQPixmap pix( TDEGlobal::iconLoader()->loadIcon( "password", TDEIcon::NoGroup, TDEIcon::SizeHuge, 0, nullptr, true));
     if ( !pix.isNull() )
     {
         lbl = new TQLabel( main );
@@ -164,7 +164,7 @@ void PasswordDialog::init( const TQString& prompt, const TQString& user,
     else
         d->userEdit->setFocus();
 
-    d->userEditCombo = 0;
+    d->userEditCombo = nullptr;
 //    setFixedSize( sizeHint() );
 }
 

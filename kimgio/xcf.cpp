@@ -238,11 +238,11 @@ bool XCFImageFormat::loadImageProperties(TQDataStream& xcf_io, XCFImage& xcf_ima
 					property.readBytes(tag, size);
 
 					TQ_UINT32 flags;
-					char* data=0;
+					char* data=nullptr;
 					property >> flags >> data;
 
 					if (tag && strncmp(tag, "gimp-comment", strlen("gimp-comment")) == 0)
-						xcf_image.image.setText("Comment", 0, data);
+						xcf_image.image.setText("Comment", nullptr, data);
 
 					delete[] tag;
 					delete[] data;
@@ -1240,7 +1240,7 @@ void XCFImageFormat::copyLayerToImage(XCFImage& xcf_image)
 {
 	Layer& layer(xcf_image.layer);
 	TQImage& image(xcf_image.image);
-	PixelCopyOperation copy = 0;
+	PixelCopyOperation copy = nullptr;
 
 	switch (layer.type) {
 		case RGB_GIMAGE:
@@ -1502,7 +1502,7 @@ void XCFImageFormat::mergeLayerIntoImage(XCFImage& xcf_image)
 	Layer& layer(xcf_image.layer);
 	TQImage& image(xcf_image.image);
 
-	PixelMergeOperation merge = 0;
+	PixelMergeOperation merge = nullptr;
 
 	switch (layer.type) {
 		case RGB_GIMAGE:

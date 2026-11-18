@@ -65,7 +65,7 @@ public:
 class KSSLSettingsPrivate {
 public:
   KSSLSettingsPrivate() {
-    kossl = NULL;   // try to delay this as long as possible
+    kossl = nullptr;   // try to delay this as long as possible
   }
   ~KSSLSettingsPrivate() {
 
@@ -127,7 +127,7 @@ TQString KSSLSettings::getCipherList() {
 #ifdef KSSL_HAVE_SSL
 	TQString tcipher;
 	bool firstcipher = true;
-	SSL_METHOD *meth = 0L;
+	SSL_METHOD *meth = nullptr;
 	TQPtrList<CipherNode> cipherList;
 
 	cipherList.setAutoDelete(true);
@@ -157,7 +157,7 @@ TQString KSSLSettings::getCipherList() {
 			m_cfg->setGroup("SSLv3");
 
 		tcipher.sprintf("cipher_%s", d->kossl->SSL_CIPHER_get_name(sc));
-		int bits = d->kossl->SSL_CIPHER_get_bits(sc, NULL);
+		int bits = d->kossl->SSL_CIPHER_get_bits(sc, nullptr);
 		if (m_cfg->readBoolEntry(tcipher, bits >= 56)) {
 			CipherNode *xx = new CipherNode(d->kossl->SSL_CIPHER_get_name(sc),bits);
 			if (!cipherList.contains(xx))
@@ -172,8 +172,8 @@ TQString KSSLSettings::getCipherList() {
 	// Remove any ADH ciphers as per RFC2246
 	// Also remove NULL ciphers and 168bit ciphers
 	for (unsigned int i = 0; i < cipherList.count(); i++) {
-		CipherNode *j = 0L;
-		while ((j = cipherList.at(i)) != 0L) {
+		CipherNode *j = nullptr;
+		while ((j = cipherList.at(i)) != nullptr) {
 			if (j->name.contains("ADH-") || j->name.contains("NULL-") || j->name.contains("DES-CBC3-SHA") || j->name.contains("FZA")) {
 				cipherList.remove(j);
 			} else {

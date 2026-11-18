@@ -54,13 +54,13 @@ public:
 public:
     KBookmarkBarPrivate() {
         m_readOnly = false;
-        m_filteredMgr = 0;
-        m_sepToolBar = 0;
+        m_filteredMgr = nullptr;
+        m_sepToolBar = nullptr;
         m_sepIndex = -1;
         m_atFirst = false;
     }
 };
-template<> TQPtrDict<KBookmarkBarPrivate>* dPtrTemplate<KBookmarkBar, KBookmarkBarPrivate>::d_ptr = 0;
+template<> TQPtrDict<KBookmarkBarPrivate>* dPtrTemplate<KBookmarkBar, KBookmarkBarPrivate>::d_ptr = nullptr;
 
 KBookmarkBarPrivate* KBookmarkBar::dptr() const
 {
@@ -197,7 +197,7 @@ void KBookmarkBar::fillBookmarkBar(KBookmarkGroup & parent)
                 m_toolBar->insertLineSeparator();
             else
             {
-                TDEAction *action = new KBookmarkAction( text, bm.icon(), 0, m_actionCollection, 0 );
+                TDEAction *action = new KBookmarkAction( text, bm.icon(), 0, m_actionCollection, nullptr );
                 connect(action, TQ_SIGNAL( activated ( TDEAction::ActivationReason, TQt::ButtonState )),
                         this, TQ_SLOT( slotBookmarkSelected( TDEAction::ActivationReason, TQt::ButtonState ) ));
 
@@ -276,17 +276,17 @@ static void removeTempSep(KBookmarkBarPrivate* p)
 {
     if (p->m_sepToolBar) {
         p->m_sepToolBar->removeItem(const_sepId);
-        p->m_sepToolBar = 0; // needed?
+        p->m_sepToolBar = nullptr; // needed?
     }
 }
 
 static TDEAction* findPluggedAction(TQPtrList<TDEAction> actions, TDEToolBar *tb, int id)
 {
     TQPtrListIterator<TDEAction> it( actions );
-    for (; (*it); ++it )
+    for (; (*it) != nullptr; ++it )
         if ((*it)->isPlugged(tb, id))
             return (*it);
-    return 0;
+    return nullptr;
 }
 
 /**
@@ -312,7 +312,7 @@ static TQString handleToolbarDragMoveEvent(
     TDEToolBarButton* b;
 
     b = dynamic_cast<TDEToolBarButton*>(tb->childAt(pos));
-    TDEAction *a = 0;
+    TDEAction *a = nullptr;
     TQString address;
     atFirst = false;
 
@@ -385,7 +385,7 @@ static TDEAction* handleToolbarMouseButton(TQPoint pos, TQPtrList<TDEAction> act
 {
     TDEAction *act = actions.first();
     if (!act) {
-        return 0;
+        return nullptr;
     }
 
     TDEToolBar *tb = dynamic_cast<TDEToolBar*>(act->container(0));
@@ -394,9 +394,9 @@ static TDEAction* handleToolbarMouseButton(TQPoint pos, TQPtrList<TDEAction> act
     TDEToolBarButton *b;
     b = dynamic_cast<TDEToolBarButton*>(tb->childAt(pos));
     if (!b)
-        return 0;
+        return nullptr;
 
-    TDEAction *a = 0;
+    TDEAction *a = nullptr;
     a = findPluggedAction(actions, tb, b->id());
     Q_ASSERT(a);
     pt = tb->mapToGlobal(pos);
@@ -411,7 +411,7 @@ static TDEAction* handleToolbarMouseButton(TQPoint pos, TQPtrList<TDEAction> act
 // don't *ever* show the rmb on press, always relase, possible???
 
 class KBookmarkBarRMBAssoc : public dPtrTemplate<KBookmarkBar, RMB> { };
-template<> TQPtrDict<RMB>* dPtrTemplate<KBookmarkBar, RMB>::d_ptr = 0;
+template<> TQPtrDict<RMB>* dPtrTemplate<KBookmarkBar, RMB>::d_ptr = nullptr;
 
 static RMB* rmbSelf(KBookmarkBar *m) { return KBookmarkBarRMBAssoc::d(m); }
 
@@ -423,7 +423,7 @@ void RMB::begin_rmb_action(KBookmarkBar *self)
     s->s_highlightedAddress = self->dptr()->m_highlightedAddress; // rename in RMB
     s->m_pManager = self->m_pManager;
     s->m_pOwner = self->m_pOwner;
-    s->m_parentMenu = 0;
+    s->m_parentMenu = nullptr;
 }
 
 void KBookmarkBar::slotRMBActionEditAt( int val )

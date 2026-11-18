@@ -106,7 +106,7 @@ public:
 };
 
 KIso::KIso( const TQString& filename, const TQString & _mimetype )
-    : KArchive( 0L )
+    : KArchive( nullptr )
 {
     m_startsec = -1;
     m_filename = filename;
@@ -220,7 +220,7 @@ static int mycallb(struct iso_directory_record *idr,void *udata) {
     int time,cdate,adate;
     rr_entry rr;
     bool special=false;
-    KArchiveEntry *entry=NULL,*oldentry=NULL;
+    KArchiveEntry *entry=nullptr,*oldentry=nullptr;
     char z_algo[2],z_params[2];
     long long z_size=0;
 

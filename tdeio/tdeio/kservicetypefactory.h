@@ -57,7 +57,7 @@ public:
    * Not meant to be called at this level
    */
   virtual KSycocaEntry *createEntry(const TQString &, const char *)
-    { assert(0); return 0; }
+    { assert(0); return nullptr; }
 
   /**
    * Find a service type in the database file (allocates it)
@@ -75,7 +75,7 @@ public:
    * @param _filename filename to check.
    * @param match if provided, returns the pattern that matched.
    */
-  KMimeType * findFromPattern(const TQString &_filename, TQString *match = 0);
+  KMimeType * findFromPattern(const TQString &_filename, TQString *match = nullptr);
 
   /**
    * @return all mimetypes

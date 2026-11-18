@@ -132,7 +132,7 @@ void SlaveConfigPrivate::readConfigProtocolHost(const TQString &, SlaveConfigPro
 }
 
 
-SlaveConfig *SlaveConfig::_self = 0;
+SlaveConfig *SlaveConfig::_self = nullptr;
 static KStaticDeleter<SlaveConfig> slaveconfigsd;
 
 SlaveConfig *SlaveConfig::self()
@@ -151,8 +151,8 @@ SlaveConfig::SlaveConfig()
 
 SlaveConfig::~SlaveConfig()
 {
-   delete d; d = 0;
-   _self = 0;
+   delete d; d = nullptr;
+   _self = nullptr;
 }
 
 void SlaveConfig::setConfigData(const TQString &protocol,

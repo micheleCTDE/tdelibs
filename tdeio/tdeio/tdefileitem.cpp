@@ -69,7 +69,7 @@ KFileItem::KFileItem( const TDEIO::UDSEntry& _entry, const KURL& _url,
                       bool _determineMimeTypeOnDemand, bool _urlIsDirectory ) :
   m_entry( _entry ),
   m_url( _url ),
-  m_pMimeType( 0 ),
+  m_pMimeType( nullptr ),
   m_fileMode( KFileItem::Unknown ),
   m_permissions( KFileItem::Unknown ),
   m_bMarked( false ),
@@ -77,7 +77,7 @@ KFileItem::KFileItem( const TDEIO::UDSEntry& _entry, const KURL& _url,
   m_bIsLocalURL( _url.isLocalFile() ),
   m_bMimeTypeKnown( false ),
   m_hidden( Auto ),
-  d(0)
+  d(nullptr)
 {
   readUDSEntry( _urlIsDirectory );
   init( _determineMimeTypeOnDemand );
@@ -88,7 +88,7 @@ KFileItem::KFileItem( mode_t _mode, mode_t _permissions, const KURL& _url, bool 
   m_url( _url ),
   m_strName( _url.fileName() ),
   m_strText( TDEIO::decodeFileName( m_strName ) ),
-  m_pMimeType( 0 ),
+  m_pMimeType( nullptr ),
   m_fileMode ( _mode ),
   m_permissions( _permissions ),
   m_bMarked( false ),
@@ -96,7 +96,7 @@ KFileItem::KFileItem( mode_t _mode, mode_t _permissions, const KURL& _url, bool 
   m_bIsLocalURL( _url.isLocalFile() ),
   m_bMimeTypeKnown( false ),
   m_hidden( Auto ),
-  d(0)
+  d(nullptr)
 {
   init( _determineMimeTypeOnDemand );
 }
@@ -105,7 +105,7 @@ KFileItem::KFileItem( const KURL &url, const TQString &mimeType, mode_t mode )
 :  m_url( url ),
   m_strName( url.fileName() ),
   m_strText( TDEIO::decodeFileName( m_strName ) ),
-  m_pMimeType( 0 ),
+  m_pMimeType( nullptr ),
   m_fileMode( mode ),
   m_permissions( KFileItem::Unknown ),
   m_bMarked( false ),
@@ -113,7 +113,7 @@ KFileItem::KFileItem( const KURL &url, const TQString &mimeType, mode_t mode )
   m_bIsLocalURL( url.isLocalFile() ),
   m_bMimeTypeKnown( !mimeType.isEmpty() ),
   m_hidden( Auto ),
-  d(0)
+  d(nullptr)
 {
   if (m_bMimeTypeKnown) {
     m_pMimeType = KMimeType::mimeType( mimeType );
@@ -123,7 +123,7 @@ KFileItem::KFileItem( const KURL &url, const TQString &mimeType, mode_t mode )
 }
 
 KFileItem::KFileItem( const KFileItem & item ) :
-  d(0)
+  d(nullptr)
 {
     assign( item );
 }
@@ -211,7 +211,7 @@ void KFileItem::readUDSEntry( bool _urlIsDirectory )
   // extract the mode and the filename from the TDEIO::UDS Entry
   bool UDS_URL_seen = false;
 
-  if (&m_entry == NULL) return;
+  if (&m_entry == nullptr) return;
 
   TDEIO::UDSEntry::ConstIterator it = m_entry.begin();
   for( ; it != m_entry.end(); ++it ) {
@@ -286,7 +286,7 @@ void KFileItem::refresh()
 {
   m_fileMode = KFileItem::Unknown;
   m_permissions = KFileItem::Unknown;
-  m_pMimeType = 0L;
+  m_pMimeType = nullptr;
   m_user = TQString::null;
   m_group = TQString::null;
   m_metaInfo = KFileMetaInfo();
@@ -307,7 +307,7 @@ void KFileItem::refreshMimeType()
     d->comment = TQString::null;
     d->commentCached = false;
   }
-  m_pMimeType = 0L;
+  m_pMimeType = nullptr;
   init( false ); // Will determine the mimetype
 }
 
@@ -331,7 +331,7 @@ void KFileItem::setName( const TQString& name )
 
 TQString KFileItem::linkDest() const
 {
-  if (&m_entry == NULL) return TQString::null;
+  if (&m_entry == nullptr) return TQString::null;
 
   // Extract it from the TDEIO::UDSEntry
   TDEIO::UDSEntry::ConstIterator it = m_entry.begin();
@@ -358,7 +358,7 @@ TQString KFileItem::localPath() const
     return m_url.path();
   }
   else {
-    if (&m_entry == NULL) {
+    if (&m_entry == nullptr) {
       return TQString::null;
     }
 
@@ -389,7 +389,7 @@ TDEIO::filesize_t KFileItem::size(bool &exists) const
   if ( m_size != (TDEIO::filesize_t) -1 )
     return m_size;
 
-  if (&m_entry == NULL) return 0L;
+  if (&m_entry == nullptr) return 0L;
 
   // Extract it from the TDEIO::UDSEntry
   TDEIO::UDSEntry::ConstIterator it = m_entry.begin();
@@ -411,7 +411,7 @@ TDEIO::filesize_t KFileItem::size(bool &exists) const
 
 bool KFileItem::hasExtendedACL() const
 {
-  if (&m_entry == NULL) return false;
+  if (&m_entry == nullptr) return false;
   TDEIO::UDSEntry::ConstIterator it = m_entry.begin();
   for( ; it != m_entry.end(); it++ )
     if ( (*it).m_uds == TDEIO::UDS_EXTENDED_ACL ) {
@@ -423,7 +423,7 @@ bool KFileItem::hasExtendedACL() const
 KACL KFileItem::ACL() const
 {
   if ( hasExtendedACL() ) {
-    if (&m_entry == NULL) return KACL( m_permissions );
+    if (&m_entry == nullptr) return KACL( m_permissions );
 
     // Extract it from the TDEIO::UDSEntry
     TDEIO::UDSEntry::ConstIterator it = m_entry.begin();
@@ -437,7 +437,7 @@ KACL KFileItem::ACL() const
 
 KACL KFileItem::defaultACL() const
 {
-  if (&m_entry == NULL) return KACL();
+  if (&m_entry == nullptr) return KACL();
 
   // Extract it from the TDEIO::UDSEntry
   TDEIO::UDSEntry::ConstIterator it = m_entry.begin();
@@ -478,7 +478,7 @@ time_t KFileItem::time( unsigned int which, bool &hasTime ) const
   if ( m_time[mappedWhich] != (time_t) -1 )
     return m_time[mappedWhich];
 
-  if (&m_entry == NULL) return static_cast<time_t>(0);
+  if (&m_entry == nullptr) return static_cast<time_t>(0);
 
   // Extract it from the TDEIO::UDSEntry
   TDEIO::UDSEntry::ConstIterator it = m_entry.begin();
@@ -520,7 +520,7 @@ TQString KFileItem::user() const
     if ( KDE_lstat( TQFile::encodeName(m_url.path( -1 )), &buff ) == 0) // get uid/gid of the link, if it's a link
     {
       struct passwd *user = getpwuid( buff.st_uid );
-      if ( user != 0L )
+      if ( user )
         m_user = TQString::fromLocal8Bit(user->pw_name);
     }
   }
@@ -536,7 +536,7 @@ TQString KFileItem::group() const
     if ( KDE_lstat( TQFile::encodeName(m_url.path( -1 )), &buff ) == 0) // get uid/gid of the link, if it's a link
     {
       struct group *ge = getgrgid( buff.st_gid );
-      if ( ge != 0L ) {
+      if ( ge ) {
         m_group = TQString::fromLocal8Bit(ge->gr_name);
         if (m_group.isEmpty())
           m_group.sprintf("%d",ge->gr_gid);
@@ -709,11 +709,11 @@ TQPixmap KFileItem::pixmap( int _size, int _state ) const
 #ifdef HAVE_ELFICON
 	// Check for an embedded icon
 	unsigned int icon_size;
-	libr_icon *icon = NULL;
-	libr_file *handle = NULL;
+	libr_icon *icon = nullptr;
+	libr_file *handle = nullptr;
 	libr_access_t access = LIBR_READ;
 
-	if((handle = libr_open(const_cast<char*>(url.path().ascii()), access)) == NULL)
+	if(!(handle = libr_open(const_cast<char*>(url.path().ascii()), access)))
 	{
 		kdWarning() << "failed to open file" << url.path() << endl;
 		return p;
@@ -725,7 +725,7 @@ TQPixmap KFileItem::pixmap( int _size, int _state ) const
 	// See if the embedded icon name matches any icon file names already on the system
 	// If it does, use the system icon instead of the embedded one
 	int iconresnamefound = 0;
-	iconentry *entry = NULL;
+	iconentry *entry = nullptr;
 	iconlist icons;
 	if(!get_iconlist(handle, &icons))
 	{
@@ -744,9 +744,9 @@ TQPixmap KFileItem::pixmap( int _size, int _state ) const
 		return p;
 	}
 	else {
-		while((entry = get_nexticon(&icons, entry)) != NULL)
+		while((entry = get_nexticon(&icons, entry)) != nullptr)
 		{
-			if(icon == NULL)
+			if(!icon)
 			{
 				// Try loading this icon as fallback
 				icon = libr_icon_geticon_byname(handle, entry->name);
@@ -1083,7 +1083,7 @@ void KFileItem::assign( const KFileItem & item )
         d->commentCached = item.d->commentCached;
     } else {
         delete d;
-        d = 0;
+        d = nullptr;
     }
 }
 
@@ -1097,7 +1097,7 @@ void KFileItem::setUDSEntry( const TDEIO::UDSEntry& _entry, const KURL& _url,
   m_user = TQString::null;
   m_group = TQString::null;
   m_strLowerCaseName = TQString::null;
-  m_pMimeType = 0;
+  m_pMimeType = nullptr;
   m_fileMode = KFileItem::Unknown;
   m_permissions = KFileItem::Unknown;
   m_bMarked = false;
@@ -1141,7 +1141,7 @@ const void * KFileItem::extraData( const void *key ) const
     TQMapConstIterator<const void*,void*> it = m_extra.find( key );
     if ( it != m_extra.end() )
         return it.data();
-    return 0L;
+    return nullptr;
 }
 
 void * KFileItem::extraData( const void *key )
@@ -1149,7 +1149,7 @@ void * KFileItem::extraData( const void *key )
     TQMapIterator<const void*,void*> it = m_extra.find( key );
     if ( it != m_extra.end() )
         return it.data();
-    return 0L;
+    return nullptr;
 }
 
 void KFileItem::removeExtraData( const void *key )

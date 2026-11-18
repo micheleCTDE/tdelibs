@@ -51,8 +51,8 @@ KFileTreeView::KFileTreeView( TQWidget *parent, const char *name )
     connect( m_animationTimer, TQ_SIGNAL( timeout() ),
              this, TQ_SLOT( slotAnimation() ) );
 
-    m_currentBeforeDropItem = 0;
-    m_dropItem = 0;
+    m_currentBeforeDropItem = nullptr;
+    m_dropItem = nullptr;
 
     m_autoOpenTimer = new TQTimer( this );
     connect( m_autoOpenTimer, TQ_SIGNAL( timeout() ),
@@ -126,7 +126,7 @@ void KFileTreeView::contentsDragEnterEvent( TQDragEnterEvent *ev )
    }
    else
    {
-   m_dropItem = 0;
+   m_dropItem = nullptr;
 }
 }
 
@@ -160,7 +160,7 @@ void KFileTreeView::contentsDragMoveEvent( TQDragMoveEvent *e )
    else
    {
       m_autoOpenTimer->stop();
-      m_dropItem = 0;
+      m_dropItem = nullptr;
    }
 }
 
@@ -174,8 +174,8 @@ void KFileTreeView::contentsDragLeaveEvent( TQDragLeaveEvent * )
    }
    else if ( isValidItem(m_dropItem) )
       setSelected( m_dropItem, false ); // no item selected
-   m_currentBeforeDropItem = 0;
-   m_dropItem = 0;
+   m_currentBeforeDropItem = nullptr;
+   m_dropItem = nullptr;
 
 }
 
@@ -183,7 +183,7 @@ void KFileTreeView::contentsDropEvent( TQDropEvent *e )
 {
 
     m_autoOpenTimer->stop();
-    m_dropItem = 0;
+    m_dropItem = nullptr;
 
     kdDebug(250) << "contentsDropEvent !" << endl;
     if( ! acceptDrag( e ) ) {
@@ -389,10 +389,10 @@ KFileTreeBranch *KFileTreeView::addBranch(KFileTreeBranch *newBranch)
 
 KFileTreeBranch *KFileTreeView::branch( const TQString& searchName )
 {
-   KFileTreeBranch *branch = 0;
+   KFileTreeBranch *branch = nullptr;
    TQPtrListIterator<KFileTreeBranch> it( m_branches );
 
-   while ( (branch = it.current()) != 0 ) {
+   while ((branch = it.current()) != nullptr) {
       ++it;
       TQString bname = branch->name();
       kdDebug(250) << "This is the branches name: " << bname << endl;
@@ -402,7 +402,7 @@ KFileTreeBranch *KFileTreeView::branch( const TQString& searchName )
 	 return( branch );
       }
    }
-   return ( 0L );
+   return ( nullptr );
 }
 
 KFileTreeBranchList& KFileTreeView::branches()
@@ -624,7 +624,7 @@ KFileTreeViewItem *KFileTreeView::findItem( const TQString& branchName, const TQ
 
 KFileTreeViewItem *KFileTreeView::findItem( KFileTreeBranch* brnch, const TQString& relUrl )
 {
-   KFileTreeViewItem *ret = 0;
+   KFileTreeViewItem *ret = nullptr;
    if( brnch )
    {
       KURL url = brnch->rootUrl();

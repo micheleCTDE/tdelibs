@@ -58,7 +58,7 @@ public:
 };
 
 DefaultProgress::DefaultProgress( bool showNow )
-  : ProgressBase( 0 ),
+  : ProgressBase( nullptr ),
   m_iTotalSize(0), m_iTotalFiles(0), m_iTotalDirs(0),
   m_iProcessedSize(0), m_iProcessedDirs(0), m_iProcessedFiles(0)
 {
@@ -444,10 +444,10 @@ void DefaultProgress::setDestVisible( bool visible )
 void DefaultProgress::slotClean() {
   if (d->keepOpenChecked) {
     mode = Done;
-    slotPercent(0, 100);
+    slotPercent(nullptr, 100);
     d->cancelClose->setGuiItem( KStdGuiItem::close() );
     d->openFile->setEnabled(true);
-    slotProcessedSize(0, m_iTotalSize);
+    slotProcessedSize(nullptr, m_iTotalSize);
     d->keepOpen->setEnabled(false);
     if (!d->startTime.isNull()) {
       int s = d->startTime.elapsed();

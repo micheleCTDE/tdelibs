@@ -113,9 +113,9 @@ void KFileTreeBranch::slotListerStarted( const KURL &url )
 
 KFileTreeViewItem *KFileTreeBranch::parentKFTVItem( KFileItem *item )
 {
-    KFileTreeViewItem *parent = 0;
+    KFileTreeViewItem *parent = nullptr;
 
-    if( ! item ) return 0;
+    if( ! item ) return nullptr;
 
     /* If it is a directory, check, if it exists in the dict. If not, go one up
      * and check again.
@@ -137,9 +137,9 @@ void KFileTreeBranch::slotRefreshItems( const KFileItemList& list )
     KFileItemListIterator it( list );
     kdDebug(250) << "Refreshing " << list.count() << " items !" << endl;
     KFileItem *currItem;
-    KFileTreeViewItem *item = 0;
+    KFileTreeViewItem *item = nullptr;
 
-    while ( (currItem = it.current()) != 0 )
+    while ((currItem = it.current()) != nullptr)
     {
         item = findTVIByURL(currItem->url());
         if (item) {
@@ -156,9 +156,9 @@ void KFileTreeBranch::addItems( const KFileItemList& list )
     kdDebug(250) << "Adding " << list.count() << " items !" << endl;
     KFileItem *currItem;
     KFileTreeViewItemList treeViewItList;
-    KFileTreeViewItem *parentItem = 0;
+    KFileTreeViewItem *parentItem = nullptr;
 
-    while ( (currItem = it.current()) != 0 )
+    while ((currItem = it.current()) != nullptr)
     {
         parentItem = parentKFTVItem( currItem );
 
@@ -239,7 +239,7 @@ void KFileTreeBranch::addItems( const KFileItemList& list )
 KFileTreeViewItem* KFileTreeBranch::createTreeViewItem( KFileTreeViewItem *parent,
 							KFileItem *fileItem )
 {
-    KFileTreeViewItem  *tvi = 0;
+    KFileTreeViewItem  *tvi = nullptr;
     if( parent && fileItem )
     {
         tvi = new KFileTreeViewItem( parent,
@@ -303,7 +303,7 @@ void KFileTreeBranch::slotDeleteItem( KFileItem *it )
         if( m_lastFoundURL.equals(it->url(), true ))
         {
           m_lastFoundURL = KURL();
-          m_lastFoundItem = 0L;
+          m_lastFoundItem = nullptr;
         }
         delete( kfti );
     }
@@ -367,7 +367,7 @@ void KFileTreeBranch::slotRedirect( const KURL& oldUrl, const KURL&newUrl )
 
 KFileTreeViewItem* KFileTreeBranch::findTVIByURL( const KURL& url )
 {
-    KFileTreeViewItem *resultItem = 0;
+    KFileTreeViewItem *resultItem = nullptr;
 
     if( m_startURL.equals(url, true) )
     {
@@ -436,7 +436,7 @@ void KFileTreeBranch::slCompleted( const KURL& url )
                 wantRecurseUrl = true;
         }
 
-        KFileTreeViewItem    *nextChild = 0;
+        KFileTreeViewItem    *nextChild = nullptr;
         kdDebug(250) << "Recursing " << url.prettyURL() << "? " << wantRecurseUrl << endl;
 
         if( wantRecurseUrl && currParent )

@@ -377,7 +377,7 @@ void ForwardingSlaveBase::slotResult(TDEIO::Job *job)
     else
     {
         TDEIO::StatJob *stat_job = dynamic_cast<TDEIO::StatJob *>(job);
-        if ( stat_job!=0L )
+        if ( stat_job )
         {
             TDEIO::UDSEntry entry = stat_job->statResult();
 	    prepareUDSEntry(entry);

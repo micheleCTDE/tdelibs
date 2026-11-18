@@ -138,7 +138,7 @@ void HelpProtocol::unicodeError( const TQString &t )
         "%2</html>" ).arg( TQTextCodec::codecForLocale()->name() ).arg( t ) ) );
 }
 
-HelpProtocol *slave = 0;
+HelpProtocol *slave = nullptr;
 
 HelpProtocol::HelpProtocol( bool ghelp, const TQCString &pool, const TQCString &app )
   : SlaveBase( ghelp ? "ghelp" : "help", pool, app ), mGhelp( ghelp )

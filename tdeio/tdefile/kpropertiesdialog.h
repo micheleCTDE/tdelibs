@@ -95,7 +95,7 @@ public:
    * @param autoShow tells the dialog whether it should show itself automatically.
    */
   KPropertiesDialog( KFileItem * item,
-                     TQWidget* parent = 0L, const char* name = 0L,
+                     TQWidget* parent = nullptr, const char* name = nullptr,
                      bool modal = false, bool autoShow = true);
 
   /**
@@ -113,7 +113,7 @@ public:
    * @param autoShow tells the dialog whether it should show itself automatically.
    */
   KPropertiesDialog( KFileItemList _items,
-                     TQWidget *parent = 0L, const char* name = 0L,
+                     TQWidget *parent = nullptr, const char* name = nullptr,
                      bool modal = false, bool autoShow = true);
 
 #ifndef KDE_NO_COMPAT
@@ -128,7 +128,7 @@ public:
    * @param modal tells the dialog whether it should be modal.
    * @param autoShow tells the dialog whether it should show itself automatically.  */
   KPropertiesDialog( const KURL& _url, mode_t _mode,
-                     TQWidget* parent = 0L, const char* name = 0L,
+                     TQWidget* parent = nullptr, const char* name = nullptr,
                      bool modal = false, bool autoShow = true) TDE_DEPRECATED;
 #endif
 
@@ -150,7 +150,7 @@ public:
    * @param autoShow tells the dialog whethr it should show itself automatically.
    */
   KPropertiesDialog( const KURL& _url,
-                     TQWidget* parent = 0L, const char* name = 0L,
+                     TQWidget* parent = nullptr, const char* name = nullptr,
                      bool modal = false, bool autoShow = true);
 
   /**
@@ -169,7 +169,7 @@ public:
    */
   KPropertiesDialog( const KURL& _tempUrl, const KURL& _currentDir,
                      const TQString& _defaultName,
-                     TQWidget* parent = 0L, const char* name = 0L,
+                     TQWidget* parent = nullptr, const char* name = nullptr,
                      bool modal = false, bool autoShow = true);
 
   /**
@@ -182,7 +182,7 @@ public:
    * @param modal tells the dialog whether it should be modal.
    */
   KPropertiesDialog (const TQString& title,
-                     TQWidget* parent = 0L, const char* name = 0L, bool modal = false);
+                     TQWidget* parent = nullptr, const char* name = nullptr, bool modal = false);
 
   /**
    * Cleans up the properties dialog and frees any associated resources,
@@ -200,8 +200,8 @@ public:
    * @return true on succesfull dialog displaying (can be false on win32).
    * @since 3.4
    */
-  static bool showDialog(KFileItem* item, TQWidget* parent = 0, 
-                         const char* name = 0, bool modal = false);
+  static bool showDialog(KFileItem* item, TQWidget* parent = nullptr,
+                         const char* name = nullptr, bool modal = false);
 
   /**
    * Immediately displays a Properties dialog using constructor with 
@@ -212,8 +212,8 @@ public:
    * @return true on succesfull dialog displaying (can be false on win32).
    * @since 3.4
    */
-  static bool showDialog(const KURL& _url, TQWidget* parent = 0, 
-                         const char* name = 0, bool modal = false);
+  static bool showDialog(const KURL& _url, TQWidget* parent = nullptr,
+                         const char* name = nullptr, bool modal = false);
 
   /**
    * Immediately displays a Properties dialog using constructor with 
@@ -225,8 +225,8 @@ public:
    * @return true on succesfull dialog displaying (can be false on win32).
    * @since 3.4
    */
-  static bool showDialog(const KFileItemList& _items, TQWidget* parent = 0, 
-                         const char* name = 0, bool modal = false);
+  static bool showDialog(const KFileItemList& _items, TQWidget* parent = nullptr,
+                         const char* name = nullptr, bool modal = false);
 
   /**
    * Adds a "3rd party" properties plugin to the dialog.  Useful

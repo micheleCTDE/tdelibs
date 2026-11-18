@@ -799,7 +799,7 @@ namespace {	// Private.
 			case DDS_ATI2:
 				return LoadATI2;
 			default:
-				return NULL;
+				return nullptr;
 		};
 	}
 
@@ -821,7 +821,7 @@ namespace {	// Private.
 		}
 
 		TextureLoader loader = GetTextureLoader( type );
-		if( loader == NULL ) {
+		if( !loader ) {
 			return false;
 		}
 
@@ -897,7 +897,7 @@ namespace {	// Private.
 
 		// Select texture loader.
 		TextureLoader loader = GetTextureLoader( type );
-		if( loader == NULL ) {
+		if( !loader ) {
 			return false;
 		}
 

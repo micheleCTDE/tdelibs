@@ -90,7 +90,7 @@ void KSSLKeyGen::slotGenerate() {
 		bits = 512;
 		break;
 	default:
-		KMessageBox::sorry(NULL, i18n("Unsupported key size."), i18n("TDE SSL Information"));
+		KMessageBox::sorry(nullptr, i18n("Unsupported key size."), i18n("TDE SSL Information"));
 		return;
 	}
 
@@ -134,7 +134,7 @@ int KSSLKeyGen::generateCSR(const TQString& name, const TQString& pass, int bits
 		return -4;
 	}
 
-	RSA *rsakey = kossl->RSA_generate_key(bits, e, NULL, NULL);
+	RSA *rsakey = kossl->RSA_generate_key(bits, e, nullptr, nullptr);
 	if (!rsakey) {
 		kossl->X509_REQ_free(req);
 		kossl->EVP_PKEY_free(pkey);
@@ -188,7 +188,7 @@ int KSSLKeyGen::generateCSR(const TQString& name, const TQString& pass, int bits
 
 	kossl->i2d_PKCS8PrivateKey_fp(p8File.fstream(), pkey,
 			kossl->EVP_bf_cbc(), pass.local8Bit().data(),
-			pass.length(), 0L, 0L);
+			pass.length(), nullptr, nullptr);
 
 	// FIXME Write tdeconfig entry to store the filenames under the md5 hash
 

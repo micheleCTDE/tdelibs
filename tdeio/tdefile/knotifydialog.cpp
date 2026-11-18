@@ -318,7 +318,7 @@ KNotifyWidget::KNotifyWidget( TQWidget *parent, const char *name,
     
     showAdvanced( false );
 
-    slotEventChanged( 0L ); // disable widgets by default
+    slotEventChanged( nullptr ); // disable widgets by default
 }
 
 KNotifyWidget::~KNotifyWidget()
@@ -384,7 +384,7 @@ Application * KNotifyWidget::addApplicationEvents( const TQString& path )
         return app;
     }
 
-    return 0L;
+    return nullptr;
 }
 
 void KNotifyWidget::clear()
@@ -397,7 +397,7 @@ void KNotifyWidget::clearVisible()
 {
     m_visibleApps.clear();
     m_listview->clear();
-    slotEventChanged( 0L ); // disable widgets
+    slotEventChanged( nullptr ); // disable widgets
 }
 
 void KNotifyWidget::showEvent( TQShowEvent *e )
@@ -408,7 +408,7 @@ void KNotifyWidget::showEvent( TQShowEvent *e )
 
 void KNotifyWidget::slotEventChanged( TQListViewItem *item )
 {
-    bool on = (item != 0L);
+    bool on = (item != nullptr);
 
     m_actionsBox->setEnabled( on );
     m_controlsBox->setEnabled( on );
@@ -529,7 +529,7 @@ void KNotifyWidget::addVisibleApp( Application *app )
 
 void KNotifyWidget::addToView( const EventList& events )
 {
-    ListViewItem *item = 0L;
+    ListViewItem *item = nullptr;
 
     EventListIterator it( events );
 
@@ -843,7 +843,7 @@ Event * KNotifyWidget::currentEvent()
 {
     TQListViewItem *current = m_listview->currentItem();
     if ( !current )
-        return 0L;
+        return nullptr;
 
     return &static_cast<ListViewItem*>( current )->event();
 }
@@ -915,7 +915,7 @@ void KNotifyWidget::openExecDialog( KURLRequester *requester )
 void KNotifyWidget::playSound()
 {
     TQString soundPath = m_soundPath->url();
-    if (!TDEIO::NetAccess::exists( m_soundPath->url(), true, 0 )) {        
+    if (!TDEIO::NetAccess::exists( m_soundPath->url(), true, nullptr )) {
         bool foundSound=false;
 
         // find the first "sound"-resource that contains files
@@ -930,7 +930,7 @@ void KNotifyWidget::playSound()
            while ( it != soundDirs.end() ) {
                dir = *it;
                if ( dir.isReadable() && dir.count() > 2 && 
-	            TDEIO::NetAccess::exists( *it + m_soundPath->url(), true, 0 )) {
+	            TDEIO::NetAccess::exists( *it + m_soundPath->url(), true, nullptr )) {
                        foundSound=true;
                        soundPath = *it + m_soundPath->url();
                        break;
@@ -1002,7 +1002,7 @@ Application::Application( const TQString &path )
 {
     TQString config_file = path;
     config_file[config_file.find('/')] = '.';
-    m_events = 0L;
+    m_events = nullptr;
     config = new TDEConfig(config_file, false, false);
     kc = new TDEConfig(path, true, false, "data");
     kc->setGroup( TQString::fromLatin1("!Global!") );
@@ -1068,7 +1068,7 @@ void Application::reloadEvents( bool revertToDefaults )
         m_events->setAutoDelete( true );
     }
 
-    Event *e = 0L;
+    Event *e = nullptr;
 
     TQString global = TQString::fromLatin1("!Global!");
     TQString default_group = TQString::fromLatin1("<default>");

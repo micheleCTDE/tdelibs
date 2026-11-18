@@ -60,12 +60,12 @@ static struct {
     const char* pixmapName;
     TQPixmap* pixmap;
 } s_itemAttributes[] = {
-    { I18N_NOOP( "Owner" ), "user-grey", 0 },
-    { I18N_NOOP( "Owning Group" ), "group-grey", 0 },
-    { I18N_NOOP( "Others" ), "others-grey", 0 },
-    { I18N_NOOP( "Mask" ), "mask", 0 },
-    { I18N_NOOP( "Named User" ), "user", 0 },
-    { I18N_NOOP( "Named Group" ), "group", 0 },
+    { I18N_NOOP( "Owner" ), "user-grey", nullptr },
+    { I18N_NOOP( "Owning Group" ), "group-grey", nullptr },
+    { I18N_NOOP( "Others" ), "others-grey", nullptr },
+    { I18N_NOOP( "Mask" ), "mask", nullptr },
+    { I18N_NOOP( "Named User" ), "user", nullptr },
+    { I18N_NOOP( "Named Group" ), "group", nullptr },
 };
 
 KACLEditWidget::KACLEditWidget( TQWidget *parent, const char *name )
@@ -206,7 +206,7 @@ void KACLListViewItem::paintCell( TQPainter* p, const TQColorGroup &cg,
     }
     TDEListViewItem::paintCell( p, mycg, column, width, alignment );
 
-    KACLListViewItem *below =0;
+    KACLListViewItem *below =nullptr;
     if ( itemBelow() )
         below = static_cast<KACLListViewItem*>( itemBelow() );
     const bool lastUser = type == KACLListView::NamedUser && below && below->type == KACLListView::NamedGroup;
@@ -399,7 +399,7 @@ EditACLEntryDialog::EditACLEntryDialog( KACLListView *listView, KACLListViewItem
         m_listView( listView ), m_item( item ), m_users( users ), m_groups( groups ),
         m_defaultUsers( defaultUsers ), m_defaultGroups( defaultGroups ),
         m_allowedTypes( allowedTypes ), m_allowedDefaultTypes( allowedDefaultTypes ),
-        m_defaultCB( 0 )
+        m_defaultCB( nullptr )
 {
     TQWidget *page = new TQWidget(  this );
     setMainWidget( page );
@@ -579,16 +579,16 @@ KACLListView::KACLListView( TQWidget* parent, const char* name )
     setSelectionMode( TQListView::Extended );
 
     // fill the lists of all legal users and groups
-    struct passwd *user = 0;
+    struct passwd *user = nullptr;
     setpwent();
-    while ( ( user = getpwent() ) != 0 ) {
+    while ((user = getpwent()) != nullptr) {
        m_allUsers << TQString::fromLatin1( user->pw_name );
     }
     endpwent();
 
-    struct group *gr = 0;
+    struct group *gr = nullptr;
     setgrent();
-    while ( ( gr = getgrent() ) != 0 ) {
+    while ((gr = getgrent()) != nullptr) {
        m_allGroups << TQString::fromLatin1( gr->gr_name );
     }
     endgrent();
@@ -837,7 +837,7 @@ void KACLListView::calculateEffectiveRights()
 {
     TQListViewItemIterator it( this );
     KACLListViewItem* pItem;
-    while ( ( pItem = dynamic_cast<KACLListViewItem*>( it.current() ) ) != 0 )
+    while (( pItem = dynamic_cast<KACLListViewItem*>( it.current() ) ) != nullptr)
     {
         ++it;
         pItem->calcEffectiveRights();
@@ -897,7 +897,7 @@ const KACLListViewItem* KACLListView::findItemByType( EntryType type, bool defau
             return item;
         }
     }
-    return 0;
+    return nullptr;
 }
 
 
@@ -918,7 +918,7 @@ void KACLListView::slotAddEntry()
         allowedDefaultTypes |=  Mask;
     if ( !hasDefaultEntries() )
         allowedDefaultTypes |= User | Group;
-    EditACLEntryDialog dlg( this, 0,
+    EditACLEntryDialog dlg( this, nullptr,
                             allowedUsers( false ), allowedGroups( false ),
                             allowedUsers( true ), allowedGroups( true ),
                             allowedTypes, allowedDefaultTypes, m_allowDefaults );

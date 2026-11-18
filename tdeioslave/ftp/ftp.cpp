@@ -64,7 +64,7 @@
 #include <klargefile.h>
 
 #ifdef HAVE_STRTOLL
-  #define charToLongLong(a) strtoll(a, 0, 10)
+  #define charToLongLong(a) strtoll(a, nullptr, 10)
 #else
   #define charToLongLong(a) strtol(a, 0, 10)
 #endif
@@ -178,13 +178,13 @@ int FtpTextReader::textRead(FtpSocket *pSock)
   }
   else
   { m_iTextBuff = 0;
-    pEOL = NULL;
+    pEOL = nullptr;
   }
   m_bTextEOF = m_bTextTruncated = false;
 
   // read data from the control socket until a complete line is read
   int  nBytes;
-  while(pEOL == NULL)
+  while(!pEOL)
   {
     if(m_iTextBuff > textReadLimit)
     {  m_bTextTruncated = true;
@@ -296,7 +296,7 @@ Ftp::Ftp( const TQCString &pool, const TQCString &app )
     : SlaveBase( "ftp", pool, app )
 {
   // init the socket data
-  m_data = m_control = NULL;
+  m_data = m_control = nullptr;
   ftpCloseControlConnection();
 
   // init other members
@@ -316,9 +316,9 @@ Ftp::~Ftp()
  */
 void Ftp::ftpCloseDataConnection()
 {
-  if(m_data != NULL)
+  if(m_data)
   { delete m_data;
-    m_data = NULL;
+    m_data = nullptr;
   }
 }
 
@@ -331,7 +331,7 @@ void Ftp::ftpCloseControlConnection()
   m_extControl = 0;
   if(m_control)
     delete m_control;
-  m_control = NULL;
+  m_control = nullptr;
   m_cDataMode = 0;
   m_bLoggedOn = false;    // logon needs control connction
   m_bTextMode = false;
@@ -344,7 +344,7 @@ void Ftp::ftpCloseControlConnection()
  */
 const char* Ftp::ftpResponse(int iOffset)
 {
-  assert(m_control != NULL);    // must have control connection socket
+  assert(m_control);    // must have control connection socket
   const char *pTxt = m_control->textLine();
 
   // read the next line ...
@@ -392,7 +392,7 @@ const char* Ftp::ftpResponse(int iOffset)
 
 void Ftp::closeConnection()
 {
-  if(m_control != NULL || m_data != NULL)
+  if(m_control || m_data)
     kdDebug(7102) << "Ftp::closeConnection m_bLoggedOn=" << m_bLoggedOn << " m_bBusy=" << m_bBusy << endl;
 
   if(m_bBusy)              // ftpCloseCommand not called
@@ -440,7 +440,7 @@ bool Ftp::ftpOpenConnection (LoginMode loginMode)
   // check for implicit login if we are already logged on ...
   if(loginMode == loginImplicit && m_bLoggedOn)
   {
-    assert(m_control != NULL);    // must have control connection socket
+    assert(m_control);    // must have control connection socket
     return true;
   }
 
@@ -489,7 +489,7 @@ bool Ftp::ftpOpenControlConnection( const TQString &host, unsigned short int por
 {
   if ( port == 0 )  {
     struct servent *pse;
-    if ( ( pse = getservbyname( "ftp", "tcp" ) ) == NULL )
+    if (!( pse = getservbyname( "ftp", "tcp" ) ))
         port = 21;
     else
         port = ntohs(pse->s_port);
@@ -500,7 +500,7 @@ bool Ftp::ftpOpenControlConnection( const TQString &host, unsigned short int por
   int iErrorCode = ERR_OUT_OF_MEMORY;
   TQString sErrorMsg;
   m_control = new FtpSocket("CNTL");
-  if(m_control != NULL)
+  if(m_control)
   {
     // now connect to the server and read the login message ...
     m_control->setAddress(host, port);
@@ -746,7 +746,7 @@ void Ftp::ftpAutoLoginMacro ()
  */
 bool Ftp::ftpSendCmd( const TQCString& cmd, int maxretries )
 {
-  assert(m_control != NULL);    // must have control connection socket
+  assert(m_control);    // must have control connection socket
 
   if ( cmd.find( '\r' ) != -1 || cmd.find( '\n' ) != -1)
   {
@@ -812,7 +812,7 @@ bool Ftp::ftpSendCmd( const TQCString& cmd, int maxretries )
 
         if (!m_bLoggedOn)
         {
-          if (m_control != NULL)  // if openConnection succeeded ...
+          if (m_control)  // if openConnection succeeded ...
           {
             kdDebug(7102) << "Login failure, aborting" << endl;
             error (ERR_COULD_NOT_LOGIN, m_host);
@@ -844,12 +844,12 @@ bool Ftp::ftpSendCmd( const TQCString& cmd, int maxretries )
  */
 int Ftp::ftpOpenPASVDataConnection()
 {
-  assert(m_control != NULL);    // must have control connection socket
-  assert(m_data == NULL);       // ... but no data connection
+  assert(m_control);    // must have control connection socket
+  assert(!m_data);       // ... but no data connection
 
   // Check that we can do PASV
   const TDESocketAddress *sa = m_control->peerAddress();
-  if (sa != NULL && sa->family() != PF_INET)
+  if (sa && sa->family() != PF_INET)
     return ERR_INTERNAL;       // no PASV for non-PF_INET connections
 
   const KInetSocketAddress *sin = static_cast<const KInetSocketAddress*>(sa);
@@ -906,8 +906,8 @@ int Ftp::ftpOpenPASVDataConnection()
  */
 int Ftp::ftpOpenEPSVDataConnection()
 {
-  assert(m_control != NULL);    // must have control connection socket
-  assert(m_data == NULL);       // ... but no data connection
+  assert(m_control);    // must have control connection socket
+  assert(!m_data);       // ... but no data connection
 
   const TDESocketAddress *sa = m_control->peerAddress();
   int portnum;
@@ -915,7 +915,7 @@ int Ftp::ftpOpenEPSVDataConnection()
   // when we connected
   const KInetSocketAddress *sin = static_cast<const KInetSocketAddress*>(sa);
 
-  if (m_extControl & epsvUnknown || sa == NULL)
+  if (m_extControl & epsvUnknown || !sa)
     return ERR_INTERNAL;
 
   m_bPasv = true;
@@ -945,13 +945,13 @@ int Ftp::ftpOpenEPSVDataConnection()
  */
 int Ftp::ftpOpenEPRTDataConnection()
 {
-  assert(m_control != NULL);    // must have control connection socket
-  assert(m_data == NULL);       // ... but no data connection
+  assert(m_control);    // must have control connection socket
+  assert(!m_data);       // ... but no data connection
 
   // yes, we are sure this is a KInetSocketAddress
   const KInetSocketAddress *sin = static_cast<const KInetSocketAddress*>(m_control->localAddress());
   m_bPasv = false;
-  if (m_extControl & eprtUnknown || sin == NULL)
+  if (m_extControl & eprtUnknown || !sin)
     return ERR_INTERNAL;
 
   m_data = new FtpSocket("EPRT");
@@ -964,7 +964,7 @@ int Ftp::ftpOpenEPRTDataConnection()
     return ERR_COULD_NOT_LISTEN;
 
   sin = static_cast<const KInetSocketAddress*>(m_data->localAddress());
-  if (sin == NULL)
+  if (!sin)
     return ERR_INTERNAL;
 
   //  TQString command = TQString::fromLatin1("eprt |%1|%2|%3|").arg(sin->ianaFamily())
@@ -1057,8 +1057,8 @@ int Ftp::ftpOpenDataConnection()
  */
 int Ftp::ftpOpenPortDataConnection()
 {
-  assert(m_control != NULL);    // must have control connection socket
-  assert(m_data == NULL);       // ... but no data connection
+  assert(m_control);    // must have control connection socket
+  assert(!m_data);       // ... but no data connection
 
   m_bPasv = false;
 
@@ -1098,7 +1098,7 @@ int Ftp::ftpOpenPortDataConnection()
  */
 int Ftp::ftpAcceptConnect()
 {
-  assert(m_data != NULL);
+  assert(m_data);
 
   if ( m_bPasv )
   {
@@ -1113,7 +1113,7 @@ int Ftp::ftpAcceptConnect()
     fd_set mask;
     FD_ZERO(&mask);
     FD_SET(sSock,&mask);
-    int r = KSocks::self()->select(sSock + 1, &mask, NULL, NULL, 0L);
+    int r = KSocks::self()->select(sSock + 1, &mask, nullptr, nullptr, nullptr);
     if( r < 0 && errno != EINTR && errno != EAGAIN )
       continue;
     if( r > 0 )
@@ -1194,7 +1194,7 @@ bool Ftp::ftpCloseCommand()
   if(m_data)
   {
     delete  m_data;
-    m_data = NULL;
+    m_data = nullptr;
   }
   if(!m_bBusy)
     return true;
@@ -1766,7 +1766,7 @@ bool Ftp::ftpOpenDir( const TQString & path )
 
 bool Ftp::ftpReadDir(FtpEntry& de)
 {
-  assert(m_data != NULL);
+  assert(m_data);
 
   // get a line from the data connecetion ...
   while( !m_data->textEOF() )
@@ -1786,11 +1786,11 @@ bool Ftp::ftpReadDir(FtpEntry& de)
 
     // we should always get the following 5 fields ...
     const char *p_access, *p_junk, *p_owner, *p_group, *p_size;
-    if( (p_access = strtok((char*)buffer," ")) == 0) continue;
-    if( (p_junk  = strtok(NULL," ")) == 0) continue;
-    if( (p_owner = strtok(NULL," ")) == 0) continue;
-    if( (p_group = strtok(NULL," ")) == 0) continue;
-    if( (p_size  = strtok(NULL," ")) == 0) continue;
+    if(!(p_access = strtok((char*)buffer," "))) continue;
+    if(!(p_junk  = strtok(nullptr," "))) continue;
+    if(!(p_owner = strtok(nullptr," "))) continue;
+    if(!(p_group = strtok(nullptr," "))) continue;
+    if(!(p_size  = strtok(nullptr," "))) continue;
 
     //kdDebug(7102) << "p_access=" << p_access << " p_junk=" << p_junk << " p_owner=" << p_owner << " p_group=" << p_group << " p_size=" << p_size << endl;
 
@@ -1804,10 +1804,10 @@ bool Ftp::ftpReadDir(FtpEntry& de)
     // A special hack for "/dev". A listing may look like this:
     // crw-rw-rw-   1 root     root       1,   5 Jun 29  1997 zero
     // So we just ignore the number in front of the ",". Ok, its a hack :-)
-    if ( strchr( p_size, ',' ) != 0L )
+    if ( strchr( p_size, ',' ) )
     {
       //kdDebug(7102) << "Size contains a ',' -> reading size again (/dev hack)" << endl;
-      if ((p_size = strtok(NULL," ")) == 0)
+      if (!(p_size = strtok(nullptr," ")))
         continue;
     }
 
@@ -1819,19 +1819,19 @@ bool Ftp::ftpReadDir(FtpEntry& de)
     {
       p_date_1 = p_size;
       p_size = p_group;
-      p_group = 0;
+      p_group = nullptr;
       //kdDebug(7102) << "Size didn't have a digit -> size=" << p_size << " date_1=" << p_date_1 << endl;
     }
     else
     {
-      p_date_1 = strtok(NULL," ");
+      p_date_1 = strtok(nullptr," ");
       //kdDebug(7102) << "Size has a digit -> ok. p_date_1=" << p_date_1 << endl;
     }
 
-    if ( p_date_1 != 0 &&
-         (p_date_2 = strtok(NULL," ")) != 0 &&
-         (p_date_3 = strtok(NULL," ")) != 0 &&
-         (p_name = strtok(NULL,"\r\n")) != 0 )
+    if ( p_date_1 &&
+         (p_date_2 = strtok(nullptr," ")) != nullptr &&
+         (p_date_3 = strtok(nullptr," ")) != nullptr &&
+         (p_name = strtok(nullptr,"\r\n")) != nullptr )
     {
       {
         TQCString tmp( p_name );
@@ -1913,7 +1913,7 @@ bool Ftp::ftpReadDir(FtpEntry& de)
       // Examples : "Oct  6 22:49", "May 13  1999"
 
       // First get current time - we need the current month and year
-      time_t currentTime = time( 0L );
+      time_t currentTime = time( nullptr );
       struct tm * tmptr = gmtime( &currentTime );
       int currentMonth = tmptr->tm_mon;
       //kdDebug(7102) << "Current time :" << asctime( tmptr ) << endl;
@@ -2425,7 +2425,7 @@ bool Ftp::ftpFileExists(const TQString& path)
 
   // skip leading "213 " (response code)
   const char* psz = ftpResponse(4);
-  return psz != 0;
+  return psz != nullptr;
 }
 
 // Today the differences between ASCII and BINARY are limited to

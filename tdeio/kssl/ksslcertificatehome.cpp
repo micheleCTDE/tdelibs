@@ -120,7 +120,7 @@ return ok;
 // KDE 4: make it const TQString &
 KSSLPKCS12* KSSLCertificateHome::getCertificateByName(TQString name, TQString password) {
 KSimpleConfig cfg("ksslcertificates", false);
-  if (!cfg.hasGroup(name)) return NULL;
+  if (!cfg.hasGroup(name)) return nullptr;
 
   cfg.setGroup(name);
 
@@ -131,7 +131,7 @@ KSimpleConfig cfg("ksslcertificates", false);
 // KDE 4: make it const TQString &
 KSSLPKCS12* KSSLCertificateHome::getCertificateByName(TQString name) {
 KSimpleConfig cfg("ksslcertificates", false);
-  if (!cfg.hasGroup(name)) return NULL;
+  if (!cfg.hasGroup(name)) return nullptr;
 
   cfg.setGroup(name);
 
@@ -208,7 +208,7 @@ KSSLPKCS12* KSSLCertificateHome::getDefaultCertificate(TQString password, KSSLAu
 TQString name = KSSLCertificateHome::getDefaultCertificateName(aa);
 KSimpleConfig cfg("ksslcertificates", false);
 
-   if (name.isEmpty()) return NULL;
+   if (name.isEmpty()) return nullptr;
 
    cfg.setGroup(name);
    return KSSLPKCS12::fromString(cfg.readEntry("PKCS12Base64", ""), password);
@@ -220,7 +220,7 @@ KSSLPKCS12* KSSLCertificateHome::getDefaultCertificate(KSSLAuthAction *aa) {
 TQString name = KSSLCertificateHome::getDefaultCertificateName(aa);
 KSimpleConfig cfg("ksslcertificates", false);
 
-   if (name.isEmpty()) return NULL;
+   if (name.isEmpty()) return nullptr;
 
    cfg.setGroup(name);
    return KSSLPKCS12::fromString(cfg.readEntry("PKCS12Base64", ""), 

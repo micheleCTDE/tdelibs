@@ -85,7 +85,7 @@ TDE_EXPORT void kimgio_tiff_read( TQImageIO *io )
 			       tiff_read, tiff_write, tiff_seek, tiff_close, 
 			       tiff_size, tiff_map, tiff_unmap );
 
-	if( tiff == 0 ) {
+	if( !tiff ) {
 		return;
 	}
 

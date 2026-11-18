@@ -115,7 +115,7 @@ class TDEIO_EXPORT KDirOperator : public TQWidget
      * This constructor doesn't start loading the url, setView will do it.
      */
     KDirOperator(const KURL& urlName = KURL(),
-		 TQWidget *parent = 0, const char* name = 0);
+		 TQWidget *parent = nullptr, const char* name = nullptr);
     /**
      * Destroys the KDirOperator.
      */
@@ -229,7 +229,7 @@ class TDEIO_EXPORT KDirOperator : public TQWidget
      * Returns the widget of the current view. 0L if there is no view/widget.
      * (KFileView itself is not a widget.)
      */
-    TQWidget * viewWidget() const { return m_fileView ? m_fileView->widget() : 0L; }
+    TQWidget * viewWidget() const { return m_fileView ? m_fileView->widget() : nullptr; }
 
     /**
      * Sets one of the predefined fileviews
@@ -295,7 +295,7 @@ class TDEIO_EXPORT KDirOperator : public TQWidget
      * then 0L is returned.
      */
     const KFileItemList * selectedItems() const {
-	return ( m_fileView ? m_fileView->selectedItems() : 0L );
+	return ( m_fileView ? m_fileView->selectedItems() : nullptr );
     }
 
     /**

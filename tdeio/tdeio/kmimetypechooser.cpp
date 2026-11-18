@@ -57,8 +57,8 @@ KMimeTypeChooser::KMimeTypeChooser( const TQString &text,
     : TQVBox( parent, name )
 {
   d = new KMimeTypeChooserPrivate();
-  d->lvMimeTypes = 0;
-  d->btnEditMimeType = 0;
+  d->lvMimeTypes = nullptr;
+  d->btnEditMimeType = nullptr;
   d->defaultgroup = defaultGroup;
   d->groups = groupsToShow;
   d->visuals = visuals;
@@ -128,8 +128,8 @@ void KMimeTypeChooser::loadMimeTypes( const TQStringList &_selectedMimeTypes )
 
   TQListViewItem *groupItem;
   bool agroupisopen = false;
-  TQListViewItem *idefault = 0; //open this, if all other fails
-  TQListViewItem *firstChecked = 0; // make this one visible after the loop
+  TQListViewItem *idefault = nullptr; //open this, if all other fails
+  TQListViewItem *firstChecked = nullptr; // make this one visible after the loop
 
   for (; it != mimetypes.end(); ++it)
   {

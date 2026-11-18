@@ -32,7 +32,7 @@ KPreviewWidgetBase::~KPreviewWidgetBase()
     if ( s_private->isEmpty() )
     {
         delete s_private;
-        s_private = 0L;
+        s_private = nullptr;
     }
 }
 

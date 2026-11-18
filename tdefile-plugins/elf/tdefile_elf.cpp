@@ -56,8 +56,8 @@ KElfPlugin::KElfPlugin(TQObject *parent, const char *name,
     {
         KFileMimeTypeInfo* info = addMimeTypeInfo(elfMimeTypes[i]);
 
-        KFileMimeTypeInfo::GroupInfo* group = 0L;
-        KFileMimeTypeInfo::GroupInfo* group2 = 0L;
+        KFileMimeTypeInfo::GroupInfo* group = nullptr;
+        KFileMimeTypeInfo::GroupInfo* group2 = nullptr;
 
         group = addGroupInfo(info, "Technical", i18n("Embedded Metadata"));
         group2 = addGroupInfo(info, "Icon", i18n("Embedded Icon(s)"));
@@ -85,11 +85,11 @@ KElfPlugin::KElfPlugin(TQObject *parent, const char *name,
 
 bool KElfPlugin::readInfo( KFileMetaInfo& info, uint what)
 {
-	libr_icon *icon = NULL;
-	libr_file *handle = NULL;
+	libr_icon *icon = nullptr;
+	libr_file *handle = nullptr;
 	libr_access_t access = LIBR_READ;
 
-	if((handle = libr_open(const_cast<char*>(info.path().ascii()), access)) == NULL)
+	if(!(handle = libr_open(const_cast<char*>(info.path().ascii()), access)))
 	{
 		kdWarning() << "failed to open file" << info.path() << endl;
 		return false;
@@ -114,14 +114,14 @@ bool KElfPlugin::readInfo( KFileMetaInfo& info, uint what)
 
 	TQString iconListing;
 
-	iconentry *entry = NULL;
+	iconentry *entry = nullptr;
 	iconlist icons;
 	if(!get_iconlist(handle, &icons))
 	{
 		// Failed to obtain a list of ELF icons
 	}
 	else {
-		while((entry = get_nexticon(&icons, entry)) != NULL)
+		while((entry = get_nexticon(&icons, entry)) != nullptr)
 		{
 			if (iconListing.isEmpty()) {
 				iconListing = entry->name;

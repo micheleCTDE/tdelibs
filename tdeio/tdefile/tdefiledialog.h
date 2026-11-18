@@ -406,7 +406,7 @@ public:
      */
     static TQString getOpenFileName(const TQString& startDir= TQString::null,
 				   const TQString& filter= TQString::null,
-				   TQWidget *parent= 0,
+				   TQWidget *parent= nullptr,
 				   const TQString& caption = TQString::null);
 
 
@@ -449,7 +449,7 @@ public:
      */
     static TQStringList getOpenFileNames(const TQString& startDir= TQString::null,
 					const TQString& filter= TQString::null,
-					TQWidget *parent = 0,
+					TQWidget *parent = nullptr,
 					const TQString& caption= TQString::null);
 
 
@@ -481,7 +481,7 @@ public:
      */
     static KURL getOpenURL(const TQString& startDir = TQString::null,
 			   const TQString& filter= TQString::null,
-			   TQWidget *parent= 0,
+			   TQWidget *parent= nullptr,
 			   const TQString& caption = TQString::null);
 
 
@@ -513,7 +513,7 @@ public:
      */
     static KURL::List getOpenURLs(const TQString& startDir= TQString::null,
 				  const TQString& filter= TQString::null,
-				  TQWidget *parent = 0,
+				  TQWidget *parent = nullptr,
 				  const TQString& caption= TQString::null);
 
 
@@ -547,7 +547,7 @@ public:
      */
     static TQString getSaveFileName(const TQString& startDir= TQString::null,
 				   const TQString& filter= TQString::null,
-				   TQWidget *parent= 0,
+				   TQWidget *parent= nullptr,
 				   const TQString& caption = TQString::null);
            
                    
@@ -589,7 +589,7 @@ public:
      */
     static KURL getSaveURL(const TQString& startDir= TQString::null,
 			   const TQString& filter= TQString::null,
-			   TQWidget *parent= 0,
+			   TQWidget *parent= nullptr,
 			   const TQString& caption = TQString::null);
 
 
@@ -612,7 +612,7 @@ public:
      * @param caption The name of the dialog widget.
      */
     static TQString getExistingDirectory(const TQString & startDir = TQString::null,
-					TQWidget * parent = 0,
+					TQWidget * parent = nullptr,
 					const TQString& caption= TQString::null);
 
     /**
@@ -638,7 +638,7 @@ public:
      * @since 3.1
      */
     static KURL getExistingURL(const TQString & startDir = TQString::null,
-                                  TQWidget * parent = 0,
+                                  TQWidget * parent = nullptr,
                                   const TQString& caption= TQString::null);
     /**
      * Creates a modal file dialog with an image previewer and returns the
@@ -659,7 +659,7 @@ public:
      * @param caption The name of the dialog widget.
      */
     static KURL getImageOpenURL( const TQString& startDir = TQString::null,
-				 TQWidget *parent = 0,
+				 TQWidget *parent = nullptr,
 				 const TQString& caption = TQString::null );
     virtual void show();
 

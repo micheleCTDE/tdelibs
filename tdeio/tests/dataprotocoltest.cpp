@@ -201,7 +201,7 @@ const char * const exp_content;
 const char * const url;
 } testcases[] = {
 	// -----------------------------------------------------------------
-	{ "escape resolving", 0, {}, "blah blah", "data:,blah%20blah" },
+	{ "escape resolving", nullptr, {}, "blah blah", "data:,blah%20blah" },
 	// --------------------
 	{ "mime type, escape resolving", "text/html", {},
 	"<div style=\"border:thin orange solid;padding:1ex;background-color:"
@@ -211,23 +211,23 @@ const char * const url;
 	"</div>" },
 	// -------------------- whitespace test I
 	{ "whitespace test I", "text/css", {
-		{ "charset", "iso-8859-15" }, { 0,0 } },
+		{ "charset", "iso-8859-15" }, { nullptr,nullptr } },
 	" body { color: yellow; background:darkblue; font-weight:bold }",
 	"data:text/css  ;  charset =  iso-8859-15 , body { color: yellow; "
 	"background:darkblue; font-weight:bold }" },
 	// -------------------- out of spec argument order, base64 decoding,
 	// whitespace test II
 	{ "out of spec argument order, base64 decoding, whitespace test II",
-	0, {
-		{ "charset", "iso-8859-1" }, { 0,0 } },
+	nullptr, {
+		{ "charset", "iso-8859-1" }, { nullptr,nullptr } },
 	"paaaaaaaasd!!\n",
 	"data: ;  base64 ; charset =  \"iso-8859-1\" ,cGFhYWFhYWFhc2QhIQo=" },
 	// -------------------- arbitrary keys, reserved names as keys,
 	// whitespace test III
-	{ "arbitrary keys, reserved names as keys, whitespace test III", 0, {
+	{ "arbitrary keys, reserved names as keys, whitespace test III", nullptr, {
 		{ "base64", "nospace" }, { "key", "onespaceinner" },
 		{ "key2", "onespaceouter" }, { "charset", "utf8" },
-		{ "<<empty>>", "" }, { 0,0 } },
+		{ "<<empty>>", "" }, { nullptr,nullptr } },
 	"Die, Allied Schweinehund (C) 1990 Wolfenstein 3D",
 	"data: ;base64=nospace;key = onespaceinner; key2=onespaceouter ;"
 	" charset = utf8 ; <<empty>>= ,Die, Allied Schweinehund "
@@ -235,9 +235,9 @@ const char * const url;
 	// -------------------- string literal with escaped chars, testing
 	// delimiters within string
 	{ "string literal with escaped chars, testing delimiters within "
-	"string", 0, {
+	"string", nullptr, {
 		{ "fortune-cookie", "Master Leep say: \"Rabbit is humble, "
-		"Rabbit is gentle; follow the Rabbit\"" }, { 0,0 } },
+		"Rabbit is gentle; follow the Rabbit\"" }, { nullptr,nullptr } },
 	"(C) 1997 Shadow Warrior ;-)",
 	"data:;fortune-cookie=\"Master Leep say: \\\"Rabbit is humble, "
 	"Rabbit is gentle; follow the Rabbit\\\"\",(C) 1997 Shadow Warrior "
@@ -257,13 +257,13 @@ int main(int /*argc*/,char* /*argv*/[]) {
   tdeio_data.initTestrun();
   for (uint i = 0; i < sizeof testcases/sizeof testcases[0]; i++) {
     tdeio_data.beginTestcase(testcases[i].name);
-    tdeio_data.setExpectedMimeType(testcases[i].exp_mime_type != 0
+    tdeio_data.setExpectedMimeType(testcases[i].exp_mime_type != nullptr
     		? testcases[i].exp_mime_type : "text/plain");
 
     bool has_charset = false;
     MetaData exp_attrs;
-    if (testcases[i].exp_attrs != 0) {
-      for (uint j = 0; testcases[i].exp_attrs[j].key != 0; j++) {
+    if (testcases[i].exp_attrs) {
+      for (uint j = 0; testcases[i].exp_attrs[j].key; j++) {
         exp_attrs[testcases[i].exp_attrs[j].key] = testcases[i].exp_attrs[j].value;
 	if (strcmp(testcases[i].exp_attrs[j].key,"charset") == 0)
 	  has_charset = true;

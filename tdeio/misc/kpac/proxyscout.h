@@ -62,7 +62,7 @@ namespace KPAC
 
         struct QueuedRequest
         {
-            QueuedRequest() : transaction( 0 ) {}
+            QueuedRequest() : transaction( nullptr ) {}
             QueuedRequest( const KURL& );
 
             DCOPClientTransaction* transaction;

@@ -376,7 +376,7 @@ KSSLCertificate *KSSLCertificateCache::getCertByMD5Digest(const TQString &key) {
 	delete drc; // should not happen too often if used in conjunction with getKDEKeyByEmail
      }
 
-     return 0L;
+     return nullptr;
 }     
 
 

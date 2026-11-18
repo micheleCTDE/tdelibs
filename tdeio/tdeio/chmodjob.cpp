@@ -170,7 +170,7 @@ void ChmodJob::chmodNextFile()
             TQString path = info.url.path();
             if ( chown( TQFile::encodeName(path), m_newOwner, m_newGroup ) != 0 )
             {
-                int answer = KMessageBox::warningContinueCancel( 0, i18n( "<qt>Could not modify the ownership of file <b>%1</b>. You have insufficient access to the file to perform the change.</qt>" ).arg(path), TQString::null, i18n("&Skip File") );
+                int answer = KMessageBox::warningContinueCancel( nullptr, i18n( "<qt>Could not modify the ownership of file <b>%1</b>. You have insufficient access to the file to perform the change.</qt>" ).arg(path), TQString::null, i18n("&Skip File") );
                 if (answer == KMessageBox::Cancel)
                 {
                     m_error = ERR_USER_CANCELED;
@@ -235,7 +235,7 @@ TDEIO_EXPORT ChmodJob *TDEIO::chmod( const KFileItemList& lstItems, int permissi
     if ( !owner.isEmpty() )
     {
         struct passwd* pw = getpwnam(TQFile::encodeName(owner));
-        if ( pw == 0L )
+        if ( !pw )
             kdError(250) << " ERROR: No user " << owner << endl;
         else
             newOwnerID = pw->pw_uid;
@@ -244,7 +244,7 @@ TDEIO_EXPORT ChmodJob *TDEIO::chmod( const KFileItemList& lstItems, int permissi
     if ( !group.isEmpty() )
     {
         struct group* g = getgrnam(TQFile::encodeName(group));
-        if ( g == 0L )
+        if ( !g )
             kdError(250) << " ERROR: No group " << group << endl;
         else
             newGroupID = g->gr_gid;

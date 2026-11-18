@@ -153,7 +153,7 @@ int main ( int argc, char *argv[] )
 {
   TDEApplication app( argc, argv, "kdirlistertest", true /*styles*/ );
 
-  KDirListerTest *test = new KDirListerTest( 0 );
+  KDirListerTest *test = new KDirListerTest( nullptr );
   test->show();
   app.setMainWidget( test );
   return app.exec();

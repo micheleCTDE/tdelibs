@@ -54,7 +54,7 @@ static KURL getNewFileName( const KURL &u, const TQString& text )
   KURL myurl(u);
   myurl.addPath( file );
 
-  if (TDEIO::NetAccess::exists(myurl, false, 0))
+  if (TDEIO::NetAccess::exists(myurl, false, nullptr))
   {
       kdDebug(7007) << "Paste will overwrite file.  Prompting..." << endl;
       TDEIO::RenameDlg_Result res = TDEIO::R_OVERWRITE;
@@ -62,7 +62,7 @@ static KURL getNewFileName( const KURL &u, const TQString& text )
       TQString newPath;
       // Ask confirmation about resuming previous transfer
       res = Observer::self()->open_RenameDlg(
-                          0L, i18n("File Already Exists"),
+                          nullptr, i18n("File Already Exists"),
                           u.pathOrURL(),
                           myurl.pathOrURL(),
                           (TDEIO::RenameDlg_Mode) (TDEIO::M_OVERWRITE | TDEIO::M_SINGLE), newPath);
@@ -116,14 +116,14 @@ static TDEIO::CopyJob* chooseAndPaste( const KURL& u, TQMimeSource* data,
     TDEIO::PasteDialog dlg( TQString::null, dialogText, TQString::null, formatLabels, widget, clipboard );
 
     if ( dlg.exec() != KDialogBase::Accepted )
-        return 0;
+        return nullptr;
 
     if ( clipboard && dlg.clipboardChanged() ) {
         KMessageBox::sorry( widget,
                             i18n( "The clipboard has changed since you used 'paste': "
                                   "the chosen data format is no longer applicable. "
                                   "Please copy again what you wanted to paste." ) );
-        return 0;
+        return nullptr;
     }
 
     const TQString result = dlg.lineEditText();
@@ -183,13 +183,13 @@ TDEIO::CopyJob* TDEIO::pasteMimeSource( TQMimeSource* data, const KURL& dest_url
               continue;
           if ( qstrcmp( fmt, "application/x-tde-cutselection" ) == 0 ) // see KonqDrag
               continue;
-          if ( strchr( fmt, '/' ) == 0 ) // e.g. TARGETS, MULTIPLE, TIMESTAMP
+          if ( !strchr( fmt, '/' ) ) // e.g. TARGETS, MULTIPLE, TIMESTAMP
               continue;
           formats.append( fmt );
       }
 
       if ( formats.size() == 0 )
-          return 0;
+          return nullptr;
 
       if ( formats.size() > 1 ) {
           return chooseAndPaste( dest_url, data, formats, dialogText, widget, clipboard );
@@ -198,8 +198,8 @@ TDEIO::CopyJob* TDEIO::pasteMimeSource( TQMimeSource* data, const KURL& dest_url
   }
   if ( ba.size() == 0 )
   {
-    KMessageBox::sorry(0, i18n("The clipboard is empty"));
-    return 0;
+    KMessageBox::sorry(nullptr, i18n("The clipboard is empty"));
+    return nullptr;
   }
 
   return pasteDataAsync( dest_url, ba, dialogText );
@@ -210,8 +210,8 @@ TDEIO::CopyJob* TDEIO::pasteMimeSource( TQMimeSource* data, const KURL& dest_url
 TDEIO_EXPORT TDEIO::Job *TDEIO::pasteClipboard( const KURL& dest_url, bool move )
 {
   if ( !dest_url.isValid() ) {
-    KMessageBox::error( 0L, i18n( "Malformed URL\n%1" ).arg( dest_url.url() ) );
-    return 0;
+    KMessageBox::error( nullptr, i18n( "Malformed URL\n%1" ).arg( dest_url.url() ) );
+    return nullptr;
   }
 
 #ifndef TQT_NO_MIMECLIPBOARD
@@ -221,11 +221,11 @@ TDEIO_EXPORT TDEIO::Job *TDEIO::pasteClipboard( const KURL& dest_url, bool move 
   KURL::List urls;
   if ( KURLDrag::canDecode( data ) && KURLDrag::decode( data, urls ) ) {
     if ( urls.count() == 0 ) {
-      KMessageBox::error( 0L, i18n("The clipboard is empty"));
-      return 0;
+      KMessageBox::error( nullptr, i18n("The clipboard is empty"));
+      return nullptr;
     }
 
-    TDEIO::Job *res = 0;
+    TDEIO::Job *res = nullptr;
     if ( move )
       res = TDEIO::move( urls, dest_url );
     else
@@ -236,7 +236,7 @@ TDEIO_EXPORT TDEIO::Job *TDEIO::pasteClipboard( const KURL& dest_url, bool move 
       TQApplication::clipboard()->clear();
     return res;
   }
-  return pasteMimeSource( data, dest_url, TQString::null, 0 /*TODO parent widget*/, true /*clipboard*/ );
+  return pasteMimeSource( data, dest_url, TQString::null, nullptr /*TODO parent widget*/, true /*clipboard*/ );
 #else
   TQByteArray ba;
   TQTextStream txtStream( ba, IO_WriteOnly );
@@ -270,7 +270,7 @@ TDEIO_EXPORT void TDEIO::pasteData( const KURL& u, const TQByteArray& _data )
     tempFile.dataStream()->writeRawBytes( _data.data(), _data.size() );
     tempFile.close();
 
-    (void) TDEIO::NetAccess::upload( tempFile.name(), new_url, 0 );
+    (void) TDEIO::NetAccess::upload( tempFile.name(), new_url, nullptr );
 }
 
 TDEIO_EXPORT TDEIO::CopyJob* TDEIO::pasteDataAsync( const KURL& u, const TQByteArray& _data )
@@ -283,7 +283,7 @@ TDEIO_EXPORT TDEIO::CopyJob* TDEIO::pasteDataAsync( const KURL& u, const TQByteA
     KURL new_url = getNewFileName( u, text );
 
     if (new_url.isEmpty())
-       return 0;
+       return nullptr;
 
     return pasteDataAsyncTo( new_url, _data );
 }
@@ -299,7 +299,7 @@ TDEIO_EXPORT TQString TDEIO::pasteActionText()
             return i18n( "&Paste File", "&Paste %n Files", urls.count() );
         else
             return i18n( "&Paste URL", "&Paste %n URLs", urls.count() );
-    } else if ( data->format(0) != 0 ) {
+    } else if ( data->format(0) ) {
         return i18n( "&Paste Clipboard Contents" );
     } else {
         return TQString::null;

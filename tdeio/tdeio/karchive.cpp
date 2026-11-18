@@ -75,7 +75,7 @@ protected:
 KArchive::KArchive( TQIODevice * dev )
 {
     d = new KArchivePrivate;
-    d->rootDir = 0;
+    d->rootDir = nullptr;
     m_dev = dev;
     m_open = false;
 }
@@ -99,8 +99,8 @@ bool KArchive::open( int mode )
     m_mode = mode;
     m_open = true;
 
-    Q_ASSERT( d->rootDir == 0L );
-    d->rootDir = 0L;
+    Q_ASSERT(!d->rootDir);
+    d->rootDir = nullptr;
 
     return openArchive( mode );
 }
@@ -117,7 +117,7 @@ void KArchive::close()
         m_dev->close();
 
     delete d->rootDir;
-    d->rootDir = 0;
+    d->rootDir = nullptr;
     m_open = false;
 }
 
@@ -228,7 +228,7 @@ bool KArchive::addLocalDirectory( const TQString& path, const TQString& destName
 bool KArchive::writeFile( const TQString& name, const TQString& user, const TQString& group, uint size, const char* data )
 {
     mode_t perm = 0100644;
-    time_t the_time = time(0);
+    time_t the_time = time(nullptr);
     return writeFile(name,user,group,size,perm,the_time,the_time,the_time,data);
 }
 
@@ -574,7 +574,7 @@ KArchiveEntry* KArchiveDirectory::entry( TQString name )
 
     KArchiveEntry* e = m_entries[ left ];
     if ( !e || !e->isDirectory() )
-      return 0;
+      return nullptr;
     return ((KArchiveDirectory*)e)->entry( right );
   }
 

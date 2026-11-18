@@ -32,15 +32,15 @@ extern "C"
 
 using namespace TDEIO;
 
-static ParseTreeBase::Ptr *pTree = 0;
-static const char* sCode = 0;
+static ParseTreeBase::Ptr *pTree = nullptr;
+static const char* sCode = nullptr;
 
 ParseTreeBase::Ptr TDEIO::parseConstraints( const TQString& _constr )
 {
   TQCString str = _constr.utf8();
   sCode = str.data();
   TDETraderParse_mainParse( sCode );
-  sCode = 0;
+  sCode = nullptr;
   assert( pTree );
   return *pTree;
 }
@@ -50,7 +50,7 @@ ParseTreeBase::Ptr TDEIO::parsePreferences( const TQString& _prefs )
   TQCString str = _prefs.utf8();
   sCode = str.data();
   TDETraderParse_mainParse( sCode );
-  sCode = 0;
+  sCode = nullptr;
   assert( pTree );
   return *pTree;
 }

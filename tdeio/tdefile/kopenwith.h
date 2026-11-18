@@ -56,7 +56,7 @@ public:
      * if the dialog is used to choose an application but not for some particular URLs.
      * @param parent parent widget
      */
-    KOpenWithDlg( const KURL::List& urls, TQWidget *parent = 0L );
+    KOpenWithDlg( const KURL::List& urls, TQWidget *parent = nullptr );
 
     /**
      * Create a dialog that asks for a application to open a given
@@ -68,7 +68,7 @@ public:
      * @param parent parent widget
      */
     KOpenWithDlg( const KURL::List& urls, const TQString& text, const TQString& value,
-                  TQWidget *parent = 0L );
+                  TQWidget *parent = nullptr );
 
     /**
      * Create a dialog to select a service for a given service type.
@@ -79,7 +79,7 @@ public:
      * @param parent parent widget
      */
     KOpenWithDlg( const TQString& serviceType, const TQString& value,
-                  TQWidget *parent = 0L );
+                  TQWidget *parent = nullptr );
 
     /**
      * Create a dialog to select an application
@@ -88,7 +88,7 @@ public:
      * @param parent parent widget
      * @since 3.1
      */
-    KOpenWithDlg( TQWidget *parent = 0L );
+    KOpenWithDlg( TQWidget *parent = nullptr );
 
     /**
      * Destructor
