@@ -83,10 +83,10 @@
 class KateStyleListItem : public TQListViewItem
 {
   public:
-    KateStyleListItem( TQListViewItem *parent=0, const TQString & stylename=0,
-                   class KateAttribute* defaultstyle=0, class KateHlItemData *data=0 );
-    KateStyleListItem( TQListView *parent, const TQString & stylename=0,
-                   class KateAttribute* defaultstyle=0, class KateHlItemData *data=0 );
+    KateStyleListItem( TQListViewItem *parent=nullptr, const TQString & stylename=nullptr,
+                   class KateAttribute* defaultstyle=nullptr, class KateHlItemData *data=nullptr );
+    KateStyleListItem( TQListView *parent, const TQString & stylename=nullptr,
+                   class KateAttribute* defaultstyle=nullptr, class KateHlItemData *data=nullptr );
     ~KateStyleListItem() { if (st) delete is; };
 
     /* mainly for readability */
@@ -541,7 +541,7 @@ KateSchemaConfigFontTab::KateSchemaConfigFontTab( TQWidget *parent, const char *
     // sizemanagment
   TQGridLayout *grid = new TQGridLayout( this, 1, 1 );
 
-  m_fontchooser = new TDEFontChooser ( this, 0L, false, TQStringList(), false );
+  m_fontchooser = new TDEFontChooser ( this, nullptr, false, TQStringList(), false );
   grid->addWidget( m_fontchooser, 0, 0);
 
   connect (this, TQ_SIGNAL( changed()), parent->parentWidget(), TQ_SLOT (slotChanged()));
@@ -775,7 +775,7 @@ void KateSchemaConfigHighlightTab::schemaChanged (uint schema)
 
   TQDict<KateStyleListCaption> prefixes;
   for ( KateHlItemData *itemData = m_hlDict[m_schema]->find(m_hl)->last();
-        itemData != 0L;
+        itemData;
         itemData = m_hlDict[m_schema]->find(m_hl)->prev())
   {
     kdDebug(13030) << "insert items " << itemData->name << endl;
@@ -962,7 +962,7 @@ void KateSchemaConfigPage::deleteSchema ()
 
 void KateSchemaConfigPage::newSchema ()
 {
-  TQString t = KInputDialog::getText (i18n("Name for New Schema"), i18n ("Name:"), i18n("New Schema"), 0, this);
+  TQString t = KInputDialog::getText (i18n("Name for New Schema"), i18n ("Name:"), i18n("New Schema"), nullptr, this);
 
   KateFactory::self()->schemaManager()->addSchema (t);
 
@@ -1000,7 +1000,7 @@ void KateSchemaConfigPage::newCurrentPage (TQWidget *w)
 //BEGIN SCHEMA ACTION -- the 'View->Schema' menu action
 void KateViewSchemaAction::init()
 {
-  m_view = 0;
+  m_view = nullptr;
   last = 0;
 
   connect(popupMenu(),TQ_SIGNAL(aboutToShow()),this,TQ_SLOT(slotAboutToShow()));

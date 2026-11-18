@@ -66,7 +66,7 @@ void KateTextLine::insertText (uint pos, uint insLen, const TQChar *insText, uch
   // BUH, actually insert the new text
   for (uint z = 0; z < insLen; z++)
   {
-    if (insAttribs == 0)
+    if (!insAttribs)
       m_attributes[z+pos] = 0;
     else
       m_attributes[z+pos] = insAttribs[z];

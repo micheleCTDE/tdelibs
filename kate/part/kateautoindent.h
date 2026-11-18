@@ -51,7 +51,7 @@ class IndenterConfigPage : public TQWidget
      * @param parent parent widget
      * @param name name
      */
-    IndenterConfigPage ( TQWidget *parent=0, const char *name=0 ) : TQWidget(parent, name) {}
+    IndenterConfigPage ( TQWidget *parent=nullptr, const char *name=nullptr ) : TQWidget(parent, name) {}
     virtual ~IndenterConfigPage () {}
 
   public slots:
@@ -197,7 +197,7 @@ class KateViewIndentationAction : public TDEActionMenu
   TQ_OBJECT
 
   public:
-    KateViewIndentationAction(KateDocument *_doc, const TQString& text, TQObject* parent = 0, const char* name = 0);
+    KateViewIndentationAction(KateDocument *_doc, const TQString& text, TQObject* parent = nullptr, const char* name = nullptr);
 
     ~KateViewIndentationAction(){;};
 
@@ -566,7 +566,7 @@ class ScriptIndentConfigPage : public IndenterConfigPage
     TQ_OBJECT
 
   public:
-    ScriptIndentConfigPage ( TQWidget *parent=0, const char *name=0 );
+    ScriptIndentConfigPage ( TQWidget *parent=nullptr, const char *name=nullptr );
     virtual ~ScriptIndentConfigPage ();
 
   public slots:

@@ -42,7 +42,7 @@ unsigned int VariableInterface::variableInterfaceNumber()
 VariableInterface *KTextEditor::variableInterface( Document *doc )
 {
   if ( ! doc )
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::VariableInterface*>(doc);
 }

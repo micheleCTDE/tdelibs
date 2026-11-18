@@ -144,7 +144,7 @@ IndenterConfigPage* KateAutoIndent::configPage(TQWidget *parent, uint mode)
 //  if ( mode == KateDocumentConfig::imScriptIndent )
 //    return new ScriptIndentConfigPage(parent, "script_indent_config_page");
 
-  return 0;
+  return nullptr;
 }
 
 KateAutoIndent::KateAutoIndent (KateDocument *_doc)
@@ -1380,7 +1380,7 @@ void KateXmlIndent::getLineInfo (uint line, uint &prevIndent, int &numTags,
 {
   prevIndent = 0;
   int firstChar;
-  KateTextLine::Ptr prevLine = 0;
+  KateTextLine::Ptr prevLine = nullptr;
 
   // get the indentation of the first non-empty line
   while(true) {

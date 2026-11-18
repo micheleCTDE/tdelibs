@@ -79,9 +79,9 @@ void KateConfig::configEnd ()
 //END
 
 //BEGIN KateDocumentConfig
-KateDocumentConfig *KateDocumentConfig::s_global = 0;
-KateViewConfig *KateViewConfig::s_global = 0;
-KateRendererConfig *KateRendererConfig::s_global = 0;
+KateDocumentConfig *KateDocumentConfig::s_global = nullptr;
+KateViewConfig *KateViewConfig::s_global = nullptr;
+KateRendererConfig *KateRendererConfig::s_global = nullptr;
 
 KateDocumentConfig::KateDocumentConfig ()
  : m_tabWidth (8),
@@ -105,7 +105,7 @@ KateDocumentConfig::KateDocumentConfig ()
    m_backupPrefixSet (true),
    m_backupSuffixSet (true),
    m_pluginsSet (m_plugins.size()),
-   m_doc (0)
+   m_doc (nullptr)
 {
   s_global = this;
 
@@ -626,7 +626,7 @@ KateViewConfig::KateViewConfig ()
    m_defaultMarkTypeSet (true),
    m_persistentSelectionSet (true),
    m_textToSearchModeSet (true),
-   m_view (0)
+   m_view (nullptr)
 {
   s_global = this;
 
@@ -1014,7 +1014,7 @@ KateRendererConfig::KateRendererConfig ()
    m_iconBarColorSet (true),
    m_lineNumberColorSet (true),
    m_lineMarkerColorSet (m_lineMarkerColor.size()),
-   m_renderer (0)
+   m_renderer (nullptr)
 {
   // init bitarray
   m_lineMarkerColorSet.fill (true);
@@ -1028,7 +1028,7 @@ KateRendererConfig::KateRendererConfig ()
 }
 
 KateRendererConfig::KateRendererConfig (KateRenderer *renderer)
- : m_font (0),
+ : m_font (nullptr),
    m_lineMarkerColor (KTextEditor::MarkInterface::reservedMarkersCount()),
    m_schemaSet (false),
    m_fontSet (false),

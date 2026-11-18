@@ -117,7 +117,7 @@ class KateViewFileTypeAction : public Kate::ActionMenu
   TQ_OBJECT
 
   public:
-    KateViewFileTypeAction(const TQString& text, TQObject* parent = 0, const char* name = 0)
+    KateViewFileTypeAction(const TQString& text, TQObject* parent = nullptr, const char* name = nullptr)
        : Kate::ActionMenu(text, parent, name) { init(); };
 
     ~KateViewFileTypeAction(){;};

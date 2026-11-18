@@ -119,7 +119,7 @@ class KateArgHint: public TQFrame
   TQ_OBJECT
 
   public:
-      KateArgHint( KateView* =0, const char* =0 );
+      KateArgHint( KateView* =nullptr, const char* =nullptr );
       virtual ~KateArgHint();
 
       virtual void setCurrentFunction( int );

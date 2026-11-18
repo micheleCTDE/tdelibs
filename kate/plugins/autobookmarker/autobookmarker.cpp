@@ -170,7 +170,7 @@ void AutoBookmarker::applyEntity( AutoBookmarkEnt *e )
 //END
 
 //BEGIN ABGlobal
-ABGlobal *ABGlobal::s_self = 0;
+ABGlobal *ABGlobal::s_self = nullptr;
 
 ABGlobal::ABGlobal()
 {

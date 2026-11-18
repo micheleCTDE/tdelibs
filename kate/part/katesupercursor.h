@@ -52,8 +52,8 @@ public:
      * all internally only used SuperCursors should be private or people could modify them from the
      * outside breaking kate's internals
      */
-    KateSuperCursor(KateDocument* doc, bool privateC, const KateTextCursor& cursor, TQObject* parent = 0L, const char* name = 0L);
-    KateSuperCursor(KateDocument* doc, bool privateC, int lineNum = 0, int col = 0, TQObject* parent = 0L, const char* name = 0L);
+    KateSuperCursor(KateDocument* doc, bool privateC, const KateTextCursor& cursor, TQObject* parent = nullptr, const char* name = nullptr);
+    KateSuperCursor(KateDocument* doc, bool privateC, int lineNum = 0, int col = 0, TQObject* parent = nullptr, const char* name = nullptr);
 
     ~KateSuperCursor ();
 
@@ -185,9 +185,9 @@ public:
   /**
    * Constructor.  Takes posession of @p start and @p end.
    */
-  KateSuperRange(KateSuperCursor* start, KateSuperCursor* end, TQObject* parent = 0L, const char* name = 0L);
-  KateSuperRange(KateDocument* doc, const KateRange& range, TQObject* parent = 0L, const char* name = 0L);
-  KateSuperRange(KateDocument* doc, const KateTextCursor& start, const KateTextCursor& end, TQObject* parent = 0L, const char* name = 0L);
+  KateSuperRange(KateSuperCursor* start, KateSuperCursor* end, TQObject* parent = nullptr, const char* name = nullptr);
+  KateSuperRange(KateDocument* doc, const KateRange& range, TQObject* parent = nullptr, const char* name = nullptr);
+  KateSuperRange(KateDocument* doc, const KateTextCursor& start, const KateTextCursor& end, TQObject* parent = nullptr, const char* name = nullptr);
 
   virtual ~KateSuperRange();
 
@@ -344,7 +344,7 @@ public:
   /**
    * @sa autoManage()
    */
-  KateSuperRangeList(bool autoManage = true, TQObject* parent = 0L, const char* name = 0L);
+  KateSuperRangeList(bool autoManage = true, TQObject* parent = nullptr, const char* name = nullptr);
 
   /**
    * Semi-copy constructor.
@@ -355,7 +355,7 @@ public:
    * Also, does not connect signals and slots to save time, as this is mainly
    * used by the document itself while drawing (call connectAll() to re-constitute)
    */
-  KateSuperRangeList(const TQPtrList<KateSuperRange>& rangeList, TQObject* parent = 0L, const char* name = 0L);
+  KateSuperRangeList(const TQPtrList<KateSuperRange>& rangeList, TQObject* parent = nullptr, const char* name = nullptr);
 
   virtual ~KateSuperRangeList() {}
   /**
@@ -406,7 +406,7 @@ public:
    *
    * @returns the first boundary location
    */
-  KateSuperCursor* firstBoundary(const KateTextCursor* start = 0L);
+  KateSuperCursor* firstBoundary(const KateTextCursor* start = nullptr);
 
   /**
    * @returns the next boundary, or 0L if there are no more.

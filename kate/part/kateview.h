@@ -69,7 +69,7 @@ class KateView : public Kate::View,
     friend class KateCodeCompletion;
 
   public:
-    KateView( KateDocument* doc, TQWidget* parent = 0L, const char* name = 0 );
+    KateView( KateDocument* doc, TQWidget* parent = nullptr, const char* name = nullptr );
     ~KateView ();
 
   //

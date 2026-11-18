@@ -31,7 +31,7 @@ class KTEXTEDITOR_EXPORT ConfigPage : public TQWidget
   TQ_OBJECT
 
   public:
-    ConfigPage ( TQWidget *parent=0, const char *name=0 );
+    ConfigPage ( TQWidget *parent=nullptr, const char *name=nullptr );
     virtual ~ConfigPage ();
 
   //
@@ -91,7 +91,7 @@ class KTEXTEDITOR_EXPORT ConfigInterfaceExtension
       config pages from 0 to configPages()-1 are available
       if configPages() > 0
     */ 
-    virtual ConfigPage *configPage (uint number = 0, TQWidget *parent = 0, const char *name=0 ) = 0;
+    virtual ConfigPage *configPage (uint number = 0, TQWidget *parent = nullptr, const char *name=nullptr ) = 0;
   
     virtual TQString configPageName (uint number = 0) const = 0;
     virtual TQString configPageFullName (uint number = 0) const = 0;

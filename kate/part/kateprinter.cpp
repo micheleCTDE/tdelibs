@@ -63,11 +63,11 @@ bool KatePrinter::print (KateDocument *doc)
   // docname is now always there, including the right Untitled name
   printer.setDocName(doc->docName());
 
-  KatePrintTextSettings *kpts = new KatePrintTextSettings(&printer, NULL);
+  KatePrintTextSettings *kpts = new KatePrintTextSettings(&printer, nullptr);
   kpts->enableSelection( doc->hasSelection() );
   printer.addDialogPage( kpts );
-  printer.addDialogPage( new KatePrintHeaderFooter(&printer, NULL) );
-  printer.addDialogPage( new KatePrintLayout(&printer, NULL) );
+  printer.addDialogPage( new KatePrintHeaderFooter(&printer, nullptr) );
+  printer.addDialogPage( new KatePrintLayout(&printer, nullptr) );
 
    if ( printer.setup( tdeApp->mainWidget(), i18n("Print %1").arg(printer.docName()) ) )
    {
@@ -124,7 +124,7 @@ bool KatePrinter::print (KateDocument *doc)
      TQColor footerBgColor(printer.option("app-kate-footerbg"));
      TQColor footerFgColor(printer.option("app-kate-footerfg"));
      uint footerHeight( 0 ); // further init only if needed
-     TQStringList footerTagList = 0; // do
+     TQStringList footerTagList = nullptr; // do
      bool footerDrawBg = 0; // do
 
      // Layout Page
@@ -316,7 +316,7 @@ bool KatePrinter::print (KateDocument *doc)
          KateHlItemData *_d;
 
          int _items ( 0 );
-         while ( ( _d = it.current()) != 0 )
+         while (( _d = it.current()) != nullptr)
          {
            _widest = kMax( _widest, ((TQFontMetrics)(
                                 _d->bold() ?
@@ -538,7 +538,7 @@ bool KatePrinter::print (KateDocument *doc)
              int _cw = _w/guideCols;
              int _i(0);
 
-             while ( ( _d = _it.current() ) != 0 )
+             while (( _d = _it.current() ) != nullptr)
              {
                paint.setPen( renderer.attribute(_i)->textColor() );
                paint.setFont( renderer.attribute(_i)->font( *renderer.currentFont() ) );

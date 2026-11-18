@@ -52,7 +52,7 @@ class KatePrintTextSettings : public KPrintDialogPage
 {
   TQ_OBJECT
   public:
-    KatePrintTextSettings( KPrinter *printer, TQWidget *parent=0, const char *name=0 );
+    KatePrintTextSettings( KPrinter *printer, TQWidget *parent=nullptr, const char *name=nullptr );
     ~KatePrintTextSettings(){};
 
     void getOptions(TQMap<TQString,TQString>& opts, bool incldef = false);
@@ -79,7 +79,7 @@ class KatePrintHeaderFooter : public KPrintDialogPage
 {
   TQ_OBJECT
   public:
-    KatePrintHeaderFooter( KPrinter *printer, TQWidget *parent=0, const char *name=0 );
+    KatePrintHeaderFooter( KPrinter *printer, TQWidget *parent=nullptr, const char *name=nullptr );
     ~KatePrintHeaderFooter(){};
 
     void getOptions(TQMap<TQString,TQString>& opts, bool incldef = false);
@@ -117,7 +117,7 @@ class KatePrintLayout : public KPrintDialogPage
 {
   TQ_OBJECT
   public:
-    KatePrintLayout( KPrinter *printer, TQWidget *parent=0, const char *name=0 );
+    KatePrintLayout( KPrinter *printer, TQWidget *parent=nullptr, const char *name=nullptr );
     ~KatePrintLayout(){};
 
     void getOptions(TQMap<TQString,TQString>& opts, bool incldef = false);

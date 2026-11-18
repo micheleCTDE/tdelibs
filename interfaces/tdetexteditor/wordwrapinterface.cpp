@@ -64,7 +64,7 @@ void WordWrapInterface::setWordWrapInterfaceDCOPSuffix (const TQCString &/*suffi
 WordWrapInterface *KTextEditor::wordWrapInterface (Document *doc)
 {          
   if (!doc)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::WordWrapInterface*>(doc);
 }

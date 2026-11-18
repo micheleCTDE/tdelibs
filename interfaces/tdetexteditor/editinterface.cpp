@@ -11,7 +11,7 @@ namespace KTextEditor
   public:
     PrivateEditInterface()
     {
-    interface = 0;
+    interface = nullptr;
     }
     ~PrivateEditInterface(){}
   // Data Members
@@ -50,7 +50,7 @@ void EditInterface::setEditInterfaceDCOPSuffix (const TQCString &suffix)
 EditInterface *KTextEditor::editInterface (Document *doc)
 {                    
   if (!doc)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::EditInterface*>(doc);
 }

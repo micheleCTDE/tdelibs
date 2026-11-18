@@ -82,7 +82,7 @@ void KateSearch::addToList( TQStringList& list, const TQString& s )
 {
   if( list.count() > 0 ) {
     TQStringList::Iterator it = list.find( s );
-    if( *it != 0L )
+    if( !(*it).isNull() )
       list.remove( it );
     if( list.count() >= 16 )
       list.remove( list.fromLast() );
@@ -762,7 +762,7 @@ void KateSearch::exposeFound( KateTextCursor &cursor, int slen )
 //BEGIN KateReplacePrompt
 // this dialog is not modal
 KateReplacePrompt::KateReplacePrompt ( TQWidget *parent )
-  : KDialogBase ( parent, 0L, false, i18n( "Replace Confirmation" ),
+  : KDialogBase ( parent, nullptr, false, i18n( "Replace Confirmation" ),
                   User3 | User2 | User1 | Close | Ok , Ok, true,
                   i18n("Replace &All"), i18n("Re&place && Close"), i18n("&Replace") )
 {

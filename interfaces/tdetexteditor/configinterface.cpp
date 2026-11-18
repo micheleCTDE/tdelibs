@@ -65,7 +65,7 @@ void ConfigInterface::setConfigInterfaceDCOPSuffix (const TQCString &/*suffix*/)
 ConfigInterface *KTextEditor::configInterface (Document *doc)
 {                       
   if (!doc)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::ConfigInterface*>(doc);
 }      
@@ -73,7 +73,7 @@ ConfigInterface *KTextEditor::configInterface (Document *doc)
 ConfigInterface *KTextEditor::configInterface (Plugin *plugin)
 {                       
   if (!plugin)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::ConfigInterface*>(plugin);
 }

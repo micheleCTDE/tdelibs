@@ -52,8 +52,8 @@ class AutoBookmarker
 {
   TQ_OBJECT
   public:
-    AutoBookmarker( TQObject *parent = 0,
-                        const char* name = 0,
+    AutoBookmarker( TQObject *parent = nullptr,
+                        const char* name = nullptr,
                         const TQStringList &args = TQStringList() );
     virtual ~AutoBookmarker() {};
 

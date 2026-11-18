@@ -336,7 +336,7 @@ KateBuffer::KateBuffer(KateDocument *doc)
    m_cacheWriteError(false),
    m_loadingBorked (false),
    m_binary (false),
-   m_highlight (0),
+   m_highlight (nullptr),
    m_regionTree (this),
    m_tabWidth (8),
    m_lineHighlightedMax (0),
@@ -400,7 +400,7 @@ void KateBuffer::editEnd ()
       if (editTagLineStart > 0)
         editTagLineStart--;
 
-      KateBufBlock *buf2 = 0;
+      KateBufBlock *buf2 = nullptr;
       bool needContinue = false;
       while ((buf2 = findBlock(editTagLineStart)))
       {
@@ -439,7 +439,7 @@ void KateBuffer::clear()
   m_blocks.clear ();
 
   // create a bufblock with one line, we need that, only in openFile we won't have that
-  KateBufBlock *block = new KateBufBlock(this, 0, 0);
+  KateBufBlock *block = new KateBufBlock(this, nullptr, nullptr);
   m_blocks.append (block);
 
   // reset the state
@@ -487,11 +487,11 @@ bool KateBuffer::openFile (const TQString &m_file)
   m_blocks.clear ();
 
   // do the real work
-  KateBufBlock *block = 0;
+  KateBufBlock *block = nullptr;
   m_lines = 0;
   while (!file.eof() && !m_cacheWriteError)
   {
-    block = new KateBufBlock (this, block, 0, &file);
+    block = new KateBufBlock (this, block, nullptr, &file);
 
     m_lines = block->endLine ();
 
@@ -617,7 +617,7 @@ bool KateBuffer::saveFile (const TQString &m_file)
 KateTextLine::Ptr KateBuffer::line_internal (KateBufBlock *buf, uint i)
 {
   // update hl until this line + max KATE_HL_LOOKAHEAD
-  KateBufBlock *buf2 = 0;
+  KateBufBlock *buf2 = nullptr;
   while ((i >= m_lineHighlighted) && (buf2 = findBlock(m_lineHighlighted)))
   {
     uint end = kMin(i + KATE_HL_LOOKAHEAD, buf2->endLine());
@@ -667,7 +667,7 @@ KateBufBlock *KateBuffer::findBlock_internal (uint i, uint *index)
     if ((m_lastInSyncBlock+1) < m_blocks.size())
       m_lastInSyncBlock++;
     else
-      return 0;
+      return nullptr;
 
     for (; m_lastInSyncBlock < m_blocks.size(); m_lastInSyncBlock++)
     {
@@ -696,7 +696,7 @@ KateBufBlock *KateBuffer::findBlock_internal (uint i, uint *index)
 
   // no block found !
   // index will not be set to any useful value in this case !
-  return 0;
+  return nullptr;
 }
 
 void KateBuffer::changeLine(uint i)
@@ -987,7 +987,7 @@ bool KateBuffer::doHighlight (KateBufBlock *buf, uint startLine, uint endLine, b
 
         // doHighlight *shall* do his work. After invalidation, some highlight has
         // been recalculated, but *maybe not* until endLine ! So we shall force it manually...
-        KateBufBlock *buf = 0;
+        KateBufBlock *buf = nullptr;
         while ((endLine > m_lineHighlighted) && (buf = findBlock(m_lineHighlighted)))
         {
           uint end = kMin(endLine, buf->endLine());
@@ -1014,7 +1014,7 @@ bool KateBuffer::doHighlight (KateBufBlock *buf, uint startLine, uint endLine, b
 
   // get the previous line, if we start at the beginning of this block
   // take the last line of the previous block
-  KateTextLine::Ptr prevLine = 0;
+  KateTextLine::Ptr prevLine = nullptr;
 
   if ((startLine == buf->startLine()) && buf->prev() && (buf->prev()->lines() > 0))
     prevLine = buf->prev()->line (buf->prev()->lines() - 1);
@@ -1275,14 +1275,14 @@ KateBufBlock::KateBufBlock ( KateBuffer *parent, KateBufBlock *prev, KateBufBloc
 : m_state (KateBufBlock::stateDirty),
   m_startLine (0),
   m_lines (0),
-  m_vmblock (0),
+  m_vmblock (nullptr),
   m_vmblockSize (0),
   m_parent (parent),
   m_prev (prev),
   m_next (next),
-  list (0),
-  listPrev (0),
-  listNext (0)
+  list (nullptr),
+  listPrev (nullptr),
+  listNext (nullptr)
 {
   // init startline + the next pointers of the neighbour blocks
   if (m_prev)
@@ -1416,7 +1416,7 @@ void KateBufBlock::fillBlock (KateFileLoader *stream)
         if (m_vmblock)
           KateFactory::self()->vm()->free(m_vmblock);
 
-        m_vmblock = 0;
+        m_vmblock = nullptr;
         m_vmblockSize = 0;
 
         m_parent->m_cacheWriteError = true;
@@ -1487,7 +1487,7 @@ void KateBufBlock::markDirty ()
       if (m_vmblock)
         KateFactory::self()->vm()->free(m_vmblock);
 
-      m_vmblock = 0;
+      m_vmblock = nullptr;
       m_vmblockSize = 0;
 
       // we are dirty
@@ -1558,7 +1558,7 @@ void KateBufBlock::swapOut ()
         if (m_vmblock)
           KateFactory::self()->vm()->free(m_vmblock);
 
-        m_vmblock = 0;
+        m_vmblock = nullptr;
         m_vmblockSize = 0;
 
         m_parent->m_cacheWriteError = true;
@@ -1581,8 +1581,8 @@ void KateBufBlock::swapOut ()
 
 KateBufBlockList::KateBufBlockList ()
  : m_count (0),
-   m_first (0),
-   m_last (0)
+   m_first (nullptr),
+   m_last (nullptr)
 {
 }
 
@@ -1599,7 +1599,7 @@ void KateBufBlockList::append (KateBufBlock *buf)
     m_last->listNext = buf;
 
     buf->listPrev = m_last;
-    buf->listNext = 0;
+    buf->listNext = nullptr;
 
     m_last = buf;
 
@@ -1612,8 +1612,8 @@ void KateBufBlockList::append (KateBufBlock *buf)
   m_last = buf;
   m_first = buf;
 
-  buf->listPrev = 0;
-  buf->listNext = 0;
+  buf->listPrev = nullptr;
+  buf->listNext = nullptr;
 
   buf->list = this;
 }
@@ -1628,20 +1628,20 @@ void KateBufBlockList::removeInternal (KateBufBlock *buf)
   if ((buf == m_first) && (buf == m_last))
   {
     // last element removed !
-    m_first = 0;
-    m_last = 0;
+    m_first = nullptr;
+    m_last = nullptr;
   }
   else if (buf == m_first)
   {
     // first element removed
     m_first = buf->listNext;
-    m_first->listPrev = 0;
+    m_first->listPrev = nullptr;
   }
   else if (buf == m_last)
   {
     // last element removed
     m_last = buf->listPrev;
-    m_last->listNext = 0;
+    m_last->listNext = nullptr;
   }
   else
   {
@@ -1649,10 +1649,10 @@ void KateBufBlockList::removeInternal (KateBufBlock *buf)
     buf->listNext->listPrev = buf->listPrev;
   }
 
-  buf->listPrev = 0;
-  buf->listNext = 0;
+  buf->listPrev = nullptr;
+  buf->listNext = nullptr;
 
-  buf->list = 0;
+  buf->list = nullptr;
 }
 
 //END KateBufBlockList

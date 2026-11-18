@@ -103,7 +103,7 @@ void EditorChooser::writeAppSetting(const TQString& postfix){
 
 KTextEditor::Document *EditorChooser::createDocument(TQObject *parent,const char* name, const TQString& postfix,bool fallBackToKatePart){
 
-	KTextEditor::Document *tmpDoc=0;
+	KTextEditor::Document *tmpDoc=nullptr;
 
 	TDEConfig *cfg=tdeApp->config();
         TQString previousGroup=cfg->group();
@@ -127,13 +127,13 @@ KTextEditor::Document *EditorChooser::createDocument(TQObject *parent,const char
 	if (fallBackToKatePart)
 		return KTextEditor::createDocument("libkatepart",parent,name);
 
-	return 0;
+	return nullptr;
 }
 
 KTextEditor::Editor *EditorChooser::createEditor(TQWidget *parentWidget,TQObject *parent,const char* widgetName,
 	const char* name,const TQString& postfix,bool fallBackToKatePart){
 
-        KTextEditor::Editor *tmpEd=0;
+        KTextEditor::Editor *tmpEd=nullptr;
 
         TDEConfig *cfg=tdeApp->config();
         TQString previousGroup=cfg->group();
@@ -157,6 +157,6 @@ KTextEditor::Editor *EditorChooser::createEditor(TQWidget *parentWidget,TQObject
         if (fallBackToKatePart)
                 return KTextEditor::createEditor("libkatepart",parentWidget,widgetName,parent,name);
 
-        return 0;
+        return nullptr;
 }
 

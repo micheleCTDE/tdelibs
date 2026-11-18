@@ -34,7 +34,7 @@ KateTemplateHandler::KateTemplateHandler(
     , KateKeyInterceptorFunctor()
     , m_doc( doc )
     , m_currentTabStop( -1 )
-    , m_currentRange( 0 )
+    , m_currentRange( nullptr )
     , m_initOk( false )
     , m_recursion( false )
 {
@@ -144,7 +144,7 @@ KateTemplateHandler::~KateTemplateHandler()
   m_ranges->clear();
 }
 
-void KateTemplateHandler::slotDocumentDestroyed() {m_doc = 0;}
+void KateTemplateHandler::slotDocumentDestroyed() {m_doc = nullptr;}
 
 void KateTemplateHandler::generateRangeTable( uint insertLine, uint insertCol, const TQString& insertString, const TQValueList<KateTemplateHandlerPlaceHolderInfo> &buildList )
 {
@@ -272,7 +272,7 @@ void KateTemplateHandler::locateRange( const KateTextCursor& cursor )
 
   }
 
-  m_currentRange = 0;
+  m_currentRange = nullptr;
   /*while (m_ranges->count()>0)
    delete (m_ranges->take(0));
   disconnect(m_ranges,0,0,0);
@@ -317,7 +317,7 @@ void KateTemplateHandler::slotAboutToRemoveText( const KateTextRange &range )
 
   if ( m_currentRange && ( !m_currentRange->includes( range.start() ) ) ) locateRange( range.start() );
 
-  if ( m_currentRange != 0 )
+  if ( m_currentRange )
   {
     if ( m_currentRange->end() <= range.end() ) return ;
   }

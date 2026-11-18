@@ -88,7 +88,7 @@ class KateHlItem
 
     virtual bool lineContinue(){return false;}
 
-    virtual TQStringList *capturedTexts() {return 0;}
+    virtual TQStringList *capturedTexts() {return nullptr;}
     virtual KateHlItem *clone(const TQStringList *) {return this;}
 
     static void dynamicSubstitute(TQString& str, const TQStringList *args);
@@ -385,7 +385,7 @@ class KateHlDetectIdentifier : public KateHlItem
 //END
 
 //BEGIN STATICS
-KateHlManager *KateHlManager::s_self = 0;
+KateHlManager *KateHlManager::s_self = nullptr;
 
 static const bool trueBool = true;
 static const TQString stdDeliminator = TQString (" \t.():!+,-<=>%&*/;?[]^{|}~\\");
@@ -635,7 +635,7 @@ void KateHlKeyword::addList(const TQStringList& list)
       dict.resize (len+1);
 
       for (uint m=oldSize; m < dict.size(); ++m)
-        dict[m] = 0;
+        dict[m] = nullptr;
     }
 
     if (!dict[len])
@@ -1185,7 +1185,7 @@ KateHighlighting::KateHighlighting(const KateSyntaxModeListItem *def) : refCount
   folding=false;
   internalIDList.setAutoDelete(true);
 
-  if (def == 0)
+  if (!def)
   {
     noHl = true;
     iName = "None"; // not translated internal name (for config and more)
@@ -1408,7 +1408,7 @@ void KateHighlighting::doHighlight ( KateTextLine *prevLine,
   const int startNonSpace = (firstChar == -1) ? len : firstChar;
 
   // last found item
-  KateHlItem *item = 0;
+  KateHlItem *item = nullptr;
 
   // loop over the line, offset gives current offset
   int offset = 0;
@@ -1419,7 +1419,7 @@ void KateHighlighting::doHighlight ( KateTextLine *prevLine,
     bool customStartEnableDetermined = false;
 
     uint index = 0;
-    for (item = context->items.empty() ? 0 : context->items[0]; item; item = (++index < context->items.size()) ? context->items[index] : 0 )
+    for (item = context->items.empty() ? nullptr : context->items[0]; item; item = (++index < context->items.size()) ? context->items[index] : nullptr )
     {
       // does we only match if we are firstNonSpace?
       if (item->firstNonSpace && (offset > startNonSpace))
@@ -1506,7 +1506,7 @@ void KateHighlighting::doHighlight ( KateTextLine *prevLine,
       if (context->dynamic)
       {
         TQStringList *lst = item->capturedTexts();
-        if (lst != 0)
+        if (lst)
         {
           // Replace the top of the stack and the current context
           int newctx = makeDynamicContext(context, lst);
@@ -1681,7 +1681,7 @@ void KateHighlighting::getKateHlItemDataList (uint schema, KateHlItemDataList &l
   list.clear();
   createKateHlItemData(list);
 
-  for (KateHlItemData *p = list.first(); p != 0L; p = list.next())
+  for (KateHlItemData *p = list.first(); p != nullptr; p = list.next())
   {
     TQStringList s = config->readListEntry(p->name);
 
@@ -1697,10 +1697,10 @@ void KateHighlighting::getKateHlItemDataList (uint schema, KateHlItemDataList &l
       TQRgb col;
 
       tmp=s[1]; if (!tmp.isEmpty()) {
-         col=tmp.toUInt(0,16); p->setTextColor(col); }
+         col=tmp.toUInt(nullptr,16); p->setTextColor(col); }
 
       tmp=s[2]; if (!tmp.isEmpty()) {
-         col=tmp.toUInt(0,16); p->setSelectedTextColor(col); }
+         col=tmp.toUInt(nullptr,16); p->setSelectedTextColor(col); }
 
       tmp=s[3]; if (!tmp.isEmpty()) p->setBold(tmp!="0");
 
@@ -1711,10 +1711,10 @@ void KateHighlighting::getKateHlItemDataList (uint schema, KateHlItemDataList &l
       tmp=s[6]; if (!tmp.isEmpty()) p->setUnderline(tmp!="0");
 
       tmp=s[7]; if (!tmp.isEmpty()) {
-         col=tmp.toUInt(0,16); p->setBGColor(col); }
+         col=tmp.toUInt(nullptr,16); p->setBGColor(col); }
 
       tmp=s[8]; if (!tmp.isEmpty()) {
-         col=tmp.toUInt(0,16); p->setSelectedBGColor(col); }
+         col=tmp.toUInt(nullptr,16); p->setSelectedBGColor(col); }
 
     }
   }
@@ -1734,7 +1734,7 @@ void KateHighlighting::setKateHlItemDataList(uint schema, KateHlItemDataList &li
 
   TQStringList settings;
 
-  for (KateHlItemData *p = list.first(); p != 0L; p = list.next())
+  for (KateHlItemData *p = list.first(); p != nullptr; p = list.next())
   {
     settings.clear();
     settings<<TQString::number(p->defStyleNum,10);
@@ -1916,7 +1916,7 @@ KateHlItem *KateHighlighting::createKateHlItem(KateSyntaxContextData *data,
 {
   // No highlighting -> exit
   if (noHl)
-    return 0;
+    return nullptr;
 
   // get the (tagname) itemd type
   TQString dataname=KateHlManager::self()->syntax->groupItemData(data,TQString(""));
@@ -2051,7 +2051,7 @@ KateHlItem *KateHighlighting::createKateHlItem(KateSyntaxContextData *data,
   else
   {
     // oops, unknown type. Perhaps a spelling error in the xml file
-    return 0;
+    return nullptr;
   }
 
   // set lookAhead & dynamic properties
@@ -2501,7 +2501,7 @@ void KateHighlighting::makeContextList()
 
   // if there have been errors show them
   if (!errorsAndWarnings.isEmpty())
-  KMessageBox::detailedSorry(0L,i18n(
+  KMessageBox::detailedSorry(nullptr,i18n(
         "There were warning(s) and/or error(s) while parsing the syntax "
         "highlighting configuration."),
         errorsAndWarnings, i18n("Kate Syntax Highlighting Parser"));
@@ -2654,7 +2654,7 @@ int KateHighlighting::addToContextList(const TQString &ident, int ctx0)
   if (!KateHlManager::self()->syntax->setIdentifier(ident))
   {
     noHl=true;
-    KMessageBox::information(0L,i18n(
+    KMessageBox::information(nullptr,i18n(
         "Since there has been an error parsing the highlighting description, "
         "this highlighting will be disabled"));
     return 0;
@@ -2988,7 +2988,7 @@ KateHlManager::KateHlManager()
   }
 
   // Normal HL
-  KateHighlighting *hl = new KateHighlighting(0);
+  KateHighlighting *hl = new KateHighlighting(nullptr);
   hlList.prepend (hl);
   hlDict.insert (hl->name(), hl);
 
@@ -3066,7 +3066,7 @@ int KateHlManager::realWildcardFind(const TQString &fileName)
 
   TQPtrList<KateHighlighting> highlights;
 
-  for (KateHighlighting *highlight = hlList.first(); highlight != 0L; highlight = hlList.next()) {
+  for (KateHighlighting *highlight = hlList.first(); highlight != nullptr; highlight = hlList.next()) {
     highlight->loadWildcards();
 
     for (TQStringList::Iterator it = highlight->getPlainExtensions().begin(); it != highlight->getPlainExtensions().end(); ++it)
@@ -3085,7 +3085,7 @@ int KateHlManager::realWildcardFind(const TQString &fileName)
     int pri = -1;
     int hl = -1;
 
-    for (KateHighlighting *highlight = highlights.first(); highlight != 0L; highlight = highlights.next())
+    for (KateHighlighting *highlight = highlights.first(); highlight != nullptr; highlight = highlights.next())
     {
       if (highlight->priority() > pri)
       {
@@ -3107,7 +3107,7 @@ int KateHlManager::mimeFind( KateDocument *doc )
 
   TQPtrList<KateHighlighting> highlights;
 
-  for (KateHighlighting *highlight = hlList.first(); highlight != 0L; highlight = hlList.next())
+  for (KateHighlighting *highlight = hlList.first(); highlight != nullptr; highlight = hlList.next())
   {
     TQStringList l = TQStringList::split( sep, highlight->getMimetypes() );
 
@@ -3123,7 +3123,7 @@ int KateHlManager::mimeFind( KateDocument *doc )
     int pri = -1;
     int hl = -1;
 
-    for (KateHighlighting *highlight = highlights.first(); highlight != 0L; highlight = highlights.next())
+    for (KateHighlighting *highlight = highlights.first(); highlight != nullptr; highlight = highlights.next())
     {
       if (highlight->priority() > pri)
       {
@@ -3284,10 +3284,10 @@ void KateHlManager::getDefaults(uint schema, KateAttributeList &list)
       TQRgb col;
 
       tmp=s[0]; if (!tmp.isEmpty()) {
-         col=tmp.toUInt(0,16); i->setTextColor(col); }
+         col=tmp.toUInt(nullptr,16); i->setTextColor(col); }
 
       tmp=s[1]; if (!tmp.isEmpty()) {
-         col=tmp.toUInt(0,16); i->setSelectedTextColor(col); }
+         col=tmp.toUInt(nullptr,16); i->setSelectedTextColor(col); }
 
       tmp=s[2]; if (!tmp.isEmpty()) i->setBold(tmp!="0");
 
@@ -3300,7 +3300,7 @@ void KateHlManager::getDefaults(uint schema, KateAttributeList &list)
       tmp=s[6]; if (!tmp.isEmpty()) {
         if ( tmp != "-" )
         {
-          col=tmp.toUInt(0,16);
+          col=tmp.toUInt(nullptr,16);
           i->setBGColor(col);
         }
         else
@@ -3309,7 +3309,7 @@ void KateHlManager::getDefaults(uint schema, KateAttributeList &list)
       tmp=s[7]; if (!tmp.isEmpty()) {
         if ( tmp != "-" )
         {
-          col=tmp.toUInt(0,16);
+          col=tmp.toUInt(nullptr,16);
           i->setSelectedBGColor(col);
         }
         else
@@ -3372,7 +3372,7 @@ bool KateHlManager::hlHidden(int n)
 
 TQString KateHlManager::identifierForName(const TQString& name)
 {
-  KateHighlighting *hl = 0;
+  KateHighlighting *hl = nullptr;
 
   if ((hl = hlDict[name]))
     return hl->getIdentifier ();
@@ -3402,7 +3402,7 @@ bool KateHlManager::resetDynamicCtxs()
 //BEGIN KateHighlightAction
 void KateViewHighlightAction::init()
 {
-  m_doc = 0;
+  m_doc = nullptr;
   subMenus.setAutoDelete( true );
 
   connect(popupMenu(),TQ_SIGNAL(aboutToShow()),this,TQ_SLOT(slotAboutToShow()));

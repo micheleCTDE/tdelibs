@@ -196,7 +196,7 @@ int KateFileTypeManager::fileType (KateDocument *doc)
     int pri = -1;
     int hl = -1;
 
-    for (KateFileType *type = types.first(); type != 0L; type = types.next())
+    for (KateFileType *type = types.first(); type != nullptr; type = types.next())
     {
       if (type->priority > pri)
       {
@@ -233,7 +233,7 @@ int KateFileTypeManager::wildcardsFind (const TQString &fileName)
     int pri = -1;
     int hl = -1;
 
-    for (KateFileType *type = types.first(); type != 0L; type = types.next())
+    for (KateFileType *type = types.first(); type != nullptr; type = types.next())
     {
       if (type->priority > pri)
       {
@@ -253,7 +253,7 @@ const KateFileType *KateFileTypeManager::fileType (uint number)
   if (number < m_types.count())
     return m_types.at(number);
 
-  return 0;
+  return nullptr;
 }
 //END KateFileTypeManager
 
@@ -262,7 +262,7 @@ KateFileTypeConfigTab::KateFileTypeConfigTab( TQWidget *parent )
   : KateConfigPage( parent )
 {
   m_types.setAutoDelete (true);
-  m_lastType = 0;
+  m_lastType = nullptr;
 
   TQVBoxLayout *layout = new TQVBoxLayout(this, 0, KDialog::spacingHint() );
 
@@ -393,7 +393,7 @@ void KateFileTypeConfigTab::defaults()
 
 void KateFileTypeConfigTab::update ()
 {
-  m_lastType = 0;
+  m_lastType = nullptr;
 
   typeCombo->clear ();
 
@@ -461,7 +461,7 @@ void KateFileTypeConfigTab::typeChanged (int type)
 {
   save ();
 
-  KateFileType *t = 0;
+  KateFileType *t = nullptr;
 
   if ((type > -1) && ((uint)type < m_types.count()))
     t = m_types.at(type);
@@ -516,7 +516,7 @@ void KateFileTypeConfigTab::showMTDlg()
 //BEGIN KateViewFileTypeAction
 void KateViewFileTypeAction::init()
 {
-  m_doc = 0;
+  m_doc = nullptr;
   subMenus.setAutoDelete( true );
 
   popupMenu()->insertItem ( i18n("None"), this, TQ_SLOT(setType(int)), 0,  0);
@@ -573,7 +573,7 @@ void KateViewFileTypeAction::slotAboutToShow()
     popupMenu()->setItemChecked (0, true);
   else
   {
-    const KateFileType *t = 0;
+    const KateFileType *t = nullptr;
     if ((t = KateFactory::self()->fileTypeManager()->fileType (doc->fileType())))
     {
       int i = subMenusName.findIndex (t->section);

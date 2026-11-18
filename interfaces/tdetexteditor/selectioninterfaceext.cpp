@@ -30,7 +30,7 @@ using namespace KTextEditor;
 //BEGIN KTextEditor::SelectionInterfaceExt
 class KTextEditor::PrivateSelectionInterfaceExt {
   public:
-    PrivateSelectionInterfaceExt() : interface( 0 ) {}
+    PrivateSelectionInterfaceExt() : interface( nullptr ) {}
     ~PrivateSelectionInterfaceExt() {}
     
     SelectionExtDCOPInterface *interface;
@@ -66,7 +66,7 @@ void SelectionInterfaceExt::setSelectionInterfaceExtDCOPSuffix (const TQCString 
 SelectionInterfaceExt *KTextEditor::selectionInterfaceExt (Document *doc)
 {
   if (!doc)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::SelectionInterfaceExt*>(doc);
 }
@@ -74,7 +74,7 @@ SelectionInterfaceExt *KTextEditor::selectionInterfaceExt (Document *doc)
 SelectionInterfaceExt *KTextEditor::selectionInterfaceExt (View *view)
 {
   if (!view)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::SelectionInterfaceExt*>(view);
 }

@@ -50,7 +50,7 @@ class KateScrollBar : public TQScrollBar
   TQ_OBJECT
 
   public:
-    KateScrollBar(Orientation orientation, class KateViewInternal *parent, const char* name = 0L);
+    KateScrollBar(Orientation orientation, class KateViewInternal *parent, const char* name = nullptr);
 
     inline bool showMarks() { return m_showMarks; };
     inline void setShowMarks(bool b) { m_showMarks = b; update(); };
@@ -187,7 +187,7 @@ class KateViewEncodingAction : public TDEActionMenu
   TQ_OBJECT
 
   public:
-    KateViewEncodingAction(KateDocument *_doc, KateView *_view, const TQString& text, TQObject* parent = 0, const char* name = 0);
+    KateViewEncodingAction(KateDocument *_doc, KateView *_view, const TQString& text, TQObject* parent = nullptr, const char* name = nullptr);
 
     ~KateViewEncodingAction(){;};
 

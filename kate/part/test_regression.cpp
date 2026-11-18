@@ -648,7 +648,7 @@ int main(int argc, char *argv[])
 
 // -------------------------------------------------------------------------
 
-RegressionTest *RegressionTest::curr = 0;
+RegressionTest *RegressionTest::curr = nullptr;
 
 RegressionTest::RegressionTest(KateDocument *part, TDEConfig *baseConfig,
                                const TQString &baseDir,
@@ -669,8 +669,8 @@ RegressionTest::RegressionTest(KateDocument *part, TDEConfig *baseConfig,
     createMissingDirs(m_outputDir + "/");
     m_keepOutput = false;
     m_genOutput = _genOutput;
-    m_failureComp = 0;
-    m_failureSave = 0;
+    m_failureComp = nullptr;
+    m_failureSave = nullptr;
     m_showGui = false;
     m_passes_work = m_passes_fail = m_passes_new = 0;
     m_failures_work = m_failures_fail = m_failures_new = 0;

@@ -25,7 +25,7 @@ using namespace KTextEditor;
 uint EditInterfaceExt::globalEditInterfaceExtNumber = 0;
 
 EditInterfaceExt::EditInterfaceExt()
-	: d(0L)
+	: d(nullptr)
 {
   globalEditInterfaceExtNumber++;
   myEditInterfaceExtNumber = globalEditInterfaceExtNumber;
@@ -43,7 +43,7 @@ uint EditInterfaceExt::editInterfaceExtNumber() const
 EditInterfaceExt *KTextEditor::editInterfaceExt (Document *doc)
 {
   if (!doc)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::EditInterfaceExt*>(doc);
 }

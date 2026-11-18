@@ -58,8 +58,8 @@ class KateBufBlock
      * @param next next bufblock in the list
      * @param stream stream to load the content from, if any given
      */
-    KateBufBlock ( KateBuffer *parent, KateBufBlock *prev = 0, KateBufBlock *next = 0,
-                   KateFileLoader *stream = 0 );
+    KateBufBlock ( KateBuffer *parent, KateBufBlock *prev = nullptr, KateBufBlock *next = nullptr,
+                   KateFileLoader *stream = nullptr );
 
     /**
      * destroy this block and take care of freeing all mem
@@ -489,7 +489,7 @@ class KateBuffer : public TQObject
     {
       KateBufBlock *buf = findBlock(i);
       if (!buf)
-        return 0;
+        return nullptr;
 
       if (i < m_lineHighlighted)
         return buf->line (i - buf->startLine());
@@ -513,7 +513,7 @@ class KateBuffer : public TQObject
     {
       KateBufBlock *buf = findBlock(i);
       if (!buf)
-        return 0;
+        return nullptr;
 
       return buf->line(i - buf->startLine());
     }
@@ -529,11 +529,11 @@ class KateBuffer : public TQObject
      * index pointer gets filled with index of block in m_blocks
      * index only valid if returned block != 0 !
      */
-    KateBufBlock *findBlock (uint i, uint *index = 0)
+    KateBufBlock *findBlock (uint i, uint *index = nullptr)
     {
       // out of range !
       if (i >= m_lines)
-        return 0;
+        return nullptr;
 
       if ((m_blocks[m_lastFoundBlock]->startLine() <= i) && (m_blocks[m_lastFoundBlock]->endLine() > i))
       {
@@ -546,7 +546,7 @@ class KateBuffer : public TQObject
       return findBlock_internal (i, index);
     }
 
-    KateBufBlock *findBlock_internal (uint i, uint *index = 0);
+    KateBufBlock *findBlock_internal (uint i, uint *index = nullptr);
 
   public:
     /**

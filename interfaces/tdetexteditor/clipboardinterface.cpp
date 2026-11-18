@@ -12,7 +12,7 @@ namespace KTextEditor
 	public:
 		PrivateClipboardInterface()
 		{
-		interface = 0;
+		interface = nullptr;
 		}
 		~PrivateClipboardInterface(){}
 	// Data Members
@@ -50,7 +50,7 @@ void ClipboardInterface::setClipboardInterfaceDCOPSuffix (const TQCString &suffi
 ClipboardInterface *KTextEditor::clipboardInterface (View *view)
 {                                    
   if (!view)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::ClipboardInterface*>(view);
 }

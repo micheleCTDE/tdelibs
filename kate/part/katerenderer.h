@@ -55,7 +55,7 @@ public:
      * @param doc document to render
      * @param view view which is output (0 for example for rendering to print)
      */
-    KateRenderer(KateDocument* doc, KateView *view = 0);
+    KateRenderer(KateDocument* doc, KateView *view = nullptr);
 
     /**
      * Destructor
@@ -170,7 +170,7 @@ public:
     // Width calculators
     uint spaceWidth();
     uint textWidth(const KateTextLine::Ptr &, int cursorCol);
-    uint textWidth(const KateTextLine::Ptr &textLine, uint startcol, uint maxwidth, bool *needWrap, int *endX = 0);
+    uint textWidth(const KateTextLine::Ptr &textLine, uint startcol, uint maxwidth, bool *needWrap, int *endX = nullptr);
     uint textWidth(const KateTextCursor &cursor);
 
     // Cursor constrainer
@@ -207,7 +207,7 @@ public:
      * The text line is painted from the upper limit of (0,0).  To move that,
      * apply a transform to your painter.
      */
-    void paintTextLine(TQPainter& paint, const KateLineRange* range, int xStart, int xEnd, const KateTextCursor* cursor = 0L, const KateBracketRange* bracketmark = 0L);
+    void paintTextLine(TQPainter& paint, const KateLineRange* range, int xStart, int xEnd, const KateTextCursor* cursor = nullptr, const KateBracketRange* bracketmark = nullptr);
 
     /**
      * Paint the background of a line

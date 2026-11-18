@@ -73,7 +73,7 @@ bool KateSyntaxDocument::setIdentifier(const TQString& identifier)
 
       if (!success)
       {
-        KMessageBox::error(0L,i18n("<qt>The error <b>%4</b><br> has been detected in the file %1 at %2/%3</qt>").arg(identifier)
+        KMessageBox::error(nullptr,i18n("<qt>The error <b>%4</b><br> has been detected in the file %1 at %2/%3</qt>").arg(identifier)
             .arg(line).arg(col).arg(i18n("TQXml",errorMsg.utf8())));
         return false;
       }
@@ -81,7 +81,7 @@ bool KateSyntaxDocument::setIdentifier(const TQString& identifier)
     else
     {
       // Oh o, we couldn't open the file.
-      KMessageBox::error( 0L, i18n("Unable to open %1").arg(identifier) );
+      KMessageBox::error( nullptr, i18n("Unable to open %1").arg(identifier) );
       return false;
     }
   }
@@ -195,7 +195,7 @@ KateSyntaxContextData* KateSyntaxDocument::getSubItems(KateSyntaxContextData* da
 {
   KateSyntaxContextData *retval = new KateSyntaxContextData;
 
-  if (data != 0)
+  if (data)
   {
     retval->parent = data->currentGroup;
     retval->currentGroup = data->item;
@@ -253,7 +253,7 @@ KateSyntaxContextData* KateSyntaxDocument::getConfig(const TQString& mainGroupNa
     data->item = element;
     return data;
   }
-  return 0;
+  return nullptr;
 }
 
 /**
@@ -269,7 +269,7 @@ KateSyntaxContextData* KateSyntaxDocument::getGroupInfo(const TQString& mainGrou
     data->parent = element;
     return data;
   }
-  return 0;
+  return nullptr;
 }
 
 /**

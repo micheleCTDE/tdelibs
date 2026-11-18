@@ -39,7 +39,7 @@ class KDataToolPlugin : public KTextEditor::Plugin, public KTextEditor::PluginVi
 	TQ_OBJECT
 
 public:
-	KDataToolPlugin( TQObject *parent = 0, const char* name = 0, const TQStringList &args = TQStringList() );
+	KDataToolPlugin( TQObject *parent = nullptr, const char* name = nullptr, const TQStringList &args = TQStringList() );
 	virtual ~KDataToolPlugin();
 	void addView (KTextEditor::View *view);
 	void removeView (KTextEditor::View *view);

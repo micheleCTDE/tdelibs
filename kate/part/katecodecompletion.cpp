@@ -57,7 +57,7 @@ class KateCCListBox : public TQListBox
     /**
       @short Create a new CCListBox
     */
-    KateCCListBox (TQWidget* parent = 0, const char* name = 0, WFlags f = 0):TQListBox(parent, name, f)
+    KateCCListBox (TQWidget* parent = nullptr, const char* name = nullptr, WFlags f = 0):TQListBox(parent, name, f)
     {
     }
 
@@ -111,9 +111,9 @@ class KateCompletionItem : public TQListBoxText
 KateCodeCompletion::KateCodeCompletion( KateView* view )
   : TQObject( view, "Kate Code Completion" )
   , m_view( view )
-  , m_commentLabel( 0 )
+  , m_commentLabel( nullptr )
 {
-  m_completionPopup = new TQVBox( 0, 0, (WFlags)WType_Popup );
+  m_completionPopup = new TQVBox( nullptr, nullptr, (WFlags)WType_Popup );
   m_completionPopup->setFrameStyle( TQFrame::Box | TQFrame::Plain );
   m_completionPopup->setLineWidth( 1 );
 
@@ -174,7 +174,7 @@ bool KateCodeCompletion::eventFilter( TQObject *o, TQEvent *e )
      //even on successfull completion we will emit completionAborted() twice...
      m_completionPopup->hide();
      delete m_commentLabel;
-     m_commentLabel = 0;
+     m_commentLabel = nullptr;
      return false;
    }
 
@@ -221,7 +221,7 @@ void KateCodeCompletion::doComplete()
   KateCompletionItem* item = static_cast<KateCompletionItem*>(
      m_completionListBox->item(m_completionListBox->currentItem()));
 
-  if( item == 0 )
+  if( !item )
     return;
 
   TQString text = item->m_entry.text;
@@ -243,7 +243,7 @@ void KateCodeCompletion::abortCompletion()
 {
   m_completionPopup->hide();
   delete m_commentLabel;
-  m_commentLabel = 0;
+  m_commentLabel = nullptr;
   emit completionAborted();
 }
 
@@ -251,7 +251,7 @@ void KateCodeCompletion::complete( KTextEditor::CompletionEntry entry )
 {
   m_completionPopup->hide();
   delete m_commentLabel;
-  m_commentLabel = 0;
+  m_commentLabel = nullptr;
   emit completionDone( entry );
   emit completionDone();
 }
@@ -368,7 +368,7 @@ void KateCodeCompletion::showComment()
     return;
 
   delete m_commentLabel;
-  m_commentLabel = new KateCodeCompletionCommentLabel( 0, item->m_entry.comment );
+  m_commentLabel = new KateCodeCompletionCommentLabel( nullptr, item->m_entry.comment );
   m_commentLabel->setFont(TQToolTip::font());
   m_commentLabel->setPalette(TQToolTip::palette());
 

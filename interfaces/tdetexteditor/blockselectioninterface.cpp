@@ -28,7 +28,7 @@ namespace KTextEditor
 class PrivateBlockSelectionInterface
 {
   public:
-    PrivateBlockSelectionInterface() {interface = 0;}
+    PrivateBlockSelectionInterface() {interface = nullptr;}
     ~PrivateBlockSelectionInterface() {}
     BlockSelectionDCOPInterface *interface;
 };
@@ -68,7 +68,7 @@ void BlockSelectionInterface::setBlockSelectionInterfaceDCOPSuffix (const TQCStr
 BlockSelectionInterface *KTextEditor::blockSelectionInterface (Document *doc)
 {
   if (!doc)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::BlockSelectionInterface*>(doc);
 }

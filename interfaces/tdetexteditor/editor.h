@@ -47,7 +47,7 @@ class KTEXTEDITOR_EXPORT Editor : public KParts::ReadWritePart
     /**
     * Create a new editor widget.
     */
-    Editor ( TQObject *parent = 0, const char *name = 0  );
+    Editor ( TQObject *parent = nullptr, const char *name = nullptr  );
     virtual ~Editor ();
     
     unsigned int editorNumber () const;
@@ -58,7 +58,7 @@ class KTEXTEDITOR_EXPORT Editor : public KParts::ReadWritePart
     unsigned int myEditorNumber;
 };     
 
-KTEXTEDITOR_EXPORT Editor *createEditor ( const char* libname, TQWidget *parentWidget = 0, const char *widgetName = 0, TQObject *parent = 0, const char *name = 0 );
+KTEXTEDITOR_EXPORT Editor *createEditor ( const char* libname, TQWidget *parentWidget = nullptr, const char *widgetName = nullptr, TQObject *parent = nullptr, const char *name = nullptr );
 
 }
 

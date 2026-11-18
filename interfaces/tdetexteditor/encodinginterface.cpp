@@ -30,7 +30,7 @@ namespace KTextEditor
 class PrivateEncodingInterface
 {
   public:
-    PrivateEncodingInterface() {interface=0;}
+    PrivateEncodingInterface() {interface=nullptr;}
     ~PrivateEncodingInterface() {}
     EncodingDCOPInterface *interface;
 };
@@ -70,7 +70,7 @@ void EncodingInterface::setEncodingInterfaceDCOPSuffix (const TQCString &suffix)
 EncodingInterface *KTextEditor::encodingInterface (Document *doc)
 {         
   if (!doc)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::EncodingInterface*>(doc);
 }

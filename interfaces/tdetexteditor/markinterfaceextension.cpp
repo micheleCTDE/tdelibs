@@ -63,7 +63,7 @@ void MarkInterfaceExtension::setMarkInterfaceExtensionDCOPSuffix (const TQCStrin
 MarkInterfaceExtension *KTextEditor::markInterfaceExtension (Document *doc)
 {                   
   if (!doc)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::MarkInterfaceExtension*>(doc);
 }

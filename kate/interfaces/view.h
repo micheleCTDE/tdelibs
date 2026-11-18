@@ -53,7 +53,7 @@ class KATEPARTINTERFACES_EXPORT View : public KTextEditor::View, public KTextEdi
     /**
      Constructor (should much rather take a reference to the document).
     */
-    View ( KTextEditor::Document *, TQWidget *, const char *name = 0 );
+    View ( KTextEditor::Document *, TQWidget *, const char *name = nullptr );
     /**
      Destructor, you need a destructor if Scott Meyers says so.
     */
@@ -69,16 +69,16 @@ class KATEPARTINTERFACES_EXPORT View : public KTextEditor::View, public KTextEdi
     /**
       Gets the text line where the cursor is on
     */
-    virtual TQString currentTextLine() { return 0L; }
+    virtual TQString currentTextLine() { return nullptr; }
     /**
       Gets the word where the cursor is on
     */
-    virtual TQString currentWord() { return 0L; }
+    virtual TQString currentWord() { return nullptr; }
     /**
       Gets the word at position x, y. Can be used to find
       the word under the mouse cursor
     */
-    virtual TQString word(int , int ) { return 0L; }
+    virtual TQString word(int , int ) { return nullptr; }
     /**
       Insert text at the current cursor position.
       @param mark is unused.
@@ -264,7 +264,7 @@ class KATEPARTINTERFACES_EXPORT View : public KTextEditor::View, public KTextEdi
     /**
      Returns a pointer to the document of the view.
     */
-    virtual Document *getDoc () { return 0L; }
+    virtual Document *getDoc () { return nullptr; }
 
   public slots:
     /**

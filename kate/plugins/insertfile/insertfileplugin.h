@@ -35,8 +35,8 @@ class InsertFilePlugin : public KTextEditor::Plugin, public KTextEditor::PluginV
   TQ_OBJECT
 
   public:
-    InsertFilePlugin( TQObject *parent = 0, 
-                            const char* name = 0, 
+    InsertFilePlugin( TQObject *parent = nullptr,
+                            const char* name = nullptr,
                             const TQStringList &args = TQStringList() );
     virtual ~InsertFilePlugin();       
     
@@ -52,7 +52,7 @@ class InsertFilePluginView : public TQObject, public KXMLGUIClient
 {
   TQ_OBJECT
   public:
-    InsertFilePluginView( KTextEditor::View *view, const char *name=0 );
+    InsertFilePluginView( KTextEditor::View *view, const char *name=nullptr );
     ~InsertFilePluginView() {};
   public slots:
     /* display a file dialog, and insert the chosen file */

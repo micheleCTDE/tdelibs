@@ -39,7 +39,7 @@ class KTEXTEDITOR_EXPORT View : public TQWidget, public KXMLGUIClient
     /**
     * Create a new view to the given document. The document must be non-null.
     */
-    View ( class Document *, TQWidget *parent, const char *name = 0 );
+    View ( class Document *, TQWidget *parent, const char *name = nullptr );
     virtual ~View ();
 
     /**

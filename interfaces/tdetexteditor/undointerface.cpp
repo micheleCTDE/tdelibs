@@ -28,7 +28,7 @@ namespace KTextEditor
 class PrivateUndoInterface
 {
   public:
-    PrivateUndoInterface() {interface = 0;}
+    PrivateUndoInterface() {interface = nullptr;}
     ~PrivateUndoInterface() {}
     UndoDCOPInterface *interface;
 };
@@ -68,7 +68,7 @@ void UndoInterface::setUndoInterfaceDCOPSuffix (const TQCString &suffix)
 UndoInterface *KTextEditor::undoInterface (Document *doc)
 {  
   if (!doc)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::UndoInterface*>(doc);
 }

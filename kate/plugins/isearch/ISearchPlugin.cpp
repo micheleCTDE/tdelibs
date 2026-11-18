@@ -34,16 +34,16 @@ K_EXPORT_COMPONENT_FACTORY( tdetexteditor_isearch, KGenericFactory<ISearchPlugin
 
 ISearchPluginView::ISearchPluginView( KTextEditor::View *view )
 	: TQObject ( view ), KXMLGUIClient (view)
-	, m_view( 0L )
-	, m_doc( 0L )
-	, m_searchIF( 0L )
-	, m_cursorIF( 0L )
-	, m_selectIF( 0L )
+	, m_view( nullptr )
+	, m_doc( nullptr )
+	, m_searchIF( nullptr )
+	, m_cursorIF( nullptr )
+	, m_selectIF( nullptr )
 //	, m_toolBarAction( 0L )
-	, m_searchForwardAction( 0L )
-	, m_searchBackwardAction( 0L )
-	, m_label( 0L )
-	, m_combo( 0L )
+	, m_searchForwardAction( nullptr )
+	, m_searchBackwardAction( nullptr )
+	, m_label( nullptr )
+	, m_combo( nullptr )
 	, m_lastString( "" )
 	, m_searchBackward( false )
 	, m_caseSensitive( false )
@@ -73,10 +73,10 @@ ISearchPluginView::ISearchPluginView( KTextEditor::View *view )
 		this, TQ_SLOT(slotSearchBackwardAction()),
 		actionCollection(), "edit_isearch_reverse" );
 
-	m_label = new TQLabel( i18n("I-Search:"), 0L, "tde toolbar widget" );
+	m_label = new TQLabel( i18n("I-Search:"), nullptr, "tde toolbar widget" );
 	KWidgetAction* labelAction = new KWidgetAction(
 		m_label,
-		i18n("I-Search:"), 0, 0, 0,
+		i18n("I-Search:"), 0, nullptr, nullptr,
 		actionCollection(), "isearch_label" );
 	labelAction->setShortcutConfigurable( false );
 
@@ -92,7 +92,7 @@ ISearchPluginView::ISearchPluginView( KTextEditor::View *view )
 		 this, TQ_SLOT(slotAddContextMenuItems(TQPopupMenu*)) );
 	m_comboAction = new KWidgetAction(
 		m_combo,
-		i18n("Search"), 0, 0, 0,
+		i18n("Search"), 0, nullptr, nullptr,
 		actionCollection(), "isearch_combo" );
 	m_comboAction->setAutoSized( true );
 	m_comboAction->setShortcutConfigurable( false );
@@ -158,11 +158,11 @@ void ISearchPluginView::setView( KTextEditor::View* view )
 	m_cursorIF = KTextEditor::viewCursorInterface ( m_view );
 	m_selectIF = KTextEditor::selectionInterface ( m_doc );
 	if( !m_doc || !m_cursorIF || !m_selectIF ) {
-		m_view = 0L;
-		m_doc = 0L;
-		m_searchIF = 0L;
-		m_cursorIF = 0L;
-		m_selectIF = 0L;
+		m_view = nullptr;
+		m_doc = nullptr;
+		m_searchIF = nullptr;
+		m_cursorIF = nullptr;
+		m_selectIF = nullptr;
 	}
 
 	readConfig();

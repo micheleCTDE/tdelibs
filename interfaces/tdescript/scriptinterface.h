@@ -68,7 +68,7 @@ class KScriptClientInterface;
 		*	This can both take a context object that will be shared between the
 		*	main application and a variant that will contain the arguments.
 		**/
-		virtual void run(TQObject *context = 0, const TQVariant &arg = 0) = 0;
+		virtual void run(TQObject *context = nullptr, const TQVariant &arg = 0) = 0;
 		/**
 		*	Abort the scripts run
 		**/

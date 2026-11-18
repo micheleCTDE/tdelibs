@@ -11,7 +11,7 @@ namespace KTextEditor
 	public:
 		PrivateSearchInterface()
 		{
-		interface = 0;
+		interface = nullptr;
 		}
 		~PrivateSearchInterface(){}
 	// Data Members
@@ -49,7 +49,7 @@ void SearchInterface::setSearchInterfaceDCOPSuffix (const TQCString &suffix)
 SearchInterface *KTextEditor::searchInterface (Document *doc)
 {  
   if (!doc)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::SearchInterface*>(doc);
 }

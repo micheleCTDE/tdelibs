@@ -72,7 +72,7 @@ TDESelectAction * ScriptLoader::getScripts()
 			TDEDesktopFile desktop((fi->absFilePath()), true);
 			kdDebug () << "Trying to load script type: " << desktop.readType() << endl;
 			KScriptInterface *tmpIface = KParts::ComponentFactory::createInstanceFromQuery<KScriptInterface>(desktop.readType() );
-			if( tmpIface != 0 )
+			if( tmpIface )
 			{
 				m_scripts.append(tmpIface);			
 				m_scripts.current()->setScript(desktop.readURL());

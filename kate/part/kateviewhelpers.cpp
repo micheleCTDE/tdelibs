@@ -292,8 +292,8 @@ KateCmdLine::KateCmdLine (KateView *view)
   , m_msgMode (false)
   , m_histpos( 0 )
   , m_cmdend( 0 )
-  , m_command( 0L )
-  , m_oldCompletionObject( 0L )
+  , m_command( nullptr )
+  , m_oldCompletionObject( nullptr )
 {
   connect (this, TQ_SIGNAL(returnPressed(const TQString &)),
            this, TQ_SLOT(slotReturnPressed(const TQString &)));
@@ -367,11 +367,11 @@ void KateCmdLine::slotReturnPressed ( const TQString& text )
   {
     TDECompletion *c = completionObject();
     setCompletionObject( m_oldCompletionObject );
-    m_oldCompletionObject = 0;
+    m_oldCompletionObject = nullptr;
     delete c;
-    c = 0;
+    c = nullptr;
   }
-  m_command = 0;
+  m_command = nullptr;
   m_cmdend = 0;
 
   m_view->setFocus ();
@@ -467,9 +467,9 @@ void KateCmdLine::keyPressEvent( TQKeyEvent *ev )
         {
           TDECompletion *c = completionObject();
           setCompletionObject( m_oldCompletionObject );
-          m_oldCompletionObject = 0;
+          m_oldCompletionObject = nullptr;
           delete c;
-          c = 0;
+          c = nullptr;
         }
 
         m_cmdend = 0;

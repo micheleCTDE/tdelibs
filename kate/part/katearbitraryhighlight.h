@@ -34,9 +34,9 @@ class KateArbitraryHighlightRange : public KateSuperRange, public KateAttribute
   TQ_OBJECT
 
 public:
-  KateArbitraryHighlightRange(KateSuperCursor* start, KateSuperCursor* end, TQObject* parent = 0L, const char* name = 0L);
-  KateArbitraryHighlightRange(KateDocument* doc, const KateRange& range, TQObject* parent = 0L, const char* name = 0L);
-  KateArbitraryHighlightRange(KateDocument* doc, const KateTextCursor& start, const KateTextCursor& end, TQObject* parent = 0L, const char* name = 0L);
+  KateArbitraryHighlightRange(KateSuperCursor* start, KateSuperCursor* end, TQObject* parent = nullptr, const char* name = nullptr);
+  KateArbitraryHighlightRange(KateDocument* doc, const KateRange& range, TQObject* parent = nullptr, const char* name = nullptr);
+  KateArbitraryHighlightRange(KateDocument* doc, const KateTextCursor& start, const KateTextCursor& end, TQObject* parent = nullptr, const char* name = nullptr);
 
 	virtual ~KateArbitraryHighlightRange();
 
@@ -62,12 +62,12 @@ class KateArbitraryHighlight : public TQObject
   TQ_OBJECT
 
 public:
-  KateArbitraryHighlight(KateDocument* parent = 0L, const char* name = 0L);
+  KateArbitraryHighlight(KateDocument* parent = nullptr, const char* name = nullptr);
 
   void addHighlightToDocument(KateSuperRangeList* list);
   void addHighlightToView(KateSuperRangeList* list, KateView* view);
 
-  KateSuperRangeList& rangesIncluding(uint line, KateView* view = 0L);
+  KateSuperRangeList& rangesIncluding(uint line, KateView* view = nullptr);
 
 signals:
   void tagLines(KateView* view, KateSuperRange* range);

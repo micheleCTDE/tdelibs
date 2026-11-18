@@ -64,15 +64,15 @@ class KateFactoryPublic : public KParts::Factory
 
 K_EXPORT_COMPONENT_FACTORY( libkatepart, KateFactoryPublic )
 
-KateFactory *KateFactory::s_self = 0;
+KateFactory *KateFactory::s_self = nullptr;
 
 KateFactory::KateFactory ()
  : m_aboutData ("katepart", I18N_NOOP("Kate Part"), KATEPART_VERSION,
              I18N_NOOP( "Embeddable editor component" ), TDEAboutData::License_LGPL_V2,
-             I18N_NOOP( "(c) 2000-2004 The Kate Authors" ), 0, "http://kate-editor.org/")
+             I18N_NOOP( "(c) 2000-2004 The Kate Authors" ), nullptr, "http://kate-editor.org/")
  , m_instance (&m_aboutData)
  , m_plugins (TDETrader::self()->query("KTextEditor/Plugin"))
- , m_jscript (0)
+ , m_jscript (nullptr)
 {
   // set s_self
   s_self = this;
@@ -91,8 +91,8 @@ KateFactory::KateFactory ()
   m_aboutData.addAuthor ("Michael McCallum", I18N_NOOP("Core Developer"), "gholam@xtra.co.nz");
   m_aboutData.addAuthor ("Jochen Wilhemly", I18N_NOOP( "KWrite Author" ), "digisnap@cs.tu-berlin.de" );
   m_aboutData.addAuthor ("Michael Koch",I18N_NOOP("KWrite port to KParts"), "koch@kde.org");
-  m_aboutData.addAuthor ("Christian Gebauer", 0, "gebauer@kde.org" );
-  m_aboutData.addAuthor ("Simon Hausmann", 0, "hausmann@kde.org" );
+  m_aboutData.addAuthor ("Christian Gebauer", nullptr, "gebauer@kde.org" );
+  m_aboutData.addAuthor ("Simon Hausmann", nullptr, "hausmann@kde.org" );
   m_aboutData.addAuthor ("Glen Parker",I18N_NOOP("KWrite Undo History, Kspell integration"), "glenebob@nwlink.com");
   m_aboutData.addAuthor ("Scott Manson",I18N_NOOP("KWrite XML Syntax highlighting support"), "sdmanson@alltel.net");
   m_aboutData.addAuthor ("John Firebaugh",I18N_NOOP("Patches and more"), "jfirebaugh@kde.org");
@@ -170,7 +170,7 @@ KateFactory::~KateFactory()
     s_self=this; /* this is needed because the KStaticDeleter sets the global reference to 0, before it deletes the object it handles.
     To prevent a crash again restore the factory pointer temporarily. (jowenn)*/
     delete doc;
-    s_self=0;
+    s_self=nullptr;
   }
   /*another solution would be to set a flag in the documents, and inhibit calling of the deregistering methods, but I don't see a problem
   if all created objects are deleted before their factory. If somebody sees a problem, let me know*/

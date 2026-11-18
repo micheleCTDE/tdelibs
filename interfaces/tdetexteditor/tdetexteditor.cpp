@@ -224,7 +224,7 @@ Editor *KTextEditor::createEditor ( const char* libname, TQWidget *parentWidget,
 
 Document *KTextEditor::createDocument ( const char* libname, TQObject *parent, const char *name )
 {
-  return KParts::ComponentFactory::createPartInstanceFromLibrary<Document>( libname, 0, 0, parent, name );
+  return KParts::ComponentFactory::createPartInstanceFromLibrary<Document>( libname, nullptr, nullptr, parent, name );
 }     
 
 Plugin *KTextEditor::createPlugin ( const char* libname, Document *document, const char *name )
@@ -235,7 +235,7 @@ Plugin *KTextEditor::createPlugin ( const char* libname, Document *document, con
 PluginViewInterface *KTextEditor::pluginViewInterface (Plugin *plugin)
 {       
   if (!plugin)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::PluginViewInterface*>(plugin);
 }
