@@ -39,7 +39,7 @@ class OptionBaseView : public TQWidget
 {
 	TQ_OBJECT
 public:
-	OptionBaseView(TQWidget *parent = 0, const char *name = 0);
+	OptionBaseView(TQWidget *parent = nullptr, const char *name = nullptr);
 	virtual void setOption(DrBase*);
 	virtual void setValue(const TQString&);
 
@@ -54,7 +54,7 @@ class OptionNumericView : public OptionBaseView
 {
 	TQ_OBJECT
 public:
-	OptionNumericView(TQWidget *parent = 0, const char *name = 0);
+	OptionNumericView(TQWidget *parent = nullptr, const char *name = nullptr);
 	void setOption(DrBase *opt);
 	void setValue(const TQString& val);
 
@@ -72,7 +72,7 @@ private:
 class OptionStringView : public OptionBaseView
 {
 public:
-	OptionStringView(TQWidget *parent = 0, const char *name = 0);
+	OptionStringView(TQWidget *parent = nullptr, const char *name = nullptr);
 	void setOption(DrBase *opt);
 	void setValue(const TQString& val);
 
@@ -84,7 +84,7 @@ class OptionListView : public OptionBaseView
 {
 	TQ_OBJECT
 public:
-	OptionListView(TQWidget *parent = 0, const char *name = 0);
+	OptionListView(TQWidget *parent = nullptr, const char *name = nullptr);
 	void setOption(DrBase *opt);
 	void setValue(const TQString& val);
 
@@ -100,7 +100,7 @@ class OptionBooleanView : public OptionBaseView
 {
 	TQ_OBJECT
 public:
-	OptionBooleanView(TQWidget *parent = 0, const char *name = 0);
+	OptionBooleanView(TQWidget *parent = nullptr, const char *name = nullptr);
 	void setOption(DrBase *opt);
 	void setValue(const TQString& val);
 
@@ -116,7 +116,7 @@ class DrOptionView : public TQGroupBox
 {
 	TQ_OBJECT
 public:
-	DrOptionView(TQWidget *parent = 0, const char *name = 0);
+	DrOptionView(TQWidget *parent = nullptr, const char *name = nullptr);
 	void setAllowFixed(bool on) 	{ m_allowfixed = on; }
 
 signals:

@@ -31,7 +31,7 @@ class KPSchedulePage : public KPrintDialogPage
 {
 	TQ_OBJECT
 public:
-	KPSchedulePage(TQWidget *parent = 0, const char *name = 0);
+	KPSchedulePage(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KPSchedulePage();
 
 	void getOptions(TQMap<TQString,TQString>& opts, bool incldef = false);

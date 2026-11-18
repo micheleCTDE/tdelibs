@@ -27,7 +27,7 @@
 class GsChecker : public TQObject
 {
 public:
-	GsChecker(TQObject *parent = 0, const char *name = 0);
+	GsChecker(TQObject *parent = nullptr, const char *name = nullptr);
 	bool checkGsDriver(const TQString& name);
 
 protected:

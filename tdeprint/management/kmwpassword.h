@@ -28,7 +28,7 @@ class TQButtonGroup;
 class KMWPassword : public KMWizardPage
 {
 public:
-	KMWPassword(TQWidget *parent = 0, const char *name = 0);
+	KMWPassword(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	bool isValid(TQString&);
 	void initPrinter( KMPrinter* );

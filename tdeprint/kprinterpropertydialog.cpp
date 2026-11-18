@@ -33,7 +33,7 @@
 
 KPrinterPropertyDialog::KPrinterPropertyDialog(KMPrinter *p, TQWidget *parent, const char *name)
 : KDialogBase(parent, name, true, TQString::null, KDialogBase::Ok|KDialogBase::Cancel|KDialogBase::User1, KDialogBase::Ok, false, KStdGuiItem::save()),
-  m_printer(p), m_driver(0), m_current(0)
+  m_printer(p), m_driver(nullptr), m_current(nullptr)
 {
 	m_pages.setAutoDelete(false);
 

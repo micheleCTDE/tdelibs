@@ -34,7 +34,7 @@ class TDEPRINT_EXPORT MarginWidget : public TQWidget
 {
 	TQ_OBJECT
 public:
-	MarginWidget(TQWidget *parent = 0, const char *name = 0, bool allowMetricUnit = true);
+	MarginWidget(TQWidget *parent = nullptr, const char *name = nullptr, bool allowMetricUnit = true);
 	~MarginWidget();
 
 	void setSymetricMargins(bool on);

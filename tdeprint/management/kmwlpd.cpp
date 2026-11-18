@@ -96,7 +96,7 @@ bool checkLpdQueue(const char *host, const char *queue)
 			strcat(buf, res);
 	}
 	sock.close();
-	if (strlen(buf) == 0 || strstr(buf, "unknown printer") != NULL)
+	if (strlen(buf) == 0 || strstr(buf, "unknown printer"))
 		return false;
 	return true;
 }

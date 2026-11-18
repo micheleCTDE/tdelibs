@@ -22,7 +22,7 @@
 KPipeProcess::KPipeProcess(const TQString& cmd, int mode)
 : TQFile()
 {
-	m_pipe = NULL;
+	m_pipe = nullptr;
 	if (!cmd.isEmpty())
 		open(cmd,mode);
 }
@@ -45,16 +45,16 @@ bool KPipeProcess::open(const TQString& cmd, int mode)
 	if (m_pipe)
 		if (!TQFile::open(mode,m_pipe))
 			close();
-	return (m_pipe != NULL);
+	return m_pipe;
 }
 
 void KPipeProcess::close()
 {
-	if (m_pipe != NULL)
+	if (m_pipe)
 	{
 		TQFile::close();
 		/* pipe must be close to be sure the process is terminated */
 		pclose( m_pipe );
-		m_pipe = NULL;
+		m_pipe = nullptr;
 	}
 }

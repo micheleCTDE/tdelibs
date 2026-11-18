@@ -33,7 +33,7 @@ class CupsdNetworkPage : public CupsdPage
 	TQ_OBJECT
 
 public:
-	CupsdNetworkPage(TQWidget *parent = 0, const char *name = 0);
+	CupsdNetworkPage(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	bool loadConfig(CupsdConf*, TQString&);
 	bool saveConfig(CupsdConf*, TQString&);

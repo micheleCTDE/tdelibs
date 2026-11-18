@@ -65,8 +65,8 @@ OptionNumericView::OptionNumericView(TQWidget *parent, const char *name)
 	m_integer = true;
 
 	TQVBoxLayout	*main_ = new TQVBoxLayout(this, 0, 10);
-	TQHBoxLayout	*sub_ = new TQHBoxLayout(0, 0, 10);
-	TQHBoxLayout	*sub2_ = new TQHBoxLayout(0, 0, 5);
+	TQHBoxLayout	*sub_ = new TQHBoxLayout(nullptr, 0, 10);
+	TQHBoxLayout	*sub2_ = new TQHBoxLayout(nullptr, 0, 5);
 	main_->addStretch(1);
 	main_->addLayout(sub_,0);
 	main_->addLayout(sub2_,0);
@@ -311,7 +311,7 @@ DrOptionView::DrOptionView(TQWidget *parent, const char *name)
 	TQVBoxLayout	*main_ = new TQVBoxLayout(layout(), KDialog::marginHint());
 	main_->addWidget(m_stack);
 
-	m_item = 0;
+	m_item = nullptr;
 	m_block = false;
 	m_allowfixed = true;
 }
@@ -320,7 +320,7 @@ void DrOptionView::slotItemSelected(TQListViewItem *i)
 {
 	m_item = (DriverItem*)i;
 	if (m_item && !m_item->drItem()->isOption())
-		m_item = 0;
+		m_item = nullptr;
 	int	ID(0);
 	if (m_item)
 		if (m_item->drItem()->type() == DrBase::Float) ID = DrBase::Integer;
@@ -333,7 +333,7 @@ void DrOptionView::slotItemSelected(TQListViewItem *i)
 		bool 	enabled(true);
 		if (m_item)
 		{
-			w->setOption((m_item ? m_item->drItem() : 0));
+			w->setOption(m_item ? m_item->drItem() : nullptr);
 			setTitle(m_item->drItem()->get("text"));
 			enabled = ((m_item->drItem()->get("fixed") != "1") || m_allowfixed);
 		}

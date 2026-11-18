@@ -27,7 +27,7 @@ class MarginValueWidget : public KDoubleNumInput
 	TQ_OBJECT
 public:
 	enum Mode { Pixels = 0, IN, CM, MM };
-	MarginValueWidget(KNumInput *below, double value = 18.0, TQWidget *parent = 0, const char *name = 0);
+	MarginValueWidget(KNumInput *below, double value = 18.0, TQWidget *parent = nullptr, const char *name = nullptr);
 
 	float margin();
 	int resolution() const;

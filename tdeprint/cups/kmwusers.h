@@ -29,7 +29,7 @@ class KMWUsers : public KMWizardPage
 {
 	TQ_OBJECT
 public:
-	KMWUsers(TQWidget *parent = 0, const char *name = 0);
+	KMWUsers(TQWidget *parent = nullptr, const char *name = nullptr);
 	virtual ~KMWUsers();
 
 	void initPrinter(KMPrinter*);

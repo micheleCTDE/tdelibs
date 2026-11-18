@@ -104,12 +104,12 @@ void initPpd(const char *dirname)
 		char	drFile[256];
 		int		len = strlen(dirname);
 	
-		if (dir == NULL)
+		if (!dir)
 		{
 			fprintf(stderr, "Can't open drivers directory : %s\n", dirname);
 			return;
 		}
-		while ((entry=readdir(dir)) != NULL)
+		while ((entry=readdir(dir)) != nullptr)
 		{
 			if (strcmp(entry->d_name,".") == 0 || strcmp(entry->d_name,"..") == 0)
 			{
@@ -163,17 +163,17 @@ void initPpd(const char *dirname)
 
 		FILE* file = popen(filename, "r");
 		if (file) {
-			char * line = NULL;
+			char * line = nullptr;
 			size_t len = 0;
 			ssize_t read;
 			while ((read = getline(&line, &len, file)) != -1) {
 				char * pos1 = strstr(line, "\"");
-				if (pos1 != NULL) {
+				if (pos1) {
 					char * pos2 = strstr(pos1 + 1, "\"");
-					if (pos2 != NULL) {
+					if (pos2) {
 						*pos2 = 0;
 						char * pos3 = strstr(pos1 + 1, ":");
-						if (pos3 != NULL) {
+						if (pos3) {
 							char *ppduri;
 							int n2 = strlen("compressed-ppd:")+strlen(pos3+1);
 							ppduri = (char*)malloc(n2*sizeof(char)+1);
@@ -182,7 +182,7 @@ void initPpd(const char *dirname)
 							strcat(ppduri, pos3+1);
 							addFile(ppduri, dirname, pos2+1);
 							free(ppduri);
-							ppduri = NULL;
+							ppduri = nullptr;
 						}
 					}
 				}
@@ -198,7 +198,7 @@ void initPpd(const char *dirname)
 		}
 
 		free(filename);
-		filename = NULL;
+		filename = nullptr;
 	}
 	else {
 		fprintf(stderr, "Can't open drivers directory : %s\n", dirname);
@@ -221,7 +221,7 @@ int parsePpdFile(const char *filename, const char * /*origin*/, const char * /*m
 	int	count = 0;
 
 	ppd_file = gzopen(filename,"r");
-	if (ppd_file == NULL)
+	if (!ppd_file)
 	{
 		fprintf(stderr, "Can't open driver file : %s\n", filename);
 		return 0;
@@ -330,7 +330,7 @@ int parseCompressedPpdFile(const char *ppdfilename, const char *origin, const ch
 	
 		FILE* file = popen(filename, "r");
 		if (file) {
-			char * line = NULL;
+			char * line = nullptr;
 			size_t len = 0;
 			ssize_t read;
 	
@@ -351,7 +351,7 @@ int parseCompressedPpdFile(const char *ppdfilename, const char *origin, const ch
 		}
 	
 		free(filename);
-		filename = NULL;
+		filename = nullptr;
 	}
 
 	return 1;

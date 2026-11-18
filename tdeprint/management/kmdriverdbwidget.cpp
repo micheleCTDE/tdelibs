@@ -60,8 +60,8 @@ KMDriverDbWidget::KMDriverDbWidget(TQWidget *parent, const char *name)
 
 	// build layout
 	TQVBoxLayout	*main_ = new TQVBoxLayout(this, 0, 10);
-	TQGridLayout	*sub1_ = new TQGridLayout(0, 2, 3, 0, 0);
-	TQHBoxLayout	*sub2_ = new TQHBoxLayout(0, 0, 10);
+	TQGridLayout	*sub1_ = new TQGridLayout(nullptr, 2, 3, 0, 0);
+	TQHBoxLayout	*sub2_ = new TQHBoxLayout(nullptr, 0, 10);
 	main_->addLayout(sub1_);
 	main_->addLayout(sub2_);
 	main_->addWidget(m_raw);
@@ -223,7 +223,7 @@ void KMDriverDbWidget::slotOtherClicked()
 {
 	if (m_external.isEmpty())
 	{
-		KFileDialog dlg( TQString::null, TQString::null, this, 0, true );
+		KFileDialog dlg( TQString::null, TQString::null, this, nullptr, true );
 		KURL url;
 
 		dlg.setMode( KFile::File );

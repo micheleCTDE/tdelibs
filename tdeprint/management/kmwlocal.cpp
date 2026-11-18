@@ -63,7 +63,7 @@ KMWLocal::KMWLocal(TQWidget *parent, const char *name)
 	TQLabel	*l2 = new TQLabel(i18n("<p>Select a valid detected port, or enter directly the corresponding URI in the bottom edit field.</p>"), this);
 
 	TQVBoxLayout	*lay0 = new TQVBoxLayout(this, 0, 10);
-	TQHBoxLayout	*lay1 = new TQHBoxLayout(0, 0, 10);
+	TQHBoxLayout	*lay1 = new TQHBoxLayout(nullptr, 0, 10);
 	lay0->addWidget(l2, 0);
 	lay0->addWidget(m_ports, 1);
 	lay0->addLayout(lay1, 0);
@@ -139,7 +139,7 @@ TQListViewItem* KMWLocal::lookForItem( const TQString& uri )
 			else
 				item = item->nextSibling();
 	}
-	return 0;
+	return nullptr;
 }
 
 void KMWLocal::slotTextChanged( const TQString& txt )
@@ -166,7 +166,7 @@ void KMWLocal::initialize()
 		KMessageBox::error(this, i18n("Unable to detect local ports."));
 		return;
 	}
-	TQListViewItem	*last[4] = {0, 0, 0, 0};
+	TQListViewItem	*last[4] = {nullptr, nullptr, nullptr, nullptr};
 	for (TQStringList::Iterator it=list.begin(); it!=list.end(); ++it)
 	{
 		TQString cl = *it;

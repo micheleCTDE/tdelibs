@@ -43,7 +43,7 @@ protected slots:
 	void slotTimer();
 
 protected:
-	MessageWindow( const TQString& txt, int delay = 500, TQWidget *parent = 0, const char *name = 0 );
+	MessageWindow( const TQString& txt, int delay = 500, TQWidget *parent = nullptr, const char *name = nullptr );
 	void setText( const TQString& txt );
 	TQString text() const;
 

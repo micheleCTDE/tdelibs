@@ -26,7 +26,7 @@
 class ImagePreview : public TQWidget
 {
 public:
-	ImagePreview(TQWidget *parent=0, const char *name=0);
+	ImagePreview(TQWidget *parent=nullptr, const char *name=nullptr);
 	~ImagePreview();
 
 	void setParameters(int brightness, int hue, int saturation, int gamma);

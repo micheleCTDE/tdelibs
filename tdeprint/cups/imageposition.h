@@ -37,7 +37,7 @@ public:
 			   Bottom,
 			   BottomRight};
 
-	ImagePosition(TQWidget *parent = 0, const char *name = 0);
+	ImagePosition(TQWidget *parent = nullptr, const char *name = nullptr);
 	~ImagePosition();
 
 	void setPosition(const char *type = "center");

@@ -78,7 +78,7 @@ SocketConfig::SocketConfig(KMWSocketUtil *util, TQWidget *parent, const char *na
 	tout_->setText(TQString::number(util->timeout_));
 
 	TQGridLayout	*main_ = new TQGridLayout(dummy, 3, 2, 0, 10);
-	TQHBoxLayout	*lay1 = new TQHBoxLayout(0, 0, 5);
+	TQHBoxLayout	*lay1 = new TQHBoxLayout(nullptr, 0, 5);
 	main_->addWidget(masklabel, 0, 0);
 	main_->addWidget(portlabel, 1, 0);
 	main_->addWidget(toutlabel, 2, 0);

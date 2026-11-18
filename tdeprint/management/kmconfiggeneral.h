@@ -30,7 +30,7 @@ class KMConfigGeneral : public KMConfigPage
 {
 	TQ_OBJECT
 public:
-	KMConfigGeneral(TQWidget *parent = 0);
+	KMConfigGeneral(TQWidget *parent = nullptr);
 
 	void loadConfig(TDEConfig*);
 	void saveConfig(TDEConfig*);

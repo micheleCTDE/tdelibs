@@ -25,7 +25,7 @@
 class KMConfigCommand : public KMConfigPage
 {
 public:
-	KMConfigCommand(TQWidget *parent = 0, const char *name = 0);
+	KMConfigCommand(TQWidget *parent = nullptr, const char *name = nullptr);
 };
 
 #endif

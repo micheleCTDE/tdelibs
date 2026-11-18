@@ -60,9 +60,9 @@ KXmlCommandSelector::KXmlCommandSelector(bool canBeNull, TQWidget *parent, const
 	TQToolTip::add( m_helpbtn, i18n( "Information" ) );
         m_helpbtn->setEnabled( false );
 
-	m_line = 0;
-	m_usefilter = 0;
-	TQPushButton	*m_browse = 0;
+	m_line = nullptr;
+	m_usefilter = nullptr;
+	TQPushButton	*m_browse = nullptr;
 
 	TQVBoxLayout	*l0 = new TQVBoxLayout(this, 0, 10);
 
@@ -86,7 +86,7 @@ KXmlCommandSelector::KXmlCommandSelector(bool canBeNull, TQWidget *parent, const
 		setTabOrder(m_cmd, m_add);
 		setTabOrder(m_add, m_edit);
 
-		TQHBoxLayout	*l1 = new TQHBoxLayout(0, 0, 10);
+		TQHBoxLayout	*l1 = new TQHBoxLayout(nullptr, 0, 10);
 		l0->addLayout(l1);
 		l1->addWidget(m_line);
 		l1->addWidget(m_browse);
@@ -97,7 +97,7 @@ KXmlCommandSelector::KXmlCommandSelector(bool canBeNull, TQWidget *parent, const
 	else
 		setFocusProxy(m_cmd);
 
-	TQGridLayout	*l2 = new TQGridLayout(0, 2, (m_usefilter?3:2), 0, 5);
+	TQGridLayout	*l2 = new TQGridLayout(nullptr, 2, (m_usefilter?3:2), 0, 5);
 	int	c(0);
 	l0->addLayout(l2);
 	if (m_usefilter)
@@ -105,11 +105,11 @@ KXmlCommandSelector::KXmlCommandSelector(bool canBeNull, TQWidget *parent, const
 		l2->addWidget(m_usefilter, 0, c++);
 	}
 	l2->addWidget(m_cmd, 0, c);
-	TQHBoxLayout *l4 = new TQHBoxLayout( 0, 0, 5 );
+	TQHBoxLayout *l4 = new TQHBoxLayout( nullptr, 0, 5 );
 	l2->addLayout( l4, 1, c );
 	l4->addWidget( m_helpbtn, 0 );
 	l4->addWidget( m_shortinfo, 1 );
-	TQHBoxLayout	*l3 = new TQHBoxLayout(0, 0, 0);
+	TQHBoxLayout	*l3 = new TQHBoxLayout(nullptr, 0, 0);
 	l2->addLayout(l3, 0, c+1);
 	l3->addWidget(m_add);
 	l3->addWidget(m_edit);

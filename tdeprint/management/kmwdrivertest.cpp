@@ -41,8 +41,8 @@ KMWDriverTest::KMWDriverTest(TQWidget *parent, const char *name)
 	m_title = i18n("Printer Test");
 	m_nextpage = KMWizard::Name;
         m_needsinitonback = true;
-	m_driver = 0;
-	m_printer = 0;
+	m_driver = nullptr;
+	m_printer = nullptr;
 
 	m_manufacturer = new TQLabel(this);
 	m_model = new TQLabel(this);
@@ -62,8 +62,8 @@ KMWDriverTest::KMWDriverTest(TQWidget *parent, const char *name)
 			 "button to change the driver (your current configuration will be discarded).</p>"));
 
 	TQVBoxLayout	*lay1 = new TQVBoxLayout(this, 0, 15);
-	TQGridLayout	*lay2 = new TQGridLayout(0, 3, 3, 0, 0);
-	TQHBoxLayout	*lay3 = new TQHBoxLayout(0, 0, 10);
+	TQGridLayout	*lay2 = new TQGridLayout(nullptr, 3, 3, 0, 0);
+	TQHBoxLayout	*lay3 = new TQHBoxLayout(nullptr, 0, 10);
 	lay1->addWidget(l0,0);
 	lay1->addLayout(lay2,0);
 	lay1->addLayout(lay3,0);
@@ -97,7 +97,7 @@ void KMWDriverTest::initPrinter(KMPrinter *p)
 	m_printer = p;
 
 	delete m_driver;
-	m_driver = 0;
+	m_driver = nullptr;
 
 	TQString	drfile = p->option("kde-driver");
 	bool	checkDriver(true);
@@ -107,7 +107,7 @@ void KMWDriverTest::initPrinter(KMPrinter *p)
 		/* remove the temp file if it has been downloaded */
 		TDEIO::NetAccess::removeTempFile( drfile );
 	}
-	else if (p->dbEntry() != NULL)
+	else if (p->dbEntry())
 		m_driver = KMFactory::self()->manager()->loadDbDriver(p->dbEntry());
 	else
 		checkDriver = false;
@@ -117,7 +117,7 @@ void KMWDriverTest::initPrinter(KMPrinter *p)
 		KMessageBox::error(this, i18n("<qt>Unable to load the requested driver:<p>%1</p></qt>").arg(KMManager::self()->errorMsg()));
 		KMManager::self()->setErrorMsg(TQString::null);
 	}
-	m_settings->setEnabled((m_driver != 0));
+	m_settings->setEnabled(m_driver != nullptr);
 }
 
 void KMWDriverTest::updatePrinter(KMPrinter *p)
@@ -126,7 +126,7 @@ void KMWDriverTest::updatePrinter(KMPrinter *p)
 	// It will be destroyed either when giving another structure, or when the
 	// printer object will be destroyed.
 	p->setDriver(m_driver);
-	m_driver = 0;
+	m_driver = nullptr;
 }
 
 void KMWDriverTest::slotTest()

@@ -102,13 +102,13 @@ CupsAddSmb::CupsAddSmb(TQWidget *parent, const char *name)
 	TQWhatsThis::add( m_passwded, txt );
 
 	TQHBoxLayout	*l0 = new TQHBoxLayout(this, 10, 10);
-	TQVBoxLayout	*l1 = new TQVBoxLayout(0, 0, 10);
+	TQVBoxLayout	*l1 = new TQVBoxLayout(nullptr, 0, 10);
 	l0->addWidget(m_side);
 	l0->addLayout(l1);
 	l1->addWidget(m_title);
 	l1->addWidget(m_sep);
 	l1->addWidget(m_text);
-	TQGridLayout *l3 = new TQGridLayout( 0, 3, 2, 0, 10 );
+	TQGridLayout *l3 = new TQGridLayout( nullptr, 3, 2, 0, 10 );
 	l1->addLayout( l3 );
 	l3->addWidget( m_loginlab, 1, 0 );
 	l3->addWidget( m_passwdlab, 2, 0 );
@@ -121,7 +121,7 @@ CupsAddSmb::CupsAddSmb(TQWidget *parent, const char *name)
 	l1->addWidget(m_bar);
 	l1->addWidget( m_textinfo );
 	l1->addSpacing(30);
-	TQHBoxLayout	*l2 = new TQHBoxLayout(0, 0, 10);
+	TQHBoxLayout	*l2 = new TQHBoxLayout(nullptr, 0, 10);
 	l1->addLayout(l2);
 	l2->addStretch(1);
 	l2->addWidget(m_doit);
@@ -411,7 +411,7 @@ bool CupsAddSmb::doExport()
 
 	const char	*ppdfile;
 
-	if ((ppdfile = cupsGetPPD(m_dest.local8Bit())) == NULL)
+	if (!(ppdfile = cupsGetPPD(m_dest.local8Bit())))
 	{
 		showError(i18n("The driver for printer <b>%1</b> could not be found.").arg(m_dest));
 		return false;

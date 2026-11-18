@@ -56,7 +56,7 @@ public:
 		bool m_isspecial;
 	};
 
-	KMJobManager(TQObject *parent = 0, const char *name = 0);
+	KMJobManager(TQObject *parent = nullptr, const char *name = nullptr);
 	virtual ~KMJobManager();
 
 	static KMJobManager* self();

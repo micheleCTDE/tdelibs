@@ -92,7 +92,7 @@ DriverView::DriverView(TQWidget *parent, const char *name)
 			" in the kprinter dialog.</p> "
 			" </qt>" );
 
-	m_driver = 0;
+	m_driver = nullptr;
 
 	TQSplitter	*splitter = new TQSplitter(this);
 	splitter->setOrientation(TQt::Vertical);

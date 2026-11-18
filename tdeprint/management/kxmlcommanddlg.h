@@ -44,11 +44,11 @@ class KXmlCommandAdvancedDlg : public TQWidget
 {
 	TQ_OBJECT
 public:
-	KXmlCommandAdvancedDlg(TQWidget *parent = 0, const char *name = 0);
+	KXmlCommandAdvancedDlg(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KXmlCommandAdvancedDlg();
 
 	void setCommand(KXmlCommand*);
-	static bool editCommand(KXmlCommand *xmlcmd, TQWidget *parent = 0);
+	static bool editCommand(KXmlCommand *xmlcmd, TQWidget *parent = nullptr);
 
 protected:
 	void parseGroupItem(DrGroup*, TQListViewItem*);
@@ -95,10 +95,10 @@ class KXmlCommandDlg : public KDialogBase
 {
 	TQ_OBJECT
 public:
-	KXmlCommandDlg(TQWidget *parent = 0, const char *name = 0);
+	KXmlCommandDlg(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	void setCommand(KXmlCommand*);
-	static bool editCommand(KXmlCommand*, TQWidget *parent = 0);
+	static bool editCommand(KXmlCommand*, TQWidget *parent = nullptr);
 
 protected slots:
 	void slotAddMime();

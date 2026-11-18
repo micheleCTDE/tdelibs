@@ -160,7 +160,7 @@ DrMain* LPRngToolHandler::loadDriver(KMPrinter *prt, PrintcapEntry *entry, bool 
 	if (entry->field("lprngtooloptions").isEmpty())
 	{
 		manager()->setErrorMsg(i18n("No driver defined for that printer. It might be a raw printer."));
-		return NULL;
+		return nullptr;
 	}
 
 	DrMain*	driver = loadToolDriver(locate("data", "tdeprint/lprngtooldriver1"));
@@ -274,7 +274,7 @@ PrintcapEntry* LPRngToolHandler::createEntry(KMPrinter *prt)
 	if (prot != "parallel" && prot != "lpd" && prot != "smb" && prot != "socket")
 	{
 		manager()->setErrorMsg(i18n("Unsupported backend: %1.").arg(prot));
-		return NULL;
+		return nullptr;
 	}
 	PrintcapEntry	*entry = new PrintcapEntry;
 	entry->addField("cm", Field::String, prt->description());
@@ -322,7 +322,7 @@ PrintcapEntry* LPRngToolHandler::createEntry(KMPrinter *prt)
 		{
 			manager()->setErrorMsg( i18n( "Invalid printer backend specification: %1" ).arg( prt->device() ) );
 			delete entry;
-			return NULL;
+			return nullptr;
 		}
 	}
 

@@ -36,7 +36,7 @@ KMWUsers::KMWUsers(TQWidget *parent, const char *name)
 	m_title = i18n("Users Access Settings");
 	m_nextpage = KMWizard::Name;
 
-	m_users = new KEditListBox(i18n("Users"), this, 0, false, KEditListBox::Add|KEditListBox::Remove);
+	m_users = new KEditListBox(i18n("Users"), this, nullptr, false, KEditListBox::Add|KEditListBox::Remove);
 	m_type = new TQComboBox(this);
 	m_type->insertItem(i18n("Allowed Users"));
 	m_type->insertItem(i18n("Denied Users"));
@@ -47,7 +47,7 @@ KMWUsers::KMWUsers(TQWidget *parent, const char *name)
 	lab2->setBuddy(m_type);
 
 	TQVBoxLayout	*l0 = new TQVBoxLayout(this, 0, 10);
-	TQHBoxLayout	*l1 = new TQHBoxLayout(0, 0, 10);
+	TQHBoxLayout	*l1 = new TQHBoxLayout(nullptr, 0, 10);
 	l0->addWidget(lab1, 0);
 	l0->addLayout(l1, 0);
 	l1->addWidget(lab2, 0);

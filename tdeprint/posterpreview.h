@@ -29,8 +29,8 @@ class PosterPreview : public TQFrame
 {
 	TQ_OBJECT
 public:
-	PosterPreview( TQWidget *parent = 0, const char *name = 0 );
-	PosterPreview( const TQString& postersize, const TQString& mediasize, TQWidget *parent = 0, const char *name = 0 );
+	PosterPreview( TQWidget *parent = nullptr, const char *name = nullptr );
+	PosterPreview( const TQString& postersize, const TQString& mediasize, TQWidget *parent = nullptr, const char *name = nullptr );
 	~PosterPreview();
 
 public slots:

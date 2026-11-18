@@ -33,7 +33,7 @@ CupsdSplash::CupsdSplash(TQWidget *parent, const char *name)
 	setPixmap("go");
 
 	TQVBoxLayout	*main_ = new TQVBoxLayout(this, 10, 10);
-	TQHBoxLayout	*sub_ = new TQHBoxLayout(0, 0, 10);
+	TQHBoxLayout	*sub_ = new TQHBoxLayout(nullptr, 0, 10);
 	main_->addLayout(sub_);
 
 	TQLabel	*cupslogo_ = new TQLabel(this);

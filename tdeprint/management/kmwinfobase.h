@@ -29,7 +29,7 @@ class TQLineEdit;
 class TDEPRINT_EXPORT KMWInfoBase : public KMWizardPage
 {
 public:
-	KMWInfoBase(int n = 1, TQWidget *parent = 0, const char *name = 0);
+	KMWInfoBase(int n = 1, TQWidget *parent = nullptr, const char *name = nullptr);
 
 	void setInfo(const TQString&);
 	void setLabel(int, const TQString&);

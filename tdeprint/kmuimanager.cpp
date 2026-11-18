@@ -113,9 +113,9 @@ void KMUiManager::setupPrintDialog(KPrintDialog *dlg)
 	// add standard dialog pages
 	int	stdpages = KMFactory::self()->settings()->standardDialogPages;
 	if (stdpages & KPrinter::CopiesPage)
-		m_printdialogpages.prepend(new KPCopiesPage(dlg->printer(), 0, "CopiesPage"));
+		m_printdialogpages.prepend(new KPCopiesPage(dlg->printer(), nullptr, "CopiesPage"));
 	if (stdpages & KPrinter::FilesPage)
-		m_printdialogpages.prepend(new KPFileSelectPage(0, "FileSelectPage"));
+		m_printdialogpages.prepend(new KPFileSelectPage(nullptr, "FileSelectPage"));
 
 	// add plugins pages
 	setupPrintDialogPages(&m_printdialogpages);
@@ -142,7 +142,7 @@ void KMUiManager::setupPropertyDialog(KPrinterPropertyDialog *dlg)
 		}
 
 		// retrieve the KPrinter object
-		KPrinter	*prt(0);
+		KPrinter	*prt(nullptr);
 		if (dlg->parent() && dlg->parent()->isA("KPrintDialog"))
 			prt = static_cast<KPrintDialog*>(dlg->parent())->printer();
 

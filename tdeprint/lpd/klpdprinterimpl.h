@@ -25,7 +25,7 @@
 class KLpdPrinterImpl : public KPrinterImpl
 {
 public:
-	KLpdPrinterImpl(TQObject *parent = 0, const char *name = 0);
+	KLpdPrinterImpl(TQObject *parent = nullptr, const char *name = nullptr);
 	~KLpdPrinterImpl();
 
 	bool setupCommand(TQString&, KPrinter*);

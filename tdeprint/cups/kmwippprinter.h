@@ -33,7 +33,7 @@ class KMWIppPrinter : public KMWizardPage
 {
 	TQ_OBJECT
 public:
-	KMWIppPrinter(TQWidget *parent = 0, const char *name = 0);
+	KMWIppPrinter(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KMWIppPrinter();
 
 	bool isValid(TQString&);

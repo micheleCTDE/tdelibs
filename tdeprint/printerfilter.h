@@ -29,7 +29,7 @@ class KMPrinter;
 class PrinterFilter : TQObject
 {
 public:
-	PrinterFilter(TQObject *parent = 0, const char *name = 0);
+	PrinterFilter(TQObject *parent = nullptr, const char *name = nullptr);
 	~PrinterFilter();
 
 	bool filter(KMPrinter*);

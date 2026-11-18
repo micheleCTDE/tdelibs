@@ -18,8 +18,8 @@
  *  Boston, MA 02110-1301, USA.
  **/
 
-#include <qvariant.h>
-#include <qiodevice.h>
+#include <tqvariant.h>
+#include <tqiodevice.h>
 #define YYSTYPE TQVariant
 #include "fooparser.cpp.h"
 
@@ -37,7 +37,7 @@
 			result = 0; \
 	}
 
-TQIODevice* tdeprint_foomatic2scanner_device = NULL;
+TQIODevice* tdeprint_foomatic2scanner_device = nullptr;
 %}
 
 %option noyywrap
@@ -61,8 +61,8 @@ D        [[:digit:]]
 "]"            { return ']'; }
 ";"            { return ';'; }
 
-'([^']|"\\'")*'          { yylval = QCString(yytext+1, strlen(yytext)-1); return STRING; }
-\"[^\"]*\"               { yylval = QCString(yytext+1, strlen(yytext)-1); return QUOTED; }
+'([^']|"\\'")*'          { yylval = TQCString(yytext+1, strlen(yytext)-1); return STRING; }
+\"[^\"]*\"               { yylval = TQCString(yytext+1, strlen(yytext)-1); return QUOTED; }
 -?{D}+                   { yylval = yytext; return NUMBER; }
 -?{D}+"."{D}+            { yylval = yytext; return NUMBER; }
 -?{D}+"."{D}+(e|E)-?{D}+ { yylval = yytext; return NUMBER; }
@@ -79,5 +79,5 @@ void tdeprint_foomatic2scanner_init( TQIODevice *d )
 
 void tdeprint_foomatic2scanner_terminate()
 {
-	tdeprint_foomatic2scanner_device = NULL;
+	tdeprint_foomatic2scanner_device = nullptr;
 }

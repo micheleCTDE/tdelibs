@@ -28,7 +28,7 @@ class KMJob;
 class LpqHelper : public TQObject
 {
 public:
-	LpqHelper(TQObject *parent = 0, const char *name = 0);
+	LpqHelper(TQObject *parent = nullptr, const char *name = nullptr);
 	~LpqHelper();
 
 	void listJobs(TQPtrList<KMJob>& jobs, const TQString& prname, int limit = 0);

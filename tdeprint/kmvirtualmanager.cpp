@@ -107,7 +107,7 @@ bool KMVirtualManager::isDefault(KMPrinter *p, const TQString& name)
 void KMVirtualManager::create(KMPrinter *p, const TQString& name)
 {
 	TQString	instname = instanceName(p->printerName(),name);
-	if (findPrinter(instname) != NULL) return;
+	if (findPrinter(instname)) return;
 	KMPrinter	*printer = new KMPrinter;
 	printer->setName(instname);
 	printer->setPrinterName(p->printerName());
@@ -125,7 +125,7 @@ void KMVirtualManager::copy(KMPrinter *p, const TQString& src, const TQString& n
 {
 	TQString	instsrc(instanceName(p->printerName(),src)), instname(instanceName(p->printerName(),name));
 	KMPrinter	*prsrc = findPrinter(instsrc);
-	if (!prsrc || findPrinter(instname) != NULL) return;
+	if (!prsrc || findPrinter(instname)) return;
 	KMPrinter	*printer = new KMPrinter;
 	printer->copy(*prsrc);
 	printer->setName(instname);

@@ -147,7 +147,7 @@ KMIconViewItem* KMIconView::findItem(KMPrinter *p)
 			    && it.current()->isClass() == p->isClass())
 				return it.current();
 	}
-	return 0;
+	return nullptr;
 }
 
 void KMIconView::setPrinterList(TQPtrList<KMPrinter> *list)
@@ -161,7 +161,7 @@ void KMIconView::setPrinterList(TQPtrList<KMPrinter> *list)
 	if (list)
 	{
 		TQPtrListIterator<KMPrinter>	it(*list);
-		KMIconViewItem			*item(0);
+		KMIconViewItem			*item(nullptr);
 		for (;it.current();++it)
 		{
                         // only keep real printers (no instances)
@@ -199,7 +199,7 @@ void KMIconView::setViewMode(ViewMode m)
 
 	TQPtrListIterator<KMIconViewItem>	it(m_items);
 	for (;it.current();++it)
-		it.current()->updatePrinter(0, mode);
+		it.current()->updatePrinter(nullptr, mode);
 
 	setArrangement((big ? TQIconView::LeftToRight : TQIconView::TopToBottom));
 	setItemTextPos((TQIconView::ItemTextPos)mode);

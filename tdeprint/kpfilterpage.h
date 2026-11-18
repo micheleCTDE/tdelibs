@@ -35,7 +35,7 @@ class KPFilterPage : public KPrintDialogPage
 {
 	TQ_OBJECT
 public:
-	KPFilterPage(TQWidget *parent = 0, const char *name = 0);
+	KPFilterPage(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KPFilterPage();
 
 	void setOptions(const TQMap<TQString,TQString>& opts);

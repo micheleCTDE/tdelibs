@@ -7,8 +7,8 @@
 
 static TDECmdLineOptions options[] =
 {
-	{ "tdeconfig", I18N_NOOP("Configure TDE Print"), 0 },
-	{ "serverconfig", I18N_NOOP("Configure print server"), 0 },
+	{ "tdeconfig", I18N_NOOP("Configure TDE Print"), nullptr },
+	{ "serverconfig", I18N_NOOP("Configure print server"), nullptr },
 	TDECmdLineLastOption
 };
 
@@ -32,7 +32,7 @@ extern "C" TDE_EXPORT int kdemain(int argc, char *argv[])
 		KMManager::self()->configureServer();
 	else if (KMManager::self()->addPrinterWizard() == -1)
 	{
-		KMessageBox::error(0, KMManager::self()->errorMsg().prepend("<qt>").append("</qt>"));
+		KMessageBox::error(nullptr, KMManager::self()->errorMsg().prepend("<qt>").append("</qt>"));
 	}
 	
 	return 0;

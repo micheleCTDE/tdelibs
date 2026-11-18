@@ -61,7 +61,7 @@ static struct
 	{ "standard", I18N_NOOP( "Standard" ) },
 	{ "topsecret", I18N_NOOP( "Top Secret" ) },
 	{ "unclassified", I18N_NOOP( "Unclassified" ) },
-	{ 0, 0 }
+	{ nullptr, nullptr }
 };
 
 TQString mapBanner( const TQString& ban )

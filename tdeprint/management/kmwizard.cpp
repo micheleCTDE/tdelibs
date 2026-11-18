@@ -83,14 +83,14 @@ KMWizard::KMWizard(TQWidget *parent, const char *name)
 	if (!m_side->isValid())
 	{
 		delete m_side;
-		m_side = 0;
+		m_side = nullptr;
 	}
 
 	// layout
 	TQVBoxLayout *main0_ = new TQVBoxLayout(this, 10, 10);
-	TQVBoxLayout	*main_ = new TQVBoxLayout(0, 0, 0);
-	TQHBoxLayout *main1_ = new TQHBoxLayout(0, 0, 10);
-	TQHBoxLayout	*btn_ = new TQHBoxLayout(0, 0, 10);
+	TQVBoxLayout	*main_ = new TQVBoxLayout(nullptr, 0, 0);
+	TQHBoxLayout *main1_ = new TQHBoxLayout(nullptr, 0, 10);
+	TQHBoxLayout	*btn_ = new TQHBoxLayout(nullptr, 0, 10);
 	main0_->addLayout(main1_);
 	if (m_side)
 		main1_->addWidget(m_side);

@@ -28,7 +28,7 @@ class TQLabel;
 class KMInfoPage : public TQWidget, public KMPrinterPage
 {
 public:
-	KMInfoPage(TQWidget *parent = 0, const char *name = 0);
+	KMInfoPage(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KMInfoPage();
 
 	void setPrinter(KMPrinter *p);

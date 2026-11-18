@@ -29,7 +29,7 @@ class KMDriverDialog : public KDialogBase
 {
 	TQ_OBJECT
 public:
-	KMDriverDialog(TQWidget *parent = 0, const char *name = 0);
+	KMDriverDialog(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KMDriverDialog();
 
 	void setDriver(DrMain*);

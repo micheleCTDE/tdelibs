@@ -617,8 +617,8 @@ bool CupsdConf::loadAvailableResources()
 	TQString	host = conf.readEntry("Host",cupsServer());
 	int 	port = conf.readNumEntry("Port",ippPort());
 	http_t *http_ = httpConnect2(
-		host.local8Bit(), port, NULL, AF_UNSPEC,
-		HTTP_ENCRYPTION_IF_REQUESTED, 1, 30000, NULL);
+		host.local8Bit(), port, nullptr, AF_UNSPEC,
+		HTTP_ENCRYPTION_IF_REQUESTED, 1, 30000, nullptr);
 
 	resources_.clear();
 	// standard resources
@@ -634,8 +634,8 @@ bool CupsdConf::loadAvailableResources()
 	// printer resources
 	ipp_t	*request_ = ippNew();
 	cups_lang_t*	lang = cupsLangDefault();
-	ippAddString(request_, IPP_TAG_OPERATION, IPP_TAG_CHARSET, "attributes-charset", NULL, cupsLangEncoding(lang));
-	ippAddString(request_, IPP_TAG_OPERATION, IPP_TAG_LANGUAGE, "attributes-natural-language", NULL, lang->language);
+	ippAddString(request_, IPP_TAG_OPERATION, IPP_TAG_CHARSET, "attributes-charset", nullptr, cupsLangEncoding(lang));
+	ippAddString(request_, IPP_TAG_OPERATION, IPP_TAG_LANGUAGE, "attributes-natural-language", nullptr, lang->language);
 	ippSetOperation(request_, CUPS_GET_PRINTERS);
 	request_ = cupsDoRequest(http_, request_, "/printers/");
 	if (request_)
@@ -653,7 +653,7 @@ bool CupsdConf::loadAvailableResources()
 				name = "";
 				type = 0;
 			}
-			else if (strcmp(ippGetName(attr), "printer-name") == 0) name = ippGetString(attr, 0, NULL);
+			else if (strcmp(ippGetName(attr), "printer-name") == 0) name = ippGetString(attr, 0, nullptr);
 			else if (strcmp(ippGetName(attr), "printer-type") == 0) type = ippGetInteger(attr, 0);
 			attr = ippNextAttribute(request_);
 		}
@@ -663,8 +663,8 @@ bool CupsdConf::loadAvailableResources()
 	}
 	// class resources
 	request_ = ippNew();
-	ippAddString(request_, IPP_TAG_OPERATION, IPP_TAG_CHARSET, "attributes-charset", NULL, cupsLangEncoding(lang));
-	ippAddString(request_, IPP_TAG_OPERATION, IPP_TAG_LANGUAGE, "attributes-natural-language", NULL, lang->language);
+	ippAddString(request_, IPP_TAG_OPERATION, IPP_TAG_CHARSET, "attributes-charset", nullptr, cupsLangEncoding(lang));
+	ippAddString(request_, IPP_TAG_OPERATION, IPP_TAG_LANGUAGE, "attributes-natural-language", nullptr, lang->language);
 	ippSetOperation(request_, CUPS_GET_CLASSES);
 	request_ = cupsDoRequest(http_, request_, "/classes/");
 	if (request_)
@@ -682,7 +682,7 @@ bool CupsdConf::loadAvailableResources()
 				name = "";
 				type = 0;
 			}
-			else if (strcmp(ippGetName(attr), "printer-name") == 0) name = ippGetString(attr, 0, NULL);
+			else if (strcmp(ippGetName(attr), "printer-name") == 0) name = ippGetString(attr, 0, nullptr);
 			else if (strcmp(ippGetName(attr), "printer-type") == 0) type = ippGetInteger(attr, 0);
 			attr = ippNextAttribute(request_);
 		}
@@ -698,7 +698,7 @@ bool CupsdConf::loadAvailableResources()
 
 CupsLocation::CupsLocation()
 {
-	resource_ = 0;
+	resource_ = nullptr;
 	resourcename_ = "";
 	authtype_ = AUTHTYPE_NONE;
 	authclass_ = AUTHCLASS_ANONYMOUS;

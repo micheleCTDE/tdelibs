@@ -29,7 +29,7 @@ class KMJobManager;
 class KMThreadJob : public TQObject
 {
 public:
-	KMThreadJob(TQObject *parent = 0, const char *name = 0);
+	KMThreadJob(TQObject *parent = nullptr, const char *name = nullptr);
 	~KMThreadJob();
 
 	KMJob* findJob(int ID);

@@ -328,8 +328,8 @@ KPGeneralPage::KPGeneralPage(KMPrinter *pr, DrMain *dr, TQWidget *parent, const 
 	// layout creation
 	TQVBoxLayout	*lay0 = new TQVBoxLayout(this, 0, KDialog::spacingHint());
           TQWhatsThis::add(this, whatsThisPrintPropertiesGeneralPage);
-	TQGridLayout	*lay1 = new TQGridLayout(0, 3, 2, 0, KDialog::spacingHint());
-	TQGridLayout	*lay2 = new TQGridLayout(0, 2, 2, 0, KDialog::spacingHint());
+	TQGridLayout	*lay1 = new TQGridLayout(nullptr, 3, 2, 0, KDialog::spacingHint());
+	TQGridLayout	*lay2 = new TQGridLayout(nullptr, 2, 2, 0, KDialog::spacingHint());
 	lay0->addStretch(1);
 	lay0->addLayout(lay1);
 	lay0->addStretch(1);
@@ -620,23 +620,23 @@ void KPGeneralPage::getOptions(TQMap<TQString,TQString>& opts, bool incldef)
 	if (driver())
 	{
 		DrListOption	*opt;
-		if ((opt=(DrListOption*)driver()->findOption("PageSize")) != NULL)
+		if ((opt=(DrListOption*)driver()->findOption("PageSize")) != nullptr)
 		{
 			DrBase	*ch = opt->choices()->at(m_pagesize->currentItem());
 			if (incldef || ch->name() != opt->get("default")) opts["PageSize"] = ch->name();
 		}
-		if ((opt=(DrListOption*)driver()->findOption("MediaType")) != NULL)
+		if ((opt=(DrListOption*)driver()->findOption("MediaType")) != nullptr)
 		{
 			DrBase	*ch = opt->choices()->at(m_papertype->currentItem());
 			if (incldef || ch->name() != opt->get("default")) opts["MediaType"] = ch->name();
 		}
-		if ((opt=(DrListOption*)driver()->findOption("InputSlot")) != NULL)
+		if ((opt=(DrListOption*)driver()->findOption("InputSlot")) != nullptr)
 		{
 			DrBase	*ch = opt->choices()->at(m_inputslot->currentItem());
 			if (incldef || ch->name() != opt->get("default")) opts["InputSlot"] = ch->name();
 		}
 
-		if (m_duplexbox->isEnabled() && (opt=(DrListOption*)driver()->findOption("Duplex")) != NULL)
+		if (m_duplexbox->isEnabled() && (opt=(DrListOption*)driver()->findOption("Duplex")))
 		{
 			bool twoChoices = ( m_duplexbox->count() == 2 );
 			switch (m_duplexbox->id(m_duplexbox->selected()))

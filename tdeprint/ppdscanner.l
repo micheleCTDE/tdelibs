@@ -18,14 +18,14 @@
  *  Boston, MA 02110-1301, USA.
  **/
 
-#include <qstringlist.h>
-#include <qiodevice.h>
+#include <tqstringlist.h>
+#include <tqiodevice.h>
 #define YYSTYPE TQStringList
 #include "ppdparser.cpp.h"
 
 #define yylval tdeprint_ppdlval
 
-TQIODevice *tdeprint_ppdscanner_device = NULL;
+TQIODevice *tdeprint_ppdscanner_device = nullptr;
 #define YY_INPUT(buf,result,max_size) \
 	{ \
 		if (tdeprint_ppdscanner_device) \
@@ -132,7 +132,7 @@ void tdeprint_ppdscanner_terminate( bool deleteIt )
 {
 	if (deleteIt)
 		delete tdeprint_ppdscanner_device;
-	tdeprint_ppdscanner_device = NULL;
+	tdeprint_ppdscanner_device = nullptr;
 }
 
 int tdeprint_ppdscanner_numberoflines()

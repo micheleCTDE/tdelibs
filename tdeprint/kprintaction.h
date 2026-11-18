@@ -30,14 +30,14 @@ class TDEPRINT_EXPORT KPrintAction : public TDEActionMenu
 public:
 	enum PrinterType { All, Regular, Specials };
 
-	KPrintAction(const TQString& text, PrinterType type = All, TQWidget *parentWidget = 0, TQObject *parent = 0, const char *name = 0);
-	KPrintAction(const TQString& text, const TQIconSet& icon, PrinterType type = All, TQWidget *parentWidget = 0, TQObject *parent = 0, const char *name = 0);
-	KPrintAction(const TQString& text, const TQString& icon, PrinterType type = All, TQWidget *parentWidget = 0, TQObject *parent = 0, const char *name = 0);
+	KPrintAction(const TQString& text, PrinterType type = All, TQWidget *parentWidget = nullptr, TQObject *parent = nullptr, const char *name = nullptr);
+	KPrintAction(const TQString& text, const TQIconSet& icon, PrinterType type = All, TQWidget *parentWidget = nullptr, TQObject *parent = nullptr, const char *name = nullptr);
+	KPrintAction(const TQString& text, const TQString& icon, PrinterType type = All, TQWidget *parentWidget = nullptr, TQObject *parent = nullptr, const char *name = nullptr);
 	virtual ~KPrintAction();
 
-	static KPrintAction* exportAll(TQWidget *parentWidget = 0, TQObject *parent = 0, const char *name = 0);
-	static KPrintAction* exportRegular(TQWidget *parentWidget = 0, TQObject *parent = 0, const char *name = 0);
-	static KPrintAction* exportSpecial(TQWidget *parentWidget = 0, TQObject *parent = 0, const char *name = 0);
+	static KPrintAction* exportAll(TQWidget *parentWidget = nullptr, TQObject *parent = nullptr, const char *name = nullptr);
+	static KPrintAction* exportRegular(TQWidget *parentWidget = nullptr, TQObject *parent = nullptr, const char *name = nullptr);
+	static KPrintAction* exportSpecial(TQWidget *parentWidget = nullptr, TQObject *parent = nullptr, const char *name = nullptr);
 
 signals:
 	void print(KPrinter*);

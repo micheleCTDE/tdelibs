@@ -30,7 +30,7 @@ class KMWOther : public KMWizardPage
 {
 	TQ_OBJECT
 public:
-	KMWOther(TQWidget *parent = 0, const char *name = 0);
+	KMWOther(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	void initPrinter(KMPrinter*);
 	void updatePrinter(KMPrinter*);

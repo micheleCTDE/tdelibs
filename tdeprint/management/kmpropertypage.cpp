@@ -88,7 +88,7 @@ void KMPropertyPage::reload()
 	clearPages();
 	m_widgets.clear();
 	initialize();
-	setPrinter(0);
+	setPrinter(nullptr);
 }
 
 #include "kmpropertypage.moc"

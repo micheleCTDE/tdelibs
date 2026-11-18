@@ -30,7 +30,7 @@ class TDEPRINT_EXPORT NetworkScanner : public TQWidget
 	TQ_OBJECT
 
 public:
-	NetworkScanner( int port = 9100, TQWidget *parent = 0, const char *name = 0 );
+	NetworkScanner( int port = 9100, TQWidget *parent = nullptr, const char *name = nullptr );
 	~NetworkScanner();
 
 	struct SocketInfo
@@ -80,7 +80,7 @@ class NetworkScannerConfig : public KDialogBase
 	TQ_OBJECT
 
 public:
-	NetworkScannerConfig(NetworkScanner *scanner, const char *name = 0);
+	NetworkScannerConfig(NetworkScanner *scanner, const char *name = nullptr);
 	~NetworkScannerConfig();
 
 protected slots:

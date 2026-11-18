@@ -68,12 +68,12 @@ DrMain* KMFoomaticManager::loadPrinterDriver(KMPrinter *printer, bool)
 	if (printer->option("foomatic") != "1")
 	{
 		setErrorMsg(i18n("This is not a Foomatic printer"));
-		return NULL;
+		return nullptr;
 	}
 	else if (printer->option("driver").isEmpty() || printer->option("printer").isEmpty())
 	{
 		setErrorMsg(i18n("Some printer information are missing"));
-		return NULL;
+		return nullptr;
 	}
 
 	TQString	cmd = "foomatic-combo-xml -p ";
@@ -125,7 +125,7 @@ KMPrinter* KMFoomaticManager::createPrinterFromElement(TQDomElement *elem)
 
 		return printer;
 	}
-	return NULL;
+	return nullptr;
 }
 
 DrMain* KMFoomaticManager::createDriverFromXML(TQDomElement *elem)

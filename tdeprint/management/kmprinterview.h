@@ -34,7 +34,7 @@ class KMPrinterView : public TQWidgetStack
 public:
 	enum ViewType { Icons = 0, List, Tree };
 
-	KMPrinterView(TQWidget *parent = 0, const char *name = 0);
+	KMPrinterView(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KMPrinterView();
 
 	void setPrinterList(TQPtrList<KMPrinter> *list);

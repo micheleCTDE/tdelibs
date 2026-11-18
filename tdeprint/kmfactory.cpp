@@ -47,13 +47,13 @@
 
 #include <unistd.h>
 
-#define	UNLOAD_OBJECT(x) if (x != 0) { delete x; x = 0; }
+#define	UNLOAD_OBJECT(x) if (x) { delete x; x = nullptr; }
 
 #ifdef TQ_WS_X11
 extern void tqt_generate_epsf( bool b );
 #endif
 
-KMFactory* KMFactory::m_self = 0;
+KMFactory* KMFactory::m_self = nullptr;
 static KStaticDeleter<KMFactory> s_kmfactorysd;
 
 KMFactory* KMFactory::self()
@@ -65,7 +65,7 @@ KMFactory* KMFactory::self()
 
 bool KMFactory::exists()
 {
-    return m_self != 0L;
+    return m_self;
 }
 
 void KMFactory::release()
@@ -73,13 +73,13 @@ void KMFactory::release()
 	if (m_self)
 	{
 		KMFactory* p = m_self;
-		m_self = 0; // so that exists() says false
+		m_self = nullptr; // so that exists() says false
 		delete p;
 	}
 }
 
 KMFactory::KMFactory()
-	: TQObject(NULL, "Factory")
+	: TQObject(nullptr, "Factory")
 {
 	m_settings = new Settings;
 	m_settings->application = KPrinter::Dialog;
@@ -90,12 +90,12 @@ KMFactory::KMFactory()
 
 	m_objects.setAutoDelete(false);
 
-	m_manager = 0;
-	m_jobmanager = 0;
-	m_uimanager = 0;
-	m_implementation = 0;
-	m_factory = 0;
-	m_printconfig = 0;
+	m_manager = nullptr;
+	m_jobmanager = nullptr;
+	m_uimanager = nullptr;
+	m_implementation = nullptr;
+	m_factory = nullptr;
+	m_printconfig = nullptr;
 #if TQT_VERSION >= 230
 	// Qt's default behavior, to generate EPS in some cases and not in others, sucks.
 	// This is fixed in Qt 3.0, but for Qt 2.x we need to disable it explicitly.
@@ -127,7 +127,7 @@ KMFactory::~KMFactory()
 	// The only object to be destroyed is m_printconfig. All other objects have been
 	// created with "this" as parent, so we don't need to care about their destruction
 	UNLOAD_OBJECT(m_printconfig);
-	m_self = 0;
+	m_self = nullptr;
 }
 
 KMManager* KMFactory::manager()
@@ -217,7 +217,7 @@ void KMFactory::loadFactory(const TQString& syst)
 		m_factory = KLibLoader::self()->factory(TQFile::encodeName(libname));
                 if (!m_factory)
                 {
-                        KMessageBox::error(0,
+                        KMessageBox::error(nullptr,
                             i18n("<qt>There was an error loading %1. The diagnostic is:<p>%2</p></qt>")
                             .arg(libname).arg(KLibLoader::self()->lastErrorMessage()));
                 }
@@ -262,7 +262,7 @@ void KMFactory::unload()
 	UNLOAD_OBJECT(m_implementation);
 	// factory will be automatically unloaded by KLibLoader as all object have been deleted.
 	// But to have loadFactory() to work, we need to set m_factory to NULL.
-	m_factory = 0;
+	m_factory = nullptr;
 }
 
 void KMFactory::reload(const TQString& syst, bool saveSyst)

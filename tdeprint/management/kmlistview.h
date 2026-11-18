@@ -30,7 +30,7 @@ class KMListView : public TQListView
 {
 	TQ_OBJECT
 public:
-	KMListView(TQWidget *parent = 0, const char *name = 0);
+	KMListView(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KMListView();
 
 	void setPrinterList(TQPtrList<KMPrinter> *list);

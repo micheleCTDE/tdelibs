@@ -175,8 +175,8 @@ void KMCupsJobManager::parseListAnswer(IppRequest& req, KMPrinter *pr)
 	{
 		TQString	name(ippGetName(attr));
 		if (name == "job-id") job->setId(ippGetInteger(attr, 0));
-		else if (name == "job-uri") job->setUri(TQString::fromLocal8Bit(ippGetString(attr, 0, NULL)));
-		else if (name == "job-name") job->setName(TQString::fromLocal8Bit(ippGetString(attr, 0, NULL)));
+		else if (name == "job-uri") job->setUri(TQString::fromLocal8Bit(ippGetString(attr, 0, nullptr)));
+		else if (name == "job-name") job->setName(TQString::fromLocal8Bit(ippGetString(attr, 0, nullptr)));
 		else if (name == "job-state")
 		{
 			switch (ippGetInteger(attr, 0))
@@ -208,13 +208,13 @@ void KMCupsJobManager::parseListAnswer(IppRequest& req, KMPrinter *pr)
 			}
 		}
 		else if (name == "job-k-octets") job->setSize(ippGetInteger(attr, 0));
-		else if (name == "job-originating-user-name") job->setOwner(TQString::fromLocal8Bit(ippGetString(attr, 0, NULL)));
+		else if (name == "job-originating-user-name") job->setOwner(TQString::fromLocal8Bit(ippGetString(attr, 0, nullptr)));
 		else if (name == "job-k-octets-completed") job->setProcessedSize(ippGetInteger(attr, 0));
 		else if (name == "job-media-sheets") job->setPages(ippGetInteger(attr, 0));
 		else if (name == "job-media-sheets-completed") job->setProcessedPages(ippGetInteger(attr, 0));
 		else if (name == "job-printer-uri" && !pr->isRemote())
 		{
-			TQString	str(ippGetString(attr, 0, NULL));
+			TQString	str(ippGetString(attr, 0, nullptr));
 			int	p = str.findRev('/');
 			if (p != -1)
 				job->setPrinter(str.mid(p+1));
@@ -226,7 +226,7 @@ void KMCupsJobManager::parseListAnswer(IppRequest& req, KMPrinter *pr)
 		else if (name == "job-billing")
 		{
 			job->setAttributeCount(2);
-			job->setAttribute(1, TQString::fromLocal8Bit(ippGetString(attr, 0, NULL)));
+			job->setAttribute(1, TQString::fromLocal8Bit(ippGetString(attr, 0, nullptr)));
 		}
 
 		nextAttr = ippNextAttribute(req.request());
@@ -286,7 +286,7 @@ bool KMCupsJobManager::jobIppReport(KMJob *j)
 TQValueList<TDEAction*> KMCupsJobManager::createPluginActions(TDEActionCollection *coll)
 {
 	TQValueList<TDEAction*>	list;
-	TDEAction	*act(0);
+	TDEAction	*act(nullptr);
 
 	list <<  (act = new PluginAction(0, i18n("&Job IPP Report"), "tdeprint_report", 0, coll, "plugin_ipp"));
 	act->setGroup("plugin");
@@ -417,7 +417,7 @@ bool KMCupsJobManager::editJobAttributes(KMJob *j)
 	KPrinter::setApplicationType( oldAppType );
 	if (dlg.driver())
 		dlg.addPage(new KPDriverPage(prt, dlg.driver(), &dlg));
-	dlg.addPage(new KPCopiesPage(0, &dlg));
+	dlg.addPage(new KPCopiesPage(nullptr, &dlg));
 	dlg.addPage(new KPSchedulePage(&dlg));
 	dlg.addPage(new KPTagsPage(true, &dlg));
 	dlg.setOptions(opts);

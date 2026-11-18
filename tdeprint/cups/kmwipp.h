@@ -25,7 +25,7 @@
 class KMWIpp : public KMWInfoBase
 {
 public:
-	KMWIpp(TQWidget *parent = 0, const char *name = 0);
+	KMWIpp(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	bool isValid(TQString&);
 	void updatePrinter(KMPrinter*);

@@ -27,7 +27,7 @@ class KMCupsConfigWidget;
 class KMConfigCups : public KMConfigPage
 {
 public:
-	KMConfigCups(TQWidget *parent = 0);
+	KMConfigCups(TQWidget *parent = nullptr);
 
 	void loadConfig(TDEConfig*);
 	void saveConfig(TDEConfig*);

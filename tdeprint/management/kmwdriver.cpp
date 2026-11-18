@@ -71,7 +71,7 @@ void KMWDriver::updatePrinter(KMPrinter *p)
 	{
 		p->setManufacturer(TQString::null);
 		p->setModel(TQString::null);
-		p->setDbEntry(0);
+		p->setDbEntry(nullptr);
 		p->setDriverInfo(TQString::null);
 		p->setOption("kde-driver",TQString::null);
 		setNextPage(KMWizard::DriverTest);

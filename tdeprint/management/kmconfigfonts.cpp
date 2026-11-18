@@ -65,7 +65,7 @@ KMConfigFonts::KMConfigFonts(TQWidget *parent, const char *name)
 	l0->addWidget(m_embedfonts);
 	TQVBoxLayout	*l1 = new TQVBoxLayout(box2->layout(), KDialog::spacingHint());
 	l1->addWidget(m_fontpath);
-	TQHBoxLayout	*l2 = new TQHBoxLayout(0, 0, KDialog::spacingHint());
+	TQHBoxLayout	*l2 = new TQHBoxLayout(nullptr, 0, KDialog::spacingHint());
 	l1->addLayout(l2);
 	l2->addWidget(m_up);
 	l2->addWidget(m_down);
@@ -73,7 +73,7 @@ KMConfigFonts::KMConfigFonts(TQWidget *parent, const char *name)
 	l1->addSpacing(10);
 	l1->addWidget(lab0);
 	l1->addWidget(m_addpath);
-	TQHBoxLayout	*l3 = new TQHBoxLayout(0, 0, KDialog::spacingHint());
+	TQHBoxLayout	*l3 = new TQHBoxLayout(nullptr, 0, KDialog::spacingHint());
 	l1->addLayout(l3);
 	l3->addStretch(1);
 	l3->addWidget(m_add);
@@ -108,7 +108,7 @@ void KMConfigFonts::loadConfig(TDEConfig *)
 	TQSettings	settings;
 	m_embedfonts->setChecked(settings.readBoolEntry("/qt/embedFonts", true));
 	TQStringList	paths = settings.readListEntry("/qt/fontPath", ':');
-	TQListViewItem	*item(0);
+	TQListViewItem	*item(nullptr);
 	for (TQStringList::ConstIterator it=paths.begin(); it!=paths.end(); ++it)
 		item = new TQListViewItem(m_fontpath, item, *it);
 }
@@ -156,7 +156,7 @@ void KMConfigFonts::slotRemove()
 
 void KMConfigFonts::slotUp()
 {
-	TQListViewItem	*citem = m_fontpath->selectedItem(), *nitem = 0;
+	TQListViewItem	*citem = m_fontpath->selectedItem(), *nitem = nullptr;
 	if (!citem || !citem->itemAbove())
 		return;
 	nitem = new TQListViewItem(m_fontpath, citem->itemAbove()->itemAbove(), citem->text(0));
@@ -166,7 +166,7 @@ void KMConfigFonts::slotUp()
 
 void KMConfigFonts::slotDown()
 {
-	TQListViewItem	*citem = m_fontpath->selectedItem(), *nitem = 0;
+	TQListViewItem	*citem = m_fontpath->selectedItem(), *nitem = nullptr;
 	if (!citem || !citem->itemBelow())
 		return;
 	nitem = new TQListViewItem(m_fontpath, citem->itemBelow(), citem->text(0));

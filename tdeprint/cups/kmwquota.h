@@ -29,7 +29,7 @@ class KMWQuota : public KMWizardPage
 {
 	TQ_OBJECT
 public:
-	KMWQuota(TQWidget *parent = 0, const char *name = 0);
+	KMWQuota(TQWidget *parent = nullptr, const char *name = nullptr);
 	virtual ~KMWQuota();
 
 	bool isValid(TQString&);

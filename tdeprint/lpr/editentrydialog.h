@@ -35,7 +35,7 @@ class EditEntryDialog : public KDialogBase
 {
 	TQ_OBJECT
 public:
-	EditEntryDialog(PrintcapEntry *entry, TQWidget *parent = 0, const char *name = 0);
+	EditEntryDialog(PrintcapEntry *entry, TQWidget *parent = nullptr, const char *name = nullptr);
 
 	void fillEntry(PrintcapEntry *entry);
 

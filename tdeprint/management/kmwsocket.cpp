@@ -68,7 +68,7 @@ KMWSocket::KMWSocket(TQWidget *parent, const char *name)
 
 	// layout
 	TQHBoxLayout	*lay3 = new TQHBoxLayout(this, 0, 10);
-	TQVBoxLayout	*lay2 = new TQVBoxLayout(0, 0, 0);
+	TQVBoxLayout	*lay2 = new TQVBoxLayout(nullptr, 0, 0);
 
 	lay3->addWidget(m_list,1);
 	lay3->addLayout(lay2,1);

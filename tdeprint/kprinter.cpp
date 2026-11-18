@@ -148,7 +148,7 @@ void KPrinter::init(bool restore, TQPrinter::PrinterMode m)
 	d->m_restore = restore;
 	d->m_previewonly = false;
 	d->m_parentId = 0;
-	d->m_pagesize = 0;
+	d->m_pagesize = nullptr;
 
 	// initialize TQPrinter wrapper
 	d->m_wrapper = new KPrinterWrapper(this, m);
@@ -322,7 +322,7 @@ void KPrinter::translateQtOptions()
 				( int )( ( option("kde-margin-bottom").toFloat() * res + 71 ) / 72 ),
 				( int )( ( option("kde-margin-right").toFloat() * res + 71 ) / 72 ) );
 	}
-	else if ( d->m_pagesize != NULL )
+	else if ( d->m_pagesize )
 	{
 		int res = resolution();
 		DrPageSize *ps = d->m_pagesize;
@@ -440,7 +440,7 @@ void KPrinter::preparePrinting()
 	setErrorMessage(TQString::null);
 
 	// re-initialize margins and page size (by default, use Qt mechanism)
-	setRealPageSize(NULL);
+	setRealPageSize(nullptr);
 
 	// print-system-specific setup, only if not printing to file
 	if (option("kde-isspecial") != "1")
@@ -559,7 +559,7 @@ void KPrinter::margins( uint *top, uint *left, uint *bottom, uint *right ) const
 
 int KPrinter::metric(int m) const
 {
-	if (d->m_pagesize == NULL || !option( "kde-printsize" ).isEmpty())
+	if (!d->m_pagesize || !option( "kde-printsize" ).isEmpty())
 		return d->m_wrapper->qprinterMetric(m);
 
 	int	val(0);
@@ -673,7 +673,7 @@ void KPrinter::reload()
 bool KPrinter::autoConfigure(const TQString& prname, TQWidget *parent)
 {
 	KMManager	*mgr = KMManager::self();
-	KMPrinter	*mprt(0);
+	KMPrinter	*mprt(nullptr);
 
 	mgr->printerList(false);
 	if (prname.isEmpty())
@@ -983,7 +983,7 @@ void KPrinter::setRealPageSize(DrPageSize *p)
 	 * as the original object is owned by the driver
 	 * that control its destrution */
 	delete d->m_pagesize;
-	d->m_pagesize = 0;
+	d->m_pagesize = nullptr;
 	if ( p )
 		d->m_pagesize = new DrPageSize( *p );
 }

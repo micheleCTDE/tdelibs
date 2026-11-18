@@ -44,7 +44,7 @@ KMWFile::KMWFile(TQWidget *parent, const char *name)
 	TQLabel	*l2 = new TQLabel(i18n("Print to file:"), this);
 
 	TQVBoxLayout	*lay1 = new TQVBoxLayout(this, 0, 30);
-	TQVBoxLayout	*lay2 = new TQVBoxLayout(0, 0, 5);
+	TQVBoxLayout	*lay2 = new TQVBoxLayout(nullptr, 0, 5);
 	lay1->addWidget(l1);
 	lay1->addLayout(lay2);
 	lay1->addStretch(1);

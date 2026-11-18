@@ -157,7 +157,7 @@ public:
 	DrMain* takeDriver();
 
 	// configure an existing KPrinter object
-	bool autoConfigure(KPrinter *prt, TQWidget *parent = 0);
+	bool autoConfigure(KPrinter *prt, TQWidget *parent = nullptr);
 
 	// default options
 	const TQString& defaultOption(const TQString& key) const 		{ return m_defaultoptions[key]; }

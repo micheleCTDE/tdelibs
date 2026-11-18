@@ -81,7 +81,7 @@ KMConfigGeneral::KMConfigGeneral(TQWidget *parent)
 	lay1->addWidget(m_timer);
 	TQVBoxLayout	*lay2 = new TQVBoxLayout(m_testpagebox->layout(),
 		KDialog::spacingHint());
-	TQHBoxLayout	*lay3 = new TQHBoxLayout(0, 0, 0);
+	TQHBoxLayout	*lay3 = new TQHBoxLayout(nullptr, 0, 0);
 	lay2->addWidget(m_defaulttestpage);
 	lay2->addWidget(m_testpage);
 	lay2->addLayout(lay3);

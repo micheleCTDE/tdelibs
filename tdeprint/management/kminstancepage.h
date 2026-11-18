@@ -32,7 +32,7 @@ class KMInstancePage : public TQWidget, public KMPrinterPage
 {
 	TQ_OBJECT
 public:
-	KMInstancePage(TQWidget *parent = 0, const char *name = 0);
+	KMInstancePage(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KMInstancePage();
 
 	void setPrinter(KMPrinter*);

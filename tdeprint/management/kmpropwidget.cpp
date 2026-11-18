@@ -31,7 +31,7 @@ KMPropWidget::KMPropWidget(TQWidget *parent, const char *name)
 {
 	m_pixmap = "folder";
 	m_title = m_header = "Title";
-	m_printer = 0;
+	m_printer = nullptr;
 	m_canchange = ((KMFactory::self()->manager()->printerOperationMask() & KMManager::PrinterCreation) && KMFactory::self()->manager()->hasManagement());
 
 	connect(this,TQ_SIGNAL(enable(bool)),this,TQ_SIGNAL(enableChange(bool)));

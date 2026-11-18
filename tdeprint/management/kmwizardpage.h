@@ -30,7 +30,7 @@ class TDEPRINT_EXPORT KMWizardPage : public TQWidget
 {
 	TQ_OBJECT
 public:
-	KMWizardPage(TQWidget *parent = 0, const char *name = 0);
+	KMWizardPage(TQWidget *parent = nullptr, const char *name = nullptr);
 	virtual ~KMWizardPage();
 
 	int id() const 			{ return m_ID; }

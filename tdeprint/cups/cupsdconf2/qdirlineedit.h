@@ -30,7 +30,7 @@ class QDirLineEdit : public TQWidget
 {
 	TQ_OBJECT
 public:
-	QDirLineEdit(bool file, TQWidget *parent = 0, const char *name = 0);
+	QDirLineEdit(bool file, TQWidget *parent = nullptr, const char *name = nullptr);
 	~QDirLineEdit();
 
 	void setURL(const TQString& txt);

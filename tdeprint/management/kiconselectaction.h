@@ -28,7 +28,7 @@ class TDEIconSelectAction : public TDESelectAction
 {
 	TQ_OBJECT
 public:
-	TDEIconSelectAction(const TQString& text, int accel = 0, TQObject* parent = 0, const char* name = 0);
+	TDEIconSelectAction(const TQString& text, int accel = 0, TQObject* parent = nullptr, const char* name = nullptr);
 	virtual ~TDEIconSelectAction();
 
 	virtual int plug(TQWidget* widget, int index = -1);

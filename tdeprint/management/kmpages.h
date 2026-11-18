@@ -29,7 +29,7 @@ class KMPrinterPage;
 class KMPages : public TQTabWidget
 {
 public:
-	KMPages(TQWidget *parent = 0, const char *name = 0);
+	KMPages(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KMPages();
 
 	void setPrinter(KMPrinter *p);

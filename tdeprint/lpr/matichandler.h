@@ -29,14 +29,14 @@ class MaticBlock;
 class MaticHandler : public LprHandler
 {
 public:
-	MaticHandler(KMManager *mgr = 0);
+	MaticHandler(KMManager *mgr = nullptr);
 
 	bool validate(PrintcapEntry*);
 	KMPrinter* createPrinter(PrintcapEntry*);
 	bool completePrinter(KMPrinter*, PrintcapEntry*, bool = true);
 	DrMain* loadDriver(KMPrinter*, PrintcapEntry*, bool = false);
 	DrMain* loadDbDriver(const TQString&);
-	bool savePrinterDriver(KMPrinter*, PrintcapEntry*, DrMain*, bool* = 0);
+	bool savePrinterDriver(KMPrinter*, PrintcapEntry*, DrMain*, bool* = nullptr);
 	PrintcapEntry* createEntry(KMPrinter*);
 	bool removePrinter(KMPrinter*, PrintcapEntry*);
 	TQString printOptions(KPrinter*);

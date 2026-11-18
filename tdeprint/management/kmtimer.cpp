@@ -22,7 +22,7 @@
 
 #include <tdeconfig.h>
 
-KMTimer* KMTimer::m_self = 0;
+KMTimer* KMTimer::m_self = nullptr;
 
 KMTimer* KMTimer::self()
 {
@@ -42,7 +42,7 @@ KMTimer::KMTimer(TQObject *parent, const char *name)
 
 KMTimer::~KMTimer()
 {
-	m_self = 0;
+	m_self = nullptr;
 }
 
 void KMTimer::hold()

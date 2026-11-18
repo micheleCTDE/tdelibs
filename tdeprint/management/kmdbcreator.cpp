@@ -32,7 +32,7 @@
 KMDBCreator::KMDBCreator(TQObject *parent, const char *name)
 : TQObject(parent,name)
 {
-	m_dlg = 0;
+	m_dlg = nullptr;
 	m_status = true;
 
 	connect(&m_proc,TQ_SIGNAL(receivedStdout(TDEProcess*,char*,int)),TQ_SLOT(slotReceivedStdout(TDEProcess*,char*,int)));

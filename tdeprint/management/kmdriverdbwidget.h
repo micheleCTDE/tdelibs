@@ -31,7 +31,7 @@ class KMDriverDbWidget : public TQWidget
 {
 	TQ_OBJECT
 public:
-	KMDriverDbWidget(TQWidget *parent = 0, const char *name = 0);
+	KMDriverDbWidget(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KMDriverDbWidget();
 
 	void init();

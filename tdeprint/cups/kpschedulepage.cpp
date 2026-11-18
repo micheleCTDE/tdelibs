@@ -127,7 +127,7 @@ KPSchedulePage::KPSchedulePage(TQWidget *parent, const char *name)
 	setOnlyRealPrinters(true);
 
 	// compute difference in hours between GMT and local time
-	time_t	ct = time(0);
+	time_t	ct = time(nullptr);
 	struct tm	*ts = gmtime(&ct);
 	m_gmtdiff = ts->tm_hour;
 	ts = localtime(&ct);
@@ -174,7 +174,7 @@ KPSchedulePage::KPSchedulePage(TQWidget *parent, const char *name)
 
 	TQGridLayout	*l0 = new TQGridLayout(this, 6, 2, 0, 7);
 	l0->addWidget(lab, 0, 0);
-	TQHBoxLayout	*l1 = new TQHBoxLayout(0, 0, 5);
+	TQHBoxLayout	*l1 = new TQHBoxLayout(nullptr, 0, 5);
 	l0->addLayout(l1, 0, 1);
 	l1->addWidget(m_time);
 	l1->addWidget(m_tedit);

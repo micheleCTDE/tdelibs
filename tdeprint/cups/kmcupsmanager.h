@@ -60,7 +60,7 @@ public:
 	bool savePrinterDriver(KMPrinter *p, DrMain *d);
 
 	bool restartServer();
-	bool configureServer(TQWidget *parent = 0);
+	bool configureServer(TQWidget *parent = nullptr);
 	TQStringList detectLocalPrinters();
 
 	void createPluginActions(TDEActionCollection*);

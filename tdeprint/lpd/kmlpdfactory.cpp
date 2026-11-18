@@ -48,5 +48,5 @@ TQObject* KLpdFactory::createObject(TQObject *parent, const char *name, const ch
 	else if (strcmp(classname,"KPrinterImpl") == 0)
 		return new KLpdPrinterImpl(parent,name);
 	else
-		return NULL;
+		return nullptr;
 }

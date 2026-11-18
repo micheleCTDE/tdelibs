@@ -32,11 +32,11 @@ class KMDBCreator : public TQObject
 {
 	TQ_OBJECT
 public:
-	KMDBCreator(TQObject *parent = 0, const char *name = 0);
+	KMDBCreator(TQObject *parent = nullptr, const char *name = nullptr);
 	~KMDBCreator();
 
 	bool checkDriverDB(const TQString& dirname, const TQDateTime& d);
-	bool createDriverDB(const TQString& dirname, const TQString& filename, TQWidget *parent = 0);
+	bool createDriverDB(const TQString& dirname, const TQString& filename, TQWidget *parent = nullptr);
 	bool status() const	{ return m_status; }
 
 protected slots:

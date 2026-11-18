@@ -36,7 +36,7 @@
 class PortValidator : public TQIntValidator
 {
 public:
-	PortValidator(TQWidget *parent, const char *name = 0);
+	PortValidator(TQWidget *parent, const char *name = nullptr);
 	virtual TQValidator::State validate(TQString&, int&) const;
 };
 

@@ -83,7 +83,7 @@ KXmlCommand::~KXmlCommand()
 void KXmlCommand::init()
 {
 	d = new KXmlCommandPrivate;
-	d->m_driver = 0;
+	d->m_driver = nullptr;
 	d->m_loaded[0] = d->m_loaded[1] = false;
 }
 
@@ -114,7 +114,7 @@ DrMain* KXmlCommand::takeDriver()
 {
 	check(true);
 	DrMain	*dr = d->m_driver;
-	d->m_driver = 0;
+	d->m_driver = nullptr;
 	d->m_loaded[1] = false;
 	return dr;
 }
@@ -304,7 +304,7 @@ DrGroup* KXmlCommand::parseGroup(const TQDomElement& e, DrGroup *grp)
 		}
 		else if (elem.tagName() == "filtergroup")
 		{
-			DrGroup	*group = parseGroup(elem, 0);
+			DrGroup	*group = parseGroup(elem, nullptr);
 			if (group)
 				grp->addGroup(group);
 		}
@@ -316,7 +316,7 @@ DrGroup* KXmlCommand::parseGroup(const TQDomElement& e, DrGroup *grp)
 
 DrBase* KXmlCommand::parseArgument(const TQDomElement& e)
 {
-	DrBase	*opt(0);
+	DrBase	*opt(nullptr);
 	TQString	type = e.attribute("type");
 
 	if (type == "int" || type == "float")
@@ -351,7 +351,7 @@ DrBase* KXmlCommand::parseArgument(const TQDomElement& e)
 		}
 	}
 	else
-		return 0;
+		return nullptr;
 
 	opt->setName("_kde-" + d->m_name + "-" + e.attribute("name"));
 	setOptionText(opt, e.attribute("description"));
@@ -548,7 +548,7 @@ public:
 	TQMap<TQString, KXmlCommand*>	m_cmdmap;
 };
 
-KXmlCommandManager* KXmlCommandManager::m_self = 0;
+KXmlCommandManager* KXmlCommandManager::m_self = nullptr;
 
 KXmlCommandManager* KXmlCommandManager::self()
 {
@@ -578,7 +578,7 @@ KXmlCommand* KXmlCommandManager::loadCommand(const TQString& xmlId, bool check)
 	{
 		TQString	desktopFile = locate("data", "tdeprint/filters/"+xmlId+".desktop");
 		if (desktopFile.isEmpty())
-			return 0;
+			return nullptr;
 	}
 	return new KXmlCommand(xmlId);
 }
@@ -676,7 +676,7 @@ TQString KXmlCommandManager::selectCommand(TQWidget *parent)
 
 KXmlCommand* KXmlCommandManager::command(const TQString& xmlId) const
 {
-	return (d->m_cmdmap.contains(xmlId) ? d->m_cmdmap[xmlId] : 0);
+	return (d->m_cmdmap.contains(xmlId) ? d->m_cmdmap[xmlId] : nullptr);
 }
 
 int KXmlCommandManager::insertCommand(TQStringList& list, const TQString& filtername, bool defaultToStart)
@@ -684,7 +684,7 @@ int KXmlCommandManager::insertCommand(TQStringList& list, const TQString& filter
 	preload();
 
 	int	pos(0);
-	KXmlCommand	*f1 = command(filtername), *f2 = 0;
+	KXmlCommand	*f1 = command(filtername), *f2 = nullptr;
 	if (f1 && f1->inputMimeTypes().count() > 0)
 	{
 		TQString	mimetype = f1->inputMimeTypes()[0];
@@ -702,7 +702,7 @@ int KXmlCommandManager::insertCommand(TQStringList& list, const TQString& filter
 			else
 			{
 				mimetype = f2->mimeType();
-				f2 = 0;
+				f2 = nullptr;
 			}
 		}
 		if (pos == (int)(list.count()))
@@ -778,7 +778,7 @@ bool KXmlCommandManager::checkCommand(const TQString& xmlId, int inputCheck, int
 	if (!xmlCmd)
 	{
 		xmlCmd = loadCommand(xmlId, true);
-		needDestroy = (xmlCmd != 0);
+		needDestroy = xmlCmd;
 	}
 
 	bool	status(true);
@@ -816,7 +816,7 @@ bool KXmlCommandManager::configure(KXmlCommand *xmlCmd, TQWidget *parent)
 {
 	if (xmlCmd->driver())
 	{
-		KDialogBase	dlg(parent, 0, true, xmlCmd->description(), KDialogBase::Ok);
+		KDialogBase	dlg(parent, nullptr, true, xmlCmd->description(), KDialogBase::Ok);
 		DriverView	view(&dlg);
 
 		dlg.setMainWidget(&view);

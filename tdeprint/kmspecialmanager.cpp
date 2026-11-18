@@ -156,7 +156,7 @@ bool KMSpecialManager::loadDesktopFile(const TQString& filename)
 		printer->setType(KMPrinter::Special);
 		if ( !KdeprintChecker::check( &conf ) ||
 				!KXmlCommandManager::self()->checkCommand( printer->option( "kde-special-command" ),
-					KXmlCommandManager::None, KXmlCommandManager::None, 0 ) )
+					KXmlCommandManager::None, KXmlCommandManager::None, nullptr ) )
 			printer->addType(KMPrinter::Invalid);
 		printer->setState(KMPrinter::Idle);
 		printer->setAcceptJobs(true);
@@ -200,9 +200,9 @@ KXmlCommand* KMSpecialManager::loadCommand(const TQString& xmlId)
 DrMain* KMSpecialManager::loadDriver(KMPrinter *pr)
 {
 	KXmlCommand	*xmlCmd;
-	DrMain	*driver(0);
+	DrMain	*driver(nullptr);
 
-	if ((xmlCmd=loadCommand(pr)) != 0)
+	if ((xmlCmd=loadCommand(pr)) != nullptr)
 	{
 		driver = xmlCmd->takeDriver();
 		delete xmlCmd;

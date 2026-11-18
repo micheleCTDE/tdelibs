@@ -35,10 +35,10 @@ class KMDriverDB : public TQObject
 public:
 	static KMDriverDB* self();
 
-	KMDriverDB(TQObject *parent = 0, const char *name = 0);
+	KMDriverDB(TQObject *parent = nullptr, const char *name = nullptr);
 	~KMDriverDB();
 
-	void init(TQWidget *parent = 0);
+	void init(TQWidget *parent = nullptr);
 	KMDBEntryList* findEntry(const TQString& manu, const TQString& model);
 	KMDBEntryList* findPnpEntry(const TQString& manu, const TQString& model);
 	TQDict<KMDBEntryList>* findModels(const TQString& manu);

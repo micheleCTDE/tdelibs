@@ -27,7 +27,7 @@ class TDEListBox;
 class KMWFax : public KMWizardPage
 {
 public:
-	KMWFax(TQWidget *parent = 0, const char *name = 0);
+	KMWFax(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	bool isValid(TQString&);
 	void updatePrinter(KMPrinter*);

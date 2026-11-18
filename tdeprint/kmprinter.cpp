@@ -28,9 +28,9 @@ KMPrinter::KMPrinter()
 : KMObject()
 {
 	m_type = KMPrinter::Printer;
-	m_dbentry = 0;
+	m_dbentry = nullptr;
 	m_harddefault = m_softdefault = m_ownsoftdefault = false;
-	m_driver = 0;
+	m_driver = nullptr;
 	m_isedited = false;
 	m_printercap = 0;
 }
@@ -38,7 +38,7 @@ KMPrinter::KMPrinter()
 KMPrinter::KMPrinter(const KMPrinter& p)
 : KMObject()
 {
-	m_driver = 0;	// don't copy driver structure
+	m_driver = nullptr;	// don't copy driver structure
 	m_harddefault = m_softdefault = m_ownsoftdefault = false;
 	m_isedited = false;
 	copy(p);
@@ -82,7 +82,7 @@ void KMPrinter::setDriver(DrMain *driver)
 DrMain* KMPrinter::takeDriver()
 {
 	DrMain	*dr = m_driver;
-	m_driver = 0;
+	m_driver = nullptr;
 	return dr;
 }
 

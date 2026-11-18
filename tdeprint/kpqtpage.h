@@ -33,8 +33,8 @@ class TDEPRINT_EXPORT KPQtPage : public KPrintDialogPage
 {
 	TQ_OBJECT
 public:
-	KPQtPage(TQWidget *parent = 0, const char *name = 0);
-	KPQtPage(DrMain *driver, TQWidget *parent = 0, const char *name = 0);
+	KPQtPage(TQWidget *parent = nullptr, const char *name = nullptr);
+	KPQtPage(DrMain *driver, TQWidget *parent = nullptr, const char *name = nullptr);
 	~KPQtPage();
 
 	void setOptions(const TQMap<TQString,TQString>& opts);

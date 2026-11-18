@@ -86,5 +86,5 @@ TQLineEdit* KMWInfoBase::lineEdit( int i )
 	if ( i >= 0 && i < m_nlines )
 		return m_edits.at( i );
 	else
-		return NULL;
+		return nullptr;
 }

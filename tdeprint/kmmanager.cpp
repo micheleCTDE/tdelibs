@@ -170,7 +170,7 @@ bool KMManager::testPrinter(KMPrinter *prt)
 		return false;
 	}
 	KPrinter	pr;
-	bool		prExist = (findPrinter(prt->printerName()) != 0), result(false);
+	bool		prExist = findPrinter(prt->printerName()), result(false);
 	pr.setPrinterName(prt->printerName());
 	pr.setSearchName(prt->name());
 	pr.setDocName("TDE Print Test");
@@ -192,7 +192,7 @@ KMPrinter* KMManager::findPrinter(const TQString& name)
 	for (;it.current();++it)
 		if (it.current()->name() == name) return it.current();
 	//setErrorMsg(i18n("%1: printer not found.").arg(name));
-	return 0;
+	return nullptr;
 }
 
 KMPrinter* KMManager::softDefault() const
@@ -200,7 +200,7 @@ KMPrinter* KMManager::softDefault() const
 	TQPtrListIterator<KMPrinter>	it(m_printers);
 	for (;it.current();++it)
 		if (it.current()->isSoftDefault()) return it.current();
-	return 0;
+	return nullptr;
 }
 
 KMPrinter* KMManager::hardDefault() const
@@ -209,7 +209,7 @@ KMPrinter* KMManager::hardDefault() const
 	for (; it.current();++it)
 		if (it.current()->isHardDefault())
 			return it.current();
-	return 0;
+	return nullptr;
 }
 
 KMPrinter* KMManager::defaultPrinter()
@@ -325,7 +325,7 @@ TQString KMManager::driverDirectory()
 
 DrMain* KMManager::loadPrinterDriver(KMPrinter*, bool)
 {
-	return NULL;
+	return nullptr;
 }
 
 DrMain* KMManager::loadDbDriver(KMDBEntry *entry)
@@ -335,7 +335,7 @@ DrMain* KMManager::loadDbDriver(KMDBEntry *entry)
 
 DrMain* KMManager::loadFileDriver(const TQString&)
 {
-	return NULL;
+	return nullptr;
 }
 
 DrMain* KMManager::loadDriver(KMPrinter *p, bool config)

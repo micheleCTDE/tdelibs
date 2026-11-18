@@ -25,7 +25,7 @@
 class KMWInfoPage : public KMWizardPage
 {
 public:
-	KMWInfoPage(TQWidget *parent = 0, const char *name = 0);
+	KMWInfoPage(TQWidget *parent = nullptr, const char *name = nullptr);
 };
 
 #endif

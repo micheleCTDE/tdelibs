@@ -33,10 +33,10 @@ KMPropContainer::KMPropContainer(TQWidget *parent, const char *name)
 	sep->setFixedHeight(5);
 
 	m_button = new KPushButton(KGuiItem(i18n("Change..."), "edit"), this);
-	m_widget = 0;
+	m_widget = nullptr;
 
 	TQVBoxLayout	*main_ = new TQVBoxLayout(this, 0, 10);
-	TQHBoxLayout	*btn_ = new TQHBoxLayout(0, 0, 0);
+	TQHBoxLayout	*btn_ = new TQHBoxLayout(nullptr, 0, 0);
 	main_->addWidget(sep,0);
 	main_->addLayout(btn_,0);
 	btn_->addStretch(1);

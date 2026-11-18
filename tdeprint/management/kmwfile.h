@@ -27,7 +27,7 @@ class KURLRequester;
 class KMWFile : public KMWizardPage
 {
 public:
-	KMWFile(TQWidget *parent = 0, const char *name = 0);
+	KMWFile(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	bool isValid(TQString&);
 	void updatePrinter(KMPrinter*);

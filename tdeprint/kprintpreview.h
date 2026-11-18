@@ -31,7 +31,7 @@ class KPrintPreview : public KDialogBase
 {
 	TQ_OBJECT
 public:
-	KPrintPreview(TQWidget *parent = 0, bool previewOnly = false);
+	KPrintPreview(TQWidget *parent = nullptr, bool previewOnly = false);
 	~KPrintPreview();
 
 	void openFile(const TQString& file);

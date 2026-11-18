@@ -32,7 +32,7 @@ class KPTextPage : public KPrintDialogPage
 {
 	TQ_OBJECT
 public:
-	KPTextPage(DrMain *driver, TQWidget *parent = 0, const char *name = 0);
+	KPTextPage(DrMain *driver, TQWidget *parent = nullptr, const char *name = nullptr);
 	~KPTextPage();
 
 	void setOptions(const TQMap<TQString,TQString>& opts);

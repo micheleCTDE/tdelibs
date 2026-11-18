@@ -42,13 +42,13 @@ KMInstancePage::KMInstancePage(TQWidget *parent, const char *name)
 : TQWidget(parent,name)
 {
 	m_view = new TDEListBox(this);
-	m_printer = 0;
+	m_printer = nullptr;
 
 	initActions();
 
 	TQHBoxLayout	*main_ = new TQHBoxLayout(this, 0, 0);
 	main_->addWidget(m_view);
-	TQVBoxLayout	*sub_ = new TQVBoxLayout(0, 0, 0);
+	TQVBoxLayout	*sub_ = new TQVBoxLayout(nullptr, 0, 0);
 	main_->addLayout(sub_);
 	for (TQValueList<TQButton*>::Iterator it=m_buttons.begin(); it!=m_buttons.end(); ++it)
 		if (*it)
@@ -74,7 +74,7 @@ KMInstancePage::~KMInstancePage()
 
 void KMInstancePage::addButton(const TQString& txt, const TQString& pixmap, const char *receiver)
 {
-	TQPushButton	*btn = new TQPushButton(this, 0L);
+	TQPushButton	*btn = new TQPushButton(this, nullptr);
 	btn->setText(txt);
 	btn->setIconSet(BarIconSet(pixmap));
 	btn->setFlat(true);
@@ -87,10 +87,10 @@ void KMInstancePage::initActions()
 	addButton(i18n("New..."), "document-new", TQ_SLOT(slotNew()));
 	addButton(i18n("Copy..."), "edit-copy", TQ_SLOT(slotCopy()));
 	addButton(i18n("Remove"), "edittrash", TQ_SLOT(slotRemove()));
-	m_buttons.append(0);
+	m_buttons.append(nullptr);
 	addButton(i18n("Set as Default"), "application-x-executable", TQ_SLOT(slotDefault()));
 	addButton(i18n("Settings"), "configure", TQ_SLOT(slotSettings()));
-	m_buttons.append(0);
+	m_buttons.append(nullptr);
 	addButton(i18n("Test..."), "document-print", TQ_SLOT(slotTest()));
 }
 
@@ -101,7 +101,7 @@ void KMInstancePage::setPrinter(KMPrinter *p)
 	m_view->clear();
 	m_printer = p;
 	//bool	ok = (p && !p->isSpecial());
-	bool	ok = (p != 0);
+	bool	ok = p;
 	if (ok)
 	{
 		TQPtrList<KMPrinter>	list;

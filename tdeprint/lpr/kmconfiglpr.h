@@ -27,7 +27,7 @@ class TQComboBox;
 class KMConfigLpr : public KMConfigPage
 {
 public:
-	KMConfigLpr(TQWidget *parent = 0, const char *name = 0);
+	KMConfigLpr(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	void loadConfig(TDEConfig*);
 	void saveConfig(TDEConfig*);

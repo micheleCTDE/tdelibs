@@ -48,10 +48,10 @@ SmbView::SmbView(TQWidget *parent, const char *name)
 	setRootIsDecorated(true);
 
 	m_state = Idle;
-	m_current = 0;
+	m_current = nullptr;
 	m_proc = new TDEProcess();
 	m_proc->setUseShell(true);
-	m_passwdFile = 0;
+	m_passwdFile = nullptr;
 	connect(m_proc,TQ_SIGNAL(processExited(TDEProcess*)),TQ_SLOT(slotProcessExited(TDEProcess*)));
 	connect(m_proc,TQ_SIGNAL(receivedStdout(TDEProcess*,char*,int)),TQ_SLOT(slotReceivedStdout(TDEProcess*,char*,int)));
 	connect(this,TQ_SIGNAL(selectionChanged(TQListViewItem*)),TQ_SLOT(slotSelectionChanged(TQListViewItem*)));
@@ -154,7 +154,7 @@ void SmbView::init()
 				m_wins_server = m_wins_server.stripWhiteSpace ();
 				m_wins_server = m_wins_server.section(' ', 0, 0);
 				// strip any server tag (see man smb.conf(5))
-				if (m_wins_server.section(':', 1, 1) != NULL)
+				if (!m_wins_server.section(':', 1, 1).isNull())
 				{
 					m_wins_server = m_wins_server.section(':', 1, 1);
 				}

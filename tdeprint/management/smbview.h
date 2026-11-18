@@ -29,7 +29,7 @@ class SmbView : public TDEListView
 {
 	TQ_OBJECT
 public:
-	SmbView(TQWidget *parent = 0, const char *name = 0);
+	SmbView(TQWidget *parent = nullptr, const char *name = nullptr);
 	~SmbView();
 
 	void setLoginInfos(const TQString& login, const TQString& password);

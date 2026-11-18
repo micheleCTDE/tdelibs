@@ -117,7 +117,7 @@ KMJob* KMThreadJob::findJob(const TQString& uri)
 		if (pid > 0)
 			return m_jobs.find(pid);
 	}
-	return NULL;
+	return nullptr;
 }
 
 bool KMThreadJob::removeJob(int ID)
@@ -134,7 +134,7 @@ bool KMThreadJob::removeJob(int ID)
 
 void KMThreadJob::createJob(int ID, const TQString& printer, const TQString& name, const TQString& owner, int size)
 {
-	KMThreadJob	mth(0);
+	KMThreadJob	mth(nullptr);
 	KMJob	*job = new KMJob();
 	job->setId(ID);
 	job->setPrinter(printer);

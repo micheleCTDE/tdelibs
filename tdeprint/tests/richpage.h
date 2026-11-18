@@ -9,7 +9,7 @@ class TQComboBox;
 class RichPage : public KPrintDialogPage
 {
 public:
-	RichPage(TQWidget *parent = 0, const char *name = 0);
+	RichPage(TQWidget *parent = nullptr, const char *name = nullptr);
 	~RichPage();
 
 	void setOptions(const TQMap<TQString,TQString>& opts);

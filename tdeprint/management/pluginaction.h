@@ -27,7 +27,7 @@ class TDEPRINT_EXPORT PluginAction : public TDEAction
 	TQ_OBJECT
 
 public:
-	PluginAction(int ID, const TQString& txt, const TQString& icon, int accel, TQObject *parent = 0, const char *name = 0);
+	PluginAction(int ID, const TQString& txt, const TQString& icon, int accel, TQObject *parent = nullptr, const char *name = nullptr);
 
 signals:
 	void activated(int);

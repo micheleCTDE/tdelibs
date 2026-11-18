@@ -30,7 +30,7 @@ class TDEIconSelectActionPrivate
 public:
 	TDEIconSelectActionPrivate()
 	{
-		m_menu = 0;
+		m_menu = nullptr;
 	}
 	TQStringList	m_iconlst;
 	TQPopupMenu*	m_menu;

@@ -27,7 +27,7 @@ class KFileList;
 class KPFileSelectPage : public KPrintDialogPage
 {
 public:
-	KPFileSelectPage(TQWidget *parent = 0, const char *name = 0);
+	KPFileSelectPage(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	void getOptions(TQMap<TQString,TQString>& opts, bool incldef = false);
 	void setOptions(const TQMap<TQString,TQString>& opts);

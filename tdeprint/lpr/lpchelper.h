@@ -30,7 +30,7 @@ class KMJob;
 class LpcHelper : public TQObject
 {
 public:
-	LpcHelper(TQObject *parent = 0, const char *name = 0);
+	LpcHelper(TQObject *parent = nullptr, const char *name = nullptr);
 	~LpcHelper();
 
 	KMPrinter::PrinterState state(const TQString&) const;

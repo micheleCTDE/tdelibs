@@ -32,7 +32,7 @@ class TDEPRINT_EXPORT KPGeneralPage : public KPrintDialogPage
 {
 	TQ_OBJECT
 public:
-	KPGeneralPage(KMPrinter *pr, DrMain *dr, TQWidget *parent = 0, const char *name = 0);
+	KPGeneralPage(KMPrinter *pr, DrMain *dr, TQWidget *parent = nullptr, const char *name = nullptr);
 	~KPGeneralPage();
 
 	void setOptions(const TQMap<TQString,TQString>& opts);

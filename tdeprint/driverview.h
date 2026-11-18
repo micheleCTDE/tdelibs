@@ -33,14 +33,14 @@ class DrMain;
 class TDEPRINT_EXPORT DrListView : public TDEListView
 {
 public:
-	DrListView(TQWidget *parent = 0, const char *name = 0);
+	DrListView(TQWidget *parent = nullptr, const char *name = nullptr);
 };
 
 class TDEPRINT_EXPORT DriverView : public TQWidget
 {
 	TQ_OBJECT
 public:
-	DriverView(TQWidget *parent = 0, const char *name = 0);
+	DriverView(TQWidget *parent = nullptr, const char *name = nullptr);
 	~DriverView();
 
 	void setDriver(DrMain*);

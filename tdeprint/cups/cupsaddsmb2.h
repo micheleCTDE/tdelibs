@@ -38,7 +38,7 @@ class CupsAddSmb : public KDialog
 
 public:
 	enum State { None, Start, MkDir, Copy, AddDriver, AddPrinter };
-	CupsAddSmb(TQWidget *parent = 0, const char *name = 0);
+	CupsAddSmb(TQWidget *parent = nullptr, const char *name = nullptr);
 	~CupsAddSmb();
 
 	static bool exportDest(const TQString& dest, const TQString& datadir);

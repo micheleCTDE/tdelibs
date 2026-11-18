@@ -31,7 +31,7 @@
 #include <tdeapplication.h>
 #include <tdemessagebox.h>
 
-KMDriverDB* KMDriverDB::m_self = 0;
+KMDriverDB* KMDriverDB::m_self = nullptr;
 
 KMDriverDB* KMDriverDB::self()
 {
@@ -113,7 +113,7 @@ KMDBEntryList* KMDriverDB::findEntry(const TQString& manu, const TQString& model
 	TQDict<KMDBEntryList>	*models = m_entries.find(manu);
 	if (models)
 		return models->find(model);
-	return 0;
+	return nullptr;
 }
 
 KMDBEntryList* KMDriverDB::findPnpEntry(const TQString& manu, const TQString& model)
@@ -121,7 +121,7 @@ KMDBEntryList* KMDriverDB::findPnpEntry(const TQString& manu, const TQString& mo
 	TQDict<KMDBEntryList>	*models = m_pnpentries.find(manu);
 	if (models)
 		return models->find(model);
-	return 0;
+	return nullptr;
 }
 
 TQDict<KMDBEntryList>* KMDriverDB::findModels(const TQString& manu)
@@ -202,7 +202,7 @@ void KMDriverDB::loadDbFile()
 		TQTextStream	t(&f);
 		TQString		line;
 		TQStringList	words;
-		KMDBEntry	*entry(0);
+		KMDBEntry	*entry(nullptr);
 
 		while (!t.eof())
 		{

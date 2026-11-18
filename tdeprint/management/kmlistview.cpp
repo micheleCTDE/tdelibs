@@ -39,7 +39,7 @@ public:
 	bool isClass() const	{ return m_isclass; }
 
 protected:
-	void init(KMPrinter *p = 0);
+	void init(KMPrinter *p = nullptr);
 
 private:
 	int	m_state;
@@ -166,7 +166,7 @@ KMListViewItem* KMListView::findItem(KMPrinter *p)
 					return it.current();
 			}
 	}
-	return 0;
+	return nullptr;
 }
 
 KMListViewItem* KMListView::findItem(const TQString& prname)
@@ -175,7 +175,7 @@ KMListViewItem* KMListView::findItem(const TQString& prname)
 	for (; it.current(); ++it)
 		if (it.current()->depth() == 2 && it.current()->text(0) == prname)
 			return it.current();
-	return 0;
+	return nullptr;
 }
 
 void KMListView::setPrinterList(TQPtrList<KMPrinter> *list)
@@ -189,7 +189,7 @@ void KMListView::setPrinterList(TQPtrList<KMPrinter> *list)
 	if (list)
 	{
 		TQPtrListIterator<KMPrinter>	it(*list);
-		KMListViewItem			*item (0);
+		KMListViewItem			*item (nullptr);
 		for (;it.current();++it)
 		{
 			item = findItem(it.current());

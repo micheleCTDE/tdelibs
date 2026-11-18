@@ -31,7 +31,7 @@ class KMIconViewItem : public TQIconViewItem, public KMObject
 {
 public:
 	KMIconViewItem(TQIconView *parent, KMPrinter *p);
-	void updatePrinter(KMPrinter *printer = 0, int mode = TQIconView::Bottom);
+	void updatePrinter(KMPrinter *printer = nullptr, int mode = TQIconView::Bottom);
 	bool isClass() const	{ return m_isclass; }
 
 protected:
@@ -51,7 +51,7 @@ class KMIconView : public TDEIconView
 public:
 	enum ViewMode { Big, Small };
 
-	KMIconView(TQWidget *parent = 0, const char *name = 0);
+	KMIconView(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KMIconView();
 
 	void setPrinterList(TQPtrList<KMPrinter> *list);

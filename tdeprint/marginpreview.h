@@ -27,7 +27,7 @@ class MarginPreview : public TQWidget
 	TQ_OBJECT
 
 public:
-	MarginPreview(TQWidget *parent = 0, const char *name = 0);
+	MarginPreview(TQWidget *parent = nullptr, const char *name = nullptr);
 	~MarginPreview();
 	// note : unit -> points (1/72th in)
 	void setPageSize(float w, float h);

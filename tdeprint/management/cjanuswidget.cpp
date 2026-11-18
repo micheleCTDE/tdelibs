@@ -82,7 +82,7 @@ void CJanusWidget::CListBoxItem::paint(TQPainter *p)
 class CJanusWidget::CListBox : public TDEListBox
 {
 public:
-	CListBox(TQWidget *parent = 0, const char *name = 0);
+	CListBox(TQWidget *parent = nullptr, const char *name = nullptr);
 	~CListBox();
 
 	void computeWidth();
@@ -149,7 +149,7 @@ CJanusWidget::CJanusWidget(TQWidget *parent, const char *name)
 	m_stack->addWidget(m_empty,0);
 
 	TQHBoxLayout	*main_ = new TQHBoxLayout(this, 0, 10);
-	TQVBoxLayout	*sub_ = new TQVBoxLayout(0, 0, 5);
+	TQVBoxLayout	*sub_ = new TQVBoxLayout(nullptr, 0, 5);
 	main_->addWidget(m_iconlist,0);
 	main_->addLayout(sub_,1);
 	sub_->addWidget(m_header,0);
@@ -196,13 +196,13 @@ void CJanusWidget::disablePage(TQWidget *w)
 	{
 		bool	needReselect(m_iconlist->isSelected(page->m_item));
 		delete page->m_item;
-		page->m_item = 0;
+		page->m_item = nullptr;
 		m_iconlist->computeWidth();
 		if (needReselect)
 			if (m_iconlist->count() > 0)
 				m_iconlist->setSelected(m_iconlist->firstItem(),true);
 			else
-				slotSelected(0);
+				slotSelected(nullptr);
 	}
 }
 
@@ -227,7 +227,7 @@ CJanusWidget::CPage* CJanusWidget::findPage(TQWidget *w)
 	for (;it.current();++it)
 		if (it.current()->m_widget == w)
 			return it.current();
-	return 0;
+	return nullptr;
 }
 
 CJanusWidget::CPage* CJanusWidget::findPage(TQListBoxItem *i)
@@ -236,7 +236,7 @@ CJanusWidget::CPage* CJanusWidget::findPage(TQListBoxItem *i)
 	for (;it.current();++it)
 		if (it.current()->m_item == i)
 			return it.current();
-	return 0;
+	return nullptr;
 }
 
 TQListBoxItem* CJanusWidget::findPrevItem(CPage *p)
@@ -248,7 +248,7 @@ TQListBoxItem* CJanusWidget::findPrevItem(CPage *p)
 	for (;m_pages.current();m_pages.prev())
 		if (m_pages.current()->m_item)
 			return m_pages.current()->m_item;
-	return 0;
+	return nullptr;
 }
 
 void CJanusWidget::clearPages()

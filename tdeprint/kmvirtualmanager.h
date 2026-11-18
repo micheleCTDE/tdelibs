@@ -35,7 +35,7 @@ class TQWidget;
 class TDEPRINT_EXPORT KMVirtualManager : public TQObject, public KPReloadObject
 {
 public:
-	KMVirtualManager(KMManager *parent = 0, const char *name = 0);
+	KMVirtualManager(KMManager *parent = nullptr, const char *name = nullptr);
 	~KMVirtualManager();
 
         void refresh();
@@ -53,7 +53,7 @@ public:
 	void create(KMPrinter *p, const TQString& name);
 	void remove(KMPrinter *p, const TQString& name);
 	void copy(KMPrinter *p, const TQString& src, const TQString& name);
-	void setAsDefault(KMPrinter *p, const TQString& name, TQWidget *parent = NULL);
+	void setAsDefault(KMPrinter *p, const TQString& name, TQWidget *parent = nullptr);
 
 protected:
 	void loadFile(const TQString& filename);

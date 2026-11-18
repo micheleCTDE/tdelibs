@@ -68,7 +68,7 @@ int tdeprint_management_add_printer_wizard( TQWidget* parent )
 		{
 			flag = 1;
 			// check if the printer already exists, and ask confirmation if needed.
-			if (KMFactory::self()->manager()->findPrinter(dlg.printer()->name()) != 0)
+			if (KMFactory::self()->manager()->findPrinter(dlg.printer()->name()))
 				if (KMessageBox::warningContinueCancel(parent,i18n("The printer %1 already exists. Continuing will overwrite existing printer. Do you want to continue?").arg(dlg.printer()->name())) == KMessageBox::Cancel)
 					flag = 0;
 			// try to add printer only if flag is true.
@@ -81,7 +81,7 @@ int tdeprint_management_add_printer_wizard( TQWidget* parent )
 KMMainView::KMMainView(TQWidget *parent, const char *name, TDEActionCollection *coll)
 : TQWidget(parent, name)
 {
-	m_current = 0;
+	m_current = nullptr;
 	m_first = true;
 
 	// create widgets
@@ -103,7 +103,7 @@ KMMainView::KMMainView(TQWidget *parent, const char *name, TDEActionCollection *
 	TQVBoxLayout	*m_layout = new TQVBoxLayout(this, 0, 0);
 	m_layout->addWidget(m_toolbar);
 	m_layout->addWidget( m_menubar );
-	m_boxlayout = new TQBoxLayout(TQBoxLayout::TopToBottom, 0, 0);
+	m_boxlayout = new TQBoxLayout(TQBoxLayout::TopToBottom, 0, nullptr);
 	m_layout->addLayout(m_boxlayout);
 	m_boxlayout->addWidget(m_printerview);
 	m_boxlayout->addWidget(m_printerpages);
@@ -340,7 +340,7 @@ void KMMainView::slotTimer()
 			 *    - first printer
 			 */
 			TQPtrListIterator<KMPrinter> it( *printerlist );
-			KMPrinter *p1 = 0, *p2 = 0, *p3 = 0;
+			KMPrinter *p1 = nullptr, *p2 = nullptr, *p3 = nullptr;
 			while ( it.current() )
 			{
 				if ( !it.current()->isVirtual() )
@@ -831,7 +831,7 @@ void KMMainView::slotToolSelected(int ID)
 		{
 			TQStringList	args;
 			args << m_current->device() << m_current->printerName();
-			KDialogBase	*dlg = static_cast<KDialogBase*>(factory->create(this, "Tool", 0, args));
+			KDialogBase	*dlg = static_cast<KDialogBase*>(factory->create(this, "Tool", nullptr, args));
 			if (dlg)
 				dlg->exec();
 			delete dlg;
@@ -887,7 +887,7 @@ void KMMainView::reset( const TQString& msg, bool useDelay, bool holdTimer )
 {
 	if ( holdTimer )
 		KMTimer::self()->hold();
-	m_printerview->setPrinterList( 0 );
+	m_printerview->setPrinterList( nullptr );
 	if ( !msg.isEmpty() )
 		createMessageWindow( msg, ( useDelay ? 500 : 0 ) );
 	m_first = true;

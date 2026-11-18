@@ -27,7 +27,7 @@ class KMDriverDbWidget;
 class KMWDriver : public KMWizardPage
 {
 public:
-	KMWDriver(TQWidget *parent = 0, const char *name = 0);
+	KMWDriver(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	bool isValid(TQString&);
 	void updatePrinter(KMPrinter*);

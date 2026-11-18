@@ -71,6 +71,6 @@ private:
 
 //*****************************************************************************************************
 
-TQString getPrintcapLine(TQTextStream& t, TQString *lastcomment = NULL);
+TQString getPrintcapLine(TQTextStream& t, TQString *lastcomment = nullptr);
 
 #endif // LPDTOOLS_H

@@ -30,7 +30,7 @@ class TDEPRINT_EXPORT KMConfigPage : public TQWidget
 {
 	TQ_OBJECT
 public:
-	KMConfigPage(TQWidget *parent = 0, const char *name = 0);
+	KMConfigPage(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	virtual void loadConfig(TDEConfig*);
 	virtual void saveConfig(TDEConfig*);

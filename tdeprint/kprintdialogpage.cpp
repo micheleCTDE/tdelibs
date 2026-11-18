@@ -21,7 +21,7 @@
 #include "kprintdialogpage.h"
 
 KPrintDialogPage::KPrintDialogPage(TQWidget *parent, const char *name)
-: TQWidget(parent,name), m_printer(0), m_driver(0), m_ID(0), m_onlyreal(false)
+: TQWidget(parent,name), m_printer(nullptr), m_driver(nullptr), m_ID(0), m_onlyreal(false)
 {
 }
 

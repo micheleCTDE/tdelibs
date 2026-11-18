@@ -31,7 +31,7 @@ class EditList : public TQWidget
 	TQ_OBJECT
 
 public:
-	EditList(TQWidget *parent = 0, const char *name = 0);
+	EditList(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	TQString text(int);
 	void setText(int, const TQString&);

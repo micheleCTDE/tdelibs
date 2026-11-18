@@ -33,7 +33,7 @@ class CupsdSecurityPage : public CupsdPage
 	TQ_OBJECT
 
 public:
-	CupsdSecurityPage(TQWidget *parent = 0, const char *name = 0);
+	CupsdSecurityPage(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	bool loadConfig(CupsdConf*, TQString&);
 	bool saveConfig(CupsdConf*, TQString&);

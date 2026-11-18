@@ -25,7 +25,7 @@
 class CupsdSplash : public CupsdPage
 {
 public:
-	CupsdSplash(TQWidget *parent = 0, const char *name = 0);
+	CupsdSplash(TQWidget *parent = nullptr, const char *name = nullptr);
 	~CupsdSplash();
 
 	bool loadConfig(CupsdConf *conf, TQString& msg);

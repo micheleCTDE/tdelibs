@@ -28,11 +28,11 @@ class TQLineEdit;
 class AddressDialog : public KDialogBase
 {
 public:
-	AddressDialog(TQWidget *parent = 0, const char *name = 0);
+	AddressDialog(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	TQString addressString();
-	static TQString newAddress(TQWidget *parent = 0);
-	static TQString editAddress(const TQString& s, TQWidget *parent = 0);
+	static TQString newAddress(TQWidget *parent = nullptr);
+	static TQString editAddress(const TQString& s, TQWidget *parent = nullptr);
 
 private:
 	TQComboBox	*type_;

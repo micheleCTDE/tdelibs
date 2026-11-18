@@ -63,7 +63,7 @@ private:
 };
 
 StatusWindow::StatusWindow(int pid)
-: TQWidget(NULL, "StatusWindow", (WFlags)(WType_TopLevel|WStyle_DialogBorder|WStyle_StaysOnTop|WDestructiveClose)), m_pid(pid)
+: TQWidget(nullptr, "StatusWindow", (WFlags)(WType_TopLevel|WStyle_DialogBorder|WStyle_StaysOnTop|WDestructiveClose)), m_pid(pid)
 {
 	m_label = new TQLabel(this);
 	m_label->setAlignment(AlignCenter);
@@ -162,7 +162,7 @@ void KDEPrintd::slotPrintError( KPrintProcess *proc, const TQString& msg )
 TQString KDEPrintd::openPassDlg(const TQString& user)
 {
 	TQString	user_(user), pass_, result;
-	if (TDEIO::PasswordDialog::getNameAndPassword(user_, pass_, NULL) == KDialog::Accepted)
+	if (TDEIO::PasswordDialog::getNameAndPassword(user_, pass_, nullptr) == KDialog::Accepted)
 		result.append(user_).append(":").append(pass_);
 	return result;
 }
@@ -172,7 +172,7 @@ bool KDEPrintd::checkFiles(TQString& cmd, const TQStringList& files)
 	for (TQStringList::ConstIterator it=files.begin(); it!=files.end(); ++it)
 		if (::access(TQFile::encodeName(*it).data(), R_OK) != 0)
 		{
-			if (KMessageBox::warningContinueCancel(0,
+			if (KMessageBox::warningContinueCancel(nullptr,
 				i18n("Some of the files to print are not readable by the TDE "
 				     "print daemon. This may happen if you are trying to print "
 				     "as a different user to the one currently logged in. To continue "

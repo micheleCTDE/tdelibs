@@ -44,7 +44,7 @@ PortDialog::PortDialog(TQWidget *parent, const char *name)
 	TQLabel	*l2 = new TQLabel(i18n("Port:"), dummy);
 
 	TQVBoxLayout	*m1 = new TQVBoxLayout(dummy, 0, 10);
-	TQGridLayout	*m2 = new TQGridLayout(0, 3, 2, 0, 5);
+	TQGridLayout	*m2 = new TQGridLayout(nullptr, 3, 2, 0, 5);
 	m1->addLayout(m2);
 	m2->addWidget(l1, 0, 0, TQt::AlignRight);
 	m2->addWidget(l2, 1, 0, TQt::AlignRight);

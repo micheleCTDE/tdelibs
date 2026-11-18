@@ -31,7 +31,7 @@ class QDirMultiLineEdit : public TQWidget
 	TQ_OBJECT
 
 public:
-	QDirMultiLineEdit(TQWidget *parent = 0, const char *name = 0);
+	QDirMultiLineEdit(TQWidget *parent = nullptr, const char *name = nullptr);
 	~QDirMultiLineEdit();
 
 	void setURLs(const TQStringList&);
