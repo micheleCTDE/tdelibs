@@ -44,9 +44,9 @@ class DockMainWindowPrivate
 public:
   DockMainWindowPrivate()
   {
-    m_activePart = 0;
+    m_activePart = nullptr;
     m_bShellGUIActivated = false;
-    m_helpMenu = 0;
+    m_helpMenu = nullptr;
   }
   ~DockMainWindowPrivate()
   {

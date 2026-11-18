@@ -31,8 +31,8 @@ class ToolViewAccessorPrivate
 {
   public:
     ToolViewAccessorPrivate()
-     : widgetContainer (0)
-     , widget (0)
+     : widgetContainer (nullptr)
+     , widget (nullptr)
     {
     }
 

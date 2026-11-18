@@ -63,7 +63,7 @@ public:
     /**
      * Construct a new KParts plugin.
      */
-    Plugin( TQObject* parent = 0, const char* name = 0 );
+    Plugin( TQObject* parent = nullptr, const char* name = nullptr );
     /**
      * Destructor.
      */

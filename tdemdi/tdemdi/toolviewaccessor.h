@@ -61,17 +61,17 @@ private:
    bool m_bFocusInEventIsPending;
 
 private:
-  ToolViewAccessor( KMDI::MainWindow *parent , TQWidget *widgetToWrap, const TQString& tabToolTip = 0, const TQString& tabCaption = 0);
+  ToolViewAccessor( KMDI::MainWindow *parent , TQWidget *widgetToWrap, const TQString& tabToolTip = nullptr, const TQString& tabCaption = nullptr);
   ToolViewAccessor( KMDI::MainWindow *parent);
 public:
   ~ToolViewAccessor();
   TQWidget *wrapperWidget();
   TQWidget *wrappedWidget();
-  void place(KDockWidget::DockPosition pos = KDockWidget::DockNone, TQWidget* pTargetWnd = 0L,int percent = 50);
-  void placeAndShow(KDockWidget::DockPosition pos = KDockWidget::DockNone, TQWidget* pTargetWnd = 0L,int percent = 50);
+  void place(KDockWidget::DockPosition pos = KDockWidget::DockNone, TQWidget* pTargetWnd = nullptr,int percent = 50);
+  void placeAndShow(KDockWidget::DockPosition pos = KDockWidget::DockNone, TQWidget* pTargetWnd = nullptr,int percent = 50);
   void show();
 public slots:
-  void setWidgetToWrap(TQWidget* widgetToWrap, const TQString& tabToolTip = 0, const TQString& tabCaption = 0);
+  void setWidgetToWrap(TQWidget* widgetToWrap, const TQString& tabToolTip = nullptr, const TQString& tabCaption = nullptr);
   void hide();
 private:
    KMDIPrivate::ToolViewAccessorPrivate *d;

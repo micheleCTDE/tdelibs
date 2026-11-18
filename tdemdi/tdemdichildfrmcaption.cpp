@@ -118,7 +118,7 @@ void KMdiChildFrmCaption::mouseReleaseEvent( TQMouseEvent *e )
 			{
 				//notify child view
 				KMdiChildFrmDragEndEvent ue( e );
-				if ( m_pParent->m_pClient != 0L )
+				if ( m_pParent->m_pClient )
 					TQApplication::sendEvent( m_pParent->m_pClient, &ue );
 				
 				m_bChildInDrag = false;
@@ -137,7 +137,7 @@ void KMdiChildFrmCaption::mouseMoveEvent( TQMouseEvent *e )
 	{
 		//notify child view
 		KMdiChildFrmDragBeginEvent ue( e );
-		if ( m_pParent->m_pClient != 0L )
+		if ( m_pParent->m_pClient )
 			TQApplication::sendEvent( m_pParent->m_pClient, &ue );
 		
 		m_bChildInDrag = true;

@@ -28,7 +28,7 @@ Shell::Shell()
   // Try to find a postscript component first
   TDETrader::OfferList offers = TDETrader::self()->query("application/postscript", "('KParts/ReadOnlyPart' in ServiceTypes) or ('Browser/View' in ServiceTypes)");
 
-  KLibFactory *factory = 0;
+  KLibFactory *factory = nullptr;
   m_gvpart = 0;
   TDETrader::OfferList::Iterator it(offers.begin());
   for( ; it != offers.end(); ++it)
@@ -85,7 +85,7 @@ void Shell::openURL( const KURL & url )
 
 void Shell::slotFileOpen()
 {
-  KURL url = KFileDialog::getOpenURL( TQString::null, "*.ps|Postscript files (*.ps)", 0L, "file dialog" );
+  KURL url = KFileDialog::getOpenURL( TQString::null, "*.ps|Postscript files (*.ps)", nullptr, "file dialog" );
 
   if( !url.isEmpty() )
      openURL( url );

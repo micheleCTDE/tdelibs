@@ -146,8 +146,8 @@ TQString KMdiTaskBarButton::actualText() const
 
 KMdiTaskBar::KMdiTaskBar( KMdiMainFrm *parent, TQMainWindow::ToolBarDock dock )
 		: TDEToolBar( parent, "KMdiTaskBar",  /*honor_style*/ false,  /*readConfig*/ true )
-		, m_pCurrentFocusedWindow( 0 )
-		, m_pStretchSpace( 0 )
+		, m_pCurrentFocusedWindow( nullptr )
+		, m_pStretchSpace( nullptr )
 		, m_layoutIsPending( false )
 		, m_bSwitchedOn( false )
 {
@@ -170,8 +170,8 @@ KMdiTaskBarButton * KMdiTaskBar::addWinButton( KMdiChildView *win_ptr )
 	if ( m_pStretchSpace )
 	{
 		delete m_pStretchSpace;
-		m_pStretchSpace = 0L;
-		setStretchableWidget( 0L );
+		m_pStretchSpace = nullptr;
+		setStretchableWidget( nullptr );
 	}
 
 	KMdiTaskBarButton *b = new KMdiTaskBarButton( this, win_ptr );
@@ -210,10 +210,10 @@ void KMdiTaskBar::removeWinButton( KMdiChildView *win_ptr, bool haveToLayoutTask
 	}
 	if ( m_pButtonList->count() == 0 )
 	{
-		if ( m_pStretchSpace != 0L )
+		if ( m_pStretchSpace )
 		{
 			delete m_pStretchSpace;
-			m_pStretchSpace = 0L;
+			m_pStretchSpace = nullptr;
 			hide();
 		}
 	}
@@ -246,7 +246,7 @@ KMdiTaskBarButton * KMdiTaskBar::getButton( KMdiChildView *win_ptr )
 		if ( b->m_pWindow == win_ptr )
 			return b;
 	}
-	return 0;
+	return nullptr;
 }
 
 KMdiTaskBarButton * KMdiTaskBar::getNextWindowButton( bool bRight, KMdiChildView *win_ptr )
@@ -263,7 +263,7 @@ KMdiTaskBarButton * KMdiTaskBar::getNextWindowButton( bool bRight, KMdiChildView
 				if ( win_ptr != b->m_pWindow )
 					return b;
 				else
-					return 0;
+					return nullptr;
 			}
 		}
 	}
@@ -279,17 +279,17 @@ KMdiTaskBarButton * KMdiTaskBar::getNextWindowButton( bool bRight, KMdiChildView
 				if ( win_ptr != b->m_pWindow )
 					return b;
 				else
-					return 0;
+					return nullptr;
 			}
 		}
 	}
-	return 0;
+	return nullptr;
 }
 
 void KMdiTaskBar::setActiveButton( KMdiChildView *win_ptr )
 {
-	KMdiTaskBarButton * newPressedButton = 0L;
-	KMdiTaskBarButton* oldPressedButton = 0L;
+	KMdiTaskBarButton * newPressedButton = nullptr;
+	KMdiTaskBarButton* oldPressedButton = nullptr;
 	for ( KMdiTaskBarButton * b = m_pButtonList->first();b;b = m_pButtonList->next() )
 	{
 		if ( b->m_pWindow == win_ptr )
@@ -298,9 +298,9 @@ void KMdiTaskBar::setActiveButton( KMdiChildView *win_ptr )
 			oldPressedButton = b;
 	}
 
-	if ( newPressedButton != 0L && newPressedButton != oldPressedButton )
+	if ( newPressedButton && newPressedButton != oldPressedButton )
 	{
-		if ( oldPressedButton != 0L )
+		if ( oldPressedButton )
 			oldPressedButton->toggle(); // switch off
 		newPressedButton->toggle();   // switch on
 		m_pCurrentFocusedWindow = win_ptr;
@@ -319,7 +319,7 @@ void KMdiTaskBar::layoutTaskBar( int taskBarWidth )
 
 	// calculate current width of all taskbar buttons
 	int allButtonsWidth = 0;
-	KMdiTaskBarButton *b = 0;
+	KMdiTaskBarButton *b = nullptr;
 	for ( b = m_pButtonList->first();b;b = m_pButtonList->next() )
 	{
 		allButtonsWidth += b->width();

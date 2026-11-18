@@ -105,7 +105,7 @@ void BrowserRun::scanFile()
   if ( m_strURL.query().isEmpty() && !m_strURL.protocol().startsWith("http") )
   {
     KMimeType::Ptr mime = KMimeType::findByURL( m_strURL );
-    assert( mime != 0L );
+    assert(mime);
     if ( mime->name() != "application/octet-stream" || m_bIsLocalFile )
     {
       kdDebug(1000) << "Scanfile: MIME TYPE is " << mime->name() << endl;
@@ -164,7 +164,7 @@ void BrowserRun::slotBrowserScanFinished(TDEIO::Job *job)
       kdDebug(1000) << "It is in fact a directory!" << endl;
       // Update our URL in case of a redirection
       m_strURL = static_cast<TDEIO::TransferJob *>(job)->url();
-      m_job = 0;
+      m_job = nullptr;
       foundMimeType( "inode/directory" );
   }
   else
@@ -193,7 +193,7 @@ void BrowserRun::slotBrowserMimetype( TDEIO::Job *_job, const TQString &type )
   // Make a copy to avoid a dead reference
   TQString _type = type;
   job->putOnHold();
-  m_job = 0;
+  m_job = nullptr;
 
   KRun::setSuggestedFileName(m_suggestedFilename);
 
@@ -272,7 +272,7 @@ bool BrowserRun::allowExecution( const TQString &serviceType, const KURL &url )
     if ( !url.isLocalFile() ) // Don't permit to execute remote files
         return false;
 
-    return ( KMessageBox::warningContinueCancel( 0, i18n( "Do you really want to execute '%1'? " ).arg( url.prettyURL() ),
+    return ( KMessageBox::warningContinueCancel( nullptr, i18n( "Do you really want to execute '%1'? " ).arg( url.prettyURL() ),
     i18n("Execute File?"), i18n("Execute") ) == KMessageBox::Continue );
 }
 
@@ -311,7 +311,7 @@ BrowserRun::AskSaveResult BrowserRun::askSave( const KURL & url, KService::Ptr o
                        : i18n("&Open With...");
 
     int choice = KMessageBox::questionYesNoCancel(
-        0L, question, url.host(),
+        nullptr, question, url.host(),
         KStdGuiItem::saveAs(), openText,
         TQString::fromLatin1("askSave")+ mimeType ); // dontAskAgainName, KEEP IN SYNC!!!
 
@@ -349,7 +349,7 @@ BrowserRun::AskSaveResult BrowserRun::askEmbedOrSave( const KURL & url, const TQ
     TQString question = makeQuestion( url, mimeType, suggestedFilename );
 
     int choice = KMessageBox::questionYesNoCancel(
-        0L, question, url.host(),
+        nullptr, question, url.host(),
         KStdGuiItem::saveAs(), KGuiItem( i18n( "&Open" ), "document-open"),
         TQString::fromLatin1("askEmbedOrSave")+ mimeType ); // dontAskAgainName, KEEP IN SYNC!!!
     return choice == KMessageBox::Yes ? Save : ( choice == KMessageBox::No ? Open : Cancel );
@@ -365,7 +365,7 @@ void BrowserRun::save( const KURL & url, const TQString & suggestedFilename )
 // static
 void BrowserRun::simpleSave( const KURL & url, const TQString & suggestedFilename )
 {
-    simpleSave (url, suggestedFilename, 0);
+    simpleSave (url, suggestedFilename, nullptr);
 }
 
 void BrowserRun::simpleSave( const KURL & url, const TQString & suggestedFilename,
@@ -389,7 +389,7 @@ void BrowserRun::simpleSave( const KURL & url, const TQString & suggestedFilenam
             {
                 TQString errMsg=i18n("The Download Manager (%1) could not be found in your $PATH ").arg(downloadManger);
                 TQString errMsgEx= i18n("Try to reinstall it  \n\nThe integration with Konqueror will be disabled!");
-                KMessageBox::detailedSorry(0,errMsg,errMsgEx);
+                KMessageBox::detailedSorry(nullptr,errMsg,errMsgEx);
                 cfg.writePathEntry("DownloadManager",TQString::null);
                 cfg.sync ();
             }
@@ -479,7 +479,7 @@ void BrowserRun::redirectToError( int error, const TQString& errorText )
     m_strURL = KURL::join( lst );
     //kdDebug(1202) << "BrowserRun::handleError m_strURL=" << m_strURL.prettyURL() << endl;
 
-    m_job = 0;
+    m_job = nullptr;
     foundMimeType( "text/html" );
 }
 

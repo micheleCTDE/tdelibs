@@ -100,29 +100,29 @@ void KMdiWin32IconButton::mousePressEvent( TQMouseEvent* )
 
 KMdiChildFrm::KMdiChildFrm( KMdiChildArea *parent )
 	: TQFrame( parent, "tdemdi_childfrm" )
-	, m_pClient( 0L )
-	, m_pManager( 0L )
-	, m_pCaption( 0L )
-	, m_pWinIcon( 0L )
-	, m_pUnixIcon( 0L )
-	, m_pMinimize( 0L )
-	, m_pMaximize( 0L )
-	, m_pClose( 0L )
-	, m_pUndock( 0L )
+	, m_pClient( nullptr )
+	, m_pManager( nullptr )
+	, m_pCaption( nullptr )
+	, m_pWinIcon( nullptr )
+	, m_pUnixIcon( nullptr )
+	, m_pMinimize( nullptr )
+	, m_pMaximize( nullptr )
+	, m_pClose( nullptr )
+	, m_pUndock( nullptr )
 	, m_state( Normal )
 	, m_restoredRect()
 	, m_iResizeCorner( KMDI_NORESIZE )
 	, m_iLastCursorCorner( KMDI_NORESIZE )
 	, m_bResizing( false )
 	, m_bDragging( false )
-	, m_pIconButtonPixmap( 0L )
-	, m_pMinButtonPixmap( 0L )
-	, m_pMaxButtonPixmap( 0L )
-	, m_pRestoreButtonPixmap( 0L )
-	, m_pCloseButtonPixmap( 0L )
-	, m_pUndockButtonPixmap( 0L )
+	, m_pIconButtonPixmap( nullptr )
+	, m_pMinButtonPixmap( nullptr )
+	, m_pMaxButtonPixmap( nullptr )
+	, m_pRestoreButtonPixmap( nullptr )
+	, m_pCloseButtonPixmap( nullptr )
+	, m_pUndockButtonPixmap( nullptr )
 	, m_windowMenuID( 0 )
-	, m_pSystemMenu( 0L )
+	, m_pSystemMenu( nullptr )
 	, m_oldClientMinSize()
 	, m_oldClientMaxSize()
 	, m_oldLayoutResizeMode( TQLayout::Minimum )
@@ -200,7 +200,7 @@ void KMdiChildFrm::mousePressEvent( TQMouseEvent *e )
 		m_bResizing = true;
 		//notify child view
 		KMdiChildFrmResizeBeginEvent ue( e );
-		if ( m_pClient != 0L )
+		if ( m_pClient )
 			TQApplication::sendEvent( m_pClient, &ue );
 	}
 }
@@ -217,7 +217,7 @@ void KMdiChildFrm::mouseReleaseEvent( TQMouseEvent *e )
 		m_bResizing = false;
 		//notify child view
 		KMdiChildFrmResizeEndEvent ue( e );
-		if ( m_pClient != 0L )
+		if ( m_pClient )
 			TQApplication::sendEvent( m_pClient, &ue );
 	}
 }
@@ -305,7 +305,7 @@ void KMdiChildFrm::moveEvent( TQMoveEvent* me )
 {
 	// give its child view the chance to notify a childframe move
 	KMdiChildFrmMoveEvent cfme( me );
-	if ( m_pClient != 0L )
+	if ( m_pClient )
 		TQApplication::sendEvent( m_pClient, &cfme );
 }
 
@@ -534,7 +534,7 @@ void KMdiChildFrm::setState( MdiWindowState state, bool /*bAnimate*/ )
 			// restore client min / max size / layout behavior
 			m_pClient->setMinimumSize( m_oldClientMinSize.width(), m_oldClientMinSize.height() );
 			m_pClient->setMaximumSize( m_oldClientMaxSize.width(), m_oldClientMaxSize.height() );
-			if ( m_pClient->layout() != 0L )
+			if ( m_pClient->layout() )
 			{
 				m_pClient->layout() ->setResizeMode( m_oldLayoutResizeMode );
 			}
@@ -558,7 +558,7 @@ void KMdiChildFrm::setState( MdiWindowState state, bool /*bAnimate*/ )
 				// restore client min / max size / layout behavior
 				m_pClient->setMinimumSize( m_oldClientMinSize.width(), m_oldClientMinSize.height() );
 				m_pClient->setMaximumSize( m_oldClientMaxSize.width(), m_oldClientMaxSize.height() );
-				if ( m_pClient->layout() != 0L )
+				if ( m_pClient->layout() )
 				{
 					m_pClient->layout() ->setResizeMode( m_oldLayoutResizeMode );
 				}
@@ -610,13 +610,13 @@ void KMdiChildFrm::setState( MdiWindowState state, bool /*bAnimate*/ )
 			// save client min / max size / layout behavior
 			m_oldClientMinSize = m_pClient->minimumSize();
 			m_oldClientMaxSize = m_pClient->maximumSize();
-			if ( m_pClient->layout() != 0L )
+			if ( m_pClient->layout() )
 			{
 				m_oldLayoutResizeMode = m_pClient->layout() ->resizeMode();
 			}
 			m_pClient->setMinimumSize( 0, 0 );
 			m_pClient->setMaximumSize( 0, 0 );
-			if ( m_pClient->layout() != 0L )
+			if ( m_pClient->layout() )
 			{
 				m_pClient->layout() ->setResizeMode( TQLayout::FreeResize );
 			}
@@ -629,14 +629,14 @@ void KMdiChildFrm::setState( MdiWindowState state, bool /*bAnimate*/ )
 			// save client min / max size / layout behavior
 			m_oldClientMinSize = m_pClient->minimumSize();
 			m_oldClientMaxSize = m_pClient->maximumSize();
-			if ( m_pClient->layout() != 0L )
+			if ( m_pClient->layout() )
 			{
 				m_oldLayoutResizeMode = m_pClient->layout() ->resizeMode();
 			}
 			m_restoredRect = geometry();
 			m_pClient->setMinimumSize( 0, 0 );
 			m_pClient->setMaximumSize( 0, 0 );
-			if ( m_pClient->layout() != 0L )
+			if ( m_pClient->layout() )
 			{
 				m_pClient->layout() ->setResizeMode( TQLayout::FreeResize );
 			}
@@ -650,12 +650,12 @@ void KMdiChildFrm::setState( MdiWindowState state, bool /*bAnimate*/ )
 	}
 
 	KMdiChildFrm* pTopFrame = m_pManager->topChild();
-	KMdiChildView* pTopChild = 0L;
-	if ( pTopFrame != 0L )
+	KMdiChildView* pTopChild = nullptr;
+	if ( pTopFrame )
 	{
 		pTopChild = pTopFrame->m_pClient;
 	}
-	if ( ( pTopChild != 0L ) && pTopChild->isMaximized() )
+	if ( pTopChild && pTopChild->isMaximized() )
 	{
 		m_pManager->setMinimumSize( pTopChild->minimumWidth(), pTopChild->minimumHeight() );
 		/// @todo: setting the maximum size doesn't work properly - fix this later
@@ -756,11 +756,11 @@ void KMdiChildFrm::setClient( KMdiChildView *w, bool bAutomaticResize )
 	TQObjectListIt it( *list );          // iterate over the buttons
 	TQObject * obj;
 	int i = 1;
-	while ( ( obj = it.current() ) != 0 )
+	while (( obj = it.current() ) != nullptr)
 	{ // for each found object...
 		++it;
 		TQWidget* widg = ( TQWidget* ) obj;
-		if ( widg->name( 0 ) == 0 )
+		if ( !widg->name( nullptr ) )
 		{
 			TQString tmpStr;
 			tmpStr.setNum( i );
@@ -823,12 +823,12 @@ void KMdiChildFrm::unsetClient( TQPoint positionOffset )
 	// get name of focused child widget
 	TQWidget* focusedChildWidget = m_pClient->focusedChildWidget();
 	const char* nameOfFocusedWidget = "";
-	if ( focusedChildWidget != 0 )
+	if ( focusedChildWidget )
 		nameOfFocusedWidget = focusedChildWidget->name();
 
 	TQSize mins = m_pClient->minimumSize();
 	TQSize maxs = m_pClient->maximumSize();
-	m_pClient->reparent( 0, 0, mapToGlobal( pos() ) - pos() + positionOffset, isVisible() );
+	m_pClient->reparent( nullptr, 0, mapToGlobal( pos() ) - pos() + positionOffset, isVisible() );
 	m_pClient->setMinimumSize( mins.width(), mins.height() );
 	m_pClient->setMaximumSize( maxs.width(), maxs.height() );
 
@@ -836,9 +836,9 @@ void KMdiChildFrm::unsetClient( TQPoint positionOffset )
 	TQObjectList *list = m_pClient->queryList( "TQWidget" );
 	TQObjectListIt it( *list );          // iterate over all child widgets of child frame
 	TQObject * obj;
-	TQWidget* firstFocusableChildWidget = 0;
-	TQWidget* lastFocusableChildWidget = 0;
-	while ( ( obj = it.current() ) != 0 )
+	TQWidget* firstFocusableChildWidget = nullptr;
+	TQWidget* lastFocusableChildWidget = nullptr;
+	while (( obj = it.current() ) != nullptr)
 	{ // for each found object...
 		TQWidget * widg = ( TQWidget* ) obj;
 		++it;
@@ -853,7 +853,7 @@ void KMdiChildFrm::unsetClient( TQPoint positionOffset )
 		// get first and last focusable widget
 		if ( ( widg->focusPolicy() == TQWidget::StrongFocus ) || ( widg->focusPolicy() == TQWidget::TabFocus ) )
 		{
-			if ( firstFocusableChildWidget == 0 )
+			if ( !firstFocusableChildWidget )
 				firstFocusableChildWidget = widg;  // first widget
 			lastFocusableChildWidget = widg; // last widget
 		
@@ -862,7 +862,7 @@ void KMdiChildFrm::unsetClient( TQPoint positionOffset )
 		{
 			if ( widg->focusPolicy() == TQWidget::WheelFocus )
 			{
-				if ( firstFocusableChildWidget == 0 )
+				if ( !firstFocusableChildWidget )
 					firstFocusableChildWidget = widg;  // first widget
 				lastFocusableChildWidget = widg; // last widget
 				//tqDebug("*** %s (%s)",widg->name(),widg->className());
@@ -880,7 +880,7 @@ void KMdiChildFrm::unsetClient( TQPoint positionOffset )
 	m_pClient->setFocusPolicy( TQWidget::ClickFocus );
 
 	// lose information about the view (because it's undocked now)
-	m_pClient = 0;
+	m_pClient = nullptr;
 }
 
 //============== linkChildren =============//
@@ -890,13 +890,13 @@ void KMdiChildFrm::linkChildren( TQDict<TQWidget::FocusPolicy>* pFocPolDict )
 	TQObjectList* list = m_pClient->queryList( "TQWidget" );
 	TQObjectListIt it( *list );          // iterate over all child widgets of child frame
 	TQObject* obj;
-	while ( ( obj = it.current() ) != 0 )
+	while (( obj = it.current() ) != nullptr)
 	{ // for each found object...
 		TQWidget* widg = ( TQWidget* ) obj;
 		++it;
 		TQWidget::FocusPolicy* pFocPol = pFocPolDict->find( widg->name() ); // remember the focus policy from before the reparent
 		
-		if ( pFocPol != 0 )
+		if ( pFocPol )
 			widg->setFocusPolicy( *pFocPol );
 		
 		if ( !( widg->inherits( "TQPopupMenu" ) ) )
@@ -940,12 +940,12 @@ TQDict<TQWidget::FocusPolicy>* KMdiChildFrm::unlinkChildren()
 	TQObjectListIt it( *list );          // iterate over all child widgets of child frame
 	TQObject * obj;
 	int i = 1;
-	while ( ( obj = it.current() ) != 0 )
+	while (( obj = it.current() ) != nullptr)
 	{ // for each found object...
 		++it;
 		TQWidget* w = ( TQWidget* ) obj;
 		// get current widget object name
-		if ( w->name( 0 ) == 0 )
+		if ( !w->name( nullptr ) )
 		{
 			TQString tmpStr;
 			tmpStr.setNum( i );
@@ -1083,7 +1083,7 @@ bool KMdiChildFrm::eventFilter( TQObject *obj, TQEvent *e )
 			// check if the receiver is really a child of this frame
 			bool bIsChild = false;
 			TQObject* pObj = obj;
-			while ( ( pObj != 0L ) && !bIsChild )
+			while ( pObj && !bIsChild )
 			{
 				bIsChild = ( pObj == this );
 				pObj = pObj->parent();
@@ -1155,13 +1155,13 @@ bool KMdiChildFrm::eventFilter( TQObject *obj, TQEvent *e )
 			// if we lost a child we uninstall ourself as event filter for the lost
 			// child and its children
 			TQObject* pLostChild = ( ( TQChildEvent* ) e )->child();
-			if ( ( pLostChild != 0L )   /*&& (pLostChild->inherits("TQWidget"))*/ )
+			if ( pLostChild   /*&& (pLostChild->inherits("TQWidget"))*/ )
 			{
 				TQObjectList* list = pLostChild->queryList();
 				list->insert( 0, pLostChild );        // add the lost child to the list too, just to save code
 				TQObjectListIt it( *list );          // iterate over all lost child widgets
 				TQObject* obj;
-				while ( ( obj = it.current() ) != 0 )
+				while (( obj = it.current() ) != nullptr)
 				{ // for each found object...
 					TQWidget* widg = ( TQWidget* ) obj;
 					++it;
@@ -1177,14 +1177,14 @@ bool KMdiChildFrm::eventFilter( TQObject *obj, TQEvent *e )
 			// child and its children (as we did when we got our client).
 			// XXX see linkChildren() and focus policy stuff
 			TQObject* pNewChild = ( ( TQChildEvent* ) e ) ->child();
-			if ( ( pNewChild != 0L ) && ::tqt_cast<TQWidget*>( pNewChild ) )
+			if ( pNewChild && ::tqt_cast<TQWidget*>( pNewChild ) )
 			{
 				TQWidget * pNewWidget = static_cast<TQWidget*>( pNewChild );
 				TQObjectList *list = pNewWidget->queryList( "TQWidget" );
 				list->insert( 0, pNewChild );         // add the new child to the list too, just to save code
 				TQObjectListIt it( *list );          // iterate over all new child widgets
 				TQObject * obj;
-				while ( ( obj = it.current() ) != 0 )
+				while (( obj = it.current() ) != nullptr)
 				{ // for each found object...
 					TQWidget * widg = ( TQWidget* ) obj;
 					++it;
@@ -1227,8 +1227,8 @@ void KMdiChildFrm::setMinimumSize ( int minw, int minh )
 
 TQPopupMenu* KMdiChildFrm::systemMenu() const
 {
-	if ( m_pSystemMenu == 0 )
-		return 0;
+	if ( !m_pSystemMenu )
+		return nullptr;
 
 	m_pSystemMenu->clear();
 

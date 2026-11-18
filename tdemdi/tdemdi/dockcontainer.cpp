@@ -65,7 +65,7 @@ DockContainer::DockContainer(TQWidget *parent, TQWidget *win, int position, int 
   m_previousTab=-1;
   m_separatorPos = 18000;
   m_movingState=NotMoving;
-  m_startEvent=0;
+  m_startEvent=nullptr;
   kdDebug(760)<<"DockContainer created"<<endl;
 
   TQBoxLayout *l;
@@ -272,7 +272,7 @@ bool DockContainer::eventFilter( TQObject *obj, TQEvent *event )
 			m_movingState=NotMoving;
 			TQApplication::postEvent(m_dragPanel,new TQMouseEvent(* ( (TQMouseEvent*)event)));
 			delete m_startEvent;
-			m_startEvent=0;
+			m_startEvent=nullptr;
 		}
 		break;
       case TQEvent::MouseMove:
@@ -483,7 +483,7 @@ void DockContainer::save(TDEConfig* cfg,const TQString& group_or_prefix)
   TQPtrListIterator<KMultiTabBarTab> it(*tl);
   TQStringList::Iterator it2=itemNames.begin();
   int i=0;
-  for (;it.current()!=0;++it,++it2)
+  for (;it.current();++it,++it2)
   {
 //    cfg->writeEntry(TQString("widget%1").arg(i),m_ws->widget(it.current()->id())->name());
     cfg->writeEntry(TQString("widget%1").arg(i),(*it2));
@@ -548,7 +548,7 @@ void DockContainer::load(TDEConfig* cfg,const TQString& group_or_prefix)
     parentDockWidget()->setForcedFixedWidth(m_tb->width());
   else
     parentDockWidget()->setForcedFixedHeight(m_tb->height());
-  for (;it1.current()!=0;++it1)
+  for (;it1.current();++it1)
   {
     m_tb->setTab(it1.current()->id(),false);
   }
@@ -618,7 +618,7 @@ void DockContainer::toggle() {
 
     } else {
         kdDebug(760)<<"DockContainer::toggle(): raising tab"<<endl;
-        if (m_tb->tab(m_previousTab)==0) {
+        if (!m_tb->tab(m_previousTab)) {
             if (m_tb->tabs()->count()==0) return;
             m_previousTab=m_tb->tabs()->getFirst()->id();
         }

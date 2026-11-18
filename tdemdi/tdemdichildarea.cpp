@@ -231,7 +231,7 @@ void KMdiChildArea::resizeEvent( TQResizeEvent* e )
 	if ( child && child->state() == KMdiChildFrm::Maximized  )
 	{
 		int clientw = 0, clienth = 0;
-		if ( child->m_pClient != 0L )
+		if ( child->m_pClient )
 		{
 			clientw = child->m_pClient->width();
 			clienth = child->m_pClient->height();

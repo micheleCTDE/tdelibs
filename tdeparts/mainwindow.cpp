@@ -43,9 +43,9 @@ class MainWindowPrivate
 public:
   MainWindowPrivate()
   {
-    m_activePart = 0;
+    m_activePart = nullptr;
     m_bShellGUIActivated = false;
-    m_helpMenu = 0;
+    m_helpMenu = nullptr;
   }
   ~MainWindowPrivate()
   {
@@ -65,7 +65,7 @@ MainWindow::MainWindow( TQWidget* parent,  const char *name, WFlags f )
 }
 
 MainWindow::MainWindow( const char *name, WFlags f )
-  : TDEMainWindow( 0L, name, f )
+  : TDEMainWindow( nullptr, name, f )
 {
   d = new MainWindowPrivate();
   PartBase::setPartObject( this );

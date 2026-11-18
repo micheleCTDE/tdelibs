@@ -73,7 +73,7 @@ public:
    *               events
    * @param name   The object's name, if any.
    */
-  PartManager( TQWidget * parent, const char * name = 0L );
+  PartManager( TQWidget * parent, const char * name = nullptr );
   /**
    * Constructs a part manager.
    *
@@ -83,7 +83,7 @@ public:
    * @param parent   The parent TQObject.
    * @param name     The object's name, if any.
    */
-  PartManager( TQWidget * topLevel, TQObject *parent, const char *name = 0 );
+  PartManager( TQWidget * topLevel, TQObject *parent, const char *name = nullptr );
   virtual ~PartManager();
 
   /**
@@ -174,7 +174,7 @@ public:
    * @p widget can be used to specify which widget was responsible for the activation.
    * This is important if you have multiple views for a document/part, like in KOffice.
    */
-  virtual void setActivePart( Part *part, TQWidget *widget = 0L );
+  virtual void setActivePart( Part *part, TQWidget *widget = nullptr );
 
   /**
    * Returns the active part.
@@ -194,7 +194,7 @@ public:
    * @p widget can be used to specify which widget was responsible for the selection.
    * This is important if you have multiple views for a document/part, like in KOffice.
    */
-  virtual void setSelectedPart( Part *part, TQWidget *widget = 0L );
+  virtual void setSelectedPart( Part *part, TQWidget *widget = nullptr );
 
   /**
    * Returns the current selected part.
