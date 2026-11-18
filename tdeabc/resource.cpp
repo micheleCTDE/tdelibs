@@ -198,7 +198,7 @@ bool Resource::ConstIterator::operator!=( const ConstIterator &it )
 
 
 Resource::Resource( const TDEConfig *config )
-  : KRES::Resource( config ), mAddressBook( 0 )
+  : KRES::Resource( config ), mAddressBook( nullptr )
 {
 }
 

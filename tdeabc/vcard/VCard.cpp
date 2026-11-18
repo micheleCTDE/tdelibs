@@ -229,14 +229,14 @@ VCard::_assemble()
 VCard::has(EntityType t)
 {
 	parse();
-	return contentLine(t) == 0 ? false : true;
+	return contentLine(t) != nullptr;
 }
 
 	bool
 VCard::has(const TQCString & s)
 {
 	parse();
-	return contentLine(s) == 0 ? false : true;
+	return contentLine(s) != nullptr;
 }
 
 	void
@@ -265,7 +265,7 @@ VCard::contentLine(EntityType t)
 		if (it.current()->entityType() == t)
 			return it.current();
 
-	return 0;
+	return nullptr;
 }
 
 	ContentLine *
@@ -278,6 +278,6 @@ VCard::contentLine(const TQCString & s)
 		if (it.current()->entityType() == EntityNameToEntityType(s))
 			return it.current();
 
-	return 0;
+	return nullptr;
 }
 

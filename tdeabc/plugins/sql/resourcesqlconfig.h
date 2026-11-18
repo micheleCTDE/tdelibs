@@ -33,7 +33,7 @@ class ResourceSqlConfig : public ResourceConfigWidget
   TQ_OBJECT
 
 public:
-  ResourceSqlConfig( TQWidget* parent = 0, const char* name = 0 );
+  ResourceSqlConfig( TQWidget* parent = nullptr, const char* name = nullptr );
 
 public slots:
   void loadSettings( TDEConfig *config );

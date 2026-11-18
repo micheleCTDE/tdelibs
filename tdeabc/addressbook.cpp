@@ -92,7 +92,7 @@ AddressBook::Iterator &AddressBook::Iterator::operator=( const AddressBook::Iter
 AddressBook::Iterator::~Iterator()
 {
   delete d;
-  d = 0;
+  d = nullptr;
 }
 
 const Addressee &AddressBook::Iterator::operator*() const
@@ -219,7 +219,7 @@ AddressBook::ConstIterator &AddressBook::ConstIterator::operator=( const Address
 AddressBook::ConstIterator::~ConstIterator()
 {
   delete d;
-  d = 0;
+  d = nullptr;
 }
 
 const Addressee &AddressBook::ConstIterator::operator*() const
@@ -304,8 +304,8 @@ bool AddressBook::ConstIterator::operator!=( const ConstIterator &it )
 AddressBook::AddressBook()
   : d( new AddressBookData )
 {
-  d->mErrorHandler = 0;
-  d->mConfig = 0;
+  d->mErrorHandler = nullptr;
+  d->mConfig = nullptr;
   d->mManager = new KRES::Manager<Resource>( "contact" );
   d->end.d->mResources = TQValueList<Resource*>();
   d->end.d->mCurrRes = -1;
@@ -314,9 +314,9 @@ AddressBook::AddressBook()
 AddressBook::AddressBook( const TQString &config )
   : d( new AddressBookData )
 {
-  d->mErrorHandler = 0;
+  d->mErrorHandler = nullptr;
   if ( config.isEmpty() )
-    d->mConfig = 0;
+    d->mConfig = nullptr;
   else
     d->mConfig = new TDEConfig( config );
   d->mManager = new KRES::Manager<Resource>( "contact" );
@@ -327,10 +327,10 @@ AddressBook::AddressBook( const TQString &config )
 
 AddressBook::~AddressBook()
 {
-  delete d->mManager; d->mManager = 0;
-  delete d->mConfig; d->mConfig = 0;
-  delete d->mErrorHandler; d->mErrorHandler = 0;
-  delete d; d = 0;
+  delete d->mManager; d->mManager = nullptr;
+  delete d->mConfig; d->mConfig = nullptr;
+  delete d->mErrorHandler; d->mErrorHandler = nullptr;
+  delete d; d = nullptr;
 }
 
 bool AddressBook::load()
@@ -496,13 +496,13 @@ Ticket *AddressBook::requestSaveTicket( Resource *resource )
   for ( it = d->mManager->activeBegin(); it != d->mManager->activeEnd(); ++it ) {
     if ( (*it) == resource ) {
       if ( (*it)->readOnly() || !(*it)->isOpen() )
-        return 0;
+        return nullptr;
       else
         return (*it)->requestSaveTicket();
     }
   }
 
-  return 0;
+  return nullptr;
 }
 
 void AddressBook::releaseSaveTicket( Ticket *ticket )
@@ -518,7 +518,7 @@ void AddressBook::releaseSaveTicket( Ticket *ticket )
 void AddressBook::insertAddressee( const Addressee &a )
 {
   Resource *resource = a.resource();
-  if ( resource == 0 )
+  if ( !resource )
     resource = standardResource();
 
   Resource::Iterator it;
@@ -529,7 +529,7 @@ void AddressBook::insertAddressee( const Addressee &a )
     if ( fAddr != a )
       addr.setRevision( TQDateTime::currentDateTime() );
     else {
-      if ( fAddr.resource() == 0 ) {
+      if ( !fAddr.resource() ) {
         fAddr.setResource( resource );
         //NOTE: Should we have setChanged( true ) here?
         resource->insertAddressee( fAddr );
@@ -729,9 +729,9 @@ bool AddressBook::removeResource( Resource *resource )
   resource->close();
 
   if ( resource == standardResource() )
-    d->mManager->setStandardResource( 0 );
+    d->mManager->setStandardResource( nullptr );
 
-  resource->setAddressBook( 0 );
+  resource->setAddressBook( nullptr );
 
   disconnect( resource, TQ_SIGNAL( loadingFinished( Resource* ) ),
               this, TQ_SLOT( resourceLoadingFinished( Resource* ) ) );

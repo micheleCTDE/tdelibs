@@ -129,7 +129,7 @@ DistributionListManager::~DistributionListManager()
   mLists.clear();
 
   delete d;
-  d = 0;
+  d = nullptr;
 }
 
 DistributionList *DistributionListManager::list( const TQString &name )
@@ -139,7 +139,7 @@ DistributionList *DistributionListManager::list( const TQString &name )
     if ( list->name() == name ) return list;
   }
 
-  return 0;
+  return nullptr;
 }
 
 void DistributionListManager::insert( DistributionList *l )
@@ -267,7 +267,7 @@ bool DistributionListManager::save()
   return true;
 }
 
-DistributionListWatcher* DistributionListWatcher::mSelf = 0;
+DistributionListWatcher* DistributionListWatcher::mSelf = nullptr;
 
 DistributionListWatcher::DistributionListWatcher()
  : TQObject( tqApp, "DistributionListWatcher" )
@@ -282,7 +282,7 @@ DistributionListWatcher::DistributionListWatcher()
 DistributionListWatcher::~DistributionListWatcher()
 {
   delete mDirWatch;
-  mDirWatch = 0;
+  mDirWatch = nullptr;
 }
 
 DistributionListWatcher *DistributionListWatcher::self()

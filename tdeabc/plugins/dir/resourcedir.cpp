@@ -68,7 +68,7 @@ ResourceDir::ResourceDir( const TDEConfig *config )
 }
 
 ResourceDir::ResourceDir( const TQString &path, const TQString &format )
-  : Resource( 0 ), mAsynchronous( false )
+  : Resource( nullptr ), mAsynchronous( false )
 {
   init( path, format );
 }
@@ -85,7 +85,7 @@ void ResourceDir::init( const TQString &path, const TQString &format )
     mFormat = factory->format( mFormatName );
   }
 
-  mLock = 0;
+  mLock = nullptr;
 
   connect( &mDirWatch, TQ_SIGNAL( dirty(const TQString&) ), TQ_SLOT( pathChanged() ) );
   connect( &mDirWatch, TQ_SIGNAL( created(const TQString&) ), TQ_SLOT( pathChanged() ) );
@@ -97,7 +97,7 @@ void ResourceDir::init( const TQString &path, const TQString &format )
 ResourceDir::~ResourceDir()
 {
   delete mFormat;
-  mFormat = 0;
+  mFormat = nullptr;
 }
 
 void ResourceDir::writeConfig( TDEConfig *config )
@@ -116,7 +116,7 @@ Ticket *ResourceDir::requestSaveTicket()
 {
   kdDebug(5700) << "ResourceDir::requestSaveTicket()" << endl;
 
-  if ( !addressBook() ) return 0;
+  if ( !addressBook() ) return nullptr;
 
   delete mLock;
   mLock = new Lock( mPath );
@@ -127,7 +127,7 @@ Ticket *ResourceDir::requestSaveTicket()
     addressBook()->error( mLock->error() );
     kdDebug(5700) << "ResourceFile::requestSaveTicket(): Unable to lock path '"
                   << mPath << "': " << mLock->error() << endl;
-    return 0;
+    return nullptr;
   }
 
   return createTicket( this );
@@ -138,7 +138,7 @@ void ResourceDir::releaseSaveTicket( Ticket *ticket )
   delete ticket;
   
   delete mLock;
-  mLock = 0;
+  mLock = nullptr;
 }
 
 bool ResourceDir::doOpen()

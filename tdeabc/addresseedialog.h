@@ -91,7 +91,7 @@ class KABC_EXPORT AddresseeDialog : public KDialogBase
       @param parent parent widget
       @param multiple if true, indicates a multiple selection.
     */
-    AddresseeDialog( TQWidget *parent=0, bool multiple=false );
+    AddresseeDialog( TQWidget *parent=nullptr, bool multiple=false );
 
     /**
       Destructor.

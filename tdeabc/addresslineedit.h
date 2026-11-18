@@ -52,7 +52,7 @@ class KABC_EXPORT AddressLineEdit : public KLineEdit
   TQ_OBJECT
 public:
   AddressLineEdit(TQWidget* parent, bool useCompletion = true,
-		const char *name = 0L);
+		const char *name = nullptr);
   virtual ~AddressLineEdit();
 
   /**

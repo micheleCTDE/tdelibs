@@ -54,7 +54,7 @@ class TDERESOURCES_EXPORT ConfigPage : public TQWidget, public ManagerObserver<R
   TQ_OBJECT
 
   public:
-    ConfigPage( TQWidget *parent = 0, const char *name = 0 );
+    ConfigPage( TQWidget *parent = nullptr, const char *name = nullptr );
     virtual ~ConfigPage();
 
     void load();

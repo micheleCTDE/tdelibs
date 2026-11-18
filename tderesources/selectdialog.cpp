@@ -86,26 +86,26 @@ Resource *SelectDialog::resource()
   if ( mResourceId->currentItem() != -1 )
     return mResourceMap[ mResourceId->currentItem() ];
   else
-    return 0;
+    return nullptr;
 }
 
 Resource *SelectDialog::getResource( TQPtrList<Resource> list, TQWidget *parent )
 {
   if ( list.count() == 0 ) {
     KMessageBox::error( parent, i18n( "There is no resource available!" ) );
-    return 0;
+    return nullptr;
   }
 
   if ( list.count() == 1 ) return list.first();
 
   // the following lines will return a writeable resource if only _one_ writeable
   // resource exists
-  Resource *found = 0;
+  Resource *found = nullptr;
   Resource *it = list.first();
   while ( it ) {
     if ( !it->readOnly() ) {
       if ( found ) {
-        found = 0;
+        found = nullptr;
 	break;
       } else
         found = it;
@@ -118,5 +118,5 @@ Resource *SelectDialog::getResource( TQPtrList<Resource> list, TQWidget *parent 
 
   SelectDialog dlg( list, parent );
   if ( dlg.exec() == KDialog::Accepted ) return dlg.resource();
-  else return 0;
+  else return nullptr;
 }

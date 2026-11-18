@@ -133,7 +133,7 @@ class KABC_EXPORT AddressBook : public TQObject
               otherwise.
       @see save()
      */
-    Ticket *requestSaveTicket( Resource *resource = 0 );
+    Ticket *requestSaveTicket( Resource *resource = nullptr );
 
     /**
       Releases the ticket requested previously with requestSaveTicket().

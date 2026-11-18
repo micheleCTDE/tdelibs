@@ -50,7 +50,7 @@ class KABC_EXPORT LdapObject
 {
   public:
     LdapObject()
-      : dn( TQString::null ), client( 0 ) {}
+      : dn( TQString::null ), client( nullptr ) {}
     explicit LdapObject( const TQString& _dn, LdapClient* _cl ) : dn( _dn ), client( _cl ) {}
     LdapObject( const LdapObject& that ) { assign( that ); }
 
@@ -87,7 +87,7 @@ class KABC_EXPORT LdapClient : public TQObject
   TQ_OBJECT
 
   public:
-    LdapClient( TQObject* parent = 0, const char* name = 0 );
+    LdapClient( TQObject* parent = nullptr, const char* name = nullptr );
     virtual ~LdapClient();
 
     /*! returns true if there is a query running */

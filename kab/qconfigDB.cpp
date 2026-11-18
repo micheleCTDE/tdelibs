@@ -1434,7 +1434,7 @@ Section::add(const TQCString& name)
       return false;
     }
   section=new Section; // create an empty section
-  if(section==0)
+  if(!section)
     {
 	kdDebug() << "Section::add: out of memory." << endl;
       return false;
@@ -1810,7 +1810,7 @@ Section::noOfSections()
 
 QConfigDB::QConfigDB(TQWidget* parent, const char* name)
   : TQWidget(parent, name),
-    timer(0),
+    timer(nullptr),
     readonly(true),
     locked(false),
     mtime(new TQDateTime)
@@ -1826,9 +1826,9 @@ QConfigDB::~QConfigDB()
   // ############################################################################
   // disconnect();
   // -----
-  if(timer!=0)
+  if(timer)
     {
-      delete timer; timer=0;
+      delete timer; timer=nullptr;
     }
   if(!clear()) // this will emit changed() a last time
     {
@@ -2218,14 +2218,14 @@ QConfigDB::watch(bool state)
   // ############################################################################
   if(state)
     { // start timer
-      if(timer==0)
+      if(!timer)
 	{
 	  timer=new TQTimer(this);
 	  connect(timer, TQ_SIGNAL(timeout()), TQ_SLOT(checkFileChanged()));
 	}
       timer->start(1000);
     } else { // stop timer
-      if(timer!=0)
+      if(timer)
 	{
 	  timer->stop();
 	}
@@ -2478,7 +2478,7 @@ QConfigDB::save(const char* header, bool force)
 	  TQTextStream stream(&file);
 	  stream.setEncoding(TQTextStream::Latin1); // no conversion
 	  // -----
-	  if(header!=0)
+	  if(header)
 	    {
 	      stream << "# " << header << endl;
 	    }

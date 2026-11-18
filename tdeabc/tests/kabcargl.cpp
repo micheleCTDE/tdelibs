@@ -36,7 +36,7 @@ using namespace TDEABC;
 int main(int argc,char **argv)
 {
   TDEAboutData aboutData("tdeabcargl","Fix broken pre3.0rc3 format","0.1");
-  aboutData.addAuthor("Cornelius Schumacher", 0, "schumacher@kde.org");
+  aboutData.addAuthor("Cornelius Schumacher", nullptr, "schumacher@kde.org");
 
   TDECmdLineArgs::init(argc,argv,&aboutData);
 

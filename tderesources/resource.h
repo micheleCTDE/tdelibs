@@ -130,7 +130,7 @@ class ResourceExampleConfig : public KRES::ResourceConfigWidget
 {
     TQ_OBJECT
   public:
-    ResourceExampleConfig( TQWidget *parent = 0, const char *name = 0 );
+    ResourceExampleConfig( TQWidget *parent = nullptr, const char *name = nullptr );
 
   public slots:
     virtual void loadSettings( KRES::Resource *resource);
@@ -396,7 +396,7 @@ class TDERESOURCES_EXPORT PluginFactoryBase : public KLibFactory
       Q_UNUSED(name);
       Q_UNUSED(className);
       Q_UNUSED(args);
-      return 0;
+      return nullptr;
     }
 };
 

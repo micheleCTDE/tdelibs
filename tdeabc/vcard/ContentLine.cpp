@@ -66,7 +66,7 @@ using namespace VCARD;
 
 ContentLine::ContentLine()
 	:	Entity(),
-		value_(0),
+		value_(nullptr),
 		paramType_( ParamUnknown ),
 		valueType_( ValueUnknown ),
 		entityType_( EntityUnknown )
@@ -87,7 +87,7 @@ ContentLine::ContentLine(const ContentLine & x)
 
 ContentLine::ContentLine(const TQCString & s)
 	:	Entity(s),
-		value_(0),
+		value_(nullptr),
 		paramType_( ParamUnknown ),
 		valueType_( ValueUnknown ),
 		entityType_( EntityUnknown )
@@ -111,7 +111,7 @@ ContentLine::operator = (const TQCString & s)
 {
 	Entity::operator = (s);
 	delete value_;
-	value_ = 0;
+	value_ = nullptr;
 	return *this;
 }
 
@@ -131,7 +131,7 @@ ContentLine::operator == (ContentLine & x)
 ContentLine::~ContentLine()
 {
 	delete value_;
-	value_ = 0;
+	value_ = nullptr;
 }
 
 	void
@@ -268,7 +268,7 @@ ContentLine::_assemble()
 		line += ";" + it.current()->asString();
 	
 	vDebug("Adding value");
-	if (value_ != 0)
+	if (value_)
 		line += ":" + value_->asString();
 	else {
 		vDebug("No value");
@@ -295,7 +295,7 @@ ContentLine::clear()
 	name_.truncate(0);
 	paramList_.clear();
         delete value_;
-	value_ = 0;
+	value_ = nullptr;
 	paramType_ = ParamUnknown;
 	valueType_ = ValueUnknown;
 	entityType_ = EntityUnknown;

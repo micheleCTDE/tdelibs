@@ -184,7 +184,7 @@ DistributionListEditor::~DistributionListEditor()
 void DistributionListEditor::slotSelectionEntryViewChanged()
 {
     EditEntryItem *entryItem = dynamic_cast<EditEntryItem *>( mEntryView->selectedItem() );
-    bool state = (entryItem != 0L);
+    bool state = (entryItem != nullptr);
 
     changeEmailButton->setEnabled(state);
     removeEntryButton->setEnabled(state);
@@ -278,7 +278,7 @@ void DistributionListEditor::updateEntryView()
     new EditEntryItem( mEntryView, (*it).addressee, (*it).email );
   }
    EditEntryItem *entryItem = dynamic_cast<EditEntryItem *>( mEntryView->selectedItem() );
-   bool state = (entryItem != 0L);
+   bool state = (entryItem != nullptr);
 
    changeEmailButton->setEnabled(state);
    removeEntryButton->setEnabled(state);
@@ -305,6 +305,6 @@ void DistributionListEditor::slotSelectionAddresseeViewChanged()
 {
     AddresseeItem *addresseeItem =
         dynamic_cast<AddresseeItem *>( mAddresseeView->selectedItem() );
-    bool state = (addresseeItem != 0L);
+    bool state = (addresseeItem != nullptr);
     addEntryButton->setEnabled( state && !mNameCombo->currentText().isEmpty());
 }

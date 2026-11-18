@@ -47,7 +47,7 @@ class KABC_EXPORT ResourceLDAPTDEIOConfig : public KRES::ConfigWidget
   TQ_OBJECT
 
   public:
-    ResourceLDAPTDEIOConfig( TQWidget* parent = 0, const char* name = 0 );
+    ResourceLDAPTDEIOConfig( TQWidget* parent = nullptr, const char* name = nullptr );
 
   public slots:
     void loadSettings( KRES::Resource* );
@@ -72,7 +72,7 @@ class AttributesDialog : public KDialogBase
 
   public:
     AttributesDialog( const TQMap<TQString, TQString> &attributes, int rdnprefix,
-                      TQWidget *parent, const char *name = 0 );
+                      TQWidget *parent, const char *name = nullptr );
     ~AttributesDialog();
 
     TQMap<TQString, TQString> attributes() const;
@@ -97,7 +97,7 @@ class OfflineDialog : public KDialogBase
 
   public:
     OfflineDialog( bool autoCache, int cachePolicy, const KURL &src, 
-      const TQString &dst, TQWidget *parent, const char *name = 0 );
+      const TQString &dst, TQWidget *parent, const char *name = nullptr );
     ~OfflineDialog();
 
     int cachePolicy() const;

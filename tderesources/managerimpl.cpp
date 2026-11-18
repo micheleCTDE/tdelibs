@@ -40,8 +40,8 @@ using namespace KRES;
 ManagerImpl::ManagerImpl( ManagerNotifier *notifier, const TQString &family )
   : DCOPObject( "ManagerIface_" + family.utf8() ),
     mNotifier( notifier ),
-    mFamily( family ), mConfig( 0 ), mStdConfig( 0 ), mStandard( 0 ),
-    mFactory( 0 ), mConfigRead( false )
+    mFamily( family ), mConfig( nullptr ), mStdConfig( nullptr ), mStandard( nullptr ),
+    mFactory( nullptr ), mConfigRead( false )
 {
   kdDebug(5650) << "ManagerImpl::ManagerImpl()" << endl;
 
@@ -107,7 +107,7 @@ void ManagerImpl::readConfig( TDEConfig *cfg )
     mConfig = cfg;
   }
 
-  mStandard = 0;
+  mStandard = nullptr;
 
   mConfig->setGroup( "General" );
 
@@ -181,7 +181,7 @@ void ManagerImpl::add( Resource *resource )
 
 void ManagerImpl::remove( Resource *resource )
 {
-  if ( mStandard == resource ) mStandard = 0;
+  if ( mStandard == resource ) mStandard = nullptr;
   removeResource( resource );
 
   mResources.remove( resource );
@@ -274,7 +274,7 @@ void ManagerImpl::dcopKResourceDeleted( TQString managerId, TQString resourceId 
     kdDebug(5650) << "Removing item from mResources" << endl;
     // Now delete item
     if ( mStandard == resource )
-      mStandard = 0;
+      mStandard = nullptr;
     mResources.remove( resource );
   } else
     kdError() << "Received DCOP: resource deleted for unknown resource "
@@ -328,7 +328,7 @@ Resource *ManagerImpl::readResourceConfig( const TQString &identifier,
 
   if ( !mFactory ) {
     kdError(5650) << "ManagerImpl::readResourceConfig: mFactory is 0. Did the app forget to call readConfig?" << endl;
-    return 0;
+    return nullptr;
   }
 
   mConfig->setGroup( "Resource_" + identifier );
@@ -338,7 +338,7 @@ Resource *ManagerImpl::readResourceConfig( const TQString &identifier,
   Resource *resource = mFactory->resource( type, mConfig );
   if ( !resource ) {
     kdDebug(5650) << "Failed to create resource with id " << identifier << endl;
-    return 0;
+    return nullptr;
   }
 
   if ( resource->identifier().isEmpty() )
@@ -439,7 +439,7 @@ Resource *ManagerImpl::getResource( const TQString &identifier )
     if ( (*it)->identifier() == identifier )
       return *it;
   }
-  return 0;
+  return nullptr;
 }
 
 TQString ManagerImpl::defaultConfigFile( const TQString &family )

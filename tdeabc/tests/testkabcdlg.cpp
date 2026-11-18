@@ -12,7 +12,7 @@ using namespace TDEABC;
 
 static const TDECmdLineOptions options[] =
 {
-  {"multiple", I18N_NOOP("Allow selection of multiple addressees"), 0},
+  {"multiple", I18N_NOOP("Allow selection of multiple addressees"), nullptr},
   TDECmdLineLastOption
 };
 
@@ -26,14 +26,14 @@ int main(int argc,char **argv)
 
   TDECmdLineArgs *args = TDECmdLineArgs::parsedArgs();
   if (args->isSet("multiple")) {
-    Addressee::List al = AddresseeDialog::getAddressees( 0 );
+    Addressee::List al = AddresseeDialog::getAddressees( nullptr );
     Addressee::List::ConstIterator it;
     kdDebug() << "Selected Addressees:" << endl;
     for( it = al.begin(); it != al.end(); ++it ) {
       kdDebug() << "  " << (*it).fullEmail() << endl;
     }
   } else {
-    Addressee a = AddresseeDialog::getAddressee( 0 );
+    Addressee a = AddresseeDialog::getAddressee( nullptr );
   
     if ( !a.isEmpty() ) {
       kdDebug() << "Selected Addressee:" << endl;

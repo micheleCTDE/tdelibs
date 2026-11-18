@@ -35,8 +35,8 @@
 
 static const TDECmdLineOptions options[] =
 {
-  {"vcard21", I18N_NOOP("vCard 2.1"), 0},
-  {"+inputfile", I18N_NOOP("Input file"), 0},
+  {"vcard21", I18N_NOOP("vCard 2.1"), nullptr},
+  {"+inputfile", I18N_NOOP("Input file"), nullptr},
   TDECmdLineLastOption
 };
 
@@ -45,7 +45,7 @@ int main( int argc, char **argv )
   TDEApplication::disableAutoDcopRegistration();
 
   TDEAboutData aboutData( "testread", "vCard test reader", "0.1" );
-  aboutData.addAuthor( "Cornelius Schumacher", 0, "schumacher@kde.org" );
+  aboutData.addAuthor( "Cornelius Schumacher", nullptr, "schumacher@kde.org" );
 
   TDECmdLineArgs::init( argc, argv, &aboutData );
   TDECmdLineArgs::addCmdLineOptions( options );

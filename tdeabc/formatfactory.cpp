@@ -32,7 +32,7 @@
 
 using namespace TDEABC;
 
-FormatFactory *FormatFactory::mSelf = 0;
+FormatFactory *FormatFactory::mSelf = nullptr;
 static KStaticDeleter<FormatFactory> factoryDeleter;
 
 FormatFactory *FormatFactory::self()
@@ -101,17 +101,17 @@ TQStringList FormatFactory::formats()
 FormatInfo *FormatFactory::info( const TQString &type )
 {
   if ( type.isEmpty() )
-    return 0;
+    return nullptr;
   else
     return mFormatList[ type ];
 }
 
 FormatPlugin *FormatFactory::format( const TQString& type )
 {
-  FormatPlugin *format = 0;
+  FormatPlugin *format = nullptr;
 
   if ( type.isEmpty() )
-    return 0;
+    return nullptr;
 
   if ( type == "vcard" ) {
     format = new VCardFormatPlugin;
@@ -123,12 +123,12 @@ FormatPlugin *FormatFactory::format( const TQString& type )
 
   FormatInfo *fi = mFormatList[ type ];
   if (!fi)
-	  return 0;
+	  return nullptr;
   TQString libName = fi->library;
 
   KLibrary *library = openLibrary( libName );
   if ( !library )
-    return 0;
+    return nullptr;
 
   void *format_func = library->symbol( "format" );
 
@@ -139,7 +139,7 @@ FormatPlugin *FormatFactory::format( const TQString& type )
     format->setDescriptionLabel( fi->descriptionLabel );
   } else {
     kdDebug( 5700 ) << "'" << libName << "' is not a format plugin." << endl;
-    return 0;
+    return nullptr;
   }
 
   return format;
@@ -148,20 +148,20 @@ FormatPlugin *FormatFactory::format( const TQString& type )
 
 KLibrary *FormatFactory::openLibrary( const TQString& libName )
 {
-  KLibrary *library = 0;
+  KLibrary *library = nullptr;
 
   TQString path = KLibLoader::findLibrary( TQFile::encodeName( libName ) );
 
   if ( path.isEmpty() ) {
     kdDebug( 5700 ) << "No format plugin library was found!" << endl;
-    return 0;
+    return nullptr;
   }
 
   library = KLibLoader::self()->library( TQFile::encodeName( path ) );
 
   if ( !library ) {
     kdDebug( 5700 ) << "Could not load library '" << libName << "'" << endl;
-    return 0;
+    return nullptr;
   }
 
   return library;

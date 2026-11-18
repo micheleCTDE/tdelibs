@@ -79,7 +79,7 @@ public:
    * @param parent The TQWidget pointer to the parent widget.
    * @param name The widgets name (used for debugging)
    */
-  KabAPI(TQWidget* parent=0, const char* name=0);
+  KabAPI(TQWidget* parent=nullptr, const char* name=nullptr);
   /**
    * You must call init before accessing the database. init opens the
    * database file (usually $HOME/.trinity/share/apps/kab/addressbook.database)

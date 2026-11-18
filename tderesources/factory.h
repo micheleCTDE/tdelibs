@@ -77,7 +77,7 @@ class TDERESOURCES_EXPORT Factory
      * @param type   The type of the resource, returned by typeNames()
      * @param parent The parent widget
      */
-    ConfigWidget *configWidget( const TQString& type, TQWidget *parent = 0 );
+    ConfigWidget *configWidget( const TQString& type, TQWidget *parent = nullptr );
 
     /**
      * Returns a pointer to a resource object or a null pointer

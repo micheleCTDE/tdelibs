@@ -40,7 +40,7 @@ extern "C"
 }
 
 ResourceSql::ResourceSql( AddressBook *ab, const TDEConfig *config )
-  : Resource( ab ), mDb( 0 )
+  : Resource( ab ), mDb( nullptr )
 {
   TQString user, password, db, host;
 
@@ -54,7 +54,7 @@ ResourceSql::ResourceSql( AddressBook *ab, const TDEConfig *config )
 
 ResourceSql::ResourceSql( AddressBook *ab, const TQString &user,
     const TQString &password, const TQString &db, const TQString &host )
-  : Resource( ab ), mDb( 0 )
+  : Resource( ab ), mDb( nullptr )
 {
   init( user, password, db, host );
 }

@@ -491,7 +491,7 @@ Field::List Field::restoreFields( TDEConfig *cfg, const TQString &identifier )
   int custom = 0;
   TQValueList<int>::ConstIterator it;
   for( it = fieldIds.begin(); it != fieldIds.end(); ++it ) {
-    FieldImpl *f = 0;
+    FieldImpl *f = nullptr;
     if ( (*it) == FieldImpl::CustomField ) {
       TQStringList customEntry = cfg->readListEntry( "KABC_CustomEntry_" +
                                                  identifier + "_" +

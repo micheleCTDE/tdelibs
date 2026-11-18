@@ -54,7 +54,7 @@ LockWidget::LockWidget( const TQString &identifier )
   topLayout->setSpacing( KDialog::spacingHint() );
 
   if ( identifier.isEmpty() ) {
-    mLock = 0;
+    mLock = nullptr;
   } else {
     mLock = new Lock( identifier );
 
@@ -155,11 +155,11 @@ void LockWidget::unlock()
 
 static const TDECmdLineOptions options[] =
 {
-  { "a", 0, 0 },
-  { "addressbook", "Standard address book", 0 },
-  { "d", 0, 0 },
-  { "diraddressbook", "Standard address book directory resource", 0 },
-  { "+identifier", "Identifier of resource to be locked, e.g. filename", 0 },
+  { "a", nullptr, nullptr },
+  { "addressbook", "Standard address book", nullptr },
+  { "d", nullptr, nullptr },
+  { "diraddressbook", "Standard address book directory resource", nullptr },
+  { "+identifier", "Identifier of resource to be locked, e.g. filename", nullptr },
   TDECmdLineLastOption
 };
 

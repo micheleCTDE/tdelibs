@@ -94,11 +94,11 @@ namespace TDEABC {
       /** Constructs an empty configuration widget.
        * You need to call setFlags() after this.
        */
-      LdapConfigWidget( TQWidget* parent = 0, 
-        const char* name = 0, WFlags fl = 0 );
+      LdapConfigWidget( TQWidget* parent = nullptr,
+        const char* name = nullptr, WFlags fl = 0 );
       /** Constructs a configuration widget */
-      LdapConfigWidget( int flags, TQWidget* parent = 0,
-        const char* name = 0, WFlags fl = 0 );
+      LdapConfigWidget( int flags, TQWidget* parent = nullptr,
+        const char* name = nullptr, WFlags fl = 0 );
       /** Destructs a configuration widget */
       virtual ~LdapConfigWidget();
 

@@ -35,7 +35,7 @@ using namespace std;
 
 KabAPI::KabAPI(TQWidget* parent, const char* name)
   : KDialogBase(parent, name),
-    book(0),
+    book(nullptr),
     listbox(new TDEListBox(this)),
     selection(-1)
 {
@@ -57,7 +57,7 @@ int KabAPI::exec()
 {
   TQStringList names;
   // -----
-  if(book==0)
+  if(!book)
     {
       kdDebug(KAB_KDEBUG_AREA)
 	<< "KabAPI::exec: you have to call init before using the API."
@@ -87,7 +87,7 @@ int KabAPI::exec()
 AddressBook::ErrorCode KabAPI::init()
 {
   // ############################################################################
-  book=new AddressBook(0, "KABAPI::book", true);  //change parent from "this" to "0" //dsweet
+  book=new AddressBook(nullptr, "KABAPI::book", true);  //change parent from "this" to "0" //dsweet
   if(book->getState()==AddressBook::NoError)
     {
       connect(book, TQ_SIGNAL(setStatus(const TQString&)),

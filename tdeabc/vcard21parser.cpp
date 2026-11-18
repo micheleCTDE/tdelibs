@@ -212,7 +212,7 @@ TDEABC::Addressee VCard21Parser::readFromString( const TQString &data)
   TQString tmpStr;
 
   // Check if parsing failed
-  if (vCard == 0)
+  if (!vCard)
   {
      kdDebug() << "Parsing failed" << endl;
      return addressee;
@@ -527,14 +527,14 @@ VCard21ParserImpl *VCard21ParserImpl::parseVCard( const TQString& vc, int *err )
 
   if ( _err != 0 ) {
     delete vcdata;
-    return 0;
+    return nullptr;
   }
 
   return new VCard21ParserImpl( vcdata );
 }
 
 VCard21ParserImpl::VCard21ParserImpl()
-  : _vcdata( 0 )
+  : _vcdata( nullptr )
 {
 }
 
@@ -546,7 +546,7 @@ VCard21ParserImpl::VCard21ParserImpl(TQValueList<VCardLineX> *_vcd)
 VCard21ParserImpl::~VCard21ParserImpl()
 {
   delete _vcdata;
-  _vcdata = 0;
+  _vcdata = nullptr;
 }
 
 TQString VCard21ParserImpl::getValue(const TQString& name, const TQString& qualifier)

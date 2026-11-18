@@ -104,7 +104,7 @@ bool SortingTraits::GivenName::lt( const Addressee &a1, const Addressee &a2 )
 //
 //
 
-static Field *sActiveField=0;
+static Field *sActiveField=nullptr;
 
 AddresseeList::AddresseeList()
   : TQValueList<Addressee>()
@@ -234,7 +234,7 @@ void AddresseeList::sortByField( Field *field )
 
   TDEABC::Addressee::setSortMode( mode );
   qHeapSort( *this );
-  TDEABC::Addressee::setSortMode( 0 );
+  TDEABC::Addressee::setSortMode( nullptr );
 
   delete mode;
 }
@@ -246,7 +246,7 @@ void AddresseeList::sortByMode( SortMode *mode )
 
   TDEABC::Addressee::setSortMode( mode );
   qHeapSort( *this );
-  TDEABC::Addressee::setSortMode( 0 );
+  TDEABC::Addressee::setSortMode( nullptr );
 }
 
 Field*

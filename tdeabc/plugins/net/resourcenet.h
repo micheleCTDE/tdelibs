@@ -95,7 +95,7 @@ class KABC_EXPORT ResourceNet : public Resource
   private:
     bool clearAndLoad( TQFile *file );
     void saveToFile( TQFile *file );
-    bool hasTempFile() const { return mTempFile != 0; }
+    bool hasTempFile() const { return mTempFile != nullptr; }
     void abortAsyncLoading();
     void abortAsyncSaving();
     bool createLocalTempFile();

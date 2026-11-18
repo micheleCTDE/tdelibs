@@ -146,14 +146,14 @@ class KABC_EXPORT AddresseeList : public TQValueList<Addressee>
      * last used Field object will be used.
      * @param field    pointer to the Field object to be sorted by
      */
-    void sortByField( Field *field = 0 );
+    void sortByField( Field *field = nullptr );
 
     /**
      * Sorts this list by a specific sorting mode.
      * @param mode    pointer to the sorting mode object to be sorted by
      * @since 3.4
     */
-    void sortByMode( SortMode *mode = 0 );
+    void sortByMode( SortMode *mode = nullptr );
 
     /**
      * Sorts this list by its active sorting criterion. This normally is the

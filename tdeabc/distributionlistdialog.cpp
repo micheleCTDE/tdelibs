@@ -54,7 +54,7 @@ DistributionListDialog::~DistributionListDialog()
 }
 
 // TODO KDE4: Add d-pointer to EmailSelector, make sEmailMap a member variable
-static TQMap<TQWidget*,TQString> *sEmailMap = 0;
+static TQMap<TQWidget*,TQString> *sEmailMap = nullptr;
 
 EmailSelector::EmailSelector( const TQStringList &emails, const TQString &current,
                                       TQWidget *parent ) :

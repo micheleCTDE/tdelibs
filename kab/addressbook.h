@@ -435,7 +435,7 @@ public:
    * The constructor. If \e load is true, the user standard file will
    * automatically be loaded into the object.
    */
-  AddressBook(TQWidget* parent=0, const char* name=0, bool load=true);
+  AddressBook(TQWidget* parent=nullptr, const char* name=nullptr, bool load=true);
   ~AddressBook(); /**< The destructor. */
   /**
    * Get the internal state of the object. 

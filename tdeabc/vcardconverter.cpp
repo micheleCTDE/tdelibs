@@ -40,7 +40,7 @@ VCardConverter::VCardConverter()
 VCardConverter::~VCardConverter()
 {
   delete d;
-  d = 0;
+  d = nullptr;
 }
 
 TQString VCardConverter::createVCard( const Addressee &addr, Version version )
