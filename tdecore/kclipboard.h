@@ -100,7 +100,7 @@ private slots:
     void slotClipboardChanged();
 
 private:
-    TDEClipboardSynchronizer( TQObject *parent = 0, const char *name = 0L );
+    TDEClipboardSynchronizer( TQObject *parent = nullptr, const char *name = nullptr );
     void setupSignals();
 
     static void setClipboard( TQMimeSource* data, TQClipboard::Mode mode );

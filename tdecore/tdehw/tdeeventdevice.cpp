@@ -49,7 +49,7 @@
 
 TDEEventDevice::TDEEventDevice(TDEGenericDeviceType::TDEGenericDeviceType dt, TQString dn) : TDEGenericDevice(dt, dn) {
 	m_fd = -1;
-	m_watchTimer = 0;
+	m_watchTimer = nullptr;
 	m_monitorActive = false;
 }
 

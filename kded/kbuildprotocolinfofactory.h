@@ -42,7 +42,7 @@ public:
    */
   virtual KProtocolInfo* createEntry(const TQString &, const char *);
 
-  virtual KProtocolInfo* createEntry(int) { assert(0); return 0L; }
+  virtual KProtocolInfo* createEntry(int) { assert(0); return nullptr; }
 
   /**
    * Add a new entry

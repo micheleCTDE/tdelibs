@@ -205,14 +205,14 @@ class TDECORE_EXPORT TDEAccelBase
 	 * The group in which the configuration is stored can be
 	 * set with setConfigGroup().
 	 */
-	void readSettings( TDEConfigBase* pConfig = 0 );
+	void readSettings( TDEConfigBase* pConfig = nullptr );
 
 	/**
 	 * Write the current configurable associations to @p config,
          * or (if @p config is zero) to the application's
 	 * configuration file.
 	 */
-	void writeSettings( TDEConfigBase* pConfig = 0 ) const;
+	void writeSettings( TDEConfigBase* pConfig = nullptr ) const;
 
 	TQPopupMenu* createPopupMenu( TQWidget* pParent, const KKeySequence& );
 
@@ -257,7 +257,7 @@ class TDECORE_EXPORT TDEAccelBase
 		uint iSeq, iVariation;
 		//ActionInfo* pInfoNext; // nil if only one action uses this key.
 
-		ActionInfo() { pAction = 0; iSeq = 0xffff; iVariation = 0xffff; }
+		ActionInfo() { pAction = nullptr; iSeq = 0xffff; iVariation = 0xffff; }
 		ActionInfo( TDEAccelAction* _pAction, uint _iSeq, uint _iVariation )
 			{ pAction = _pAction; iSeq = _iSeq; iVariation = _iVariation; }
 	};

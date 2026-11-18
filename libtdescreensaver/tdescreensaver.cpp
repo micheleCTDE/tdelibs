@@ -192,7 +192,7 @@ void KBlankEffect::blankSweepDown()
 
 void KBlankEffect::blankBlocks()
 {
-    static int *block = 0;
+    static int *block = nullptr;
 
     int bx = (d->widget->width()+63)/64;
     int by = (d->widget->height()+63)/64;

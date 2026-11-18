@@ -436,7 +436,7 @@ public:
    * names and flags using the member functions before starting
    * the name resolution.
    */
-  KResolver(TQObject * = 0L, const char * = 0L);
+  KResolver(TQObject * = nullptr, const char * = nullptr);
 
   /**
    * Constructor with host and service names.
@@ -449,7 +449,7 @@ public:
    * @param servicename	The service name associated, like "http".
    */
   KResolver(const TQString& nodename, const TQString& servicename = TQString::null,
-	    TQObject * = 0L, const char * = 0L);
+	    TQObject * = nullptr, const char * = nullptr);
 
   /**
    * Destructor.
@@ -603,7 +603,7 @@ public:
    * @param protonum		the protocol number we want
    * @param name		the protocol name
    */
-  void setProtocol(int protonum, const char *name = 0L);
+  void setProtocol(int protonum, const char *name = nullptr);
 
   /**
    * Starts the name resolution asynchronously.

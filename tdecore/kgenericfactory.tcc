@@ -132,7 +132,7 @@ namespace KDEPrivate
                                    parent, name, args, Type2Type<BaseType>() );
                 metaObject = metaObject->superClass();
             }
-            return 0;
+            return nullptr;
         }
     private:
         typedef typename If< TQWidgetInheritanceTest<ParentType>::Result,
@@ -152,7 +152,7 @@ namespace KDEPrivate
 
             WidgetParentType *p = dynamic_cast<WidgetParentType *>( parent );
             if ( parent && !p ) 
-                return 0;
+                return nullptr;
             return new Product( p, name, args );
         }
 
@@ -162,7 +162,7 @@ namespace KDEPrivate
         { 
             ParentType *p = dynamic_cast<ParentType *>( parent );
             if ( parent && !p )
-                return 0;
+                return nullptr;
             return new Product( p, name, args ); 
         }
     };
@@ -195,7 +195,7 @@ namespace KDEPrivate
         inline static TQObject *create( TQWidget *, const char *, TQObject *, 
                                         const char *, const char *, 
                                         const TQStringList & )
-        { return 0; }
+        { return nullptr; }
     };
 
      // this specialized template we 'reach' at the end of a typelist
@@ -207,7 +207,7 @@ namespace KDEPrivate
         inline static TQObject *create( TQWidget *, const char *, TQObject *, 
                                         const char *, const char *, 
                                         const TQStringList & )
-        { return 0; }
+        { return nullptr; }
     };
  
     template <class Product, class ProductListTail>

@@ -134,13 +134,13 @@ bool TDEBufferedIO::canReadLine() const
   buf = buflist.first();
   char *p = buf->data() + inBufIndex;
   int n = buf->size() - inBufIndex;
-  while (buf != NULL)
+  while (buf)
     {
       while (n--)
 	if (*p++ == '\n')
 	  return true;
       buf = buflist.next();
-      if (buf != NULL)
+      if (buf)
 	{
 	  p = buf->data();
 	  n = buf->size();
@@ -214,7 +214,7 @@ unsigned TDEBufferedIO::consumeReadBuffer(unsigned nbytes, char *destbuffer, boo
 void TDEBufferedIO::consumeWriteBuffer(unsigned nbytes)
 {
   TQByteArray *buf = outBuf.first();
-  if (buf == NULL)
+  if (!buf)
     return;			// nothing to consume
 
   if (nbytes < buf->size() - outBufIndex)
@@ -226,7 +226,7 @@ void TDEBufferedIO::consumeWriteBuffer(unsigned nbytes)
       outBufIndex = 0;
       outBuf.remove();
 
-      while ((buf = outBuf.current()) != NULL)
+      while ((buf = outBuf.current()) != nullptr)
 	if (buf->size() <= nbytes)
 	  {
 	    nbytes -= buf->size();
@@ -271,7 +271,7 @@ unsigned TDEBufferedIO::readBufferSize() const
 {
   unsigned count = 0;
   TQByteArray *buf = ((TDEBufferedIO*)this)->inBuf.first();
-  while (buf != NULL)
+  while (buf)
     {
       count += buf->size();
       buf = ((TDEBufferedIO*)this)->inBuf.next();
@@ -284,7 +284,7 @@ unsigned TDEBufferedIO::writeBufferSize() const
 {
   unsigned count = 0;
   TQByteArray *buf = ((TDEBufferedIO*)this)->outBuf.first();
-  while (buf != NULL)
+  while (buf)
     {
       count += buf->size();
       buf = (const_cast<TDEBufferedIO*>(this))->outBuf.next();

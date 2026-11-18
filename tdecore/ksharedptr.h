@@ -104,7 +104,7 @@ public:
  * Creates a null pointer.
  */
   TDESharedPtr()
-    : ptr(0) { }
+    : ptr(nullptr) { }
   /**
    * Creates a new pointer.
    * @param t the pointer
@@ -143,7 +143,7 @@ public:
   bool operator!= ( const TDESharedPtr<T>& p ) const { return ( ptr != p.ptr ); }
   bool operator== ( const T* p ) const { return ( ptr == p ); }
   bool operator!= ( const T* p ) const { return ( ptr != p ); }
-  bool operator!() const { return ( ptr == 0 ); }
+  bool operator!() const { return ( ptr == nullptr ); }
   operator T*() const { return ptr; }
 
   /**

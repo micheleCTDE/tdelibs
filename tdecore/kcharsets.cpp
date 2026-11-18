@@ -110,7 +110,7 @@ static const char* const charsets_for_encoding[] = {
 //    "pt 154",
     "winsami2",
     "cp 874",
-    0 }; // extra 0 for end
+    nullptr }; // extra 0 for end
 
 // 0 other
 // 1 Arabic
@@ -185,7 +185,7 @@ static struct LanguageForEncoding
     { "ucs2", 15 },
     { "iso-10646-ucs-2", 15 },
     { "winsami2", 16},
-    { 0, 0 } };
+    { nullptr, 0 } };
 
 // defines some different names for codecs that are built into Qt.
 static struct Builtin
@@ -288,7 +288,7 @@ static struct Builtin
     { "csiso2022jp", "jis7" }, // See bug #77243
     { "big5-eten", "big5-hkscs" },
     { "cp950", "big5-hkscs" },
-    { 0, 0 }};
+    { nullptr, nullptr }};
 
 // some different names for the encodings defined in the charmaps files.
 // even though the charmap file names are all uppercase, the names are all lowercase here.
@@ -303,7 +303,7 @@ static struct Aliases
     { "windows852", "ibm852" },
     { "windows-852", "ibm852" },
     { "x-windows-852", "ibm852" },
-    { 0, 0 }};
+    { nullptr, nullptr }};
 
 // some last resort hints in case the charmap file couldn't be found. This gives at least a partial conversion
 // and helps making things readable.
@@ -320,20 +320,20 @@ static struct ConversionHints
     { "pt 154", "cp 1251" },
     { "paratype-154", "cp 1251" },
     { "pt-154", "cp 1251" },
-    { 0, 0 }};
+    { nullptr, nullptr }};
 
 
 // search an array of items index/data, index is const char*, data is T, find first matching index
-// and return data, or return 0
+// and return data, or a default-constructed data value
 template< typename T, typename Data >
 static Data kcharsets_array_search( const T* start, const char* entry )
 {
     for( const T* pos = start;
-         pos->index != 0;
+         pos->index;
          ++pos )
         if( qstrcmp( pos->index, entry ) == 0 )
             return pos->data;
-    return 0;
+    return Data();
 }
 
 
@@ -343,7 +343,7 @@ public:
     KCharsetsPrivate(KCharsets* _kc)
         : codecForNameDict(43, false) // case insensitive
     {
-        db = 0;
+        db = nullptr;
         kc = _kc;
     }
     ~KCharsetsPrivate()
@@ -431,7 +431,7 @@ TQString KCharsets::resolveEntities( const TQString &input )
     TQString text = input;
     const TQChar *p = text.unicode();
     const TQChar *end = p + text.length();
-    const TQChar *ampersand = 0;
+    const TQChar *ampersand = nullptr;
     bool scanForSemicolon = false;
 
     for ( ; p < end; ++p ) {
@@ -466,7 +466,7 @@ TQString KCharsets::resolveEntities( const TQString &input )
         text.remove( ampersandPos + 1, entityLength + 1 );
         p = text.unicode() + ampersandPos;
         end = text.unicode() + text.length();
-        ampersand = 0;
+        ampersand = nullptr;
     }
 
     return text;
@@ -540,7 +540,7 @@ TQTextCodec *KCharsets::codecForName(const TQString &n, bool &ok) const
 {
     ok = true;
 
-    TQTextCodec* codec = 0;
+    TQTextCodec* codec = nullptr;
     // dict lookup is case insensitive anyway
     if((codec = d->codecForNameDict[n.isEmpty() ? "->locale<-" : n.latin1()]))
         return codec; // cache hit, return

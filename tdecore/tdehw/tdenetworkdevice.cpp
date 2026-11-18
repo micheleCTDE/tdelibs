@@ -34,7 +34,7 @@ TDENetworkDevice::TDENetworkDevice(TDEGenericDeviceType::TDEGenericDeviceType dt
 	m_txbytes = -1;
 	m_rxpackets = -1;
 	m_txpackets = -1;
-	m_connectionManager = NULL;
+	m_connectionManager = nullptr;
 }
 
 TDENetworkDevice::~TDENetworkDevice() {

@@ -82,8 +82,8 @@ public:
 
   KExtendedSocketPrivate() :
     flags(0), status(0), syserror(0),
-    current(0), local(0), peer(0),
-    qsnIn(0), qsnOut(0), inMaxSize(-1), outMaxSize(-1), emitRead(false), emitWrite(false),
+    current(0), local(nullptr), peer(nullptr),
+    qsnIn(nullptr), qsnOut(nullptr), inMaxSize(-1), outMaxSize(-1), emitRead(false), emitWrite(false),
     addressReusable(false), ipv6only(false)
   {
     timeout.tv_sec = timeout.tv_usec = 0;
@@ -209,14 +209,14 @@ KExtendedSocket::~KExtendedSocket()
 {
   closeNow();
 
-  if (d->local != NULL)
+  if (d->local)
     delete d->local;
-  if (d->peer != NULL)
+  if (d->peer)
     delete d->peer;
 
-  if (d->qsnIn != NULL)
+  if (d->qsnIn)
     delete d->qsnIn;
-  if (d->qsnOut != NULL)
+  if (d->qsnOut)
     delete d->qsnOut;
 
   delete d;
@@ -636,7 +636,7 @@ bool KExtendedSocket::setBufferSize(int rsize, int wsize)
   // The input socket notifier is always enabled
   // That happens because we want to be notified of when the socket gets
   // closed
-  if (d->qsnIn == NULL)
+  if (!d->qsnIn)
     {
       d->qsnIn = new TQSocketNotifier(sockfd, TQSocketNotifier::Read);
       TQObject::connect(d->qsnIn, TQ_SIGNAL(activated(int)), this, TQ_SLOT(socketActivityRead()));
@@ -648,7 +648,7 @@ bool KExtendedSocket::setBufferSize(int rsize, int wsize)
       // user wants to disable input buffering
       d->flags &= ~inputBufferedSocket;
 
-      consumeReadBuffer(readBufferSize(), NULL, true);
+      consumeReadBuffer(readBufferSize(), nullptr, true);
       d->inMaxSize = 0;
     }
   else if (rsize != -2)
@@ -660,7 +660,7 @@ bool KExtendedSocket::setBufferSize(int rsize, int wsize)
 
       if (rsize > 0 && (unsigned)rsize < readBufferSize())
 	// input buffer has more data than the new size; discard
-	consumeReadBuffer(readBufferSize() - rsize, NULL, true);
+	consumeReadBuffer(readBufferSize() - rsize, nullptr, true);
 
     }
 
@@ -684,7 +684,7 @@ bool KExtendedSocket::setBufferSize(int rsize, int wsize)
 	// output buffer is bigger than it is to become; shrink
 	consumeWriteBuffer(writeBufferSize() - wsize);
 
-      if (d->qsnOut == NULL)
+      if (!d->qsnOut)
 	{
 	  d->qsnOut = new TQSocketNotifier(sockfd, TQSocketNotifier::Write);
 	  TQObject::connect(d->qsnOut, TQ_SIGNAL(activated(int)), this, TQ_SLOT(socketActivityWrite()));
@@ -699,7 +699,7 @@ bool KExtendedSocket::setBufferSize(int rsize, int wsize)
   setFlags((mode() & ~IO_Raw) | ((d->flags & bufferedSocket) ? 0 : IO_Raw));
 
   // check we didn't turn something off we shouldn't
-  if (d->emitWrite && d->qsnOut == NULL)
+  if (d->emitWrite && !d->qsnOut)
     {
       d->qsnOut = new TQSocketNotifier(sockfd, TQSocketNotifier::Write);
       TQObject::connect(d->qsnOut, TQ_SIGNAL(activated(int)), this, TQ_SLOT(socketActivityWrite()));
@@ -715,10 +715,10 @@ bool KExtendedSocket::setBufferSize(int rsize, int wsize)
  */
 const ::TDESocketAddress *KExtendedSocket::localAddress()
 {
-  if (d->local != NULL)
+  if (d->local)
     return d->local;
   if (d->status < bound)
-    return NULL;
+    return nullptr;
 
   return d->local = localAddress(sockfd);
 }
@@ -730,10 +730,10 @@ const ::TDESocketAddress *KExtendedSocket::localAddress()
  */
 const ::TDESocketAddress* KExtendedSocket::peerAddress()
 {
-  if (d->peer != NULL)
+  if (d->peer)
     return d->peer;
   if (d->flags & passiveSocket || d->status < connected)
-    return NULL;
+    return nullptr;
 
   return d->peer = peerAddress(sockfd);
 }
@@ -904,7 +904,7 @@ int KExtendedSocket::listen(int N)
 int KExtendedSocket::accept(KExtendedSocket *&sock)
 {
   cleanError();
-  sock = NULL;
+  sock = nullptr;
   if ((d->flags & passiveSocket) == 0 || d->status >= accepting)
     return -2;
   if (d->status < listening)
@@ -917,7 +917,7 @@ int KExtendedSocket::accept(KExtendedSocket *&sock)
   bool block = blockingMode();
   struct sockaddr sa;
   ksocklen_t len = sizeof(sa);
-  sock = NULL;
+  sock = nullptr;
 
   if (d->timeout.tv_sec > 0 || d->timeout.tv_usec > 0)
     {
@@ -930,7 +930,7 @@ int KExtendedSocket::accept(KExtendedSocket *&sock)
       //kdDebug(170).form("Accepting on %d with %d.%06d second timeout\n",
       //	     sockfd, d->timeout.tv_sec, d->timeout.tv_usec);
       // check if there is anything to accept now
-      int retval = KSocks::self()->select(sockfd + 1, &set, NULL, NULL, &d->timeout);
+      int retval = KSocks::self()->select(sockfd + 1, &set, nullptr, nullptr, &d->timeout);
       if (retval == -1)
 	{
 	  setError(IO_UnspecifiedError, errno);
@@ -1005,7 +1005,7 @@ int KExtendedSocket::connect()
       bool doingtimeout = d->timeout.tv_sec > 0 || d->timeout.tv_usec > 0;
       if (doingtimeout)
         {
-          gettimeofday(&end, NULL);
+          gettimeofday(&end, nullptr);
           end.tv_usec += d->timeout.tv_usec;
           end.tv_sec += d->timeout.tv_sec;
           if (end.tv_usec > 1000*1000)
@@ -1098,7 +1098,7 @@ int KExtendedSocket::connect()
 	      FD_SET(sockfd, &rd);
 	      FD_SET(sockfd, &wr);
 
-	      int retval = KSocks::self()->select(sockfd + 1, &rd, &wr, NULL, &d->timeout);
+	      int retval = KSocks::self()->select(sockfd + 1, &rd, &wr, nullptr, &d->timeout);
 	      if (retval == -1)
 		{
 		  setError(IO_FatalError, errno);
@@ -1125,7 +1125,7 @@ int KExtendedSocket::connect()
 		}
 
 	      // adjust remaining time
-	      gettimeofday(&now, NULL);
+	      gettimeofday(&now, nullptr);
 	      d->timeout.tv_sec = end.tv_sec - now.tv_sec;
 	      d->timeout.tv_usec = end.tv_usec - now.tv_usec;
 	      if (d->timeout.tv_usec < 0)
@@ -1249,7 +1249,7 @@ void KExtendedSocket::cancelAsyncConnect()
 	delete d->qsnIn;
       if (d->qsnOut)
 	delete d->qsnOut;
-      d->qsnIn = d->qsnOut = NULL;
+      d->qsnIn = d->qsnOut = nullptr;
 
       ::close(sockfd);
       sockfd = -1;
@@ -1282,7 +1282,7 @@ void KExtendedSocket::close()
       d->status = closing;
       if (d->qsnIn)
 	delete d->qsnIn;
-      d->qsnIn = NULL;
+      d->qsnIn = nullptr;
       // we keep the outgoing socket notifier because we want
       // to send data, but not receive
     }
@@ -1294,7 +1294,7 @@ void KExtendedSocket::close()
 	delete d->qsnIn;
       if (d->qsnOut)
 	delete d->qsnOut;
-      d->qsnIn = d->qsnOut = NULL;
+      d->qsnIn = d->qsnOut = nullptr;
 
       ::close(sockfd);
       d->status = done;
@@ -1312,7 +1312,7 @@ void KExtendedSocket::closeNow()
   // close the socket
   delete d->qsnIn;
   delete d->qsnOut;
-  d->qsnIn = d->qsnOut = NULL;
+  d->qsnIn = d->qsnOut = nullptr;
 
   if (d->status > connecting && sockfd != -1)
     {
@@ -1340,22 +1340,22 @@ void KExtendedSocket::release()
   d->resRemote.cancel(false);
   d->resLocal.cancel(false);
 
-  if (d->local != NULL)
+  if (d->local)
     delete d->local;
-  if (d->peer != NULL)
+  if (d->peer)
     delete d->peer;
 
-  d->peer = d->local = NULL;
+  d->peer = d->local = nullptr;
 
-  if (d->qsnIn != NULL)
+  if (d->qsnIn)
     delete d->qsnIn;
-  if (d->qsnOut != NULL)
+  if (d->qsnOut)
     delete d->qsnOut;
 
-  d->qsnIn = d->qsnOut = NULL;
+  d->qsnIn = d->qsnOut = nullptr;
 
   // now that the socket notificators are done with, we can flush out the buffers
-  consumeReadBuffer(readBufferSize(), NULL, true);
+  consumeReadBuffer(readBufferSize(), nullptr, true);
   consumeWriteBuffer(writeBufferSize());
 
   // don't delete d
@@ -1580,7 +1580,7 @@ int KExtendedSocket::waitForMore(int msecs)
   tv.tv_sec = msecs / 1000;
   tv.tv_usec = (msecs % 1000) * 1000;
 
-  int retval = KSocks::self()->select(sockfd + 1, &rd, NULL, NULL, &tv);
+  int retval = KSocks::self()->select(sockfd + 1, &rd, nullptr, nullptr, &tv);
   if (retval == -1)
     {
       setError(IO_FatalError, errno);
@@ -1692,7 +1692,7 @@ void KExtendedSocket::socketActivityRead()
 		  sockfd = -1;	// we're closed
 		  d->qsnIn->deleteLater();
 		  delete d->qsnOut;
-		  d->qsnIn = d->qsnOut = NULL;
+		  d->qsnIn = d->qsnOut = nullptr;
 		  d->status = done;
 		  emit closed(involuntary |
 			      (readBufferSize() ? availRead : 0) |
@@ -1771,7 +1771,7 @@ void KExtendedSocket::socketActivityWrite()
       delete d->qsnOut;
       ::close(sockfd);
 
-      d->qsnOut = NULL;
+      d->qsnOut = nullptr;
       sockfd = -1;
       emit closed(delayed | (readBufferSize() ? availRead : 0));
     }
@@ -1814,7 +1814,7 @@ void KExtendedSocket::connectionEvent()
 	  ::close(sockfd);
 
 	  sockfd = -1;
-	  d->qsnIn = d->qsnOut = NULL;
+	  d->qsnIn = d->qsnOut = nullptr;
 	  d->current++;
 	  setError(IO_ConnectError, errcode);
 	}
@@ -2045,7 +2045,7 @@ TQPtrList<KAddressInfo> KExtendedSocket::lookup(const TQString& host, const TQSt
 	}
       else
 	{
-	  ai->ai->ai_addr = 0;
+	  ai->ai->ai_addr = nullptr;
 	}
 
       ai->addr = ::TDESocketAddress::newAddress(ai->ai->ai_addr, ai->ai->ai_addrlen);
@@ -2070,7 +2070,7 @@ TQPtrList<KAddressInfo> KExtendedSocket::lookup(const TQString& host, const TQSt
    * a NULL pointer to the first call. Some systems are reported to
    * set len to 0 if we pass NULL as the sockaddr */
   if (KSocks::self()->getsockname(fd, sa, &len) == -1)
-    return NULL;		// error!
+    return nullptr;		// error!
 
   /* was it enough? */
   if (len > sizeof(static_sa)
@@ -2087,13 +2087,13 @@ TQPtrList<KAddressInfo> KExtendedSocket::lookup(const TQString& host, const TQSt
 #endif
 
       sa = (sockaddr*)malloc(len);
-      if (sa == NULL)
-	return NULL;		// out of memory
+      if (!sa)
+	return nullptr;		// out of memory
 
       if (KSocks::self()->getsockname(fd, sa, &len) == -1)
 	{
 	  free(sa);
-	  return NULL;
+	  return nullptr;
 	}
 
       local = ::TDESocketAddress::newAddress(sa, len);
@@ -2118,7 +2118,7 @@ TQPtrList<KAddressInfo> KExtendedSocket::lookup(const TQString& host, const TQSt
    * a NULL pointer to the first call. Some systems are reported to
    * set len to 0 if we pass NULL as the sockaddr */
   if (KSocks::self()->getpeername(fd, sa, &len) == -1)
-    return NULL;		// error!
+    return nullptr;		// error!
 
   /* was it enough? */
   if (len > sizeof(static_sa)
@@ -2135,13 +2135,13 @@ TQPtrList<KAddressInfo> KExtendedSocket::lookup(const TQString& host, const TQSt
 #endif
 
       sa = (sockaddr*)malloc(len);
-      if (sa == NULL)
-	return NULL;		// out of memory
+      if (!sa)
+	return nullptr;		// out of memory
 
       if (KSocks::self()->getpeername(fd, sa, &len) == -1)
 	{
 	  free(sa);
-	  return NULL;
+	  return nullptr;
 	}
 
       peer = ::TDESocketAddress::newAddress(sa, len);
@@ -2177,7 +2177,7 @@ KAddressInfo::KAddressInfo(addrinfo *p)
 {
    ai = (addrinfo *) malloc(sizeof(addrinfo));
    memcpy(ai, p, sizeof(addrinfo));
-   ai->ai_next = NULL;
+   ai->ai_next = nullptr;
    if (p->ai_canonname)
    {
       ai->ai_canonname = (char *) malloc(strlen(p->ai_canonname)+1);

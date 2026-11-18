@@ -52,7 +52,7 @@ TDESocketBase::TDESocketBase()
 {
   d->socketOptions = Blocking;
   d->socketError = 0;
-  d->device = 0L;
+  d->device = nullptr;
   d->capabilities = 0;
 }
 
@@ -124,7 +124,7 @@ TDESocketDevice* TDESocketBase::socketDevice() const
     return d->device;
 
   TDESocketBase* that = const_cast<TDESocketBase*>(this);
-  TDESocketDevice* dev = 0;
+  TDESocketDevice* dev = nullptr;
   if (d->capabilities)
     dev = TDESocketDevice::createDefault(that, d->capabilities);
   if (!dev)
@@ -136,7 +136,7 @@ TDESocketDevice* TDESocketBase::socketDevice() const
 void TDESocketBase::setSocketDevice(TDESocketDevice* device)
 {
   TQMutexLocker locker(mutex());
-  if (d->device == 0L)
+  if (!d->device)
     d->device = device;
 }
 
@@ -149,7 +149,7 @@ int TDESocketBase::setRequestedCapabilities(int add, int remove)
 
 bool TDESocketBase::hasDevice() const
 {
-  return d->device != 0L;
+  return d->device != nullptr;
 }
 
 void TDESocketBase::setError(SocketError error)
@@ -272,7 +272,7 @@ bool TDESocketBase::isFatalError(int code)
 
 void TDESocketBase::unsetSocketDevice()
 {
-  d->device = 0L;
+  d->device = nullptr;
 }
 
 TQMutex* TDESocketBase::mutex() const

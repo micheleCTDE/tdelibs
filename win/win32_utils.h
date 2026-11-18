@@ -60,7 +60,7 @@ KDEWIN32_EXPORT void win32_slashify(char *path, int maxlen);
  @param ok if not null, will be set to true on success and false on failure
 */
 KDEWIN32_EXPORT TQString getWin32RegistryValue(HKEY key, const TQString& subKey, 
-	const TQString& item, bool *ok = 0);
+	const TQString& item, bool *ok = nullptr);
 
 /**
  \return a value from MS Windows native registry for shell folder \a folder.

@@ -103,11 +103,11 @@ class TDEAccelEventHandler : public TQWidget
 	static bool g_bAccelActivated;
 };
 
-TDEAccelEventHandler* TDEAccelEventHandler::g_pSelf = 0;
+TDEAccelEventHandler* TDEAccelEventHandler::g_pSelf = nullptr;
 bool TDEAccelEventHandler::g_bAccelActivated = false;
 
 TDEAccelEventHandler::TDEAccelEventHandler()
-    : TQWidget( 0, "TDEAccelEventHandler" )
+    : TQWidget( nullptr, "TDEAccelEventHandler" )
 {
 #	ifdef TQ_WS_X11
 	if ( tdeApp )
@@ -480,7 +480,7 @@ TDEAccelAction* TDEAccel::insert( TDEStdAccel::StdAccel id,
 {
 	TQString sAction = TDEStdAccel::name( id );
 	if( sAction.isEmpty() )
-		return 0;
+		return nullptr;
 
 	TDEAccelAction* pAction = d->insert( sAction, TDEStdAccel::label( id ), TDEStdAccel::whatsThis( id ),
 		TDEStdAccel::shortcutDefault3( id ), TDEStdAccel::shortcutDefault4( id ),
@@ -554,8 +554,8 @@ bool TDEAccel::insertItem( const TQString& sLabel, const TQString& sAction,
 	TDEShortcut cut( cutsDef );
 	bool b = d->insert( sAction, sLabel, TQString::null,
 		cut, cut,
-		0, 0,
-		bConfigurable ) != 0;
+		nullptr, nullptr,
+		bConfigurable ) != nullptr;
 	return b;
 }
 
@@ -567,9 +567,9 @@ bool TDEAccel::insertItem( const TQString& sLabel, const TQString& sAction,
 	cut.init( TQKeySequence(key) );
 	TDEAccelAction* pAction = d->insert( sAction, sLabel, TQString::null,
 		cut, cut,
-		0, 0,
+		nullptr, nullptr,
 		bConfigurable );
-	return pAction != 0;
+	return pAction != nullptr;
 }
 
 // Used in tdeutils/kjots
@@ -577,7 +577,7 @@ bool TDEAccel::insertStdItem( TDEStdAccel::StdAccel id, const TQString& sLabel )
 {
 	TDEAccelAction* pAction = d->insert( TDEStdAccel::name( id ), sLabel, TQString::null,
 		TDEStdAccel::shortcutDefault3( id ), TDEStdAccel::shortcutDefault4( id ),
-		0, 0 );
+		nullptr, nullptr );
 	if( pAction )
 		pAction->setShortcut( TDEStdAccel::shortcut( id ) );
 

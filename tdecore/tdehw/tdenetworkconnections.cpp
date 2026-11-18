@@ -240,7 +240,7 @@ void TDEMACAddress::fromString(TQString address) {
 	TQStringList pieces = TQStringList::split(":", address);
 	m_macAddress.clear();
 	for (TQStringList::Iterator it = pieces.begin(); it != pieces.end(); ++it) {
-		m_macAddress.append((*it).toUShort(0, 16));
+		m_macAddress.append((*it).toUShort(nullptr, 16));
 	}
 	m_isValid = true;
 }
@@ -705,7 +705,7 @@ TDEWiFiConnection::~TDEWiFiConnection() {
 /* TDENetworkConnectionManager                                                                    */
 /*================================================================================================*/
 
-TDENetworkConnectionManager::TDENetworkConnectionManager(TDENetworkDevice *networkDevice) : TQObject(), m_connectionList(NULL), m_hwNeighborList(NULL), m_networkDevice(networkDevice), m_prevConnectionStatus(TDENetworkGlobalManagerFlags::Unknown) {
+TDENetworkConnectionManager::TDENetworkConnectionManager(TDENetworkDevice *networkDevice) : TQObject(), m_connectionList(nullptr), m_hwNeighborList(nullptr), m_networkDevice(networkDevice), m_prevConnectionStatus(TDENetworkGlobalManagerFlags::Unknown) {
 	m_emissionTimer = new TQTimer();
 	connect(m_emissionTimer, TQ_SIGNAL(timeout()), this, TQ_SLOT(emitQueuedSignals()));
 	if (!m_emissionTimer->isActive()) m_emissionTimer->start(0, true);
@@ -735,12 +735,12 @@ TDENetworkConnection* TDENetworkConnectionManager::findConnectionByUUID(TQString
 			return connection;
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 TDENetworkDevice* TDENetworkConnectionManager::findDeviceByUUID(TQString uuid) {
 	TDEHardwareDevices *hwdevices = TDEGlobal::hardwareDevices();
-	if (!hwdevices) return NULL;
+	if (!hwdevices) return nullptr;
 
 	TDEGenericHardwareList devices = hwdevices->listByDeviceClass(TDEGenericDeviceType::Network);
 	for (TDEGenericHardwareList::iterator it = devices.begin(); it != devices.end(); ++it)
@@ -756,12 +756,12 @@ TDENetworkDevice* TDENetworkConnectionManager::findDeviceByUUID(TQString uuid) {
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 TDENetworkWiFiAPInfo* TDENetworkConnectionManager::findAccessPointByBSSID(TDEMACAddress bssid) {
 	if (!bssid.isValid()) {
-		return NULL;
+		return nullptr;
 	}
 
 	TDENetworkHWNeighbor *neighbor;
@@ -774,7 +774,7 @@ TDENetworkWiFiAPInfo* TDENetworkConnectionManager::findAccessPointByBSSID(TDEMAC
 			return apInfo;
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 TQString TDENetworkConnectionManager::friendlyConnectionTypeName(TDENetworkConnectionType::TDENetworkConnectionType type) {
@@ -957,9 +957,9 @@ void TDENetworkConnectionManager::emitQueuedSignals() {
 /* TDEGlobalNetworkManager                                                                        */
 /*================================================================================================*/
 
-TDEGlobalNetworkManager::TDEGlobalNetworkManager() : m_internalConnectionManager(NULL) {
+TDEGlobalNetworkManager::TDEGlobalNetworkManager() : m_internalConnectionManager(nullptr) {
 #ifdef WITH_NETWORK_MANAGER_BACKEND
-	m_internalConnectionManager = new TDENetworkConnectionManager_BackendNM(NULL);
+	m_internalConnectionManager = new TDENetworkConnectionManager_BackendNM(nullptr);
 #endif // WITH_NETWORK_MANAGER_BACKEND
 	if (m_internalConnectionManager) {
 		connect(m_internalConnectionManager, TQ_SIGNAL(networkConnectionStateChanged(TDENetworkGlobalManagerFlags::TDENetworkGlobalManagerFlags, TDENetworkGlobalManagerFlags::TDENetworkGlobalManagerFlags)), this, TQ_SIGNAL(networkConnectionStateChanged(TDENetworkGlobalManagerFlags::TDENetworkGlobalManagerFlags, TDENetworkGlobalManagerFlags::TDENetworkGlobalManagerFlags)));
@@ -1033,7 +1033,7 @@ TQStringList TDEGlobalNetworkManager::validSettings() {
 }
 
 TDENetworkHWNeighborList* TDEGlobalNetworkManager::siteSurvey() {
-	if (!m_internalConnectionManager) return NULL;
+	if (!m_internalConnectionManager) return nullptr;
 	return m_internalConnectionManager->siteSurvey();
 }
 
@@ -1078,27 +1078,27 @@ TQStringList TDEGlobalNetworkManager::defaultNetworkDevices() {
 }
 
 TDENetworkConnectionList* TDEGlobalNetworkManager::connections() {
-	if (!m_internalConnectionManager) return NULL;
+	if (!m_internalConnectionManager) return nullptr;
 	return m_internalConnectionManager->connections();
 }
 
 TDENetworkConnection* TDEGlobalNetworkManager::findConnectionByUUID(TQString uuid) {
-	if (!m_internalConnectionManager) return NULL;
+	if (!m_internalConnectionManager) return nullptr;
 	return m_internalConnectionManager->findConnectionByUUID(uuid);
 }
 
 TDENetworkDevice* TDEGlobalNetworkManager::findDeviceByUUID(TQString uuid) {
-	if (!m_internalConnectionManager) return NULL;
+	if (!m_internalConnectionManager) return nullptr;
 	return m_internalConnectionManager->findDeviceByUUID(uuid);
 }
 
 TDENetworkWiFiAPInfo* TDEGlobalNetworkManager::findAccessPointByBSSID(TDEMACAddress bssid) {
 	TDEHardwareDevices *hwdevices = TDEGlobal::hardwareDevices();
 	if (!hwdevices) {
-		return NULL;
+		return nullptr;
 	}
 
-	TDENetworkWiFiAPInfo* ret = NULL;
+	TDENetworkWiFiAPInfo* ret = nullptr;
 	TDEGenericHardwareList devices = hwdevices->listByDeviceClass(TDEGenericDeviceType::Network);
 	for (TDEGenericHardwareList::iterator it = devices.begin(); it != devices.end(); ++it) {
 		TDENetworkDevice* dev = dynamic_cast<TDENetworkDevice*>(*it);

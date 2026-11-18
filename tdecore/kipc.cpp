@@ -46,7 +46,7 @@ static long getSimpleProperty(Window w, Atom a)
     int format;
     unsigned long n, extra, res = 0;
     int status;
-    unsigned char *p = 0;
+    unsigned char *p = nullptr;
 
     status = XGetWindowProperty(tqt_xdisplay(), w, a, 0L, 1L, False, a,
             &real_type, &format, &n, &extra, &p);
@@ -90,7 +90,7 @@ void KIPC::sendMessageAll(Message msg, int data)
 {
 #if defined TQ_WS_X11
     unsigned int i, nrootwins;
-    Window dw1, dw2, *rootwins = 0;
+    Window dw1, dw2, *rootwins = nullptr;
     Display *dpy = tqt_xdisplay();
     int screen_count = ScreenCount(dpy);
 

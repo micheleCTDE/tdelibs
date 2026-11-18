@@ -35,7 +35,7 @@ public:
     KGenericFactoryBase( const char *instanceName )
         : m_instanceName( instanceName )
     {
-        m_aboutData=0L;
+        m_aboutData=nullptr;
         s_self = this;
         m_catalogueInitialized = false;
     }
@@ -51,8 +51,8 @@ public:
         if ( s_instance )
             TDEGlobal::locale()->removeCatalogue( TQString::fromAscii( s_instance->instanceName() ) );
         delete s_instance;
-        s_instance = 0;
-        s_self = 0;
+        s_instance = nullptr;
+        s_self = nullptr;
     }
 
     static TDEInstance *instance();
@@ -64,7 +64,7 @@ protected:
             return new TDEInstance( m_aboutData );
         if ( m_instanceName.isEmpty() ) {
             kdWarning() << "KGenericFactory: instance requested but no instance name or about data passed to the constructor!" << endl;
-            return 0;
+            return nullptr;
         }
         return new TDEInstance( m_instanceName );
     }
@@ -95,11 +95,11 @@ private:
 
 /* @internal */
 template <class T>
-TDEInstance *KGenericFactoryBase<T>::s_instance = 0;
+TDEInstance *KGenericFactoryBase<T>::s_instance = nullptr;
 
 /* @internal */
 template <class T>
-KGenericFactoryBase<T> *KGenericFactoryBase<T>::s_self = 0;
+KGenericFactoryBase<T> *KGenericFactoryBase<T>::s_self = nullptr;
 
 /* @internal */
 template <class T>
@@ -173,7 +173,7 @@ template <class Product, class ParentType = TQObject>
 class KGenericFactory : public KLibFactory, public KGenericFactoryBase<Product>
 {
 public:
-    KGenericFactory( const char *instanceName = 0 )
+    KGenericFactory( const char *instanceName = nullptr )
         : KGenericFactoryBase<Product>( instanceName )
     {}
 
@@ -191,7 +191,7 @@ protected:
     {
         KGenericFactoryBase<Product>::initializeMessageCatalogue();
         return (KDEPrivate::ConcreteFactory<Product, ParentType>
-            ::create( 0, 0, parent, name, className, args ));
+            ::create( nullptr, nullptr, parent, name, className, args ));
     }
 };
 
@@ -268,7 +268,7 @@ class KGenericFactory< KTypeList<Product, ProductListTail>, TQObject >
       public KGenericFactoryBase< KTypeList<Product, ProductListTail> >
 {
 public:
-    KGenericFactory( const char *instanceName  = 0 )
+    KGenericFactory( const char *instanceName  = nullptr )
         : KGenericFactoryBase< KTypeList<Product, ProductListTail> >( instanceName )
     {}
 
@@ -286,7 +286,7 @@ protected:
     {
         this->initializeMessageCatalogue();
         return KDEPrivate::MultiFactory< KTypeList< Product, ProductListTail > >
-            ::create( 0, 0, parent, name, className, args );
+            ::create( nullptr, nullptr, parent, name, className, args );
     }
 };
 
@@ -365,7 +365,7 @@ class KGenericFactory< KTypeList<Product, ProductListTail>,
       public KGenericFactoryBase< KTypeList<Product, ProductListTail> >
 {
 public:
-    KGenericFactory( const char *instanceName  = 0 )
+    KGenericFactory( const char *instanceName  = nullptr )
         : KGenericFactoryBase< KTypeList<Product, ProductListTail> >( instanceName )
     {}
 	/**

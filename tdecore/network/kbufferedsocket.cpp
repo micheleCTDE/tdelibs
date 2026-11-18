@@ -42,8 +42,8 @@ public:
 
   TDEBufferedSocketPrivate()
   {
-    input = 0L;
-    output = 0L;
+    input = nullptr;
+    output = nullptr;
   }
 };
 
@@ -247,9 +247,9 @@ void TDEBufferedSocket::setInputBuffering(bool enable)
   if (!enable)
     {
       delete d->input;
-      d->input = 0L;
+      d->input = nullptr;
     }
-  else if (d->input == 0L)
+  else if (!d->input)
     {
       d->input = new TDESocketBuffer;
     }
@@ -266,9 +266,9 @@ void TDEBufferedSocket::setOutputBuffering(bool enable)
   if (!enable)
     {
       delete d->output;
-      d->output = 0L;
+      d->output = nullptr;
     }
-  else if (d->output == 0L)
+  else if (!d->output)
     {
       d->output = new TDESocketBuffer;
     }

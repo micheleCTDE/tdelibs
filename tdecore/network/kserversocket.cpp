@@ -288,11 +288,11 @@ KActiveSocketBase* TDEServerSocket::accept()
 	{
 	  listen();
 	  setError(WouldBlock);
-	  return NULL;
+	  return nullptr;
 	}
       else if (!listen())
 	// error happened during listen
-	return 0L;
+	return nullptr;
     }
 
   // check to see if we're doing a timeout
@@ -302,11 +302,11 @@ KActiveSocketBase* TDEServerSocket::accept()
       if (!socketDevice()->poll(d->timeout, &timedout))
 	{
 	  copyError();
-	  return NULL;
+	  return nullptr;
 	}
 
       if (timedout)
-	return 0L;
+	return nullptr;
     }
 
   // we're listening here
@@ -315,7 +315,7 @@ KActiveSocketBase* TDEServerSocket::accept()
     {
       // error happened during accept
       copyError();
-      return NULL;
+      return nullptr;
     }
 
   KStreamSocket* streamsocket;

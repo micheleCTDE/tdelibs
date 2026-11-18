@@ -43,7 +43,7 @@ class TDEConfigTestView : public TQDialog
 {
   TQ_OBJECT
 public:
-  TDEConfigTestView( TQWidget *parent=0, const char *name=0 );
+  TDEConfigTestView( TQWidget *parent=nullptr, const char *name=nullptr );
   ~TDEConfigTestView();
 
 private slots:

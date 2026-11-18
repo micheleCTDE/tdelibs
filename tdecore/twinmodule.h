@@ -90,7 +90,7 @@ public:
      * manager.
      * @param parent the parent for the TQObject
      **/
-    TWinModule( TQObject* parent = 0 );
+    TWinModule( TQObject* parent = nullptr );
 
     /**
      * Destructor. Internal cleanup, nothing fancy.

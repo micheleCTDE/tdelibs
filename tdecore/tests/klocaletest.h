@@ -18,7 +18,7 @@ public:
   //@{
   /** Constructor  
 	*/
-  Test( TQWidget *parent=0, const char *name=0 );
+  Test( TQWidget *parent=nullptr, const char *name=nullptr );
   /** Destructor
 	*/
   ~Test();

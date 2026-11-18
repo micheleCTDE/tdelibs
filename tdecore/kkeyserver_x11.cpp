@@ -137,7 +137,7 @@ static const SymName g_rgSymNames[] = {
 	{ XK_F20,          I18N_NOOP("Cut") },
 	{ XK_F22,          I18N_NOOP("Print") },
 #endif
-	{ 0, 0 }
+	{ 0, nullptr }
 };
 
 #ifdef TQ_WS_X11
@@ -781,7 +781,7 @@ bool codeXToSym( uchar codeX, uint modX, uint& sym )
 	event.keycode = codeX;
 
 	char buffer[64];
-	XLookupString( &event, buffer, 63, &keySym, NULL );
+	XLookupString( &event, buffer, 63, &keySym, nullptr );
 	sym = (uint) keySym;
 	return true;
 }
@@ -829,7 +829,7 @@ uint stringUserToMod( const TQString& mod )
 	unsigned char	keyCodeX = 0;
 	uint	keyModX = 0;
 
-	const char *psKeySym = 0;
+	const char *psKeySym = nullptr;
 
 	if( !g_bInitialized )
 		Initialize();

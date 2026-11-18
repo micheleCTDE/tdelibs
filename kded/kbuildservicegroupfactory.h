@@ -42,7 +42,7 @@ public:
    */
   virtual KServiceGroup * createEntry(const TQString &, const char *);
 
-  virtual KServiceGroup * createEntry(int) { assert(0); return 0L; }
+  virtual KServiceGroup * createEntry(int) { assert(0); return nullptr; }
 
   /**
    * Adds the entry @p newEntry to the menu @p menuName

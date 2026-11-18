@@ -967,7 +967,7 @@ public:
    * @param error	pointer to a variable holding the error code
    * @return a list of KAddressInfos
    */
-  static TQPtrList<KAddressInfo> lookup(const TQString& host, const TQString& port, int flags = 0, int *error = 0) TDE_DEPRECATED;
+  static TQPtrList<KAddressInfo> lookup(const TQString& host, const TQString& port, int flags = 0, int *error = nullptr) TDE_DEPRECATED;
 
   /**
    * Returns the local socket address
@@ -1026,7 +1026,7 @@ private:
   addrinfo *ai;
   ::TDESocketAddress *addr;
 
-  inline KAddressInfo() : ai(0), addr(0)
+  inline KAddressInfo() : ai(nullptr), addr(nullptr)
   { }
 
   //  KAddressInfo(addrinfo *ai);

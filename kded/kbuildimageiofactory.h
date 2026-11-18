@@ -51,7 +51,7 @@ public:
    */
   virtual KSycocaEntry* createEntry(const TQString &, const char *);
 
-  virtual KSycocaEntry * createEntry( int ) { assert(0); return 0L; }
+  virtual KSycocaEntry * createEntry( int ) { assert(0); return nullptr; }
 
   virtual void addEntry(KSycocaEntry *newEntry, const char *);
 

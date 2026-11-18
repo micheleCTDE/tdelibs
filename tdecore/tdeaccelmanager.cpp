@@ -118,7 +118,7 @@ private:
   {
   public:
 
-    Item() : m_widget(0), m_children(0), m_index(-1) {}
+    Item() : m_widget(nullptr), m_children(nullptr), m_index(-1) {}
     ~Item();
 
     void addChild(Item *item);
@@ -136,7 +136,7 @@ bool TDEAcceleratorManagerPrivate::programmers_mode = false;
 TQString TDEAcceleratorManagerPrivate::changed_string;
 TQString TDEAcceleratorManagerPrivate::added_string;
 TQString TDEAcceleratorManagerPrivate::removed_string;
-static TQStringList *kaccmp_sns = 0;
+static TQStringList *kaccmp_sns = nullptr;
 static KStaticDeleter<TQStringList> kaccmp_sns_d;
 TQMap<TQWidget*, int> TDEAcceleratorManagerPrivate::ignored_widgets;
 
@@ -195,7 +195,7 @@ void TDEAcceleratorManagerPrivate::calculateAccelerators(Item *item, TQString &u
 
     // collect the contents
     TDEAccelStringList contents;
-    for (Item *it = item->m_children->first(); it != 0;
+    for (Item *it = item->m_children->first(); it;
          it = item->m_children->next())
     {
         contents << it->m_content;
@@ -206,7 +206,7 @@ void TDEAcceleratorManagerPrivate::calculateAccelerators(Item *item, TQString &u
 
     // write them back into the widgets
     int cnt = -1;
-    for (Item *it = item->m_children->first(); it != 0;
+    for (Item *it = item->m_children->first(); it;
          it = item->m_children->next())
     {
         cnt++;
@@ -251,7 +251,7 @@ void TDEAcceleratorManagerPrivate::calculateAccelerators(Item *item, TQString &u
     }
 
     // calculate the accelerators for the children
-    for (Item *it = item->m_children->first(); it != 0;
+    for (Item *it = item->m_children->first(); it;
          it = item->m_children->next())
     {
         if (it->m_widget && it->m_widget->isVisibleTo( item->m_widget ) )
@@ -262,12 +262,12 @@ void TDEAcceleratorManagerPrivate::calculateAccelerators(Item *item, TQString &u
 
 void TDEAcceleratorManagerPrivate::traverseChildren(TQWidget *widget, Item *item)
 {
-  TQObjectList *childList = widget->queryList("TQWidget", 0, false, false);
+  TQObjectList *childList = widget->queryList("TQWidget", nullptr, false, false);
   for ( TQObject *it = childList->first(); it; it = childList->next() )
   {
     TQWidget *w = static_cast<TQWidget*>(it);
 
-    if ( !w->isVisibleTo( widget ) || ( w->isTopLevel() && dynamic_cast<TQPopupMenu*>(w) == NULL ) )
+    if ( !w->isVisibleTo( widget ) || ( w->isTopLevel() && dynamic_cast<TQPopupMenu*>(w) == nullptr ) )
         continue;
 
     if ( TDEAcceleratorManagerPrivate::ignored_widgets.find( w ) != TDEAcceleratorManagerPrivate::ignored_widgets.end() )
@@ -327,12 +327,12 @@ void TDEAcceleratorManagerPrivate::manageWidget(TQWidget *w, Item *item)
   TQLabel *label =  dynamic_cast<TQLabel*>(w);
   if ( label  ) {
       if ( !label->buddy() )
-          label = 0;
+          label = nullptr;
       else {
           if ( label->textFormat() == TQt::RichText ||
                ( label->textFormat() == TQt::AutoText &&
                  TQStyleSheet::mightBeRichText( label->text() ) ) )
-              label = 0;
+              label = nullptr;
       }
   }
 
@@ -826,13 +826,13 @@ void TDEPopupAccelManager::setMenuEntries(const TDEAccelStringList &list)
 void TDEPopupAccelManager::manage(TQPopupMenu *popup)
 {
   // don't add more than one manager to a popup
-  if (popup->child(0, "TDEPopupAccelManager", false) == 0 )
+  if (!popup->child(nullptr, "TDEPopupAccelManager", false) )
     new TDEPopupAccelManager(popup);
 }
 
 void QWidgetStackAccelManager::manage( TQWidgetStack *stack )
 {
-    if ( stack->child( 0, "QWidgetStackAccelManager", false ) == 0 )
+    if ( !stack->child( nullptr, "QWidgetStackAccelManager", false ) )
         new QWidgetStackAccelManager( stack );
 }
 

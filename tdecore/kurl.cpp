@@ -213,7 +213,7 @@ static void decode( const TQString& segment, TQString &decoded, TQString &encode
   if ( !old_length )
     return;
 
-  TQTextCodec *textCodec = 0;
+  TQTextCodec *textCodec = nullptr;
   if (encoding_hint)
       textCodec = codecForHint( encoding_hint );
 

@@ -95,7 +95,7 @@ void KRootProp::setProp( const TQString& rProp )
   offset = 0; bytes_after = 1;
   while (bytes_after != 0)
   {
-    unsigned char *buf = 0; 
+    unsigned char *buf = nullptr;
     if (XGetWindowProperty( tqt_xdisplay(), tqt_xrootwin(), atom, offset, 256,
                         False, XA_STRING, &type, &format, &nitems, &bytes_after,
                         &buf) == Success && buf) 

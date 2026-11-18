@@ -33,7 +33,7 @@ class QEventLoopEx : public TQEventLoop
 	TQ_OBJECT
 
 public:
-	QEventLoopEx( TQObject *parent = 0, const char *name = 0 );
+	QEventLoopEx( TQObject *parent = nullptr, const char *name = nullptr );
 	virtual ~QEventLoopEx();
 
 public:

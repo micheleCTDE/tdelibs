@@ -213,7 +213,7 @@ class TDECORE_EXPORT TDEHardwareDevices : public TQObject
 		*  @param dev udev_device* with the udev device to rescan
 		*  @param regenerateDeviceTree true to update parent/child links in device tree
 		*/
-		void rescanDeviceInformation(TDEGenericDevice* hwdevice, udev_device* dev = NULL, bool regenerateDeviceTree = true);
+		void rescanDeviceInformation(TDEGenericDevice* hwdevice, udev_device* dev = nullptr, bool regenerateDeviceTree = true);
 
 		/**
 		*  Enable or disable automatic state updates of triggerless hardware devices
@@ -264,9 +264,9 @@ class TDECORE_EXPORT TDEHardwareDevices : public TQObject
 		void updateBlacklists(TDEGenericDevice* hwdevice, udev_device* dev);
 
 	private:
-		TDEGenericDevice *classifyUnknownDevice(udev_device* dev, TDEGenericDevice* existingdevice=0, bool force_full_classification=true);
-		TDEGenericDevice *classifyUnknownDeviceByExternalRules(udev_device* dev, TDEGenericDevice* existingdevice=0, bool classifySubDevices=false);
-		void updateExistingDeviceInformation(TDEGenericDevice *device, udev_device *dev=NULL);
+		TDEGenericDevice *classifyUnknownDevice(udev_device* dev, TDEGenericDevice* existingdevice=nullptr, bool force_full_classification=true);
+		TDEGenericDevice *classifyUnknownDeviceByExternalRules(udev_device* dev, TDEGenericDevice* existingdevice=nullptr, bool classifySubDevices=false);
+		void updateExistingDeviceInformation(TDEGenericDevice *device, udev_device *dev=nullptr);
 
 		void updateParentDeviceInformation();
 		void updateParentDeviceInformation(TDEGenericDevice* hwdevice);

@@ -109,7 +109,7 @@ public:
    * @param name        name for this object
    */
   KStreamSocket(const TQString& node = TQString::null, const TQString& service = TQString::null,
-		TQObject* parent = 0L, const char *name = 0L);
+		TQObject* parent = nullptr, const char *name = nullptr);
 
   /**
    * Destructor. This closes the socket.

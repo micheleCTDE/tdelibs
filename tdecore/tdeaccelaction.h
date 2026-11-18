@@ -496,7 +496,7 @@ class TDECORE_EXPORT TDEAccelActions
 	 */
 	TDEAccelAction* insert( const TQString& sAction, const TQString& sLabel, const TQString& sWhatsThis,
 			const TDEShortcut& rgCutDefaults3, const TDEShortcut& rgCutDefaults4,
-			const TQObject* pObjSlot = 0, const char* psMethodSlot = 0,
+			const TQObject* pObjSlot = nullptr, const char* psMethodSlot = nullptr,
 			bool bConfigurable = true, bool bEnabled = true );
 
 	/**
@@ -521,7 +521,7 @@ class TDECORE_EXPORT TDEAccelActions
 	 * @param pConfig the configuration file to load from
 	 * @return true if successful, false otherwise
 	 */
-	bool readActions( const TQString& sConfigGroup = "Shortcuts", TDEConfigBase* pConfig = 0 );
+	bool readActions( const TQString& sConfigGroup = "Shortcuts", TDEConfigBase* pConfig = nullptr );
 
 	/**
 	 * Writes the actions to the given configuration file.
@@ -532,7 +532,7 @@ class TDECORE_EXPORT TDEAccelActions
 	 * @param bGlobal true to write to the global configuration file
 	 * @return true if successful, false otherwise
 	 */
-	bool writeActions( const TQString& sConfigGroup = "Shortcuts", TDEConfigBase* pConfig = 0,
+	bool writeActions( const TQString& sConfigGroup = "Shortcuts", TDEConfigBase* pConfig = nullptr,
 			bool bWriteAll = false, bool bGlobal = false ) const;
 
 	/**

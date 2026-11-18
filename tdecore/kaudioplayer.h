@@ -64,7 +64,7 @@ public:
 	 * @param name An internal name for this KAudioPlayer
 	 */
 	KAudioPlayer( const TQString& filename,
-			TQObject* parent = 0, const char* name = 0 );
+			TQObject* parent = nullptr, const char* name = nullptr );
 
 	/**
 	 * Destructor.

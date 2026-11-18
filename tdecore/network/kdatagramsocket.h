@@ -186,7 +186,7 @@ public:
   /**
    * Default constructor.
    */
-  KDatagramSocket(TQObject* parent = 0L, const char *name = 0L);
+  KDatagramSocket(TQObject* parent = nullptr, const char *name = nullptr);
 
   /**
    * Destructor. This closes the socket.

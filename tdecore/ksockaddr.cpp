@@ -53,21 +53,21 @@
 
 #ifdef HAVE_STRUCT_SOCKADDR_SA_LEN
 # define MY_MAX(a, b)  			((a) > (b) ? (a) : (b))
-# define MIN_SOCKADDR_LEN		MY_MAX(offsetof(sockaddr, sa_family) + sizeof(((sockaddr*)0)->sa_family), \
-					       offsetof(sockaddr, sa_len) + sizeof(((sockaddr*)0)->sa_len))
+# define MIN_SOCKADDR_LEN		MY_MAX(offsetof(sockaddr, sa_family) + sizeof(((sockaddr*)nullptr)->sa_family), \
+					       offsetof(sockaddr, sa_len) + sizeof(((sockaddr*)nullptr)->sa_len))
 #else
-# define MIN_SOCKADDR_LEN		(offsetof(sockaddr, sa_family) + sizeof(((sockaddr*)0)->sa_family))
+# define MIN_SOCKADDR_LEN		(offsetof(sockaddr, sa_family) + sizeof(((sockaddr*)nullptr)->sa_family))
 #endif
 
 // Minimum size accepted for sockaddr_in6 sockets. 
 // The scopeid field is missing from some implementations
 // that conform to the obsoleted RFC 2133, e.g. Linux glibc 2.1
-#define	MIN_SOCKADDR_IN6_LEN		(offsetof(sockaddr_in6, sin6_addr) + sizeof(((sockaddr_in6*)0)->sin6_addr))
+#define	MIN_SOCKADDR_IN6_LEN		(offsetof(sockaddr_in6, sin6_addr) + sizeof(((sockaddr_in6*)nullptr)->sin6_addr))
 
 #ifdef offsetof
 #undef offsetof
 #endif
-#define offsetof(TYPE, MEMBER) ((size_t) &((TYPE *)0)->MEMBER)
+#define offsetof(TYPE, MEMBER) ((size_t) &((TYPE *)nullptr)->MEMBER)
 
 // This is how it is
 // 46 == strlen("1234:5678:9abc:def0:1234:5678:255.255.255.255")
@@ -86,7 +86,7 @@ TDESocketAddress::TDESocketAddress(const sockaddr* sa, ksocklen_t size)
         init();
     else {
         data = (sockaddr*)malloc(size);
-        if (data == NULL)
+        if (!data)
             return;
         memcpy(data, sa, size);
         datasize = size;
@@ -96,14 +96,14 @@ TDESocketAddress::TDESocketAddress(const sockaddr* sa, ksocklen_t size)
 
 void TDESocketAddress::init()
 {
-  data = NULL;
+  data = nullptr;
   datasize = 0;
   owndata = false;
 }
 
 TDESocketAddress::~TDESocketAddress()
 {
-  if (owndata && data != NULL)
+  if (owndata && data)
     free(data);
 }
 
@@ -114,7 +114,7 @@ TQString TDESocketAddress::pretty() const
 
 int TDESocketAddress::family() const
 {
-  if (data != NULL)
+  if (data)
     return data->sa_family;
   return AF_UNSPEC;
 }
@@ -125,14 +125,14 @@ TDESocketAddress* TDESocketAddress::newAddress(const struct sockaddr* sa, ksockl
   if (size == 0)
     {
       kdWarning() << "TDESocketAddress::newAddress called with size = 0!\n";
-      return NULL;
+      return nullptr;
     }
 
   // make sure we have the right stuff
   if (size < MIN_SOCKADDR_LEN)
     {
       kdWarning() << "TDESocketAddress::newAddress called with invalid size\n";
-      return NULL;
+      return nullptr;
     }
 
   switch (sa->sa_family)
@@ -140,13 +140,13 @@ TDESocketAddress* TDESocketAddress::newAddress(const struct sockaddr* sa, ksockl
     case AF_INET:
       if (size >= sizeof(sockaddr_in))
 	return new KInetSocketAddress((const sockaddr_in*)sa, size);
-      return NULL;
+      return nullptr;
 
 #ifdef AF_INET6
     case AF_INET6:
       if (size >= MIN_SOCKADDR_IN6_LEN)
 	return new KInetSocketAddress((const sockaddr_in6*)sa, size);
-      return NULL;
+      return nullptr;
 #endif
 
     case AF_UNIX:		// AF_LOCAL
@@ -521,12 +521,12 @@ const sockaddr_in* KInetSocketAddress::addressV4() const
       if (V6_CAN_CONVERT_TO_V4(&d->sin6.sin6_addr))
 	return &d->sin;
       else
-	return NULL;		// there was loss, so return nothing
+	return nullptr;		// there was loss, so return nothing
     }
 #endif
 
   kdWarning() << "KInetSocketAddress::addressV4() called on uninitialized socket\n";
-  return NULL;
+  return nullptr;
 }
 
 const sockaddr_in6* KInetSocketAddress::addressV6() const
@@ -534,7 +534,7 @@ const sockaddr_in6* KInetSocketAddress::addressV6() const
 #ifdef AF_INET6
   return &d->sin6;
 #else
-  return NULL;
+  return nullptr;
 #endif
 }
 
@@ -734,7 +734,7 @@ class KUnixSocketAddressPrivate
 public:
   sockaddr_un *m_sun;
 
-  KUnixSocketAddressPrivate() : m_sun(NULL)
+  KUnixSocketAddressPrivate() : m_sun(nullptr)
   { }
 };
 
@@ -768,19 +768,19 @@ bool KUnixSocketAddress::setAddress(const sockaddr_un* _sun, ksocklen_t _size)
       return false;
     }
 
-  if (owndata && (d->m_sun != NULL) && (datasize >= _size))
+  if (owndata && d->m_sun && (datasize >= _size))
     {
       // reuse this without reallocating
       memcpy(d->m_sun, _sun, _size);
     }
   else
     {
-      if (owndata && (d->m_sun != NULL))
+      if (owndata && d->m_sun)
 	free(d->m_sun);
 
       d->m_sun = (sockaddr_un*)malloc(_size);
 
-      if (d->m_sun == NULL)
+      if (!d->m_sun)
 	{
 	  // problems
 	  owndata = false;
@@ -804,7 +804,7 @@ bool KUnixSocketAddress::setAddress(TQCString path)
   // the +1 is necessary for the ending zero
   ksocklen_t newsize = offsetof(sockaddr_un, sun_path) + path.length() + 1;
 
-  if (owndata && (d->m_sun != NULL) && (datasize >= newsize))
+  if (owndata && d->m_sun && (datasize >= newsize))
     {
       // we can reuse this
       strcpy(d->m_sun->sun_path, path);
@@ -815,11 +815,11 @@ bool KUnixSocketAddress::setAddress(TQCString path)
     }
 
   // nah, we have to do better
-  if (owndata && (d->m_sun != NULL))
+  if (owndata && d->m_sun)
     free(d->m_sun);
 
   d->m_sun = (sockaddr_un*) malloc(newsize);
-  if (d->m_sun == NULL)
+  if (!d->m_sun)
     {
       owndata = false;
       return false;
@@ -837,7 +837,7 @@ bool KUnixSocketAddress::setAddress(TQCString path)
 
 TQCString KUnixSocketAddress::pathname() const
 {
-  if (d->m_sun != NULL)
+  if (d->m_sun)
     {
       if (datasize > offsetof(sockaddr_un, sun_path))
 	return d->m_sun->sun_path;

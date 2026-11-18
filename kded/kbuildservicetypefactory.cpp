@@ -60,7 +60,7 @@ KServiceType * KBuildServiceTypeFactory::findServiceTypeByName(const TQString &_
    // We're building a database - the service type must be in memory
    KSycocaEntry::Ptr * servType = (*m_entryDict)[ _name ];
    if (!servType)
-      return 0;
+      return nullptr;
    return (KServiceType *) ((KSycocaEntry*)*servType);
 }
 
@@ -76,12 +76,12 @@ KBuildServiceTypeFactory::createEntry(const TQString &file, const char *resource
   }
 
   if (name.isEmpty())
-     return 0;
+     return nullptr;
 
   TDEDesktopFile desktopFile(file, true, resource);
 
   if ( desktopFile.readBoolEntry( "Hidden", false ) == true )
-      return 0;
+      return nullptr;
 
   // TODO check Type field first
   TQString mime = desktopFile.readEntry( "MimeType" );
@@ -92,7 +92,7 @@ KBuildServiceTypeFactory::createEntry(const TQString &file, const char *resource
     TQString tmp = TQString("The service/mime type config file\n%1\n"
                   "does not contain a ServiceType=...\nor MimeType=... entry").arg( file );
     kdWarning(7012) << tmp << endl;
-    return 0;
+    return nullptr;
   }
 
   KServiceType* e;
@@ -116,14 +116,14 @@ KBuildServiceTypeFactory::createEntry(const TQString &file, const char *resource
   if (e->isDeleted())
   {
     delete e;
-    return 0;
+    return nullptr;
   }
 
   if ( !(e->isValid()) )
   {
     kdWarning(7012) << "Invalid ServiceType : " << file << endl;
     delete e;
-    return 0;
+    return nullptr;
   }
 
   return e;

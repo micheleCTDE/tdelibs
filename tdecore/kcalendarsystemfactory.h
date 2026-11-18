@@ -50,7 +50,7 @@ public:
    * @return a KCalendarSystem object
    */
   static KCalendarSystem *create (const TQString & calType = TQString::fromLatin1("gregorian"),
-                                  const TDELocale * locale = 0);
+                                  const TDELocale * locale = nullptr);
 
   /**
    * Gets list of names of supported calendar systems

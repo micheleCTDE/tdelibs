@@ -48,7 +48,7 @@ public:
    */
   virtual KSycocaEntry * createEntry(const TQString &file, const char *resource);
 
-  virtual KServiceType * createEntry( int ) { assert(0); return 0L; }
+  virtual KServiceType * createEntry( int ) { assert(0); return nullptr; }
 
   /**
    * Add entry 

@@ -95,7 +95,7 @@ class KBlankEffect : public TQObject
 {
 	TQ_OBJECT
 public:
-	KBlankEffect( TQObject *parent=0 );
+	KBlankEffect( TQObject *parent=nullptr );
 	~KBlankEffect();
 
     enum Effect { Random=-1, Blank=0, SweepRight, SweepDown, Blocks,

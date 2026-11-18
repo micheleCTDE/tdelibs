@@ -191,7 +191,7 @@ public:
    * Constructor
    * @since 3.2
    */
-  TDEProcess( TQObject* parent, const char *name = 0 );
+  TDEProcess( TQObject* parent, const char *name = nullptr );
 
   /**
    * Constructor
@@ -521,7 +521,7 @@ public:
    *              for shell compatibility reasons.
    * @since 3.1
    */
-  void setUseShell(bool useShell, const char *shell = 0);
+  void setUseShell(bool useShell, const char *shell = nullptr);
 
   /**
    * This function can be used to quote an argument string such that
@@ -912,7 +912,7 @@ public:
    *
    * If no shellname is specified, the user's default shell is used.
    */
-  KShellProcess(const char *shellname=0);
+  KShellProcess(const char *shellname=nullptr);
 
   /**
    * Destructor.

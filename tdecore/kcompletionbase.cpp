@@ -24,7 +24,7 @@
 
 TDECompletionBase::TDECompletionBase()
 {
-    m_delegate = 0L;
+    m_delegate = nullptr;
     // Assign the default completion type to use.
     m_iCompletionMode = TDEGlobalSettings::completionMode();
 

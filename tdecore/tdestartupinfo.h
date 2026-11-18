@@ -147,7 +147,7 @@ class TDECORE_EXPORT TDEStartupInfo
 	 * @param name the name of the TQObject (can be 0 for no name)
 	 *
 	 */
-	TDEStartupInfo( int flags, TQObject* parent = NULL, const char* name = NULL );
+	TDEStartupInfo( int flags, TQObject* parent = nullptr, const char* name = nullptr );
 	/**
 	 * Creates an instance that will receive the startup notifications.
 	 *
@@ -159,7 +159,7 @@ class TDECORE_EXPORT TDEStartupInfo
 	 *
 	 * @obsolete
 	 */
-        TDEStartupInfo( bool clean_on_cantdetect, TQObject* parent = 0, const char* name = 0 );
+        TDEStartupInfo( bool clean_on_cantdetect, TQObject* parent = nullptr, const char* name = nullptr );
         virtual ~TDEStartupInfo();
 	/**
 	 * Sends given notification data about started application

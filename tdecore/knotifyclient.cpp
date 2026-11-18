@@ -285,7 +285,7 @@ TDEInstance * KNotifyClient::instance() {
 class KNotifyClient::InstanceStack
 {
 public:
-	InstanceStack() { m_defaultInstance = 0; }
+	InstanceStack() { m_defaultInstance = nullptr; }
 	virtual ~InstanceStack() { delete m_defaultInstance; }
 	void push(Instance *instance) { m_instances.push(instance); }
 
@@ -317,7 +317,7 @@ private:
 	Instance *m_defaultInstance;
 };
 
-KNotifyClient::InstanceStack * KNotifyClient::Instance::s_instances = 0L;
+KNotifyClient::InstanceStack * KNotifyClient::Instance::s_instances = nullptr;
 static KStaticDeleter<KNotifyClient::InstanceStack > instancesDeleter;
 
 struct KNotifyClient::InstancePrivate

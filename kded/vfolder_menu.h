@@ -36,7 +36,7 @@ public:
   class appsInfo;
   class SubMenu {
   public:
-     SubMenu() : items(43),isDeleted(false),apps_info(0) { }
+     SubMenu() : items(43),isDeleted(false),apps_info(nullptr) { }
      ~SubMenu() { subMenus.setAutoDelete(true); }
   
   public:

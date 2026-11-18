@@ -132,10 +132,10 @@ extern "C" {
 
 TDEHardwareDevices::TDEHardwareDevices() {
 	// Initialize members
-	pci_id_map = 0;
-	usb_id_map = 0;
-	pnp_id_map = 0;
-	dpy_id_map = 0;
+	pci_id_map = nullptr;
+	usb_id_map = nullptr;
+	pnp_id_map = nullptr;
+	dpy_id_map = nullptr;
 	m_unclassifiedDevices = TQStringList();
 
 	// Set up device list
@@ -150,7 +150,7 @@ TDEHardwareDevices::TDEHardwareDevices() {
 	if (m_udevStruct) {
 		// Set up device add/remove monitoring
 		m_udevMonitorStruct = udev_monitor_new_from_netlink(m_udevStruct, "udev");
-		udev_monitor_filter_add_match_subsystem_devtype(m_udevMonitorStruct, NULL, NULL);
+		udev_monitor_filter_add_match_subsystem_devtype(m_udevMonitorStruct, nullptr, nullptr);
 		udev_monitor_enable_receiving(m_udevMonitorStruct);
 
 		int udevmonitorfd = udev_monitor_get_fd(m_udevMonitorStruct);
@@ -320,7 +320,7 @@ TDEGenericDevice* TDEHardwareDevices::findBySystemPath(TQString syspath) {
 		}
 	}
 
-	return 0;
+	return nullptr;
 }
 
 TDECPUDevice* TDEHardwareDevices::findCPUBySystemPath(TQString syspath, bool inCache=true) {
@@ -343,7 +343,7 @@ TDECPUDevice* TDEHardwareDevices::findCPUBySystemPath(TQString syspath, bool inC
 		return cdevice;
 	}
 
-	return 0;
+	return nullptr;
 }
 
 
@@ -357,7 +357,7 @@ TDEGenericDevice* TDEHardwareDevices::findByUniqueID(TQString uid) {
 		}
 	}
 
-	return 0;
+	return nullptr;
 }
 
 TDEGenericDevice* TDEHardwareDevices::findByDeviceNode(TQString devnode) {
@@ -375,7 +375,7 @@ TDEGenericDevice* TDEHardwareDevices::findByDeviceNode(TQString devnode) {
 		}
 	}
 
-	return 0;
+	return nullptr;
 }
 
 TDEStorageDevice* TDEHardwareDevices::findDiskByUID(TQString uid) {
@@ -389,7 +389,7 @@ TDEStorageDevice* TDEHardwareDevices::findDiskByUID(TQString uid) {
 		}
 	}
 
-	return 0;
+	return nullptr;
 }
 
 void TDEHardwareDevices::processHotPluggedHardware() {
@@ -403,7 +403,7 @@ void TDEHardwareDevices::processHotPluggedHardware() {
 			for (TDEGenericDevice *hwdevice = m_deviceList.first(); hwdevice; hwdevice = m_deviceList.next()) {
 				if (hwdevice->systemPath() == device->systemPath()) {
 					delete device;
-					device = 0;
+					device = nullptr;
 					break;
 				}
 			}
@@ -531,7 +531,7 @@ void TDEHardwareDevices::processModifiedCPUs() {
 					found = true;
 					break;
 				}
-				else if (curline2 == NULL || curline2 == "") {
+				else if (!curline2 || curline2 == "") {
 					break;
 				}
 			}
@@ -542,7 +542,7 @@ void TDEHardwareDevices::processModifiedCPUs() {
 				m_cpuInfo.insert(blockBegin, "processor : 0");
 			}
 		}
-		if (curline1 == NULL || curline1 == "") {
+		if (!curline1 || curline1 == "") {
 			blockNumber++;
 			blockBegin = cpuit1;
 			blockBegin++;
@@ -561,7 +561,7 @@ void TDEHardwareDevices::processModifiedCPUs() {
 
 	// Parse CPU information table
 	TDECPUDevice *cdevice;
-	cdevice = 0;
+	cdevice = nullptr;
 	bool modified = false;
 	bool have_frequency = false;
 
@@ -615,8 +615,8 @@ void TDEHardwareDevices::processModifiedCPUs() {
 					cdevice->internalSetVendorEncoded(curline);
 				}
 			}
-			else if (curline == NULL || curline == "") {
-				cdevice = 0;
+			else if (!curline || curline == "") {
+				cdevice = nullptr;
 			}
 		}
 	}
@@ -665,8 +665,8 @@ void TDEHardwareDevices::processModifiedCPUs() {
 					}
 				}
 			}
-			if (curline == NULL || curline == "") {
-				cdevice = 0;
+			if (!curline || curline == "") {
+				cdevice = nullptr;
 			}
 		}
 	}
@@ -901,7 +901,7 @@ void TDEHardwareDevices::processStatelessDevices() {
 		if ((hwdevice->type() == TDEGenericDeviceType::RootSystem) || (hwdevice->type() == TDEGenericDeviceType::Network) ||
 				(hwdevice->type() == TDEGenericDeviceType::OtherSensor) || (hwdevice->type() == TDEGenericDeviceType::Event) ||
 				(hwdevice->type() == TDEGenericDeviceType::Battery) || (hwdevice->type() == TDEGenericDeviceType::PowerSupply)) {
-			rescanDeviceInformation(hwdevice, NULL, false);
+			rescanDeviceInformation(hwdevice, nullptr, false);
 			emit hardwareUpdated(hwdevice);
 #ifdef STATELESSPROFILING
 			clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &time2);
@@ -925,13 +925,13 @@ void TDEHardwareDevices::processBatteryDevices() {
 	TDEGenericHardwareList devList = listAllPhysicalDevices();
 	for ( hwdevice = devList.first(); hwdevice; hwdevice = devList.next() ) {
 		if (hwdevice->type() == TDEGenericDeviceType::Battery) {
-			rescanDeviceInformation(hwdevice, NULL, false);
+			rescanDeviceInformation(hwdevice, nullptr, false);
 			emit hardwareUpdated(hwdevice);
 		}
 		else if (hwdevice->type() == TDEGenericDeviceType::PowerSupply) {
 			TDEMainsPowerDevice *pdevice = dynamic_cast<TDEMainsPowerDevice*>(hwdevice);
 			int previousOnlineState = pdevice->online();
-			rescanDeviceInformation(hwdevice, NULL, false);
+			rescanDeviceInformation(hwdevice, nullptr, false);
 			if (pdevice->online() != previousOnlineState) {
 				emit hardwareUpdated(hwdevice);
 			}
@@ -1584,7 +1584,7 @@ TDEDiskDeviceType::TDEDiskDeviceType readDiskDeviceSubtypeFromString(TQString qu
 }
 
 TDEGenericDevice* createDeviceObjectForType(TDEGenericDeviceType::TDEGenericDeviceType type) {
-	TDEGenericDevice* ret = 0;
+	TDEGenericDevice* ret = nullptr;
 
 	if (type == TDEGenericDeviceType::Disk) {
 		ret = new TDEStorageDevice(type);
@@ -1645,7 +1645,7 @@ TDEGenericDevice* TDEHardwareDevices::classifyUnknownDeviceByExternalRules(udev_
 				TQFileInfoListIterator it( *list );
 				TQFileInfo *fi;
 
-				while ((fi = it.current()) != 0) {
+				while ((fi = it.current()) != nullptr) {
 					if (fi->extension(false) == "hwclass") {
 						bool match = true;
 
@@ -1893,7 +1893,7 @@ TDEGenericDevice* TDEHardwareDevices::classifyUnknownDevice(udev_device* dev, TD
 		driverSymlinkDir.append("/device/");
 		TQFileInfo dirfi(driverSymlink);
 		if (dirfi.isSymLink()) {
-			char* collapsedPath = realpath((driverSymlinkDir + dirfi.readLink()).ascii(), NULL);
+			char* collapsedPath = realpath((driverSymlinkDir + dirfi.readLink()).ascii(), nullptr);
 			devicedriver = TQString(collapsedPath);
 			free(collapsedPath);
 			devicedriver.remove(0, devicedriver.findRev("/")+1);
@@ -1942,11 +1942,11 @@ TDEGenericDevice* TDEHardwareDevices::classifyUnknownDevice(udev_device* dev, TD
 	if (dirlist) {
 		TQFileInfoListIterator inputdirsit(*dirlist);
 		TQFileInfo *dirfi;
-		while ( (dirfi = inputdirsit.current()) != 0 ) {
+		while ((dirfi = inputdirsit.current()) != nullptr) {
 			if ((dirfi->fileName() != ".") && (dirfi->fileName() != "..")) {
 				struct udev_device *slavedev;
 				slavedev = udev_device_new_from_syspath(m_udevStruct, (inputtopdirname + dirfi->fileName()).ascii());
-				if (udev_device_get_property_value(slavedev, "ID_INPUT_KEYBOARD") != 0) {
+				if (udev_device_get_property_value(slavedev, "ID_INPUT_KEYBOARD")) {
 					is_keyboard = true;
 				}
 				udev_device_unref(slavedev);
@@ -2002,14 +2002,14 @@ TDEGenericDevice* TDEHardwareDevices::classifyUnknownDevice(udev_device* dev, TD
 			if (!device) {
 				// Second mouse check
 				// Look for ID_INPUT_MOUSE property presence
-				if (udev_device_get_property_value(dev, "ID_INPUT_MOUSE") != 0) {
+				if (udev_device_get_property_value(dev, "ID_INPUT_MOUSE")) {
 					if (!device) device = new TDEGenericDevice(TDEGenericDeviceType::Mouse);
 				}
 			}
 			if (!device) {
 				// Check for keyboard
 				// Look for ID_INPUT_KEYBOARD property presence
-				if (udev_device_get_property_value(dev, "ID_INPUT_KEYBOARD") != 0) {
+				if (udev_device_get_property_value(dev, "ID_INPUT_KEYBOARD")) {
 					if (!device) device = new TDEGenericDevice(TDEGenericDeviceType::Keyboard);
 				}
 			}
@@ -2077,7 +2077,7 @@ TDEGenericDevice* TDEHardwareDevices::classifyUnknownDevice(udev_device* dev, TD
 	}
 
 	// Try to at least generally classify unclassified devices
-	if (device == 0) {
+	if (!device) {
 		if (devicesubsystem == "backlight") {
 			if (!device) device = new TDEBacklightDevice(TDEGenericDeviceType::Backlight);
 		}
@@ -2353,7 +2353,7 @@ TDEGenericDevice* TDEHardwareDevices::classifyUnknownDevice(udev_device* dev, TD
 					TQFile ifaceprotofile(current_path + "/bInterfaceClass");
 					if (ifaceprotofile.open(IO_ReadOnly)) {
 						TQTextStream stream( &ifaceprotofile );
-						usbInterfaceClass = stream.readLine().toUInt(NULL, 16);
+						usbInterfaceClass = stream.readLine().toUInt(nullptr, 16);
 						ifaceprotofile.close();
 					}
 				}
@@ -2363,7 +2363,7 @@ TDEGenericDevice* TDEHardwareDevices::classifyUnknownDevice(udev_device* dev, TD
 					TQFile ifaceprotofile(current_path + "/bInterfaceSubClass");
 					if (ifaceprotofile.open(IO_ReadOnly)) {
 						TQTextStream stream( &ifaceprotofile );
-						usbInterfaceSubClass = stream.readLine().toUInt(NULL, 16);
+						usbInterfaceSubClass = stream.readLine().toUInt(nullptr, 16);
 						ifaceprotofile.close();
 					}
 				}
@@ -2373,7 +2373,7 @@ TDEGenericDevice* TDEHardwareDevices::classifyUnknownDevice(udev_device* dev, TD
 					TQFile ifaceprotofile(current_path + "/bInterfaceProtocol");
 					if (ifaceprotofile.open(IO_ReadOnly)) {
 						TQTextStream stream( &ifaceprotofile );
-						usbInterfaceProtocol = stream.readLine().toUInt(NULL, 16);
+						usbInterfaceProtocol = stream.readLine().toUInt(nullptr, 16);
 						ifaceprotofile.close();
 					}
 				}
@@ -2420,7 +2420,7 @@ TDEGenericDevice* TDEHardwareDevices::classifyUnknownDevice(udev_device* dev, TD
 		}
 	}
 
-	if (device == 0) {
+	if (!device) {
 		// Unhandled
 		if (!device) device = new TDEGenericDevice(TDEGenericDeviceType::Other);
 		if (!m_unclassifiedDevices.contains(devicename))
@@ -2534,9 +2534,9 @@ void TDEHardwareDevices::updateExistingDeviceInformation(TDEGenericDevice *devic
 			if (dirlist) {
 				TQFileInfoListIterator holdersdirit(*dirlist);
 				TQFileInfo *dirfi;
-				while ( (dirfi = holdersdirit.current()) != 0 ) {
+				while ((dirfi = holdersdirit.current()) != nullptr) {
 					if (dirfi->isSymLink()) {
-						char* collapsedPath = realpath((holdersnodename + dirfi->readLink()).ascii(), NULL);
+						char* collapsedPath = realpath((holdersnodename + dirfi->readLink()).ascii(), nullptr);
 						holdingDeviceNodes.append(TQString(collapsedPath));
 						free(collapsedPath);
 					}
@@ -2554,9 +2554,9 @@ void TDEHardwareDevices::updateExistingDeviceInformation(TDEGenericDevice *devic
 			if (dirlist) {
 				TQFileInfoListIterator slavedirit(*dirlist);
 				TQFileInfo *dirfi;
-				while ( (dirfi = slavedirit.current()) != 0 ) {
+				while ((dirfi = slavedirit.current()) != nullptr) {
 					if (dirfi->isSymLink()) {
-						char* collapsedPath = realpath((slavesnodename + dirfi->readLink()).ascii(), NULL);
+						char* collapsedPath = realpath((slavesnodename + dirfi->readLink()).ascii(), nullptr);
 						slaveDeviceNodes.append(TQString(collapsedPath));
 						free(collapsedPath);
 					}
@@ -2585,7 +2585,7 @@ void TDEHardwareDevices::updateExistingDeviceInformation(TDEGenericDevice *devic
 			TDEDiskDeviceType::TDEDiskDeviceType disktype = sdevice->diskType();
 			TDEDiskDeviceStatus::TDEDiskDeviceStatus diskstatus = TDEDiskDeviceStatus::Null;
 
-			TDEStorageDevice* parentdisk = NULL;
+			TDEStorageDevice* parentdisk = nullptr;
 			if (!(TQString(udev_device_get_property_value(dev, "ID_PART_ENTRY_NUMBER")).isEmpty())) {
 				TQString parentsyspath = systempath;
 				parentsyspath.truncate(parentsyspath.length()-1);	// Remove trailing slash
@@ -2657,7 +2657,7 @@ void TDEHardwareDevices::updateExistingDeviceInformation(TDEGenericDevice *devic
 				if (floppyblkdirlist) {
 					TQFileInfoListIterator floppyblkdirit(*floppyblkdirlist);
 					TQFileInfo *dirfi;
-					while ( (dirfi = floppyblkdirit.current()) != 0 ) {
+					while ((dirfi = floppyblkdirit.current()) != nullptr) {
 						if ((dirfi->fileName() != ".") && (dirfi->fileName() != "..")) {
 							// Does this routine work with more than one floppy drive in the system?
 							devicenode = TQString("/dev/").append(dirfi->fileName());
@@ -2868,7 +2868,7 @@ void TDEHardwareDevices::updateExistingDeviceInformation(TDEGenericDevice *devic
 			if (dirlist) {
 				TQFileInfoListIterator valuesdirit(*dirlist);
 				TQFileInfo *dirfi;
-				while ( (dirfi = valuesdirit.current()) != 0 ) {
+				while ((dirfi = valuesdirit.current()) != nullptr) {
 					nodename = dirfi->fileName();
 					TQFile file( valuesnodename + nodename );
 					if ( file.open( IO_ReadOnly ) ) {
@@ -2902,8 +2902,8 @@ void TDEHardwareDevices::updateExistingDeviceInformation(TDEGenericDevice *devic
 				char host[NI_MAXHOST];
 
 				if (getifaddrs(&ifaddr) != -1) {
-					for (ifa = ifaddr; ifa != NULL; ifa = ifa->ifa_next) {
-						if (ifa->ifa_addr == NULL) {
+					for (ifa = ifaddr; ifa; ifa = ifa->ifa_next) {
+						if (!ifa->ifa_addr) {
 							continue;
 						}
 
@@ -2911,7 +2911,7 @@ void TDEHardwareDevices::updateExistingDeviceInformation(TDEGenericDevice *devic
 
 						if (TQString(ifa->ifa_name) == devicenode) {
 							if ((family == AF_INET) || (family == AF_INET6)) {
-								s = getnameinfo(ifa->ifa_addr, (family == AF_INET) ? sizeof(struct sockaddr_in) : sizeof(struct sockaddr_in6), host, NI_MAXHOST, NULL, 0, NI_NUMERICHOST);
+								s = getnameinfo(ifa->ifa_addr, (family == AF_INET) ? sizeof(struct sockaddr_in) : sizeof(struct sockaddr_in6), host, NI_MAXHOST, nullptr, 0, NI_NUMERICHOST);
 								if (s == 0) {
 									TQString address(host);
 									if (family == AF_INET) {
@@ -2922,7 +2922,7 @@ void TDEHardwareDevices::updateExistingDeviceInformation(TDEGenericDevice *devic
 										ndevice->internalSetIpV6Address(address);
 									}
 								}
-								s = getnameinfo(ifa->ifa_netmask, (family == AF_INET) ? sizeof(struct sockaddr_in) : sizeof(struct sockaddr_in6), host, NI_MAXHOST, NULL, 0, NI_NUMERICHOST);
+								s = getnameinfo(ifa->ifa_netmask, (family == AF_INET) ? sizeof(struct sockaddr_in) : sizeof(struct sockaddr_in6), host, NI_MAXHOST, nullptr, 0, NI_NUMERICHOST);
 								if (s == 0) {
 									TQString address(host);
 									if (family == AF_INET) {
@@ -2933,7 +2933,7 @@ void TDEHardwareDevices::updateExistingDeviceInformation(TDEGenericDevice *devic
 										ndevice->internalSetIpV6Netmask(address);
 									}
 								}
-								s = ifa->ifa_ifu.ifu_broadaddr ? getnameinfo(ifa->ifa_ifu.ifu_broadaddr, (family == AF_INET) ? sizeof(struct sockaddr_in) : sizeof(struct sockaddr_in6), host, NI_MAXHOST, NULL, 0, NI_NUMERICHOST) : EAI_NONAME;
+								s = ifa->ifa_ifu.ifu_broadaddr ? getnameinfo(ifa->ifa_ifu.ifu_broadaddr, (family == AF_INET) ? sizeof(struct sockaddr_in) : sizeof(struct sockaddr_in6), host, NI_MAXHOST, nullptr, 0, NI_NUMERICHOST) : EAI_NONAME;
 								if (s == 0) {
 									TQString address(host);
 									if (family == AF_INET) {
@@ -2944,7 +2944,7 @@ void TDEHardwareDevices::updateExistingDeviceInformation(TDEGenericDevice *devic
 										ndevice->internalSetIpV6Broadcast(address);
 									}
 								}
-								s = ifa->ifa_ifu.ifu_dstaddr ? getnameinfo(ifa->ifa_ifu.ifu_dstaddr, (family == AF_INET) ? sizeof(struct sockaddr_in) : sizeof(struct sockaddr_in6), host, NI_MAXHOST, NULL, 0, NI_NUMERICHOST) : EAI_NONAME;
+								s = ifa->ifa_ifu.ifu_dstaddr ? getnameinfo(ifa->ifa_ifu.ifu_dstaddr, (family == AF_INET) ? sizeof(struct sockaddr_in) : sizeof(struct sockaddr_in6), host, NI_MAXHOST, nullptr, 0, NI_NUMERICHOST) : EAI_NONAME;
 								if (s == 0) {
 									TQString address(host);
 									if (family == AF_INET) {
@@ -2971,7 +2971,7 @@ void TDEHardwareDevices::updateExistingDeviceInformation(TDEGenericDevice *devic
 				if (dirlist) {
 					TQFileInfoListIterator valuesdirit(*dirlist);
 					TQFileInfo *dirfi;
-					while ( (dirfi = valuesdirit.current()) != 0 ) {
+					while ((dirfi = valuesdirit.current()) != nullptr) {
 						nodename = dirfi->fileName();
 						TQFile file( valuesnodename + nodename );
 						if ( file.open( IO_ReadOnly ) ) {
@@ -3010,7 +3010,7 @@ void TDEHardwareDevices::updateExistingDeviceInformation(TDEGenericDevice *devic
 		if (dirlist) {
 			TQFileInfoListIterator valuesdirit(*dirlist);
 			TQFileInfo *dirfi;
-			while ( (dirfi = valuesdirit.current()) != 0 ) {
+			while ((dirfi = valuesdirit.current()) != nullptr) {
 				nodename = dirfi->fileName();
 				if (nodename.contains("_")) {
 					TQFile file( valuesnodename + nodename );
@@ -3083,7 +3083,7 @@ void TDEHardwareDevices::updateExistingDeviceInformation(TDEGenericDevice *devic
 				file.close();
 			}
 			// ...and then the other values
-			while ( (dirfi = valuesdirit.current()) != 0 ) {
+			while ((dirfi = valuesdirit.current()) != nullptr) {
 				nodename = dirfi->fileName();
 				file.setName( valuesnodename + nodename );
 				if ( file.open( IO_ReadOnly ) ) {
@@ -3210,7 +3210,7 @@ void TDEHardwareDevices::updateExistingDeviceInformation(TDEGenericDevice *devic
 		if (dirlist) {
 			TQFileInfoListIterator valuesdirit(*dirlist);
 			TQFileInfo *dirfi;
-			while ( (dirfi = valuesdirit.current()) != 0 ) {
+			while ((dirfi = valuesdirit.current()) != nullptr) {
 				nodename = dirfi->fileName();
 				TQFile file( valuesnodename + nodename );
 				if ( file.open( IO_ReadOnly ) ) {
@@ -3247,7 +3247,7 @@ void TDEHardwareDevices::updateExistingDeviceInformation(TDEGenericDevice *devic
 		if (dirlist) {
 			TQFileInfoListIterator valuesdirit(*dirlist);
 			TQFileInfo *dirfi;
-			while ( (dirfi = valuesdirit.current()) != 0 ) {
+			while ((dirfi = valuesdirit.current()) != nullptr) {
 				nodename = dirfi->fileName();
 				TQFile file( valuesnodename + nodename );
 				if ( file.open( IO_ReadOnly ) ) {
@@ -3288,7 +3288,7 @@ void TDEHardwareDevices::updateExistingDeviceInformation(TDEGenericDevice *devic
 		if (dirlist) {
 			TQFileInfoListIterator valuesdirit(*dirlist);
 			TQFileInfo *dirfi;
-			while ( (dirfi = valuesdirit.current()) != 0 ) {
+			while ((dirfi = valuesdirit.current()) != nullptr) {
 				nodename = dirfi->fileName();
 				TQFile file( valuesnodename + nodename );
 				if ( file.open( IO_ReadOnly ) ) {
@@ -3391,7 +3391,7 @@ void TDEHardwareDevices::updateExistingDeviceInformation(TDEGenericDevice *devic
 			TDESystemHibernationMethodList hibernationmethods;
 			TDESystemHibernationMethod::TDESystemHibernationMethod hibernationmethod = 
 																				TDESystemHibernationMethod::Unsupported;
-			while ( (dirfi = valuesdirit.current()) != 0 ) {
+			while ((dirfi = valuesdirit.current()) != nullptr) {
 				nodename = dirfi->fileName();
 				TQFile file( valuesnodename + nodename );
 				if ( file.open( IO_ReadOnly ) ) {
@@ -3601,7 +3601,7 @@ bool TDEHardwareDevices::queryHardwareInformation() {
 
 	// Create a list of all devices
 	enumerate = udev_enumerate_new(m_udevStruct);
-	udev_enumerate_add_match_subsystem(enumerate, NULL);
+	udev_enumerate_add_match_subsystem(enumerate, nullptr);
 	udev_enumerate_scan_devices(enumerate);
 	devices = udev_enumerate_get_list_entry(enumerate);
 	// Get detailed information on each detected device
@@ -3619,7 +3619,7 @@ bool TDEHardwareDevices::queryHardwareInformation() {
 		for (hwdevice = m_deviceList.first(); hwdevice; hwdevice = m_deviceList.next()) {
 			if (hwdevice->systemPath() == device->systemPath()) {
 				delete device;
-				device = 0;
+				device = nullptr;
 				break;
 			}
 		}
@@ -3644,7 +3644,7 @@ void TDEHardwareDevices::updateParentDeviceInformation(TDEGenericDevice* hwdevic
 	// Scan for the first path up the sysfs tree that is available in the main hardware table
 	bool done = false;
 	TQString current_path = hwdevice->systemPath();
-	TDEGenericDevice* parentdevice = 0;
+	TDEGenericDevice* parentdevice = nullptr;
 
 	if (current_path.endsWith("/")) {
 		current_path.truncate(current_path.findRev("/"));
@@ -3698,7 +3698,7 @@ void TDEHardwareDevices::addCoreSystemDevices() {
 	if (dirlist) {
 		TQFileInfoListIterator devicesdirit(*dirlist);
 		TQFileInfo *dirfi;
-		while ( (dirfi = devicesdirit.current()) != 0 ) {
+		while ((dirfi = devicesdirit.current()) != nullptr) {
 			nodename = dirfi->fileName();
 			if (nodename != "." && nodename != "..") {
 				hwdevice = new TDEGenericDevice(TDEGenericDeviceType::Root);
@@ -3711,14 +3711,14 @@ void TDEHardwareDevices::addCoreSystemDevices() {
 
 	// Handle CPUs, which are currently handled terribly by udev
 	// Parse /proc/cpuinfo to extract some information about the CPUs
-	hwdevice = 0;
+	hwdevice = nullptr;
 	TQDir d("/sys/devices/system/cpu/");
 	d.setFilter( TQDir::Dirs );
 	const TQFileInfoList *list = d.entryInfoList();
 	if (list) {
 		TQFileInfoListIterator it( *list );
 		TQFileInfo *fi;
-		while ((fi = it.current()) != 0) {
+		while ((fi = it.current()) != nullptr) {
 			TQString directoryName = fi->fileName();
 			if (directoryName.startsWith("cpu")) {
 				directoryName = directoryName.remove(0,3);
@@ -4532,7 +4532,7 @@ TDERootSystemDevice* TDEHardwareDevices::rootSystemDevice() {
 		}
 	}
 
-	return 0;
+	return nullptr;
 }
 
 TQString TDEHardwareDevices::bytesToFriendlySizeString(double bytes) {

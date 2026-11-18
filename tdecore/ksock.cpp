@@ -101,7 +101,7 @@ public:
   TQSocketNotifier *writeNotifier;
 
   TDESocketPrivate() :
-    readNotifier(0), writeNotifier(0)
+    readNotifier(nullptr), writeNotifier(nullptr)
   { }
 };
 
@@ -217,10 +217,10 @@ unsigned long TDESocket::ipv4_addr()
 {
   unsigned long retval = 0;
   TDESocketAddress *sa = KExtendedSocket::peerAddress(sock);
-  if (sa == NULL)
+  if (!sa)
     return 0;
 
-  if (sa->address() != NULL && (sa->address()->sa_family == PF_INET
+  if (sa->address() && (sa->address()->sa_family == PF_INET
 #ifdef PF_INET6
 				|| sa->address()->sa_family == PF_INET6
 #endif
@@ -228,7 +228,7 @@ unsigned long TDESocket::ipv4_addr()
     {
       KInetSocketAddress *ksin = (KInetSocketAddress*)sa;
       const sockaddr_in *sin = ksin->addressV4();
-      if (sin != NULL)
+      if (sin)
 	retval = sin->sin_addr.s_addr;
     }
   delete sa;
@@ -256,7 +256,7 @@ bool TDESocket::initSockaddr (ksockaddr_in *server_name, const char *hostname, u
 
   // We are sure that only KInetSocketAddress objects are in the list
   KInetSocketAddress *sin = (KInetSocketAddress*)list.getFirst()->address();
-  if (sin == NULL)
+  if (!sin)
     return false;
 
   memcpy(server_name, sin->addressV4(), sizeof(*server_name));
@@ -337,7 +337,7 @@ bool TDEServerSocket::init( unsigned short int _port )
 
 bool TDEServerSocket::bindAndListen(bool suppressFailureMessages)
 {
-  if (d == NULL || d->ks == NULL)
+  if (!d || !d->ks)
     return false;
 
 
@@ -349,7 +349,7 @@ bool TDEServerSocket::bindAndListen(bool suppressFailureMessages)
 		kdWarning(170) << "Error listening on socket for port " << d->ks->port() << ": " << ret << "\n";
 	    }
 	delete d->ks;
-	d->ks = NULL;
+	d->ks = nullptr;
 	sock = -1;
 	return false;
     }
@@ -364,10 +364,10 @@ bool TDEServerSocket::bindAndListen(bool suppressFailureMessages)
 
 unsigned short int TDEServerSocket::port()
 {
-  if (d == NULL || d->ks == NULL || sock == -1)
+  if (!d || !d->ks || sock == -1)
     return 0;
   const TDESocketAddress *sa = d->ks->localAddress();
-  if (sa == NULL)
+  if (!sa)
     return 0;
 
   // we can use sockaddr_in here even if it isn't IPv4
@@ -388,7 +388,7 @@ unsigned short int TDEServerSocket::port()
 
 unsigned long TDEServerSocket::ipv4_addr()
 {
-  if (d == NULL || d->ks == NULL || sock == -1)
+  if (!d || !d->ks || sock == -1)
     return 0;
   const TDESocketAddress *sa = d->ks->localAddress();
 
@@ -402,7 +402,7 @@ unsigned long TDEServerSocket::ipv4_addr()
     {
       KInetSocketAddress *ksin = (KInetSocketAddress*)sa;
       sin = ksin->addressV4();
-      if (sin != NULL)
+      if (sin)
 	return sin->sin_addr.s_addr;
     }
 #endif
@@ -411,7 +411,7 @@ unsigned long TDEServerSocket::ipv4_addr()
 
 void TDEServerSocket::slotAccept( int )
 {
-  if (d == NULL || d->ks == NULL || sock == -1)
+  if (!d || !d->ks || sock == -1)
     return;			// nothing!
 
   KExtendedSocket *s;
@@ -430,9 +430,9 @@ void TDEServerSocket::slotAccept( int )
 
 TDEServerSocket::~TDEServerSocket()
 {
-  if (d != NULL)
+  if (d)
     {
-      if (d->ks != NULL)
+      if (d->ks)
 	delete d->ks;
       delete d;
     }

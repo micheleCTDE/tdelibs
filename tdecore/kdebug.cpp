@@ -187,7 +187,7 @@ enum DebugLevels {
 
 struct kDebugPrivate {
   kDebugPrivate() :
-  	oldarea(0), config(0) { }
+	oldarea(0), config(nullptr) { }
 
   ~kDebugPrivate() { delete config; }
 
@@ -196,10 +196,10 @@ struct kDebugPrivate {
   TDEConfig *config;
 };
 
-static kDebugPrivate *kDebug_data = 0;
+static kDebugPrivate *kDebug_data = nullptr;
 static KStaticDeleter<kDebugPrivate> pcd;
 static KStaticDeleter<KDebugDCOPIface> dcopsd;
-static KDebugDCOPIface* kDebugDCOPIface = 0;
+static KDebugDCOPIface* kDebugDCOPIface = nullptr;
 
 static void kDebugBackend( unsigned short nLevel, unsigned int nArea, const char *data)
 {
@@ -345,7 +345,7 @@ static void kDebugBackend( unsigned short nLevel, unsigned int nArea, const char
       // TQMessageBox instead
       if ( !kDebug_data->aAreaName.isEmpty() )
           aCaption += TQString("(%1)").arg( TQString(kDebug_data->aAreaName) );
-      TQMessageBox::warning( 0L, aCaption, data, i18n("&OK") );
+      TQMessageBox::warning( nullptr, aCaption, data, i18n("&OK") );
       break;
   }
   case 2: // Shell
@@ -407,7 +407,7 @@ kdbgstream::~kdbgstream() {
     if (!output.isEmpty()) {
 	fprintf(stderr, "ASSERT: debug output not ended with \\n\n");
         TQString backtrace = kdBacktrace();
-        if (backtrace.ascii() != NULL) {
+        if (backtrace.ascii()) {
                 fprintf(stderr, "%s", backtrace.latin1());
         }
 	*this << '\n';
@@ -447,14 +447,14 @@ kdbgstream& kdbgstream::operator<< (const TQWidget* widget)
 {
   TQString string, temp;
   // -----
-  if(widget==0)
+  if(!widget)
     {
       string=(TQString)"[Null pointer]";
     } else {
       temp.setNum((ulong)widget, 16);
       string=(TQString)"["+widget->className()+" pointer "
 	+ "(0x" + temp + ")";
-      if(widget->name(0)==0)
+      if(!widget->name(nullptr))
 	{
 	  string += " to unnamed widget, ";
 	} else {
@@ -693,7 +693,7 @@ void bfdFillAdditionalFunctionsInfo(BacktraceFunctionInfo &func) {
 	}
 
 	// found source file and line for given address
-	for (asection *sect = abfd->sections; sect != NULL; sect = sect->next) {
+	for (asection *sect = abfd->sections; sect; sect = sect->next) {
 #ifdef HAVE_LIBBFD_2_34_API
 		if (bfd_section_flags(sect) & SEC_ALLOC) {
 			bfd_vma sectStart = bfd_section_vma(sect);
@@ -747,7 +747,7 @@ void fillAdditionalFunctionsInfo(BacktraceFunctionInfo &func) {
 #ifdef HAVE_ABI_CXA_DEMANGLE
 	if(func.prettyName.isEmpty() && !func.functionName.isEmpty()) {
 		int status=0;
-		char *demangled = abi::__cxa_demangle(func.functionName.ascii(), 0, 0, &status);
+		char *demangled = abi::__cxa_demangle(func.functionName.ascii(), nullptr, nullptr, &status);
 		if (demangled) {
 			func.prettyName = demangled;
 			free(demangled);
@@ -864,7 +864,7 @@ void kdClearDebugConfig()
 {
     if (kDebug_data) {
         delete kDebug_data->config;
-        kDebug_data->config = 0;
+        kDebug_data->config = nullptr;
     }
 }
 

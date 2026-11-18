@@ -76,7 +76,7 @@ KTempDir::create(const TQString &directoryPrefix, int mode)
 
    TQCString nme = TQFile::encodeName(directoryPrefix) + "XXXXXX";
    char *realName;
-   if((realName=mkdtemp(nme.data())) == 0)
+   if(!(realName=mkdtemp(nme.data())))
    {
        // Recreate it for the warning, mkdtemps emptied it
        TQCString nme = TQFile::encodeName(directoryPrefix) + "XXXXXX";
@@ -134,7 +134,7 @@ TQDir *
 KTempDir::qDir()
 {
    if (bExisting) return new TQDir(mTmpName);
-   return 0;
+   return nullptr;
 }
 
 void

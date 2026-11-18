@@ -165,7 +165,7 @@ VFolderMenu::takeSubMenu(SubMenu *parentMenu, const TQString &menuName)
          }
       }
    }
-   return 0; // Not found
+   return nullptr; // Not found
 }
 
 void
@@ -302,7 +302,7 @@ VFolderMenu::insertService(SubMenu *parentMenu, const TQString &name, KService *
 
 VFolderMenu::VFolderMenu() : m_usedAppsDict(797), m_track(false)
 {
-   m_rootMenu = 0;
+   m_rootMenu = nullptr;
    initDirs();
 }
 
@@ -321,7 +321,7 @@ VFolderMenu::findApplication(const TQString &relPath)
       if (s)
          return s;
    }
-   return 0;
+   return nullptr;
 }
 
 void
@@ -406,7 +406,7 @@ VFolderMenu::unloadAppsInfo()
    }
 
    m_appsInfoStack.remove(m_appsInfo); // Remove
-   m_appsInfo = 0;
+   m_appsInfo = nullptr;
 }
 
 TQString
@@ -988,7 +988,7 @@ VFolderMenu::loadApplications(const TQString &dir, const TQString &prefix)
    TQString _dot(".");
    TQString _dotdot("..");
 
-   while( ( ep = readdir( dp ) ) != 0L )
+   while(( ep = readdir( dp ) ) != nullptr)
    {
       TQString fn( TQFile::decodeName(ep->d_name));
       if (fn == _dot || fn == _dotdot || TQChar(fn.at(fn.length() - 1)).latin1() == '~')
@@ -1008,7 +1008,7 @@ VFolderMenu::loadApplications(const TQString &dir, const TQString &prefix)
          if (!fn.endsWith(".desktop"))
             continue;
 
-         KService *service = 0;
+         KService *service = nullptr;
          emit newService(pathfn, &service);
          if (service)
             addApplication(prefix+fn, service);
@@ -1055,7 +1055,7 @@ kdDebug(7021) << "processKDELegacyDirs()" << endl;
       if (files.search(*it) != -1)
       {
          TQString name = *it;
-         KService *service = 0;
+         KService *service = nullptr;
          emit newService(name, &service);
 
          if (service && !m_forcedLegacyLoad)
@@ -1098,7 +1098,7 @@ kdDebug(7021) << "processLegacyDir(" << dir << ", " << relDir << ", " << prefix 
    TQString _dot(".");
    TQString _dotdot("..");
 
-   while( ( ep = readdir( dp ) ) != 0L )
+   while(( ep = readdir( dp ) ) != nullptr)
    {
       TQString fn( TQFile::decodeName(ep->d_name));
       if (fn == _dot || fn == _dotdot || TQChar(fn.at(fn.length() - 1)).latin1() == '~')
@@ -1127,7 +1127,7 @@ kdDebug(7021) << "processLegacyDir(" << dir << ", " << relDir << ", " << prefix 
          if (!fn.endsWith(".desktop"))
             continue;
 
-         KService *service = 0;
+         KService *service = nullptr;
          emit newService(pathfn, &service);
          if (service)
          {
@@ -1210,7 +1210,7 @@ VFolderMenu::processMenu(TQDomElement &docElem, int pass)
    // Setup current menu entry
    if (pass == 0)
    {
-      m_currentMenu = 0;
+      m_currentMenu = nullptr;
       // Look up menu
       if (parentMenu)
       {
@@ -1618,7 +1618,7 @@ VFolderMenu::parseMenu(const TQString &file, bool forceLegacyLoad)
 {
    m_forcedLegacyLoad = false;
    m_legacyLoaded = false;
-   m_appsInfo = 0;
+   m_appsInfo = nullptr;
 
    TQStringList dirs = TDEGlobal::dirs()->resourceDirs("xdgconf-menu");
    for(TQStringList::ConstIterator it=dirs.begin();
@@ -1630,7 +1630,7 @@ VFolderMenu::parseMenu(const TQString &file, bool forceLegacyLoad)
    loadMenu(file);
 
    delete m_rootMenu;
-   m_rootMenu = m_currentMenu = 0;
+   m_rootMenu = m_currentMenu = nullptr;
 
    TQDomElement docElem = m_doc.documentElement();
 

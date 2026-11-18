@@ -31,7 +31,7 @@ KRegExpPrivate::KRegExpPrivate()
   m_bInit = false;
 
   for ( int i = 0; i < 10; i++ )
-    m_strMatches[i] = 0L;
+    m_strMatches[i] = nullptr;
 }
 
 KRegExpPrivate::KRegExpPrivate( const char *_pattern, const char *_mode )
@@ -39,7 +39,7 @@ KRegExpPrivate::KRegExpPrivate( const char *_pattern, const char *_mode )
   m_bInit = false;
 
   for ( int i = 0; i < 10; i++ )
-    m_strMatches[i] = 0L;
+    m_strMatches[i] = nullptr;
 
   compile( _pattern, _mode );
 }
@@ -59,7 +59,7 @@ bool KRegExpPrivate::compile( const char *_pattern, const char *_mode )
   if ( m_bInit )
     regfree( &m_pattern );
 
-  int res = regcomp( &m_pattern, _pattern, ( strchr( _mode, 'i' ) != 0L ? REG_ICASE : 0 ) | REG_EXTENDED );
+  int res = regcomp( &m_pattern, _pattern, ( strchr( _mode, 'i' ) ? REG_ICASE : 0 ) | REG_EXTENDED );
   if ( res == 0 )
     m_bInit = true;
 
@@ -81,7 +81,7 @@ bool KRegExpPrivate::match( const char *_string )
     if ( m_strMatches[i] )
     {
       free( m_strMatches[i] );
-      m_strMatches[i] = 0L;
+      m_strMatches[i] = nullptr;
     }
   }
 

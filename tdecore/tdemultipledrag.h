@@ -62,7 +62,7 @@ public:
      *                   0 for a parent-less object
      * @param name the name of the object, can be 0
      */
-    KMultipleDrag( TQWidget *dragSource = 0, const char *name = 0 );
+    KMultipleDrag( TQWidget *dragSource = nullptr, const char *name = nullptr );
 
     /**
      * Call this to add each underlying drag object to the multiple drag object.

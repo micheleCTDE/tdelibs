@@ -52,13 +52,13 @@ KBuildServiceGroupFactory::createEntry( const TQString&, const char * )
 {
   // Unused
   kdWarning("!!!! KBuildServiceGroupFactory::createEntry called!");
-  return 0; 
+  return nullptr;
 }
 
 
 void KBuildServiceGroupFactory::addNewEntryTo( const TQString &menuName, KService *newEntry)
 {
-  KServiceGroup *entry = 0;
+  KServiceGroup *entry = nullptr;
   KSycocaEntry::Ptr *ptr = m_entryDict->find(menuName);
   if (ptr)
      entry = dynamic_cast<KServiceGroup *>(ptr->data());
@@ -92,7 +92,7 @@ KBuildServiceGroupFactory::addNew( const TQString &menuName, const TQString& fil
   if (menuName != "/")
   {
      // Make sure parent dir exists.
-     KServiceGroup *parentEntry = 0;
+     KServiceGroup *parentEntry = nullptr;
      TQString parent = menuName.left(menuName.length()-1);
      int i = parent.findRev('/');
      if (i > 0) {
@@ -100,7 +100,7 @@ KBuildServiceGroupFactory::addNew( const TQString &menuName, const TQString& fil
      } else {
         parent = "/";
      }
-     parentEntry = 0;
+     parentEntry = nullptr;
      ptr = m_entryDict->find(parent);
      if (ptr)
         parentEntry = dynamic_cast<KServiceGroup *>(ptr->data());
@@ -122,7 +122,7 @@ KBuildServiceGroupFactory::addNewChild( const TQString &parent, const char *reso
 {
   TQString name = "#parent#"+parent;
 
-  KServiceGroup *entry = 0;
+  KServiceGroup *entry = nullptr;
   KSycocaEntry::Ptr *ptr = m_entryDict->find(name);
   if (ptr)
      entry = dynamic_cast<KServiceGroup *>(ptr->data());

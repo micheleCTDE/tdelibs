@@ -47,8 +47,8 @@ public:
    */
   virtual void save(TQDataStream &str);
 
-  KSycocaEntry * createEntry(const TQString &, const char *) { return 0; }
-  KSycocaEntry * createEntry(int) { return 0; }
+  KSycocaEntry * createEntry(const TQString &, const char *) { return nullptr; }
+  KSycocaEntry * createEntry(int) { return nullptr; }
   
   void addCTime(const TQString &path, TQ_UINT32 ctime);
 

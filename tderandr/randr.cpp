@@ -91,7 +91,7 @@ SingleScreenData::~SingleScreenData()
 class RandRScreenPrivate
 {
 public:
-	RandRScreenPrivate() : config(0L) {};
+	RandRScreenPrivate() : config(nullptr) {};
 	~RandRScreenPrivate()
 	{
 		if (config) {
@@ -105,7 +105,7 @@ public:
 TDE_EXPORT RandRScreen::RandRScreen(int screenIndex)
 	: d(new RandRScreenPrivate())
 	, m_screen(screenIndex)
-	, m_shownDialog(NULL)
+	, m_shownDialog(nullptr)
 {
 	loadSettings();
 	setOriginal();
@@ -282,13 +282,13 @@ TDE_EXPORT bool RandRScreen::confirm()
 
 TDE_EXPORT void RandRScreen::shownDialogDestroyed()
 {
-    m_shownDialog = NULL;
+    m_shownDialog = nullptr;
     disconnect( tdeApp->desktop(), TQ_SIGNAL( resized(int)), this, TQ_SLOT( desktopResized()));
 }
 
 TDE_EXPORT void RandRScreen::desktopResized()
 {
-	if( m_shownDialog != NULL )
+	if( m_shownDialog )
 		KDialog::centerOnScreen(m_shownDialog, m_screen);
 }
 
@@ -683,13 +683,13 @@ TDE_EXPORT RandRDisplay::RandRDisplay()
 
 	// Sometimes the extension is available but does not return any screens (!)
 	// Check for that case
-	Display *randr_display = XOpenDisplay(NULL);
+	Display *randr_display = XOpenDisplay(nullptr);
 	int screen_num;
 	Window root_window;
 
 	screen_num = DefaultScreen (randr_display);
 	root_window = RootWindow (randr_display, screen_num);
-	if (XRRGetScreenResources (randr_display, root_window) == NULL) {
+	if (!XRRGetScreenResources (randr_display, root_window)) {
 		m_errorCode = i18n("No screens detected");
 		m_valid = false;
 		return;

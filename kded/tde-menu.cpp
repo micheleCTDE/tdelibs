@@ -33,12 +33,12 @@
 #include "tdestandarddirs.h"
 
 static TDECmdLineOptions options[] = {
-   { "utf8", I18N_NOOP("Output data in UTF-8 instead of local encoding"), 0 },
-   { "print-menu-id", I18N_NOOP("Print menu-id of the menu that contains\nthe application"), 0 },
-   { "print-menu-name", I18N_NOOP("Print menu name (caption) of the menu that\ncontains the application"), 0 },
-   { "highlight", I18N_NOOP("Highlight the entry in the menu"), 0 },
-   { "nocache-update", I18N_NOOP("Do not check if sycoca database is up to date"), 0 },
-   { "+<application-id>", I18N_NOOP("The id of the menu entry to locate"), 0 },
+   { "utf8", I18N_NOOP("Output data in UTF-8 instead of local encoding"), nullptr },
+   { "print-menu-id", I18N_NOOP("Print menu-id of the menu that contains\nthe application"), nullptr },
+   { "print-menu-name", I18N_NOOP("Print menu name (caption) of the menu that\ncontains the application"), nullptr },
+   { "highlight", I18N_NOOP("Highlight the entry in the menu"), nullptr },
+   { "nocache-update", I18N_NOOP("Do not check if sycoca database is up to date"), nullptr },
+   { "+<application-id>", I18N_NOOP("The id of the menu entry to locate"), nullptr },
    TDECmdLineLastOption
 };
 

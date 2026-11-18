@@ -212,7 +212,7 @@ KTimezone::KTimezone(
     m_latitude(latitude),
     m_longitude(longitude),
     m_comment(comment),
-    d(0)
+    d(nullptr)
 {
     // Detect duff values.
     if (m_latitude * m_latitude > 90 * 90)
@@ -327,8 +327,8 @@ bool KTimezone::parse(KTimezoneDetails &dataReceiver) const
 
 KTimezones::KTimezones() :
     m_zoneinfoDir(),
-    m_zones(0),
-    d(0)
+    m_zones(nullptr),
+    d(nullptr)
 {
     // Create the database (and resolve m_zoneinfoDir!).
     allZones();
@@ -479,7 +479,7 @@ float KTimezones::convertCoordinate(const TQString &coordinate)
 
 const KTimezone *KTimezones::local()
 {
-    const KTimezone *local = 0;
+    const KTimezone *local = nullptr;
 
     // First try the simplest solution of checking for well-formed TZ setting.
     char *envZone = ::getenv("TZ");
@@ -628,7 +628,7 @@ const KTimezone *KTimezones::zone(const TQString &name)
         return it.data();
 
     // Error.
-    return 0;
+    return nullptr;
 }
 
 KTimezoneDetails::KTimezoneDetails()

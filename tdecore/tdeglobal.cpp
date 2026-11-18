@@ -107,9 +107,9 @@ TDEInstance *TDEGlobal::instance()
 
 TDELocale	*TDEGlobal::locale()
 {
-    if( _locale == 0 ) {
+    if( !_locale ) {
 	if (!_instance)
-	   return 0;
+	   return nullptr;
         kglobal_init();
 
         // will set _locale if it works - otherwise 0 is returned
@@ -123,7 +123,7 @@ TDELocale	*TDEGlobal::locale()
 
 KCharsets *TDEGlobal::charsets()
 {
-    if( _charsets == 0 ) {
+    if( !_charsets ) {
         _charsets =new KCharsets();
         kglobal_init();
     }
@@ -213,17 +213,17 @@ TDEGlobal::deleteStaticDeleters()
     }
 
     delete TDEGlobal::_staticDeleters;
-    TDEGlobal::_staticDeleters = 0;
+    TDEGlobal::_staticDeleters = nullptr;
 }
 
 // The Variables
 
-KStringDict     *TDEGlobal::_stringDict   = 0;
-TDEInstance       *TDEGlobal::_instance     = 0;
-TDEInstance       *TDEGlobal::_activeInstance = 0;
-TDELocale         *TDEGlobal::_locale	= 0;
-KCharsets       *TDEGlobal::_charsets	= 0;
-KStaticDeleterList *TDEGlobal::_staticDeleters = 0;
+KStringDict     *TDEGlobal::_stringDict   = nullptr;
+TDEInstance       *TDEGlobal::_instance     = nullptr;
+TDEInstance       *TDEGlobal::_activeInstance = nullptr;
+TDELocale         *TDEGlobal::_locale	= nullptr;
+KCharsets       *TDEGlobal::_charsets	= nullptr;
+KStaticDeleterList *TDEGlobal::_staticDeleters = nullptr;
 
 #ifdef WIN32
 #include <windows.h>
@@ -240,14 +240,14 @@ __attribute__((destructor))
 static void kglobal_freeAll()
 {
     delete TDEGlobal::_locale;
-    TDEGlobal::_locale = 0;
+    TDEGlobal::_locale = nullptr;
     delete TDEGlobal::_charsets;
-    TDEGlobal::_charsets = 0;
+    TDEGlobal::_charsets = nullptr;
     delete TDEGlobal::_stringDict;
-    TDEGlobal::_stringDict = 0;
+    TDEGlobal::_stringDict = nullptr;
     TDEGlobal::deleteStaticDeleters();
     // so that we don't hold a reference and see memory leaks :/
-    TDEGlobal::setActiveInstance(0);
+    TDEGlobal::setActiveInstance(nullptr);
 }
 
 static void kglobal_init()
@@ -285,7 +285,7 @@ int kasciistricmp( const char *str1, const char *str2 )
 char* kasciitolower( char *s )
 {
   if ( !s )
-    return 0;
+    return nullptr;
   for ( unsigned char *p = (unsigned char *) s; *p; ++p )
     *p = ( *p >= 'A' && *p <= 'Z' ) ? (*p - 'A' + 'a') : *p;
   return s;
@@ -294,7 +294,7 @@ char* kasciitolower( char *s )
 char* kasciitoupper( char *s )
 {
   if ( !s )
-    return 0;
+    return nullptr;
   for ( unsigned char *p = (unsigned char *) s; *p; ++p )
     *p = ( *p >= 'a' && *p <= 'z' ) ? (*p - 'a' + 'A') : *p;
   return s;

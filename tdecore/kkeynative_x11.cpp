@@ -47,7 +47,7 @@
 
 //---------------------------------------------------------------------
 
-static KKeyNative* gx_pkey = 0;
+static KKeyNative* gx_pkey = nullptr;
 
 //---------------------------------------------------------------------
 // KKeyNative
@@ -83,7 +83,7 @@ bool KKeyNative::init( const XEvent* pEvent )
 	KeySym keySym;
 	m_code = pEvent->xkey.keycode;
 	m_mod = pEvent->xkey.state;
-	XLookupString( (XKeyEvent*) pEvent, 0, 0, &keySym, 0 );
+	XLookupString( (XKeyEvent*) pEvent, nullptr, 0, &keySym, nullptr );
 	m_sym = (uint) keySym;
 	return true;
 }

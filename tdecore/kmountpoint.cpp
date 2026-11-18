@@ -110,7 +110,7 @@ KMountPoint::~KMountPoint()
 #define ENDMNTENT endmntent
 #define STRUCT_MNTENT struct mntent *
 #define STRUCT_SETMNTENT FILE *
-#define GETMNTENT(file, var) ((var = getmntent(file)) != 0)
+#define GETMNTENT(file, var) ((var = getmntent(file)) != nullptr)
 #define MOUNTPOINT(var) var->mnt_dir
 #define MOUNTTYPE(var) var->mnt_type
 #define MOUNTOPTIONS(var) var->mnt_opts
@@ -133,7 +133,7 @@ KMountPoint::List KMountPoint::possibleMountPoints(int infoNeeded)
   
 #ifdef HAVE_SETMNTENT
    STRUCT_SETMNTENT fstab;
-   if ((fstab = SETMNTENT(FSTAB, "r")) == 0)
+   if (!(fstab = SETMNTENT(FSTAB, "r")))
       return result;
 
    STRUCT_MNTENT fe;
@@ -333,7 +333,7 @@ KMountPoint::List KMountPoint::currentMountPoints(int infoNeeded)
     //TODO?
 #else
    STRUCT_SETMNTENT mnttab;
-   if ((mnttab = SETMNTENT(MNTTAB, "r")) == 0)
+   if (!(mnttab = SETMNTENT(MNTTAB, "r")))
       return result;
 
    STRUCT_MNTENT fe;

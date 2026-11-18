@@ -56,7 +56,7 @@ class TDECORE_EXPORT TDESelectionOwner
          * @param screen X screen, or -1 for default
          * @param parent parent object, or NULL if there is none
          */
-        TDESelectionOwner( Atom selection, int screen = -1, TQObject* parent = NULL );
+        TDESelectionOwner( Atom selection, int screen = -1, TQObject* parent = nullptr );
         /**
          * @overload
          * This constructor accepts the selection name and creates the appropriate atom
@@ -66,7 +66,7 @@ class TDECORE_EXPORT TDESelectionOwner
          * @param screen X screen, or -1 for default
          * @param parent parent object, or NULL if there is none
          */
-        TDESelectionOwner( const char* selection, int screen = -1, TQObject* parent = NULL );
+        TDESelectionOwner( const char* selection, int screen = -1, TQObject* parent = nullptr );
         /**
          * Destructor. Calls release().
          */
@@ -179,7 +179,7 @@ class TDECORE_EXPORT TDESelectionWatcher
          * @param screen X screen, or -1 for default
          * @param parent parent object, or NULL if there is none
          */
-        TDESelectionWatcher( Atom selection, int screen = -1, TQObject* parent = NULL );
+        TDESelectionWatcher( Atom selection, int screen = -1, TQObject* parent = nullptr );
         /**
          * @overload
          * This constructor accepts the selection name and creates the appropriate atom
@@ -189,7 +189,7 @@ class TDECORE_EXPORT TDESelectionWatcher
          * @param screen X screen, or -1 for default
          * @param parent parent object, or NULL if there is none
          */
-        TDESelectionWatcher( const char* selection, int screen = -1, TQObject* parent = NULL );
+        TDESelectionWatcher( const char* selection, int screen = -1, TQObject* parent = nullptr );
 	virtual ~TDESelectionWatcher();
         /**
          * Return the current owner of the manager selection, if any.

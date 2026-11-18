@@ -166,7 +166,7 @@ bool TDEConfigDialogManager::parseChildren(const TQWidget *widget, bool trackCha
 
     TQWidget *childWidget = (TQWidget *)object;
 
-    const char *widgetName = childWidget->name(0);
+    const char *widgetName = childWidget->name(nullptr);
     bool bParseChildren = true;
     bool bSaveInsideGroupBox = d->insideGroupBox;
 
@@ -224,7 +224,7 @@ bool TDEConfigDialogManager::parseChildren(const TQWidget *widget, bool trackCha
       TQWidget *buddy = label->buddy();
       if (!buddy)
         continue;
-      const char *buddyName = buddy->name(0);
+      const char *buddyName = buddy->name(nullptr);
       if (buddyName && (strncmp(buddyName, "kcfg_", 5) == 0))
       {
         // This is one of our widgets!

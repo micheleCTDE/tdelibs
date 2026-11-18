@@ -30,13 +30,13 @@
 #include <stdlib.h>
 #include <netwm_def.h>
 
-KXErrorHandler** KXErrorHandler::handlers = NULL;
+KXErrorHandler** KXErrorHandler::handlers = nullptr;
 int KXErrorHandler::pos = 0;
 int KXErrorHandler::size = 0;
     
 KXErrorHandler::KXErrorHandler( Display* dpy )
-    :   user_handler1( NULL ),
-        user_handler2( NULL ),
+    :   user_handler1( nullptr ),
+        user_handler2( nullptr ),
         old_handler( XSetErrorHandler( handler_wrapper )),
         first_request( XNextRequest( dpy )),
         display( dpy ),
@@ -47,7 +47,7 @@ KXErrorHandler::KXErrorHandler( Display* dpy )
 
 KXErrorHandler::KXErrorHandler( bool (*handler)( int request, int error_code, unsigned long resource_id ), Display* dpy )
     :   user_handler1( handler ),
-        user_handler2( NULL ),
+        user_handler2( nullptr ),
         old_handler( XSetErrorHandler( handler_wrapper )),
         first_request( XNextRequest( dpy )),
         display( dpy ),
@@ -57,7 +57,7 @@ KXErrorHandler::KXErrorHandler( bool (*handler)( int request, int error_code, un
     }
 
 KXErrorHandler::KXErrorHandler( int (*handler)( Display*, XErrorEvent* ), Display* dpy )
-    :   user_handler1( NULL ),
+    :   user_handler1( nullptr ),
         user_handler2( handler ),
         old_handler( XSetErrorHandler( handler_wrapper )),
         first_request( XNextRequest( dpy )),
@@ -106,9 +106,9 @@ int KXErrorHandler::handle( Display* dpy, XErrorEvent* e )
         && NET::timestampCompare( e->serial, first_request ) >= 0 )
         { // it's for us
         //tqDebug( "Handling: %p", static_cast< void* >( this ));
-        if( user_handler1 != NULL && user_handler1( e->request_code, e->error_code, e->resourceid ))
+        if( user_handler1 && user_handler1( e->request_code, e->error_code, e->resourceid ))
             was_error = true;
-        if( user_handler2 != NULL && user_handler2( dpy, e ) != 0 )
+        if( user_handler2 && user_handler2( dpy, e ) != 0 )
             was_error = true;
         else // no handler set, simply set that there was an error
             was_error = true;

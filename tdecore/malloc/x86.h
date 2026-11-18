@@ -29,7 +29,7 @@ static __inline__ int lock(mutex_t *m) {
         {
       tm.tv_sec = 0;
       tm.tv_nsec = 2000001;
-      nanosleep(&tm, NULL);
+      nanosleep(&tm, nullptr);
       cnt = 0;
     }
   }

@@ -92,7 +92,7 @@ public:
 
 // default constructor
 KResolverEntry::KResolverEntry() :
-  d(0L)
+  d(nullptr)
 {
 }
 
@@ -123,7 +123,7 @@ KResolverEntry::KResolverEntry(const struct sockaddr* sa, TQ_UINT16 salen, int s
 
 // copy constructor
 KResolverEntry::KResolverEntry(const KResolverEntry& that) :
-  d(0L)
+  d(nullptr)
 {
   *this = that;
 }
@@ -131,7 +131,7 @@ KResolverEntry::KResolverEntry(const KResolverEntry& that) :
 // destructor
 KResolverEntry::~KResolverEntry()
 {
-  if (d == 0L)
+  if (!d)
     return;
 
   if (d->deref())
@@ -289,7 +289,7 @@ void KResolverResults::virtual_hook( int, void* )
 ///////////////////////
 // class KResolver
 
-TQStringList *KResolver::idnDomains = 0;
+TQStringList *KResolver::idnDomains = nullptr;
 
 
 // default constructor
@@ -429,7 +429,7 @@ void KResolver::setProtocol(int protonum, const char *name)
   // case the given protocol name doesn't exist
 
   d->input.protocolName = name;
-  if (protonum == 0 && name != 0L && *name != '\0')
+  if (protonum == 0 && name && *name != '\0')
     {
       // must look up the protocol number
       d->input.protocol = KResolver::protocolNumber(name);
@@ -452,7 +452,7 @@ bool KResolver::start()
 	  emitFinished();
 	}
       else
-	KResolverManager::manager()->enqueue(this, 0L);
+	KResolverManager::manager()->enqueue(this, nullptr);
     }
 
   return true;
@@ -613,7 +613,7 @@ bool KResolver::resolveAsync(TQObject* userObj, const char *userSlot,
 
 TQStrList KResolver::protocolName(int protonum)
 {
-  struct protoent *pe = 0L;
+  struct protoent *pe = nullptr;
 #ifndef HAVE_GETPROTOBYNAME_R
   TQMutexLocker locker(&getXXbyYYmutex);
 
@@ -628,7 +628,7 @@ TQStrList KResolver::protocolName(int protonum)
   if (getprotobynumber_r(protonum, &protobuf, &pdata) == 0)
     pe = &protobuf;
   else
-    pe = 0;
+    pe = nullptr;
 
 # else
   size_t buflen = 1024;
@@ -643,20 +643,20 @@ TQStrList KResolver::protocolName(int protonum)
       if (getprotobynumber_r(protonum, &protobuf, buf, buflen, &pe) == ERANGE)
 #  endif
 	{
-          pe = 0L;
+          pe = nullptr;
 	  buflen += 1024;
 	  delete [] buf;
 	}
       else
 	break;
     }
-  while (pe == 0L);
+  while (!pe);
 # endif
 #endif
 
   // Do common processing
   TQStrList lst(true);	// use deep copies
-  if (pe != NULL)
+  if (pe)
     {
       lst.append(pe->p_name);
       for (char **p = pe->p_aliases; *p; p++)
@@ -674,7 +674,7 @@ TQStrList KResolver::protocolName(int protonum)
 
 TQStrList KResolver::protocolName(const char *protoname)
 {
-  struct protoent *pe = 0L;
+  struct protoent *pe = nullptr;
 #ifndef HAVE_GETPROTOBYNAME_R
   TQMutexLocker locker(&getXXbyYYmutex);
 
@@ -689,7 +689,7 @@ TQStrList KResolver::protocolName(const char *protoname)
   if (getprotobyname_r(protoname, &protobuf, &pdata) == 0)
     pe = &protobuf;
   else
-    pe = 0;
+    pe = nullptr;
 
 # else
   size_t buflen = 1024;
@@ -704,20 +704,20 @@ TQStrList KResolver::protocolName(const char *protoname)
       if (getprotobyname_r(protoname, &protobuf, buf, buflen, &pe) == ERANGE)
 #  endif
 	{
-          pe = 0L;
+          pe = nullptr;
 	  buflen += 1024;
 	  delete [] buf;
 	}
       else
 	break;
     }
-  while (pe == 0L);
+  while (!pe);
 # endif
 #endif
 
   // Do common processing
   TQStrList lst(true);	// use deep copies
-  if (pe != NULL)
+  if (pe)
     {
       lst.append(pe->p_name);
       for (char **p = pe->p_aliases; *p; p++)
@@ -735,7 +735,7 @@ TQStrList KResolver::protocolName(const char *protoname)
 
 int KResolver::protocolNumber(const char *protoname)
 {
-  struct protoent *pe = 0L;
+  struct protoent *pe = nullptr;
 #ifndef HAVE_GETPROTOBYNAME_R
   TQMutexLocker locker(&getXXbyYYmutex);
 
@@ -750,7 +750,7 @@ int KResolver::protocolNumber(const char *protoname)
   if (getprotobyname_r(protoname, &protobuf, &pdata) == 0)
     pe = &protobuf;
   else
-    pe = 0;
+    pe = nullptr;
 
 # else
   size_t buflen = 1024;
@@ -765,20 +765,20 @@ int KResolver::protocolNumber(const char *protoname)
       if (getprotobyname_r(protoname, &protobuf, buf, buflen, &pe) == ERANGE)
 #  endif
 	{
-          pe = 0L;
+          pe = nullptr;
 	  buflen += 1024;
 	  delete [] buf;
 	}
       else
 	break;
     }
-  while (pe == 0L);
+  while (!pe);
 # endif
 #endif
 
   // Do common processing
   int protonum = -1;
-  if (pe != NULL)
+  if (pe)
     protonum = pe->p_proto;
 
 #ifdef HAVE_GETPROTOBYNAME_R
@@ -792,7 +792,7 @@ int KResolver::protocolNumber(const char *protoname)
 
 int KResolver::servicePort(const char *servname, const char *protoname)
 {
-  struct servent *se = 0L;
+  struct servent *se = nullptr;
 #ifndef HAVE_GETSERVBYNAME_R
   TQMutexLocker locker(&getXXbyYYmutex);
 
@@ -806,7 +806,7 @@ int KResolver::servicePort(const char *servname, const char *protoname)
   if (getservbyname_r(servname, protoname, &servbuf, &sdata) == 0)
     se = &servbuf;
   else
-    se = 0;
+    se = nullptr;
 
 # else
   size_t buflen = 1024;
@@ -821,20 +821,20 @@ int KResolver::servicePort(const char *servname, const char *protoname)
       if (getservbyname_r(servname, protoname, &servbuf, buf, buflen, &se) == ERANGE)
 #  endif
 	{
-          se = 0L;
+          se = nullptr;
 	  buflen += 1024;
 	  delete [] buf;
 	}
       else
 	break;
     }
-  while (se == 0L);
+  while (!se);
 # endif
 #endif
 
   // Do common processing
   int servport = -1;
-  if (se != NULL)
+  if (se)
     servport = ntohs(se->s_port);
 
 #ifdef HAVE_GETSERVBYNAME_R
@@ -848,7 +848,7 @@ int KResolver::servicePort(const char *servname, const char *protoname)
 
 TQStrList KResolver::serviceName(const char* servname, const char *protoname)
 {
-  struct servent *se = 0L;
+  struct servent *se = nullptr;
 #ifndef HAVE_GETSERVBYNAME_R
   TQMutexLocker locker(&getXXbyYYmutex);
 
@@ -862,7 +862,7 @@ TQStrList KResolver::serviceName(const char* servname, const char *protoname)
   if (getservbyname_r(servname, protoname, &servbuf, &sdata) == 0)
     se = &servbuf;
   else
-    se = 0;
+    se = nullptr;
 
 # else
   size_t buflen = 1024;
@@ -877,20 +877,20 @@ TQStrList KResolver::serviceName(const char* servname, const char *protoname)
       if (getservbyname_r(servname, protoname, &servbuf, buf, buflen, &se) == ERANGE)
 #  endif
 	{
-          se = 0L;
+          se = nullptr;
 	  buflen += 1024;
 	  delete [] buf;
 	}
       else
 	break;
     }
-  while (se == 0L);
+  while (!se);
 # endif
 #endif
 
   // Do common processing
   TQStrList lst(true);	// use deep copies
-  if (se != NULL)
+  if (se)
     {
       lst.append(se->s_name);
       for (char **p = se->s_aliases; *p; p++)
@@ -908,7 +908,7 @@ TQStrList KResolver::serviceName(const char* servname, const char *protoname)
 
 TQStrList KResolver::serviceName(int port, const char *protoname)
 {
-  struct servent *se = 0L;
+  struct servent *se = nullptr;
 #ifndef HAVE_GETSERVBYPORT_R
   TQMutexLocker locker(&getXXbyYYmutex);
 
@@ -922,7 +922,7 @@ TQStrList KResolver::serviceName(int port, const char *protoname)
   if (getservbyport_r(port, protoname, &servbuf, &sdata) == 0)
     se = &servbuf;
   else
-    se = 0;
+    se = nullptr;
 
 # else
   size_t buflen = 1024;
@@ -937,20 +937,20 @@ TQStrList KResolver::serviceName(int port, const char *protoname)
       if (getservbyport_r(port, protoname, &servbuf, buf, buflen, &se) == ERANGE)
 #  endif
 	{
-          se = 0L;
+          se = nullptr;
 	  buflen += 1024;
 	  delete [] buf;
 	}
       else
 	break;
     }
-  while (se == 0L);
+  while (!se);
 # endif
 #endif
 
   // Do common processing
   TQStrList lst(true);	// use deep copies
-  if (se != NULL)
+  if (se)
     {
       lst.append(se->s_name);
       for (char **p = se->s_aliases; *p; p++)
@@ -1173,7 +1173,7 @@ static TQCString ToASCII(const TQString& label)
   // function :)
 
   if (label.length() > 64)
-    return (char*)0L;		// invalid label
+    return nullptr;		// invalid label
 
   if (label.length() == 0)
     // this is allowed

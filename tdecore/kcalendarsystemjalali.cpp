@@ -214,7 +214,7 @@ int KCalendarSystemJalali::year(const TQDate& date) const
 {
   kdDebug(5400) << "Jalali year..." <<  endl;
 int y;
-  gregorianToJalali(date, &y, 0, 0);
+  gregorianToJalali(date, &y, nullptr, nullptr);
   return y;
 }
 
@@ -223,7 +223,7 @@ int KCalendarSystemJalali::month (const TQDate& date) const
 {
   kdDebug(5400) << "Jalali month..." <<  endl;
 int m;
-  gregorianToJalali(date, 0 , &m, 0);
+  gregorianToJalali(date, nullptr , &m, nullptr);
   return m;
 }
 
@@ -232,7 +232,7 @@ int KCalendarSystemJalali::day(const TQDate& date) const
 {
   kdDebug(5400) << "Jalali day..." <<  endl;
 int d;
-  gregorianToJalali(date, 0, 0, &d);
+  gregorianToJalali(date, nullptr, nullptr, &d);
   return d;
 }
 
@@ -449,7 +449,7 @@ TQString KCalendarSystemJalali::monthName(const TQDate& date, bool shortName)
   const
 {
   int mon;
-  gregorianToJalali(date,0,&mon,0);
+  gregorianToJalali(date,nullptr,&mon,nullptr);
   //SDATE *sd = gregorianToJalali(date.year(),date.month(),date.day());
   return (monthName(mon, 0, shortName));
 }

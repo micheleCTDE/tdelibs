@@ -39,14 +39,14 @@ static CompilerTestSet testCases =
 	"test8b.cpp", "test8b.h",
 	"test9.h", "test9.cpp", 
 	"test_dpointer.cpp", "test_dpointer.h",	 
-	NULL
+	nullptr
 };
 
 static CompilerTestSet willFailCases =
 {
 	// where is that TQDir comming from?
 	//"test9.cpp", NULL
-	NULL
+	nullptr
 };
 
 

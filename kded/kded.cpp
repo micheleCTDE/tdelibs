@@ -53,12 +53,12 @@
 #include <fixx11h.h>
 #endif
 
-Kded *Kded::_self = 0;
+Kded *Kded::_self = nullptr;
 
 static bool checkStamps = true;
 static bool delayedCheck = false;
 
-static void runBuildSycoca(TQObject *callBackObj=0, const char *callBackSlot=0)
+static void runBuildSycoca(TQObject *callBackObj=nullptr, const char *callBackSlot=nullptr)
 {
    TQStringList args;
    args.append("--incremental");
@@ -85,7 +85,7 @@ static void runBuildSycoca(TQObject *callBackObj=0, const char *callBackSlot=0)
 
 static void runKonfUpdate()
 {
-   TDEApplication::tdeinitExecWait( "tdeconf_update", TQStringList(), 0, 0, "0" /*no startup notification*/ );
+   TDEApplication::tdeinitExecWait( "tdeconf_update", TQStringList(), nullptr, nullptr, "0" /*no startup notification*/ );
 }
 
 static void runDontChangeHostname(const TQCString &oldName, const TQCString &newName)
@@ -114,7 +114,7 @@ Kded::Kded(bool checkUpdates, bool new_startup)
 
   TQTimer::singleShot(100, this, TQ_SLOT(installCrashHandler()));
 
-  m_pDirWatch = 0;
+  m_pDirWatch = nullptr;
 
   m_windowIdList.setAutoDelete(true);
 
@@ -124,7 +124,7 @@ Kded::Kded(bool checkUpdates, bool new_startup)
 
 Kded::~Kded()
 {
-  _self = 0;
+  _self = nullptr;
   m_pTimer->stop();
   delete m_pTimer;
   delete m_pDirWatch;
@@ -156,15 +156,16 @@ void Kded::initModules()
 {
      m_dontLoad.clear();
      TDEConfig *config = tdeApp->config();
-     bool tde_running = !( getenv( "TDE_FULL_SESSION" ) == NULL || getenv( "TDE_FULL_SESSION" )[ 0 ] == '\0' );
+     const char *fullSession = getenv( "TDE_FULL_SESSION" );
+     bool tde_running = fullSession && fullSession[ 0 ] != '\0';
     // not the same user like the one running the session (most likely we're run via sudo or something)
-    if( getenv( "TDE_SESSION_UID" ) != NULL && uid_t( atoi( getenv( "TDE_SESSION_UID" ))) != getuid())
+    if( getenv( "TDE_SESSION_UID" ) && uid_t( atoi( getenv( "TDE_SESSION_UID" ))) != getuid())
         tde_running = false;
      // Preload kded modules.
      KService::List kdedModules = KServiceType::offers("KDEDModule");
      TQString version = getenv( "KDE_SESSION_VERSION" );
      TQStringList blacklist;
-     if ( !(version == NULL) && version >= "4" )
+     if ( !version.isNull() && version >= "4" )
      {
          kdDebug(7020) << "KDE4 is running:" << endl;
          kdDebug(7020) << "  KDE_SESSION_VERSION: " << version << endl;
@@ -258,7 +259,7 @@ KDEDModule *Kded::loadModule(const TQCString &obj, bool onDemand)
 
 KDEDModule *Kded::loadModule(const KService *s, bool onDemand)
 {
-  KDEDModule *module = 0;
+  KDEDModule *module = nullptr;
   if (s && !s->library().isEmpty())
   {
     TQCString obj = s->desktopEntryName().latin1();
@@ -272,7 +273,7 @@ KDEDModule *Kded::loadModule(const KService *s, bool onDemand)
       if (p.isValid() && (p.toBool() == false))
       {
          noDemandLoad(s->desktopEntryName());
-         return 0;
+         return nullptr;
       }
     }
     // get the library loader instance
@@ -330,7 +331,7 @@ KDEDModule *Kded::loadModule(const KService *s, bool onDemand)
     }
     kdDebug(7020) << "Could not load module '" << obj << "'\n";
   }
-  return 0;
+  return nullptr;
 }
 
 bool Kded::unloadModule(const TQCString &obj)
@@ -536,7 +537,7 @@ void Kded::update(const TQString& )
   }
   else
   {
-    m_recreateRequests.append(0);
+    m_recreateRequests.append(nullptr);
   }
 }
 
@@ -609,7 +610,7 @@ void Kded::readDirectory( const TQString& _path )
 
 bool Kded::isWindowRegistered(long windowId)
 {
-  return m_globalWindowIdList.find(windowId) != 0;
+  return m_globalWindowIdList.find(windowId) != nullptr;
 
 }
 
@@ -738,8 +739,8 @@ void KHostnameD::checkHostname()
 
 static TDECmdLineOptions options[] =
 {
-  { "check", I18N_NOOP("Check Sycoca database only once"), 0 },
-  { "new-startup", "Internal", 0 },
+  { "check", I18N_NOOP("Check Sycoca database only once"), nullptr },
+  { "new-startup", "Internal", nullptr },
   TDECmdLineLastOption
 };
 
@@ -813,7 +814,7 @@ public:
       TQCString module;
       TQDataStream arg( data, IO_ReadOnly );
       arg >> module;
-      bool result = (Kded::self()->loadModule(module, false) != 0);
+      bool result = (Kded::self()->loadModule(module, false) != nullptr);
       replyType = "bool";
       TQDataStream _replyStream( replyData, IO_WriteOnly );
       _replyStream << result;

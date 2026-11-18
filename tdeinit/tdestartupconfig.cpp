@@ -103,7 +103,7 @@ int main()
         }
     time_t config_time = st.st_mtime;
     FILE* config = fopen( filename, "r" );
-    if( config == NULL )
+    if( !config )
         {
         int ret = system( "tdedostartupconfig" );
         return WEXITSTATUS( ret );
@@ -111,7 +111,7 @@ int main()
     strlcpy( filename, tdehome, 1024 );
     strlcat( filename, "/share/config/startupconfigkeys", 1024 );
     FILE* keys = fopen( filename, "r" );
-    if( keys == NULL )
+    if( !keys )
         {
         fclose( config );
         return 2;
@@ -120,7 +120,7 @@ int main()
     for(;;)
         {
         char keyline[ 1024 ];
-        if( fgets( keyline, 1023, keys ) == NULL )
+        if( !fgets( keyline, 1023, keys ) )
             {
             need_update = false;
             break;
@@ -128,7 +128,7 @@ int main()
         if( char* nl = strchr( keyline, '\n' ))
             *nl = '\0';
         char line[ 1024 ];
-        if( fgets( line, 1023, config ) == NULL )
+        if( !fgets( line, 1023, config ) )
             break;
         if( char* nl = strchr( line, '\n' ))
             *nl = '\0';
@@ -137,7 +137,7 @@ int main()
         bool ok = false;
         for(;;)
             {
-            if( fgets( line, 1023, config ) == NULL )
+            if( !fgets( line, 1023, config ) )
                 break;
             if( char* nl = strchr( line, '\n' ))
                 *nl = '\0';

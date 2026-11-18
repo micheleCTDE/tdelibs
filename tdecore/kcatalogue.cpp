@@ -38,7 +38,7 @@ struct kde_loaded_l10nfile
 
   const void *data;
 
-  kde_loaded_l10nfile() : filename(0), decided(0), data(0) {}
+  kde_loaded_l10nfile() : filename(nullptr), decided(0), data(nullptr) {}
 };
 #endif
 
@@ -151,11 +151,11 @@ void KCatalogue::doUnload()
   // use gettext's unloader
   if ( d->domain.data )
     ::k_nl_unload_domain( (struct loaded_domain *)d->domain.data );
-  d->domain.data = 0;
+  d->domain.data = nullptr;
 
   // free name
   delete [] const_cast<char *>(d->domain.filename);
-  d->domain.filename = 0;
+  d->domain.filename = nullptr;
 
   d->domain.decided = 0;
 }

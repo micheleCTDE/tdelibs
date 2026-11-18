@@ -55,7 +55,7 @@ public:
   /**
    * Constructor
    */
-  TDEProcIO ( TQTextCodec *codec = 0 );
+  TDEProcIO ( TQTextCodec *codec = nullptr );
 
   /**
    * Destructor
@@ -149,7 +149,7 @@ public:
    * false if the line contains a '\\n' and false otherwise.
    * @return the number of characters read, or -1 if no data is available.
    **/
-  int readln (TQString &line, bool autoAck=true, bool *partial=0);
+  int readln (TQString &line, bool autoAck=true, bool *partial=nullptr);
 
   /**
    * This function calls readln().

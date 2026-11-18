@@ -64,7 +64,7 @@ class TDECORE_EXPORT KXMessages
          * @deprecated
          * This method is equivalent to the other constructor with obsolete = true.
          */
-        KXMessages( const char* accept_broadcast = NULL, TQWidget* parent = NULL );
+        KXMessages( const char* accept_broadcast = nullptr, TQWidget* parent = nullptr );
 
         virtual ~KXMessages();
 	/**

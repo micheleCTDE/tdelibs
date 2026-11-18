@@ -314,7 +314,7 @@ KRFCDate::parseDate(const TQString &_date)
            offset = abs(offset);
            offset = ((offset / 100)*60 + (offset % 100))*sgn;
         } else {
-           for (int i=0; known_zones[i].tzName != 0; i++) {
+           for (int i=0; known_zones[i].tzName; i++) {
               if (0 == strncasecmp(dateString, known_zones[i].tzName, strlen(known_zones[i].tzName))) {
                  offset = known_zones[i].tzOffset;
                  break;
@@ -461,7 +461,7 @@ KRFCDate::parseDateISO8601( const TQString& input_ )
 
 int KRFCDate::localUTCOffset()
 {
-  time_t timeNow = time((time_t*) 0);
+  time_t timeNow = time(nullptr);
 
   tm *tM = gmtime(&timeNow);
   unsigned int timeUTC = ymdhms_to_seconds(tM->tm_year+1900, tM->tm_mon+1, tM->tm_mday,

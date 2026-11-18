@@ -33,7 +33,7 @@
 class TDEZoneAllocator::MemBlock
 {
   public:
-    MemBlock(size_t s) : size(s), ref(0), older(0), newer(0)
+    MemBlock(size_t s) : size(s), ref(0), older(nullptr), newer(nullptr)
       { begin = new char[s]; }
     ~MemBlock() { delete [] begin; }
     bool is_in(void *ptr) const {return !(begin > (char *)ptr
@@ -46,8 +46,8 @@ class TDEZoneAllocator::MemBlock
 };
 
 TDEZoneAllocator::TDEZoneAllocator(unsigned long _blockSize)
-: currentBlock(0), blockSize(1), blockOffset(0), log2(0), num_blocks(0), 
-  hashList(0), hashSize(0), hashDirty(true)
+: currentBlock(nullptr), blockSize(1), blockOffset(0), log2(0), num_blocks(0),
+  hashList(nullptr), hashSize(0), hashDirty(true)
 {
   while (blockSize < _blockSize)
     blockSize <<= 1, log2++;
@@ -65,7 +65,7 @@ TDEZoneAllocator::~TDEZoneAllocator()
     for (unsigned int i = 0; i < hashSize; i++)
       delete hashList[i];
     delete [] hashList;
-    hashList = 0;
+    hashList = nullptr;
   }
   MemBlock *next;
   for (; currentBlock; currentBlock = next) {
@@ -101,7 +101,7 @@ void TDEZoneAllocator::insertHash(MemBlock *b)
 */
 void TDEZoneAllocator::addBlock(MemBlock *b)
 {
-  b->newer = 0;
+  b->newer = nullptr;
   b->older = currentBlock;
   if (currentBlock)
     b->older->newer = b;
@@ -125,7 +125,7 @@ void TDEZoneAllocator::initHash()
     for (unsigned int i = 0; i < hashSize; i++)
       delete hashList[i];
     delete [] hashList;
-    hashList = 0;
+    hashList = nullptr;
   }
   hashSize = 1;
   while (hashSize < num_blocks)
@@ -173,7 +173,7 @@ void TDEZoneAllocator::delBlock(MemBlock *b)
   if (b->newer)
     b->newer->older = b->older;
   if (b == currentBlock) {
-    currentBlock = 0;
+    currentBlock = nullptr;
     blockOffset = blockSize;
   }
   delete b;
@@ -191,7 +191,7 @@ TDEZoneAllocator::allocate(size_t _size)
    {
       if (_size > blockSize) {
 	tqDebug("TDEZoneAllocator: allocating more than %lu bytes", blockSize);
-	return 0;
+	return nullptr;
       }
       addBlock(new MemBlock(blockSize));
       blockOffset = 0;

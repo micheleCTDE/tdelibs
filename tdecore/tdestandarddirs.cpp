@@ -86,7 +86,7 @@ private:
    static TDEStandardDirsSingleton* s_self;
 };
 static KStaticDeleter<TDEStandardDirsSingleton> kstds_sd;
-TDEStandardDirsSingleton* TDEStandardDirsSingleton::s_self = 0;
+TDEStandardDirsSingleton* TDEStandardDirsSingleton::s_self = nullptr;
 TDEStandardDirsSingleton* TDEStandardDirsSingleton::self() {
     if ( !s_self )
         kstds_sd.setObject( s_self, new TDEStandardDirsSingleton );
@@ -100,7 +100,7 @@ static const char* const types[] = {"html", "html-bundle", "icon", "apps", "soun
 			      "module", "tqtplugins",
 			      "xdgdata-apps", "xdgdata-dirs", "xdgconf-menu",
 			      "xdgdata-icon", "xdgdata-pixmap", "xdgconf-autostart",
-			      "kcfg", "emoticons", 0 };
+			      "kcfg", "emoticons", nullptr };
 
 static int tokenize( TQStringList& token, const TQString& str,
 		const TQString& delim );
@@ -157,7 +157,7 @@ void TDEStandardDirs::applyDataRestrictions(const TQString &relPath) const
 TQStringList TDEStandardDirs::allTypes() const
 {
     TQStringList list;
-    for (int i = 0; types[i] != 0; ++i)
+    for (int i = 0; types[i]; ++i)
         list.append(TQString::fromLatin1(types[i]));
     return list;
 }
@@ -492,7 +492,7 @@ static void lookupDirectory(const TQString& path, const TQString &relPart,
     TQString _dot(".");
     TQString _dotdot("..");
 
-    while( ( ep = readdir( dp ) ) != 0L )
+    while(( ep = readdir( dp ) ) != nullptr)
     {
       TQString fn( TQFile::decodeName(ep->d_name));
       if (fn == _dot || fn == _dotdot || TQChar(fn.at(fn.length() - 1)).latin1() == TQChar('~').latin1())
@@ -591,7 +591,7 @@ static void lookupPrefix(const TQString& prefix, const TQString& relpath,
         TQString _dot(".");
         TQString _dotdot("..");
 
-	while( ( ep = readdir( dp ) ) != 0L )
+	while(( ep = readdir( dp ) ) != nullptr)
 	    {
 		TQString fn( TQFile::decodeName(ep->d_name));
 		if (fn == _dot || fn == _dotdot || fn.at(fn.length() - 1) == TQChar('~'))
@@ -692,7 +692,7 @@ TDEStandardDirs::realPath(const TQString &dirname)
     memset(realpath_buffer, 0, MAXPATHLEN + 1);
 
     /* If the path contains symlinks, get the real name */
-    if (realpath( TQFile::encodeName(dirname).data(), realpath_buffer) != 0) {
+    if (realpath( TQFile::encodeName(dirname).data(), realpath_buffer)) {
         // success, use result from realpath
         int len = strlen(realpath_buffer);
         realpath_buffer[len] = TQChar('/');
@@ -710,7 +710,7 @@ TDEStandardDirs::realFilePath(const TQString &filename)
     memset(realpath_buffer, 0, MAXPATHLEN + 1);
 
     /* If the path contains symlinks, get the real name */
-    if (realpath( TQFile::encodeName(filename).data(), realpath_buffer) != 0) {
+    if (realpath( TQFile::encodeName(filename).data(), realpath_buffer)) {
         // success, use result from realpath
         return TQFile::decodeName(realpath_buffer);
     }
@@ -825,7 +825,7 @@ TQStringList TDEStandardDirs::resourceDirs(const char *type) const
         if (dirs)
         {
             bool local = true;
-            const TQStringList *prefixList = 0;
+            const TQStringList *prefixList = nullptr;
             if (strncmp(type, "xdgdata-", 8) == 0)
                 prefixList = &(d->xdgdata_prefixes);
             else if (strncmp(type, "xdgconf-", 8) == 0)
@@ -1449,7 +1449,7 @@ void TDEStandardDirs::addKDEDefaults()
 
 
     uint index = 0;
-    while (types[index] != 0) {
+    while (types[index]) {
 	addResourceType(types[index], kde_default(types[index]));
 	index++;
     }

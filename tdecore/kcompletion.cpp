@@ -456,7 +456,7 @@ TQString TDECompletion::findCompletion( const TQString& string )
                 // don't just find the "first" match, but the one with the
                 // highest priority
         
-                const TDECompTreeNode* temp_node = 0L;
+                const TDECompTreeNode* temp_node = nullptr;
                 while(1) {
                     int count = node->childrenCount();
                     temp_node = node->firstChild();
@@ -682,7 +682,7 @@ TDECompTreeNode * TDECompTreeNode::insert( const TQChar& ch, bool sorted )
 
         // FIXME, first (slow) sorted insertion implementation
         if ( sorted ) {
-            TDECompTreeNode * prev = 0;
+            TDECompTreeNode * prev = nullptr;
             TDECompTreeNode * cur = myChildren.begin();
             while ( cur ) {
                 if ( ch > *cur ) {
@@ -718,7 +718,7 @@ void TDECompTreeNode::remove( const TQString& str )
 
     TQPtrVector<TDECompTreeNode> deletables( string.length() + 1 );
 
-    TDECompTreeNode *child = 0L;
+    TDECompTreeNode *child = nullptr;
     TDECompTreeNode *parent = this;
     deletables.insert( 0, parent );
     
@@ -768,7 +768,7 @@ TDECompletionMatches::TDECompletionMatches( bool sort_P )
 TDECompletionMatches::TDECompletionMatches( const TDECompletionMatchesWrapper& matches )
     : _sorting( matches.sorting())
 {
-    if( matches.sortedList != 0L )
+    if( matches.sortedList )
         TDECompletionMatchesList::operator=( *matches.sortedList );
     else {
         TQStringList l = matches.list();
@@ -815,12 +815,12 @@ void TDECompTreeNodeList::append(TDECompTreeNode *item)
     m_count++;
     if (!last) {
         last = item;
-        last->next = 0;
+        last->next = nullptr;
         first = item;
         return;
     }
     last->next = item;
-    item->next = 0;
+    item->next = nullptr;
     last = item;
 }
 
@@ -829,7 +829,7 @@ void TDECompTreeNodeList::prepend(TDECompTreeNode *item)
     m_count++;
     if (!last) {
         last = item;
-        last->next = 0;
+        last->next = nullptr;
         first = item;
         return;
     }
@@ -856,8 +856,8 @@ void TDECompTreeNodeList::insert(TDECompTreeNode *after, TDECompTreeNode *item)
 TDECompTreeNode *TDECompTreeNodeList::remove(TDECompTreeNode *item)
 {
     if (!first || !item)
-        return 0;
-    TDECompTreeNode *cur = 0;
+        return nullptr;
+    TDECompTreeNode *cur = nullptr;
 
     if (item == first)
         first = first->next;
@@ -865,7 +865,7 @@ TDECompTreeNode *TDECompTreeNodeList::remove(TDECompTreeNode *item)
         cur = first;
         while (cur && cur->next != item) cur = cur->next;
         if (!cur)
-            return 0;
+            return nullptr;
         cur->next = item->next;
     }
     if (item == last)

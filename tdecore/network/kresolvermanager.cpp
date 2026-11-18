@@ -254,7 +254,7 @@ static const int maxThreads = 5;
 static pid_t pid;		// FIXME -- disable when everything is ok
 
 KResolverThread::KResolverThread()
-  : data(0L)
+  : data(nullptr)
 {
 }
 
@@ -322,7 +322,7 @@ static KResolverManager *globalManager;
 
 KResolverManager* KResolverManager::manager()
 {
-  if (globalManager == 0L)
+  if (!globalManager)
     new KResolverManager();
   return globalManager;
 }
@@ -405,7 +405,7 @@ RequestData* KResolverManager::findData(KResolverThread* th)
       }
 
   // found nothing!
-  return 0L;
+  return nullptr;
 }
 
 // this function is called by KResolverThread::run
@@ -424,7 +424,7 @@ void KResolverManager::releaseData(KResolverThread *, RequestData* data)
     }
       
   data->worker->m_finished = true;
-  data->worker->th = 0L;	// this releases the object
+  data->worker->th = nullptr;	// this releases the object
 
   // handle finished requests
   handleFinished();
@@ -444,7 +444,7 @@ void KResolverManager::handleFinished()
   RequestData *curr = currentRequests.last();
   while (curr)
     {
-      if (curr->worker->th == 0L)
+      if (!curr->worker->th)
 	{
 	  if (handleFinishedItem(curr))
 	    {
@@ -543,7 +543,7 @@ KResolverWorkerBase* KResolverManager::findWorker(KResolverPrivate* p)
     }
 
   // found no worker
-  return 0L;
+  return nullptr;
 }
 
 void KResolverManager::doNotifying(RequestData *p)
@@ -655,7 +655,7 @@ void KResolverManager::enqueue(KResolver *obj, RequestData *requestor)
 
   // when processing a new request, find the most
   // suitable worker
-  if ((newrequest->worker = findWorker(obj->d)) == 0L)
+  if (!(newrequest->worker = findWorker(obj->d)))
     {
       // oops, problem
       // cannot find a worker class for this guy
@@ -733,7 +733,7 @@ void KResolverManager::dispatch(RequestData *data)
       while (th && th->running())
 	th = workers.next();
 
-      if (th == 0L)
+      if (!th)
 	// no, create one
 	th = new KResolverThread;
       else
@@ -800,10 +800,10 @@ bool KResolverManager::dequeueNew(KResolver* obj)
 	d->syserror = 0;
 
 	// disengage from the running threads
-	curr->obj = 0L;
-	curr->input = 0L;
+	curr->obj = nullptr;
+	curr->input = nullptr;
 	if (curr->worker)
-	  curr->worker->input = 0L;
+	  curr->worker->input = nullptr;
 
 	d->mutex.unlock();
       }

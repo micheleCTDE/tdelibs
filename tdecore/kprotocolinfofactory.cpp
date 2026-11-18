@@ -27,7 +27,7 @@
 #include "kprotocolinfofactory.h"
 
 
-KProtocolInfoFactory* KProtocolInfoFactory::_self = 0;
+KProtocolInfoFactory* KProtocolInfoFactory::_self = nullptr;
 
 KProtocolInfoFactory::KProtocolInfoFactory() : KSycocaFactory( KST_KProtocolInfoFactory )
 {
@@ -36,14 +36,14 @@ KProtocolInfoFactory::KProtocolInfoFactory() : KSycocaFactory( KST_KProtocolInfo
 
 KProtocolInfoFactory::~KProtocolInfoFactory()
 {
-  _self = 0;
+  _self = nullptr;
 }
 
 
 KProtocolInfo*
 KProtocolInfoFactory::createEntry(int offset)
 {
-   KProtocolInfo *info = 0;
+   KProtocolInfo *info = nullptr;
    KSycocaType type;
    TQDataStream *str = KSycoca::self()->findEntry(offset, type);
    switch (type)
@@ -52,12 +52,12 @@ KProtocolInfoFactory::createEntry(int offset)
        info = new KProtocolInfo(*str, offset);
        break;
      default:
-       return 0;
+       return nullptr;
    }
    if (!info->isValid())
    {
       delete info;
-      info = 0;
+      info = nullptr;
    }
    return info;
 }
@@ -84,7 +84,7 @@ TQStringList KProtocolInfoFactory::protocols()
 KProtocolInfo *
 KProtocolInfoFactory::findProtocol(const TQString &protocol)
 {
-  if (!m_sycocaDict) return 0; // Error!
+  if (!m_sycocaDict) return nullptr; // Error!
 
   TQMap<TQString,KProtocolInfo::Ptr>::iterator it = m_cache.find(protocol);
   if (it != m_cache.end())
@@ -94,7 +94,7 @@ KProtocolInfoFactory::findProtocol(const TQString &protocol)
 
   offset = m_sycocaDict->find_string( protocol );
 
-  if (!offset) return 0; // Not found;
+  if (!offset) return nullptr; // Not found;
 
   KProtocolInfo *info = createEntry(offset);
 
@@ -102,7 +102,7 @@ KProtocolInfoFactory::findProtocol(const TQString &protocol)
   {
      // No it wasn't...
      delete info;
-     info = 0; // Not found
+     info = nullptr; // Not found
   }
   m_cache.insert(protocol,info);
   return info;

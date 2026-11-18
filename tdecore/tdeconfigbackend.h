@@ -248,7 +248,7 @@ protected:
    * @param bDefault Specifies whether entries should be marked as
    *        being default values.
    */
-  void parseSingleConfigFile(TQFile& rFile, KEntryMap *pWriteBackMap = 0L,
+  void parseSingleConfigFile(TQFile& rFile, KEntryMap *pWriteBackMap = nullptr,
 			     bool bGlobal = false, bool bDefault = false);
 
   // Kubuntu patch, 2006-08-03

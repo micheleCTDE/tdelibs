@@ -48,7 +48,7 @@
 
 static const char * const SYSTEM_MESSAGES = "tdelibs";
 
-static const char *maincatalogue = 0;
+static const char *maincatalogue = nullptr;
 
 class TDELocalePrivate
 {
@@ -78,27 +78,27 @@ public:
   bool useMainCatalogue;
 };
 
-static TDELocale *this_klocale = 0;
+static TDELocale *this_klocale = nullptr;
 
 TDELocale::TDELocale( const TQString & catalog, TDEConfig * config )
 {
   d = new TDELocalePrivate;
   d->config = config;
-  d->languages = 0;
-  d->calendar = 0;
+  d->languages = nullptr;
+  d->calendar = nullptr;
   d->formatInited = false;
 
-  initEncoding(0);
-  initFileNameEncoding(0);
+  initEncoding(nullptr);
+  initFileNameEncoding(nullptr);
 
   TDEConfig *cfg = d->config;
   this_klocale = this;
   if (!cfg) cfg = TDEGlobal::instance()->config();
-  this_klocale = 0;
+  this_klocale = nullptr;
   Q_ASSERT( cfg );
 
   d->appName = catalog;
-  initLanguageList( cfg, config == 0);
+  initLanguageList( cfg, config == nullptr);
   initMainCatalogues(catalog);
 }
 
@@ -366,7 +366,7 @@ void TDELocale::initFormat()
 		     MeasureSystem);
   readConfigEntry("CalendarSystem", "gregorian", d->calendarType);
   delete d->calendar;
-  d->calendar = 0; // ### HPB Is this the correct place?
+  d->calendar = nullptr; // ### HPB Is this the correct place?
 
   //Grammatical
   //Precedence here is l10n / i18n / config file
@@ -713,7 +713,7 @@ TDELocale::~TDELocale()
   delete d->calendar;
   delete d->languages;
   delete d;
-  d = 0L;
+  d = nullptr;
 }
 
 TQString TDELocale::translate_priv(const char *msgid,
@@ -820,7 +820,7 @@ TQString TDELocale::translate( const char *singular, const char *plural,
   sprintf(newstring, "_n: %s\n%s", singular, plural);
   // as copying TQString is very fast, it looks slower as it is ;/
   int pluralType = -1;
-  TQString r = translate_priv(newstring, 0, 0, &pluralType);
+  TQString r = translate_priv(newstring, nullptr, nullptr, &pluralType);
   delete [] newstring;
 
   if ( r.isEmpty() || useDefaultLanguage() || pluralType == -1) {
@@ -972,14 +972,14 @@ TQString TDELocale::translateQt( const char *context, const char *source,
     return TQString::null;
   }
 
-  char *newstring = 0;
-  const char *translation = 0;
+  char *newstring = nullptr;
+  const char *translation = nullptr;
   TQString r;
 
   if ( message && message[0]) {
     char *newstring = new char[strlen(source) + strlen(message) + 5];
     sprintf(newstring, "_: %s\n%s", source, message);
-    const char *translation = 0;
+    const char *translation = nullptr;
     // as copying TQString is very fast, it looks slower as it is ;/
     r = translate_priv(newstring, source, &translation);
     delete [] newstring;
@@ -2073,7 +2073,7 @@ void TDELocale::initFileNameEncoding(TDEConfig *)
 {
   // If the following environment variable is set, assume all filenames
   // are in UTF-8 regardless of the current C locale.
-  d->utf8FileEncoding = getenv("TDE_UTF8_FILENAMES") != 0;
+  d->utf8FileEncoding = getenv("TDE_UTF8_FILENAMES") != nullptr;
   if (d->utf8FileEncoding)
   {
     TQFile::setEncodingFunction(TDELocale::encodeFileNameUTF8);
@@ -2302,7 +2302,7 @@ bool TDELocale::setEncoding(int mibEnum)
   if (codec)
     d->codecForEncoding = codec;
 
-  return codec != 0;
+  return codec != nullptr;
 }
 
 TQStringList TDELocale::languagesTwoAlpha() const
@@ -2394,7 +2394,7 @@ void TDELocale::setCalendar(const TQString & calType)
   d->calendarType = calType;
 
   delete d->calendar;
-  d->calendar = 0;
+  d->calendar = nullptr;
 }
 
 TQString TDELocale::calendarType() const
@@ -2448,8 +2448,8 @@ TDELocale & TDELocale::operator=(const TDELocale & rhs)
 
   // the assignment operator works here
   *d = *rhs.d;
-  d->languages = 0; // Don't copy languages
-  d->calendar = 0; // Don't copy the calendar
+  d->languages = nullptr; // Don't copy languages
+  d->calendar = nullptr; // Don't copy the calendar
 
   return *this;
 }

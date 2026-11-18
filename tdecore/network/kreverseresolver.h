@@ -89,7 +89,7 @@ public:
    * @param flags	the flags to use, see @ref Flags
    */
   KReverseResolver(const TDESocketAddress& addr, int flags = 0,
-		   TQObject * = 0L, const char * = 0L);
+		   TQObject * = nullptr, const char * = nullptr);
 
   /**
    * Destructor.

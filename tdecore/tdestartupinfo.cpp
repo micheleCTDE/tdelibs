@@ -102,21 +102,21 @@ struct TDEStartupInfoPrivate
 	TDEStartupInfoPrivate( int flags_P )
     	    :
 #ifdef TQ_WS_X11
-	    msgs( NET_STARTUP_MSG, NULL, false ),
+	    msgs( NET_STARTUP_MSG, nullptr, false ),
 #endif
 	      flags( flags_P ) {}
     };
 
 TDEStartupInfo::TDEStartupInfo( int flags_P, TQObject* parent_P, const char* name_P )
     : TQObject( parent_P, name_P ),
-        timeout( 60 ), d( NULL )
+        timeout( 60 ), d( nullptr )
     {
     init( flags_P );
     }
 
 TDEStartupInfo::TDEStartupInfo( bool clean_on_cantdetect_P, TQObject* parent_P, const char* name_P )
     : TQObject( parent_P, name_P ),
-        timeout( 60 ), d( NULL )
+        timeout( 60 ), d( nullptr )
     {
     init( clean_on_cantdetect_P ? CleanOnCantDetect : 0 );
     }
@@ -138,7 +138,7 @@ void TDEStartupInfo::init( int flags_P )
         connect( d->wm_module, TQ_SIGNAL( systemTrayWindowAdded( WId )), TQ_SLOT( slot_window_added( WId )));
         }
     else
-        d->wm_module = NULL;
+        d->wm_module = nullptr;
     connect( &d->msgs, TQ_SIGNAL( gotMessage( const TQString& )), TQ_SLOT( got_message( const TQString& )));
 #endif
     d->cleanup = new TQTimer( this, "cleanup" );
@@ -225,7 +225,7 @@ void TDEStartupInfo::got_startup_info( const TQString& msg_P, bool update_P )
 void TDEStartupInfo::new_startup_info_internal( const TDEStartupInfoId& id_P,
     Data& data_P, bool update_P )
     {
-    if( d == NULL )
+    if( !d )
         return;
     if( id_P.none())
         return;
@@ -310,7 +310,7 @@ void TDEStartupInfo::got_remove_startup_info( const TQString& msg_P )
 
 void TDEStartupInfo::remove_startup_info_internal( const TDEStartupInfoId& id_P )
     {
-    if( d == NULL )
+    if( !d )
         return;
     if( d->startups.contains( id_P ))
         {
@@ -333,7 +333,7 @@ void TDEStartupInfo::remove_startup_info_internal( const TDEStartupInfoId& id_P 
 
 void TDEStartupInfo::remove_startup_pids( const TDEStartupInfoData& data_P )
     { // first find the matching info
-    if( d == NULL )
+    if( !d )
         return;
     for( TQMap< TDEStartupInfoId, Data >::Iterator it = d->startups.begin();
          it != d->startups.end();
@@ -351,10 +351,10 @@ void TDEStartupInfo::remove_startup_pids( const TDEStartupInfoData& data_P )
 void TDEStartupInfo::remove_startup_pids( const TDEStartupInfoId& id_P,
     const TDEStartupInfoData& data_P )
     {
-    if( d == NULL )
+    if( !d )
         return;
     kdFatal( data_P.pids().count() == 0, 172 );
-    Data* data = NULL;
+    Data* data = nullptr;
     if( d->startups.contains( id_P ))
 	data = &d->startups[ id_P ];
     else if( d->silent_startups.contains( id_P ))
@@ -489,7 +489,7 @@ bool TDEStartupInfo::sendFinishX( Display* disp_P, const TDEStartupInfoId& id_P,
 
 void TDEStartupInfo::appStarted()
     {
-    if( tdeApp != NULL )  // TDEApplication constructor unsets the env. variable
+    if( tdeApp )  // TDEApplication constructor unsets the env. variable
         appStarted( tdeApp->startupId());
     else
         appStarted( TDEStartupInfo::currentStartupIdEnv().id());
@@ -501,13 +501,13 @@ void TDEStartupInfo::appStarted( const TQCString& startup_id )
     id.initId( startup_id );
     if( id.none())
         return;
-    if( tdeApp != NULL )
+    if( tdeApp )
         TDEStartupInfo::sendFinish( id );
-    else if( getenv( "DISPLAY" ) != NULL ) // don't rely on tqt_xdisplay()
+    else if( getenv( "DISPLAY" ) ) // don't rely on tqt_xdisplay()
         {
 #ifdef TQ_WS_X11
-        Display* disp = XOpenDisplay( NULL );
-        if( disp != NULL )
+        Display* disp = XOpenDisplay( nullptr );
+        if( disp )
             {
             TDEStartupInfo::sendFinishX( disp, id );
             XCloseDisplay( disp );
@@ -542,7 +542,7 @@ void TDEStartupInfo::setNewStartupId( TQWidget* window, const TQCString& startup
     {
     bool activate = true;
     tdeApp->setStartupId( startup_id );
-    if( window != NULL )
+    if( window )
         {
         if( !startup_id.isEmpty() && startup_id != "0" )
             {
@@ -574,23 +574,23 @@ TDEStartupInfo::startup_t TDEStartupInfo::checkStartup( WId w_P, TDEStartupInfoI
 
 TDEStartupInfo::startup_t TDEStartupInfo::checkStartup( WId w_P, TDEStartupInfoId& id_O )
     {
-    return check_startup_internal( w_P, &id_O, NULL );
+    return check_startup_internal( w_P, &id_O, nullptr );
     }
 
 TDEStartupInfo::startup_t TDEStartupInfo::checkStartup( WId w_P, TDEStartupInfoData& data_O )
     {
-    return check_startup_internal( w_P, NULL, &data_O );
+    return check_startup_internal( w_P, nullptr, &data_O );
     }
 
 TDEStartupInfo::startup_t TDEStartupInfo::checkStartup( WId w_P )
     {
-    return check_startup_internal( w_P, NULL, NULL );
+    return check_startup_internal( w_P, nullptr, nullptr );
     }
 
 TDEStartupInfo::startup_t TDEStartupInfo::check_startup_internal( WId w_P, TDEStartupInfoId* id_O,
     TDEStartupInfoData* data_O )
     {
-    if( d == NULL )
+    if( !d )
         return NoMatch;
     if( d->startups.count() == 0 )
         return NoMatch; // no startups
@@ -659,16 +659,16 @@ TDEStartupInfo::startup_t TDEStartupInfo::check_startup_internal( WId w_P, TDESt
 bool TDEStartupInfo::find_id( const TQCString& id_P, TDEStartupInfoId* id_O,
     TDEStartupInfoData* data_O )
     {
-    if( d == NULL )
+    if( !d )
         return false;
     kdDebug( 172 ) << "[tdecore-tdestartupinfo] find_id:" << id_P << endl;
     TDEStartupInfoId id;
     id.initId( id_P );
     if( d->startups.contains( id ))
         {
-        if( id_O != NULL )
+        if( id_O )
             *id_O = id;
-        if( data_O != NULL )
+        if( data_O )
             *data_O = d->startups[ id ];
         kdDebug( 172 ) << "[tdecore-tdestartupinfo] check_startup_id:match" << endl;
         return true;
@@ -679,7 +679,7 @@ bool TDEStartupInfo::find_id( const TQCString& id_P, TDEStartupInfoId* id_O,
 bool TDEStartupInfo::find_pid( pid_t pid_P, const TQCString& hostname_P,
     TDEStartupInfoId* id_O, TDEStartupInfoData* data_O )
     {
-    if( d == NULL )
+    if( !d )
         return false;
     kdDebug( 172 ) << "[tdecore-tdestartupinfo] find_pid:" << pid_P << endl;
     for( TQMap< TDEStartupInfoId, Data >::Iterator it = d->startups.begin();
@@ -688,9 +688,9 @@ bool TDEStartupInfo::find_pid( pid_t pid_P, const TQCString& hostname_P,
         {
         if( ( *it ).is_pid( pid_P ) && ( *it ).hostname() == hostname_P )
             { // Found it !
-            if( id_O != NULL )
+            if( id_O )
                 *id_O = it.key();
-            if( data_O != NULL )
+            if( data_O )
                 *data_O = *it;
             // non-compliant, remove on first match
             remove_startup_info_internal( it.key());
@@ -704,7 +704,7 @@ bool TDEStartupInfo::find_pid( pid_t pid_P, const TQCString& hostname_P,
 bool TDEStartupInfo::find_wclass( TQCString res_name, TQCString res_class,
     TDEStartupInfoId* id_O, TDEStartupInfoData* data_O )
     {
-    if( d == NULL )
+    if( !d )
         return false;
     res_name = res_name.lower();
     res_class = res_class.lower();
@@ -716,9 +716,9 @@ bool TDEStartupInfo::find_wclass( TQCString res_name, TQCString res_class,
         const TQCString wmclass = ( *it ).findWMClass();
         if( wmclass.lower() == res_name || wmclass.lower() == res_class )
             { // Found it !
-            if( id_O != NULL )
+            if( id_O )
                 *id_O = it.key();
-            if( data_O != NULL )
+            if( data_O )
                 *data_O = *it;
             // non-compliant, remove on first match
             remove_startup_info_internal( it.key());
@@ -743,9 +743,9 @@ static TQCString read_startup_id_property( WId w_P )
             False, utf8_string_atom, &type_ret, &format_ret, &nitems_ret, &after_ret, &name_ret )
 	    == Success )
         {
-	if( type_ret == utf8_string_atom && format_ret == 8 && name_ret != NULL )
+	if( type_ret == utf8_string_atom && format_ret == 8 && name_ret )
   	    ret = reinterpret_cast< char* >( name_ret );
-        if ( name_ret != NULL )
+        if ( name_ret )
             XFree( name_ret );
         }
     return ret;
@@ -825,7 +825,7 @@ void TDEStartupInfo::startups_cleanup_no_age()
 
 void TDEStartupInfo::startups_cleanup()
     {
-    if( d == NULL )
+    if( !d )
         return;
     if( d->startups.count() == 0 && d->silent_startups.count() == 0
         && d->uninited_startups.count() == 0 )
@@ -838,7 +838,7 @@ void TDEStartupInfo::startups_cleanup()
 
 void TDEStartupInfo::startups_cleanup_internal( bool age_P )
     {
-    if( d == NULL )
+    if( !d )
         return;
     for( TQMap< TDEStartupInfoId, Data >::Iterator it = d->startups.begin();
          it != d->startups.end();
@@ -901,7 +901,7 @@ void TDEStartupInfo::startups_cleanup_internal( bool age_P )
 
 void TDEStartupInfo::clean_all_noncompliant()
     {
-    if( d == NULL )
+    if( !d )
         return;
     for( TQMap< TDEStartupInfoId, Data >::Iterator it = d->startups.begin();
          it != d->startups.end();
@@ -924,7 +924,7 @@ TQCString TDEStartupInfo::createNewStartupId()
     // Assign a unique id, use hostname+time+pid, that should be 200% unique.
     // Also append the user timestamp (for focus stealing prevention).
     struct timeval tm;
-    gettimeofday( &tm, NULL );
+    gettimeofday( &tm, nullptr );
     char hostname[ 256 ];
     hostname[ 0 ] = '\0';
     if (!gethostname( hostname, 255 ))
@@ -978,7 +978,7 @@ void TDEStartupInfoId::initId( const TQCString& id_P )
         return;
         }
     const char* startup_env = getenv( NET_STARTUP_ENV );
-    if( startup_env != NULL && *startup_env != '\0' )
+    if( startup_env && *startup_env != '\0' )
         { // already has id
         d->id = startup_env;
 #ifdef KSTARTUPINFO_ALL_DEBUG
@@ -1003,7 +1003,7 @@ TDEStartupInfoId TDEStartupInfo::currentStartupIdEnv()
     {
     const char* startup_env = getenv( NET_STARTUP_ENV );
     TDEStartupInfoId id;
-    if( startup_env != NULL && *startup_env != '\0' )
+    if( startup_env && *startup_env != '\0' )
         id.d->id = startup_env;
     else
         id.d->id = "0";

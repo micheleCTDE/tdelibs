@@ -60,23 +60,23 @@ enum SymbolKeys {
 
 extern "C" {
 // Function pointer table
-static int     (*F_SOCKSinit)   (char *) = 0L;
-static int     (*F_connect)     (int, const struct sockaddr *, ksocklen_t) = 0L;
-static signed long int (*F_read)        (int, void *, unsigned long int) = 0L;
-static signed long int (*F_write)       (int, const void *, unsigned long int) = 0L;
+static int     (*F_SOCKSinit)   (char *) = nullptr;
+static int     (*F_connect)     (int, const struct sockaddr *, ksocklen_t) = nullptr;
+static signed long int (*F_read)        (int, void *, unsigned long int) = nullptr;
+static signed long int (*F_write)       (int, const void *, unsigned long int) = nullptr;
 static int     (*F_recvfrom)    (int, void *, unsigned long int, int, struct sockaddr *,
-                                 ksocklen_t *) = 0L;
+                                 ksocklen_t *) = nullptr;
 static int     (*F_sendto)      (int, const void *, unsigned long int, int,
-                                 const struct sockaddr *, ksocklen_t) = 0L;
-static int     (*F_recv)        (int, void *, unsigned long int, int) = 0L;
-static int     (*F_send)        (int, const void *, unsigned long int, int) = 0L;
-static int     (*F_getsockname) (int, struct sockaddr *, ksocklen_t *) = 0L;
-static int     (*F_getpeername) (int, struct sockaddr *, ksocklen_t *) = 0L;
-static int     (*F_accept)      (int, struct sockaddr *, ksocklen_t *) = 0L;
+                                 const struct sockaddr *, ksocklen_t) = nullptr;
+static int     (*F_recv)        (int, void *, unsigned long int, int) = nullptr;
+static int     (*F_send)        (int, const void *, unsigned long int, int) = nullptr;
+static int     (*F_getsockname) (int, struct sockaddr *, ksocklen_t *) = nullptr;
+static int     (*F_getpeername) (int, struct sockaddr *, ksocklen_t *) = nullptr;
+static int     (*F_accept)      (int, struct sockaddr *, ksocklen_t *) = nullptr;
 static int     (*F_select)      (int, fd_set *, fd_set *, fd_set *,
-                                                     struct timeval *) = 0L;
-static int     (*F_listen)      (int, int) = 0L;
-static int     (*F_bind)        (int, const struct sockaddr *, ksocklen_t) = 0L;
+                                                     struct timeval *) = nullptr;
+static int     (*F_listen)      (int, int) = nullptr;
+static int     (*F_bind)        (int, const struct sockaddr *, ksocklen_t) = nullptr;
 }
 
 
@@ -195,7 +195,7 @@ KDanteSocksTable::~KDanteSocksTable() {
 //////////////////////////////////////////////////////////////////
 
 
-KSocks *KSocks::_me = 0;
+KSocks *KSocks::_me = nullptr;
 #ifdef __CYGWIN__
 bool KSocks::_disabled = true;
 #else 
@@ -217,7 +217,7 @@ KSocks *KSocks::self() {
         _me = new KSocks(&cfg);
      } else {
         _disabled = true;
-        _me = new KSocks(0);
+        _me = new KSocks(nullptr);
      }
   }
   return _me;
@@ -229,17 +229,17 @@ void KSocks::setConfig(TDEConfigBase *config)
   // but not the other way around.
   if (_me && _disabled) {
      delete _me;
-     _me = 0;
+     _me = nullptr;
      _disabled = false;
   }
   if (!_me)
     _me = new KSocks(config);
 }
 
-bool KSocks::activated() { return (_me != 0L); }
+bool KSocks::activated() { return (_me != nullptr); }
 
 
-KSocks::KSocks(TDEConfigBase *config) : _socksLib(0L), _st(0L) {
+KSocks::KSocks(TDEConfigBase *config) : _socksLib(nullptr), _st(nullptr) {
    _hasSocks = false;
    _useSocks = false;
 
@@ -302,7 +302,7 @@ KSocks::KSocks(TDEConfigBase *config) : _socksLib(0L), _st(0L) {
          _hasSocks = true;
       } else if (_socksLib) {
          _socksLib->unload();
-         _socksLib = 0L;
+         _socksLib = nullptr;
       }
    } else              // leave this here   "else for {}"
    for (TQStringList::Iterator pit  = _libPaths.begin();
@@ -314,14 +314,14 @@ KSocks::KSocks(TDEConfigBase *config) : _socksLib(0L), _st(0L) {
       _socksLib = ll->library((*pit + *it).latin1());
       if (_socksLib) {
          if ((_meth == 1 || _meth == 2) &&
-             _socksLib->symbol("S5LogShowThreadIDS") != 0L) {  // NEC SOCKS
+             _socksLib->symbol("S5LogShowThreadIDS")) {  // NEC SOCKS
             kdDebug(171) << "Found NEC SOCKS" << endl;
             _st = new KNECSocksTable;
             _useSocks = true;
             _hasSocks = true;
             break;
          } else if ((_meth == 1 || _meth == 3) &&
-                    _socksLib->symbol("sockaddr2ruleaddress") != 0L) { //Dante
+                    _socksLib->symbol("sockaddr2ruleaddress")) { //Dante
             kdDebug(171) << "Found Dante SOCKS" << endl;
             _st = new KDanteSocksTable;
             _useSocks = true;
@@ -329,7 +329,7 @@ KSocks::KSocks(TDEConfigBase *config) : _socksLib(0L), _st(0L) {
             break;
          } else {
            _socksLib->unload();
-           _socksLib = 0L;
+           _socksLib = nullptr;
          }
       }
    }
@@ -419,12 +419,12 @@ KSocks::KSocks(TDEConfigBase *config) : _socksLib(0L), _st(0L) {
 
 KSocks::~KSocks() {
    stopSocks();
-   _me = 0;
+   _me = nullptr;
 }
 
 void KSocks::die() {
    if (_me == this) {
-      _me = 0;
+      _me = nullptr;
       delete this;
    }
 }
@@ -437,10 +437,10 @@ void KSocks::stopSocks() {
       _hasSocks = false;
       if (_socksLib) {
          _socksLib->unload();
-         _socksLib = 0L;
+         _socksLib = nullptr;
       }
       delete _st;
-      _st = 0L;
+      _st = nullptr;
    }
 }
 

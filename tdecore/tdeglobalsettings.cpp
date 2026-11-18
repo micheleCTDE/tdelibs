@@ -58,34 +58,34 @@ static TQRgb qt_colorref2qrgb(COLORREF col)
 #include <X11/Xlib.h>
 #endif
 
-TQString* TDEGlobalSettings::s_desktopPath = 0;
-TQString* TDEGlobalSettings::s_autostartPath = 0;
-TQString* TDEGlobalSettings::s_trashPath = 0;
-TQString* TDEGlobalSettings::s_documentPath = 0;
-TQString* TDEGlobalSettings::s_videosPath = 0;
-TQString* TDEGlobalSettings::s_musicPath = 0;
-TQString* TDEGlobalSettings::s_downloadPath = 0;
-TQString* TDEGlobalSettings::s_picturesPath = 0;
-TQString* TDEGlobalSettings::s_templatesPath = 0;
-TQString* TDEGlobalSettings::s_publicSharePath = 0;
-TQFont *TDEGlobalSettings::_generalFont = 0;
-TQFont *TDEGlobalSettings::_fixedFont = 0;
-TQFont *TDEGlobalSettings::_toolBarFont = 0;
-TQFont *TDEGlobalSettings::_menuFont = 0;
-TQFont *TDEGlobalSettings::_windowTitleFont = 0;
-TQFont *TDEGlobalSettings::_taskbarFont = 0;
-TQFont *TDEGlobalSettings::_largeFont = 0;
-TQColor *TDEGlobalSettings::_trinity4Blue = 0;
-TQColor *TDEGlobalSettings::_inactiveBackground = 0;
-TQColor *TDEGlobalSettings::_inactiveForeground = 0;
-TQColor *TDEGlobalSettings::_activeBackground = 0;
-TQColor *TDEGlobalSettings::_buttonBackground = 0;
-TQColor *TDEGlobalSettings::_selectBackground = 0;
-TQColor *TDEGlobalSettings::_linkColor = 0;
-TQColor *TDEGlobalSettings::_visitedLinkColor = 0;
-TQColor *TDEGlobalSettings::alternateColor = 0;
+TQString* TDEGlobalSettings::s_desktopPath = nullptr;
+TQString* TDEGlobalSettings::s_autostartPath = nullptr;
+TQString* TDEGlobalSettings::s_trashPath = nullptr;
+TQString* TDEGlobalSettings::s_documentPath = nullptr;
+TQString* TDEGlobalSettings::s_videosPath = nullptr;
+TQString* TDEGlobalSettings::s_musicPath = nullptr;
+TQString* TDEGlobalSettings::s_downloadPath = nullptr;
+TQString* TDEGlobalSettings::s_picturesPath = nullptr;
+TQString* TDEGlobalSettings::s_templatesPath = nullptr;
+TQString* TDEGlobalSettings::s_publicSharePath = nullptr;
+TQFont *TDEGlobalSettings::_generalFont = nullptr;
+TQFont *TDEGlobalSettings::_fixedFont = nullptr;
+TQFont *TDEGlobalSettings::_toolBarFont = nullptr;
+TQFont *TDEGlobalSettings::_menuFont = nullptr;
+TQFont *TDEGlobalSettings::_windowTitleFont = nullptr;
+TQFont *TDEGlobalSettings::_taskbarFont = nullptr;
+TQFont *TDEGlobalSettings::_largeFont = nullptr;
+TQColor *TDEGlobalSettings::_trinity4Blue = nullptr;
+TQColor *TDEGlobalSettings::_inactiveBackground = nullptr;
+TQColor *TDEGlobalSettings::_inactiveForeground = nullptr;
+TQColor *TDEGlobalSettings::_activeBackground = nullptr;
+TQColor *TDEGlobalSettings::_buttonBackground = nullptr;
+TQColor *TDEGlobalSettings::_selectBackground = nullptr;
+TQColor *TDEGlobalSettings::_linkColor = nullptr;
+TQColor *TDEGlobalSettings::_visitedLinkColor = nullptr;
+TQColor *TDEGlobalSettings::alternateColor = nullptr;
 
-TDEGlobalSettings::KMouseSettings *TDEGlobalSettings::s_mouseSettings = 0;
+TDEGlobalSettings::KMouseSettings *TDEGlobalSettings::s_mouseSettings = nullptr;
 
 // Helper function for reading xdg user dirs.
 // Returns sane values in case the user dir file can't be read
@@ -743,42 +743,42 @@ void TDEGlobalSettings::initColors()
 void TDEGlobalSettings::rereadFontSettings()
 {
     delete _generalFont;
-    _generalFont = 0L;
+    _generalFont = nullptr;
     delete _fixedFont;
-    _fixedFont = 0L;
+    _fixedFont = nullptr;
     delete _menuFont;
-    _menuFont = 0L;
+    _menuFont = nullptr;
     delete _toolBarFont;
-    _toolBarFont = 0L;
+    _toolBarFont = nullptr;
     delete _windowTitleFont;
-    _windowTitleFont = 0L;
+    _windowTitleFont = nullptr;
     delete _taskbarFont;
-    _taskbarFont = 0L;
+    _taskbarFont = nullptr;
 }
 
 void TDEGlobalSettings::rereadPathSettings()
 {
     kdDebug() << "TDEGlobalSettings::rereadPathSettings" << endl;
     delete s_autostartPath;
-    s_autostartPath = 0L;
+    s_autostartPath = nullptr;
     delete s_trashPath;
-    s_trashPath = 0L;
+    s_trashPath = nullptr;
     delete s_desktopPath;
-    s_desktopPath = 0L;
+    s_desktopPath = nullptr;
     delete s_documentPath;
-    s_documentPath = 0L;
+    s_documentPath = nullptr;
     delete s_downloadPath;
-    s_downloadPath = 0L;
+    s_downloadPath = nullptr;
     delete s_musicPath;
-    s_musicPath = 0L;
+    s_musicPath = nullptr;
     delete s_picturesPath;
-    s_picturesPath = 0L;
+    s_picturesPath = nullptr;
     delete s_publicSharePath;
-    s_publicSharePath = 0L;
+    s_publicSharePath = nullptr;
     delete s_templatesPath;
-    s_templatesPath = 0L;
+    s_templatesPath = nullptr;
     delete s_videosPath;
-    s_videosPath = 0L;
+    s_videosPath = nullptr;
 }
 
 TDEGlobalSettings::KMouseSettings & TDEGlobalSettings::mouseSettings()
@@ -835,7 +835,7 @@ void TDEGlobalSettings::rereadMouseSettings()
 {
 #ifndef TQ_WS_WIN
     delete s_mouseSettings;
-    s_mouseSettings = 0L;
+    s_mouseSettings = nullptr;
 #endif
 }
 

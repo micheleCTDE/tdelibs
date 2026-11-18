@@ -77,7 +77,7 @@
 */
 
 KCheckAccelerators::KCheckAccelerators( TQObject* parent )
-    : TQObject( parent, "kapp_accel_filter" ), key(0), block( false ), drklash(0)
+    : TQObject( parent, "kapp_accel_filter" ), key(0), block( false ), drklash(nullptr)
 {
     parent->installEventFilter( this );
     TDEConfigGroupSaver saver( TDEGlobal::config(), "Development" );
@@ -150,7 +150,7 @@ void KCheckAccelerators::createDialog(TQWidget *actWin, bool automatic)
     TQVBoxLayout* layout = new TQVBoxLayout( drklash, 11, 6 );
     layout->setAutoAdd( true );
     drklash_view = new TQTextView( drklash );
-    TQCheckBox* disableAutoCheck = NULL;
+    TQCheckBox* disableAutoCheck = nullptr;
     if( automatic )  {
         disableAutoCheck = new TQCheckBox( i18n( "&Disable automatic checking" ), drklash );
         connect(disableAutoCheck, TQ_SIGNAL(toggled(bool)), TQ_SLOT(slotDisableCheck(bool)));

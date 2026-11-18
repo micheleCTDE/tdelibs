@@ -101,7 +101,7 @@ class TDECORE_EXPORT TDEAccel : public TQAccel
 	 * @param pParent the parent and widget to watch for key strokes
 	 * @param psName the name of the TQObject
 	 */
-	TDEAccel( TQWidget* pParent, const char* psName = 0 );
+	TDEAccel( TQWidget* pParent, const char* psName = nullptr );
 
 	/**
 	 * Creates a new TDEAccel that watches @p watch.
@@ -110,7 +110,7 @@ class TDECORE_EXPORT TDEAccel : public TQAccel
 	 * @param parent the parent of the TQObject
 	 * @param psName the name of the TQObject
 	 */
-	TDEAccel( TQWidget* watch, TQObject* parent, const char* psName = 0 );
+	TDEAccel( TQWidget* watch, TQObject* parent, const char* psName = nullptr );
 	virtual ~TDEAccel();
 
 	/**
@@ -289,7 +289,7 @@ class TDECORE_EXPORT TDEAccel : public TQAccel
 	 *         configuration file
 	 * @return true if successful, false otherwise
 	 */
-	bool readSettings( TDEConfigBase* pConfig = 0 );
+	bool readSettings( TDEConfigBase* pConfig = nullptr );
 	/**
 	 * Write the current shortcuts to @p pConfig,
 	 * or (if @p pConfig is zero) to the application's
@@ -298,7 +298,7 @@ class TDECORE_EXPORT TDEAccel : public TQAccel
 	 *         configuration file
 	 * @return true if successful, false otherwise
 	 */
-	bool writeSettings( TDEConfigBase* pConfig = 0 ) const;
+	bool writeSettings( TDEConfigBase* pConfig = nullptr ) const;
 
 	/**
 	 * Emits the keycodeChanged() signal.
@@ -319,13 +319,13 @@ class TDECORE_EXPORT TDEAccel : public TQAccel
 	 */
 	bool insertItem( const TQString& sLabel, const TQString& sAction,
 	                 const char* psKey,
-	                 int nIDMenu = 0, TQPopupMenu* pMenu = 0, bool bConfigurable = true ) TDE_DEPRECATED;
+	                 int nIDMenu = 0, TQPopupMenu* pMenu = nullptr, bool bConfigurable = true ) TDE_DEPRECATED;
 	/**
 	 * @deprecated use insert
 	 */
 	bool insertItem( const TQString& sLabel, const TQString& sAction,
 	                 int key,
-	                 int nIDMenu = 0, TQPopupMenu* pMenu = 0, bool bConfigurable = true ) TDE_DEPRECATED;
+	                 int nIDMenu = 0, TQPopupMenu* pMenu = nullptr, bool bConfigurable = true ) TDE_DEPRECATED;
 	/**
 	 * @deprecated use insert
 	 */

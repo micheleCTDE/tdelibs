@@ -540,7 +540,7 @@ public:
    * key was not found or if the read value cannot be interpreted.
    * @return The value for this key.
    */
-  TQFont readFontEntry( const TQString& pKey, const TQFont* pDefault = 0L ) const;
+  TQFont readFontEntry( const TQString& pKey, const TQFont* pDefault = nullptr ) const;
 
   /**
    * Reads a TQFont value.
@@ -553,7 +553,7 @@ public:
    * key was not found or if the read value cannot be interpreted.
    * @return The value for this key.
    */
-  TQFont readFontEntry( const char *pKey, const TQFont* pDefault = 0L ) const;
+  TQFont readFontEntry( const char *pKey, const TQFont* pDefault = nullptr ) const;
 
   /**
    * Reads a boolean entry.
@@ -592,7 +592,7 @@ public:
    * key was not found or if the read value cannot be interpreted.
    * @return The value for this key.
    */
-  TQRect readRectEntry( const TQString& pKey, const TQRect* pDefault = 0L ) const;
+  TQRect readRectEntry( const TQString& pKey, const TQRect* pDefault = nullptr ) const;
 
   /**
    * Reads a TQRect entry.
@@ -605,7 +605,7 @@ public:
    * key was not found or if the read value cannot be interpreted.
    * @return The value for this key.
    */
-  TQRect readRectEntry( const char *pKey, const TQRect* pDefault = 0L ) const;
+  TQRect readRectEntry( const char *pKey, const TQRect* pDefault = nullptr ) const;
 
   /**
    * Reads a TQPoint entry.
@@ -618,7 +618,7 @@ public:
    * key was not found or if the read value cannot be interpreted.
    * @return The value for this key.
    */
-  TQPoint readPointEntry( const TQString& pKey, const TQPoint* pDefault = 0L ) const;
+  TQPoint readPointEntry( const TQString& pKey, const TQPoint* pDefault = nullptr ) const;
 
   /**
    * Reads a TQPoint entry.
@@ -631,7 +631,7 @@ public:
    * key was not found or if the read value cannot be interpreted.
    * @return The value for this key.
    */
-  TQPoint readPointEntry( const char *pKey, const TQPoint* pDefault = 0L ) const;
+  TQPoint readPointEntry( const char *pKey, const TQPoint* pDefault = nullptr ) const;
 
   /**
    * Reads a TQSize entry.
@@ -644,7 +644,7 @@ public:
    * key was not found or if the read value cannot be interpreted.
    * @return The value for this key.
    */
-  TQSize readSizeEntry( const TQString& pKey, const TQSize* pDefault = 0L ) const;
+  TQSize readSizeEntry( const TQString& pKey, const TQSize* pDefault = nullptr ) const;
 
   /**
    * Reads a TQSize entry.
@@ -657,7 +657,7 @@ public:
    * key was not found or if the read value cannot be interpreted.
    * @return The value for this key.
    */
-  TQSize readSizeEntry( const char *pKey, const TQSize* pDefault = 0L ) const;
+  TQSize readSizeEntry( const char *pKey, const TQSize* pDefault = nullptr ) const;
 
 
   /**
@@ -671,7 +671,7 @@ public:
    * key was not found or if the value cannot be interpreted.
    * @return The value for this key.
    */
-  TQColor readColorEntry( const TQString& pKey, const TQColor* pDefault = 0L ) const;
+  TQColor readColorEntry( const TQString& pKey, const TQColor* pDefault = nullptr ) const;
 
   /**
    * Reads a TQColor entry.
@@ -684,7 +684,7 @@ public:
    * key was not found or if the value cannot be interpreted.
    * @return The value for this key.
    */
-  TQColor readColorEntry( const char *pKey, const TQColor* pDefault = 0L ) const;
+  TQColor readColorEntry( const char *pKey, const TQColor* pDefault = nullptr ) const;
 
   /**
    * Reads a TQDateTime entry.
@@ -698,7 +698,7 @@ public:
    * interpreted.
    * @return The value for this key.
    */
-  TQDateTime readDateTimeEntry( const TQString& pKey, const TQDateTime* pDefault = 0L ) const;
+  TQDateTime readDateTimeEntry( const TQString& pKey, const TQDateTime* pDefault = nullptr ) const;
 
   /**
    * Reads a TQDateTime entry.
@@ -712,7 +712,7 @@ public:
    * interpreted.
    * @return The value for this key.
    */
-  TQDateTime readDateTimeEntry( const char *pKey, const TQDateTime* pDefault = 0L ) const;
+  TQDateTime readDateTimeEntry( const char *pKey, const TQDateTime* pDefault = nullptr ) const;
 
   /**
    * Reads the value of an entry specified by @p pKey in the current group.

@@ -44,6 +44,6 @@ TGlibEventLoop::~TGlibEventLoop()
 
 bool TGlibEventLoop::processEvents(ProcessEventsFlags flags)
 {
-	::g_main_context_iteration(NULL, false);
+	::g_main_context_iteration(nullptr, false);
 	return TQEventLoop::processEvents(flags);
 }

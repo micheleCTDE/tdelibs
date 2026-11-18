@@ -37,14 +37,14 @@
 
 //----------------------------------------------------
 
-static TQValueList< TDEGlobalAccelPrivate* >* all_accels = 0;
+static TQValueList< TDEGlobalAccelPrivate* >* all_accels = nullptr;
 
 TDEGlobalAccelPrivate::TDEGlobalAccelPrivate()
 : TDEAccelBase( TDEAccelBase::NATIVE_KEYS )
 , m_blocked( false )
 , m_blockingDisabled( false )
 {
-        if( all_accels == NULL )
+        if( !all_accels )
             all_accels = new TQValueList< TDEGlobalAccelPrivate* >;
         all_accels->append( this );
 	m_sConfigGroup = "Global Shortcuts";
@@ -60,7 +60,7 @@ TDEGlobalAccelPrivate::~TDEGlobalAccelPrivate()
         all_accels->remove( this );
         if( all_accels->count() == 0 ) {
             delete all_accels;
-            all_accels = NULL;
+            all_accels = nullptr;
         }
 }
 
@@ -72,7 +72,7 @@ void TDEGlobalAccelPrivate::setEnabled( bool bEnable )
 
 void TDEGlobalAccelPrivate::blockShortcuts( bool block )
 {
-        if( all_accels == NULL )
+        if( !all_accels )
             return;
         for( TQValueList< TDEGlobalAccelPrivate* >::ConstIterator it = all_accels->begin();
              it != all_accels->end();

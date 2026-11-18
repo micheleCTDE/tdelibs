@@ -42,8 +42,8 @@
 #ifndef NDEBUG
   #include <assert.h>
   #include <tqptrdict.h>
-  static TQPtrList<TDEInstance> *allInstances = 0;
-  static TQPtrDict<TQCString> *allOldInstances = 0;
+  static TQPtrList<TDEInstance> *allInstances = nullptr;
+  static TQPtrDict<TQCString> *allOldInstances = nullptr;
   #define DEBUG_ADD do { if (!allInstances) { allInstances = new TQPtrList<TDEInstance>(); allOldInstances = new TQPtrDict<TQCString>(); } allInstances->append(this); allOldInstances->insert( this, new TQCString( _name)); } while (false);
   #define DEBUG_REMOVE do { allInstances->removeRef(this); } while (false);
   #define DEBUG_CHECK_ALIVE do { if (!allInstances->contains((TDEInstance*)this)) { TQCString *old = allOldInstances->find((TDEInstance*)this); tqWarning("ACCESSING DELETED TDEINSTANCE! (%s)", old ? old->data() : "<unknown>"); assert(false); } } while (false);
@@ -58,7 +58,7 @@ class TDEInstancePrivate
 public:
     TDEInstancePrivate ()
     {
-        mimeSourceFactory = 0L;
+        mimeSourceFactory = nullptr;
     }
 
     ~TDEInstancePrivate ()
@@ -73,14 +73,14 @@ public:
 };
 
 TDEInstance::TDEInstance( const TQCString& name)
-  : _dirs (0L),
-    _config (0L),
-    _iconLoader (0L),
+  : _dirs (nullptr),
+    _config (nullptr),
+    _iconLoader (nullptr),
 #ifdef __TDE_HAVE_TDEHWLIB
-    _hardwaredevices (0L),
-    _networkmanager (0L),
+    _hardwaredevices (nullptr),
+    _networkmanager (nullptr),
 #endif
-    _name( name ), _aboutData( new TDEAboutData( name, "", 0 ) ), m_configReadOnly(false)
+    _name( name ), _aboutData( new TDEAboutData( name, "", nullptr ) ), m_configReadOnly(false)
 {
     DEBUG_ADD
     Q_ASSERT(!name.isEmpty());
@@ -95,12 +95,12 @@ TDEInstance::TDEInstance( const TQCString& name)
 }
 
 TDEInstance::TDEInstance( const TDEAboutData * aboutData )
-  : _dirs (0L),
-    _config (0L),
-    _iconLoader (0L),
+  : _dirs (nullptr),
+    _config (nullptr),
+    _iconLoader (nullptr),
 #ifdef __TDE_HAVE_TDEHWLIB
-    _hardwaredevices (0L),
-    _networkmanager (0L),
+    _hardwaredevices (nullptr),
+    _networkmanager (nullptr),
 #endif
     _name( aboutData->appName() ), _aboutData( aboutData ), m_configReadOnly(false)
 {
@@ -140,14 +140,14 @@ TDEInstance::TDEInstance( TDEInstance* src )
     d->ownAboutdata = src->d->ownAboutdata;
     d->sharedConfig = src->d->sharedConfig;
 
-    src->_dirs = 0L;
-    src->_config = 0L;
-    src->_iconLoader = 0L;
+    src->_dirs = nullptr;
+    src->_config = nullptr;
+    src->_iconLoader = nullptr;
 #ifdef __TDE_HAVE_TDEHWLIB
-    src->_hardwaredevices = 0L;
-    src->_networkmanager = 0L;
+    src->_hardwaredevices = nullptr;
+    src->_networkmanager = nullptr;
 #endif
-    src->_aboutData = 0L;
+    src->_aboutData = nullptr;
     delete src;
 }
 
@@ -157,31 +157,31 @@ TDEInstance::~TDEInstance()
 
     if (d->ownAboutdata)
         delete _aboutData;
-    _aboutData = 0;
+    _aboutData = nullptr;
 
     delete d;
-    d = 0;
+    d = nullptr;
 
     delete _iconLoader;
-    _iconLoader = 0;
+    _iconLoader = nullptr;
 
 #ifdef __TDE_HAVE_TDEHWLIB
     delete _hardwaredevices;
-    _hardwaredevices = 0;
+    _hardwaredevices = nullptr;
 
     delete _networkmanager;
-    _networkmanager = 0;
+    _networkmanager = nullptr;
 #endif
 
     // delete _config; // Do not delete, stored in d->sharedConfig
-    _config = 0;
+    _config = nullptr;
     delete _dirs;
-    _dirs = 0;
+    _dirs = nullptr;
 
     if (TDEGlobal::_instance == this)
-        TDEGlobal::_instance = 0;
+        TDEGlobal::_instance = nullptr;
     if (TDEGlobal::activeInstance() == this)
-        TDEGlobal::setActiveInstance(0);
+        TDEGlobal::setActiveInstance(nullptr);
     DEBUG_REMOVE
 }
 
@@ -189,7 +189,7 @@ TDEInstance::~TDEInstance()
 TDEStandardDirs *TDEInstance::dirs() const
 {
     DEBUG_CHECK_ALIVE
-    if( _dirs == 0 ) {
+    if( !_dirs ) {
 	_dirs = new TDEStandardDirs( );
         if (_config) {
             if (_dirs->addCustomized(_config))
@@ -212,7 +212,7 @@ void TDEInstance::setConfigReadOnly(bool ro)
 TDEConfig	*TDEInstance::config() const
 {
     DEBUG_CHECK_ALIVE
-    if( _config == 0 ) {
+    if( !_config ) {
         if ( !d->configName.isEmpty() )
         {
             d->sharedConfig = TDESharedConfig::openConfig( d->configName );
@@ -226,12 +226,12 @@ TDEConfig	*TDEInstance::config() const
             }
             else
             {
-               d->sharedConfig = 0;
+               d->sharedConfig = nullptr;
             }
 
         }
 
-        if ( d->sharedConfig == 0 )
+        if ( !d->sharedConfig )
         {
 	    if ( !_name.isEmpty() ) {
 	        d->sharedConfig = TDESharedConfig::openConfig( _name + "rc", m_configReadOnly );
@@ -245,7 +245,7 @@ TDEConfig	*TDEInstance::config() const
 	if (kde_kiosk_admin && !kde_kiosk_exception && !TQCString(getenv("TDE_KIOSK_NO_RESTRICTIONS")).isEmpty())
 	{
             kde_kiosk_exception = true;
-            d->sharedConfig = 0;
+            d->sharedConfig = nullptr;
             return config(); // Reread...
         }
 
@@ -261,7 +261,7 @@ TDEConfig	*TDEInstance::config() const
 TDESharedConfig *TDEInstance::sharedConfig() const
 {
     DEBUG_CHECK_ALIVE
-    if (_config == 0)
+    if (!_config)
        (void) config(); // Initialize config
 
     return d->sharedConfig;
@@ -276,7 +276,7 @@ void TDEInstance::setConfigName(const TQString &configName)
 TDEIconLoader *TDEInstance::iconLoader() const
 {
     DEBUG_CHECK_ALIVE
-    if( _iconLoader == 0 ) {
+    if( !_iconLoader ) {
 	_iconLoader = new TDEIconLoader( _name, dirs() );
     	_iconLoader->enableDelayedIconSetLoading( true );
     }
@@ -288,7 +288,7 @@ TDEIconLoader *TDEInstance::iconLoader() const
 TDEHardwareDevices *TDEInstance::hardwareDevices() const
 {
 	DEBUG_CHECK_ALIVE
-	if (_hardwaredevices == 0)
+	if (!_hardwaredevices)
 	{
 		TQString libName = TQString("libtdehw.so.%1").arg(TDE_VERSION_MAJOR);
 		KLibrary *lib = KLibLoader::self()->library(libName.latin1());
@@ -308,7 +308,7 @@ TDEHardwareDevices *TDEInstance::hardwareDevices() const
 TDEGlobalNetworkManager *TDEInstance::networkManager() const
 {
 	DEBUG_CHECK_ALIVE
-	if (_networkmanager == 0)
+	if (!_networkmanager)
 	{
 		TQString libName = TQString("libtdehw.so.%1").arg(TDE_VERSION_MAJOR);
 		KLibrary *lib = KLibLoader::self()->library(libName.latin1());

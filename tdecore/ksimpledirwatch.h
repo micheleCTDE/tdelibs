@@ -76,7 +76,7 @@ class TDEIO_EXPORT KSimpleDirWatch : public TQObject
     * @param parent the parent of the TQObject (or 0 for parent-less KDataTools)
     * @param name the name of the TQObject, can be 0
     */
-   KSimpleDirWatch (TQObject* parent = 0, const char* name = 0);
+   KSimpleDirWatch (TQObject* parent = nullptr, const char* name = nullptr);
 
    /**
     * Destructor.

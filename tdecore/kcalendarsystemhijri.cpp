@@ -190,21 +190,21 @@ KCalendarSystemHijri::~KCalendarSystemHijri()
 int KCalendarSystemHijri::year(const TQDate& date) const
 {
   int y;
-  gregorianToHijri(date, &y, 0, 0);
+  gregorianToHijri(date, &y, nullptr, nullptr);
   return y;
 }
 
 int KCalendarSystemHijri::month(const TQDate& date) const
 {
   int m;
-  gregorianToHijri(date, 0, &m, 0);
+  gregorianToHijri(date, nullptr, &m, nullptr);
   return m;
 }
 
 int KCalendarSystemHijri::day(const TQDate& date) const
 {
   int d;
-  gregorianToHijri(date, 0, 0, &d);
+  gregorianToHijri(date, nullptr, nullptr, &d);
   return d;
 }
 
@@ -502,7 +502,7 @@ int KCalendarSystemHijri::dayOfYear(const TQDate & date) const
 int KCalendarSystemHijri::daysInMonth(const TQDate& date) const
 {
   int y, m;
-  gregorianToHijri(date, &y, &m, 0);
+  gregorianToHijri(date, &y, &m, nullptr);
 
   return lastDayOfIslamicMonth(m, y);
 }

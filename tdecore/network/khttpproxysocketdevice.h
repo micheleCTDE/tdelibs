@@ -46,7 +46,7 @@ public:
   /**
    * Constructor.
    */
-  KHttpProxySocketDevice(const TDESocketBase* = 0L);
+  KHttpProxySocketDevice(const TDESocketBase* = nullptr);
 
   /**
    * Constructor with proxy server's address.

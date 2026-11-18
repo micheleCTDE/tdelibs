@@ -1862,15 +1862,15 @@ void TDENetworkConnectionManager_BackendNM::loadConnectionInformation() {
 			TQT_DBusObjectPathList::iterator it;
 			for (it = connections.begin(); it != connections.end(); ++it) {
 				TDENetworkConnection* connection;
-				TDEWiredEthernetConnection* ethernetConnection = NULL;
-				TDEWiredInfinibandConnection* infinibandConnection = NULL;
-				TDEWiFiConnection* wiFiConnection = NULL;
-				TDEVPNConnection* vpnConnection = NULL;
-				TDEWiMaxConnection* wiMaxConnection = NULL;
-				TDEVLANConnection* vlanConnection = NULL;
-				TDEOLPCMeshConnection* olpcMeshConnection = NULL;
-				TDEBluetoothConnection* bluetoothConnection = NULL;
-				TDEModemConnection* modemConnection = NULL;
+				TDEWiredEthernetConnection* ethernetConnection = nullptr;
+				TDEWiredInfinibandConnection* infinibandConnection = nullptr;
+				TDEWiFiConnection* wiFiConnection = nullptr;
+				TDEVPNConnection* vpnConnection = nullptr;
+				TDEWiMaxConnection* wiMaxConnection = nullptr;
+				TDEVLANConnection* vlanConnection = nullptr;
+				TDEOLPCMeshConnection* olpcMeshConnection = nullptr;
+				TDEBluetoothConnection* bluetoothConnection = nullptr;
+				TDEModemConnection* modemConnection = nullptr;
 				TDENetworkConnectionType::TDENetworkConnectionType connType = connectionType((*it));
 				if (connType == TDENetworkConnectionType::WiredEthernet) {
 					connection = ethernetConnection = new TDEWiredEthernetConnection;
@@ -5239,7 +5239,7 @@ TQStringList TDENetworkConnectionManager_BackendNM::validSettings() {
 
 TDENetworkWiFiAPInfo* TDENetworkConnectionManager_BackendNM::getAccessPointDetails(TQString dbusPath) {
 	if (dbusPath == "") {
-		return NULL;
+		return nullptr;
 	}
 
 	TDENetworkWiFiAPInfo* apInfo = new TDENetworkWiFiAPInfo;
@@ -5251,7 +5251,7 @@ TDENetworkWiFiAPInfo* TDENetworkConnectionManager_BackendNM::getAccessPointDetai
 	TQValueList<TQ_UINT8> nmSSID = accessPoint.getSsid(error);
 	if (error.isValid()) {
 		delete apInfo;
-		return NULL;
+		return nullptr;
 	}
 	TQValueList<TQ_UINT8>::iterator it;
 	index = 0;
@@ -5442,7 +5442,7 @@ TQStringList TDENetworkConnectionManager_BackendNM::defaultNetworkDevices() {
 	}
 }
 
-TDENetworkConnectionManager_BackendNMPrivate::TDENetworkConnectionManager_BackendNMPrivate(TDENetworkConnectionManager_BackendNM* parent) : m_networkManagerProxy(NULL), m_networkManagerSettings(NULL), m_networkDeviceProxy(NULL), m_wiFiDeviceProxy(NULL), m_vpnProxy(NULL), nonReentrantCallActive(false), vpn_service_error_notified(false), device_autoconnect_error_notified(false), m_parent(parent), m_prevDeviceState(-1) {
+TDENetworkConnectionManager_BackendNMPrivate::TDENetworkConnectionManager_BackendNMPrivate(TDENetworkConnectionManager_BackendNM* parent) : m_networkManagerProxy(nullptr), m_networkManagerSettings(nullptr), m_networkDeviceProxy(nullptr), m_wiFiDeviceProxy(nullptr), m_vpnProxy(nullptr), nonReentrantCallActive(false), vpn_service_error_notified(false), device_autoconnect_error_notified(false), m_parent(parent), m_prevDeviceState(-1) {
 	// Set up global signal handler
 	m_dbusSignalConnection = new TQT_DBusConnection(TQT_DBusConnection::systemBus());
 	m_dbusSignalReceiver = new TDENetworkConnectionManager_BackendNM_DBusSignalReceiver(this);

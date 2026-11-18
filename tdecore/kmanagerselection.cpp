@@ -151,7 +151,7 @@ bool TDESelectionOwner::claim( bool force_P, bool force_kill_P )
             if( XCheckTypedWindowEvent( dpy, prev_owner, DestroyNotify, &ev ) == True )
                 break;
             struct timeval tm = { 0, 50000 }; // 50 ms
-            select( 0, NULL, NULL, NULL, &tm );
+            select( 0, nullptr, nullptr, nullptr, &tm );
             if( cnt == 19 )
                 {
                 if( force_kill_P )

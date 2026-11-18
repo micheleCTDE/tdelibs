@@ -53,7 +53,7 @@
 	#endif
 #endif
 
-TDEStorageDevice::TDEStorageDevice(TDEGenericDeviceType::TDEGenericDeviceType dt, TQString dn) : TDEGenericDevice(dt, dn), m_mediaInserted(true), m_cryptDevice(NULL), m_cryptKeySlotCount(0) {
+TDEStorageDevice::TDEStorageDevice(TDEGenericDeviceType::TDEGenericDeviceType dt, TQString dn) : TDEGenericDevice(dt, dn), m_mediaInserted(true), m_cryptDevice(nullptr), m_cryptKeySlotCount(0) {
 	m_diskType = TDEDiskDeviceType::Null;
 	m_diskStatus = TDEDiskDeviceStatus::Null;
 }
@@ -62,7 +62,7 @@ TDEStorageDevice::~TDEStorageDevice() {
 #if defined(WITH_CRYPTSETUP)
 	if (m_cryptDevice) {
 		crypt_free(m_cryptDevice);
-		m_cryptDevice = NULL;
+		m_cryptDevice = nullptr;
 	}
 #endif
 }
@@ -125,7 +125,7 @@ void TDEStorageDevice::internalInitializeLUKSIfNeeded() {
 			if (node != "") {
 				ret = crypt_init(&m_cryptDevice, node.ascii());
 				if (ret == 0) {
-					ret = crypt_load(m_cryptDevice, NULL, NULL);
+					ret = crypt_load(m_cryptDevice, nullptr, nullptr);
 					if (ret == 0) {
 						int keyslot_count;
 #if defined(CRYPTSETUP_OLD_API) || !defined(HAVE_CRYPTSETUP_GET_TYPE)
@@ -146,7 +146,7 @@ void TDEStorageDevice::internalInitializeLUKSIfNeeded() {
 					}
 				}
 				else {
-					m_cryptDevice = NULL;
+					m_cryptDevice = nullptr;
 				}
 			}
 		}
@@ -154,7 +154,7 @@ void TDEStorageDevice::internalInitializeLUKSIfNeeded() {
 	else {
 		if (m_cryptDevice) {
 			crypt_free(m_cryptDevice);
-			m_cryptDevice = NULL;
+			m_cryptDevice = nullptr;
 		}
 	}
 #endif
@@ -162,7 +162,7 @@ void TDEStorageDevice::internalInitializeLUKSIfNeeded() {
 
 void TDEStorageDevice::cryptSetOperationsUnlockPassword(TQByteArray password) {
 #if defined(WITH_CRYPTSETUP)
-	crypt_memory_lock(NULL, 1);
+	crypt_memory_lock(nullptr, 1);
 	m_cryptDevicePassword = password;
 #endif
 }
@@ -171,7 +171,7 @@ void TDEStorageDevice::cryptClearOperationsUnlockPassword() {
 	m_cryptDevicePassword.fill(0);
 	m_cryptDevicePassword.resize(0);
 #if defined(WITH_CRYPTSETUP)
-	crypt_memory_lock(NULL, 0);
+	crypt_memory_lock(nullptr, 0);
 #endif
 }
 
@@ -190,7 +190,7 @@ TDELUKSResult::TDELUKSResult TDEStorageDevice::cryptCheckKey(unsigned int keyslo
 
 	if (m_cryptDevice) {
 		if (keyslot < m_cryptKeySlotCount) {
-			ret = crypt_activate_by_passphrase(m_cryptDevice, NULL, keyslot, m_cryptDevicePassword.data(), m_cryptDevicePassword.size(), 0);
+			ret = crypt_activate_by_passphrase(m_cryptDevice, nullptr, keyslot, m_cryptDevicePassword.data(), m_cryptDevicePassword.size(), 0);
 			if (ret < 0) {
 				return TDELUKSResult::KeyslotOpFailed;
 			}
@@ -465,7 +465,7 @@ TQString decodeHexEncoding(TQString str) {
 	int s = -1;
 
 	while((s = hexEncRegExp.search(str, s+1))>=0){
-		str.replace(s, hexEncRegExp.cap(0).length(), TQChar((char)strtol(hexEncRegExp.cap(0).mid(2).ascii(), NULL, 16)));
+		str.replace(s, hexEncRegExp.cap(0).length(), TQChar((char)strtol(hexEncRegExp.cap(0).mid(2).ascii(), nullptr, 16)));
 	}
 
 	return str;

@@ -127,7 +127,7 @@ class TDECORE_EXPORT TDECryptographicCardDevice : public TDEGenericDevice
 		 * @param errstr Pointer to TQString to be loaded with error description on failure
 		 * @return 0 on success, -1 on general failure, -2 on encryption failure, -3 on user cancel
 		 */
-		int decryptDataEncryptedWithCertPublicKey(TQByteArray &ciphertext, TQByteArray &plaintext, TQString *errstr=NULL);
+		int decryptDataEncryptedWithCertPublicKey(TQByteArray &ciphertext, TQByteArray &plaintext, TQString *errstr=nullptr);
 
 		/**
 		 * If monitoring of insert / remove events is enabled, and a card has been inserted,

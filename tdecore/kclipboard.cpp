@@ -69,7 +69,7 @@ public:
         if ( i < (int) m_formats.count() )
             return m_formats.at( i );
         else
-            return 0L;
+            return nullptr;
     }
     virtual bool provides( const char *mimeType ) const {
         return ( m_formats.find( mimeType ) > -1 );
@@ -89,7 +89,7 @@ private:
 };
 
 
-TDEClipboardSynchronizer * TDEClipboardSynchronizer::s_self = 0L;
+TDEClipboardSynchronizer * TDEClipboardSynchronizer::s_self = nullptr;
 bool TDEClipboardSynchronizer::s_sync = false;
 bool TDEClipboardSynchronizer::s_reverse_sync = false;
 bool TDEClipboardSynchronizer::s_blocked = false;
@@ -118,13 +118,13 @@ TDEClipboardSynchronizer::TDEClipboardSynchronizer( TQObject *parent, const char
 TDEClipboardSynchronizer::~TDEClipboardSynchronizer()
 {
     if ( s_self == this )
-        s_self = 0L;
+        s_self = nullptr;
 }
 
 void TDEClipboardSynchronizer::setupSignals()
 {
     TQClipboard *clip = TQApplication::clipboard();
-    disconnect( clip, NULL, this, NULL );
+    disconnect( clip, nullptr, this, nullptr );
     if( s_sync )
         connect( clip, TQ_SIGNAL( selectionChanged() ),
                  TQ_SLOT( slotSelectionChanged() ));

@@ -70,22 +70,22 @@ typedef TQValueList<KSycocaEntry::List> KSycocaEntryListList;
 
 static TQ_UINT32 newTimestamp = 0;
 
-static KBuildServiceFactory *g_bsf = 0;
-static KBuildServiceGroupFactory *g_bsgf = 0;
-static KSycocaFactory *g_factory = 0;
-static KCTimeInfo *g_ctimeInfo = 0;
-static TQDict<TQ_UINT32> *g_ctimeDict = 0;
-static const char *g_resource = 0;
-static KBSEntryDict *g_entryDict = 0;
-static KBSEntryDict *g_serviceGroupEntryDict = 0;
-static KSycocaEntryListList *g_allEntries = 0;
-static TQStringList *g_changeList = 0;
-static TQStringList *g_allResourceDirs = 0;
+static KBuildServiceFactory *g_bsf = nullptr;
+static KBuildServiceGroupFactory *g_bsgf = nullptr;
+static KSycocaFactory *g_factory = nullptr;
+static KCTimeInfo *g_ctimeInfo = nullptr;
+static TQDict<TQ_UINT32> *g_ctimeDict = nullptr;
+static const char *g_resource = nullptr;
+static KBSEntryDict *g_entryDict = nullptr;
+static KBSEntryDict *g_serviceGroupEntryDict = nullptr;
+static KSycocaEntryListList *g_allEntries = nullptr;
+static TQStringList *g_changeList = nullptr;
+static TQStringList *g_allResourceDirs = nullptr;
 static bool g_changed = false;
 static KSycocaEntry::List g_tempStorage;
-static VFolderMenu *g_vfolder = 0;
+static VFolderMenu *g_vfolder = nullptr;
 
-static const char *cSycocaPath = 0;
+static const char *cSycocaPath = nullptr;
 
 static bool bGlobalDatabase = false;
 static bool bMenuTest = false;
@@ -191,7 +191,7 @@ KSycocaEntry *KBuildSycoca::createEntry(const TQString &file, bool addToFactory)
    {
       timeStamp = TDEGlobal::dirs()->calcResourceHash( g_resource, file, true);
    }
-   KSycocaEntry* entry = 0;
+   KSycocaEntry* entry = nullptr;
    if (g_allEntries)
    {
       assert(g_ctimeDict);
@@ -243,7 +243,7 @@ KSycocaEntry *KBuildSycoca::createEntry(const TQString &file, bool addToFactory)
          g_tempStorage.append(entry);
       return entry;
    }
-   return 0;
+   return nullptr;
 }
 
 void KBuildSycoca::slotCreateEntry(const TQString &file, KService **service)
@@ -256,8 +256,8 @@ void KBuildSycoca::slotCreateEntry(const TQString &file, KService **service)
 bool KBuildSycoca::build()
 {
   typedef TQPtrList<KBSEntryDict> KBSEntryDictList;
-  KBSEntryDictList *entryDictList = 0;
-  KBSEntryDict *serviceEntryDict = 0;
+  KBSEntryDictList *entryDictList = nullptr;
+  KBSEntryDict *serviceEntryDict = nullptr;
 
   entryDictList = new KBSEntryDictList();
   // Convert for each factory the entryList to a Dict.
@@ -381,7 +381,7 @@ bool KBuildSycoca::build()
              
      VFolderMenu::SubMenu *kdeMenu = g_vfolder->parseMenu("tde-applications.menu", true);
 
-     KServiceGroup *entry = g_bsgf->addNew("/", kdeMenu->directoryFile, 0, false);
+     KServiceGroup *entry = g_bsgf->addNew("/", kdeMenu->directoryFile, nullptr, false);
      entry->setLayoutInfo(kdeMenu->layoutList);
      createMenu(TQString::null, TQString::null, kdeMenu);
 
@@ -420,7 +420,7 @@ void KBuildSycoca::createMenu(TQString caption, TQString name, VFolderMenu::SubM
         timeStamp = TDEGlobal::dirs()->calcResourceHash( g_resource, directoryFile, true);
      }
 
-     KServiceGroup* entry = 0;
+     KServiceGroup* entry = nullptr;
      if (g_allEntries)
      {
         TQ_UINT32 *timeP = (*g_ctimeDict)[directoryFile];
@@ -430,7 +430,7 @@ void KBuildSycoca::createMenu(TQString caption, TQString name, VFolderMenu::SubM
         {
             entry = dynamic_cast<KServiceGroup *> (g_serviceGroupEntryDict->find(subName));
             if (entry && (entry->directoryEntryPath() != directoryFile))
-                entry = 0; // Can't reuse this one!
+                entry = nullptr; // Can't reuse this one!
         }
      }
      g_ctimeInfo->addCTime(directoryFile, timeStamp);
@@ -502,7 +502,7 @@ bool KBuildSycoca::recreate()
     save(); // Save database
     if (m_str->device()->status())
       database->abort(); // Error
-    m_str = 0L;
+    m_str = nullptr;
     if (!database->close())
     {
       fprintf(stderr, "[tdebuildsycoca] ERROR writing database '%s'!\n", database->name().local8Bit().data());
@@ -516,7 +516,7 @@ bool KBuildSycoca::recreate()
   }
   else
   {
-    m_str = 0L;
+    m_str = nullptr;
     database->abort();
     if (bMenuTest)
        return true;
@@ -544,8 +544,8 @@ void KBuildSycoca::save()
    m_str->device()->at(0);
 
    (*m_str) << (TQ_INT32) KSycoca::version();
-   KSycocaFactory * servicetypeFactory = 0L;
-   KSycocaFactory * serviceFactory = 0L;
+   KSycocaFactory * servicetypeFactory = nullptr;
+   KSycocaFactory * serviceFactory = nullptr;
    for(KSycocaFactory *factory = m_lstFactories->first();
        factory;
        factory = m_lstFactories->next())
@@ -619,7 +619,7 @@ bool KBuildSycoca::checkDirTimestamps( const TQString& dirname, const TQDateTime
       return true;
 
    for( TQFileInfoListIterator it( *list );
-        it.current() != NULL;
+        it.current() != nullptr;
         ++it )
    {
       TQFileInfo* fi = it.current();
@@ -658,8 +658,8 @@ bool KBuildSycoca::checkTimestamps( TQ_UINT32 timestamp, const TQStringList &dir
 
 TQStringList KBuildSycoca::existingResourceDirs()
 {
-   static TQStringList* dirs = NULL;
-   if( dirs != NULL )
+   static TQStringList* dirs = nullptr;
+   if( dirs )
        return *dirs;
    dirs = new TQStringList;
    g_allResourceDirs = new TQStringList;
@@ -692,13 +692,13 @@ TQStringList KBuildSycoca::existingResourceDirs()
 }
 
 static TDECmdLineOptions options[] = {
-   { "nosignal", I18N_NOOP("Do not signal applications to update"), 0 },
-   { "noincremental", I18N_NOOP("Disable incremental update, re-read everything"), 0 },
-   { "checkstamps", I18N_NOOP("Check file timestamps"), 0 },
-   { "nocheckfiles", I18N_NOOP("Disable checking files (dangerous)"), 0 },
-   { "global", I18N_NOOP("Create global database"), 0 },
-   { "menutest", I18N_NOOP("Perform menu generation test run only"), 0 },
-   { "track <menu-id>", I18N_NOOP("Track menu id for debug purposes"), 0 },
+   { "nosignal", I18N_NOOP("Do not signal applications to update"), nullptr },
+   { "noincremental", I18N_NOOP("Disable incremental update, re-read everything"), nullptr },
+   { "checkstamps", I18N_NOOP("Check file timestamps"), nullptr },
+   { "nocheckfiles", I18N_NOOP("Disable checking files (dangerous)"), nullptr },
+   { "global", I18N_NOOP("Create global database"), nullptr },
+   { "menutest", I18N_NOOP("Perform menu generation test run only"), nullptr },
+   { "track <menu-id>", I18N_NOOP("Track menu id for debug purposes"), nullptr },
 #ifdef KBUILDSYCOCA_GUI
    { "silent", I18N_NOOP("Silent - work without windows and stderr"), 0 },
    { "showprogress", I18N_NOOP("Show progress information (even if 'silent' mode is on)"), 0 },
@@ -856,18 +856,18 @@ extern "C" TDE_EXPORT int kdemain(int argc, char **argv)
        {
            checkstamps = false;
        }
-       cSycocaPath = 0;
+       cSycocaPath = nullptr;
    }
 
-   newTimestamp = (TQ_UINT32) time(0);
+   newTimestamp = (TQ_UINT32) time(nullptr);
 
    if( checkfiles && ( !checkstamps || !KBuildSycoca::checkTimestamps( filestamp, oldresourcedirs )))
    {
       TQCString qSycocaPath = TQFile::encodeName(sycocaPath());
       cSycocaPath = qSycocaPath.data();
 
-      g_allEntries = 0;
-      g_ctimeDict = 0;
+      g_allEntries = nullptr;
+      g_ctimeDict = nullptr;
       if (incremental)
       {
          tqWarning("[tdebuildsycoca] Reusing existing tdesycoca.");
@@ -892,12 +892,12 @@ extern "C" TDE_EXPORT int kdemain(int argc, char **argv)
              list = factory->allEntries();
              g_allEntries->append( list );
          }
-         delete factories; factories = 0;
+         delete factories; factories = nullptr;
          KCTimeInfo *ctimeInfo = new KCTimeInfo;
          ctimeInfo->fillCTimeDict(*g_ctimeDict);
          delete oldSycoca;
       }
-      cSycocaPath = 0;
+      cSycocaPath = nullptr;
 
       KBuildSycoca *sycoca= new KBuildSycoca; // Build data base
       if (args->isSet("track"))

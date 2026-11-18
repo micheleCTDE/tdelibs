@@ -40,10 +40,10 @@
 
 static const TDECmdLineOptions options[] =
 {
-  { "d", 0, 0 },
+  { "d", nullptr, nullptr },
   { "directory <dir>", I18N_NOOP("Directory to generate files in"), "." },
-  { "+file.kcfg", I18N_NOOP("Input kcfg XML file"), 0 },
-  { "+file.kcfgc", I18N_NOOP("Code generation options file"), 0 },
+  { "+file.kcfg", I18N_NOOP("Input kcfg XML file"), nullptr },
+  { "+file.kcfgc", I18N_NOOP("Code generation options file"), nullptr },
   TDECmdLineLastOption
 };
 
@@ -389,11 +389,11 @@ CfgEntry *parseEntry( const TQString &group, const TQDomElement &element )
       paramType = e.attribute( "type" );
       if ( param.isEmpty() ) {
         kdError() << "Parameter must have a name: " << dumpNode(e) << endl;
-        return 0;
+        return nullptr;
       }
       if ( paramType.isEmpty() ) {
         kdError() << "Parameter must have a type: " << dumpNode(e) << endl;
-        return 0;
+        return nullptr;
       }
       if ((paramType == "Int") || (paramType == "UInt"))
       {
@@ -402,7 +402,7 @@ CfgEntry *parseEntry( const TQString &group, const TQDomElement &element )
          if (!ok)
          {
            kdError() << "Integer parameter must have a maximum (e.g. max=\"0\"): " << dumpNode(e) << endl;
-           return 0;
+           return nullptr;
          }
       }
       else if (paramType == "Enum")
@@ -426,14 +426,14 @@ CfgEntry *parseEntry( const TQString &group, const TQDomElement &element )
          if (paramValues.isEmpty())
          {
            kdError() << "No values specified for parameter '" << param << "'." << endl;
-           return 0;
+           return nullptr;
          }
          paramMax = paramValues.count()-1;
       }
       else
       {
         kdError() << "Parameter '" << param << "' has type " << paramType << " but must be of type int, uint or Enum." << endl;
-        return 0;
+        return nullptr;
       }
     }
     else if ( tag == "default" )
@@ -470,7 +470,7 @@ CfgEntry *parseEntry( const TQString &group, const TQDomElement &element )
   bool nameIsEmpty = name.isEmpty();
   if ( nameIsEmpty && key.isEmpty() ) {
     kdError() << "Entry must have a name or a key: " << dumpNode(element) << endl;
-    return 0;
+    return nullptr;
   }
 
   if ( key.isEmpty() ) {
@@ -490,7 +490,7 @@ CfgEntry *parseEntry( const TQString &group, const TQDomElement &element )
     if (param.isEmpty())
     {
       kdError() << "Name may not be parameterized: " << name << endl;
-      return 0;
+      return nullptr;
     }
   }
   else
@@ -498,7 +498,7 @@ CfgEntry *parseEntry( const TQString &group, const TQDomElement &element )
     if (!param.isEmpty())
     {
       kdError() << "Name must contain '$(" << param << ")': " << name << endl;
-      return 0;
+      return nullptr;
     }
   }
 
@@ -537,14 +537,14 @@ CfgEntry *parseEntry( const TQString &group, const TQDomElement &element )
           if (i == -1)
           {
             kdError() << "Index '" << index << "' for default value is unknown." << endl;
-            return 0;
+            return nullptr;
           }
         }
 
         if ((i < 0) || (i > paramMax))
         {
           kdError() << "Index '" << i << "' for default value is out of range [0, "<< paramMax<<"]." << endl;
-          return 0;
+          return nullptr;
         }
 
         TQString tmpDefaultValue = e.text();
@@ -564,7 +564,7 @@ CfgEntry *parseEntry( const TQString &group, const TQDomElement &element )
                    "it is not a valid name. You need to specify a valid name for this entry." << endl;
     else
       kdError() << "The name '" << name << "' is not a valid name for an entry." << endl;
-    return 0;
+    return nullptr;
   }
 
   if (allNames.contains(name))
@@ -574,7 +574,7 @@ CfgEntry *parseEntry( const TQString &group, const TQDomElement &element )
                    "it does not result in a unique name. You need to specify a unique name for this entry." << endl;
     else
       kdError() << "The name '" << name << "' is not unique." << endl;
-    return 0;
+    return nullptr;
   }
   allNames.append(name);
 
@@ -953,9 +953,9 @@ int main( int argc, char **argv )
 {
   TDEAboutData aboutData( "tdeconfig_compiler", I18N_NOOP("TDE .kcfg compiler"), "0.3",
     I18N_NOOP("TDEConfig Compiler") , TDEAboutData::License_LGPL );
-  aboutData.addAuthor( "Cornelius Schumacher", 0, "schumacher@kde.org" );
-  aboutData.addAuthor( "Waldo Bastian", 0, "bastian@kde.org" );
-  aboutData.addAuthor( "Zack Rusin", 0, "zack@kde.org" );
+  aboutData.addAuthor( "Cornelius Schumacher", nullptr, "schumacher@kde.org" );
+  aboutData.addAuthor( "Waldo Bastian", nullptr, "bastian@kde.org" );
+  aboutData.addAuthor( "Zack Rusin", nullptr, "zack@kde.org" );
   aboutData.addCredit( "Reinhold Kainhofer", "Fix for parametrized entries",
       "reinhold@kainhofer.com", "http://reinhold.kainhofer.com" );
   aboutData.addCredit( "Duncan Mac-Vicar P.", "dpointer support",

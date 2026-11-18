@@ -101,7 +101,7 @@ public:
    * The parameter is used to specify which socket this object is used as
    * a device for.
    */
-  explicit TDESocketDevice(const TDESocketBase* = 0L);
+  explicit TDESocketDevice(const TDESocketBase* = nullptr);
 
   /**
    * Constructs a new object around an already-open socket.
@@ -206,7 +206,7 @@ public:
    * This function is a wrapper against @ref poll. This function will wait
    * for any read events.
    */
-  virtual TQ_LONG waitForMore(int msecs, bool *timeout = 0L);
+  virtual TQ_LONG waitForMore(int msecs, bool *timeout = nullptr);
 
   /**
    * Reads data from this socket.
@@ -308,8 +308,8 @@ public:
    * @param timedout	on exit, will contain true if the polling timed out
    * @return true if the poll call succeeded and false if an error occurred
    */
-  virtual bool poll(bool* input, bool* output, bool* exception = 0L,
-		    int timeout = -1, bool* timedout = 0L);
+  virtual bool poll(bool* input, bool* output, bool* exception = nullptr,
+		    int timeout = -1, bool* timedout = nullptr);
 
   /**
    * Shorter version to poll for any events in a socket. This call
@@ -322,7 +322,7 @@ public:
    * @param timedout	on exit, will contain true if the polling timed out
    * @return true if the poll call succeeded and false if an error occurred
    */
-  bool poll(int timeout = -1, bool* timedout = 0L);
+  bool poll(int timeout = -1, bool* timedout = nullptr);
 
 protected:
   /**
@@ -332,7 +332,7 @@ protected:
    *
    * @param parent	the parent, if any
    */
-  TDESocketDevice(bool, const TDESocketBase* parent = 0L);
+  TDESocketDevice(bool, const TDESocketBase* parent = nullptr);
 
   /**
    * Creates a socket notifier of the given type.

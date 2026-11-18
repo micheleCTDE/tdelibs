@@ -40,9 +40,9 @@
 
 static TDECmdLineOptions options[] =
 {
-        { "debug", I18N_NOOP("Keep output results from scripts"), 0 },
-	{ "check <update-file>", I18N_NOOP("Check whether config file itself requires updating"), 0 },
-	{ "+[file]", I18N_NOOP("File to read update instructions from"), 0 },
+        { "debug", I18N_NOOP("Keep output results from scripts"), nullptr },
+	{ "check <update-file>", I18N_NOOP("Check whether config file itself requires updating"), nullptr },
+	{ "+[file]", I18N_NOOP("File to read update instructions from"), nullptr },
         TDECmdLineLastOption
 };
 
@@ -106,12 +106,12 @@ protected:
 };
 
 KonfUpdate::KonfUpdate()
- : m_textStream(0), m_file(0)
+ : m_textStream(nullptr), m_file(nullptr)
 {
    bool updateAll = false;
-   oldConfig1 = 0;
-   oldConfig2 = 0;
-   newConfig = 0;
+   oldConfig1 = nullptr;
+   oldConfig2 = nullptr;
+   newConfig = nullptr;
 
    config = new TDEConfig("tdeconf_updaterc");
 
@@ -440,7 +440,7 @@ void KonfUpdate::gotFile(const TQString &_file)
    {
       // Close old file.
       delete oldConfig1;
-      oldConfig1 = 0;
+      oldConfig1 = nullptr;
 
       oldConfig2->setGroup("$Version");
       TQStringList ids = oldConfig2->readListEntry("update_info");
@@ -452,7 +452,7 @@ void KonfUpdate::gotFile(const TQString &_file)
       }
       oldConfig2->sync();
       delete oldConfig2;
-      oldConfig2 = 0;
+      oldConfig2 = nullptr;
       
       TQString file = locateLocal("config", oldFile);
       struct stat s_buf;
@@ -480,11 +480,11 @@ void KonfUpdate::gotFile(const TQString &_file)
       }
       newConfig->sync();
       delete newConfig;
-      newConfig = 0;
+      newConfig = nullptr;
 
       newFile = TQString::null;
    }
-   newConfig = 0; 
+   newConfig = nullptr;
 
    int i = _file.find(',');
    if (i == -1)
@@ -946,7 +946,7 @@ extern "C" TDE_EXPORT int kdemain(int argc, char **argv)
                         TDEAboutData::License_GPL,
                         "(c) 2001, Waldo Bastian");
 
-   aboutData.addAuthor("Waldo Bastian", 0, "bastian@kde.org");
+   aboutData.addAuthor("Waldo Bastian", nullptr, "bastian@kde.org");
 
    TDECmdLineArgs::init(argc, argv, &aboutData);
    TDECmdLineArgs::addCmdLineOptions(options);

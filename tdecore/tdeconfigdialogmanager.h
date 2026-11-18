@@ -114,7 +114,7 @@ public:
    * @param conf Object that contains settings
    * @param name - Object name.
    */
-   TDEConfigDialogManager(TQWidget *parent, TDEConfigSkeleton *conf, const char *name=0);
+   TDEConfigDialogManager(TQWidget *parent, TDEConfigSkeleton *conf, const char *name=nullptr);
 
   /**
    * Destructor.

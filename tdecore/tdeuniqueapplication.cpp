@@ -66,7 +66,7 @@ bool TDEUniqueApplication::s_handleAutoStarted = false;
 
 static TDECmdLineOptions tdeunique_options[] =
 {
-  { "nofork", "Don't run in the background.", 0 },
+  { "nofork", "Don't run in the background.", nullptr },
   TDECmdLineLastOption
 };
 
@@ -86,7 +86,7 @@ public:
 void
 TDEUniqueApplication::addCmdLineOptions()
 {
-  TDECmdLineArgs::addCmdLineOptions(tdeunique_options, 0, "tdeuniqueapp", "tde" );
+  TDECmdLineArgs::addCmdLineOptions(tdeunique_options, nullptr, "tdeuniqueapp", "tde" );
 }
 
 bool
@@ -187,14 +187,14 @@ TDEUniqueApplication::start()
 #ifdef TQ_WS_X11
            // say we're up and running ( probably no new window will appear )
            TDEStartupInfoId id;
-           if( tdeApp != NULL ) // TDEApplication constructor unsets the env. variable
+           if( tdeApp ) // TDEApplication constructor unsets the env. variable
                id.initId( tdeApp->startupId());
            else
                id = TDEStartupInfo::currentStartupIdEnv();
            if( !id.none())
            {
-               Display* disp = XOpenDisplay( NULL );
-               if( disp != NULL ) // use extra X connection
+               Display* disp = XOpenDisplay( nullptr );
+               if( disp ) // use extra X connection
                {
                    TDEStartupInfo::sendFinishX( disp, id );
                    XCloseDisplay( disp );
@@ -211,14 +211,14 @@ TDEUniqueApplication::start()
      {
 #ifdef TQ_WS_X11
          TDEStartupInfoId id;
-         if( tdeApp != NULL ) // TDEApplication constructor unsets the env. variable
+         if( tdeApp ) // TDEApplication constructor unsets the env. variable
              id.initId( tdeApp->startupId());
          else
              id = TDEStartupInfo::currentStartupIdEnv();
          if( !id.none())
          { // notice about pid change
-            Display* disp = XOpenDisplay( NULL );
-            if( disp != NULL ) // use extra X connection
+            Display* disp = XOpenDisplay( nullptr );
+            if( disp ) // use extra X connection
                {
                TDEStartupInfoData data;
                data.addPid( getpid());
@@ -274,7 +274,7 @@ TDEUniqueApplication::start()
      TQCString new_asn_id;
 #if defined TQ_WS_X11
      TDEStartupInfoId id;
-     if( tdeApp != NULL ) // TDEApplication constructor unsets the env. variable
+     if( tdeApp ) // TDEApplication constructor unsets the env. variable
          id.initId( tdeApp->startupId());
      else
          id = TDEStartupInfo::currentStartupIdEnv();

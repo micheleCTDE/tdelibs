@@ -14,9 +14,9 @@ static const char description[] = I18N_NOP("This is a test program.");
 static TDECmdLineOptions options[] =
 {
  { "test",		I18N_NOP("do a short test only, note that\n"
-				  "this is rather long comment"), 0 },
+				  "this is rather long comment"), nullptr },
  { "baud <baudrate>",	I18N_NOP("set baudrate"), "9600" },
- { "+file(s)",		I18N_NOP("Files to load"), 0 },
+ { "+file(s)",		I18N_NOP("Files to load"), nullptr },
  TDECmdLineLastOption
 };
 

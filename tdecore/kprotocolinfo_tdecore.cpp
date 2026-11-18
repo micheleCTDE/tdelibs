@@ -294,7 +294,7 @@ bool KProtocolInfo::isHelperProtocol( const TQString& _protocol )
 bool KProtocolInfo::isKnownProtocol( const TQString& _protocol )
 {
   KProtocolInfo::Ptr prot = KProtocolInfoFactory::self()->findProtocol(_protocol);
-  return ( prot != 0);
+  return ( prot != nullptr);
 }
 
 bool KProtocolInfo::supportsListing( const TQString& _protocol )

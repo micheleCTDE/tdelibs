@@ -144,12 +144,12 @@ bool TDESocketBuffer::setSize(TQ_LONG size)
     return true;
 
   // discard from the beginning
-  return (m_length - m_size) == consumeBuffer(0L, m_length - m_size, true);
+  return (m_length - m_size) == consumeBuffer(nullptr, m_length - m_size, true);
 }
 
 TQ_LONG TDESocketBuffer::feedBuffer(const char *data, TQ_LONG len)
 {
-  if (data == 0L || len == 0)
+  if (!data || len == 0)
     return 0;			// nothing to write
   if (isFull())
     return -1;			// can't write
@@ -289,7 +289,7 @@ TQ_LONG TDESocketBuffer::sendTo(KActiveSocketBase* dev, TQ_LONG len)
   // discard data that has been written
   // this updates m_length too
   if (written)
-    consumeBuffer(0L, written);
+    consumeBuffer(nullptr, written);
 
   return written;
 }
