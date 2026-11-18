@@ -53,7 +53,7 @@ K_EXPORT_COMPONENT_FACTORY( libtdecertpart, KParts::GenericFactory<KCertPart> )
 
 
 KX509Item::KX509Item(TDEListViewItem *parent, KSSLCertificate *x) :
-			TDEListViewItem(parent, 0L)
+			TDEListViewItem(parent, nullptr)
 {
 	setup(x);
 }
@@ -99,7 +99,7 @@ KX509Item::~KX509Item()
 
 
 KPKCS12Item::KPKCS12Item(TDEListViewItem *parent, KSSLPKCS12 *x) :
-			TDEListViewItem(parent, 0L)
+			TDEListViewItem(parent, nullptr)
 {
 	cert = x;
 	if (x) {
@@ -143,8 +143,8 @@ _signers = new KSSLSigners;
 //    a new frame on the right.  We set the main widget
 //    on the right.
 
-_p12 = NULL;
-_ca = NULL;
+_p12 = nullptr;
+_ca = nullptr;
 _silentImport = false;
 d = new KCertPartPrivate;
 d->browserExtension = new KParts::BrowserExtension(this);
@@ -502,7 +502,7 @@ if (whatType == "application/x-pkcs12") {
 	if (!_p12) return false;
 
 	new KPKCS12Item(_parentP12, _p12);
-	_p12 = NULL;
+	_p12 = nullptr;
 	return true;
 	/////////////////////////////////////////////////////////////////////////////
 	//       x-509-ca-cert loading
@@ -540,7 +540,7 @@ if (whatType == "application/x-pkcs12") {
 	 */
 
 	if (!isPEM) {
-		X509 *dx = KOSSL::self()->X509_d2i_fp(fp, NULL);
+		X509 *dx = KOSSL::self()->X509_d2i_fp(fp, nullptr);
 
 		if (dx) {
 			KSSLCertificate *xc = KSSLCertificate::fromX509(dx);
@@ -557,7 +557,7 @@ if (whatType == "application/x-pkcs12") {
 		return false;
 	}
 
-	STACK_OF(X509_INFO) *sx5i = KOSSL::self()->PEM_X509_INFO_read(fp, NULL, KSSLPemCallback, NULL);
+	STACK_OF(X509_INFO) *sx5i = KOSSL::self()->PEM_X509_INFO_read(fp, nullptr, KSSLPemCallback, nullptr);
 
 	if (!sx5i) {
 		KMessageBox::sorry(_frame, i18n("This file cannot be opened."), i18n("Certificate Import"));
@@ -610,7 +610,7 @@ void KCertPart::displayPKCS12() {
 		_p12_chain->setEnabled(true);
 		_p12_chain->clear();
 		_p12_chain->insertItem(i18n("0 - Site Certificate"));
-		for (KSSLCertificate *c = cl.first(); c != 0; c = cl.next()) {
+		for (KSSLCertificate *c = cl.first(); c; c = cl.next()) {
 			KSSLX509Map map(c->getSubject());
 			_p12_chain->insertItem(TQString::number(++cnt)+" - "+map.getValue("CN"));
 		}
@@ -775,8 +775,8 @@ p.start(TDEProcess::DontCare);
 void KCertPart::slotSelectionChanged(TQListViewItem *x) {
 	KX509Item *x5i = dynamic_cast<KX509Item*>(x);
 	KPKCS12Item *p12i = dynamic_cast<KPKCS12Item*>(x);
-	_p12 = NULL;
-	_ca = NULL;
+	_p12 = nullptr;
+	_ca = nullptr;
 	if (x && x->parent() == _parentCA) {
 		if (!x5i) {
 			return;
@@ -790,7 +790,7 @@ void KCertPart::slotSelectionChanged(TQListViewItem *x) {
 		_save->setEnabled(true);
 		_curName = x5i->_prettyName;
 		displayCACert(_ca);
-	} else if (x && x->parent() == NULL && x->rtti() == 1) {
+	} else if (x && !x->parent() && x->rtti() == 1) {
 		if (!x5i) {
 			return;
 		}
@@ -832,8 +832,8 @@ KSSLPKCS12 *p12Save = _p12;
 KSSLCertificate *caSave = _ca;
 TQString curNameSave = _curName;
 
-_p12 = NULL;
-_ca = NULL;
+_p12 = nullptr;
+_ca = nullptr;
 _silentImport = true;
 
 for (KPKCS12Item *t = dynamic_cast<KPKCS12Item*>(_parentP12->firstChild()); 
@@ -845,7 +845,7 @@ for (KPKCS12Item *t = dynamic_cast<KPKCS12Item*>(_parentP12->firstChild());
 	}
 	slotImport();
 }
-_p12 = NULL;
+_p12 = nullptr;
 
 for (KX509Item *t = dynamic_cast<KX509Item*>(_parentCA->firstChild()); 
 		t; 
@@ -856,7 +856,7 @@ for (KX509Item *t = dynamic_cast<KX509Item*>(_parentCA->firstChild());
 	}
 	slotImport();
 }
-_ca = NULL;
+_ca = nullptr;
 
 _signers->regenerate();
 _silentImport = false;

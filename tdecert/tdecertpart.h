@@ -69,7 +69,7 @@ class KCertPart : public KParts::ReadWritePart {
 TQ_OBJECT
 public:
   KCertPart(TQWidget *parentWidget, const char *widgetName,
-            TQObject *parent = 0L, const char *name = 0L,
+            TQObject *parent = nullptr, const char *name = nullptr,
 	    const TQStringList &args = TQStringList() );
   virtual ~KCertPart();
 

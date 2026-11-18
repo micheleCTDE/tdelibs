@@ -72,7 +72,7 @@ const TQString Wallet::FormDataFolder() {
 
 
 Wallet::Wallet(int handle, const TQString& name)
-: TQObject(0L), DCOPObject(), d(0L), _name(name), _handle(handle) {
+: TQObject(nullptr), DCOPObject(), d(nullptr), _name(name), _handle(handle) {
 
 	_dcopRef = new DCOPRef("kded", "tdewalletd");
 
@@ -111,7 +111,7 @@ Wallet::~Wallet() {
 	}
 
 	delete _dcopRef;
-	_dcopRef = 0L;
+	_dcopRef = nullptr;
 }
 
 
@@ -198,7 +198,7 @@ Wallet *Wallet::openWallet(const TQString& name, WId w, OpenType ot) {
 		}
 	}
 
-	return 0;
+	return nullptr;
 }
 
 

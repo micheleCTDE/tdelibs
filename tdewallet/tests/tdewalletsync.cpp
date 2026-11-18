@@ -18,7 +18,7 @@ void openWallet()
 
 	TDEWallet::Wallet *w = TDEWallet::Wallet::openWallet( TDEWallet::Wallet::NetworkWallet(), 0, TDEWallet::Wallet::Synchronous );
 
-	_out << "Got sync wallet: " << (w != 0) << endl;
+	_out << "Got sync wallet: " << (w != nullptr) << endl;
 }
 
 int main( int argc, char *argv[] )
