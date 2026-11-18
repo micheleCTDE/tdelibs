@@ -50,8 +50,8 @@ namespace KSpell2
     {
         TQ_OBJECT
     public:
-        BackgroundChecker( const Broker::Ptr& broker, TQObject *parent =0,
-                           const char *name =0 );
+        BackgroundChecker( const Broker::Ptr& broker, TQObject *parent =nullptr,
+                           const char *name =nullptr );
         ~BackgroundChecker();
 
         /**

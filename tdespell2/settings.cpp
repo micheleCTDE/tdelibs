@@ -63,7 +63,7 @@ Settings::Settings( Broker *broker, TDESharedConfig *config )
 
 Settings::~Settings()
 {
-    delete d; d = 0;
+    delete d; d = nullptr;
 }
 
 TDESharedConfig *Settings::sharedConfig() const

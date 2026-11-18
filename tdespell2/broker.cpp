@@ -53,7 +53,7 @@ public:
     DefaultDictionary *defaultDictionary;
 };
 
-TQPtrDict<Broker> *Broker::s_brokers = 0;
+TQPtrDict<Broker> *Broker::s_brokers = nullptr;
 
 Broker *Broker::openBroker( TDESharedConfig *config )
 {
@@ -101,8 +101,8 @@ Broker::~Broker()
         delete pluginInfo;
     }
 
-    delete d->settings; d->settings = 0;
-    delete d; d = 0;
+    delete d->settings; d->settings = nullptr;
+    delete d; d = nullptr;
 }
 
 DefaultDictionary* Broker::defaultDictionary() const
@@ -128,7 +128,7 @@ Dictionary* Broker::dictionary( const TQString& language, const TQString& client
 
     if ( lClients.isEmpty() ) {
         kdError()<<"No language dictionaries for the language : "<< plang <<endl;
-        return 0;
+        return nullptr;
     }
 
     TQPtrListIterator<Client> itr( lClients );
@@ -152,7 +152,7 @@ Dictionary* Broker::dictionary( const TQString& language, const TQString& client
         ++itr;
     }
 
-    return 0;
+    return nullptr;
 }
 
 TQStringList Broker::clients() const
@@ -190,7 +190,7 @@ void Broker::loadPlugin( const TQString& pluginId )
     Client *client = KParts::ComponentFactory::createInstanceFromQuery<Client>(
         TQString::fromLatin1( "KSpell/Client" ),
         TQString::fromLatin1( "[X-TDE-PluginInfo-Name]=='%1'" ).arg( pluginId ),
-        this, 0, TQStringList(), &error );
+        this, nullptr, TQStringList(), &error );
 
     if ( client )
     {

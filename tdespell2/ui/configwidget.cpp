@@ -48,7 +48,7 @@ ConfigWidget::ConfigWidget( Broker *broker, TQWidget *parent, const char *name )
 
 ConfigWidget::~ConfigWidget()
 {
-    delete d; d = 0;
+    delete d; d = nullptr;
 }
 
 void ConfigWidget::init( Broker *broker )

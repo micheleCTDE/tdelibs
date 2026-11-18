@@ -781,7 +781,7 @@ INIT (int sortit, 1);			/* Sort suggestions alphabetically */
 INIT (int compoundflag, -1);		/* How to treat compounds: see above */
 INIT (int tryhardflag, -1);		/* Always call tryveryhard */
 
-INIT (char * currentfile, NULL);	/* Name of current input file */
+INIT (char * currentfile, nullptr);	/* Name of current input file */
 
 /* Odd numbers for math mode in LaTeX; even for LR or paragraph mode */
 INIT (int math_mode, 0);

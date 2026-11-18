@@ -65,7 +65,7 @@ static const char *ispell_dirs [] = {
 	"/usr/share/ispell",
 	"/usr/pkg/lib",
 #endif
-	0
+	nullptr
 };
 static const IspellMap ispell_map [] = {
 	{"ca"    ,"catala.hash"         ,"iso-8859-1" },
@@ -187,26 +187,26 @@ ISpellChecker::ISpellChecker()
 	: deftflag(-1),
      prefstringchar(-1),
      m_bSuccessfulInit(false),
-     m_BC(NULL),
-     m_cd(NULL),
-     m_cl(NULL),
-     m_cm(NULL),
-     m_ho(NULL),
-     m_nd(NULL),
-     m_so(NULL),
-     m_se(NULL),
-     m_ti(NULL),
-     m_te(NULL),
-     m_hashstrings(NULL),
-     m_hashtbl(NULL),
-     m_pflaglist(NULL),
-     m_sflaglist(NULL),
-     m_chartypes(NULL),
-     m_infile(NULL),
-     m_outfile(NULL),
-     m_askfilename(NULL),
+     m_BC(nullptr),
+     m_cd(nullptr),
+     m_cl(nullptr),
+     m_cm(nullptr),
+     m_ho(nullptr),
+     m_nd(nullptr),
+     m_so(nullptr),
+     m_se(nullptr),
+     m_ti(nullptr),
+     m_te(nullptr),
+     m_hashstrings(nullptr),
+     m_hashtbl(nullptr),
+     m_pflaglist(nullptr),
+     m_sflaglist(nullptr),
+     m_chartypes(nullptr),
+     m_infile(nullptr),
+     m_outfile(nullptr),
+     m_askfilename(nullptr),
      m_Trynum(0),
-     m_translate_in(0)
+     m_translate_in(nullptr)
 {
 	memset(m_sflagindex,0,sizeof(m_sflagindex));
 	memset(m_pflagindex,0,sizeof(m_pflagindex));
@@ -231,7 +231,7 @@ ISpellChecker::~ISpellChecker()
 	FREEP(m_chartypes);
 
 	delete m_translate_in;
-	m_translate_in = 0;
+	m_translate_in = nullptr;
 }
 
 bool
@@ -321,7 +321,7 @@ ISpellChecker::suggestWord(const TQString& utf8Word)
 static void
 s_buildHashNames (std::vector<std::string> & names, const char * dict)
 {
-	const char * tmp = 0;
+	const char * tmp = nullptr;
 	int i = 0;
 
 	names.clear ();
@@ -336,7 +336,7 @@ s_buildHashNames (std::vector<std::string> & names, const char * dict)
 static void
 s_allDics()
 {
-	const char * tmp = 0;
+	const char * tmp = nullptr;
 	int i = 0;
 
 	while ( (tmp = ispell_dirs[i++]) ) {
@@ -392,8 +392,8 @@ ISpellChecker::loadDictionaryForLanguage ( const char * szLang )
 {
 	TQString hashname;
 
-	const char * encoding = NULL;
-	const char * szFile = NULL;
+	const char * encoding = nullptr;
+	const char * szFile = nullptr;
 
 	for (size_t i = 0; i < size_ispell_map; i++)
 		{
@@ -431,7 +431,7 @@ ISpellChecker::setDictionaryEncoding( const TQString& hashname, const char * enc
 		{
 			/* We still have to setup prefstringchar*/
 			prefstringchar = findfiletype("utf8", 1, deftflag < 0 ? &deftflag
-						      : static_cast<int *>(NULL));
+						      : nullptr);
 
 			if (prefstringchar < 0)
 				{
@@ -440,7 +440,7 @@ ISpellChecker::setDictionaryEncoding( const TQString& hashname, const char * enc
 						{
 							teststring = "latin" + n1;
 							prefstringchar = findfiletype(teststring.c_str(), 1,
-										      deftflag < 0 ? &deftflag : static_cast<int *>(NULL));
+										      deftflag < 0 ? &deftflag : nullptr);
 							if (prefstringchar >= 0)
 								break;
 						}
@@ -450,7 +450,7 @@ ISpellChecker::setDictionaryEncoding( const TQString& hashname, const char * enc
 		}
 
 	/* Test for UTF-8 first */
-	prefstringchar = findfiletype("utf8", 1, deftflag < 0 ? &deftflag : static_cast<int *>(NULL));
+	prefstringchar = findfiletype("utf8", 1, deftflag < 0 ? &deftflag : nullptr);
 	if (prefstringchar >= 0)
 		{
 			m_translate_in = TQTextCodec::codecForName("utf8");
@@ -467,7 +467,7 @@ ISpellChecker::setDictionaryEncoding( const TQString& hashname, const char * enc
 				{
 					TQString teststring = TQString("latin%1").arg(n1);
 					prefstringchar = findfiletype(teststring.latin1(), 1,
-								      deftflag < 0 ? &deftflag : static_cast<int *>(NULL));
+								      deftflag < 0 ? &deftflag : nullptr);
 					if (prefstringchar >= 0)
 						{
 							//FIXME: latin1 might be wrong

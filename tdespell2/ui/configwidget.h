@@ -31,7 +31,7 @@ namespace KSpell2
     {
         TQ_OBJECT
     public:
-        ConfigWidget( Broker *broker, TQWidget *parent, const char *name =0 );
+        ConfigWidget( Broker *broker, TQWidget *parent, const char *name =nullptr );
         ~ConfigWidget();
 
         bool backgroundCheckingButtonShown() const;

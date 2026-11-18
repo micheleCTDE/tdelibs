@@ -64,7 +64,7 @@ namespace KSpell2
          *        and default client values. If no value will
          *        be passed Broker will use global tdespellrc file.
          */
-        static Broker *openBroker( TDESharedConfig *config = 0 );
+        static Broker *openBroker( TDESharedConfig *config = nullptr );
 
     public:
         ~Broker();

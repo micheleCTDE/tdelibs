@@ -45,7 +45,7 @@ DefaultDictionary::DefaultDictionary( const TQString& lang, Broker *broker )
 
 DefaultDictionary::~DefaultDictionary()
 {
-    delete d; d = 0;
+    delete d; d = nullptr;
 }
 
 bool DefaultDictionary::isValid() const

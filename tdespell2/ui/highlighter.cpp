@@ -64,7 +64,7 @@ Highlighter::Highlighter( TQTextEdit *textEdit,
 
 Highlighter::~Highlighter()
 {
-    delete d; d = 0;
+    delete d; d = nullptr;
 }
 
 int Highlighter::highlightParagraph( const TQString& text,

@@ -273,7 +273,7 @@ int ISpellChecker::linit (char *hashname)
     int			viazero;
     ichar_t *	cp;
 
-    if ((fpHash = fopen (hashname, "rb")) == NULL)
+    if (!(fpHash = fopen (hashname, "rb")))
 	{
 		return (-1);
 	}
@@ -328,7 +328,7 @@ int ISpellChecker::linit (char *hashname)
     m_numpflags = m_hashheader.ptblsize;
     m_sflaglist = (struct flagent *)
       malloc ((m_numsflags + m_numpflags) * sizeof (struct flagent));
-    if (m_hashtbl == NULL  ||  m_hashstrings == NULL  ||  m_sflaglist == NULL)
+    if (!m_hashtbl  ||  !m_hashstrings  ||  !m_sflaglist)
 	{
 		fprintf (stderr, LOOKUP_C_NO_HASH_SPACE);
 		return (-1);
@@ -378,11 +378,11 @@ int ISpellChecker::linit (char *hashname)
 		for (i = m_hashsize, dp = m_hashtbl;  --i >= 0;  dp++)
 		{
 			if (dp->word == (char *) -1)
-				dp->word = NULL;
+				dp->word = nullptr;
 			else
 				dp->word = &m_hashstrings [ reinterpret_cast<size_t>(dp->word) ];
 			if (dp->next == (struct dent *) -1)
-				dp->next = NULL;
+				dp->next = nullptr;
 			else
 				dp->next = &m_hashtbl [ reinterpret_cast<size_t>(dp->next) ];
 	    }
@@ -393,11 +393,11 @@ int ISpellChecker::linit (char *hashname)
 		if (entry->stripl)
 			entry->strip = reinterpret_cast<ichar_t *>(&m_hashstrings[reinterpret_cast<size_t>(entry->strip)]);
 		else
-			entry->strip = NULL;
+			entry->strip = nullptr;
 		if (entry->affl)
 			entry->affix = reinterpret_cast<ichar_t *>(&m_hashstrings[reinterpret_cast<size_t>(entry->affix)]);
 		else
-			entry->affix = NULL;
+			entry->affix = nullptr;
 	}
     /*
     ** Warning - 'entry' and 'i' are reset in the body of the loop
@@ -408,7 +408,7 @@ int ISpellChecker::linit (char *hashname)
 	{
 		if (entry->affl == 0)
 		{
-			cp = NULL;
+			cp = nullptr;
 			ind = &m_sflagindex[0];
 			viazero = 1;
 		}
@@ -417,7 +417,7 @@ int ISpellChecker::linit (char *hashname)
 			cp = entry->affix + entry->affl - 1;
 			ind = &m_sflagindex[*cp];
 			viazero = 0;
-			while (ind->numents == 0  &&  ind->pu.fp != NULL)
+			while (ind->numents == 0  &&  ind->pu.fp)
 			{
 				if (cp == entry->affix)
 				{
@@ -454,7 +454,7 @@ int ISpellChecker::linit (char *hashname)
 			  (struct flagptr *)
 			calloc (static_cast<unsigned>(SET_SIZE + m_hashheader.nstrchars),
 			  sizeof (struct flagptr));
-			if (ind->pu.fp == NULL)
+			if (!ind->pu.fp)
 			{
 				fprintf (stderr, LOOKUP_C_NO_LANG_SPACE);
 				return (-1);
@@ -471,7 +471,7 @@ int ISpellChecker::linit (char *hashname)
 	{
 		if (entry->affl == 0)
 	    {
-			cp = NULL;
+			cp = nullptr;
 			ind = &m_pflagindex[0];
 			viazero = 1;
 	    }
@@ -480,7 +480,7 @@ int ISpellChecker::linit (char *hashname)
 			cp = entry->affix;
 			ind = &m_pflagindex[*cp++];
 			viazero = 0;
-			while (ind->numents == 0  &&  ind->pu.fp != NULL)
+			while (ind->numents == 0  &&  ind->pu.fp)
 			{
 				if (*cp == 0)
 				{
@@ -516,7 +516,7 @@ int ISpellChecker::linit (char *hashname)
 			ind->pu.fp =
 			  static_cast<struct flagptr *>(calloc(SET_SIZE + m_hashheader.nstrchars,
 				sizeof (struct flagptr)));
-			if (ind->pu.fp == NULL)
+			if (!ind->pu.fp)
 			{
 				fprintf (stderr, LOOKUP_C_NO_LANG_SPACE);
 				return (-1);
@@ -531,12 +531,12 @@ int ISpellChecker::linit (char *hashname)
     dumpindex (m_sflagindex, 0);
 #endif
     if (m_hashheader.nstrchartype == 0)
-		m_chartypes = NULL;
+		m_chartypes = nullptr;
     else
 	{
 		m_chartypes = (struct strchartype *)
 		  malloc (m_hashheader.nstrchartype * sizeof (struct strchartype));
-		if (m_chartypes == NULL)
+		if (!m_chartypes)
 		{
 			fprintf (stderr, LOOKUP_C_NO_LANG_SPACE);
 			return (-1);
@@ -556,7 +556,7 @@ int ISpellChecker::linit (char *hashname)
 		}
 	}
 
-    initckch(NULL);   
+    initckch(nullptr);
    
     return (0);
 }
@@ -589,7 +589,7 @@ void ISpellChecker::initckch (char *wchars)
 			++m_Trynum;
 		}
 	}
-	if (wchars != NULL)
+	if (wchars)
     {
 		while (m_Trynum < SET_SIZE  &&  *wchars != '\0')
 		{
@@ -658,7 +658,7 @@ void ISpellChecker::clearindex (struct flagptr *indexp)
     int		i;
     for (i = 0;  i < SET_SIZE + m_hashheader.nstrchars;  i++, indexp++)
 	{
-		if (indexp->numents == 0 && indexp->pu.fp != NULL)
+		if (indexp->numents == 0 && indexp->pu.fp)
 		{
 		    clearindex(indexp->pu.fp);
 			free(indexp->pu.fp);
@@ -678,7 +678,7 @@ static void dumpindex (indexp, depth)
 
     for (i = 0;  i < SET_SIZE + hashheader.nstrchars;  i++, indexp++)
 	{
-		if (indexp->numents == 0  &&  indexp->pu.fp != NULL)
+		if (indexp->numents == 0  &&  indexp->pu.fp)
 	    {
 			for (j = depth;  --j >= 0;  )
 				putc (' ', stderr);
@@ -739,7 +739,7 @@ struct dent * ISpellChecker::ispell_lookup (ichar_t *s, int dotree)
     dp = &m_hashtbl[hash (s, m_hashsize)];
     if (ichartostr (schar, s, sizeof schar, 1))
 		fprintf (stderr, WORD_TOO_LONG (schar));
-    for (  ;  dp != NULL;  dp = dp->next)
+    for (  ;  dp;  dp = dp->next)
 	{
 		/* quick strcmp, but only for equality */
 		s1 = dp->word;
@@ -750,12 +750,12 @@ struct dent * ISpellChecker::ispell_lookup (ichar_t *s, int dotree)
 			dp = dp->next;
 #endif
 	}
-	return NULL;
+	return nullptr;
 }
 
 void ISpellChecker::alloc_ispell_struct()
 {
-	m_translate_in = 0;
+	m_translate_in = nullptr;
 }
 
 void ISpellChecker::free_ispell_struct()
