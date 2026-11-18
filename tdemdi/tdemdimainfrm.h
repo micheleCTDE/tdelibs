@@ -396,7 +396,7 @@ public:
 	// FIXME And what exactly are we supposed to fix? -mattr
 	KMdiIterator<KMdiChildView*>* createIterator()
 	{
-		if ( m_pDocumentViews == 0L )
+		if ( !m_pDocumentViews )
 		{
 			return new KMdiNullIterator<KMdiChildView*>();
 		}
@@ -457,7 +457,7 @@ public:
 	 * If no such menu is given, KMdi simply overlays the buttons
 	 * at the upper right-hand side of the main widget.
 	 */
-	virtual void setMenuForSDIModeSysButtons( KMenuBar* menuBar = 0 );
+	virtual void setMenuForSDIModeSysButtons( KMenuBar* menuBar = nullptr );
 
 	/**
 	 * @return the decoration of the window frame of docked (attached) MDI views
@@ -551,8 +551,8 @@ public slots:
 	 * as toplevel and stay-on-top on the application's main widget.
 	 */
 	virtual KMdiToolViewAccessor *addToolWindow( TQWidget* pWnd, KDockWidget::DockPosition pos = KDockWidget::DockNone,
-	                                             TQWidget* pTargetWnd = 0L, int percent = 50, const TQString& tabToolTip = 0,
-	                                             const TQString& tabCaption = 0 );
+	                                             TQWidget* pTargetWnd = nullptr, int percent = 50, const TQString& tabToolTip = nullptr,
+	                                             const TQString& tabCaption = nullptr );
 
 	virtual void deleteToolWindow( TQWidget* pWnd );
 	virtual void deleteToolWindow( KMdiToolViewAccessor *accessor );

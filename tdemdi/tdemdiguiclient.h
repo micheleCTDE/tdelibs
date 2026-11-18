@@ -44,7 +44,7 @@ class KMDI_EXPORT KMDIGUIClient : public TQObject,
 	TQ_OBJECT
 public:
 
-	KMDIGUIClient( KMdiMainFrm *mdiMainFrm, bool showMDIModeAction, const char *name = 0 );
+	KMDIGUIClient( KMdiMainFrm *mdiMainFrm, bool showMDIModeAction, const char *name = nullptr );
 	virtual ~KMDIGUIClient();
 
 	/**
@@ -123,8 +123,8 @@ class KMDI_EXPORT ToggleToolViewAction: public TDEToggleAction
 	TQ_OBJECT
 public:
 
-	ToggleToolViewAction( const TQString& text, const TDEShortcut& cut = TDEShortcut(), KDockWidget *dw = 0, KMdiMainFrm *mdiMainFrm = 0,
-	                      TQObject* parent = 0, const char* name = 0 );
+	ToggleToolViewAction( const TQString& text, const TDEShortcut& cut = TDEShortcut(), KDockWidget *dw = nullptr, KMdiMainFrm *mdiMainFrm = nullptr,
+	                      TQObject* parent = nullptr, const char* name = nullptr );
 
 	virtual ~ToggleToolViewAction();
 

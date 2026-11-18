@@ -39,10 +39,10 @@ class PartManagerPrivate
 public:
   PartManagerPrivate()
   {
-    m_activeWidget = 0;
-    m_activePart = 0;
-    m_selectedPart = 0;
-    m_selectedWidget = 0;
+    m_activeWidget = nullptr;
+    m_activePart = nullptr;
+    m_selectedPart = nullptr;
+    m_selectedWidget = nullptr;
     m_bAllowNestedParts = false;
     m_bIgnoreScrollBars = false;
     m_activationButtonMask = TQt::LeftButton | TQt::MidButton | TQt::RightButton;
@@ -122,9 +122,9 @@ PartManager::~PartManager()
     disconnect( it.current(), TQ_SIGNAL( destroyed() ),
                 this, TQ_SLOT( slotManagedTopLevelWidgetDestroyed() ) );
 
-  for ( TQPtrListIterator<Part> it( d->m_parts ); it.current(); ++it )
+  for ( TQPtrListIterator<Part> it( d->m_parts ); it.current() != nullptr; ++it )
   {
-      it.current()->setManager( 0 );
+      it.current()->setManager( nullptr );
   }
 
   // core dumps ... setActivePart( 0L );
@@ -189,7 +189,7 @@ bool PartManager::eventFilter( TQObject *obj, TQEvent *ev )
        w->testWFlags( WType_Popup ) || w->testWFlags( WStyle_Tool ) )
     return false;
 
-  TQMouseEvent* mev = 0L;
+  TQMouseEvent* mev = nullptr;
   if ( ev->type() == TQEvent::MouseButtonPress || ev->type() == TQEvent::MouseButtonDblClick )
   {
       mev = static_cast<TQMouseEvent*>( ev );
@@ -268,7 +268,7 @@ bool PartManager::eventFilter( TQObject *obj, TQEvent *ev )
         }
         else if ( d->m_activeWidget == w && d->m_activePart == part )
         {
-          setSelectedPart( 0L );
+          setSelectedPart( nullptr );
           return false;
         }
 
@@ -315,7 +315,7 @@ Part * PartManager::findPartFromWidget( TQWidget * widget, const TQPoint &pos )
     if ( part && d->m_parts.findRef( part ) != -1 )
       return part;
   }
-  return 0L;
+  return nullptr;
 }
 
 Part * PartManager::findPartFromWidget( TQWidget * widget )
@@ -326,7 +326,7 @@ Part * PartManager::findPartFromWidget( TQWidget * widget )
     if ( widget == it.current()->widget() )
       return it.current();
   }
-  return 0L;
+  return nullptr;
 }
 
 void PartManager::addPart( Part *part, bool setActive )
@@ -379,14 +379,14 @@ void PartManager::removePart( Part *part )
   bool ok = d->m_parts.removeRef( part );
   Q_ASSERT( ok );
   Q_ASSERT( (int)d->m_parts.count() == nb-1 );
-  part->setManager(0);
+  part->setManager(nullptr);
 
   emit partRemoved( part );
 
   if ( part == d->m_activePart )
-    setActivePart( 0 );
+    setActivePart( nullptr );
   if ( part == d->m_selectedPart )
-    setSelectedPart( 0 );
+    setSelectedPart( nullptr );
 }
 
 void PartManager::replacePart( Part * oldPart, Part * newPart, bool setActive )
@@ -400,7 +400,7 @@ void PartManager::replacePart( Part * oldPart, Part * newPart, bool setActive )
   }
 
   d->m_parts.removeRef( oldPart );
-  oldPart->setManager(0);
+  oldPart->setManager(nullptr);
 
   emit partRemoved( oldPart );
 
@@ -441,7 +441,7 @@ void PartManager::setActivePart( Part *part, TQWidget *widget )
   KParts::Part *oldActivePart = d->m_activePart;
   TQWidget *oldActiveWidget = d->m_activeWidget;
 
-  setSelectedPart( 0L );
+  setSelectedPart( nullptr );
 
   d->m_activePart = part;
   d->m_activeWidget = widget;
@@ -479,7 +479,7 @@ void PartManager::setActivePart( Part *part, TQWidget *widget )
     }
   }
   // Set the new active instance in TDEGlobal
-  setActiveInstance( d->m_activePart ? d->m_activePart->instance() : 0L );
+  setActiveInstance( d->m_activePart ? d->m_activePart->instance() : nullptr );
 
   kdDebug(1000) << this << " emitting activePartChanged " << d->m_activePart << endl;
   emit activePartChanged( d->m_activePart );
@@ -550,7 +550,7 @@ void PartManager::slotWidgetDestroyed()
 {
   kdDebug(1000) << "KPartsManager::slotWidgetDestroyed()" << endl;
   if ( static_cast<const TQWidget *>( sender() ) == d->m_activeWidget )
-    setActivePart( 0L ); //do not remove the part because if the part's widget dies, then the
+    setActivePart( nullptr ); //do not remove the part because if the part's widget dies, then the
                          //part will delete itself anyway, invoking removePart() in its destructor
 }
 

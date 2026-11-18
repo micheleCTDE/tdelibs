@@ -7,7 +7,7 @@ class PluginSpellCheck : public KParts::Plugin
 {
     TQ_OBJECT
 public:
-    PluginSpellCheck( TQObject* parent = 0, const char* name = 0, 
+    PluginSpellCheck( TQObject* parent = nullptr, const char* name = nullptr,
                       const TQStringList& = TQStringList() );
     virtual ~PluginSpellCheck();
 

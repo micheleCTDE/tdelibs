@@ -22,7 +22,7 @@ class Hello : public KMdiChildView
 {
     TQ_OBJECT
 public:
-    Hello( const char *title, const char *text, TQWidget* parentWidget = 0 );
+    Hello( const char *title, const char *text, TQWidget* parentWidget = nullptr );
 signals:
     void clicked();
 protected:

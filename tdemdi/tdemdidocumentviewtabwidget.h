@@ -24,7 +24,7 @@ class KMDI_EXPORT KMdiDocumentViewTabWidget:
 {
 	TQ_OBJECT
 public:
-	KMdiDocumentViewTabWidget( TQWidget* parent, const char* name = 0 );
+	KMdiDocumentViewTabWidget( TQWidget* parent, const char* name = nullptr );
 	~KMdiDocumentViewTabWidget();
 
 	/**

@@ -50,7 +50,7 @@ Part *Factory::createPart( TQWidget *parentWidget, const char *widgetName, TQObj
 const TDEInstance *Factory::partInstance()
 {
     QueryInstanceParams params;
-    params.instance = 0;
+    params.instance = nullptr;
     virtual_hook( VIRTUAL_QUERY_INSTANCE_PARAMS, &params );
     return params.instance;
 }
@@ -59,19 +59,19 @@ const TDEInstance *Factory::partInstanceFromLibrary( const TQCString &libraryNam
 {
     KLibrary *library = KLibLoader::self()->library( libraryName );
     if ( !library )
-        return 0;
+        return nullptr;
     KLibFactory *factory = library->factory();
     if ( !factory )
-        return 0;
+        return nullptr;
     KParts::Factory *pfactory = dynamic_cast<KParts::Factory *>( factory );
     if ( !pfactory )
-        return 0;
+        return nullptr;
     return pfactory->partInstance();
 }
 
 Part *Factory::createPartObject( TQWidget *, const char *, TQObject *, const char *, const char *, const TQStringList & )
 {
-    return 0;
+    return nullptr;
 }
 
 TQObject *Factory::createObject( TQObject *parent, const char *name, const char *classname, const TQStringList &args )

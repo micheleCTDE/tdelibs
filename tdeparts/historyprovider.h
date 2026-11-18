@@ -48,7 +48,7 @@ public:
     /**
      * Creates a KHistoryProvider with an optional parent and name
      */
-    HistoryProvider( TQObject *parent = 0L, const char *name = 0 );
+    HistoryProvider( TQObject *parent = nullptr, const char *name = nullptr );
 
     /**
      * Destroys the provider.

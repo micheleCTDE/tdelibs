@@ -43,7 +43,7 @@ using namespace KParts;
 class Plugin::PluginPrivate
 {
 public:
-    PluginPrivate() : m_parentInstance( 0 ) {}
+    PluginPrivate() : m_parentInstance( nullptr ) {}
 
     const TDEInstance *m_parentInstance;
     TQString m_library; // filename of the library
@@ -169,7 +169,7 @@ void Plugin::loadPlugins( TQObject *parent, const TQValueList<PluginInfo> &plugi
 
 void Plugin::loadPlugins( TQObject *parent, const TQValueList<PluginInfo> &pluginInfos )
 {
-   loadPlugins(parent, pluginInfos, 0);
+   loadPlugins(parent, pluginInfos, nullptr);
 }
 
 // static
@@ -177,7 +177,7 @@ Plugin* Plugin::loadPlugin( TQObject * parent, const char* libname )
 {
     Plugin* plugin = ComponentFactory::createInstanceFromLibrary<Plugin>( libname, parent, libname );
     if ( !plugin )
-        return 0L;
+        return nullptr;
     plugin->d->m_library = libname;
     return plugin;
 }
@@ -189,10 +189,10 @@ TQPtrList<KParts::Plugin> Plugin::pluginObjects( TQObject *parent )
   if (!parent )
     return objects;
 
-  TQObjectList *plugins = parent->queryList( "KParts::Plugin", 0, false, false );
+  TQObjectList *plugins = parent->queryList( "KParts::Plugin", nullptr, false, false );
 
   TQObjectListIt it( *plugins );
-  for ( ; it.current() ; ++it )
+  for ( ; it.current() != nullptr ; ++it )
   {
     objects.append( static_cast<Plugin *>( it.current() ) );
   }
@@ -204,9 +204,9 @@ TQPtrList<KParts::Plugin> Plugin::pluginObjects( TQObject *parent )
 
 bool Plugin::hasPlugin( TQObject* parent, const TQString& library )
 {
-  TQObjectList *plugins = parent->queryList( "KParts::Plugin", 0, false, false );
+  TQObjectList *plugins = parent->queryList( "KParts::Plugin", nullptr, false, false );
   TQObjectListIt it( *plugins );
-  for ( ; it.current() ; ++it )
+  for ( ; it.current() != nullptr ; ++it )
   {
       if ( static_cast<Plugin *>( it.current() )->d->m_library == library )
       {
@@ -268,10 +268,10 @@ void Plugin::loadPlugins( TQObject *parent, KXMLGUIClient* parentGUIClient, TDEI
         }
 
         // search through already present plugins
-        TQObjectList *pluginList = parent->queryList( "KParts::Plugin", 0, false, false );
+        TQObjectList *pluginList = parent->queryList( "KParts::Plugin", nullptr, false, false );
         TQObjectListIt it( *pluginList );
         bool pluginFound = false;
-        for ( ; it.current() ; ++it )
+        for ( ; it.current() != nullptr ; ++it )
         {
             Plugin * plugin = static_cast<Plugin *>( it.current() );
             if( plugin->d->m_library == library )

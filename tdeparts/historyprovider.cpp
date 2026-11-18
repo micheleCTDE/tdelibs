@@ -26,7 +26,7 @@
 using namespace KParts;
 template class TQDict<void>;
 
-HistoryProvider * HistoryProvider::s_self = 0L;
+HistoryProvider * HistoryProvider::s_self = nullptr;
 
 class HistoryProvider::HistoryProviderPrivate
 {
@@ -58,7 +58,7 @@ HistoryProvider::~HistoryProvider()
     delete d;
 
     if ( s_self == this )
-	s_self = 0;
+	s_self = nullptr;
 }
 
 bool HistoryProvider::contains( const TQString& item ) const

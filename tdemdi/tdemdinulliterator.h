@@ -40,7 +40,7 @@ public:
    virtual bool isDone() const { return true; }
    virtual Item currentItem() const {
    /* should really never go inside here */
-   return 0;
+   return nullptr;
    }
 };
 

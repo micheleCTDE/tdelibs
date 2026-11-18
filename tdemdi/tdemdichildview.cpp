@@ -46,18 +46,18 @@
 
 KMdiChildView::KMdiChildView( const TQString& caption, TQWidget* parentWidget, const char* name, WFlags f )
 	: TQWidget( parentWidget, name, f )
-	, m_focusedChildWidget( 0L )
-	, m_firstFocusableChildWidget( 0L )
-	, m_lastFocusableChildWidget( 0L )
+	, m_focusedChildWidget( nullptr )
+	, m_firstFocusableChildWidget( nullptr )
+	, m_lastFocusableChildWidget( nullptr )
 	, m_stateChanged( true )
 	, m_bToolView( false )
 	, m_bInterruptActivation( false )
 	, m_bMainframesActivateViewIsPending( false )
 	, m_bFocusInEventIsPending( false )
-	, m_trackChanges( 0 )
+	, m_trackChanges( nullptr )
 {
 	setGeometry( 0, 0, 0, 0 );  // reset
-	if ( caption != 0L )
+	if ( !caption.isNull() )
 		m_szCaption = caption;
 	else
 		m_szCaption = i18n( "Unnamed" );
@@ -75,15 +75,15 @@ KMdiChildView::KMdiChildView( const TQString& caption, TQWidget* parentWidget, c
 
 KMdiChildView::KMdiChildView( TQWidget* parentWidget, const char* name, WFlags f )
 	: TQWidget( parentWidget, name, f )
-	, m_focusedChildWidget( 0L )
-	, m_firstFocusableChildWidget( 0L )
-	, m_lastFocusableChildWidget( 0L )
+	, m_focusedChildWidget( nullptr )
+	, m_firstFocusableChildWidget( nullptr )
+	, m_lastFocusableChildWidget( nullptr )
 	, m_stateChanged( true )
 	, m_bToolView( false )
 	, m_bInterruptActivation( false )
 	, m_bMainframesActivateViewIsPending( false )
 	, m_bFocusInEventIsPending( false )
-	, m_trackChanges( 0 )
+	, m_trackChanges( nullptr )
 {
 	setGeometry( 0, 0, 0, 0 );  // reset
 	m_szCaption = i18n( "Unnamed" );
@@ -394,7 +394,7 @@ void KMdiChildView::closeEvent( TQCloseEvent *e )
 
 TQPixmap* KMdiChildView::myIconPtr()
 {
-	return 0;
+	return nullptr;
 }
 
 //============= focusInEvent ===============//
@@ -442,11 +442,11 @@ void KMdiChildView::activate()
 		emit activated( this );
 	}
 
-	if ( m_focusedChildWidget != 0L )
+	if ( m_focusedChildWidget )
 		m_focusedChildWidget->setFocus();
 	else
 	{
-		if ( m_firstFocusableChildWidget != 0L )
+		if ( m_firstFocusableChildWidget )
 		{
 			m_firstFocusableChildWidget->setFocus();
 			m_focusedChildWidget = m_firstFocusableChildWidget;
@@ -500,19 +500,19 @@ void KMdiChildView::slot_childDestroyed()
 		list->insert( 0, pLostChild );        // add the lost child to the list too, just to save code
 		TQObjectListIt it( *list );          // iterate over all lost child widgets
 		TQObject* obj;
-		while ( ( obj = it.current() ) != 0 )
+		while ( ( obj = it.current() ) != nullptr )
 		{ // for each found object...
 			TQWidget * widg = ( TQWidget* ) obj;
 			++it;
 			widg->removeEventFilter( this );
 			if ( m_firstFocusableChildWidget == widg )
-				m_firstFocusableChildWidget = 0L;   // reset first widget
+				m_firstFocusableChildWidget = nullptr;   // reset first widget
 			
 			if ( m_lastFocusableChildWidget == widg )
-				m_lastFocusableChildWidget = 0L;    // reset last widget
+				m_lastFocusableChildWidget = nullptr;    // reset last widget
 			
 			if ( m_focusedChildWidget == widg )
-				m_focusedChildWidget = 0L;          // reset focused widget
+				m_focusedChildWidget = nullptr;          // reset focused widget
 		}
 		delete list;                        // delete the list, not the objects
 	}
@@ -530,7 +530,7 @@ bool KMdiChildView::eventFilter( TQObject *obj, TQEvent *e )
 			TQWidget::FocusPolicy wfp = w->focusPolicy();
 			if ( wfp == TQWidget::StrongFocus || wfp == TQWidget::TabFocus || w->focusPolicy() == TQWidget::WheelFocus )
 			{
-				if ( m_lastFocusableChildWidget != 0 )
+				if ( m_lastFocusableChildWidget )
 				{
 					if ( w == m_lastFocusableChildWidget )
 					{
@@ -567,13 +567,13 @@ bool KMdiChildView::eventFilter( TQObject *obj, TQEvent *e )
 		// if we lost a child we uninstall ourself as event filter for the lost
 		// child and its children
 		TQObject * pLostChild = ( ( TQChildEvent* ) e ) ->child();
-		if ( ( pLostChild != 0L ) && ( pLostChild->isWidgetType() ) )
+		if ( pLostChild && pLostChild->isWidgetType() )
 		{
 			TQObjectList * list = pLostChild->queryList( "TQWidget" );
 			list->insert( 0, pLostChild );        // add the lost child to the list too, just to save code
 			TQObjectListIt it( *list );          // iterate over all lost child widgets
 			TQObject * o;
-			while ( ( o = it.current() ) != 0 )
+			while ( ( o = it.current() ) != nullptr )
 			{ // for each found object...
 				TQWidget * widg = ( TQWidget* ) o;
 				++it;
@@ -582,10 +582,10 @@ bool KMdiChildView::eventFilter( TQObject *obj, TQEvent *e )
 				if ( wfp == TQWidget::StrongFocus || wfp == TQWidget::TabFocus || widg->focusPolicy() == TQWidget::WheelFocus )
 				{
 					if ( m_firstFocusableChildWidget == widg )
-						m_firstFocusableChildWidget = 0L;   // reset first widget
+						m_firstFocusableChildWidget = nullptr;   // reset first widget
 					
 					if ( m_lastFocusableChildWidget == widg )
-						m_lastFocusableChildWidget = 0L;    // reset last widget
+						m_lastFocusableChildWidget = nullptr;    // reset last widget
 				}
 			}
 			delete list;                        // delete the list, not the objects
@@ -597,7 +597,7 @@ bool KMdiChildView::eventFilter( TQObject *obj, TQEvent *e )
 		// install ourself as event filter for the new child and its children
 		// (as we did when we were added to the MDI system).
 		TQObject * pNewChild = ( ( TQChildEvent* ) e ) ->child();
-		if ( ( pNewChild != 0L ) && ( pNewChild->isWidgetType() ) )
+		if ( pNewChild && pNewChild->isWidgetType() )
 		{
 			TQWidget * pNewWidget = ( TQWidget* ) pNewChild;
 			if ( pNewWidget->testWFlags( (WFlags)(WType_Dialog | WShowModal) ) )
@@ -606,7 +606,7 @@ bool KMdiChildView::eventFilter( TQObject *obj, TQEvent *e )
 			list->insert( 0, pNewChild );         // add the new child to the list too, just to save code
 			TQObjectListIt it( *list );          // iterate over all new child widgets
 			TQObject * o;
-			while ( ( o = it.current() ) != 0 )
+			while ( ( o = it.current() ) != nullptr )
 			{ // for each found object...
 				TQWidget * widg = ( TQWidget* ) o;
 				++it;
@@ -615,7 +615,7 @@ bool KMdiChildView::eventFilter( TQObject *obj, TQEvent *e )
 				TQWidget::FocusPolicy wfp = widg->focusPolicy();
 				if ( wfp == TQWidget::StrongFocus || wfp == TQWidget::TabFocus || widg->focusPolicy() == TQWidget::WheelFocus )
 				{
-					if ( m_firstFocusableChildWidget == 0 )
+					if ( !m_firstFocusableChildWidget )
 						m_firstFocusableChildWidget = widg;  // first widge
 					
 					m_lastFocusableChildWidget = widg; // last widget
@@ -650,7 +650,7 @@ void KMdiChildView::removeEventFilterForAllChildren()
 	TQObjectList* list = queryList( "TQWidget" );
 	TQObjectListIt it( *list );          // iterate over all child widgets
 	TQObject* obj;
-	while ( ( obj = it.current() ) != 0 )
+	while ( ( obj = it.current() ) != nullptr )
 	{ // for each found object...
 		TQWidget* widg = ( TQWidget* ) obj;
 		++it;

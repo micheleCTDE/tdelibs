@@ -27,9 +27,9 @@ namespace KParts
         {
             delete s_aboutData;
             delete s_instance;
-            s_aboutData = 0;
-            s_instance = 0;
-            s_self = 0;
+            s_aboutData = nullptr;
+            s_instance = nullptr;
+            s_self = nullptr;
         }
 
         static TDEInstance *instance();
@@ -153,19 +153,19 @@ namespace KParts
      * @internal
      */
     template <class T>
-    GenericFactoryBase<T> *GenericFactoryBase<T>::s_self = 0;
+    GenericFactoryBase<T> *GenericFactoryBase<T>::s_self = nullptr;
 
     /**
      * @internal
      */
     template <class T>
-    TDEInstance *GenericFactoryBase<T>::s_instance = 0;
+    TDEInstance *GenericFactoryBase<T>::s_instance = nullptr;
 
     /**
      * @internal
      */
     template <class T>
-    TDEAboutData *GenericFactoryBase<T>::s_aboutData = 0;
+    TDEAboutData *GenericFactoryBase<T>::s_aboutData = nullptr;
 
     /**
      * @internal

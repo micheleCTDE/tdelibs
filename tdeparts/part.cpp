@@ -84,7 +84,7 @@ public:
 PartBase::PartBase()
 {
   d = new PartBasePrivate;
-  m_obj = 0L;
+  m_obj = nullptr;
 }
 
 PartBase::~PartBase()
@@ -134,8 +134,8 @@ Part::Part( TQObject *parent, const char* name )
  : TQObject( parent, name )
 {
   d = new PartPrivate;
-  m_widget = 0L;
-  m_manager = 0L;
+  m_widget = nullptr;
+  m_manager = nullptr;
   PartBase::setPartObject( this );
 }
 
@@ -186,7 +186,7 @@ PartManager *Part::manager() const
 Part *Part::hitTest( TQWidget *widget, const TQPoint & )
 {
   if ( (TQWidget *)m_widget != widget )
-    return 0L;
+    return nullptr;
 
   return this;
 }
@@ -256,7 +256,7 @@ void Part::guiActivateEvent( GUIActivateEvent * )
 TQWidget *Part::hostContainer( const TQString &containerName )
 {
   if ( !factory() )
-    return 0L;
+    return nullptr;
 
   return factory()->container( containerName, this );
 }
@@ -264,7 +264,7 @@ TQWidget *Part::hostContainer( const TQString &containerName )
 void Part::slotWidgetDestroyed()
 {
   kdDebug(1000) << "KPart::slotWidgetDestroyed(), deleting part " << name() << endl;
-  m_widget = 0;
+  m_widget = nullptr;
   delete this;
 }
 
@@ -278,8 +278,8 @@ class ReadOnlyPartPrivate
 public:
   ReadOnlyPartPrivate()
   {
-    m_job = 0L;
-    m_uploadJob = 0L;
+    m_job = nullptr;
+    m_uploadJob = nullptr;
     m_showProgressInfo = true;
     m_saveOk = false;
     m_waitForSave = false;
@@ -339,7 +339,7 @@ bool ReadOnlyPart::openURL( const KURL &url )
   m_url = url;
   if ( m_url.isLocalFile() )
   {
-    emit started( 0 );
+    emit started( nullptr );
     m_file = m_url.path();
     bool ret = openFile();
     if (ret)
@@ -365,7 +365,7 @@ bool ReadOnlyPart::openURL( const KURL &url )
     KURL destURL;
     destURL.setPath( m_file );
     d->m_job = TDEIO::file_copy( m_url, destURL, 0600, true, false, d->m_showProgressInfo );
-    d->m_job->setWindow( widget() ? widget()->topLevelWidget() : 0 );
+    d->m_job->setWindow( widget() ? widget()->topLevelWidget() : nullptr );
     emit started( d->m_job );
     connect( d->m_job, TQ_SIGNAL( result( TDEIO::Job * ) ), this, TQ_SLOT( slotJobFinished ( TDEIO::Job * ) ) );
     return true;
@@ -378,7 +378,7 @@ void ReadOnlyPart::abortLoad()
   {
     //kdDebug(1000) << "Aborting job " << d->m_job << endl;
     d->m_job->kill();
-    d->m_job = 0;
+    d->m_job = nullptr;
   }
 }
 
@@ -401,7 +401,7 @@ void ReadOnlyPart::slotJobFinished( TDEIO::Job * job )
 {
   kdDebug(1000) << "ReadOnlyPart::slotJobFinished" << endl;
   assert( job == d->m_job );
-  d->m_job = 0;
+  d->m_job = nullptr;
   if (job->error())
     emit canceled( job->errorString() );
   else
@@ -624,7 +624,7 @@ bool ReadWritePart::saveToURL()
     {
        unlink(TQFile::encodeName(d->m_uploadJob->srcURL().path()));
        d->m_uploadJob->kill();
-       d->m_uploadJob = 0;
+       d->m_uploadJob = nullptr;
     }
     KTempFile tempFile;
     TQString uploadFile = tempFile.name();
@@ -638,7 +638,7 @@ bool ReadWritePart::saveToURL()
        return false;
     }
     d->m_uploadJob = TDEIO::file_move( uploadUrl, m_url, -1, true /*overwrite*/ );
-    d->m_uploadJob->setWindow( widget() ? widget()->topLevelWidget() : 0 );
+    d->m_uploadJob->setWindow( widget() ? widget()->topLevelWidget() : nullptr );
     connect( d->m_uploadJob, TQ_SIGNAL( result( TDEIO::Job * ) ), this, TQ_SLOT( slotUploadFinished (TDEIO::Job *) ) );
     return true;
   }
@@ -650,7 +650,7 @@ void ReadWritePart::slotUploadFinished( TDEIO::Job * )
   {
     unlink(TQFile::encodeName(d->m_uploadJob->srcURL().path()));
     TQString error = d->m_uploadJob->errorString();
-    d->m_uploadJob = 0;
+    d->m_uploadJob = nullptr;
     if (d->m_duringSaveAs) {
       m_url = d->m_originalURL;
       m_file = d->m_originalFilePath;
@@ -664,7 +664,7 @@ void ReadWritePart::slotUploadFinished( TDEIO::Job * )
     dirUrl.setPath( dirUrl.directory() );
     allDirNotify.FilesAdded( dirUrl );
 
-    d->m_uploadJob = 0;
+    d->m_uploadJob = nullptr;
     setModified( false );
     emit completed();
     d->m_saveOk = true;
@@ -689,7 +689,7 @@ bool ReadWritePart::waitSaveComplete()
 
   d->m_waitForSave = true;
 
-  TQWidget dummy(0,0,(WFlags)(WType_Dialog | WShowModal));
+  TQWidget dummy(nullptr,nullptr,(WFlags)(WType_Dialog | WShowModal));
   dummy.setFocusPolicy( TQWidget::NoFocus );
   tqt_enter_modal(&dummy);
   tqApp->enter_loop();

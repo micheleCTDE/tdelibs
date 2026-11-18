@@ -51,7 +51,7 @@ class TDEPARTS_EXPORT DockMainWindow : public KDockMainWindow, virtual public Pa
   /**
    * Constructor, same signature as KDockMainWindow.
    */
-  DockMainWindow( TQWidget* parent = 0L, const char *name = 0L, WFlags f = (WFlags)WDestructiveClose );
+  DockMainWindow( TQWidget* parent = nullptr, const char *name = nullptr, WFlags f = (WFlags)WDestructiveClose );
   /**
    * Destructor.
    */

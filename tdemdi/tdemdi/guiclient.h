@@ -47,7 +47,7 @@ class GUIClient : public TQObject, public KXMLGUIClient
   TQ_OBJECT
 
   public:
-    GUIClient( KMDI::MainWindow *mdiMainFrm, const char *name = 0 );
+    GUIClient( KMDI::MainWindow *mdiMainFrm, const char *name = nullptr );
     virtual ~GUIClient();
 
     void addToolView(KMDI::ToolViewAccessor*);
@@ -82,7 +82,7 @@ class ToggleToolViewAction:public TDEToggleAction
 
   public:
     ToggleToolViewAction ( const TQString& text, const TDEShortcut& cut = TDEShortcut(),
-                           KDockWidget *dw=0,KMDI::MainWindow *mdiMainFrm=0, TQObject* parent = 0, const char* name = 0 );
+                           KDockWidget *dw=nullptr,KMDI::MainWindow *mdiMainFrm=nullptr, TQObject* parent = nullptr, const char* name = nullptr );
 
     virtual ~ToggleToolViewAction();
 

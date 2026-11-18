@@ -43,7 +43,7 @@ KMdiToolViewAccessor::KMdiToolViewAccessor( KMdiMainFrm *parent, TQWidget *widge
 	{
 		d->widget = widgetToWrap;
 		TQString finalTabCaption;
-		if ( tabCaption == 0 )
+		if ( tabCaption.isNull() )
 		{
 			finalTabCaption = widgetToWrap->caption();
 			if ( finalTabCaption.isEmpty() && !widgetToWrap->icon() )
@@ -57,11 +57,11 @@ KMdiToolViewAccessor::KMdiToolViewAccessor( KMdiMainFrm *parent, TQWidget *widge
 		}
 		d->widgetContainer = parent->createDockWidget( widgetToWrap->name(),
 		                     ( widgetToWrap->icon() ? ( *( widgetToWrap->icon() ) ) : TQPixmap() ),
-		                     0L,   // parent
+		                     nullptr,   // parent
 		                     widgetToWrap->caption(),
 		                     finalTabCaption );
 		d->widgetContainer->setWidget( widgetToWrap );
-		if ( tabToolTip != 0 )
+		if ( !tabToolTip.isNull() )
 		{
 			d->widgetContainer->setToolTipString( tabToolTip );
 		} 
@@ -116,7 +116,7 @@ void KMdiToolViewAccessor::setWidgetToWrap( TQWidget *widgetToWrap, const TQStri
 	KDockWidget *tmp = d->widgetContainer;
 
 	TQString finalTabCaption;
-	if ( tabCaption == 0 )
+	if ( tabCaption.isNull() )
 	{
 		finalTabCaption = widgetToWrap->caption();
 		if ( finalTabCaption.isEmpty() && !widgetToWrap->icon() )
@@ -133,11 +133,11 @@ void KMdiToolViewAccessor::setWidgetToWrap( TQWidget *widgetToWrap, const TQStri
 	{
 		tmp = mdiMainFrm->createDockWidget( widgetToWrap->name(),
 		                                    widgetToWrap->icon() ? ( *( widgetToWrap->icon() ) ) : TQPixmap(),
-		                                    0L,   // parent
+		                                    nullptr,   // parent
 		                                    widgetToWrap->caption(),
 		                                    finalTabCaption );
 		d->widgetContainer = tmp;
-		if ( tabToolTip != 0 )
+		if ( !tabToolTip.isNull() )
 		{
 			d->widgetContainer->setToolTipString( tabToolTip );
 		}
@@ -148,7 +148,7 @@ void KMdiToolViewAccessor::setWidgetToWrap( TQWidget *widgetToWrap, const TQStri
 		tmp->setTabPageLabel( finalTabCaption );
 		tmp->setPixmap( widgetToWrap->icon() ? ( *( widgetToWrap->icon() ) ) : TQPixmap() );
 		tmp->setName( widgetToWrap->name() );
-		if ( tabToolTip != 0 )
+		if ( !tabToolTip.isNull() )
 		{
 			d->widgetContainer->setToolTipString( tabToolTip );
 		}
@@ -193,7 +193,7 @@ void KMdiToolViewAccessor::place( KDockWidget::DockPosition pos, TQWidget* pTarg
 
 		KDockWidget* pCover = d->widgetContainer;
 
-		KDockWidget* pTargetDock = 0L;
+		KDockWidget* pTargetDock = nullptr;
 		if ( pTargetWnd->inherits( "KDockWidget" ) || pTargetWnd->inherits( "KDockWidget_Compat::KDockWidget" ) )
 		{
 			pTargetDock = ( KDockWidget* ) pTargetWnd;
@@ -217,7 +217,7 @@ void KMdiToolViewAccessor::place( KDockWidget::DockPosition pos, TQWidget* pTarg
 		// this is not inheriting TQWidget*, its plain impossible that this condition is true
 		//if (pTargetWnd == this) DockToOurself = true;
 		if ( !DockToOurself )
-			if ( pTargetWnd != 0L )
+			if ( pTargetWnd )
 			{
 				pTargetDock = mdiMainFrm->dockManager->findWidgetParentDock( pTargetWnd );
 				if ( !pTargetDock )

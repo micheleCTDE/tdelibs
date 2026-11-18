@@ -190,7 +190,7 @@ public:
      *  @param parent Parent object of the part.
      *  @param name   QT-internal name of the part.
      */
-    Part( TQObject *parent = 0, const char* name = 0 );
+    Part( TQObject *parent = nullptr, const char* name = nullptr );
 
     /**
      *  Destructor.
@@ -344,7 +344,7 @@ public:
    * Constructor
    * See also Part for the setXXX methods to call.
    */
-  ReadOnlyPart( TQObject *parent = 0, const char *name = 0 );
+  ReadOnlyPart( TQObject *parent = nullptr, const char *name = nullptr );
 
   /**
    * Destructor
@@ -549,7 +549,7 @@ public:
    * Constructor.
    * See parent constructor for instructions.
    */
-  ReadWritePart( TQObject *parent = 0, const char *name = 0 );
+  ReadWritePart( TQObject *parent = nullptr, const char *name = nullptr );
   /**
    * Destructor.
    * Applications using a ReadWritePart should make sure, before

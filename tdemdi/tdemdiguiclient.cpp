@@ -104,7 +104,7 @@ void ToggleToolViewAction::slotToggled( bool t )
 void ToggleToolViewAction::slotWidgetDestroyed()
 {
 	disconnect( m_dw->dockManager(), TQ_SIGNAL( change() ), this, TQ_SLOT( anDWChanged() ) );
-	disconnect( this, TQ_SIGNAL( toggled( bool ) ), 0, 0 );
+	disconnect( this, TQ_SIGNAL( toggled( bool ) ), nullptr, nullptr );
 	unplugAll();
 	deleteLater();
 }
@@ -133,7 +133,7 @@ KMDIGUIClient::KMDIGUIClient( KMdiMainFrm* mdiMainFrm, bool showMDIModeAction, c
 		setXML( completeDescription, false /*merge*/ );
 	}
 
-	if ( actionCollection() ->tdeaccel() == 0 )
+	if ( !actionCollection()->tdeaccel() )
 		actionCollection() ->setWidget( mdiMainFrm );
 	m_toolMenu = new TDEActionMenu( i18n( "Tool &Views" ), actionCollection(), "tdemdi_toolview_menu" );
 	if ( showMDIModeAction )
@@ -145,7 +145,7 @@ KMDIGUIClient::KMDIGUIClient( KMdiMainFrm* mdiMainFrm, bool showMDIModeAction, c
 		connect( m_mdiModeAction, TQ_SIGNAL( activated( int ) ), this, TQ_SLOT( changeViewMode( int ) ) );
 	}
 	else
-		m_mdiModeAction = 0;
+		m_mdiModeAction = nullptr;
 
 	connect( m_mdiMainFrm, TQ_SIGNAL( mdiModeHasBeenChangedTo( KMdi::MdiMode ) ),
 	         this, TQ_SLOT( mdiModeHasBeenChangedTo( KMdi::MdiMode ) ) );
@@ -173,7 +173,7 @@ KMDIGUIClient::~KMDIGUIClient()
 
 	//     actionCollection()->writeShortcutSettings( "KMDI Shortcuts", kapp->config() );
 	for ( uint i = 0;i < m_toolViewActions.count();i++ )
-		disconnect( m_toolViewActions.at( i ), 0, this, 0 );
+		disconnect( m_toolViewActions.at( i ), nullptr, this, nullptr );
 
 	m_toolViewActions.setAutoDelete( false );
 	m_toolViewActions.clear();

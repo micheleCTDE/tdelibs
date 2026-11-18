@@ -32,7 +32,7 @@ Event::Event( const char *eventName )
 const char *Event::eventName() const
 {
   if ( !test( this ) )
-    return 0L;
+    return nullptr;
   
   return (const char *)data();
 } 

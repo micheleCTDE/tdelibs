@@ -39,7 +39,7 @@ using namespace KParts;
 class KParts::StatusBarItem {
   public:
     StatusBarItem() // for QValueList
-      : m_widget(0), m_visible(false)
+      : m_widget(nullptr), m_visible(false)
       {}
     StatusBarItem( TQWidget * widget, int stretch, bool permanent )
       : m_widget(widget), m_stretch(stretch), m_permanent(permanent), m_visible(false)
@@ -76,7 +76,7 @@ class KParts::StatusBarItem {
 
 
 StatusBarExtension::StatusBarExtension(KParts::ReadOnlyPart *parent, const char* name)
-  : TQObject(parent, name), m_statusBar(0), d(0)
+  : TQObject(parent, name), m_statusBar(nullptr), d(nullptr)
 {
   parent->installEventFilter(this);
 }
@@ -89,7 +89,7 @@ StatusBarExtension::~StatusBarExtension()
 StatusBarExtension *StatusBarExtension::childObject( TQObject *obj )
 {
     if ( !obj || obj->childrenListObject().isEmpty() )
-        return 0L;
+        return nullptr;
 
     // we try to do it on our own, in hope that we are faster than
     // queryList, which looks kind of big :-)
@@ -99,7 +99,7 @@ StatusBarExtension *StatusBarExtension::childObject( TQObject *obj )
         if ( it.current()->inherits( "KParts::StatusBarExtension" ) )
             return static_cast<KParts::StatusBarExtension *>( it.current() );
 
-    return 0L;
+    return nullptr;
 }
 
 bool StatusBarExtension::eventFilter(TQObject * watched, TQEvent* ev)

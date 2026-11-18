@@ -53,7 +53,7 @@ class KMDI_EXPORT KMdiWin32IconButton : public TQLabel
 {
 	TQ_OBJECT
 public:
-	KMdiWin32IconButton( TQWidget* parent, const char* name = 0 );
+	KMdiWin32IconButton( TQWidget* parent, const char* name = nullptr );
 	virtual void mousePressEvent( TQMouseEvent* );
 
 signals:
@@ -258,7 +258,7 @@ public:
 	 * Forces updating the rects of the caption and so...
 	 * It may be useful when setting the mdiCaptionFont of the MdiManager
 	 */
-	void updateRects() { resizeEvent( 0 ); }
+	void updateRects() { resizeEvent( nullptr ); }
 	
 	/**
 	 * Returns the system menu.

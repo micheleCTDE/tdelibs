@@ -39,7 +39,7 @@ class TDEPARTS_EXPORT BrowserInterface : public TQObject
 {
     TQ_OBJECT
 public:
-    BrowserInterface( TQObject *parent, const char *name = 0 );
+    BrowserInterface( TQObject *parent, const char *name = nullptr );
     virtual ~BrowserInterface();
 
     /**

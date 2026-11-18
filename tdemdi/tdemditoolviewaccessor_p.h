@@ -32,8 +32,8 @@
 class KMDI_EXPORT KMdiToolViewAccessorPrivate {
 public:
 	KMdiToolViewAccessorPrivate() {
-		widgetContainer=0;
-		widget=0;
+		widgetContainer=nullptr;
+		widget=nullptr;
 	}
 	~KMdiToolViewAccessorPrivate() {
 		delete action;

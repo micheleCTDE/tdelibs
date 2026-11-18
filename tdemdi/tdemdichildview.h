@@ -182,13 +182,13 @@ public:
 	/**
 	 * Constructor
 	 */
-	KMdiChildView( const TQString& caption, TQWidget* parentWidget = 0L, const char* name = 0L, WFlags f = 0 );
+	KMdiChildView( const TQString& caption, TQWidget* parentWidget = nullptr, const char* name = nullptr, WFlags f = 0 );
 	
 	/**
 	 * Constructor 
 	 * sets "Unnamed" as default caption
 	 */
-	KMdiChildView( TQWidget* parentWidget = 0L, const char* name = 0L, WFlags f = 0 );
+	KMdiChildView( TQWidget* parentWidget = nullptr, const char* name = nullptr, WFlags f = 0 );
 	
 	/**
 	 * Destructor
@@ -224,7 +224,7 @@ public:
 	 * Returns true if the MDI view is a child window within the MDI mainframe widget
 	 * or false if the MDI view is in toplevel mode
 	 */
-	bool isAttached() const { return ( mdiParent() != 0L ); }
+	bool isAttached() const { return ( mdiParent() != nullptr ); }
 	
 	/**
 	 * Returns the caption of the child window (different from the caption on the button in the taskbar)
@@ -604,10 +604,10 @@ private:
 inline KMdiChildFrm *KMdiChildView::mdiParent() const
 {
 	TQWidget * pw = parentWidget();
-	if ( pw != 0L )
+	if ( pw )
 		if ( pw->inherits( "KMdiChildFrm" ) )
 			return ( KMdiChildFrm * ) pw;
-	return 0L;
+	return nullptr;
 }
 
 #endif //_TDEMDI_CHILD_VIEW_H_

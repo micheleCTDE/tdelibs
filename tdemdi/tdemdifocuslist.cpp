@@ -37,7 +37,7 @@ void KMdiFocusList::addWidgetTree( TQWidget* w )
 	TQObjectList *l = w->queryList( "TQWidget" );
 	TQObjectListIt it( *l );
 	TQObject *obj;
-	while ( ( obj = it.current() ) != 0 )
+	while (( obj = it.current() ) != nullptr)
 	{
 		TQWidget * wid = ( TQWidget* ) obj;
 		m_list.insert( wid, wid->focusPolicy() );

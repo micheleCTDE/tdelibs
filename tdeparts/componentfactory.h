@@ -58,8 +58,8 @@ namespace KParts
          *         factory was unable to create an object of the given type.
          */
         template <class T>
-        static T *createInstanceFromFactory( KLibFactory *factory, TQObject *parent = 0,
-                                             const char *name = 0,
+        static T *createInstanceFromFactory( KLibFactory *factory, TQObject *parent = nullptr,
+                                             const char *name = nullptr,
                                              const TQStringList &args = TQStringList() )
         {
             TQObject *object = factory->create( parent, name,
@@ -93,10 +93,10 @@ namespace KParts
          */
         template <class T>
         static T *createPartInstanceFromFactory( KParts::Factory *factory,
-                                                 TQWidget *parentWidget = 0,
-                                                 const char *widgetName = 0,
-                                                 TQObject *parent = 0,
-                                                 const char *name = 0,
+                                                 TQWidget *parentWidget = nullptr,
+                                                 const char *widgetName = nullptr,
+                                                 TQObject *parent = nullptr,
+                                                 const char *name = nullptr,
                                                  const TQStringList &args = TQStringList() )
         {
             KParts::Part *object = factory->createPart( parentWidget, widgetName,
@@ -124,17 +124,17 @@ namespace KParts
          *         factory was unable to create an object of the given type.
          */
         template <class T>
-        static T *createInstanceFromLibrary( const char *libraryName, TQObject *parent = 0,
-                                             const char *name = 0,
+        static T *createInstanceFromLibrary( const char *libraryName, TQObject *parent = nullptr,
+                                             const char *name = nullptr,
                                              const TQStringList &args = TQStringList(),
-                                             int *error = 0 )
+                                             int *error = nullptr )
         {
             KLibrary *library = KLibLoader::self()->library( libraryName );
             if ( !library )
             {
                 if ( error )
                     *error = ErrNoLibrary;
-                return 0;
+                return nullptr;
             }
             KLibFactory *factory = library->factory();
             if ( !factory )
@@ -142,7 +142,7 @@ namespace KParts
                 library->unload();
                 if ( error )
                     *error = ErrNoFactory;
-                return 0;
+                return nullptr;
             }
             T *res = createInstanceFromFactory<T>( factory, parent, name, args );
             if ( !res )
@@ -156,19 +156,19 @@ namespace KParts
 
         template <class T>
         static T *createPartInstanceFromLibrary( const char *libraryName,
-                                                 TQWidget *parentWidget = 0,
-                                                 const char *widgetName = 0,
-                                                 TQObject *parent = 0,
-                                                 const char *name = 0,
+                                                 TQWidget *parentWidget = nullptr,
+                                                 const char *widgetName = nullptr,
+                                                 TQObject *parent = nullptr,
+                                                 const char *name = nullptr,
                                                  const TQStringList &args = TQStringList(),
-                                                 int *error = 0 )
+                                                 int *error = nullptr )
         {
             KLibrary *library = KLibLoader::self()->library( libraryName );
             if ( !library )
             {
                 if ( error )
                     *error = ErrNoLibrary;
-                return 0;
+                return nullptr;
             }
             KLibFactory *factory = library->factory();
             if ( !factory )
@@ -176,7 +176,7 @@ namespace KParts
                 library->unload();
                 if ( error )
                     *error = ErrNoFactory;
-                return 0;
+                return nullptr;
             }
             KParts::Factory *partFactory = dynamic_cast<KParts::Factory *>( factory );
             if ( !partFactory )
@@ -184,7 +184,7 @@ namespace KParts
                 library->unload();
                 if ( error )
                     *error = ErrNoFactory;
-                return 0;
+                return nullptr;
             }
             T *res = createPartInstanceFromFactory<T>( partFactory, parentWidget,
                                                        widgetName, parent, name, args );
@@ -199,17 +199,17 @@ namespace KParts
 
         template <class T>
         static T *createInstanceFromService( const KService::Ptr &service,
-                                             TQObject *parent = 0,
-                                             const char *name = 0,
+                                             TQObject *parent = nullptr,
+                                             const char *name = nullptr,
                                              const TQStringList &args = TQStringList(),
-                                             int *error = 0 )
+                                             int *error = nullptr )
         {
             TQString library = service->library();
             if ( library.isEmpty() )
             {
                 if ( error )
                     *error = ErrServiceProvidesNoLibrary;
-                return 0;
+                return nullptr;
             }
 
             return createInstanceFromLibrary<T>( library.local8Bit().data(), parent,
@@ -218,19 +218,19 @@ namespace KParts
 
         template <class T>
         static T *createPartInstanceFromService( const KService::Ptr &service,
-                                                 TQWidget *parentWidget = 0,
-                                                 const char *widgetName = 0,
-                                                 TQObject *parent = 0,
-                                                 const char *name = 0,
+                                                 TQWidget *parentWidget = nullptr,
+                                                 const char *widgetName = nullptr,
+                                                 TQObject *parent = nullptr,
+                                                 const char *name = nullptr,
                                                  const TQStringList &args = TQStringList(),
-                                                 int *error = 0 )
+                                                 int *error = nullptr )
         {
             TQString library = service->library();
             if ( library.isEmpty() )
             {
                 if ( error )
                     *error = ErrServiceProvidesNoLibrary;
-                return 0;
+                return nullptr;
             }
 
             return createPartInstanceFromLibrary<T>( library.local8Bit().data(), parentWidget,
@@ -239,10 +239,10 @@ namespace KParts
 
         template <class T, class ServiceIterator>
         static T *createInstanceFromServices( ServiceIterator begin, ServiceIterator end,
-                                              TQObject *parent = 0,
-                                              const char *name = 0,
+                                              TQObject *parent = nullptr,
+                                              const char *name = nullptr,
                                               const TQStringList &args = TQStringList(),
-                                              int *error = 0 )
+                                              int *error = nullptr )
         {
             for (; begin != end; ++begin )
             {
@@ -260,19 +260,19 @@ namespace KParts
             if ( error )
                 *error = ErrNoServiceFound;
 
-            return 0;
+            return nullptr;
 
         }
 
         template <class T, class ServiceIterator>
         static T *createPartInstanceFromServices( ServiceIterator begin,
                                                   ServiceIterator end,
-                                                  TQWidget *parentWidget = 0,
-                                                  const char *widgetName = 0,
-                                                  TQObject *parent = 0,
-                                                  const char *name = 0,
+                                                  TQWidget *parentWidget = nullptr,
+                                                  const char *widgetName = nullptr,
+                                                  TQObject *parent = nullptr,
+                                                  const char *name = nullptr,
                                                   const TQStringList &args = TQStringList(),
-                                                  int *error = 0 )
+                                                  int *error = nullptr )
          {
             for (; begin != end; ++begin )
             {
@@ -291,7 +291,7 @@ namespace KParts
             if ( error )
                 *error = ErrNoServiceFound;
 
-            return 0;
+            return nullptr;
 
         }
 
@@ -320,17 +320,17 @@ namespace KParts
         template <class T>
         static T *createInstanceFromQuery( const TQString &serviceType,
                                            const TQString &constraint = TQString::null,
-                                           TQObject *parent = 0,
-                                           const char *name = 0,
+                                           TQObject *parent = nullptr,
+                                           const char *name = nullptr,
                                            const TQStringList &args = TQStringList(),
-                                           int *error = 0 )
+                                           int *error = nullptr )
         {
             TDETrader::OfferList offers = TDETrader::self()->query( serviceType, constraint );
             if ( offers.isEmpty() )
             {
                 if ( error )
                     *error = ErrNoServiceFound;
-                return 0;
+                return nullptr;
             }
 
             return createInstanceFromServices<T>( offers.begin(),
@@ -369,19 +369,19 @@ namespace KParts
         template <class T>
         static T *createPartInstanceFromQuery( const TQString &serviceType,
                                                const TQString &constraint,
-                                               TQWidget *parentWidget = 0,
-                                               const char *widgetName = 0,
-                                               TQObject *parent = 0,
-                                               const char *name = 0,
+                                               TQWidget *parentWidget = nullptr,
+                                               const char *widgetName = nullptr,
+                                               TQObject *parent = nullptr,
+                                               const char *name = nullptr,
                                                const TQStringList &args = TQStringList(),
-                                               int *error = 0 )
+                                               int *error = nullptr )
         {
             TDETrader::OfferList offers = TDETrader::self()->query( serviceType, TQString::fromLatin1("KParts/ReadOnlyPart"), constraint, TQString::null );
             if ( offers.isEmpty() )
             {
                 if ( error )
                     *error = ErrNoServiceFound;
-                return 0;
+                return nullptr;
             }
 
             return createPartInstanceFromServices<T>( offers.begin(), offers.end(),

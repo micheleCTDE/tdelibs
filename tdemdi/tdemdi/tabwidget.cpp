@@ -76,7 +76,7 @@ TabWidget::TabWidget(TQWidget* parent, const char* name)
 TabWidget::~TabWidget()
 {
   delete d;
-  d = 0;
+  d = nullptr;
 }
 
 bool TabWidget::eventFilter(TQObject *obj, TQEvent *e )
@@ -90,12 +90,12 @@ bool TabWidget::eventFilter(TQObject *obj, TQEvent *e )
     // if we lost a child we uninstall ourself as event filter for the lost
     // child and its children
     TQObject* pLostChild = ((TQChildEvent*)e)->child();
-    if ((pLostChild != 0L) && (pLostChild->isWidgetType())) {
+    if (pLostChild && pLostChild->isWidgetType()) {
        TQObjectList *list = pLostChild->queryList( "TQWidget" );
        list->insert(0, pLostChild);        // add the lost child to the list too, just to save code
        TQObjectListIt it( *list );          // iterate over all lost child widgets
        TQObject * o;
-       while ( (o=it.current()) != 0 ) { // for each found object...
+       while ((o=it.current()) != nullptr) { // for each found object...
           TQWidget* widg = (TQWidget*)o;
           ++it;
           widg->removeEventFilter(this);
@@ -109,7 +109,7 @@ bool TabWidget::eventFilter(TQObject *obj, TQEvent *e )
     // install ourself as event filter for the new child and its children
     // (as we did when we were added to the MDI system).
     TQObject* pNewChild = ((TQChildEvent*)e)->child();
-    if ((pNewChild != 0L) && (pNewChild->isWidgetType()))
+    if (pNewChild && pNewChild->isWidgetType())
     {
        TQWidget* pNewWidget = (TQWidget*)pNewChild;
        if (pNewWidget->testWFlags((WFlags)(WType_Dialog | WShowModal)))
@@ -118,7 +118,7 @@ bool TabWidget::eventFilter(TQObject *obj, TQEvent *e )
        list->insert(0, pNewChild);         // add the new child to the list too, just to save code
        TQObjectListIt it( *list );          // iterate over all new child widgets
        TQObject * o;
-       while ( (o=it.current()) != 0 ) { // for each found object...
+       while ((o=it.current()) != nullptr) { // for each found object...
           TQWidget* widg = (TQWidget*)o;
           ++it;
           widg->installEventFilter(this);
@@ -136,13 +136,13 @@ void TabWidget::childDestroyed()
   // if we lost a child we uninstall ourself as event filter for the lost
   // child and its children
   const TQObject* pLostChild = sender();
-  if ((pLostChild != 0L) && (pLostChild->isWidgetType()))
+  if (pLostChild && pLostChild->isWidgetType())
   {
      TQObjectList *list = ((TQObject*)(pLostChild))->queryList("TQWidget");
      list->insert(0, pLostChild);        // add the lost child to the list too, just to save code
      TQObjectListIt it( *list );          // iterate over all lost child widgets
      TQObject * obj;
-     while ( (obj=it.current()) != 0 ) { // for each found object...
+     while ((obj=it.current()) != nullptr) { // for each found object...
        TQWidget* widg = (TQWidget*)obj;
        ++it;
        widg->removeEventFilter(this);

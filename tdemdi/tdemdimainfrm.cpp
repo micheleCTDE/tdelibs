@@ -116,11 +116,11 @@ KMdi::FrameDecor KMdiMainFrm::m_frameDecoration = KMdi::KDELook;
 class KMdiMainFrmPrivate
 {
 public:
-	KMdiMainFrmPrivate() : focusList( 0 )
+	KMdiMainFrmPrivate() : focusList( nullptr )
 	{
 		for ( int i = 0;i < 4;i++ )
 		{
-			activeDockPriority[ i ] = 0;
+			activeDockPriority[ i ] = nullptr;
 			m_styleIDEAlMode = 0;
 			m_toolviewStyle = 0;
 		}
@@ -138,43 +138,43 @@ public:
 KMdiMainFrm::KMdiMainFrm( TQWidget* parentWidget, const char* name, KMdi::MdiMode mdiMode, WFlags flags )
 		: KParts::DockMainWindow( parentWidget, name, flags )
 		, m_mdiMode( KMdi::UndefinedMode )
-		, m_pMdi( 0L )
-		, m_pTaskBar( 0L )
-		, m_pDocumentViews( 0L )
-		, m_pCurrentWindow( 0L )
-		, m_pWindowPopup( 0L )
-		, m_pTaskBarPopup( 0L )
-		, m_pWindowMenu( 0L )
-		, m_pDockMenu( 0L )
-		, m_pMdiModeMenu( 0L )
-		, m_pPlacingMenu( 0L )
-		, m_pMainMenuBar( 0L )
-		, m_pUndockButtonPixmap( 0L )
-		, m_pMinButtonPixmap( 0L )
-		, m_pRestoreButtonPixmap( 0L )
-		, m_pCloseButtonPixmap( 0L )
-		, m_pUndock( 0L )
-		, m_pMinimize( 0L )
-		, m_pRestore( 0L )
-		, m_pClose( 0L )
+		, m_pMdi( nullptr )
+		, m_pTaskBar( nullptr )
+		, m_pDocumentViews( nullptr )
+		, m_pCurrentWindow( nullptr )
+		, m_pWindowPopup( nullptr )
+		, m_pTaskBarPopup( nullptr )
+		, m_pWindowMenu( nullptr )
+		, m_pDockMenu( nullptr )
+		, m_pMdiModeMenu( nullptr )
+		, m_pPlacingMenu( nullptr )
+		, m_pMainMenuBar( nullptr )
+		, m_pUndockButtonPixmap( nullptr )
+		, m_pMinButtonPixmap( nullptr )
+		, m_pRestoreButtonPixmap( nullptr )
+		, m_pCloseButtonPixmap( nullptr )
+		, m_pUndock( nullptr )
+		, m_pMinimize( nullptr )
+		, m_pRestore( nullptr )
+		, m_pClose( nullptr )
 		, m_bMaximizedChildFrmMode( false )
 		, m_oldMainFrmHeight( 0 )
 		, m_oldMainFrmMinHeight( 0 )
 		, m_oldMainFrmMaxHeight( 0 )
 		, m_bSDIApplication( false )
-		, m_pDockbaseAreaOfDocumentViews( 0L )
-		, m_pTempDockSession( 0L )
+		, m_pDockbaseAreaOfDocumentViews( nullptr )
+		, m_pTempDockSession( nullptr )
 		, m_bClearingOfWindowMenuBlocked( false )
-		, m_pDragEndTimer( 0L )
+		, m_pDragEndTimer( nullptr )
 		, m_bSwitching( false )
-		, m_leftContainer( 0 )
-		, m_rightContainer( 0 )
-		, m_topContainer( 0 )
-		, m_bottomContainer( 0 )
+		, m_leftContainer( nullptr )
+		, m_rightContainer( nullptr )
+		, m_topContainer( nullptr )
+		, m_bottomContainer( nullptr )
 		, d( new KMdiMainFrmPrivate() )
-		, m_mdiGUIClient( 0 )
+		, m_mdiGUIClient( nullptr )
 		, m_managedDockPositionMode( false )
-		, m_documentTabWidget( 0 )
+		, m_documentTabWidget( nullptr )
 {
 	kdDebug(760) << k_funcinfo << endl;
 	// Create the local lists of windows
@@ -189,7 +189,7 @@ KMdiMainFrm::KMdiMainFrm( TQWidget* parentWidget, const char* name, KMdi::MdiMod
 	createMdiManager();
 
 	// cover KMdi's childarea by a dockwidget
-	m_pDockbaseAreaOfDocumentViews = createDockWidget( "mdiAreaCover", TQPixmap(), 0L, "mdi_area_cover" );
+	m_pDockbaseAreaOfDocumentViews = createDockWidget( "mdiAreaCover", TQPixmap(), nullptr, "mdi_area_cover" );
 	m_pDockbaseAreaOfDocumentViews->setDockWindowTransient( this, true );
 	m_pDockbaseAreaOfDocumentViews->setEnableDocking( KDockWidget::DockNone );
 	m_pDockbaseAreaOfDocumentViews->setDockSite( KDockWidget::DockCorner );
@@ -308,7 +308,7 @@ KMdiMainFrm::~KMdiMainFrm()
 	emit lastChildViewClosed();
 	delete m_pDocumentViews;
 	delete m_pToolViews;
-	m_pToolViews = 0;
+	m_pToolViews = nullptr;
 	delete m_pDragEndTimer;
 
 	delete m_pUndockButtonPixmap;
@@ -325,9 +325,9 @@ KMdiMainFrm::~KMdiMainFrm()
 	delete m_pWindowMenu;
 	delete m_mdiGUIClient;
 	delete m_pTempDockSession;
-	m_mdiGUIClient = 0;
+	m_mdiGUIClient = nullptr;
 	delete d;
-	d = 0;
+	d = nullptr;
 }
 
 //============ applyOptions ============//
@@ -335,9 +335,9 @@ KMdiMainFrm::~KMdiMainFrm()
 void KMdiMainFrm::applyOptions()
 {
 	TQPtrListIterator<KMdiChildView> it( *m_pDocumentViews );
-	for ( ; ( *it ); ++it )
+	for ( ; ( *it ) != nullptr; ++it )
 	{
-		TQWidget* childFrame = 0L;
+		TQWidget* childFrame = nullptr;
 		if ( ( *it )->mdiParent() )
 		{
 			kdDebug(760) << k_funcinfo << "using child view's mdi parent for resize hack" << endl;
@@ -416,7 +416,7 @@ KMdiChildView* KMdiMainFrm::createWrapper( TQWidget *view, const TQString& name,
 {
 	Q_ASSERT( view ); // if this assert fails, then some part didn't return a widget. Fix the part ;)
 
-	KMdiChildView* pMDICover = new KMdiChildView( name /*caption*/, 0L /*parent*/,
+	KMdiChildView* pMDICover = new KMdiChildView( name /*caption*/, nullptr /*parent*/,
 	                                              name.latin1() );
 	TQBoxLayout* pLayout = new TQHBoxLayout( pMDICover, 0, -1, "layout" );
 	view->reparent( pMDICover, TQPoint( 0, 0 ) );
@@ -575,7 +575,7 @@ KMdiToolViewAccessor *KMdiMainFrm::addToolWindow( TQWidget* pWnd, KDockWidget::D
 		if ( pWnd->icon() )
 			pDW->setPixmap( *pWnd->icon() );
 
-		pDW->setTabPageLabel( ( tabCaption == 0 ) ? pWnd->caption() : tabCaption );
+		pDW->setTabPageLabel( tabCaption.isNull() ? pWnd->caption() : tabCaption );
 		pDW->setToolTipString( tabToolTip );
 		dockManager->removeFromAutoCreateList( pDW );
 		pWnd = pDW;
@@ -583,7 +583,7 @@ KMdiToolViewAccessor *KMdiMainFrm::addToolWindow( TQWidget* pWnd, KDockWidget::D
 
 	TQRect r = pWnd->geometry();
 
-	KMdiToolViewAccessor *mtva = new KMdiToolViewAccessor( this, pWnd, tabToolTip, ( tabCaption == 0 ) ? pWnd->caption() : tabCaption );
+	KMdiToolViewAccessor *mtva = new KMdiToolViewAccessor( this, pWnd, tabToolTip, tabCaption.isNull() ? pWnd->caption() : tabCaption );
 	m_pToolViews->insert( tvta, mtva );
 
 	if ( pos == KDockWidget::DockNone )
@@ -831,7 +831,7 @@ void KMdiMainFrm::closeWindow( KMdiChildView *pWnd, bool layoutTaskBar )
 	//Closes a child window. sends no close event : simply deletes it
 	m_pDocumentViews->removeRef( pWnd );
 	if ( m_pDocumentViews->count() == 0 )
-		m_pCurrentWindow = 0L;
+		m_pCurrentWindow = nullptr;
 
 	if ( m_pTaskBar )
 	{
@@ -844,7 +844,7 @@ void KMdiMainFrm::closeWindow( KMdiChildView *pWnd, bool layoutTaskBar )
 			return ; //oops
 		if ( m_pDocumentViews->count() == 0 )
 			m_pClose->hide();
-		pWnd->reparent( 0L, TQPoint( 0, 0 ) );
+		pWnd->reparent( nullptr, TQPoint( 0, 0 ) );
 		kdDebug(760) << "-------- 1" << endl;
 		if ( m_pDocumentViews->count() == 1 )
 		{
@@ -857,7 +857,7 @@ void KMdiMainFrm::closeWindow( KMdiChildView *pWnd, bool layoutTaskBar )
 		{
 			if ( !m_pDockbaseAreaOfDocumentViews )
 			{
-				m_pDockbaseAreaOfDocumentViews = createDockWidget( "mdiAreaCover", TQPixmap(), 0L, "mdi_area_cover" );
+				m_pDockbaseAreaOfDocumentViews = createDockWidget( "mdiAreaCover", TQPixmap(), nullptr, "mdi_area_cover" );
 				m_pDockbaseAreaOfDocumentViews->setDockWindowTransient( this, true );
 				m_pDockbaseAreaOfDocumentViews->setWidget( m_pMdi );
 				setMainDockWidget( m_pDockbaseAreaOfDocumentViews );
@@ -906,7 +906,7 @@ void KMdiMainFrm::closeWindow( KMdiChildView *pWnd, bool layoutTaskBar )
 		if ( m_pMdi->getVisibleChildCount() > 0 )
 		{
 			setActiveWindow();
-			m_pCurrentWindow = 0L;
+			m_pCurrentWindow = nullptr;
 			KMdiChildView* pView = m_pMdi->topChild() ->m_pClient;
 			if ( pView )
 			{
@@ -944,7 +944,7 @@ KMdiChildView* KMdiMainFrm::findWindow( const TQString& caption )
 		if ( ( *it )->caption() == caption )
 			return ( *it );
 	}
-	return 0L;
+	return nullptr;
 }
 
 //================== activeWindow ===================//
@@ -1038,7 +1038,7 @@ void KMdiMainFrm::slotDocCurrentChanged( TQWidget* pWidget )
 			if ( bActivateNecessary )
 				pWnd->activate();
 			
-			m_pMdi->setTopChild( 0L ); // lose focus in the mainframe window
+			m_pMdi->setTopChild( nullptr ); // lose focus in the mainframe window
 			if ( !pWnd->isActiveWindow() )
 				pWnd->setActiveWindow();
 			
@@ -1089,7 +1089,7 @@ void KMdiMainFrm::activateView( KMdiChildView* pWnd )
 			if ( bActivateNecessary )
 				pWnd->activate();
 			
-			m_pMdi->setTopChild( 0L ); // lose focus in the mainframe window
+			m_pMdi->setTopChild( nullptr ); // lose focus in the mainframe window
 			if ( !pWnd->isActiveWindow() )
 				pWnd->setActiveWindow();
 			
@@ -1120,7 +1120,7 @@ bool KMdiMainFrm::event( TQEvent* e )
 	if ( e->type() == TQEvent::User )
 	{
 		KMdiChildView * pWnd = ( KMdiChildView* ) ( ( KMdiViewCloseEvent* ) e )->data();
-		if ( pWnd != 0L )
+		if ( pWnd )
 			closeWindow( pWnd );
 		return true;
 		// A little hack: If MDI child views are moved implicietly by moving
@@ -1149,9 +1149,9 @@ bool KMdiMainFrm::event( TQEvent* e )
 		{
 			// this is the first move -> send the drag begin to all concerned views
 			TQPtrListIterator<KMdiChildView> it( *m_pDocumentViews );
-			for ( ; ( *it ); ++it )
+			for ( ; ( *it ) != nullptr; ++it )
 			{
-				KMdiChildFrmDragBeginEvent dragBeginEvent( 0L );
+				KMdiChildFrmDragBeginEvent dragBeginEvent( nullptr );
 				TQApplication::sendEvent( ( *it ), &dragBeginEvent );
 			}
 		}
@@ -1289,11 +1289,11 @@ void KMdiMainFrm::findRootDockWidgets( TQPtrList<KDockWidget>* rootDockWidgetLis
 
 	TQObjectListIt it( *pObjList );
 	// for all dockwidgets (which are children of this mainwindow)
-	while ( ( *it ) )
+	while ( ( *it ) != nullptr )
 	{
-		KDockWidget* dockWindow = 0L; /* pDockW */
-		KDockWidget* rootDockWindow = 0L; /* pRootDockWindow */
-		KDockWidget* undockCandidate = 0L; /* pUndockCandidate */
+		KDockWidget* dockWindow = nullptr; /* pDockW */
+		KDockWidget* rootDockWindow = nullptr; /* pRootDockWindow */
+		KDockWidget* undockCandidate = nullptr; /* pUndockCandidate */
 		TQWidget* pW = static_cast<TQWidget*>( ( *it ) );
 		
 		// find the oldest ancestor of the current dockwidget that can be undocked
@@ -1387,7 +1387,7 @@ void KMdiMainFrm::switchToToplevelMode()
 	{
 		if ( !m_pDockbaseAreaOfDocumentViews )
 		{
-			m_pDockbaseAreaOfDocumentViews = createDockWidget( "mdiAreaCover", TQPixmap(), 0L, "mdi_area_cover" );
+			m_pDockbaseAreaOfDocumentViews = createDockWidget( "mdiAreaCover", TQPixmap(), nullptr, "mdi_area_cover" );
 			m_pDockbaseAreaOfDocumentViews->setDockWindowTransient( this, true );
 			m_pDockbaseAreaOfDocumentViews->setEnableDocking( KDockWidget::DockNone );
 			m_pDockbaseAreaOfDocumentViews->setDockSite( KDockWidget::DockCorner );
@@ -1506,7 +1506,7 @@ void KMdiMainFrm::switchToChildframeMode()
 	if ( !m_pDockbaseAreaOfDocumentViews )
 	{
 		// cover KMdi's childarea by a dockwidget
-		m_pDockbaseAreaOfDocumentViews = createDockWidget( "mdiAreaCover", TQPixmap(), 0L, "mdi_area_cover" );
+		m_pDockbaseAreaOfDocumentViews = createDockWidget( "mdiAreaCover", TQPixmap(), nullptr, "mdi_area_cover" );
 		m_pDockbaseAreaOfDocumentViews->setDockWindowTransient( this, true );
 		m_pDockbaseAreaOfDocumentViews->setEnableDocking( KDockWidget::DockNone );
 		m_pDockbaseAreaOfDocumentViews->setDockSite( KDockWidget::DockCorner );
@@ -1668,7 +1668,7 @@ void KMdiMainFrm::finishTabPageMode()
 			TQWidget* pParent = pView->parentWidget();
 			TQPoint p( pParent->mapToGlobal( pParent->pos() ) - pParent->pos() + m_undockPositioningOffset );
 			m_documentTabWidget->removePage( pView );
-			pView->reparent( 0, 0, p );
+			pView->reparent( nullptr, 0, p );
 			//         pView->reparent(0,0,p);
 			pView->resize( sz );
 			pView->setMinimumSize( mins.width(), mins.height() );
@@ -1681,7 +1681,7 @@ void KMdiMainFrm::finishTabPageMode()
 			//         }
 		}
 		delete m_documentTabWidget;
-		m_documentTabWidget = 0;
+		m_documentTabWidget = nullptr;
 		m_pTaskBar->switchOn( true );
 	}
 }
@@ -1926,10 +1926,10 @@ void KMdiMainFrm::findToolViewsDockedToMain( TQPtrList<KDockWidget>* list, KDock
 
 void KMdiMainFrm::setupToolViewsForIDEALMode()
 {
-	m_leftContainer = createDockWidget( "KMdiDock::leftDock", SmallIcon( "misc" ), 0L, "Left Dock" );
-	m_rightContainer = createDockWidget( "KMdiDock::rightDock", SmallIcon( "misc" ), 0L, "Right Dock" );
-	m_topContainer = createDockWidget( "KMdiDock::topDock", SmallIcon( "misc" ), 0L, "Top Dock" );
-	m_bottomContainer = createDockWidget( "KMdiDock::bottomDock", SmallIcon( "misc" ), 0L, "Bottom Dock" );
+	m_leftContainer = createDockWidget( "KMdiDock::leftDock", SmallIcon( "misc" ), nullptr, "Left Dock" );
+	m_rightContainer = createDockWidget( "KMdiDock::rightDock", SmallIcon( "misc" ), nullptr, "Right Dock" );
+	m_topContainer = createDockWidget( "KMdiDock::topDock", SmallIcon( "misc" ), nullptr, "Top Dock" );
+	m_bottomContainer = createDockWidget( "KMdiDock::bottomDock", SmallIcon( "misc" ), nullptr, "Bottom Dock" );
 
 	KDockWidget *mainDock = getMainDockWidget();
 	KDockWidget *w = mainDock;
@@ -2053,13 +2053,13 @@ void KMdiMainFrm::finishIDEAlMode( bool full )
 		kdDebug(760) << "bottomNames" << bottomNames << endl;
 
 		delete m_leftContainer;
-		m_leftContainer = 0;
+		m_leftContainer = nullptr;
 		delete m_rightContainer;
-		m_rightContainer = 0;
+		m_rightContainer = nullptr;
 		delete m_bottomContainer;
-		m_bottomContainer = 0;
+		m_bottomContainer = nullptr;
 		delete m_topContainer;
-		m_topContainer = 0;
+		m_topContainer = nullptr;
 
 
 		idealToolViewsToStandardTabs( bottomNames, KDockWidget::DockBottom, bottomHeight );
@@ -2083,12 +2083,12 @@ void KMdiMainFrm::finishIDEAlMode( bool full )
 			TQSize sz = pView->size();
 			TQWidget* pParent = pView->parentWidget();
 			TQPoint p( pParent->mapToGlobal( pParent->pos() ) - pParent->pos() + m_undockPositioningOffset );
-			pView->reparent( 0, 0, p );
-			pView->reparent( 0, 0, p );
+			pView->reparent( nullptr, 0, p );
+			pView->reparent( nullptr, 0, p );
 			pView->resize( sz );
 			pView->setMinimumSize( mins.width(), mins.height() );
 			pView->setMaximumSize( maxs.width(), maxs.height() );
-			KDockWidget* pDockW = 0L;
+			KDockWidget* pDockW = nullptr;
 			// find the oldest ancestor of the current dockwidget that can be undocked
 			do
 			{
@@ -2110,7 +2110,7 @@ void KMdiMainFrm::finishIDEAlMode( bool full )
 			while ( pParent && !pDockW );
 			if ( centralWidget() == pParent )
 			{
-				setCentralWidget( 0L ); // avoid dangling pointer
+				setCentralWidget( nullptr ); // avoid dangling pointer
 			}
 		}
 		m_pTaskBar->switchOn( true );
@@ -2127,7 +2127,7 @@ TQStringList KMdiMainFrm::prepareIdealToTabs( KDockWidget* container )
 	{
 		KDockWidget* dw = ( KDockWidget* ) manager() ->getDockWidgetFromName( *it );
 		dw->undock();
-		dw->setLatestKDockContainer( 0 );
+		dw->setLatestKDockContainer( nullptr );
 		dw->loseFormerBrotherDockWidget();
 	}
 	return widgetNames;
@@ -2194,7 +2194,7 @@ void KMdiMainFrm::setMenuForSDIModeSysButtons( KMenuBar* pMenuBar )
 		return ;
 
 	m_pMainMenuBar = pMenuBar;
-	if ( m_pMainMenuBar == 0L )
+	if ( !m_pMainMenuBar )
 		return ;  // use setMenuForSDIModeSysButtons( 0L) for unsetting the external main menu!
 
 	if ( !m_pUndock )
@@ -2263,9 +2263,9 @@ void KMdiMainFrm::setMenuForSDIModeSysButtons( KMenuBar* pMenuBar )
 
 void KMdiMainFrm::setSysButtonsAtMenuPosition()
 {
-	if ( m_pMainMenuBar == 0L )
+	if ( !m_pMainMenuBar )
 		return ;
-	if ( m_pMainMenuBar->parentWidget() == 0L )
+	if ( !m_pMainMenuBar->parentWidget() )
 		return ;
 
 	int menuW = m_pMainMenuBar->parentWidget() ->width();
@@ -2646,10 +2646,10 @@ void KMdiMainFrm::fillWindowMenu()
 
 	// for all child frame windows: give an ID to every window and connect them in the end with windowMenuItemActivated()
 	int i = 100;
-	KMdiChildView* pView = 0L;
+	KMdiChildView* pView = nullptr;
 	TQPtrListIterator<KMdiChildView> it( *m_pDocumentViews );
 	TQValueList<TQDateTime> timeStamps;
-	for ( ; it.current(); ++it )
+	for ( ; it.current() != nullptr; ++it )
 	{
 		pView = it.current();
 		TQDateTime timeStamp( pView->getTimeStamp() );
@@ -2792,9 +2792,9 @@ void KMdiMainFrm::dragEndTimeOut()
 {
 	// send drag end to all concerned views.
 	KMdiChildView * pView;
-	for ( m_pDocumentViews->first(); ( pView = m_pDocumentViews->current() ) != 0L; m_pDocumentViews->next() )
+	for ( m_pDocumentViews->first(); ( pView = m_pDocumentViews->current() )  != nullptr; m_pDocumentViews->next() )
 	{
-		KMdiChildFrmDragEndEvent dragEndEvent( 0L );
+		KMdiChildFrmDragEndEvent dragEndEvent( nullptr );
 		TQApplication::sendEvent( pView, &dragEndEvent );
 	}
 }
@@ -2838,7 +2838,7 @@ void KMdiMainFrm::fakeSDIApplication()
 	m_bSDIApplication = true;
 	if ( m_pTaskBar )
 		m_pTaskBar->close();
-	m_pTaskBar = 0L;
+	m_pTaskBar = nullptr;
 }
 
 void KMdiMainFrm::closeViewButtonPressed()
@@ -2859,7 +2859,7 @@ void KMdiMainFrm::setActiveToolDock( KMdiDockContainer* td )
 {
 	if ( td == d->activeDockPriority[ 0 ] )
 		return ;
-	if ( d->activeDockPriority[ 0 ] == 0 )
+	if ( !d->activeDockPriority[ 0 ] )
 	{
 		d->activeDockPriority[ 0 ] = td;
 		//        d->focusList=new KMdiFocusList(this);
@@ -2886,7 +2886,7 @@ void KMdiMainFrm::removeFromActiveDockList( KMdiDockContainer* td )
 		{
 			for ( ;i < 3;i++ )
 				d->activeDockPriority[ i ] = d->activeDockPriority[ i + 1 ];
-			d->activeDockPriority[ 3 ] = 0;
+			d->activeDockPriority[ 3 ] = nullptr;
 			break;
 		}
 	}
@@ -2894,7 +2894,7 @@ void KMdiMainFrm::removeFromActiveDockList( KMdiDockContainer* td )
 	      if (d->activeDockPriority[0]==0) {
 	      if (d->focusList) d->focusList->restore();
 	      delete d->focusList;
-	      d->focusList=0;
+	      d->focusList=nullptr;
 	      }
 	 */
 }

@@ -80,7 +80,7 @@ namespace KMDIPrivate
     public:
       MainWindowPrivate() {
         for (int i=0;i<4;i++) {
-          activeDockPriority[i]=0;
+          activeDockPriority[i]=nullptr;
           m_styleIDEAlMode = 0;
           m_toolviewStyle = 0;
         }
@@ -115,16 +115,16 @@ MainWindow::MainWindow(TQWidget* parentWidget, const char* name)
 MainWindow::~MainWindow()
 {
   delete m_toolViews;
-  m_toolViews=0;
+  m_toolViews=nullptr;
 
   delete d;
-  d=0;
+  d=nullptr;
 }
 
 void MainWindow::setupMainDock ()
 {
   // cover KMdi's childarea by a dockwidget
-  KDockWidget *dw = createDockWidget( "mdiAreaCover", TQPixmap(), 0L, "mdi_area_cover");
+  KDockWidget *dw = createDockWidget( "mdiAreaCover", TQPixmap(), nullptr, "mdi_area_cover");
   dw->setDockWindowTransient(this,true);
   dw->setEnableDocking(KDockWidget::DockNone);
   dw->setDockSite(KDockWidget::DockCorner);
@@ -143,10 +143,10 @@ void MainWindow::setupMainDock ()
 
 void MainWindow::setupToolViews ()
 {
-  m_leftContainer = createDockWidget("KMdiDock::leftDock",SmallIcon("misc"),0L,"Left Dock");
-  m_rightContainer = createDockWidget("KMdiDock::rightDock",SmallIcon("misc"),0L,"Right Dock");
-  m_topContainer = createDockWidget("KMdiDock::topDock",SmallIcon("misc"),0L,"Top Dock");
-  m_bottomContainer = createDockWidget("KMdiDock::bottomDock",SmallIcon("misc"),0L,"Bottom Dock");
+  m_leftContainer = createDockWidget("KMdiDock::leftDock",SmallIcon("misc"),nullptr,"Left Dock");
+  m_rightContainer = createDockWidget("KMdiDock::rightDock",SmallIcon("misc"),nullptr,"Right Dock");
+  m_topContainer = createDockWidget("KMdiDock::topDock",SmallIcon("misc"),nullptr,"Top Dock");
+  m_bottomContainer = createDockWidget("KMdiDock::bottomDock",SmallIcon("misc"),nullptr,"Bottom Dock");
 
   KDockWidget *mainDock=getMainDockWidget();
   KDockWidget *w=mainDock;
@@ -266,7 +266,7 @@ KMDI::ToolViewAccessor *MainWindow::addToolWindow( TQWidget* pWnd, KDockWidget::
     if (pWnd->icon()) {
       pDW->setPixmap(*pWnd->icon());
     }
-    pDW->setTabPageLabel((tabCaption==0)?pWnd->caption():tabCaption);
+    pDW->setTabPageLabel(tabCaption.isNull() ? pWnd->caption() : tabCaption);
     pDW->setToolTipString(tabToolTip);
     dockManager->removeFromAutoCreateList(pDW);
     pWnd=pDW;
@@ -274,7 +274,7 @@ KMDI::ToolViewAccessor *MainWindow::addToolWindow( TQWidget* pWnd, KDockWidget::
 
   TQRect r=pWnd->geometry();
 
-  KMDI::ToolViewAccessor *mtva=new KMDI::ToolViewAccessor(this,pWnd,tabToolTip,(tabCaption==0)?pWnd->caption():tabCaption);
+  KMDI::ToolViewAccessor *mtva=new KMDI::ToolViewAccessor(this,pWnd,tabToolTip,tabCaption.isNull() ? pWnd->caption() : tabCaption);
   m_toolViews->insert(tvta,mtva);
 
   if (pos == KDockWidget::DockNone) {
@@ -362,7 +362,7 @@ void MainWindow::setToolViewStyle(int flag)
 }
 
 void MainWindow::dockToolViewsIntoContainers(TQPtrList<KDockWidget>& widgetsToReparent,KDockWidget *container) {
-  for ( KDockWidget *dw = widgetsToReparent.first(); dw;
+  for ( KDockWidget *dw = widgetsToReparent.first(); dw != nullptr;
       dw=widgetsToReparent.next()){
     dw->manualDock(container,KDockWidget::DockCenter,20);
     dw->loseFormerBrotherDockWidget();
@@ -400,7 +400,7 @@ void MainWindow::findToolViewsDockedToMain(TQPtrList<KDockWidget>* list,KDockWid
 
 void MainWindow::setActiveToolDock(DockContainer* td) {
   if (td==d->activeDockPriority[0]) return;
-  if (d->activeDockPriority[0]==0) {
+  if (!d->activeDockPriority[0]) {
     d->activeDockPriority[0]=td;
     //        d->focusList=new KMdiFocusList(this);
     //        if (m_pMdi)  d->focusList->addWidgetTree(m_pMdi);
@@ -420,7 +420,7 @@ void MainWindow::removeFromActiveDockList(DockContainer* td) {
     if (d->activeDockPriority[i]==td) {
       for (;i<3;i++)
         d->activeDockPriority[i]=d->activeDockPriority[i+1];
-      d->activeDockPriority[3]=0;
+      d->activeDockPriority[3]=nullptr;
       break;
     }
   }

@@ -58,7 +58,7 @@ class KMDI_EXPORT TabWidget : public KTabWidget
   TQ_OBJECT
 
   public:
-    TabWidget(TQWidget* parent, const char* name=0);
+    TabWidget(TQWidget* parent, const char* name=nullptr);
     virtual ~TabWidget();
 
     virtual void addTab ( TQWidget * child, const TQString & label );

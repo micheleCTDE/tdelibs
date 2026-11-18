@@ -62,7 +62,7 @@ KMdiDockContainer::KMdiDockContainer( TQWidget *parent, TQWidget *win, int posit
 	m_previousTab = -1;
 	m_separatorPos = 18000;
 	m_movingState = NotMoving;
-	m_startEvent = 0;
+	m_startEvent = nullptr;
 	kdDebug( 760 ) << k_funcinfo << endl;
 
 	TQBoxLayout *l;
@@ -295,7 +295,7 @@ bool KMdiDockContainer::eventFilter( TQObject *obj, TQEvent *event )
 			m_movingState = NotMoving;
 			TQApplication::postEvent( m_dragPanel, new TQMouseEvent( * ( ( TQMouseEvent* ) event ) ) );
 			delete m_startEvent;
-			m_startEvent = 0;
+			m_startEvent = nullptr;
 		}
 	case TQEvent::MouseMove:
 		if ( m_movingState == WaitingForMoveStart )
@@ -526,7 +526,7 @@ void KMdiDockContainer::save( TQDomElement& dockEl )
 	TQPtrListIterator<KMultiTabBarTab> it( *tl );
 	TQStringList::Iterator it2 = itemNames.begin();
 	int i = 0;
-	for ( ;it.current() != 0;++it, ++it2 )
+	for ( ;it.current();++it, ++it2 )
 	{
 		el = doc.createElement( "child" );
 		el.setAttribute( "pos", TQString( "%1" ).arg( i ) );
@@ -596,7 +596,7 @@ void KMdiDockContainer::load( TQDomElement& dockEl )
 	else
 		parentDockWidget()->setForcedFixedHeight( m_tb->height() );
 
-	for ( ;it1.current() != 0;++it1 )
+	for ( ;it1.current();++it1 )
 		m_tb->setTab( it1.current() ->id(), false );
 
 	kapp->syncX();
@@ -647,7 +647,7 @@ void KMdiDockContainer::save( TDEConfig* cfg, const TQString& group_or_prefix )
 	TQPtrListIterator<KMultiTabBarTab> it( *tl );
 	TQStringList::Iterator it2 = itemNames.begin();
 	int i = 0;
-	for ( ;it.current() != 0;++it, ++it2 )
+	for ( ;it.current();++it, ++it2 )
 	{
 		//    cfg->writeEntry(TQString("widget%1").arg(i),m_ws->widget(it.current()->id())->name());
 		cfg->writeEntry( TQString( "widget%1" ).arg( i ), ( *it2 ) );
@@ -719,7 +719,7 @@ void KMdiDockContainer::load( TDEConfig* cfg, const TQString& group_or_prefix )
 		parentDockWidget() ->setForcedFixedWidth( m_tb->width() );
 	else
 		parentDockWidget() ->setForcedFixedHeight( m_tb->height() );
-	for ( ;it1.current() != 0;++it1 )
+	for ( ;it1.current();++it1 )
 	{
 		m_tb->setTab( it1.current() ->id(), false );
 	}
@@ -801,7 +801,7 @@ void KMdiDockContainer::toggle()
 	else
 	{
 		kdDebug( 760 ) << k_funcinfo << "raising tab" << endl;
-		if ( m_tb->tab( m_previousTab ) == 0 )
+		if ( !m_tb->tab( m_previousTab ) )
 		{
 			if ( m_tb->tabs() ->count() == 0 )
 				return ;

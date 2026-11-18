@@ -90,7 +90,7 @@ URLArgs::URLArgs()
   xOffset = 0;
   yOffset = 0;
   trustedSource = false;
-  d = 0L; // Let's build it on demand for now
+  d = nullptr; // Let's build it on demand for now
 }
 
 
@@ -100,12 +100,12 @@ URLArgs::URLArgs( bool _reload, int _xOffset, int _yOffset, const TQString &_ser
   xOffset = _xOffset;
   yOffset = _yOffset;
   serviceType = _serviceType;
-  d = 0L; // Let's build it on demand for now
+  d = nullptr; // Let's build it on demand for now
 }
 
 URLArgs::URLArgs( const URLArgs &args )
 {
-  d = 0L;
+  d = nullptr;
   (*this) = args;
 }
 
@@ -113,7 +113,7 @@ URLArgs &URLArgs::operator=(const URLArgs &args)
 {
   if (this == &args) return *this;
 
-  delete d; d= 0;
+  delete d; d= nullptr;
 
   reload = args.reload;
   xOffset = args.xOffset;
@@ -133,7 +133,7 @@ URLArgs &URLArgs::operator=(const URLArgs &args)
 URLArgs::~URLArgs()
 {
   delete d;
-  d = 0;
+  d = nullptr;
 }
 
 void URLArgs::setContentType( const TQString & contentType )
@@ -234,12 +234,12 @@ WindowArgs::WindowArgs()
     scrollBarsVisible = true;
     resizable = true;
     lowerWindow = false;
-    d = 0;
+    d = nullptr;
 }
 
 WindowArgs::WindowArgs( const WindowArgs &args )
 {
-    d = 0;
+    d = nullptr;
     (*this) = args;
 }
 
@@ -252,7 +252,7 @@ WindowArgs &WindowArgs::operator=( const WindowArgs &args )
 {
     if ( this == &args ) return *this;
 
-    delete d; d = 0;
+    delete d; d = nullptr;
 
     x = args.x;
     y = args.y;
@@ -279,7 +279,7 @@ WindowArgs &WindowArgs::operator=( const WindowArgs &args )
 WindowArgs::WindowArgs( const TQRect &_geometry, bool _fullscreen, bool _menuBarVisible,
                         bool _toolBarsVisible, bool _statusBarVisible, bool _resizable )
 {
-    d = 0;
+    d = nullptr;
     x = _geometry.x();
     y = _geometry.y();
     width = _geometry.width();
@@ -296,7 +296,7 @@ WindowArgs::WindowArgs( int _x, int _y, int _width, int _height, bool _fullscree
                         bool _menuBarVisible, bool _toolBarsVisible,
                         bool _statusBarVisible, bool _resizable )
 {
-    d = 0;
+    d = nullptr;
     x = _x;
     y = _y;
     width = _width;
@@ -330,7 +330,7 @@ class BrowserExtensionPrivate
 public:
   BrowserExtensionPrivate()
   {
-      m_browserInterface = 0;
+      m_browserInterface = nullptr;
   }
   ~BrowserExtensionPrivate()
   {
@@ -349,9 +349,9 @@ public:
 
 }
 
-BrowserExtension::ActionSlotMap * BrowserExtension::s_actionSlotMap = 0L;
+BrowserExtension::ActionSlotMap * BrowserExtension::s_actionSlotMap = nullptr;
 static KStaticDeleter<BrowserExtension::ActionSlotMap> actionSlotMapsd;
-BrowserExtension::ActionNumberMap * BrowserExtension::s_actionNumberMap = 0L;
+BrowserExtension::ActionNumberMap * BrowserExtension::s_actionNumberMap = nullptr;
 static KStaticDeleter<BrowserExtension::ActionNumberMap> actionNumberMapsd;
 
 BrowserExtension::BrowserExtension( KParts::ReadOnlyPart *parent,
@@ -606,7 +606,7 @@ void BrowserExtension::createActionSlotMap()
 BrowserExtension *BrowserExtension::childObject( TQObject *obj )
 {
     if ( !obj || obj->childrenListObject().isEmpty() )
-        return 0L;
+        return nullptr;
 
     // we try to do it on our own, in hope that we are faster than
     // queryList, which looks kind of big :-)
@@ -616,7 +616,7 @@ BrowserExtension *BrowserExtension::childObject( TQObject *obj )
         if ( it.current()->inherits( "KParts::BrowserExtension" ) )
             return static_cast<KParts::BrowserExtension *>( it.current() );
 
-    return 0L;
+    return nullptr;
 }
 
 namespace KParts
@@ -667,7 +667,7 @@ bool BrowserHostExtension::openURLInFrame( const KURL &, const KParts::URLArgs &
 BrowserHostExtension *BrowserHostExtension::childObject( TQObject *obj )
 {
     if ( !obj || obj->childrenListObject().isEmpty() )
-        return 0L;
+        return nullptr;
 
     // we try to do it on our own, in hope that we are faster than
     // queryList, which looks kind of big :-)
@@ -677,7 +677,7 @@ BrowserHostExtension *BrowserHostExtension::childObject( TQObject *obj )
         if ( it.current()->inherits( "KParts::BrowserHostExtension" ) )
             return static_cast<KParts::BrowserHostExtension *>( it.current() );
 
-    return 0L;
+    return nullptr;
 }
 
 void BrowserExtension::virtual_hook( int, void* )
@@ -687,7 +687,7 @@ BrowserHostExtension *
 BrowserHostExtension::findFrameParent(KParts::ReadOnlyPart *callingPart, const TQString &frame)
 {
     FindFrameParentParams param;
-    param.parent = 0;
+    param.parent = nullptr;
     param.callingPart = callingPart;
     param.frame = frame;
     virtual_hook(VIRTUAL_FIND_FRAME_PARENT, &param);
@@ -716,7 +716,7 @@ void LiveConnectExtension::unregister( const unsigned long ) {}
 LiveConnectExtension *LiveConnectExtension::childObject( TQObject *obj )
 {
     if ( !obj || obj->childrenListObject().isEmpty() )
-        return 0L;
+        return nullptr;
 
     // we try to do it on our own, in hope that we are faster than
     // queryList, which looks kind of big :-)
@@ -726,7 +726,7 @@ LiveConnectExtension *LiveConnectExtension::childObject( TQObject *obj )
         if ( it.current()->inherits( "KParts::LiveConnectExtension" ) )
             return static_cast<KParts::LiveConnectExtension *>( it.current() );
 
-    return 0L;
+    return nullptr;
 }
 
 #include "browserextension.moc"

@@ -73,7 +73,7 @@ GUIClient::GUIClient (KMDI::MainWindow* mdiMainFrm,const char* name)
     setXML( completeDescription, false /*merge*/ );
   }
 
-  if (actionCollection()->tdeaccel()==0)
+  if (!actionCollection()->tdeaccel())
     actionCollection()->setWidget(mdiMainFrm);
 
   m_toolMenu=new TDEActionMenu(i18n("Tool &Views"),actionCollection(),"tdemdi_toolview_menu");
@@ -100,7 +100,7 @@ GUIClient::~GUIClient()
 {
 //     actionCollection()->writeShortcutSettings( "KMDI Shortcuts", kapp->config() );
   for (uint i=0;i<m_toolViewActions.count();i++)
-    disconnect(m_toolViewActions.at(i),0,this,0);
+    disconnect(m_toolViewActions.at(i),nullptr,this,nullptr);
 
   m_toolViewActions.setAutoDelete( false );
   m_toolViewActions.clear();
@@ -219,7 +219,7 @@ void ToggleToolViewAction::slotToggled(bool t)
 void ToggleToolViewAction::slotWidgetDestroyed()
 {
   disconnect(m_dw->dockManager(),TQ_SIGNAL(change()),this,TQ_SLOT(anDWChanged()));
-  disconnect(this,TQ_SIGNAL(toggled(bool)),0,0);
+  disconnect(this,TQ_SIGNAL(toggled(bool)),nullptr,nullptr);
 
   unplugAll();
   deleteLater();

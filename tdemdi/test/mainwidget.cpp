@@ -27,7 +27,7 @@
 #include "mainwidget.h"
 
 MainWidget::MainWidget(TQDomElement& dockConfig,KMdi::MdiMode mode)
-: KMdiMainFrm(0L, "theMDIMainFrm",mode)
+: KMdiMainFrm(nullptr, "theMDIMainFrm",mode)
  ,m_dockConfig(dockConfig)
 {
    setIDEAlModeStyle(1); // KDEV3
@@ -39,24 +39,24 @@ MainWidget::MainWidget(TQDomElement& dockConfig,KMdi::MdiMode mode)
         readDockConfig(m_dockConfig);
    }
 
-   TQMultiLineEdit* mle = new TQMultiLineEdit(0L,"theMultiLineEditWidget");
+   TQMultiLineEdit* mle = new TQMultiLineEdit(nullptr,"theMultiLineEditWidget");
    mle->setText("This is a TQMultiLineEdit widget.");
    addToolWindow( mle, KDockWidget::DockBottom, m_pMdi, 70);
 
-   TQMultiLineEdit* mle2 = new TQMultiLineEdit(0L,"theMultiLineEditWidget2");
+   TQMultiLineEdit* mle2 = new TQMultiLineEdit(nullptr,"theMultiLineEditWidget2");
    addToolWindow( mle2, KDockWidget::DockCenter, mle, 70);
 
-   TQMultiLineEdit* mle3 = new TQMultiLineEdit(0L,"theMultiLineEditWidget3");
+   TQMultiLineEdit* mle3 = new TQMultiLineEdit(nullptr,"theMultiLineEditWidget3");
    addToolWindow( mle3, KDockWidget::DockCenter, mle, 70);
 
-   TQMultiLineEdit* mle4 = new TQMultiLineEdit(0L,"theMultiLineEditWidget4");
+   TQMultiLineEdit* mle4 = new TQMultiLineEdit(nullptr,"theMultiLineEditWidget4");
    addToolWindow( mle4, KDockWidget::DockCenter, mle, 70);
 
    KMdiToolViewAccessor *tva=createToolWindow();
    tva->setWidgetToWrap(new TQMultiLineEdit(tva->wrapperWidget(),"theMultiLineEditWidget5"));
    tva->placeAndShow(KDockWidget::DockCenter,mle,70);   
 
-   TQListView* lv = new TQListView(0L,"theListViewWidget");
+   TQListView* lv = new TQListView(nullptr,"theListViewWidget");
 #include "../res/filenew.xpm"
    lv->setIcon(filenew);
    lv->addColumn("Test", 50);
@@ -64,14 +64,14 @@ MainWidget::MainWidget(TQDomElement& dockConfig,KMdi::MdiMode mode)
    new TQListViewItem(lv,TQString("test"),TQString("test"));
    addToolWindow( lv, KDockWidget::DockLeft, m_pMdi, 35, "1");
 
-   TQListView* lv2 = new TQListView(0L,"theListViewWidget2");
+   TQListView* lv2 = new TQListView(nullptr,"theListViewWidget2");
    lv2->setIcon(filenew);
    lv2->addColumn("Test2", 50);
    lv2->addColumn("KMDI2", 70);
    new TQListViewItem(lv,TQString("test2"),TQString("test2"));
    addToolWindow( lv2, KDockWidget::DockCenter, lv, 35, "2");
    
-   TQListView* lv3 = new TQListView(0L,"theListViewWidget3");
+   TQListView* lv3 = new TQListView(nullptr,"theListViewWidget3");
    lv3->setIcon(filenew);
    lv3->addColumn("Test3", 50);
    lv3->addColumn("KMDI3", 70);

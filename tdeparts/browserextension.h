@@ -317,7 +317,7 @@ public:
    * @param name An optional name for the extension.
    */
   BrowserExtension( KParts::ReadOnlyPart *parent,
-                    const char *name = 0L );
+                    const char *name = nullptr );
 
 
   virtual ~BrowserExtension();
@@ -726,7 +726,7 @@ class TDEPARTS_EXPORT BrowserHostExtension : public TQObject
   TQ_OBJECT
 public:
   BrowserHostExtension( KParts::ReadOnlyPart *parent,
-                        const char *name = 0L );
+                        const char *name = nullptr );
 
   virtual ~BrowserHostExtension();
 
@@ -798,7 +798,7 @@ public:
   };
   typedef TQValueList<TQPair<Type, TQString> > ArgList;
 
-  LiveConnectExtension( KParts::ReadOnlyPart *parent, const char *name = 0L );
+  LiveConnectExtension( KParts::ReadOnlyPart *parent, const char *name = nullptr );
 
   virtual ~LiveConnectExtension() {}
   /**
