@@ -56,7 +56,7 @@ int uncompressFile(const char *gzname, char *tmpname)
 {
   TQString cmd("gzip -dc " + TDEProcess::quote(gzname));
   FILE *infile = popen( TQFile::encodeName(cmd).data(), "r");
-  if (infile==NULL) {
+  if (!infile) {
     fprintf(stderr,"ERROR : popen failed : %s\n",TQFile::encodeName(cmd).data());
     return 1;
   }
@@ -68,7 +68,7 @@ int uncompressFile(const char *gzname, char *tmpname)
     return 1;
   }
   FILE *outfile= fdopen(fd,"wb");
-  if (outfile==NULL)
+  if (!outfile)
   {
     pclose(infile);
     return 1;
@@ -109,15 +109,15 @@ MidiTrack **readMidiFile( const char *name, MidiFileInfo *info, int &ok)
   {
     fprintf(stderr,"ERROR: %s is not a regular file\n",name);
     ok=-6;
-    return NULL;
+    return nullptr;
   }
 
   FILE *fh=fopen(name,"rb");
-  if (fh==NULL) 
+  if (!fh)
   {
     fprintf(stderr,"ERROR: Can't open file %s\n",name);
     ok=-1;
-    return NULL;
+    return nullptr;
   }
   char text[4];
   text[0] = 0;
@@ -131,7 +131,7 @@ MidiTrack **readMidiFile( const char *name, MidiFileInfo *info, int &ok)
     {
       fprintf(stderr,"ERROR: %s is not a (zipped) midi file\n",name);
       ok=-2;
-      return NULL;
+      return nullptr;
     }
     fh=fopen(tempname,"rb");
     fread(text,1,4,fh);
@@ -147,7 +147,7 @@ MidiTrack **readMidiFile( const char *name, MidiFileInfo *info, int &ok)
       fclose(fh);
       fprintf(stderr,"ERROR: %s is not a midi file.\n",name);
       ok=-2;
-      return NULL;
+      return nullptr;
     }
     fseek(fh,pos,SEEK_SET);
     fread(text,1,4,fh);
@@ -162,16 +162,16 @@ MidiTrack **readMidiFile( const char *name, MidiFileInfo *info, int &ok)
     fprintf(stderr,"Please report this error to : larrosa@kde.org\n");
     fclose(fh);
     ok=-3;
-    return NULL;
+    return nullptr;
   }
   if (header_size>6) fseek(fh,header_size-6,SEEK_CUR);
   tracks=new MidiTrack*[info->ntracks];
-  if (tracks==NULL)
+  if (!tracks)
   {
     fprintf(stderr,"ERROR: Not enough memory\n");
     fclose(fh);
     ok=-4;
-    return NULL;
+    return nullptr;
   }
   int i=0;
   while (i<info->ntracks)
@@ -183,15 +183,15 @@ MidiTrack **readMidiFile( const char *name, MidiFileInfo *info, int &ok)
       fprintf(stderr,"%s",text);
       fclose(fh);
       ok=-5;
-      return NULL;
+      return nullptr;
     }
     tracks[i]=new MidiTrack(fh,info->ticksPerCuarterNote,i);
-    if (tracks[i]==NULL)
+    if (!tracks[i])
     {
       fprintf(stderr,"ERROR: Not enough memory");
       fclose(fh);
       ok=-4;
-      return NULL;
+      return nullptr;
     }
     i++;
   }
@@ -423,7 +423,7 @@ int fsearch(FILE *fh,const char *text,long *ptr)
   //   0 if not was found 
   //   1 if it was found and in ptr (if !=NULL) the position where text begins.
 {
-  if ((text==NULL)||(text[0]==0)) return 0;
+  if (!text || !text[0]) return 0;
   char buf[1024];
   char tmp[256];
   long pos;
@@ -449,7 +449,7 @@ int fsearch(FILE *fh,const char *text,long *ptr)
 	}
 	if (r==0)
 	{
-	  if (ptr!=NULL) *ptr=pos+i;
+	  if (ptr) *ptr=pos+i;
 	  return 1;
 	}
       }

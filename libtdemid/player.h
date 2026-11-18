@@ -352,7 +352,7 @@ class KMID_EXPORT MidiPlayer
    * @see KMidSimpleAPI::kMidStop
    * @see KMidSimpleAPI::kMidDestruct
    */
-  void play(bool calloutput=false,void output(void) = 0);
+  void play(bool calloutput=false,void output(void) = nullptr);
 
   /**
    * Enables or disables the parsing of the song when loading it. This affects

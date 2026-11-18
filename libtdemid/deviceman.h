@@ -215,7 +215,7 @@ class KMID_EXPORT DeviceManager
      * be sent.
      */
     MidiOut *deviceForChannel(int chn)
-		{ return (device!=0L) ? device[chn2dev[chn]] : 0L ; }
+		{ return device ? device[chn2dev[chn]] : nullptr ; }
 
     /**
      * Returns the device number associated with a given channel.

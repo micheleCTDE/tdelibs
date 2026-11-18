@@ -43,7 +43,7 @@ public:
 	 * Create a new KArtsServer. Don't forget to create a KArtsDispatcher
 	 * before using KArtsServer.
 	 */
-	KArtsServer(TQObject *parent = 0, const char *name = 0);
+	KArtsServer(TQObject *parent = nullptr, const char *name = nullptr);
 	virtual ~KArtsServer(void);
 
 	/**

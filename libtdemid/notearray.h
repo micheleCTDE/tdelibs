@@ -139,7 +139,7 @@ class KMID_EXPORT NoteArray
    * Calls next() until the next event is over ms milliseconds
    * and puts in @p pgm[16] the instruments used at this moment.
    */
-  void moveIteratorTo(ulong ms,int *pgm=NULL);
+  void moveIteratorTo(ulong ms,int *pgm=nullptr);
 };
 
 #endif

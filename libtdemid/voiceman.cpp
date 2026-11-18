@@ -39,10 +39,10 @@ VoiceManager::VoiceManager(int totalvoices)
   FirstVoice->channel=0;
   FirstVoice->note=0;
   FirstVoice->used=0;
-  FirstVoice->prev=NULL;
+  FirstVoice->prev=nullptr;
 
   voice *ptrb=FirstVoice;
-  voice *ptr=NULL;
+  voice *ptr=nullptr;
   int i;
   for (i=1;i<nvoices;i++)
   {
@@ -56,7 +56,7 @@ VoiceManager::VoiceManager(int totalvoices)
     ptrb=ptr;
   }
   LastVoice=ptr;
-  LastVoice->next=NULL;
+  LastVoice->next=nullptr;
   LastnotusedVoice=LastVoice;
 
   VoiceList=new voice *[nvoices];
@@ -73,18 +73,18 @@ VoiceManager::~VoiceManager()
 {
   voice *ptr=FirstVoice;
   voice *ptr2;
-  while (ptr!=NULL)
+  while (ptr)
   {
     ptr2=ptr->next;
     delete ptr;
     ptr=ptr2;
   }
-  FirstVoice=NULL;
-  LastVoice=NULL;
-  LastnotusedVoice=NULL;
+  FirstVoice=nullptr;
+  LastVoice=nullptr;
+  LastnotusedVoice=nullptr;
 
   delete [] VoiceList;
-  VoiceList=NULL;
+  VoiceList=nullptr;
 
   delete searcher_aid;
 }
@@ -96,7 +96,7 @@ void VoiceManager::clearLists(void)
 #endif
   voice *ptr=FirstVoice;
   voice *ptr2=FirstVoice;
-  while (ptr!=NULL)
+  while (ptr)
   {
     ptr->used=0;
     ptr2=ptr;
@@ -110,16 +110,16 @@ void VoiceManager::clearLists(void)
 int VoiceManager::allocateVoice(int chn,int key)
 {
   // First, we take the allocated voice out of the first place of the list
-  if ((LastnotusedVoice!=NULL)&&(LastnotusedVoice->id==FirstVoice->id))
+  if (LastnotusedVoice && LastnotusedVoice->id == FirstVoice->id)
   {
 #ifdef VOICEMANDEBUG
     printf("Used last voice !\n");
 #endif
-    LastnotusedVoice=NULL;
+    LastnotusedVoice=nullptr;
   }
   voice *newvoice=FirstVoice;
   FirstVoice=FirstVoice->next;
-  FirstVoice->prev=NULL;
+  FirstVoice->prev=nullptr;
 
 #ifdef VOICEMANDEBUG
   printf("Allocating id :%d\n",newvoice->id);
@@ -128,7 +128,7 @@ int VoiceManager::allocateVoice(int chn,int key)
   LastVoice->next=newvoice;
   newvoice->prev=LastVoice;
   LastVoice=newvoice;
-  LastVoice->next=NULL;
+  LastVoice->next=nullptr;
 
   newvoice->channel=chn;
   newvoice->note=key;
@@ -154,23 +154,23 @@ void VoiceManager::deallocateVoice(int id)
   if (delvoice->id==LastVoice->id)
   {
     LastVoice=delvoice->prev;
-    LastVoice->next=NULL;
+    LastVoice->next=nullptr;
 
-    if (LastnotusedVoice==NULL)
+    if (!LastnotusedVoice)
     {
       delvoice->next=FirstVoice;
       FirstVoice->prev=delvoice;
       FirstVoice=delvoice;
-      FirstVoice->prev=NULL;
+      FirstVoice->prev=nullptr;
       LastnotusedVoice=FirstVoice;
     }
     else
     {
-      if (LastnotusedVoice->next==NULL)
+      if (!LastnotusedVoice->next)
       {
 	LastnotusedVoice->next=delvoice;
 	delvoice->prev=LastnotusedVoice;
-	delvoice->next=NULL;
+	delvoice->next=nullptr;
 	LastnotusedVoice=delvoice;
 	LastVoice=delvoice;
       }
@@ -186,24 +186,24 @@ void VoiceManager::deallocateVoice(int id)
   }
   else
   {
-    if (delvoice->prev!=NULL)
+    if (delvoice->prev)
     {
       delvoice->prev->next=delvoice->next;
       delvoice->next->prev=delvoice->prev;
-      if (LastnotusedVoice==NULL)
+      if (!LastnotusedVoice)
       {
 	delvoice->next=FirstVoice;
 	FirstVoice->prev=delvoice;
 	FirstVoice=delvoice;
-	FirstVoice->prev=NULL;
+	FirstVoice->prev=nullptr;
 	LastnotusedVoice=FirstVoice;                                                    }
       else
       {
-	if (LastnotusedVoice->next==NULL)
+	if (!LastnotusedVoice->next)
 	{
 	  LastnotusedVoice->next=delvoice;
 	  delvoice->prev=LastnotusedVoice;
-	  delvoice->next=NULL;
+	  delvoice->next=nullptr;
 	  LastnotusedVoice=delvoice;
 	  LastVoice=delvoice;
 	}
@@ -231,10 +231,10 @@ void VoiceManager::initSearch(void)
 
 int VoiceManager::search(int chn)
 {
-  if (searcher==NULL) return -1;
+  if (!searcher) return -1;
   searcher=searcher->prev;
 
-  while (searcher!=NULL)
+  while (searcher)
   {
     if (searcher->used==0) return -1;
     if (searcher->channel==chn) 
@@ -248,9 +248,9 @@ int VoiceManager::search(int chn)
 
 int VoiceManager::search(int chn,int note)
 {
-  if (searcher==NULL) return -1;
+  if (!searcher) return -1;
   searcher=searcher->prev;
-  while ((searcher!=NULL))
+  while (searcher)
   {
     if (searcher->used==0) return -1;
     if ((searcher->channel==chn)&&(searcher->note==note)) 

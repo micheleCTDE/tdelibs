@@ -321,7 +321,7 @@ void GUSOut::sysex(uchar *, ulong )
 
 void GUSOut::setGUSPatchesDirectory(const char *dir)
 {
-    if ((dir==NULL)||(dir[0]==0)) return;
+    if (!dir || !dir[0]) return;
     if (delete_GUS_patches_directory)
         free((char *)GUS_patches_directory);
 
@@ -347,7 +347,7 @@ int GUSOut::loadPatch(int pgm)
 #endif
     return 0;
   }
-  if ((patchName(pgm)==NULL)||((patchName(pgm))[0]==0))
+  if (!patchName(pgm) || !patchName(pgm)[0])
   {
 #ifdef GUSOUTDEBUG
     printf("Couldn't guess patch name for patch number %d\n",pgm);
@@ -355,12 +355,12 @@ int GUSOut::loadPatch(int pgm)
     return -1;
   }
   char *s=new char[strlen(GUS_patches_directory)+strlen(patchName(pgm))+10];
-  if (s==NULL) return -1;
+  if (!s) return -1;
   sprintf(s,"%s/%s.pat",GUS_patches_directory,patchName(pgm));
 #ifdef GUSOUTDEBUG
   printf("Loading patch : %s\n",s);
 #endif
-  struct patch_info *patch=NULL;
+  struct patch_info *patch=nullptr;
   struct stat info;
   if (stat(s, &info)==-1)
   {
@@ -371,7 +371,7 @@ int GUSOut::loadPatch(int pgm)
   }
 
   FILE *fh=fopen(s,"rb");
-  if (fh==NULL)
+  if (!fh)
   {
 #ifdef GUSOUTDEBUG
     printf("Couldn't open patch %s\n",s);
@@ -454,7 +454,7 @@ int GUSOut::loadPatch(int pgm)
     offset = offset + 96;
 
     patch = (struct patch_info *) malloc(sizeof (*patch) + sample.len);
-    if (patch == NULL)
+    if (!patch)
     {
 #ifdef GUSOUTDEBUG
       printf("Not enough memory\n");

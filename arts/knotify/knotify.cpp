@@ -98,7 +98,7 @@ class KNotifyPrivate
 // Yes, it's ugly to put this here, but this facilitates the cautious startup
 // procedure.
 #ifndef WITHOUT_ARTS
-	KArtsServer *soundServer = 0;
+	KArtsServer *soundServer = nullptr;
 #endif
 
 extern "C"{
@@ -107,7 +107,7 @@ extern "C"{
 					"3.0", I18N_NOOP("TDE Notification Server"),
 					TDEAboutData::License_GPL, "(C) 1997-2003, KDE Developers");
 		aboutdata.addAuthor("Carsten Pfeiffer",I18N_NOOP("Current Maintainer"),"pfeiffer@kde.org");
-		aboutdata.addAuthor("Christian Esken",0,"esken@kde.org");
+		aboutdata.addAuthor("Christian Esken",nullptr,"esken@kde.org");
 		aboutdata.addAuthor("Stefan Westerfeld",I18N_NOOP("Sound support"),"stefan@space.twc.de");
 		aboutdata.addAuthor("Charles Samuels",I18N_NOOP("Previous Maintainer"),"charles@kde.org");
 	
@@ -144,7 +144,7 @@ extern "C"{
 	
 		if ( useArts && !ok ) {
 			if ( KMessageBox::questionYesNo(
-					0L,
+					nullptr,
 					i18n("During the previous startup, KNotify crashed while creating "
 					"Arts::Dispatcher. Do you want to try again or disable "
 					"aRts sound output?\n\n"
@@ -167,7 +167,7 @@ extern "C"{
 		config.writeEntry( "Use Arts", useArts );
 		config.sync();
 	
-		KArtsDispatcher *dispatcher = 0;
+		KArtsDispatcher *dispatcher = nullptr;
 		if ( useArts ) {
 			dispatcher = new KArtsDispatcher;
 			soundServer = new KArtsServer;
@@ -180,7 +180,7 @@ extern "C"{
 		ok = config.readBoolEntry( "KNotify Init", true );
 		if ( useArts && !ok ) {
 			if ( KMessageBox::questionYesNo(
-					0L,
+					nullptr,
 					i18n("During the previous startup, KNotify crashed while instantiating "
 					"KNotify. Do you want to try again or disable "
 					"aRts sound output?\n\n"
@@ -196,9 +196,9 @@ extern "C"{
 				== KMessageBox::No ) {
 					useArts = false;
 					delete soundServer;
-					soundServer = 0L;
+					soundServer = nullptr;
 					delete dispatcher;
-					dispatcher = 0L;
+					dispatcher = nullptr;
 			}
 		}
 	
@@ -240,19 +240,19 @@ KNotify::KNotify( bool useArts )
 	d = new KNotifyPrivate;
 	d->globalEvents = new TDEConfig("knotify/eventsrc", true, false, "data");
 	d->globalConfig = new TDEConfig("knotify.eventsrc", true, false);
-	d->externalPlayerProc = 0;
+	d->externalPlayerProc = nullptr;
 	d->useArts = useArts;
 	d->inStartup = true;
 #ifndef WITHOUT_ARTS
 	d->playObjects.setAutoDelete(true);
-	d->audioManager = 0;
+	d->audioManager = nullptr;
 	if( useArts ) {
 		connect( soundServer, TQ_SIGNAL( restartedServer() ), this, TQ_SLOT( restartedArtsd() ) );
 		restartedArtsd(); //started allready need to initialize d->audioManager
 	}
 #endif
 	d->volume = 100;
-	d->playTimer = 0;
+	d->playTimer = nullptr;
 
 	loadConfig();
 }
@@ -335,8 +335,8 @@ void KNotify::notify(const TQString &event, const TQString &fromApp,
 	}
 	
 	TQString commandline;
-	TDEConfig *eventsFile = NULL;
-	TDEConfig *configFile = NULL;
+	TDEConfig *eventsFile = nullptr;
+	TDEConfig *configFile = nullptr;
 	
 	// check for valid events
 	if ( !event.isEmpty() ) {
@@ -571,7 +571,7 @@ bool KNotify::notifyByMessagebox(const TQString &text, int level, WId winId)
 	switch( level ) {
 		default:
 			case KNotifyClient::Notification:
-			KMessageBox::informationWId( winId, text, i18n("Notification"), 0, false );
+			KMessageBox::informationWId( winId, text, i18n("Notification"), nullptr, false );
 			break;
 		case KNotifyClient::Warning:
 			KMessageBox::sorryWId( winId, text, i18n("Warning"), false );
@@ -593,7 +593,7 @@ bool KNotify::notifyByPassivePopup( const TQString &text,
                                     WId senderWinId )
 {
 	TDEIconLoader iconLoader( appName );
-	if ( eventsFile != NULL ) {
+	if ( eventsFile ) {
 		TDEConfigGroup config( eventsFile, "!Global!" );
 		TQString iconName = config.readEntry( "IconName", appName );
 		TQPixmap icon = iconLoader.loadIcon( iconName, TDEIcon::Small );

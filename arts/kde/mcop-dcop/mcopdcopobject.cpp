@@ -111,7 +111,7 @@ bool MCOPDCOPObject::processDynamic(const TQCString &fun, const TQByteArray &dat
 
 				Arts::Buffer *result = callFunction(entry, objId(), data);
 				
-				if(result != 0)
+				if(result)
 					delete result;
 			}
 			else if(type == "string")
@@ -129,7 +129,7 @@ bool MCOPDCOPObject::processDynamic(const TQCString &fun, const TQByteArray &dat
 				
 				Arts::Buffer *result = callFunction(entry, objId(), data);
 			
-				if(result != 0)
+				if(result)
 				{
 					returnCode = result->readLong();
 					delete result;

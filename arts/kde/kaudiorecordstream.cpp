@@ -89,7 +89,7 @@ KAudioRecordStream::~KAudioRecordStream()
 	d->receiver = Arts::ByteSoundReceiver::null();
 	// don't delete receiver_base because aRts takes care of that (in the line
 	// above)
-	d->receiver_base = 0;
+	d->receiver_base = nullptr;
 	delete d;
 }
 
@@ -166,7 +166,7 @@ void KAudioRecordStream::stop()
 
 		Arts::disconnect( d->convert, d->receiver );
 		d->receiver = Arts::ByteSoundReceiver::null();
-		d->receiver_base = 0;
+		d->receiver_base = nullptr;
 
 		Arts::disconnect( d->effectStack, d->convert );
 

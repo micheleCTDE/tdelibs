@@ -67,7 +67,7 @@ public:
 	 * @param parent  the parent Qt object
 	 * @param name    the Qt object name of this object
 	 */
-	KArtsFloatWatch(Arts::Object object, const char *stream, TQObject *parent = 0, const char *name = 0);
+	KArtsFloatWatch(Arts::Object object, const char *stream, TQObject *parent = nullptr, const char *name = nullptr);
 
 	/**
 	 * Destructor

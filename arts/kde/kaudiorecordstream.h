@@ -51,7 +51,7 @@ class KDE_ARTS_EXPORT KAudioRecordStream : public TQObject
                  * @param parent You will propably want to pass the server as parent to so this stream gets deleted before the server disappears.
                  * @param name The name of the stream.
 		 */
-		KAudioRecordStream( KArtsServer * server, const TQString & title, TQObject * parent = 0, const char * name = 0 );
+		KAudioRecordStream( KArtsServer * server, const TQString & title, TQObject * parent = nullptr, const char * name = nullptr );
 
 		~KAudioRecordStream();
 

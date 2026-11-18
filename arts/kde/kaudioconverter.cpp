@@ -43,7 +43,7 @@ using namespace std;
 
 KAudioConverter::KAudioConverter()
 {
-	m_incoming = 0;
+	m_incoming = nullptr;
 	m_started = false;
 }
 
@@ -118,7 +118,7 @@ void KAudioConverter::requestPlayObject(const KURL &url)
 
 	if(objectType.empty())
 	{
-		m_incoming = 0;
+		m_incoming = nullptr;
 		return;
 	}
 
@@ -140,7 +140,7 @@ void KAudioConverter::requestPlayObject(const KURL &url)
 			m_incoming = new KPlayObject(result, false);
 		}
 		else
-			m_incoming = 0;
+			m_incoming = nullptr;
 	}
 }
 

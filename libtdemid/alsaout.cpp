@@ -62,8 +62,8 @@ public:
 #ifdef HAVE_ALSA_SEQ
   AlsaOutPrivate(int _client, int _port, const char *cname,const char *pname)
     {
-      handle=0L;
-      src=tgt=0L;
+      handle=nullptr;
+      src=tgt=nullptr;
       queue=0;
       tPCN=1;
       tgtclient=_client;
@@ -153,15 +153,15 @@ void AlsaOut::openDev (int)
 
   di->src = new snd_seq_addr_t;
   di->src->client = di->client;
-  int port = snd_seq_create_simple_port(di->handle, NULL,
+  int port = snd_seq_create_simple_port(di->handle, nullptr,
 	SND_SEQ_PORT_CAP_WRITE | SND_SEQ_PORT_CAP_SUBS_WRITE
 	| SND_SEQ_PORT_CAP_READ, SND_SEQ_PORT_TYPE_MIDI_GENERIC);
   if ( port < 0 )
   {
     delete di->src;
     delete di->tgt;
-    di->src=0;
-    di->tgt=0;
+    di->src=nullptr;
+    di->tgt=nullptr;
     _ok=0;
     time=0;
     snd_seq_free_queue(di->handle, di->queue);
@@ -188,19 +188,19 @@ void AlsaOut::closeDev (void)
     {
        snd_seq_delete_simple_port(di->handle,di->src->port);
        delete di->src;
-       di->src=0;
+       di->src=nullptr;
     }
     if (di->tgt) 
     {
        delete di->tgt;
-       di->tgt=0;
+       di->tgt=nullptr;
     }
     if (di->queue) 
     {
       snd_seq_free_queue(di->handle, di->queue);
       snd_seq_close(di->handle);
     }
-    di->handle=0;
+    di->handle=nullptr;
   }
 
 #endif
@@ -545,7 +545,7 @@ void AlsaOut::tmrStart(int tpcn)
 #endif
 
   timerEventSend(SND_SEQ_EVENT_START);
-  snd_seq_start_queue(di->handle,di->queue,NULL);
+  snd_seq_start_queue(di->handle,di->queue,nullptr);
 #endif
 }
 
@@ -566,6 +566,6 @@ const char * AlsaOut::deviceName(void) const
 #ifdef HAVE_ALSA_SEQ
   return di->tgtname;
 #else
-  return 0L;
+  return nullptr;
 #endif
 }
