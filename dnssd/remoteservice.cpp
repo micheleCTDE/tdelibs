@@ -67,7 +67,7 @@ public:
 	void stop() {
 	    m_running = false;
 	    if (m_resolver) avahi_service_resolver_free(m_resolver);
-	    m_resolver=0;
+	    m_resolver=nullptr;
 	}
 #endif
 };

@@ -97,7 +97,7 @@ public:
 	@param autoResolve auto resolve, if set
 	@deprecated use previous constructor instead
 	 */
-	ServiceBrowser(const TQString& type,DomainBrowser* domains=0,bool autoResolve=false);
+	ServiceBrowser(const TQString& type,DomainBrowser* domains=nullptr,bool autoResolve=false);
 
 	/**
 	Overloaded constructor used to create browser for one domain
