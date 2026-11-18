@@ -114,7 +114,7 @@ DownloadDialog::DownloadDialog(TQWidget *)
 : KDialogBase(KDialogBase::IconList, i18n("Get Hot New Stuff"),
   KDialogBase::Close, KDialogBase::Close)
 {
-  init(0);
+  init(nullptr);
 }
 
 void DownloadDialog::open(TQString type)
@@ -137,7 +137,7 @@ DownloadDialog::DownloadDialog(TQWidget *, const TQString& caption)
 : KDialogBase(KDialogBase::IconList, (caption.isNull() ? i18n("Get Hot New Stuff") : caption),
   KDialogBase::Close, KDialogBase::Close)
 {
-  init(0);
+  init(nullptr);
 }
 
 void DownloadDialog::init(Engine *engine)
@@ -146,7 +146,7 @@ void DownloadDialog::init(Engine *engine)
   d = new Private();
 
   m_engine = engine;
-  d->m_page = NULL;
+  d->m_page = nullptr;
 
   // Provide graphical feedback to the user while the intial provider load is taking place
   d->m_loadingFrame = addPage(i18n("Welcome"), i18n("Welcome"), TQPixmap(TQString("")));
@@ -258,7 +258,7 @@ void DownloadDialog::addProvider(Provider *p)
   if(!ret) pix = TDEGlobal::iconLoader()->loadIcon("knewstuff", TDEIcon::Panel);
   if (d->m_loadingFrame) {
     delete d->m_loadingFrame;
-    d->m_loadingFrame = NULL;
+    d->m_loadingFrame = nullptr;
   }
   frame = addPage(p->name(), p->name(), pix);
   m_frame = frame;
@@ -409,7 +409,7 @@ void DownloadDialog::slotResult(TDEIO::Job *job)
         {
           addProvider(p);
           slotPage(m_frame);
-          d->m_newproviders[p] = 0;
+          d->m_newproviders[p] = nullptr;
         }
       }
 
@@ -551,7 +551,7 @@ TQListViewItem *DownloadDialog::currentEntryItem()
   if((m_curtab == 1) && (lv_d->selectedItem())) return lv_d->selectedItem();
   if((m_curtab == 2) && (lv_l->selectedItem())) return lv_l->selectedItem();
 
-  return 0;
+  return nullptr;
 }
 
 void DownloadDialog::slotInstall()
@@ -852,7 +852,7 @@ Entry *DownloadDialog::getEntry()
   TQListViewItem *entryItem = currentEntryItem();
 
   if(!entryItem)
-    return 0;
+    return nullptr;
 
   TQString entryName = entryItem->text(0);
 
@@ -862,7 +862,7 @@ Entry *DownloadDialog::getEntry()
     if(e->name(lang) == entryName)
       return e;
 
-  return 0;
+  return nullptr;
 }
 
 void DownloadDialog::slotPage(TQWidget *w)
@@ -988,7 +988,7 @@ void DownloadDialog::slotApply()
 
 void DownloadDialog::open(const TQString& type, const TQString& caption)
 {
-  DownloadDialog d(0, caption);
+  DownloadDialog d(nullptr, caption);
   d.setType(type);
   d.load();
   d.exec();

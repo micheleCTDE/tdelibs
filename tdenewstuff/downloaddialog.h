@@ -156,7 +156,7 @@ class TDE_EXPORT DownloadDialog : public KDialogBase
                     dialog should create an engine on its own
       @param parent the parent window
     */
-    DownloadDialog(Engine *engine, TQWidget *parent = 0);
+    DownloadDialog(Engine *engine, TQWidget *parent = nullptr);
     // ### KDE 4.0: remove and make caption/parent argument optional
 
     /**
@@ -165,7 +165,7 @@ class TDE_EXPORT DownloadDialog : public KDialogBase
 
       @param parent the parent window
     */
-    DownloadDialog(TQWidget *parent = 0);
+    DownloadDialog(TQWidget *parent = nullptr);
     // ### KDE 4.0: remove and make caption/parent argument optional
 
     /**

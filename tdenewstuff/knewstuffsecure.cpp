@@ -36,7 +36,7 @@ using namespace KNS;
 TDENewStuffSecure::TDENewStuffSecure(const TQString &type,  TQWidget *parentWidget)
  : TDENewStuff(type, parentWidget)
 {
-  m_tempDir = 0L;
+  m_tempDir = nullptr;
   connect(engine(), TQ_SIGNAL(uploadFinished(bool)), TQ_SLOT(slotUploadFinished(bool)));
 }
 
@@ -233,7 +233,7 @@ void TDENewStuffSecure::removeTempDirectory()
   {
     TDEIO::NetAccess::del(KURL().fromPathOrURL(m_tempDir->name()), parentWidget());
     delete m_tempDir;
-    m_tempDir = 0L;
+    m_tempDir = nullptr;
   }
 }
 

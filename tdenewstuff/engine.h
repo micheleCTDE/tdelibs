@@ -61,7 +61,7 @@ class TDE_EXPORT Engine : public TQObject
       @param type the Hotstuff data type such as "korganizer/calendar"
       @param parentWidget the parent window
     */
-    Engine( TDENewStuff *newStuff, const TQString &type, TQWidget *parentWidget = 0 );
+    Engine( TDENewStuff *newStuff, const TQString &type, TQWidget *parentWidget = nullptr );
     /**
       Constructor.
 
@@ -70,7 +70,7 @@ class TDE_EXPORT Engine : public TQObject
       @param providerList the URL of the provider list
       @param parentWidget the parent window
     */
-    Engine( TDENewStuff *newStuff, const TQString &type, const TQString &providerList, TQWidget *parentWidget = 0 );
+    Engine( TDENewStuff *newStuff, const TQString &type, const TQString &providerList, TQWidget *parentWidget = nullptr );
 
     /**
       Destructor.

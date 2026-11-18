@@ -37,7 +37,7 @@ TDE_EXPORT TDEAction* standardAction(const TQString& what,
                         const TQObject *recvr,
                         const char *slot,
                         TDEActionCollection* parent,
-                        const char *name = 0);
+                        const char *name = nullptr);
 }
 
 /**
@@ -77,7 +77,7 @@ class TDE_EXPORT TDENewStuff
       @param parentWidget parent widget of dialogs opened by the TDENewStuff
                           engine
     */
-    TDENewStuff( const TQString &type, TQWidget *parentWidget = 0 );
+    TDENewStuff( const TQString &type, TQWidget *parentWidget = nullptr );
     
     /**
       Constructor.
@@ -88,7 +88,7 @@ class TDE_EXPORT TDENewStuff
       @param parentWidget parent widget of dialogs opened by the TDENewStuff
                           engine
     */
-    TDENewStuff( const TQString &type, const TQString &providerList, TQWidget *parentWidget = 0 );
+    TDENewStuff( const TQString &type, const TQString &providerList, TQWidget *parentWidget = nullptr );
     virtual ~TDENewStuff();
 
     /**

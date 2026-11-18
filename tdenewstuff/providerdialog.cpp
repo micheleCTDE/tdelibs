@@ -51,7 +51,7 @@ class ProviderItem : public TDEListViewItem
 
 ProviderDialog::ProviderDialog( Engine *engine, TQWidget *parent ) :
   KDialogBase( Plain, i18n("Hot New Stuff Providers"), Ok | Cancel, Cancel,
-               parent, 0, false, true ),
+               parent, nullptr, false, true ),
   mEngine( engine )
 {
   TQFrame *topPage = plainPage();

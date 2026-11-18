@@ -49,7 +49,7 @@ public:
       @param parentWidget parent widget of dialogs opened by the TDENewStuff
               engine
      */
-    TDENewStuffSecure(const TQString &type,  TQWidget *parentWidget=0);
+    TDENewStuffSecure(const TQString &type,  TQWidget *parentWidget=nullptr);
     virtual ~TDENewStuffSecure();
 
     /** Installs the downloaded resource. Do not call or reimplement directly. 

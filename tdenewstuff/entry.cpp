@@ -39,7 +39,7 @@ class EntryPrivate
   TQMap<TQString,TQString> mNameMap;
 };
 
-static TQPtrDict<EntryPrivate> *d_ptr = 0;
+static TQPtrDict<EntryPrivate> *d_ptr = nullptr;
 
 static EntryPrivate *d(const Entry *e)
 {
@@ -113,7 +113,7 @@ Entry::~Entry()
         if (d_ptr->isEmpty())
         {
             delete d_ptr;
-            d_ptr = 0L;
+            d_ptr = nullptr;
         }
     }
 }

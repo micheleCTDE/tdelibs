@@ -53,12 +53,12 @@ class TDE_EXPORT Provider : public TQObject
     /**
      * Constructor.
      */
-    Provider( TQString type = TQString::null, TQWidget* parent = 0 );
+    Provider( TQString type = TQString::null, TQWidget* parent = nullptr );
 
     /**
      * Constructor with XML feed.
      */
-    Provider( const TQDomElement &, TQString type = TQString::null, TQWidget* parent = 0 );
+    Provider( const TQDomElement &, TQString type = TQString::null, TQWidget* parent = nullptr );
 
     /**
      * Destructor.

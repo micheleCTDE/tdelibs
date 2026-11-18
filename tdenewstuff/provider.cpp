@@ -45,7 +45,7 @@ class ProviderPrivate
   KURL mDownloadUrlDownloads;
 };
 
-static TQPtrDict<ProviderPrivate> *d_ptr_prov = 0;
+static TQPtrDict<ProviderPrivate> *d_ptr_prov = nullptr;
 
 static ProviderPrivate *d_prov(const Provider *p)
 {
@@ -97,7 +97,7 @@ Provider::~Provider()
         if (d_ptr_prov->isEmpty())
         {
             delete d_ptr_prov;
-            d_ptr_prov = 0L;
+            d_ptr_prov = nullptr;
         }
     }
 }
@@ -425,7 +425,7 @@ void ProviderLoader::slotJobResult( TDEIO::Job *job )
 }
 
 void ProviderLoader::providerLoaded() {
-  Provider* prov = NULL;
+  Provider* prov = nullptr;
   bool allLoaded = true;
   for ( prov = mProviders.first(); prov; prov = mProviders.next() ) {
     if (!prov->loaded()) {
