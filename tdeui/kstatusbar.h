@@ -39,7 +39,7 @@ class TDEUI_EXPORT KStatusBarLabel : public TQLabel
 public:
 
 
-  KStatusBarLabel( const TQString& text, int _id, KStatusBar* parent = 0L, const char *name=0L );
+  KStatusBarLabel( const TQString& text, int _id, KStatusBar* parent = nullptr, const char *name=nullptr );
   ~KStatusBarLabel () {}
 
 protected:
@@ -99,7 +99,7 @@ public:
   /**
    *  Constructs a status bar. @p parent is usually TDEMainWindow.
    */
-  KStatusBar( TQWidget* parent = 0L, const char* name = 0L );
+  KStatusBar( TQWidget* parent = nullptr, const char* name = nullptr );
 
   /**
    *  Destructor.

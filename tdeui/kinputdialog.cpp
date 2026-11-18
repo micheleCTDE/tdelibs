@@ -45,8 +45,8 @@ class KInputDialogPrivate
 };
 
 KInputDialogPrivate::KInputDialogPrivate()
-    : m_label( 0L ), m_lineEdit( 0L ), m_intSpinBox( 0L ),
-      m_doubleSpinBox( 0L ), m_comboBox( 0L )
+    : m_label( nullptr ), m_lineEdit( nullptr ), m_intSpinBox( nullptr ),
+      m_doubleSpinBox( nullptr ), m_comboBox( nullptr )
 {
 }
 
@@ -402,7 +402,7 @@ TQStringList KInputDialog::getItemList( const TQString &caption,
   TQStringList result;
   if ( _ok )
   {
-    for (const TQListBoxItem* i = dlg.listBox()->firstItem(); i != 0; i = i->next() )
+    for (const TQListBoxItem* i = dlg.listBox()->firstItem(); i != nullptr; i = i->next() )
       if ( i->isSelected() )
         result.append( i->text() );
   }

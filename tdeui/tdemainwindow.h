@@ -134,9 +134,9 @@ public:
      * \endcode
      **/
 #ifdef qdoc
-    TDEMainWindow( TQWidget* parent = 0, const char *name = 0, WFlags f = WType_TopLevel | WDestructiveClose );
+    TDEMainWindow( TQWidget* parent = nullptr, const char *name = nullptr, WFlags f = WType_TopLevel | WDestructiveClose );
 #else
-    TDEMainWindow( TQWidget* parent = 0, const char *name = 0, WFlags f = (WFlags)(WType_TopLevel | WDestructiveClose) );
+    TDEMainWindow( TQWidget* parent = nullptr, const char *name = nullptr, WFlags f = (WFlags)(WType_TopLevel | WDestructiveClose) );
 #endif
 
     /**
@@ -161,9 +161,9 @@ public:
      * @since 3.2
      */
 #ifdef qdoc
-    TDEMainWindow( int cflags, TQWidget* parent = 0, const char *name = 0, WFlags f = WType_TopLevel | WDestructiveClose );
+    TDEMainWindow( int cflags, TQWidget* parent = nullptr, const char *name = nullptr, WFlags f = WType_TopLevel | WDestructiveClose );
 #else
-    TDEMainWindow( int cflags, TQWidget* parent = 0, const char *name = 0, WFlags f = (WFlags)(WType_TopLevel | WDestructiveClose) );
+    TDEMainWindow( int cflags, TQWidget* parent = nullptr, const char *name = nullptr, WFlags f = (WFlags)(WType_TopLevel | WDestructiveClose) );
 #endif
 
     /**
@@ -410,7 +410,7 @@ public:
      *
      * @return A pointer to the toolbar
      **/
-    TDEToolBar *toolBar( const char *name=0 );
+    TDEToolBar *toolBar( const char *name=nullptr );
 
     /**
      * @return An iterator over the list of all toolbars for this window.

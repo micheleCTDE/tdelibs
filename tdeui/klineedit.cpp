@@ -51,7 +51,7 @@ class KLineEdit::KLineEditPrivate
 public:
     KLineEditPrivate()
     {
-        completionBox = 0L;
+        completionBox = nullptr;
         handleURLDrops = true;
         grabReturnKeyEvents = false;
 
@@ -118,7 +118,7 @@ KLineEdit::KLineEdit( TQWidget *parent, const char *name )
 KLineEdit::~KLineEdit ()
 {
     delete d;
-    d = 0;
+    d = nullptr;
 }
 
 void KLineEdit::init()
@@ -420,7 +420,7 @@ bool KLineEdit::copySqueezedText(bool clipboard) const
          return false;
       TQString t = d->squeezedText;
       t = t.mid(start, end - start);
-      disconnect( TQApplication::clipboard(), TQ_SIGNAL(selectionChanged()), this, 0);
+      disconnect( TQApplication::clipboard(), TQ_SIGNAL(selectionChanged()), this, nullptr);
       TQApplication::clipboard()->setText( t, clipboard ? TQClipboard::Clipboard : TQClipboard::Selection );
       connect( TQApplication::clipboard(), TQ_SIGNAL(selectionChanged()), this,
                TQ_SLOT(clipboardChanged()) );

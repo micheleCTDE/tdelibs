@@ -62,7 +62,7 @@ public:
 };
 
 TDESharedPixmap::TDESharedPixmap()
-    : TQWidget(0L, "shpixmap comm window")
+    : TQWidget(nullptr, "shpixmap comm window")
 {
     d = new TDESharedPixmapPrivate;
     init();
@@ -141,7 +141,7 @@ bool TDESharedPixmap::x11Event(XEvent *event)
 
     int dummy, format;
     unsigned long nitems, ldummy;
-    unsigned char *pixmap_id = 0;
+    unsigned char *pixmap_id = nullptr;
     Atom type;
 
     XGetWindowProperty(tqt_xdisplay(), winId(), ev->property, 0, 1, false,

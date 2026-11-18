@@ -42,7 +42,7 @@ KCursor::KCursor()
 
 TQCursor KCursor::handCursor()
 {
-        static TQCursor *hand_cursor = 0;
+        static TQCursor *hand_cursor = nullptr;
 
         if (!hand_cursor)
         {
@@ -124,7 +124,7 @@ static const char * const working_cursor_xpm[]={
 
 TQCursor KCursor::workingCursor()
 {
-        static TQCursor *working_cursor = 0;
+        static TQCursor *working_cursor = nullptr;
 
         if (!working_cursor)
         {
@@ -256,13 +256,13 @@ KCursorPrivateAutoHideEventFilter::KCursorPrivateAutoHideEventFilter( TQWidget* 
 
 KCursorPrivateAutoHideEventFilter::~KCursorPrivateAutoHideEventFilter()
 {
-    if( m_widget != NULL )
+    if( m_widget )
         m_widget->setMouseTracking( m_wasMouseTracking );
 }
 
 void KCursorPrivateAutoHideEventFilter::resetWidget()
 {
-    m_widget = NULL;
+    m_widget = nullptr;
 }
 
 void KCursorPrivateAutoHideEventFilter::hideCursor()
@@ -354,7 +354,7 @@ bool KCursorPrivateAutoHideEventFilter::eventFilter( TQObject *o, TQEvent *e )
     return false;
 }
 
-KCursorPrivate * KCursorPrivate::s_self = 0L;
+KCursorPrivate * KCursorPrivate::s_self = nullptr;
 
 KCursorPrivate * KCursorPrivate::self()
 {
@@ -386,7 +386,7 @@ void KCursorPrivate::setAutoHideCursor( TQWidget *w, bool enable, bool customEve
 
     if ( enable )
     {
-        if ( m_eventFilters.find( w ) != NULL )
+        if ( m_eventFilters.find( w ) )
             return;
         KCursorPrivateAutoHideEventFilter* filter = new KCursorPrivateAutoHideEventFilter( w );
         m_eventFilters.insert( w, filter );
@@ -398,7 +398,7 @@ void KCursorPrivate::setAutoHideCursor( TQWidget *w, bool enable, bool customEve
     else
     {
         KCursorPrivateAutoHideEventFilter* filter = m_eventFilters.take( w );
-        if ( filter == NULL )
+        if ( !filter )
             return;
         w->removeEventFilter( filter );
         delete filter;
@@ -414,8 +414,8 @@ bool KCursorPrivate::eventFilter( TQObject *o, TQEvent *e )
 
     KCursorPrivateAutoHideEventFilter* filter = m_eventFilters.find( o );
 
-    Q_ASSERT( filter != NULL );
-    if ( filter == NULL )
+    Q_ASSERT(filter);
+    if ( !filter )
         return false;
 
     return filter->eventFilter( o, e );
@@ -425,7 +425,7 @@ void KCursorPrivate::slotWidgetDestroyed( TQObject* o )
 {
     KCursorPrivateAutoHideEventFilter* filter = m_eventFilters.take( o );
 
-    Q_ASSERT( filter != NULL );
+    Q_ASSERT(filter);
 
     filter->resetWidget(); // so that dtor doesn't access it
     delete filter;

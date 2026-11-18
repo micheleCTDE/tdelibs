@@ -52,7 +52,7 @@ public:
   /**
    * Constructor.
    */
-  KAuthIcon(TQWidget *parent = 0, const char *name = 0);
+  KAuthIcon(TQWidget *parent = nullptr, const char *name = nullptr);
   ~KAuthIcon();
 
   virtual TQSize sizeHint() const;
@@ -105,7 +105,7 @@ class TDEUI_EXPORT KRootPermsIcon : public KAuthIcon
   TQ_OBJECT
 
 public:
-  KRootPermsIcon(TQWidget *parent = 0, const char *name = 0);
+  KRootPermsIcon(TQWidget *parent = nullptr, const char *name = nullptr);
   ~KRootPermsIcon();
 
   /**
@@ -138,7 +138,7 @@ class TDEUI_EXPORT KWritePermsIcon : public KAuthIcon
   TQ_PROPERTY( TQString fileName READ fileName WRITE setFileName )
 
 public:
-  KWritePermsIcon(const TQString & fileName, TQWidget *parent = 0, const char *name = 0);
+  KWritePermsIcon(const TQString & fileName, TQWidget *parent = nullptr, const char *name = nullptr);
   ~KWritePermsIcon();
   /**
    * @return whether or not the monitored file is writable.

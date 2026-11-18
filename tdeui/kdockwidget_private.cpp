@@ -33,9 +33,9 @@ KDockSplitter::KDockSplitter(TQWidget *parent, const char *name, Orientation ori
 : TQWidget(parent, name)
 {
   m_dontRecalc=false;
-  divider = 0L;
-  child0 = 0L;
-  child1 = 0L;
+  divider = nullptr;
+  child0 = nullptr;
+  child1 = nullptr;
   fixedWidth0=-1;
   fixedWidth1=-1;
   fixedHeight0=-1;
@@ -73,7 +73,7 @@ void KDockSplitter::activate(TQWidget *c0, TQWidget *c1)
   divider->show();
 
   // without this resize event, things will not work. why exactly? :(
-  resizeEvent(0);
+  resizeEvent(nullptr);
 
 
   KDockWidget* dw0 = (KDockWidget*) child0;
@@ -204,7 +204,7 @@ void KDockSplitter::setupMinMaxSize()
 void KDockSplitter::deactivate()
 {
   if (divider) delete divider;
-  divider = 0L;
+  divider = nullptr;
   initialised= false;
 }
 
@@ -222,7 +222,7 @@ void KDockSplitter::setSeparatorPos(int pos, bool do_resize)
 {
   xpos = pos;
   if (do_resize)
-    resizeEvent(0);
+    resizeEvent(nullptr);
 }
 
 void KDockSplitter::setSeparatorPosX(int pos, bool do_resize)
@@ -253,7 +253,7 @@ void KDockSplitter::resizeEvent(TQResizeEvent *ev)
 //  kdDebug(282)<<"ResizeEvent :"<< ((initialised) ? "initialised":"not initialised")<<", "<< ((ev) ? "real event":"")<<", "<<(isVisible() ?"visible":"")<<endl;
 
   if (initialised) {
-    KDockContainer *dc = 0L;
+    KDockContainer *dc = nullptr;
     KDockWidget *c0 = (KDockWidget*)child0;
     KDockWidget *c1 = (KDockWidget*)child1;
     bool stdHandling=false; // true: if closed or nonoverlap mode. false: overlap mode
@@ -512,7 +512,7 @@ bool KDockSplitter::eventFilter(TQObject *o, TQEvent *e)
           int tmp_xpos = factor * checkValue( mapFromGlobal(mev->globalPos()).y() ) / height();
           if (tmp_xpos != xpos) {
             xpos = tmp_xpos;
-            resizeEvent(0);
+            resizeEvent(nullptr);
             divider->repaint(true);
           }
         }
@@ -528,7 +528,7 @@ bool KDockSplitter::eventFilter(TQObject *o, TQEvent *e)
           int tmp_xpos = factor * checkValue( mapFromGlobal( mev->globalPos()).x() ) / width();
           if (tmp_xpos != xpos) {
             xpos = tmp_xpos;
-            resizeEvent(0);
+            resizeEvent(nullptr);
             divider->repaint(true);
           }
         }
@@ -545,7 +545,7 @@ bool KDockSplitter::eventFilter(TQObject *o, TQEvent *e)
           handled=true; break;
         }
         xpos = factor* checkValue( mapFromGlobal(mev->globalPos()).y() ) / height();
-        resizeEvent(0);
+        resizeEvent(nullptr);
         divider->repaint(true);
       } else {
         if ((fixedWidth0!=-1) || (fixedWidth1!=-1))
@@ -553,7 +553,7 @@ bool KDockSplitter::eventFilter(TQObject *o, TQEvent *e)
           handled=true; break;
         }
         xpos = factor* checkValue( mapFromGlobal(mev->globalPos()).x() ) / width();
-        resizeEvent(0);
+        resizeEvent(nullptr);
         divider->repaint(true);
       }
       handled= true;
@@ -570,7 +570,7 @@ bool KDockSplitter::event( TQEvent* e )
     // change children min/max size. This is needed, otherwise
     // it is possible the divider get's out of bounds.
     setupMinMaxSize();
-    resizeEvent(0);
+    resizeEvent(nullptr);
   }
   return TQWidget::event(e);
 }
@@ -681,7 +681,7 @@ KDockWidgetPrivate::KDockWidgetPrivate()
   ,forcedWidth(-1)
   ,forcedHeight(-1)
   ,isContainer(false)
-  ,container(0)
+  ,container(nullptr)
   ,resizePos(0,0)
   ,resizing(false)
 {
@@ -689,7 +689,7 @@ KDockWidgetPrivate::KDockWidgetPrivate()
   windowType = NET::Normal;
 #endif
 
-  _parent = 0L;
+  _parent = nullptr;
   transient = false;
 }
 

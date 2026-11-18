@@ -49,7 +49,7 @@ public slots:
 signals:
   void closeMe(int);
 public:
-  KDateInternalWeekSelector( TQWidget* parent=0, const char* name=0);
+  KDateInternalWeekSelector( TQWidget* parent=nullptr, const char* name=nullptr);
   int getWeek();
   void setWeek(int week);
 
@@ -90,7 +90,7 @@ public:
   /**
    * The constructor.
    */
-  KDateInternalMonthPicker(const TQDate& date, TQWidget* parent, const char* name=0);
+  KDateInternalMonthPicker(const TQDate& date, TQWidget* parent, const char* name=nullptr);
   /**
    * The destructor.
    */
@@ -148,7 +148,7 @@ public slots:
 signals:
   void closeMe(int);
 public:
-  KDateInternalYearSelector( TQWidget* parent=0, const char* name=0);
+  KDateInternalYearSelector( TQWidget* parent=nullptr, const char* name=nullptr);
   int getYear();
   void setYear(int year);
 
@@ -194,7 +194,7 @@ public:
   /**
    * The contructor. Creates a dialog without buttons.
    */
-  TDEPopupFrame(TQWidget* parent=0, const char*  name=0);
+  TDEPopupFrame(TQWidget* parent=nullptr, const char*  name=nullptr);
   /**
    * The destructor.
    */
@@ -241,7 +241,7 @@ private:
 class TDEUI_EXPORT KDateValidator : public TQValidator
 {
 public:
-    KDateValidator(TQWidget* parent=0, const char* name=0);
+    KDateValidator(TQWidget* parent=nullptr, const char* name=nullptr);
     virtual State validate(TQString&, int&) const;
     virtual void fixup ( TQString & input ) const;
     State date(const TQString&, TQDate&) const;
@@ -270,8 +270,8 @@ public:
     /**
      * The constructor.
      */
-    KDateTable(TQWidget *parent=0, TQDate date=TQDate::currentDate(),
-	       const char* name=0, WFlags f=0);
+    KDateTable(TQWidget *parent=nullptr, TQDate date=TQDate::currentDate(),
+	       const char* name=nullptr, WFlags f=0);
 
     /**
      * The constructor.

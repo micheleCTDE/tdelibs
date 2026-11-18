@@ -46,7 +46,7 @@ class KImageTrackLabel : public TQLabel
     };
 
   public:
-    KImageTrackLabel( TQWidget * parent, const char * name=0, WFlags f=0 );
+    KImageTrackLabel( TQWidget * parent, const char * name=nullptr, WFlags f=0 );
 
   signals:
     void mouseTrack( int mode, const TQMouseEvent *e );
@@ -86,7 +86,7 @@ class TDEAboutContainerBase : public TQWidget
     };
 
   public:
-    TDEAboutContainerBase( int layoutType, TQWidget *parent = 0, char *name = 0 );
+    TDEAboutContainerBase( int layoutType, TQWidget *parent = nullptr, char *name = nullptr );
     virtual void show( void );
     virtual TQSize sizeHint( void ) const;
 

@@ -53,12 +53,12 @@ KService::List m_modules;
 
 static TDECmdLineOptions options[] =
 {
-    { "list", I18N_NOOP("List all possible modules"), 0},
-    { "+module", I18N_NOOP("Configuration module to open"), 0 },
-    { "lang <language>", I18N_NOOP("Specify a particular language"), 0 },
-    { "embed <id>", I18N_NOOP("Embeds the module with buttons in window with id <id>"), 0 },
-    { "embed-proxy <id>", I18N_NOOP("Embeds the module without buttons in window with id <id>"), 0 },
-    { "silent", I18N_NOOP("Do not display main window"), 0 },
+    { "list", I18N_NOOP("List all possible modules"), nullptr},
+    { "+module", I18N_NOOP("Configuration module to open"), nullptr },
+    { "lang <language>", I18N_NOOP("Specify a particular language"), nullptr },
+    { "embed <id>", I18N_NOOP("Embeds the module with buttons in window with id <id>"), nullptr },
+    { "embed-proxy <id>", I18N_NOOP("Embeds the module without buttons in window with id <id>"), nullptr },
+    { "silent", I18N_NOOP("Do not display main window"), nullptr },
     TDECmdLineLastOption
 };
 
@@ -99,7 +99,7 @@ static KService::Ptr locateModule(const TQCString& module)
     if (!service)
     {
         kdWarning(780) << "Could not find module '" << module << "'." << endl;
-        return 0;
+        return nullptr;
     }
 
     // avoid finding random non-TDE applications
@@ -109,7 +109,7 @@ static KService::Ptr locateModule(const TQCString& module)
     if(!TDECModuleLoader::testModule( module ))
     {
         kdDebug(780) << "According to \"" << module << "\"'s test function, it should Not be loaded." << endl;
-        return 0;
+        return nullptr;
     }
 
     return service;
@@ -199,17 +199,17 @@ static void setIcon(TQWidget *w, const TQString &iconName)
 extern "C" TDE_EXPORT int kdemain(int _argc, char *_argv[])
 {
     TDEAboutData aboutData( "tdecmshell", I18N_NOOP("TDE Control Module"),
-                          0,
+                          nullptr,
                           I18N_NOOP("A tool to start single TDE control modules"),
                           TDEAboutData::License_GPL,
                           I18N_NOOP("(c) 1999-2004, The KDE Developers") );
 
     aboutData.addAuthor("Frans Englich", I18N_NOOP("Maintainer"), "frans.englich@kde.org");
-    aboutData.addAuthor("Daniel Molkentin", 0, "molkentin@kde.org");
-    aboutData.addAuthor("Matthias Hoelzer-Kluepfel",0, "hoelzer@kde.org");
-    aboutData.addAuthor("Matthias Elter",0, "elter@kde.org");
-    aboutData.addAuthor("Matthias Ettrich",0, "ettrich@kde.org");
-    aboutData.addAuthor("Waldo Bastian",0, "bastian@kde.org");
+    aboutData.addAuthor("Daniel Molkentin", nullptr, "molkentin@kde.org");
+    aboutData.addAuthor("Matthias Hoelzer-Kluepfel",nullptr, "hoelzer@kde.org");
+    aboutData.addAuthor("Matthias Elter",nullptr, "elter@kde.org");
+    aboutData.addAuthor("Matthias Ettrich",nullptr, "ettrich@kde.org");
+    aboutData.addAuthor("Waldo Bastian",nullptr, "bastian@kde.org");
     
     TDEGlobal::locale()->setMainCatalogue("tdecmshell");
 
@@ -313,7 +313,7 @@ extern "C" TDE_EXPORT int kdemain(int _argc, char *_argv[])
     }
 
     KCMShellMultiDialog *dlg = new KCMShellMultiDialog( dtype, 
-            i18n("Configure - %1").arg(kapp->caption()), 0, "", true );
+            i18n("Configure - %1").arg(kapp->caption()), nullptr, "", true );
 
     for (KService::List::ConstIterator it = modules.begin(); it != modules.end(); ++it)
         dlg->addModule(TDECModuleInfo(*it));

@@ -25,7 +25,7 @@
 #include <kstandarddirs.h>
 #include "tdestyledirs.h"
 
-TDEStyleDirs* TDEStyleDirs::instance = 0;
+TDEStyleDirs* TDEStyleDirs::instance = nullptr;
 
 TDEStyleDirs::TDEStyleDirs()
 {

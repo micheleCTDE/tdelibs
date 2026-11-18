@@ -92,7 +92,7 @@ TDEToolBarButtonPrivate::TDEToolBarButtonPrivate()
     m_iconText    = TDEToolBar::IconOnly;
     m_iconSize    = 0;
 
-    m_parent   = 0;
+    m_parent   = nullptr;
     m_instance = TDEGlobal::instance();
 }
 
@@ -115,7 +115,7 @@ TDEToolBarButton::TDEToolBarButton( TQWidget *_parent, const char *_name )
 TDEToolBarButton::TDEToolBarButton( const TQString& _icon, int _id,
                                 TQWidget *_parent, const char *_name,
                                 const TQString &_txt, TDEInstance *_instance )
-    : TQToolButton( _parent, _name ), d( 0 )
+    : TQToolButton( _parent, _name ), d( nullptr )
 {
   d = new TDEToolBarButtonPrivate();
 
@@ -149,7 +149,7 @@ TDEToolBarButton::TDEToolBarButton( const TQString& _icon, int _id,
 TDEToolBarButton::TDEToolBarButton( const TQPixmap& pixmap, int _id,
                                 TQWidget *_parent, const char *name,
                                 const TQString& txt)
-    : TQToolButton( _parent, name ), d( 0 )
+    : TQToolButton( _parent, name ), d( nullptr )
 {
   d = new TDEToolBarButtonPrivate();
 
@@ -180,7 +180,7 @@ TDEToolBarButton::TDEToolBarButton( const TQPixmap& pixmap, int _id,
 
 TDEToolBarButton::~TDEToolBarButton()
 {
-  delete d; d = 0;
+  delete d; d = nullptr;
 }
 
 void TDEToolBarButton::modeChange()
@@ -719,7 +719,7 @@ void TDEToolBarButton::on(bool flag)
   else
   {
     setDown(flag);
-    leaveEvent((TQEvent *) 0);
+    leaveEvent(nullptr);
   }
   repaint();
 }

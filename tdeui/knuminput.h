@@ -57,14 +57,14 @@ public:
      * @param parent If parent is 0, the new widget becomes a top-level window. If parent is another widget, this widget becomes a child window inside parent. The new widget is deleted when its parent is deleted.
      * @param name The name is sent to the TQObject constructor.
      */
-    KNumInput(TQWidget* parent=0, const char* name=0);
+    KNumInput(TQWidget* parent=nullptr, const char* name=nullptr);
 
     /**
      * @param below A pointer to another KNumInput.
      * @param parent parent widget
      * @param name name of the widget
      */
-    KNumInput(KNumInput* below, TQWidget* parent=0, const char* name=0);
+    KNumInput(KNumInput* below, TQWidget* parent=nullptr, const char* name=nullptr);
     ~KNumInput();
 
     /**
@@ -203,7 +203,7 @@ public:
      * Constructs an input control for integer values
      * with base 10 and initial value 0.
      */
-    KIntNumInput(TQWidget *parent=0, const char *name=0);
+    KIntNumInput(TQWidget *parent=nullptr, const char *name=nullptr);
     /**
      * Constructor
      * It constructs a TQSpinBox that allows the input of integer numbers
@@ -216,7 +216,7 @@ public:
      * @param parent parent TQWidget
      * @param name   internal name for this widget
      */
-    KIntNumInput(int value, TQWidget* parent=0, int base = 10, const char *name=0);
+    KIntNumInput(int value, TQWidget* parent=nullptr, int base = 10, const char *name=nullptr);
 
     /**
      * Constructor
@@ -235,7 +235,7 @@ public:
      * @param parent parent TQWidget
      * @param name   internal name for this widget
      */
-    KIntNumInput(KNumInput* below, int value, TQWidget* parent=0, int base = 10, const char *name=0);
+    KIntNumInput(KNumInput* below, int value, TQWidget* parent=nullptr, int base = 10, const char *name=nullptr);
 
     /**
      * Destructor
@@ -450,7 +450,7 @@ public:
      * Constructs an input control for double values
      * with initial value 0.00.
      */
-    KDoubleNumInput(TQWidget *parent=0, const char *name=0);
+    KDoubleNumInput(TQWidget *parent=nullptr, const char *name=nullptr);
 
     /**
      * @deprecated (value is rounded to a multiple of 1/100)
@@ -460,7 +460,7 @@ public:
      * @param parent parent TQWidget
      * @param name   internal name for this widget
      */
-    KDoubleNumInput(double value, TQWidget *parent=0, const char *name=0) TDE_DEPRECATED;
+    KDoubleNumInput(double value, TQWidget *parent=nullptr, const char *name=nullptr) TDE_DEPRECATED;
 
     /**
      * Constructor
@@ -475,7 +475,7 @@ public:
      * @since 3.1
      */
     KDoubleNumInput(double lower, double upper, double value, double step=0.01,
-		    int precision=2, TQWidget *parent=0, const char *name=0);
+		    int precision=2, TQWidget *parent=nullptr, const char *name=nullptr);
 
     /**
      * destructor
@@ -493,7 +493,7 @@ public:
      * @param  parent parent TQWidget
      * @param  name   internal name for this widget
      **/
-    KDoubleNumInput(KNumInput* below, double value, TQWidget* parent=0, const char* name=0) TDE_DEPRECATED;
+    KDoubleNumInput(KNumInput* below, double value, TQWidget* parent=nullptr, const char* name=nullptr) TDE_DEPRECATED;
 
     /**
      * Constructor
@@ -518,7 +518,7 @@ public:
      */
     KDoubleNumInput(KNumInput* below,
 		    double lower, double upper, double value, double step=0.02,
-		    int precision=2, TQWidget *parent=0, const char *name=0);
+		    int precision=2, TQWidget *parent=nullptr, const char *name=nullptr);
 
     /**
      * @return the current value.
@@ -719,7 +719,7 @@ public:
      *  and a slider, with minimal value 0, maximal value 99, step 1, base 10
      *  and initial value 0.
      */
-    KIntSpinBox( TQWidget *parent=0, const char *name=0);
+    KIntSpinBox( TQWidget *parent=nullptr, const char *name=nullptr);
 
     /**
      *  Constructor.
@@ -736,7 +736,7 @@ public:
      *  @param name   The Name of the widget.
      */
     KIntSpinBox(int lower, int upper, int step, int value, int base = 10,
-                TQWidget* parent = 0, const char* name = 0);
+                TQWidget* parent = nullptr, const char* name = nullptr);
 
     /**
      *  Destructor.
@@ -849,13 +849,13 @@ public:
   /** Constructs a KDoubleSpinBox with parent @p parent and
       default values for range and value (whatever QRangeControl
       uses) and precision (2). */
-  KDoubleSpinBox( TQWidget * parent=0, const char * name=0 );
+  KDoubleSpinBox( TQWidget * parent=nullptr, const char * name=nullptr );
 
   /** Constructs a KDoubleSpinBox with parent @p parent, range
       [ @p lower, @p upper ], lineStep @p step, precision @p
       precision and initial value @p value. */
   KDoubleSpinBox( double lower, double upper, double step, double value,
-		  int precision=2, TQWidget * parent=0, const char * name=0 );
+		  int precision=2, TQWidget * parent=nullptr, const char * name=nullptr );
 
   virtual ~KDoubleSpinBox();
 

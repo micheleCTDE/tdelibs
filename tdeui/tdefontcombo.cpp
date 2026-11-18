@@ -93,7 +93,7 @@ TDEFontListItem::TDEFontListItem(const TQString &fontName, TDEFontCombo *combo)
     : TQListBoxItem(combo->listBox()),
       m_combo(combo),
       m_fontName(fontName),
-      m_font(0),
+      m_font(nullptr),
       m_canPaintName(true)
 {
     setText(fontName);
@@ -242,15 +242,15 @@ void TDEFontCombo::setCurrentFont(const TQString &family)
 
     // nothing matched yet, try a fontconfig reverse lookup and
     // check again to solve an alias
-    FcPattern *pattern = NULL;
-    FcConfig *config = NULL;
+    FcPattern *pattern = nullptr;
+    FcConfig *config = nullptr;
     FcResult result;
     TQString realFamily;
     TQRegExp regExp("[-:]");
     pattern = FcNameParse( (unsigned char*) family.ascii() );
     FcDefaultSubstitute(pattern);
     FcConfigSubstitute (config, pattern, FcMatchPattern);
-    pattern = FcFontMatch(NULL, pattern, &result);
+    pattern = FcFontMatch(nullptr, pattern, &result);
     realFamily = (char*)FcNameUnparse(pattern);
     realFamily.remove(realFamily.find(regExp), realFamily.length());
 

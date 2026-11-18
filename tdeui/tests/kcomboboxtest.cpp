@@ -29,7 +29,7 @@ KComboBoxTest::KComboBoxTest(TQWidget* widget, const char* name )
   // Test for KCombo's KLineEdit destruction
   KComboBox *testCombo = new KComboBox( true, this ); // rw, with KLineEdit
   testCombo->setEditable( false ); // destroys our KLineEdit
-  assert( testCombo->delegate() == 0L );
+  assert( !testCombo->delegate() );
   delete testCombo; // not needed anymore  
   
   // Qt combobox
@@ -158,7 +158,7 @@ KComboBoxTest::~KComboBoxTest()
   if (m_timer)
   {
     delete m_timer;
-    m_timer = 0;
+    m_timer = nullptr;
   }
 }
 

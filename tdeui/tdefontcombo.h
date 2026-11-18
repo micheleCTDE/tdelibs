@@ -48,7 +48,7 @@ public:
      * @param parent The parent widget
      * @param name The object name for the widget
      */
-    TDEFontCombo(TQWidget *parent, const char *name = 0);
+    TDEFontCombo(TQWidget *parent, const char *name = nullptr);
     /**
      * Constructor that takes an already initialzed font list
      *
@@ -56,7 +56,7 @@ public:
      * @param parent The parent widget
      * @param name The object name for the widget
      */
-    TDEFontCombo(const TQStringList &fonts, TQWidget *parent, const char *name = 0);
+    TDEFontCombo(const TQStringList &fonts, TQWidget *parent, const char *name = nullptr);
     /**
      * Destructor
      */

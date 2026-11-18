@@ -69,7 +69,7 @@ public:
      * The parent, name and f arguments are passed to the QFrame
      * constructor.
      */
-    QXEmbed( TQWidget *parent=0, const char *name=0, WFlags f = 0 );
+    QXEmbed( TQWidget *parent=nullptr, const char *name=nullptr, WFlags f = 0 );
 
     /**
      * Destructor. Cleans up the focus if necessary.

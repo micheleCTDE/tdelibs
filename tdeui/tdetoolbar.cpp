@@ -88,8 +88,8 @@ public:
 
         m_enableContext  = true;
 
-        m_parent         = NULL;
-        m_xmlguiClient   = 0;
+        m_parent         = nullptr;
+        m_xmlguiClient   = nullptr;
 
         oldPos = TQt::DockUnmanaged;
 
@@ -230,7 +230,7 @@ void TDEToolBar::init( bool readConfig, bool honorStyle )
 
     setFullSize( true );
     d->m_honorStyle = honorStyle;
-    context = 0;
+    context = nullptr;
     layoutTimer = new TQTimer( this );
     connect( layoutTimer, TQ_SIGNAL( timeout() ),
              this, TQ_SLOT( rebuildLayout() ) );
@@ -259,7 +259,7 @@ void TDEToolBar::init( bool readConfig, bool honorStyle )
 int TDEToolBar::insertButton(const TQString& icon, int id, bool enabled,
                             const TQString& text, int index, TDEInstance *_instance )
 {
-    TDEToolBarButton *button = new TDEToolBarButton( icon, id, this, 0, text, _instance );
+    TDEToolBarButton *button = new TDEToolBarButton( icon, id, this, nullptr, text, _instance );
 
     insertWidgetInternal( button, index, id );
     button->setEnabled( enabled );
@@ -272,7 +272,7 @@ int TDEToolBar::insertButton(const TQString& icon, int id, const char *signal,
                             const TQObject *receiver, const char *slot,
                             bool enabled, const TQString& text, int index, TDEInstance *_instance )
 {
-    TDEToolBarButton *button = new TDEToolBarButton( icon, id, this, 0, text, _instance);
+    TDEToolBarButton *button = new TDEToolBarButton( icon, id, this, nullptr, text, _instance);
     insertWidgetInternal( button, index, id );
     button->setEnabled( enabled );
     connect( button, signal, receiver, slot );
@@ -284,7 +284,7 @@ int TDEToolBar::insertButton(const TQString& icon, int id, const char *signal,
 int TDEToolBar::insertButton(const TQPixmap& pixmap, int id, bool enabled,
                             const TQString& text, int index )
 {
-    TDEToolBarButton *button = new TDEToolBarButton( pixmap, id, this, 0, text);
+    TDEToolBarButton *button = new TDEToolBarButton( pixmap, id, this, nullptr, text);
     insertWidgetInternal( button, index, id );
     button->setEnabled( enabled );
     doConnections( button );
@@ -297,7 +297,7 @@ int TDEToolBar::insertButton(const TQPixmap& pixmap, int id, const char *signal,
                             bool enabled, const TQString& text,
                             int index )
 {
-    TDEToolBarButton *button = new TDEToolBarButton( pixmap, id, this, 0, text);
+    TDEToolBarButton *button = new TDEToolBarButton( pixmap, id, this, nullptr, text);
     insertWidgetInternal( button, index, id );
     button->setEnabled( enabled );
     connect( button, signal, receiver, slot );
@@ -309,7 +309,7 @@ int TDEToolBar::insertButton(const TQPixmap& pixmap, int id, const char *signal,
 int TDEToolBar::insertButton(const TQString& icon, int id, TQPopupMenu *popup,
                             bool enabled, const TQString &text, int index )
 {
-    TDEToolBarButton *button = new TDEToolBarButton( icon, id, this, 0, text );
+    TDEToolBarButton *button = new TDEToolBarButton( icon, id, this, nullptr, text );
     insertWidgetInternal( button, index, id );
     button->setEnabled( enabled );
     button->setPopup( popup );
@@ -321,7 +321,7 @@ int TDEToolBar::insertButton(const TQString& icon, int id, TQPopupMenu *popup,
 int TDEToolBar::insertButton(const TQPixmap& pixmap, int id, TQPopupMenu *popup,
                             bool enabled, const TQString &text, int index )
 {
-    TDEToolBarButton *button = new TDEToolBarButton( pixmap, id, this, 0, text );
+    TDEToolBarButton *button = new TDEToolBarButton( pixmap, id, this, nullptr, text );
     insertWidgetInternal( button, index, id );
     button->setEnabled( enabled );
     button->setPopup( popup );
@@ -337,7 +337,7 @@ int TDEToolBar::insertLined (const TQString& text, int id,
                             const TQString& toolTipText,
                             int size, int index )
 {
-    KLineEdit *lined = new KLineEdit ( this, 0 );
+    KLineEdit *lined = new KLineEdit ( this, nullptr );
     if ( !toolTipText.isEmpty() )
         TQToolTip::add( lined, toolTipText );
     if ( size > 0 )
@@ -431,14 +431,14 @@ KAnimWidget *TDEToolBar::animatedWidget( int id )
 {
     Id2WidgetMap::Iterator it = id2widget.find( id );
     if ( it == id2widget.end() )
-        return 0;
+        return nullptr;
     KAnimWidget *aw = dynamic_cast<KAnimWidget *>(*it);
     if ( aw )
         return aw;
     TQObjectList *l = queryList( "KAnimWidget" );
     if ( !l || !l->first() ) {
         delete l;
-        return 0;
+        return nullptr;
     }
 
     for ( TQObject *o = l->first(); o; o = l->next() ) {
@@ -451,7 +451,7 @@ KAnimWidget *TDEToolBar::animatedWidget( int id )
     }
 
     delete l;
-    return 0;
+    return nullptr;
 }
 
 
@@ -614,7 +614,7 @@ KComboBox * TDEToolBar::getCombo(int id)
 {
     Id2WidgetMap::Iterator it = id2widget.find( id );
     if ( it == id2widget.end() )
-        return 0;
+        return nullptr;
     return dynamic_cast<KComboBox *>( *it );
 }
 
@@ -623,7 +623,7 @@ KLineEdit * TDEToolBar::getLined (int id)
 {
     Id2WidgetMap::Iterator it = id2widget.find( id );
     if ( it == id2widget.end() )
-        return 0;
+        return nullptr;
     return dynamic_cast<KLineEdit *>( *it );
 }
 
@@ -632,7 +632,7 @@ TDEToolBarButton * TDEToolBar::getButton (int id)
 {
     Id2WidgetMap::Iterator it = id2widget.find( id );
     if ( it == id2widget.end() )
-        return 0;
+        return nullptr;
     return dynamic_cast<TDEToolBarButton *>( *it );
 }
 
@@ -643,7 +643,7 @@ void TDEToolBar::alignItemRight (int id, bool right )
     if ( it == id2widget.end() )
         return;
     if ( rightAligned && !right && (*it) == rightAligned )
-        rightAligned = 0;
+        rightAligned = nullptr;
     if ( (*it) && right )
         rightAligned = (*it);
 }
@@ -652,7 +652,7 @@ void TDEToolBar::alignItemRight (int id, bool right )
 TQWidget *TDEToolBar::getWidget (int id)
 {
     Id2WidgetMap::Iterator it = id2widget.find( id );
-    return ( it == id2widget.end() ) ? 0 : (*it);
+    return it == id2widget.end() ? nullptr : *it;
 }
 
 
@@ -1289,7 +1289,7 @@ void TDEToolBar::childEvent( TQChildEvent *e )
         } else {
             removeWidgetInternal( w );
         }
-        if ( isVisibleTo( 0 ) )
+        if ( isVisibleTo( nullptr ) )
         {
             layoutTimer->start( 50, true );
             TQBoxLayout *l = boxLayout();
@@ -2149,7 +2149,7 @@ void TDEToolBar::slotContextAboutToShow()
   }
 
   // try to find "configure toolbars" action
-  TDEAction *configureAction = 0;
+  TDEAction *configureAction = nullptr;
   const char* actionName = KStdAction::name(KStdAction::ConfigureToolbars);
   if ( d->m_xmlguiClient )
     configureAction = d->m_xmlguiClient->actionCollection()->action(actionName);
@@ -2225,7 +2225,7 @@ void TDEToolBar::slotContextAboutToHide()
       kmw->toolBarMenuAction()->unplug(context);
 
   // Unplug the configure toolbars action too, since it's afterwards anyway
-  TDEAction *configureAction = 0;
+  TDEAction *configureAction = nullptr;
   const char* actionName = KStdAction::name(KStdAction::ConfigureToolbars);
   if ( d->m_xmlguiClient )
     configureAction = d->m_xmlguiClient->actionCollection()->action(actionName);
@@ -2236,7 +2236,7 @@ void TDEToolBar::slotContextAboutToHide()
 
   TQPtrListIterator<TQWidget> it( widgets );
   TQWidget *wdg;
-  while ( ( wdg = it.current() ) != 0 ) {
+  while (( wdg = it.current() ) != nullptr) {
     if ( wdg->inherits( "TQToolButton" ) )
       static_cast<TQToolButton*>( wdg )->setDown( false );
     ++it;

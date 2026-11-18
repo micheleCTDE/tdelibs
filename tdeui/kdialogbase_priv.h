@@ -33,8 +33,8 @@ class TDEUI_EXPORT KDialogBaseButton : public KPushButton
   TQ_OBJECT
 
   public:
-    KDialogBaseButton( const KGuiItem &text, int key, TQWidget *parent=0,
-                       const char *name=0 );
+    KDialogBaseButton( const KGuiItem &text, int key, TQWidget *parent=nullptr,
+                       const char *name=nullptr );
     inline int id();
 
   private:
@@ -50,7 +50,7 @@ class TDEUI_EXPORT KDialogBaseTile : public TQObject
   TQ_OBJECT
 
   public:
-    KDialogBaseTile( TQObject *parent=0, const char *name=0 );
+    KDialogBaseTile( TQObject *parent=nullptr, const char *name=nullptr );
     ~KDialogBaseTile();
 
     void set( const TQPixmap *pix );

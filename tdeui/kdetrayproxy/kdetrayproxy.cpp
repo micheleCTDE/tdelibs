@@ -175,7 +175,7 @@ void KDETrayProxy::withdrawWindow( Window w )
         struct timeval tm;
         tm.tv_sec = 0;
         tm.tv_usec = 10 * 1000; // 10ms
-        select(0, NULL, NULL, NULL, &tm);
+        select(0, nullptr, nullptr, nullptr, &tm);
         }
     }
 

@@ -57,7 +57,7 @@ public:
      * If \a listView is null then the widget will be disabled until a listview
      * is set with setListView().
      */
-    TDEListViewSearchLine(TQWidget *parent = 0, TDEListView *listView = 0, const char *name = 0);
+    TDEListViewSearchLine(TQWidget *parent = nullptr, TDEListView *listView = nullptr, const char *name = nullptr);
 
     /**
      * Constructs a TDEListViewSearchLine without any TDEListView to filter. The
@@ -198,7 +198,7 @@ private:
      * It makes a recursive call to all children.  It returns true if at least
      * one item in the subtree with the given root item is visible.
      */
-    bool checkItemParentsVisible(TQListViewItem *item, TQListViewItem *highestHiddenParent = 0);
+    bool checkItemParentsVisible(TQListViewItem *item, TQListViewItem *highestHiddenParent = nullptr);
 
 private slots:
     void itemAdded(TQListViewItem *item) const;
@@ -225,8 +225,8 @@ public:
      * Creates a TDEListViewSearchLineWidget for \a listView with \a parent as the
      * parent with and \a name.
      */
-    TDEListViewSearchLineWidget(TDEListView *listView = 0, TQWidget *parent = 0,
-                              const char *name = 0);
+    TDEListViewSearchLineWidget(TDEListView *listView = nullptr, TQWidget *parent = nullptr,
+                              const char *name = nullptr);
 
     /**
      * Destroys the TDEListViewSearchLineWidget

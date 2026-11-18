@@ -93,7 +93,7 @@ public:
    * Constructs a green, round LED widget which will initially
    * be turned on.
    */
-  KLed(TQWidget *parent=0, const char *name=0);
+  KLed(TQWidget *parent=nullptr, const char *name=nullptr);
   /**
    * Constructor with the ledcolor, the parent widget, and the name.
    *
@@ -104,7 +104,7 @@ public:
    * @param name     Will be handed over to TQWidget.
    * @short Constructor
    */
-  KLed(const TQColor &col, TQWidget *parent=0, const char *name=0);
+  KLed(const TQColor &col, TQWidget *parent=nullptr, const char *name=nullptr);
 
   /**
    * Constructor with the ledcolor, ledstate, ledlook,
@@ -121,7 +121,7 @@ public:
    * @short Constructor
    */
   KLed(const TQColor& col, KLed::State state, KLed::Look look, KLed::Shape shape,
-       TQWidget *parent=0, const char *name=0);
+       TQWidget *parent=nullptr, const char *name=nullptr);
 
 
   /**

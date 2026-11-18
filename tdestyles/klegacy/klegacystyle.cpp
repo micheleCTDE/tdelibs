@@ -138,7 +138,7 @@ static int eventbox_ptr       = 8;
 // will cache them, to save the overhead of loading the image from disk each
 // time it's needed
 static const int imageCacheSize = 61;
-static TQDict<TQImage> *imageCache = 0;
+static TQDict<TQImage> *imageCache = nullptr;
 
 
 class KLegacy {
@@ -267,7 +267,7 @@ private:
 public:
     GtkObject(GtkObject *parent, const char *name)
 	: TQObject(parent, name)
-    { d = 0; }
+    { d = nullptr; }
 
     GtkObject *find(TQRegExp &) const;
 
@@ -293,7 +293,7 @@ static TQPixmap *drawImage(TQImage *image, int width, int height,
 			  KLegacyBorder border, bool scale)
 {
     if ((! image) || (image->isNull()) || (width < 1) || (height < 1)) {
-	return (TQPixmap *) 0;
+	return nullptr;
     }
 
     TQPixmap *pixmap = new TQPixmap(width, height);
@@ -745,7 +745,7 @@ static GtkObject *initialize(TQPtrDict<GtkObject> &dict) {
 
 
 KLegacyImageData *GtkObject::getImageData(KLegacyImageDataKey key, const TQString &detail) {
-    KLegacyImageData *imagedata = 0;
+    KLegacyImageData *imagedata = nullptr;
 
     if (styleData()) {
 	TQPtrListIterator<KLegacyImageData> it(styleData()->imageList);
@@ -914,7 +914,7 @@ TQPixmap *GtkObject::draw(KLegacyImageData *imagedata, int width, int height) {
 	return pixmap;
     }
 
-    TQPixmap *main = 0, *overlay = 0;
+    TQPixmap *main = nullptr, *overlay = nullptr;
 
     if (! imagedata->file.isNull()) {
 	TQImage *image = imageCache->find(imagedata->file);
@@ -969,7 +969,7 @@ TQPixmap *GtkObject::draw(KLegacyImageData *imagedata, int width, int height) {
     }
 
     if (sz.isEmpty()) {
-	return (TQPixmap *) 0;
+	return nullptr;
     }
 
     pixmap = new TQPixmap(sz);
@@ -1015,7 +1015,7 @@ TQPixmap *GtkObject::draw(KLegacyImageData *imagedata, int width, int height) {
 
     if (! TQPixmapCache::insert(pixmapKey, pixmap)) {
 	delete pixmap;
-	pixmap = (TQPixmap *) 0;
+	pixmap = nullptr;
     }
 
     return pixmap;
@@ -1120,12 +1120,12 @@ KLegacyStylePrivate::KLegacyStylePrivate()
 KLegacyStylePrivate::~KLegacyStylePrivate() {
     if (imageCache) {
 	delete imageCache;
-	imageCache = 0;
+	imageCache = nullptr;
     }
 
     if (gtktree) {
 	delete gtktree;
-	gtktree = 0;
+	gtktree = nullptr;
     }
 }
 
@@ -1888,7 +1888,7 @@ void KLegacyStyle::polish(TQWidget *widget) {
 	(! widget->ownPalette()))
 	widget->setBackgroundMode(TQWidget::X11ParentRelative);
 
-    TQMetaObject *metaobject = 0;
+    TQMetaObject *metaobject = nullptr;
     TQString detail;
     KLegacyImageDataKey key;
     key.cachekey = 0;
@@ -2711,13 +2711,13 @@ void KLegacyStyle::drawScrollBarControls(TQPainter *p, const TQScrollBar *scroll
     TQPixmap *groove_pm = gobj->draw(groove_id, scrollbar->width(), scrollbar->height());
 
     if ((! groove_pm) || (groove_pm->isNull())) {
-	groove_pm = 0;
+	groove_pm = nullptr;
     }
 
     TQPixmap *slider_pm = gobj->draw(slider_id, slider.width(), slider.height());
 
     if ((! slider_pm) || (slider_pm->isNull())) {
-	slider_pm = 0;
+	slider_pm = nullptr;
     }
 
     TQPixmap buf(scrollbar->size());

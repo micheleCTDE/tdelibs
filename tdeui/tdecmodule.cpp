@@ -38,7 +38,7 @@ class TDECModulePrivate
 {
 public:
     TDECModulePrivate():
-        _about( 0 ),
+        _about( nullptr ),
         _useRootOnlyMsg( false ),
         _hasOwnInstance( true ),
         _unmanagedWidgetChangeState( false )
@@ -75,7 +75,7 @@ TDECModule::TDECModule(TQWidget *parent, const char *name, const TQStringList &)
 }
 
 TDECModule::TDECModule(TDEInstance *instance, TQWidget *parent, const TQStringList & )
-    : TQWidget(parent, instance ? instance->instanceName().data() : 0)
+    : TQWidget(parent, instance ? instance->instanceName().data() : nullptr)
 {
     init();
     d->_instance = instance;

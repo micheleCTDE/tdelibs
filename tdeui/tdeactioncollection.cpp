@@ -43,17 +43,17 @@ class TDEActionCollection::TDEActionCollectionPrivate
 public:
   TDEActionCollectionPrivate()
   {
-    m_instance = 0;
+    m_instance = nullptr;
     //m_bOneTDEAccelOnly = false;
     //m_iWidgetCurrent = 0;
     m_bAutoConnectShortcuts = true;
-    m_widget = 0;
-    m_tdeaccel = m_builderTDEAccel = 0;
+    m_widget = nullptr;
+    m_tdeaccel = m_builderTDEAccel = nullptr;
     m_dctHighlightContainers.setAutoDelete( true );
     m_highlight = false;
-    m_currentHighlightAction = 0;
+    m_currentHighlightAction = nullptr;
     m_statusCleared = true;
-    m_parentGUIClient = 0L;
+    m_parentGUIClient = nullptr;
   }
 
   TDEInstance *m_instance;
@@ -127,7 +127,7 @@ TDEActionCollection::TDEActionCollection( const TDEActionCollection &copy )
 #endif // KDE 4: remove end
 
 TDEActionCollection::TDEActionCollection( const char *name, const KXMLGUIClient *parent )
-    : TQObject( 0L, name )
+    : TQObject( nullptr, name )
 {
   d = new TDEActionCollectionPrivate;
   d->m_parentGUIClient=parent;
@@ -141,12 +141,12 @@ TDEActionCollection::~TDEActionCollection()
   for ( TQAsciiDictIterator<TDEAction> it( d->m_actionDict ); it.current(); ++it ) {
     TDEAction* pAction = it.current();
     if ( pAction->m_parentCollection == this )
-      pAction->m_parentCollection = 0L;
+      pAction->m_parentCollection = nullptr;
   }
 
   delete d->m_tdeaccel;
   delete d->m_builderTDEAccel;
-  delete d; d = 0;
+  delete d; d = nullptr;
 }
 
 void TDEActionCollection::setWidget( TQWidget* w )
@@ -203,7 +203,7 @@ void TDEActionCollection::prepareXMLUnplug()
 	if( d->m_builderTDEAccel ) {
 		unplugShortcuts( d->m_builderTDEAccel );
 		delete d->m_builderTDEAccel;
-		d->m_builderTDEAccel = 0;
+		d->m_builderTDEAccel = nullptr;
 	}
 }
 
@@ -345,10 +345,10 @@ TDEAction* TDEActionCollection::_take( TDEAction* action )
 
   TDEAction *a = d->m_actionDict.take( name );
   if ( !a || a != action )
-      return 0;
+      return nullptr;
 
   if ( a->m_parentCollection == this )
-      a->m_parentCollection = 0;
+      a->m_parentCollection = nullptr;
 
   emit removed( action );
 
@@ -372,7 +372,7 @@ TDEAccel* TDEActionCollection::builderTDEAccel() const    { return d->m_builderT
 
 TDEAction* TDEActionCollection::action( const char* name, const char* classname ) const
 {
-  TDEAction* pAction = 0;
+  TDEAction* pAction = nullptr;
 
   if ( !classname && name )
     pAction = d->m_actionDict[ name ];
@@ -569,7 +569,7 @@ void TDEActionCollection::slotMenuAboutToHide()
 {
     if ( d->m_currentHighlightAction )
         emit actionHighlighted( d->m_currentHighlightAction, false );
-    d->m_currentHighlightAction = 0;
+    d->m_currentHighlightAction = nullptr;
 
     if ( !d->m_statusCleared )
         emit clearStatusText();
@@ -587,7 +587,7 @@ void TDEActionCollection::slotToolBarButtonHighlighted( int id, bool highlight )
 
   if ( !action )
   {
-      d->m_currentHighlightAction = 0;
+      d->m_currentHighlightAction = nullptr;
       // use tooltip groups for toolbar status text stuff instead (Simon)
 //      emit clearStatusText();
       return;
@@ -599,7 +599,7 @@ void TDEActionCollection::slotToolBarButtonHighlighted( int id, bool highlight )
     d->m_currentHighlightAction = action;
   else
   {
-    d->m_currentHighlightAction = 0;
+    d->m_currentHighlightAction = nullptr;
 //    emit clearStatusText();
   }
 }
@@ -614,14 +614,14 @@ TDEAction *TDEActionCollection::findAction( TQWidget *container, int id )
   TQPtrList<TDEAction> *actionList = d->m_dctHighlightContainers[ reinterpret_cast<void *>( container ) ];
 
   if ( !actionList )
-    return 0;
+    return nullptr;
 
   TQPtrListIterator<TDEAction> it( *actionList );
   for (; it.current(); ++it )
     if ( it.current()->isPlugged( container, id ) )
       return it.current();
 
-  return 0;
+  return nullptr;
 }
 
 const KXMLGUIClient *TDEActionCollection::parentGUIClient() const

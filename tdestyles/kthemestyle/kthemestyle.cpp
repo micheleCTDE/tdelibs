@@ -154,7 +154,7 @@ public:
             return new KThemeStyle( fi.dirPath(), fi.fileName() );
         }
 
-        return 0;
+        return nullptr;
     }
 };
 
@@ -318,7 +318,7 @@ TQRect KThemeStyle::subRect(SubRect sr, const TQStyleControlElementData &ceData,
         const TQCheckBox* cb = static_cast<const TQCheckBox*>(widget);
 
         //Only checkbox, no label
-        if (cb->text().isEmpty() && (cb->pixmap() == 0) )
+        if (cb->text().isEmpty() && !cb->pixmap())
         {
             TQRect bounding = cb->rect();
 
@@ -404,7 +404,7 @@ int KThemeStyle::pixelMetric ( PixelMetric metric, const TQStyleControlElementDa
 
 
 KThemeStyle::KThemeStyle( const TQString& configDir, const TQString &configFile )
-        : KThemeBase( configDir, configFile ), paletteSaved( false ), polishLock( false ), menuCache( 0 ), vsliderCache( 0 ),
+        : KThemeBase( configDir, configFile ), paletteSaved( false ), polishLock( false ), menuCache( nullptr ), vsliderCache( nullptr ),
          brushHandle( 0 ), brushHandleSet( false ), kickerMode( false )
 {
     mtfstyle = TQStyleFactory::create( "Motif" );
@@ -1102,7 +1102,7 @@ void KThemeStyle::drawPrimitive ( PrimitiveElement pe, TQPainter * p, const TQSt
             {
                 int x, y, w, h;
                 r.rect( &x, &y, &w, &h );
-                int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, NULL, NULL);
+                int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, nullptr, nullptr);
                 bool reverse = TQApplication::reverseLayout();
 
                 int cx = reverse ? x + w - checkcol : x;
@@ -1115,7 +1115,7 @@ void KThemeStyle::drawPrimitive ( PrimitiveElement pe, TQPainter * p, const TQSt
             {
                 int x, y, w, h;
                 r.rect( &x, &y, &w, &h );
-                int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, NULL, NULL);
+                int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, nullptr, nullptr);
                 bool reverse = TQApplication::reverseLayout();
 
                 int cx = reverse ? x + w - checkcol : x;
@@ -1251,14 +1251,14 @@ void KThemeStyle::drawControl( ControlElement element,
                     // Text shadow
                     for ( i = 0; i < 2; i++ )
                         drawItem( p, TQRect( x + i + 1, y + 1, w, h ), AlignCenter | ShowPrefix,
-                                  button->colorGroup(), button->isEnabled(), NULL,
+                                  button->colorGroup(), button->isEnabled(), nullptr,
                                   button->text(), -1,
                                   active ? &button->colorGroup().dark() : &button->colorGroup().mid() );
 
                     // Normal Text
                     for ( i = 0; i < 2; i++ )
                         drawItem( p, TQRect( x + i, y, w, h ), AlignCenter | ShowPrefix,
-                                  button->colorGroup(), true, i == 0 ? button->pixmap() : NULL,
+                                  button->colorGroup(), true, i == 0 ? button->pixmap() : nullptr,
                                   button->text(), -1,
                                   active ? &button->colorGroup().light() : &button->colorGroup().buttonText() );
                 }
@@ -1504,7 +1504,7 @@ void KThemeStyle::drawControl( ControlElement element,
                 bool enabled = (mi? mi->isEnabled():true);
                 bool checkable = (elementFlags & CEF_IsCheckable);
                 bool active = how & Style_Active;
-                bool etchtext = styleHint( SH_EtchDisabledText, ceData, elementFlags, TQStyleOption::Default, 0, 0 );
+                bool etchtext = styleHint( SH_EtchDisabledText, ceData, elementFlags, TQStyleOption::Default, nullptr, nullptr );
                 bool reverse = TQApplication::reverseLayout();
 
                 const TQColorGroup& cg_ours = *colorGroup( cg, active ? MenuItemDown : MenuItem );

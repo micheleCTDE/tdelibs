@@ -8,7 +8,7 @@
 
 
 KLedTest::KLedTest(TQWidget* parent)
-  : TQWidget(parent, 0),
+  : TQWidget(parent, nullptr),
     LedWidth(16),
     LedHeight(10),
     Grid(3),

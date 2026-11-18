@@ -41,10 +41,10 @@ class TDEIconView::TDEIconViewPrivate
 public:
     TDEIconViewPrivate() {
         mode = TDEIconView::Execute;
-        fm = 0L;
+        fm = nullptr;
         doAutoSelect = true;
         textHeight = 0;
-        dragHoldItem = 0L;
+        dragHoldItem = nullptr;
     }
     TDEIconView::Mode mode;
     bool doAutoSelect;
@@ -71,7 +71,7 @@ TDEIconView::TDEIconView( TQWidget *parent, const char *name, WFlags f )
         kapp->addKipcEventMask( KIPC::SettingsChanged );
     }
 
-    m_pCurrentItem = 0L;
+    m_pCurrentItem = nullptr;
 
     m_pAutoSelect = new TQTimer( this );
     connect( m_pAutoSelect, TQ_SIGNAL( timeout() ),
@@ -118,7 +118,7 @@ void TDEIconView::slotOnViewport()
         viewport()->unsetCursor();
 
     m_pAutoSelect->stop();
-    m_pCurrentItem = 0L;
+    m_pCurrentItem = nullptr;
 }
 
 void TDEIconView::slotSettingsChanged(int category)
@@ -343,7 +343,7 @@ void TDEIconView::contentsDragEnterEvent( TQDragEnterEvent *e )
 void TDEIconView::contentsDragLeaveEvent( TQDragLeaveEvent *e )
 {
     d->dragHoldTimer.stop();
-    d->dragHoldItem = 0L;
+    d->dragHoldItem = nullptr;
     TQIconView::contentsDragLeaveEvent( e );
 }
 
@@ -363,7 +363,7 @@ void TDEIconView::contentsDropEvent( TQDropEvent* e )
 void TDEIconView::slotDragHoldTimeout()
 {
     TQIconViewItem *tmp = d->dragHoldItem;
-    d->dragHoldItem = 0L;
+    d->dragHoldItem = nullptr;
 
     emit held( tmp );
 }
@@ -373,7 +373,7 @@ void TDEIconView::takeItem( TQIconViewItem * item )
     if ( item == d->dragHoldItem )
     {
         d->dragHoldTimer.stop();
-        d->dragHoldItem = 0L;
+        d->dragHoldItem = nullptr;
     }
 
     TQIconView::takeItem( item );
@@ -382,7 +382,7 @@ void TDEIconView::takeItem( TQIconViewItem * item )
 void TDEIconView::cancelPendingHeldSignal()
 {
     d->dragHoldTimer.stop();
-    d->dragHoldItem = 0L;
+    d->dragHoldItem = nullptr;
 }
 
 void TDEIconView::wheelEvent( TQWheelEvent *e )
@@ -401,7 +401,7 @@ void TDEIconView::wheelEvent( TQWheelEvent *e )
 void TDEIconView::setFont( const TQFont &font )
 {
     delete d->fm;
-    d->fm = 0L;
+    d->fm = nullptr;
     TQIconView::setFont( font );
 }
 
@@ -461,8 +461,8 @@ class TDEIconViewItem::TDEIconViewItemPrivate
 
 void TDEIconViewItem::init()
 {
-    m_wordWrap = 0L;
-    d = 0L;
+    m_wordWrap = nullptr;
+    d = nullptr;
     calcRect();
 }
 
@@ -487,7 +487,7 @@ void TDEIconViewItem::calcRect( const TQString& text_ )
     if ( !iconView() )
         return;
     delete m_wordWrap;
-    m_wordWrap = 0L;
+    m_wordWrap = nullptr;
 #ifndef NDEBUG // be faster for the end-user, such a bug will have been fixed before hand :)
     if ( !iconView()->inherits("TDEIconView") )
     {

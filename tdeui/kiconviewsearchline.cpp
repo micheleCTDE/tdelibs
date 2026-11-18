@@ -39,7 +39,7 @@ class TDEIconViewSearchLine::TDEIconViewSearchLinePrivate
 {
 public:
   TDEIconViewSearchLinePrivate() :
-    iconView( 0 ),
+    iconView( nullptr ),
     caseSensitive( DEFAULT_CASESENSITIVE ),
     activeSearch( false ),
     queuedSearches( 0 ) {}
@@ -59,15 +59,15 @@ TDEIconViewSearchLine::TDEIconViewSearchLine( TQWidget *parent,
 					  const char *name ) :
   KLineEdit( parent, name )
 {
-  d = NULL;
+  d = nullptr;
   init( iconView );
 }
 
 TDEIconViewSearchLine::TDEIconViewSearchLine( TQWidget *parent, const char *name ) :
   KLineEdit( parent, name )
 {
-  d = NULL;
-  init( NULL );
+  d = nullptr;
+  init( nullptr );
 }
 
 TDEIconViewSearchLine::~TDEIconViewSearchLine()
@@ -96,18 +96,18 @@ void TDEIconViewSearchLine::updateSearch( const TQString &s )
 
 	d->search = s.isNull() ? text() : s;
 	TQIconViewItem *currentItem = d->iconView->currentItem();
-	TQIconViewItem *item = NULL;
+	TQIconViewItem *item = nullptr;
 
 	// Remove Non-Matching items, add them to the hidden list
 	TQIconViewItem *i = d->iconView->firstItem();
-	while ( i != NULL ) {
+	while ( i != nullptr ) {
 		item = i;
 		i = i->nextItem(); // Point to next, otherwise will loose it.
 		if ( ! itemMatches( item, d->search ) ) {
 			hideItem( item );
 
 			if ( item == currentItem )
-				currentItem = NULL; // It's not in iconView anymore.
+				currentItem = nullptr; // It's not in iconView anymore.
 		}
 		else {
 			showItem( item );
@@ -116,7 +116,7 @@ void TDEIconViewSearchLine::updateSearch( const TQString &s )
 
 	d->iconView->sort(); // This also arranges items in grid
 
-	if ( currentItem != NULL )
+	if ( currentItem )
 		d->iconView->ensureItemVisible( currentItem );
 }
 
@@ -126,10 +126,10 @@ void TDEIconViewSearchLine::clear()
 		return; // disabled
 
 	// Clear hidden list, give items back to TQIconView, if it still exists
-	TQIconViewItem *item = NULL;
+	TQIconViewItem *item = nullptr;
 
 	TQIconViewItem *i = d->iconView->firstItem();
-	while ( i != NULL ) {
+	while ( i != nullptr ) {
 		item = i;
 		i = i->nextItem(); // Point to next, otherwise will loose it.
 		showItem( item );
@@ -151,13 +151,13 @@ void TDEIconViewSearchLine::setCaseSensitive( bool cs )
 
 void TDEIconViewSearchLine::setIconView( TQIconView *iv )
 {
-  if ( d->iconView != NULL )
+  if ( d->iconView )
     disconnect( d->iconView, TQ_SIGNAL( destroyed() ),
 		this,        TQ_SLOT(   iconViewDeleted() ) );
 
   d->iconView = iv;
 
-  if ( iv != NULL )
+  if ( iv )
     {
       connect( d->iconView, TQ_SIGNAL( destroyed() ),
 	       this,        TQ_SLOT(   iconViewDeleted() ) );
@@ -176,7 +176,7 @@ bool TDEIconViewSearchLine::itemMatches( const TQIconViewItem *item,
   if ( s.isEmpty() )
     return true;
 
-  if ( item == NULL )
+  if ( !item )
     return false;
 
   TQString itemtext = item->text();
@@ -193,7 +193,7 @@ void TDEIconViewSearchLine::init( TQIconView *iconView )
   connect( this, TQ_SIGNAL( textChanged( const TQString & ) ),
 	   this, TQ_SLOT(   queueSearch( const TQString & ) ) );
 
-  if ( iconView != NULL )
+  if ( iconView )
     {
       connect( iconView, TQ_SIGNAL( destroyed() ),
 	       this,     TQ_SLOT(   iconViewDeleted() ) );
@@ -205,7 +205,7 @@ void TDEIconViewSearchLine::init( TQIconView *iconView )
 
 void TDEIconViewSearchLine::hideItem( TQIconViewItem *item )
 {
-  if ( ( item == NULL ) || ( d->iconView == NULL ) )
+  if ( !item || !d->iconView )
     return;
 
   item->setVisible(false);
@@ -213,7 +213,7 @@ void TDEIconViewSearchLine::hideItem( TQIconViewItem *item )
 
 void TDEIconViewSearchLine::showItem( TQIconViewItem *item )
 {
-  if ( d->iconView == NULL )
+  if ( !d->iconView )
     {
       kdDebug() << __FILE__ << ":" << __LINE__ <<
 	"showItem() could not be called while there's no iconView set." <<
@@ -253,7 +253,7 @@ void TDEIconViewSearchLine::activateSearch()
  *****************************************************************************/
 void TDEIconViewSearchLine::iconViewDeleted()
 {
-  d->iconView = NULL;
+  d->iconView = nullptr;
   setEnabled( false );
 }
 

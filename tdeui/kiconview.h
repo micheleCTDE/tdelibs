@@ -47,7 +47,7 @@ class TDEUI_EXPORT TDEIconView : public TQIconView
   TQ_PROPERTY( Mode mode READ mode WRITE setMode )
 
 public:
-  TDEIconView( TQWidget *parent = 0, const char *name = 0, WFlags f = 0 );
+  TDEIconView( TQWidget *parent = nullptr, const char *name = nullptr, WFlags f = 0 );
 
   ~TDEIconView();
 

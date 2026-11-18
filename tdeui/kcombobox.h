@@ -165,7 +165,7 @@ public:
     * @param parent The parent object of this widget
     * @param name The name of this widget
     */
-    KComboBox( TQWidget *parent=0, const char *name=0 );
+    KComboBox( TQWidget *parent=nullptr, const char *name=nullptr );
 
     /**
     * Constructs a "read-write" or "read-only" combo box depending on
@@ -176,7 +176,7 @@ public:
     * @param parent The parent object of this widget.
     * @param name The name of this widget.
     */
-    KComboBox( bool rw, TQWidget *parent=0, const char *name=0 );
+    KComboBox( bool rw, TQWidget *parent=nullptr, const char *name=nullptr );
 
     /**
     * Destructor.
@@ -562,7 +562,7 @@ public:
      * @p parent the parent object of this widget.
      * @p name the name of this widget.
      */
-    KHistoryCombo( TQWidget *parent = 0L, const char *name = 0L );
+    KHistoryCombo( TQWidget *parent = nullptr, const char *name = nullptr );
 
     // ### merge these two constructors
     /**
@@ -572,7 +572,7 @@ public:
      * contents of the combobox.
      */
     KHistoryCombo( bool useCompletion,
-		   TQWidget *parent = 0L, const char *name = 0L );
+		   TQWidget *parent = nullptr, const char *name = nullptr );
 
     /**
      * Destructs the combo, the completion-object and the pixmap-provider
@@ -801,7 +801,7 @@ class TDEUI_EXPORT KHistoryComboEditor : public KDialogBase
     TQ_OBJECT
 
 public:
-    KHistoryComboEditor( const TQStringList& entries, TQWidget *parent = 0L );
+    KHistoryComboEditor( const TQStringList& entries, TQWidget *parent = nullptr );
     ~KHistoryComboEditor();
 
 signals:

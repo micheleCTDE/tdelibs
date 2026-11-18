@@ -59,7 +59,7 @@ class TDEUI_EXPORT TDEFontRequester : public TQWidget
      * @param onlyFixed Only display fonts which have fixed-width character
      *        sizes.
      */
-    TDEFontRequester( TQWidget *parent=0L, const char *name=0L,
+    TDEFontRequester( TQWidget *parent=nullptr, const char *name=nullptr,
         bool onlyFixed=false );
 
     /**

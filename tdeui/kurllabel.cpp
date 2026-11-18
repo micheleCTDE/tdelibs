@@ -39,7 +39,7 @@ public:
       LinkColor (TDEGlobalSettings::linkColor()),
       HighlightedLinkColor (TQt::red),
       Tip(url),
-      Cursor (0L),
+      Cursor (nullptr),
       Underline (true),
       UseTips (false),
       Glow (true),
@@ -193,7 +193,7 @@ const TQString& KURLLabel::url () const
 void KURLLabel::unsetCursor ()
 {
 	delete d->Cursor;
-	d->Cursor = 0;
+	d->Cursor = nullptr;
 }
 
 void KURLLabel::setCursor ( const TQCursor& cursor )

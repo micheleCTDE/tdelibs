@@ -38,7 +38,7 @@ class TDEConfigDialog::TDEConfigDialogPrivate
 {
 public:
   TDEConfigDialogPrivate(KDialogBase::DialogType t)
-  : shown(false), type(t), manager(0) { }
+  : shown(false), type(t), manager(nullptr) { }
 
   bool shown;
   KDialogBase::DialogType type;
@@ -168,7 +168,7 @@ bool TDEConfigDialog::showDialog(const char* name)
   TDEConfigDialog *dialog = exists(name);
   if(dialog)
     dialog->show();
-  return (dialog != NULL);
+  return dialog;
 }
 
 void TDEConfigDialog::updateButtons()

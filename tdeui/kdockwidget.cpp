@@ -104,7 +104,7 @@ KDockMainWindow::KDockMainWindow( TQWidget* parent, const char *name, WFlags f)
 {
   TQString new_name = TQString(name) + TQString("_DockManager");
   dockManager = new KDockManager( this, new_name.latin1() );
-  mainDockWidget = 0L;
+  mainDockWidget = nullptr;
 }
 
 KDockMainWindow::~KDockMainWindow()
@@ -482,10 +482,10 @@ KDockWidget::KDockWidget( KDockManager* dockManager, const char* name, const TQP
 #else
 : TQWidget( parent, name, f )
 #endif
-  ,formerBrotherDockWidget(0L)
+  ,formerBrotherDockWidget(nullptr)
   ,currentDockPos(DockNone)
   ,formerDockPos(DockNone)
-  ,widget(0L)
+  ,widget(nullptr)
   ,pix(new TQPixmap(pixmap))
   ,prevSideDockPosBeforeDrag(DockNone)
   ,isGroup(false)
@@ -504,7 +504,7 @@ KDockWidget::KDockWidget( KDockManager* dockManager, const char* name, const TQP
   eDocking = DockFullDocking;
   sDocking = DockFullSite;
 
-  header = 0L;
+  header = nullptr;
   setHeader( new KDockWidgetHeader( this, "AutoCreatedDockHeader" ) );
 
   if( strCaption.isNull() )
@@ -520,7 +520,7 @@ KDockWidget::KDockWidget( KDockManager* dockManager, const char* name, const TQP
   isTabGroup = false;
   d->isContainer =false;
   setIcon( pixmap);
-  widget = 0L;
+  widget = nullptr;
 
   TQObject::connect(this, TQ_SIGNAL(hasUndocked()), manager->main, TQ_SLOT(slotDockWidgetUndocked()) );
   applyToWidget( parent, TQPoint(0,0) );
@@ -566,7 +566,7 @@ KDockWidget::~KDockWidget()
   manager->childDock->remove(this);
   delete pix;
   delete d; // destroy private data
-  d=0;
+  d=nullptr;
 }
 
 void KDockWidget::paintEvent(TQPaintEvent* pe)
@@ -722,15 +722,15 @@ void KDockWidget::setLatestKDockContainer(TQWidget* container)
 		if (dynamic_cast<KDockContainer*>(container))
 			d->container=container;
 		else
-			d->container=0;
+			d->container=nullptr;
 	}
 }
 
 TQWidget* KDockWidget::latestKDockContainer()
 {
-	if (!(d->container)) return 0;
+	if (!d->container) return nullptr;
 	if (dynamic_cast<KDockContainer*>(d->container.operator->())) return d->container;
-	return 0;
+	return nullptr;
 }
 
 
@@ -871,7 +871,7 @@ void KDockWidget::setDockWindowTransient (TQWidget *parent, bool transientEnable
 }
 
 TQWidget *KDockWidget::transientTo() {
-	if (d->transient && d->_parent) return d->_parent; else return 0;
+	if (d->transient && d->_parent) return d->_parent; else return nullptr;
 }
 
 bool KDockWidget::event( TQEvent *event )
@@ -887,7 +887,7 @@ bool KDockWidget::event( TQEvent *event )
       d->pendingFocusInEvent = false;
       break;
     case TQEvent::ChildRemoved:
-      if ( widget == ((TQChildEvent*)event)->child() ) widget = 0L;
+      if ( widget == ((TQChildEvent*)event)->child() ) widget = nullptr;
       break;
     case TQEvent::Show:
       if ( widget ) widget->show();
@@ -919,8 +919,8 @@ bool KDockWidget::event( TQEvent *event )
 
 KDockWidget *KDockWidget::findNearestDockWidget(DockPosition pos)
 {
-	if (!parent()) return 0;
-	if (!parent()->inherits("KDockSplitter")) return 0;
+	if (!parent()) return nullptr;
+	if (!parent()->inherits("KDockSplitter")) return nullptr;
 	Orientation orientation=((pos==DockLeft) || (pos==DockRight)) ? TQt::Vertical:TQt::Horizontal;
 		if (((KDockSplitter*)(parent()))->orientation()==orientation)
 		{
@@ -940,14 +940,14 @@ KDockWidget *KDockWidget::findNearestDockWidget(DockPosition pos)
 		else
 		return (static_cast<KDockWidget*>(parent()->parent())->findNearestDockWidget(pos));
 
-	return 0;
+	return nullptr;
 }
 
 
 KDockWidget* KDockWidget::manualDock( KDockWidget* target, DockPosition dockPos, int spliPos, TQPoint pos, bool check, int tabIndex )
 {
   if (this == target)
-    return 0L;  // docking to itself not possible
+    return nullptr;  // docking to itself not possible
 
 //  kdDebug(282)<<"manualDock called "<<endl;
   bool success = true; // tested flag
@@ -966,7 +966,7 @@ KDockWidget* KDockWidget::manualDock( KDockWidget* target, DockPosition dockPos,
       kdDebug(282) << "KDockWidget::manualDock(): fix splitter position: " << spliPos << endl;
   }
 
-  KDockWidget *tmpTarget = 0;
+  KDockWidget *tmpTarget = nullptr;
   switch (dockPos) {
 	case DockLeft:
 		tmpTarget=dockManager()->d->leftContainer;
@@ -981,7 +981,7 @@ KDockWidget* KDockWidget::manualDock( KDockWidget* target, DockPosition dockPos,
 		tmpTarget=dockManager()->d->topContainer;
 		break;
 	default:
-		tmpTarget = 0;
+		tmpTarget = nullptr;
   }
 
   //If we're not the target, and the target is our dock manager's main window
@@ -1010,7 +1010,7 @@ KDockWidget* KDockWidget::manualDock( KDockWidget* target, DockPosition dockPos,
    * then attempt to dock back to ourselves. */
   if ( !success ){
     // try to make another manualDock
-    KDockWidget* dock_result = 0L;
+    KDockWidget* dock_result = nullptr;
     if ( target && !check ){
       KDockWidget::DockPosition another__dockPos = KDockWidget::DockNone;
       switch ( dockPos ){
@@ -1160,7 +1160,7 @@ KDockWidget* KDockWidget::manualDock( KDockWidget* target, DockPosition dockPos,
   else {
     // if to dock not to the center of the target dockwidget,
     // dock to newDock
-    KDockSplitter* panner = 0L;
+    KDockSplitter* panner = nullptr;
     if ( dockPos == KDockWidget::DockTop  || dockPos == KDockWidget::DockBottom ) panner = new KDockSplitter( newDock, "_dock_split_", TQt::Horizontal, spliPos );
     if ( dockPos == KDockWidget::DockLeft || dockPos == KDockWidget::DockRight  ) panner = new KDockSplitter( newDock, "_dock_split_", TQt::Vertical , spliPos );
     newDock->setWidget( panner );
@@ -1201,9 +1201,9 @@ KDockWidget* KDockWidget::manualDock( KDockWidget* target, DockPosition dockPos,
       KDockSplitter* sp = (KDockSplitter*)parentDock;
       sp->deactivate();
       if ( sp->getFirst() == target )
-        sp->activate( newDock, 0L );
+        sp->activate( newDock, nullptr );
       else
-        sp->activate( 0L, newDock );
+        sp->activate( nullptr, newDock );
     }
   }
 
@@ -1217,18 +1217,18 @@ KDockWidget* KDockWidget::manualDock( KDockWidget* target, DockPosition dockPos,
 
 KDockTabGroup* KDockWidget::parentDockTabGroup() const
 {
-  if ( !parent() ) return 0L;
+  if ( !parent() ) return nullptr;
   TQWidget* candidate = parentWidget()->parentWidget();
   if ( candidate && candidate->inherits("KDockTabGroup") ) return (KDockTabGroup*)candidate;
-  return 0L;
+  return nullptr;
 }
 
 TQWidget *KDockWidget::parentDockContainer() const
 {
-  if (!parent()) return 0L;
+  if (!parent()) return nullptr;
   TQWidget* candidate = parentWidget()->parentWidget();
   if (candidate && dynamic_cast<KDockContainer*>(candidate)) return candidate;
-  return 0L;
+  return nullptr;
 }
 
 
@@ -1280,7 +1280,7 @@ void KDockWidget::toDesktop()
       p.setX( 0 );
    if( p.y( ) < 0 )
       p.setY( 0 );
-   manualDock( 0, DockDesktop, 50, p );
+   manualDock( nullptr, DockDesktop, 50, p );
 }
 
 KDockWidget::DockPosition KDockWidget::currentDockPosition() const
@@ -1321,7 +1321,7 @@ void KDockWidget::undock()
     target->setDockWindowTransient(wantTransient,wantTransient);
  */
     setFormerBrotherDockWidget((KDockWidget*)parentTab->page(0));
-    applyToWidget( 0L );
+    applyToWidget( nullptr );
     if ( parentTab->count() == 1 ){
 
       // last subdock widget in the tab control
@@ -1330,7 +1330,7 @@ void KDockWidget::undock()
 /*      TQWidget *wantTransient=parentTab->transientTo();
       target->setDockWindowTransient(wantTransient,wantTransient);*/
 
-      lastTab->applyToWidget( 0L );
+      lastTab->applyToWidget( nullptr );
       lastTab->move( parentTab->mapToGlobal(parentTab->frameGeometry().topLeft()) );
 
       // KDockTabGroup always have a parent that is a KDockWidget
@@ -1352,7 +1352,7 @@ void KDockWidget::undock()
             else
               emit ((KDockWidget*)split->getAnother(parentOfTab))->docking( parentOfTab, KDockWidget::DockTop );
           } else {
-            split->activate( 0L, lastTab );
+            split->activate( nullptr, lastTab );
             if ( ((KDockWidget*)split->parent())->splitterOrientation == TQt::Vertical )
               emit ((KDockWidget*)split->getAnother(parentOfTab))->docking( parentOfTab, KDockWidget::DockRight );
             else
@@ -1387,7 +1387,7 @@ void KDockWidget::undock()
 		  dc->undockWidget(this);
 		  setFormerBrotherDockWidget(dc->parentDockWidget());
 	  }
-	  applyToWidget( 0L );
+	  applyToWidget( nullptr );
   }
    if (!undockedFromContainer) {
 /*********************************************************************************************/
@@ -1398,11 +1398,11 @@ void KDockWidget::undock()
       KDockWidget* secondWidget = (KDockWidget*)parentSplitterOfDockWidget->getAnother( this );
       KDockWidget* group        = (KDockWidget*)parentSplitterOfDockWidget->parentWidget();
       setFormerBrotherDockWidget(secondWidget);
-      applyToWidget( 0L );
+      applyToWidget( nullptr );
       group->hide();
 
       if ( !group->parentWidget() ){
-        secondWidget->applyToWidget( 0L, group->frameGeometry().topLeft() );
+        secondWidget->applyToWidget( nullptr, group->frameGeometry().topLeft() );
         secondWidget->resize( group->width(), group->height() );
       } else {
         TQWidget* obj = group->parentWidget();
@@ -1414,7 +1414,7 @@ void KDockWidget::undock()
           if ( parentOfGroup->getFirst() == group )
             parentOfGroup->activate( secondWidget );
           else
-            parentOfGroup->activate( 0L, secondWidget );
+            parentOfGroup->activate( nullptr, secondWidget );
         }
       }
       secondWidget->currentDockPos = group->currentDockPos;
@@ -1430,7 +1430,7 @@ void KDockWidget::undock()
     } else {
       if (!d->pendingDtor) {
         // don't reparent in the dtor of this
-        applyToWidget( 0L );
+        applyToWidget( nullptr );
       }
     }
 /*********************************************************************************************/
@@ -1569,7 +1569,7 @@ void KDockWidget::loseFormerBrotherDockWidget()
   if( formerBrotherDockWidget )
     TQObject::disconnect( formerBrotherDockWidget, TQ_SIGNAL(iMBeingClosed()),
                          this, TQ_SLOT(loseFormerBrotherDockWidget()) );
-  formerBrotherDockWidget = 0L;
+  formerBrotherDockWidget = nullptr;
   repaint();
 }
 
@@ -1581,7 +1581,7 @@ void KDockWidget::dockBack()
     TQObjectList* cl = queryList("KDockWidget");
     TQObjectListIt it( *cl );
     TQObject * obj;
-    while ( !found && (obj=it.current()) != 0 ) {
+    while ( !found && (obj=it.current()) != nullptr ) {
       ++it;
       TQWidget* widg = (TQWidget*)obj;
       if( widg == formerBrotherDockWidget)
@@ -1592,7 +1592,7 @@ void KDockWidget::dockBack()
     if( !found) {
       // can dock back to the former brother dockwidget
       manualDock( formerBrotherDockWidget, formerDockPos, d->splitPosInPercent, TQPoint(0,0), false, d->index);
-      formerBrotherDockWidget = 0L;
+      formerBrotherDockWidget = nullptr;
       makeDockVisible();
       return;
     }
@@ -1600,7 +1600,7 @@ void KDockWidget::dockBack()
 
   // else dockback to the dockmainwindow (default behavior)
   manualDock( ((KDockMainWindow*)manager->main)->getMainDockWidget(), formerDockPos, d->splitPosInPercent, TQPoint(0,0), false, d->index);
-  formerBrotherDockWidget = 0L;
+  formerBrotherDockWidget = nullptr;
   if (parent())
     makeDockVisible();
 }
@@ -1619,10 +1619,10 @@ bool KDockWidget::isDockBackPossible() const
 KDockManager::KDockManager( TQWidget* mainWindow , const char* name )
 :TQObject( mainWindow, name )
   ,main(mainWindow)
-  ,currentDragWidget(0L)
-  ,currentMoveWidget(0L)
-  ,childDockWidgetList(0L)
-  ,autoCreateDock(0L)
+  ,currentDragWidget(nullptr)
+  ,currentMoveWidget(nullptr)
+  ,childDockWidgetList(nullptr)
+  ,autoCreateDock(nullptr)
   ,storeW(0)
   ,storeH(0)
   ,dragging(false)
@@ -1632,7 +1632,7 @@ KDockManager::KDockManager( TQWidget* mainWindow , const char* name )
   d = new KDockManagerPrivate;
 
   d->readyToDrag = false;
-  d->mainDockWidget=0;
+  d->mainDockWidget=nullptr;
 
 #ifndef NO_KDE2
   d->splitterOpaqueResize = TDEGlobalSettings::opaqueResize();
@@ -1684,7 +1684,7 @@ KDockManager::~KDockManager()
   }
   delete childDock;
   delete d;
-  d=0;
+  d=nullptr;
 }
 
 void KDockManager::activate()
@@ -1706,7 +1706,7 @@ bool KDockManager::eventFilter( TQObject *obj, TQEvent *event )
 {
 
   if ( obj->inherits("KDockWidgetAbstractHeaderDrag") ){
-    KDockWidget* pDockWdgAtCursor = 0L;
+    KDockWidget* pDockWdgAtCursor = nullptr;
     KDockWidget* curdw = ((KDockWidgetAbstractHeaderDrag*)obj)->dockWidget();
     switch ( event->type() ){
       case TQEvent::MouseButtonDblClick:
@@ -1726,7 +1726,7 @@ bool KDockManager::eventFilter( TQObject *obj, TQEvent *event )
             tqApp->processOneEvent();
 
             currentDragWidget = curdw;
-            currentMoveWidget = 0L;
+            currentMoveWidget = nullptr;
             childDockWidgetList = new TQWidgetList();
             childDockWidgetList->append( curdw );
             findChildDockWidget( curdw, childDockWidgetList );
@@ -1758,9 +1758,9 @@ bool KDockManager::eventFilter( TQObject *obj, TQEvent *event )
               TQPoint p = curdw->mapToGlobal(TQPoint(0,0));
               d->dragRect.moveTopLeft(p);
               drawDragRectangle();
-              currentDragWidget = 0L;
+              currentDragWidget = nullptr;
               delete childDockWidgetList;
-              childDockWidgetList = 0L;
+              childDockWidgetList = nullptr;
           }
           dragging = false;
           dropCancel = true;
@@ -1840,38 +1840,38 @@ KDockWidget* KDockManager::findDockWidgetAt( const TQPoint& pos )
   dropCancel = true;
 
   if (!currentDragWidget)
-    return 0L; // pointer access safety
+    return nullptr; // pointer access safety
 
-  if (currentDragWidget->eDocking == (int)KDockWidget::DockNone ) return 0L;
+  if (currentDragWidget->eDocking == (int)KDockWidget::DockNone ) return nullptr;
 
   TQWidget* p = TQApplication::widgetAt( pos );
   if ( !p ) {
     dropCancel = false;
-    return 0L;
+    return nullptr;
   }
 #if defined(_OS_WIN32_) || defined(Q_OS_WIN32)
   p = p->topLevelWidget();
 #endif
-  TQWidget* w = 0L;
+  TQWidget* w = nullptr;
   findChildDockWidget( w, p, p->mapFromGlobal(pos) );
   if ( !w ){
     if ( !p->inherits("KDockWidget") ) {
-      return 0L;
+      return nullptr;
     }
     w = p;
   }
-  if ( tqt_find_obj_child( w, "KDockSplitter", "_dock_split_" ) ) return 0L;
-  if ( tqt_find_obj_child( w, "KDockTabGroup", "_dock_tab" ) ) return 0L;
-  if (dynamic_cast<KDockContainer*>(w)) return 0L;
+  if ( tqt_find_obj_child( w, "KDockSplitter", "_dock_split_" ) ) return nullptr;
+  if ( tqt_find_obj_child( w, "KDockTabGroup", "_dock_tab" ) ) return nullptr;
+  if (dynamic_cast<KDockContainer*>(w)) return nullptr;
 
-  if (!childDockWidgetList) return 0L;
-  if ( childDockWidgetList->find(w) != -1 ) return 0L;
-  if ( currentDragWidget->isGroup && ((KDockWidget*)w)->parentDockTabGroup() ) return 0L;
+  if (!childDockWidgetList) return nullptr;
+  if ( childDockWidgetList->find(w) != -1 ) return nullptr;
+  if ( currentDragWidget->isGroup && ((KDockWidget*)w)->parentDockTabGroup() ) return nullptr;
 
   KDockWidget* www = (KDockWidget*)w;
-  if ( www->sDocking == (int)KDockWidget::DockNone ) return 0L;
+  if ( www->sDocking == (int)KDockWidget::DockNone ) return nullptr;
   if( !www->widget )
-    return 0L;
+    return nullptr;
 
   KDockWidget::DockPosition curPos = KDockWidget::DockDesktop;
   TQPoint cpos  = www->mapFromGlobal( pos );
@@ -1893,9 +1893,9 @@ KDockWidget* KDockManager::findDockWidgetAt( const TQPoint& pos )
         } else
             curPos = KDockWidget::DockCenter;
 
-  if ( !(www->sDocking & (int)curPos) ) return 0L;
-  if ( !(currentDragWidget->eDocking & (int)curPos) ) return 0L;
-  if ( www->manager != this ) return 0L;
+  if ( !(www->sDocking & (int)curPos) ) return nullptr;
+  if ( !(currentDragWidget->eDocking & (int)curPos) ) return nullptr;
+  if ( www->manager != this ) return nullptr;
 
   dropCancel = false;
   return www;
@@ -2013,7 +2013,7 @@ void KDockManager::cancelDrop()
   TQApplication::restoreOverrideCursor();
 
   delete childDockWidgetList;
-  childDockWidgetList = 0L;
+  childDockWidgetList = nullptr;
 
   d->dragRect = TQRect();  // cancel drawing
   drawDragRectangle();    // only the old rect will be deleted
@@ -2028,7 +2028,7 @@ void KDockManager::drop()
   TQApplication::restoreOverrideCursor();
 
   delete childDockWidgetList;
-  childDockWidgetList = 0L;
+  childDockWidgetList = nullptr;
 
   if ( dropCancel ) return;
   if ( !currentMoveWidget && (!(currentDragWidget->eDocking & (int)KDockWidget::DockDesktop)) ) {
@@ -2352,7 +2352,7 @@ void KDockManager::readConfig(TQDomElement &base)
         if (!boolEntry(childEl, "hasParent")) {
             TQRect r = rectEntry(childEl, "geometry");
             obj = getDockWidgetFromName(stringEntry(childEl, "name"));
-            obj->applyToWidget(0);
+            obj->applyToWidget(nullptr);
             obj->setGeometry(r);
             if (boolEntry(childEl, "visible"))
                 obj->TQWidget::show();
@@ -2370,7 +2370,7 @@ void KDockManager::readConfig(TQDomElement &base)
         TQDomElement childEl = n.toElement();
         if (childEl.isNull()) continue;
 
-        KDockWidget *obj = 0;
+        KDockWidget *obj = nullptr;
 
 	if (childEl.tagName() == "dockContainer") {
 
@@ -2436,7 +2436,7 @@ void KDockManager::readConfig(TQDomElement &base)
         if (!boolEntry(childEl, "hasParent")) {
             TQRect r = rectEntry(childEl, "geometry");
             obj = getDockWidgetFromName(stringEntry(childEl, "name"));
-            obj->applyToWidget(0);
+            obj->applyToWidget(nullptr);
             obj->setGeometry(r);
             if (boolEntry(childEl, "visible"))
                 obj->TQWidget::show();
@@ -2457,7 +2457,7 @@ void KDockManager::readConfig(TQDomElement &base)
         if (childEl.tagName() != "dock" && childEl.tagName() != "tabGroup")
             continue;
 
-        KDockWidget *obj = 0;
+        KDockWidget *obj = nullptr;
 
         if (!boolEntry(childEl, "hasParent")) {
             // Read a common toplevel dock widget
@@ -2519,7 +2519,7 @@ void KDockManager::removeFromAutoCreateList(KDockWidget* pDockWidget)
 void KDockManager::finishReadDockConfig()
 {
     delete autoCreateDock;
-    autoCreateDock = 0;
+    autoCreateDock = nullptr;
 }
 
 void KDockManager::setReadDockConfigMode(int mode)
@@ -2711,12 +2711,12 @@ void KDockManager::readConfig( TDEConfig* c, TQString group )
     TQString oname = nameList.current();
     c->setGroup( group );
     TQString type = c->readEntry( oname + ":type" );
-    obj = 0L;
+    obj = nullptr;
 
     if ( type == "NULL_DOCK" || c->readEntry( oname + ":parent") == "___null___" ){
       TQRect r = c->readRectEntry( oname + ":geometry" );
       obj = getDockWidgetFromName( oname );
-      obj->applyToWidget( 0L );
+      obj->applyToWidget( nullptr );
       obj->setGeometry(r);
 
       c->setGroup( group );
@@ -2749,7 +2749,7 @@ void KDockManager::readConfig( TDEConfig* c, TQString group )
     TQString oname = nameList.current();
     c->setGroup( group );
     TQString type = c->readEntry( oname + ":type" );
-    obj = 0L;
+    obj = nullptr;
 
     if ( type == "GROUP" ){
       KDockWidget* first = getDockWidgetFromName( c->readEntry( oname + ":first_name" ) );
@@ -2767,7 +2767,7 @@ void KDockManager::readConfig( TDEConfig* c, TQString group )
 
     if ( type == "TAB_GROUP" ){
       TQStrList list;
-      KDockWidget* tabDockGroup = 0L;
+      KDockWidget* tabDockGroup = nullptr;
       c->readListEntry( oname+":tabNames", list );
       KDockWidget* d1 = getDockWidgetFromName( list.first() );
       list.next();
@@ -2805,7 +2805,7 @@ void KDockManager::readConfig( TDEConfig* c, TQString group )
     TQString oname = nameList.current();
     c->setGroup( group );
     TQString type = c->readEntry( oname + ":type" );
-    obj = 0L;
+    obj = nullptr;
 
     if ( type == "NULL_DOCK" || c->readEntry( oname + ":parent") == "___null___" ){
       obj = getDockWidgetFromName( oname );
@@ -2886,7 +2886,7 @@ KDockWidget* KDockManager::getDockWidgetFromName( const TQString& dockName )
     if ( TQString(obj->name()) == dockName ) return obj;
   }
 
-  KDockWidget* autoCreate = 0L;
+  KDockWidget* autoCreate = nullptr;
   if ( autoCreateDock ){
     kdDebug(282)<<"Autocreating dock: "<<dockName<<endl;
     autoCreate = new KDockWidget( this, dockName.latin1(), TQPixmap(TQString("")) );
@@ -2958,7 +2958,7 @@ KDockWidget* KDockManager::findWidgetParentDock( TQWidget* w ) const
 {
   TQObjectListIt it( *childDock );
   KDockWidget * dock;
-  KDockWidget * found = 0L;
+  KDockWidget * found = nullptr;
 
   while ( (dock=(KDockWidget*)it.current()) ) {
     ++it;
@@ -2991,8 +2991,8 @@ void KDockManager::drawDragRectangle()
 
     bool isOverMainWdg = false;
     bool unclipped;
-    KDockMainWindow* pMain = 0L;
-    KDockWidget* pTLDockWdg = 0L;
+    KDockMainWindow* pMain = nullptr;
+    KDockWidget* pTLDockWdg = nullptr;
     TQWidget* topWdg;
     if (pDockWdgAtRect->topLevelWidget() == main) {
       isOverMainWdg = true;
@@ -3050,7 +3050,7 @@ KDockArea::KDockArea( TQWidget* parent, const char *name)
 {
   TQString new_name = TQString(name) + TQString("_DockManager");
   dockManager = new KDockManager( this, new_name.latin1() );
-  mainDockWidget = 0L;
+  mainDockWidget = nullptr;
 }
 
 KDockArea::~KDockArea()
@@ -3105,12 +3105,12 @@ void KDockArea::resizeEvent(TQResizeEvent *rsize)
 #ifndef NO_KDE2
 //    kdDebug(282)<<"KDockArea::resize"<<endl;
 #endif
-    TQObjectList *list=queryList("TQWidget",0,false);
+    TQObjectList *list=queryList("TQWidget",nullptr,false);
 
     TQObjectListIt it( *list ); // iterate over the buttons
     TQObject *obj;
 
-    while ( (obj = it.current()) != 0 ) {
+    while ((obj = it.current()) != nullptr) {
         // for each found object...
         ((TQWidget*)obj)->setGeometry(TQRect(TQPoint(0,0),size()));
 	break;
@@ -3155,7 +3155,7 @@ void KDockArea::setMainDockWidget( KDockWidget* mdw )
 
 
 // KDOCKCONTAINER - AN ABSTRACTION OF THE KDOCKTABWIDGET
-KDockContainer::KDockContainer(){m_overlapMode=false; m_childrenListBegin=0; m_childrenListEnd=0;}
+KDockContainer::KDockContainer(){m_overlapMode=false; m_childrenListBegin=nullptr; m_childrenListEnd=nullptr;}
 KDockContainer::~KDockContainer(){
 
 	if (m_childrenListBegin)
@@ -3168,8 +3168,8 @@ KDockContainer::~KDockContainer(){
 			delete tmp;
 			tmp=tmp2;
 		}
-		m_childrenListBegin=0;
-		m_childrenListEnd=0;
+		m_childrenListBegin=nullptr;
+		m_childrenListEnd=nullptr;
 	}
 
 }
@@ -3182,7 +3182,7 @@ void KDockContainer::activateOverlapMode(int nonOverlapSize) {
 		KDockSplitter *sp= ::tqt_cast<KDockSplitter*>(parentDockWidget()->
 			parent());
 		if (sp)
-			sp->resizeEvent(0);
+			sp->resizeEvent(nullptr);
 	}
 }
 
@@ -3194,7 +3194,7 @@ void KDockContainer::deactivateOverlapMode() {
 		KDockSplitter *sp= ::tqt_cast<KDockSplitter*>(parentDockWidget()->
 			parent());
 		if (sp)
-			sp->resizeEvent(0);
+			sp->resizeEvent(nullptr);
 		}
 }
 
@@ -3208,7 +3208,7 @@ bool KDockContainer::dockDragMove(KDockWidget*, TQMouseEvent *) { return false;}
 bool KDockContainer::dockDragLeave(KDockWidget*, TQMouseEvent *) { return false;}
 
 
-KDockWidget *KDockContainer::parentDockWidget(){return 0;}
+KDockWidget *KDockContainer::parentDockWidget(){return nullptr;}
 
 TQStringList KDockContainer::containedWidgets() const {
 	TQStringList tmp;
@@ -3226,7 +3226,7 @@ void KDockContainer::insertWidget (KDockWidget *dw, TQPixmap, const TQString &, 
 	{
 		struct ListItem *it=new struct ListItem;
 		it->data=strdup(dw->name());
-		it->next=0;
+		it->next=nullptr;
 
 		if (m_childrenListEnd)
 		{
@@ -3236,7 +3236,7 @@ void KDockContainer::insertWidget (KDockWidget *dw, TQPixmap, const TQString &, 
 		}
 		else
 		{
-			it->prev=0;
+			it->prev=nullptr;
 			m_childrenListEnd=it;
 			m_childrenListBegin=it;
 		}
@@ -3278,7 +3278,7 @@ void KDockContainer::prepareSave(TQStringList &names)
 
 
 TQWidget *KDockTabGroup::transientTo() {
-	TQWidget *tT=0;
+	TQWidget *tT=nullptr;
 	for (int i=0;i<count();i++) {
 		KDockWidget *dw=::tqt_cast<KDockWidget*>(page(i));
 		TQWidget *tmp;
@@ -3287,7 +3287,7 @@ TQWidget *KDockTabGroup::transientTo() {
 			else {
 				if (tT!=tmp) {
 					kdDebug(282)<<"KDockTabGroup::transientTo: widget mismatch"<<endl;
-					return 0;
+					return nullptr;
 				}
 			}
 		}

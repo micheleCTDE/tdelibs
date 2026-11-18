@@ -42,7 +42,7 @@ class TDEUI_EXPORT TDEShortcutDialog : public KDialogBase
 {
 	TQ_OBJECT
 public:
-	TDEShortcutDialog( const TDEShortcut& shortcut, bool bQtShortcut, TQWidget* parent = 0, const char* name = 0 );
+	TDEShortcutDialog( const TDEShortcut& shortcut, bool bQtShortcut, TQWidget* parent = nullptr, const char* name = nullptr );
 	~TDEShortcutDialog();
 
 	void setShortcut( const TDEShortcut & shortcut );

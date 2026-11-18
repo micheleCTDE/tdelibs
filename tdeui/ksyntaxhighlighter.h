@@ -105,7 +105,7 @@ public:
 			      const TQColor& QuoteColor1 = TQColor( 0x00, 0x80, 0x00 ),
 			      const TQColor& QuoteColor2 = TQColor( 0x00, 0x70, 0x00 ),
 			      const TQColor& QuoteColor3 = TQColor( 0x00, 0x60, 0x00 ),
-                              KSpellConfig *spellConfig = 0 );
+                              KSpellConfig *spellConfig = nullptr );
     ~KDictSpellingHighlighter();
 
     virtual bool isMisspelled( const TQString &word );

@@ -79,7 +79,7 @@ static const char *preview_xpm[] = {
 };
 
 SFileDialog::SFileDialog( TQString initially, const TQStringList& filter, const char* name )
-:TQDialog(0L,name,true)
+:TQDialog(nullptr,name,true)
 {
   TDEConfig* config = kapp->config();
   config->setGroup( TQString::fromLatin1("SFileDialogData:") + name );
@@ -95,7 +95,7 @@ SFileDialog::SFileDialog( TQString initially, const TQStringList& filter, const 
   d_dirView = new KDockWidget( dockManager, "Dock_DirView", TQPixmap(dir_tree_xpm) );
   d_dirView->setCaption("Tree");
 
-  dirView = new DirectoryView( d_dirView, 0 );
+  dirView = new DirectoryView( d_dirView, nullptr );
   dirView->addColumn( "" );
   dirView->header()->hide();
   d_dirView->setWidget( dirView );
@@ -155,7 +155,7 @@ SFileDialog::SFileDialog( TQString initially, const TQStringList& filter, const 
   setCaption("Open File");
   resize(550,450);
   tqDebug("read config");
-  dockManager->readConfig( 0L , name );
+  dockManager->readConfig( nullptr , name );
 }
 
 void SFileDialog::dockChange()
@@ -171,7 +171,7 @@ SFileDialog::~SFileDialog()
   config->writeEntry( "Bookmarks", fd->getBookmark() );
 
   tqDebug("write config");
-  dockManager->writeConfig( 0L , name() );
+  dockManager->writeConfig( nullptr , name() );
 }
 
 void SFileDialog::setDockDefaultPos( KDockWidget* d )
@@ -395,7 +395,7 @@ static const char* globalbookmark_xpm[]={
 "............"};
 
 CustomFileDialog::CustomFileDialog( TQWidget* parent )
-: TQFileDialog( parent, 0, false )
+: TQFileDialog( parent, nullptr, false )
 {
   TQToolButton *p = new TQToolButton( this );
 
@@ -622,7 +622,7 @@ Directory::Directory( Directory * parent, const TQString& filename )
 Directory::Directory( TQListView * parent, const TQString& filename )
 :TQListViewItem( parent ), f(filename)
 {
-  p = 0;
+  p = nullptr;
   readable = TQDir( fullName() ).isReadable();
 }
 
@@ -648,7 +648,7 @@ void Directory::setOpen( bool o )
   if ( files ){
     QFileInfoListIterator it( *files );
     TQFileInfo * f;
-    while( (f=it.current()) != 0 ){
+    while( (f=it.current()) != nullptr ){
       ++it;
       if ( f->fileName() != "." && f->fileName() != ".." && f->isDir() )
         (void)new Directory( this, f->fileName() );

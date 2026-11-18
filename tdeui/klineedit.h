@@ -164,7 +164,7 @@ public:
      * @param parent The parent object of this widget.
      * @param name the name of this widget
      */
-    KLineEdit( const TQString &string, TQWidget *parent, const char *name = 0 );
+    KLineEdit( const TQString &string, TQWidget *parent, const char *name = nullptr );
 
     /**
      * Constructs a KLineEdit object with a parent and a name.
@@ -172,7 +172,7 @@ public:
      * @param parent The parent object of this widget.
      * @param name The name of this widget.
      */
-    KLineEdit ( TQWidget *parent=0, const char *name=0 );
+    KLineEdit ( TQWidget *parent=nullptr, const char *name=nullptr );
 
     /**
      *  Destructor.

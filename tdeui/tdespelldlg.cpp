@@ -92,7 +92,7 @@ KSpellDlg::KSpellDlg( TQWidget * parent, const char * name, bool _progressbar, b
 
   connect( d->ui->m_suggestions, TQ_SIGNAL( doubleClicked ( TQListViewItem *, const TQPoint &, int ) ),
            TQ_SLOT( replace() ) );
-  d->spellConfig = new KSpellConfig( 0, 0 ,0, false );
+  d->spellConfig = new KSpellConfig( nullptr, nullptr ,nullptr, false );
   d->spellConfig->fillDicts( d->ui->m_language );
   connect( d->ui->m_language, TQ_SIGNAL(activated(int)),
 	   d->spellConfig, TQ_SLOT(sSetDictionary(int)) );

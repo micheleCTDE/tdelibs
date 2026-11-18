@@ -97,7 +97,7 @@ public:
    * @param modal       Indicates modal or non-modal dialog.
    */
   KSpell(TQWidget *parent, const TQString &caption,
-	 TQObject *receiver, const char *slot, KSpellConfig *kcs=0,
+	 TQObject *receiver, const char *slot, KSpellConfig *kcs=nullptr,
 	 bool progressbar = true, bool modal = false);
 
   /**

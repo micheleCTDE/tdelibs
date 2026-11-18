@@ -80,7 +80,7 @@ public:
    * @param parent    The parent widget
    */
   static TQString getText(const TQString &text, const TQString& value,
-		 bool *ok, TQWidget *parent, TQValidator *validator=0 ) TDE_DEPRECATED;
+		 bool *ok, TQWidget *parent, TQValidator *validator=nullptr ) TDE_DEPRECATED;
 
   /**
    * Static convenience function to get a textual input from the user.
@@ -96,8 +96,8 @@ public:
    */
   static TQString getText(const TQString &caption, const TQString &text,
                          const TQString& value=TQString::null,
-                         bool *ok=0, TQWidget *parent=0,
-			 TQValidator *validator=0) TDE_DEPRECATED;
+                         bool *ok=nullptr, TQWidget *parent=nullptr,
+			 TQValidator *validator=nullptr) TDE_DEPRECATED;
 
 public slots:
   /**

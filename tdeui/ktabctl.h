@@ -50,7 +50,7 @@ class TDEUI_EXPORT KTabCtl : public TQWidget
     TQ_OBJECT
 
 public:
-    KTabCtl(TQWidget *parent = 0, const char *name = 0);
+    KTabCtl(TQWidget *parent = nullptr, const char *name = nullptr);
    ~KTabCtl();
 
     void show();

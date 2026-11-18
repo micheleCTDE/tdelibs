@@ -264,7 +264,7 @@ class TDEFX_EXPORT TDEStyle: public TQCommonStyle
 					const TQColorGroup &cg,
 					SFlags flags = Style_Default,
 					const TQStyleOption& = TQStyleOption::Default,
-					const TQWidget* widget = 0 ) const;
+					const TQWidget* widget = nullptr ) const;
 
 
 		enum TDEStylePixelMetric {
@@ -279,7 +279,7 @@ class TDEFX_EXPORT TDEStyle: public TQCommonStyle
 			KPM_ListViewBranchThickness		= 0x00000100
 		};
 
-		int kPixelMetric( TDEStylePixelMetric kpm, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, const TQWidget* widget = 0 ) const;
+		int kPixelMetric( TDEStylePixelMetric kpm, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, const TQWidget* widget = nullptr ) const;
 
 		// ---------------------------------------------------------------------------
 
@@ -304,7 +304,7 @@ class TDEFX_EXPORT TDEStyle: public TQCommonStyle
 					const TQColorGroup &cg,
 					SFlags flags = Style_Default,
 					const TQStyleOption& = TQStyleOption::Default,
-					const TQWidget* widget = 0 ) const;
+					const TQWidget* widget = nullptr ) const;
 
 		void drawComplexControl( ComplexControl control,
 					TQPainter *p,
@@ -316,39 +316,39 @@ class TDEFX_EXPORT TDEStyle: public TQCommonStyle
 					SCFlags controls = SC_All,
 					SCFlags active = SC_None,
 					const TQStyleOption& = TQStyleOption::Default,
-					const TQWidget* widget = 0 ) const;
+					const TQWidget* widget = nullptr ) const;
 
 		SubControl querySubControl( ComplexControl control,
 					const TQStyleControlElementData &ceData,
 					ControlElementFlags elementFlags,
 					const TQPoint &pos,
 					const TQStyleOption& = TQStyleOption::Default,
-					const TQWidget* widget = 0 ) const;
+					const TQWidget* widget = nullptr ) const;
 
 		TQRect querySubControlMetrics( ComplexControl control,
 					const TQStyleControlElementData &ceData,
 					ControlElementFlags elementFlags,
 					SubControl sc,
 					const TQStyleOption& = TQStyleOption::Default,
-					const TQWidget* widget = 0 ) const;
+					const TQWidget* widget = nullptr ) const;
 
 		int pixelMetric( PixelMetric m, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, 
-					const TQWidget* widget = 0 ) const;
+					const TQWidget* widget = nullptr ) const;
 
 		TQRect subRect( SubRect r, const TQStyleControlElementData &ceData, const ControlElementFlags elementFlags, 
-					const TQWidget* widget = 0 ) const;
+					const TQWidget* widget = nullptr ) const;
 
 		TQPixmap stylePixmap( StylePixmap stylepixmap,
 					const TQStyleControlElementData &ceData,
 					ControlElementFlags elementFlags,
 					const TQStyleOption& = TQStyleOption::Default,
-					const TQWidget* widget = 0 ) const;
+					const TQWidget* widget = nullptr ) const;
 
 		int styleHint( StyleHint sh, const TQStyleControlElementData &ceData,
 					ControlElementFlags elementFlags,
 					const TQStyleOption &opt = TQStyleOption::Default,
-					TQStyleHintReturn* shr = 0,
-					const TQWidget* w = 0 ) const;
+					TQStyleHintReturn* shr = nullptr,
+					const TQWidget* w = nullptr ) const;
 
 	protected:
 		virtual bool objectEventHandler( const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, void* source, TQEvent *e );

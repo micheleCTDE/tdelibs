@@ -74,7 +74,7 @@ public:
    * @param name   The standard internal name
    */
   KAnimWidget( const TQString& icons, int size = 0,
-               TQWidget *parent = 0L, const char *name = 0L );
+               TQWidget *parent = nullptr, const char *name = nullptr );
 
   /**
    * Destructor

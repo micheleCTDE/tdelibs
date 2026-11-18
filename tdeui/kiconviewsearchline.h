@@ -48,9 +48,9 @@ public:
    * If \a iconView is null then the widget will be disabled until a iconview
    * is set with setIconView().
    */
-  TDEIconViewSearchLine( TQWidget *parent = 0,
-		       TQIconView *iconView = 0,
-		       const char *name = 0 );
+  TDEIconViewSearchLine( TQWidget *parent = nullptr,
+		       TQIconView *iconView = nullptr,
+		       const char *name = nullptr );
 
   /**
    * Constructs a TDEIconViewSearchLine without any TQIconView to filter. The
@@ -124,7 +124,7 @@ protected:
   /**
    * Do initialization common to both constructors.
    */
-  void init( TQIconView *iconView = 0 );
+  void init( TQIconView *iconView = nullptr );
 
   /**
    * Hide item.

@@ -84,9 +84,9 @@ KBugReport::KBugReport( TQWidget * parentw, bool modal, const TDEAboutData *abou
     ? aboutData
     : ( TDEGlobal::_activeInstance ? TDEGlobal::_activeInstance->aboutData()
                                  : TDEGlobal::instance()->aboutData() );
-  m_process = 0;
+  m_process = nullptr;
   TQWidget * parent = plainPage();
-  d->submitBugButton = 0;
+  d->submitBugButton = nullptr;
 
   //if ( m_aboutData->bugAddress() == TQString::fromLatin1("submit@bugs.trinitydesktop.org") )
   //{
@@ -139,8 +139,8 @@ KBugReport::KBugReport( TQWidget * parentw, bool modal, const TDEAboutData *abou
   }
   else
   {
-    m_configureEmail = 0;
-    m_from = 0;
+    m_configureEmail = nullptr;
+    m_from = nullptr;
     showButtonOK( false );
   }
 
@@ -326,7 +326,7 @@ void KBugReport::slotConfigureEmail()
   {
     kdDebug() << "Couldn't start tdecmshell.." << endl;
     delete m_process;
-    m_process = 0;
+    m_process = nullptr;
     return;
   }
   m_configureEmail->setEnabled(false);
@@ -335,7 +335,7 @@ void KBugReport::slotConfigureEmail()
 void KBugReport::slotSetFrom()
 {
   delete m_process;
-  m_process = 0;
+  m_process = nullptr;
   m_configureEmail->setEnabled(true);
 
   // ### KDE4: why oh why is KEmailSettings in tdeio?

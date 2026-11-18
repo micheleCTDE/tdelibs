@@ -101,7 +101,7 @@ public:
 private slots:
     void widgetDestroyed();
 private:
-    KContextMenuManager( TQObject* parent = 0, const char* name  = 0);
+    KContextMenuManager( TQObject* parent = nullptr, const char* name  = nullptr);
     ~KContextMenuManager();
     bool eventFilter( TQObject *, TQEvent * );
     TQPtrDict<TQPopupMenu> menus;

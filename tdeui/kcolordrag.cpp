@@ -39,7 +39,7 @@ KColorDrag::KColorDrag( TQWidget *dragsource, const char *name)
 void
 KColorDrag::setColor( const TQColor &color)
 {
-     TQColorDrag tmp(color, 0, 0);
+     TQColorDrag tmp(color, nullptr, nullptr);
      setEncodedData(tmp.encodedData(color_mime_string));
 
      TQPixmap colorpix( 25, 20);

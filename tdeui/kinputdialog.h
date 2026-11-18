@@ -117,8 +117,8 @@ class TDEUI_EXPORT KInputDialog : public KDialogBase
      * @return String user entered if Ok was pressed, else a null string
      */
     static TQString getText( const TQString &caption, const TQString &label,
-        const TQString &value=TQString::null, bool *ok=0, TQWidget *parent=0,
-        const char *name=0, TQValidator *validator=0,
+        const TQString &value=TQString::null, bool *ok=nullptr, TQWidget *parent=nullptr,
+        const char *name=nullptr, TQValidator *validator=nullptr,
         const TQString &mask=TQString::null );
 
     /** 
@@ -130,8 +130,8 @@ class TDEUI_EXPORT KInputDialog : public KDialogBase
      * @since KDE 3.3
      **/
     static TQString text( const TQString &caption, const TQString &label, 
-        const TQString &value=TQString::null, bool *ok=0, TQWidget *parent=0, 
-        const char *name=0, TQValidator *validator=0,
+        const TQString &value=TQString::null, bool *ok=nullptr, TQWidget *parent=nullptr,
+        const char *name=nullptr, TQValidator *validator=nullptr,
         const TQString &mask=TQString::null,
         const TQString& whatsThis=TQString::null );
 
@@ -155,7 +155,7 @@ class TDEUI_EXPORT KInputDialog : public KDialogBase
      */
     static TQString getMultiLineText( const TQString &caption,
         const TQString &label, const TQString &value=TQString::null,
-        bool *ok=0, TQWidget *parent=0, const char *name=0 );
+        bool *ok=nullptr, TQWidget *parent=nullptr, const char *name=nullptr );
 
     /**
      * Static convenience function to get an integer from the user.
@@ -183,8 +183,8 @@ class TDEUI_EXPORT KInputDialog : public KDialogBase
 
     static int getInteger( const TQString &caption, const TQString &label,
         int value=0, int minValue=-2147483647, int maxValue=2147483647,
-        int step=1, int base=10, bool *ok=0, TQWidget *parent=0,
-        const char *name=0 );
+        int step=1, int base=10, bool *ok=nullptr, TQWidget *parent=nullptr,
+        const char *name=nullptr );
 
     /**
      * This is an overloaded convenience function. It behaves exactly same as
@@ -192,7 +192,7 @@ class TDEUI_EXPORT KInputDialog : public KDialogBase
      */
     static int getInteger( const TQString &caption, const TQString &label,
         int value=0, int minValue=-2147483647, int maxValue=2147483647,
-        int step=1, bool *ok=0, TQWidget *parent=0, const char *name=0 );
+        int step=1, bool *ok=nullptr, TQWidget *parent=nullptr, const char *name=nullptr );
 
     /**
      * Static convenience function to get a floating point number from the user.
@@ -220,7 +220,7 @@ class TDEUI_EXPORT KInputDialog : public KDialogBase
     static double getDouble( const TQString &caption, const TQString &label,
         double value=0, double minValue=-2147483647, 
         double maxValue=2147483647, double step=0.1, int decimals=1,
-        bool *ok=0, TQWidget *parent=0, const char *name=0 );
+        bool *ok=nullptr, TQWidget *parent=nullptr, const char *name=nullptr );
 
     /**
      * This is an overloaded convenience function. It behaves exctly like
@@ -228,8 +228,8 @@ class TDEUI_EXPORT KInputDialog : public KDialogBase
      */
     static double getDouble( const TQString &caption, const TQString &label,
         double value=0, double minValue=-2147483647, 
-        double maxValue=2147483647, int decimals=1, bool *ok=0,
-        TQWidget *parent=0, const char *name=0 );
+        double maxValue=2147483647, int decimals=1, bool *ok=nullptr,
+        TQWidget *parent=nullptr, const char *name=nullptr );
 
     /**
      * Static convenience function to let the user select an item from a
@@ -253,7 +253,7 @@ class TDEUI_EXPORT KInputDialog : public KDialogBase
      */
     static TQString getItem( const TQString &caption, const TQString &label,
         const TQStringList &list, int current=0, bool editable=false,
-        bool *ok=0, TQWidget *parent=0, const char *name=0 );
+        bool *ok=nullptr, TQWidget *parent=nullptr, const char *name=nullptr );
 
     /**
      * Static convenience function to let the user select one or more
@@ -278,7 +278,7 @@ class TDEUI_EXPORT KInputDialog : public KDialogBase
     static TQStringList getItemList( const TQString &caption,
         const TQString &label, const TQStringList &list=TQStringList(),
         const TQStringList &select=TQStringList(), bool multiple=false,
-        bool *ok=0, TQWidget *parent=0, const char *name=0 );
+        bool *ok=nullptr, TQWidget *parent=nullptr, const char *name=nullptr );
 
   private:
 

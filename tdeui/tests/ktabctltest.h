@@ -15,7 +15,7 @@ class TopLevel : public TQWidget
     TQ_OBJECT
 public:
 
-    TopLevel( TQWidget *parent=0, const char *name=0 );
+    TopLevel( TQWidget *parent=nullptr, const char *name=nullptr );
 protected:
     void resizeEvent(TQResizeEvent *);
     KTabCtl *test;

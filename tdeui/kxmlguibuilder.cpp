@@ -89,8 +89,8 @@ KXMLGUIBuilder::KXMLGUIBuilder( TQWidget *widget )
 
   d->attrIcon = TQString::fromLatin1( "icon" );
 
-  d->m_instance = 0;
-  d->m_client = 0;
+  d->m_instance = nullptr;
+  d->m_client = nullptr;
 }
 
 KXMLGUIBuilder::~KXMLGUIBuilder()
@@ -116,7 +116,7 @@ TQWidget *KXMLGUIBuilder::createContainer( TQWidget *parent, int index, const TQ
   id = -1;
   if ( element.tagName().lower() == d->tagMainWindow )
   {
-    TDEMainWindow *mainwindow = 0;
+    TDEMainWindow *mainwindow = nullptr;
     if ( ::tqt_cast<TDEMainWindow *>( d->m_widget ) )
       mainwindow = static_cast<TDEMainWindow *>(d->m_widget);
 
@@ -151,7 +151,7 @@ TQWidget *KXMLGUIBuilder::createContainer( TQWidget *parent, int index, const TQ
     TQCString name = element.attribute( d->attrName ).utf8();
 
     if (!kapp->authorizeTDEAction(name))
-       return 0;
+       return nullptr;
 
     TDEPopupMenu *popup = new TDEPopupMenu( p, name);
 
@@ -234,7 +234,7 @@ TQWidget *KXMLGUIBuilder::createContainer( TQWidget *parent, int index, const TQ
     return bar;
   }
 
-  return 0L;
+  return nullptr;
 }
 
 void KXMLGUIBuilder::removeContainer( TQWidget *container, TQWidget *parent, TQDomElement &element, int id )
@@ -424,7 +424,7 @@ void KXMLGUIBuilder::finalizeGUI( KXMLGUIClient * )
     if ( !d->m_widget || !::tqt_cast<TDEMainWindow *>( d->m_widget ) )
         return;
 #if 0
-    TDEToolBar *toolbar = 0;
+    TDEToolBar *toolbar = nullptr;
     TQPtrListIterator<TDEToolBar> it( ( (TDEMainWindow*)d->m_widget )->toolBarIterator() );
     while ( ( toolbar = it.current() ) ) {
         kdDebug() << "KXMLGUIBuilder::finalizeGUI toolbar=" << (void*)toolbar << endl;

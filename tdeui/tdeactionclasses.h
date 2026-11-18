@@ -83,7 +83,7 @@ public:
      * @param parent This action's parent.
      * @param name An internal name for this action.
      */
-    TDEToggleAction( const TQString& text, const TDEShortcut& cut = TDEShortcut(), TQObject* parent = 0, const char* name = 0 );
+    TDEToggleAction( const TQString& text, const TDEShortcut& cut = TDEShortcut(), TQObject* parent = nullptr, const char* name = nullptr );
 
     /**
      *  @param text The text that will be displayed.
@@ -94,7 +94,7 @@ public:
      *  @param name An internal name for this action.
      */
     TDEToggleAction( const TQString& text, const TDEShortcut& cut,
-                   const TQObject* receiver, const char* slot, TQObject* parent, const char* name = 0 );
+                   const TQObject* receiver, const char* slot, TQObject* parent, const char* name = nullptr );
 
     /**
      *  @param text The text that will be displayed.
@@ -104,7 +104,7 @@ public:
      *  @param name An internal name for this action.
      */
     TDEToggleAction( const TQString& text, const TQIconSet& pix, const TDEShortcut& cut = TDEShortcut(),
-             TQObject* parent = 0, const char* name = 0 );
+             TQObject* parent = nullptr, const char* name = nullptr );
 
     /**
      *  @param text The text that will be displayed.
@@ -114,7 +114,7 @@ public:
      *  @param name An internal name for this action.
      */
     TDEToggleAction( const TQString& text, const TQString& pix, const TDEShortcut& cut = TDEShortcut(),
-                   TQObject* parent = 0, const char* name = 0 );
+                   TQObject* parent = nullptr, const char* name = nullptr );
 
     /**
      *  @param text The text that will be displayed.
@@ -126,7 +126,7 @@ public:
      *  @param name An internal name for this action.
      */
     TDEToggleAction( const TQString& text, const TQIconSet& pix, const TDEShortcut& cut,
-                   const TQObject* receiver, const char* slot, TQObject* parent, const char* name = 0 );
+                   const TQObject* receiver, const char* slot, TQObject* parent, const char* name = nullptr );
 
     /**
      *  @param text The text that will be displayed.
@@ -139,13 +139,13 @@ public:
      */
     TDEToggleAction( const TQString& text, const TQString& pix, const TDEShortcut& cut,
                    const TQObject* receiver, const char* slot,
-                   TQObject* parent, const char* name = 0 );
+                   TQObject* parent, const char* name = nullptr );
 
     /**
      *  @param parent This action's parent.
      *  @param name An internal name for this action.
      */
-    TDEToggleAction( TQObject* parent = 0, const char* name = 0 );
+    TDEToggleAction( TQObject* parent = nullptr, const char* name = nullptr );
 
     /**
      * Destructor
@@ -243,7 +243,7 @@ public:
      * @param parent This action's parent.
      * @param name An internal name for this action.
      */
-    TDERadioAction( const TQString& text, const TDEShortcut& cut = TDEShortcut(), TQObject* parent = 0, const char* name = 0 );
+    TDERadioAction( const TQString& text, const TDEShortcut& cut = TDEShortcut(), TQObject* parent = nullptr, const char* name = nullptr );
 
     /**
      *  @param text The text that will be displayed.
@@ -254,7 +254,7 @@ public:
      *  @param name An internal name for this action.
      */
     TDERadioAction( const TQString& text, const TDEShortcut& cut,
-                  const TQObject* receiver, const char* slot, TQObject* parent, const char* name = 0 );
+                  const TQObject* receiver, const char* slot, TQObject* parent, const char* name = nullptr );
 
     /**
      *  @param text The text that will be displayed.
@@ -264,7 +264,7 @@ public:
      *  @param name An internal name for this action.
      */
     TDERadioAction( const TQString& text, const TQIconSet& pix, const TDEShortcut& cut = TDEShortcut(),
-                  TQObject* parent = 0, const char* name = 0 );
+                  TQObject* parent = nullptr, const char* name = nullptr );
 
     /**
      *  @param text The text that will be displayed.
@@ -274,7 +274,7 @@ public:
      *  @param name An internal name for this action.
      */
     TDERadioAction( const TQString& text, const TQString& pix, const TDEShortcut& cut = TDEShortcut(),
-                  TQObject* parent = 0, const char* name = 0 );
+                  TQObject* parent = nullptr, const char* name = nullptr );
 
     /**
      *  @param text The text that will be displayed.
@@ -286,7 +286,7 @@ public:
      *  @param name An internal name for this action.
      */
     TDERadioAction( const TQString& text, const TQIconSet& pix, const TDEShortcut& cut,
-                  const TQObject* receiver, const char* slot, TQObject* parent, const char* name = 0 );
+                  const TQObject* receiver, const char* slot, TQObject* parent, const char* name = nullptr );
 
     /**
      *  @param text The text that will be displayed.
@@ -299,13 +299,13 @@ public:
      */
     TDERadioAction( const TQString& text, const TQString& pix, const TDEShortcut& cut,
                   const TQObject* receiver, const char* slot,
-                  TQObject* parent, const char* name = 0 );
+                  TQObject* parent, const char* name = nullptr );
 
     /**
      *  @param parent This action's parent.
      *  @param name An internal name for this action.
      */
-    TDERadioAction( TQObject* parent = 0, const char* name = 0 );
+    TDERadioAction( TQObject* parent = nullptr, const char* name = nullptr );
 
 protected:
     virtual void slotActivated();
@@ -350,7 +350,7 @@ public:
      * @param parent This action's parent.
      * @param name An internal name for this action.
      */
-    TDESelectAction( const TQString& text, const TDEShortcut& cut = TDEShortcut(), TQObject* parent = 0, const char* name = 0 );
+    TDESelectAction( const TQString& text, const TDEShortcut& cut = TDEShortcut(), TQObject* parent = nullptr, const char* name = nullptr );
 
     /**
      *  @param text The text that will be displayed.
@@ -361,7 +361,7 @@ public:
      *  @param name An internal name for this action.
      */
     TDESelectAction( const TQString& text, const TDEShortcut& cut,
-                   const TQObject* receiver, const char* slot, TQObject* parent, const char* name = 0 );
+                   const TQObject* receiver, const char* slot, TQObject* parent, const char* name = nullptr );
 
     /**
      *  @param text The text that will be displayed.
@@ -371,7 +371,7 @@ public:
      *  @param name An internal name for this action.
      */
     TDESelectAction( const TQString& text, const TQIconSet& pix, const TDEShortcut& cut = TDEShortcut(),
-             TQObject* parent = 0, const char* name = 0 );
+             TQObject* parent = nullptr, const char* name = nullptr );
 
     /**
      *  @param text The text that will be displayed.
@@ -381,7 +381,7 @@ public:
      *  @param name An internal name for this action.
      */
     TDESelectAction( const TQString& text, const TQString& pix, const TDEShortcut& cut = TDEShortcut(),
-                   TQObject* parent = 0, const char* name = 0 );
+                   TQObject* parent = nullptr, const char* name = nullptr );
 
     /**
      *  @param text The text that will be displayed.
@@ -393,7 +393,7 @@ public:
      *  @param name An internal name for this action.
      */
     TDESelectAction( const TQString& text, const TQIconSet& pix, const TDEShortcut& cut,
-                   const TQObject* receiver, const char* slot, TQObject* parent, const char* name = 0 );
+                   const TQObject* receiver, const char* slot, TQObject* parent, const char* name = nullptr );
 
     /**
      *  @param text The text that will be displayed.
@@ -406,13 +406,13 @@ public:
      */
     TDESelectAction( const TQString& text, const TQString& pix, const TDEShortcut& cut,
                    const TQObject* receiver, const char* slot,
-                   TQObject* parent, const char* name = 0 );
+                   TQObject* parent, const char* name = nullptr );
 
     /**
      *  @param parent This action's parent.
      *  @param name An internal name for this action.
      */
-    TDESelectAction( TQObject* parent = 0, const char* name = 0 );
+    TDESelectAction( TQObject* parent = nullptr, const char* name = nullptr );
 
     /**
      * Destructor
@@ -596,8 +596,8 @@ public:
      * @param parent This action's parent.
      * @param name An internal name for this action.
      */
-    TDEListAction( const TQString& text, const TDEShortcut& cut = TDEShortcut(), TQObject* parent = 0,
-                  const char* name = 0 );
+    TDEListAction( const TQString& text, const TDEShortcut& cut = TDEShortcut(), TQObject* parent = nullptr,
+                  const char* name = nullptr );
 
     /**
      *  @param text The text that will be displayed.
@@ -608,7 +608,7 @@ public:
      *  @param name An internal name for this action.
      */
     TDEListAction( const TQString& text, const TDEShortcut& cut, const TQObject* receiver,
-                  const char* slot, TQObject* parent, const char* name = 0 );
+                  const char* slot, TQObject* parent, const char* name = nullptr );
 
     /**
      *  @param text The text that will be displayed.
@@ -618,7 +618,7 @@ public:
      *  @param name An internal name for this action.
      */
     TDEListAction( const TQString& text, const TQIconSet& pix, const TDEShortcut& cut = TDEShortcut(),
-                      TQObject* parent = 0, const char* name = 0 );
+                      TQObject* parent = nullptr, const char* name = nullptr );
 
     /**
      *  @param text The text that will be displayed.
@@ -628,7 +628,7 @@ public:
      *  @param name An internal name for this action.
      */
     TDEListAction( const TQString& text, const TQString& pix, const TDEShortcut& cut = TDEShortcut(),
-                      TQObject* parent = 0, const char* name = 0 );
+                      TQObject* parent = nullptr, const char* name = nullptr );
 
     /**
      *  @param text The text that will be displayed.
@@ -641,7 +641,7 @@ public:
      */
     TDEListAction( const TQString& text, const TQIconSet& pix, const TDEShortcut& cut,
                           const TQObject* receiver, const char* slot, TQObject* parent,
-                  const char* name = 0 );
+                  const char* name = nullptr );
 
     /**
      *  @param text The text that will be displayed.
@@ -654,13 +654,13 @@ public:
      */
     TDEListAction( const TQString& text, const TQString& pix, const TDEShortcut& cut,
                  const TQObject* receiver, const char* slot, TQObject* parent,
-                 const char* name = 0 );
+                 const char* name = nullptr );
 
     /**
      *  @param parent This action's parent.
      *  @param name An internal name for this action.
      */
-    TDEListAction( TQObject* parent = 0, const char* name = 0 );
+    TDEListAction( TQObject* parent = nullptr, const char* name = nullptr );
 
     /**
      * Destructor
@@ -711,7 +711,7 @@ public:
    *  @param maxItems The maximum number of files to display
    */
   TDERecentFilesAction( const TQString& text, const TDEShortcut& cut,
-                      TQObject* parent, const char* name = 0,
+                      TQObject* parent, const char* name = nullptr,
                       uint maxItems = 10 );
 
   /**
@@ -726,7 +726,7 @@ public:
    */
   TDERecentFilesAction( const TQString& text, const TDEShortcut& cut,
                       const TQObject* receiver, const char* slot,
-                      TQObject* parent, const char* name = 0,
+                      TQObject* parent, const char* name = nullptr,
                       uint maxItems = 10 );
 
   /**
@@ -738,7 +738,7 @@ public:
    *  @param maxItems The maximum number of files to display
    */
   TDERecentFilesAction( const TQString& text, const TQIconSet& pix, const TDEShortcut& cut,
-                      TQObject* parent, const char* name = 0,
+                      TQObject* parent, const char* name = nullptr,
                       uint maxItems = 10 );
 
   /**
@@ -750,7 +750,7 @@ public:
    *  @param maxItems The maximum number of files to display
    */
   TDERecentFilesAction( const TQString& text, const TQString& pix, const TDEShortcut& cut,
-                      TQObject* parent, const char* name = 0,
+                      TQObject* parent, const char* name = nullptr,
                       uint maxItems = 10 );
 
   /**
@@ -766,7 +766,7 @@ public:
    */
   TDERecentFilesAction( const TQString& text, const TQIconSet& pix, const TDEShortcut& cut,
                       const TQObject* receiver, const char* slot,
-                      TQObject* parent, const char* name = 0,
+                      TQObject* parent, const char* name = nullptr,
                       uint maxItems = 10 );
 
   /**
@@ -782,7 +782,7 @@ public:
    */
   TDERecentFilesAction( const TQString& text, const TQString& pix, const TDEShortcut& cut,
                       const TQObject* receiver, const char* slot,
-                      TQObject* parent, const char* name = 0,
+                      TQObject* parent, const char* name = nullptr,
                       uint maxItems = 10 );
 
   /**
@@ -790,7 +790,7 @@ public:
    *  @param name An internal name for this action.
    *  @param maxItems The maximum number of files to display
    */
-  TDERecentFilesAction( TQObject* parent = 0, const char* name = 0,
+  TDERecentFilesAction( TQObject* parent = nullptr, const char* name = nullptr,
                       uint maxItems = 10 );
 
   /**
@@ -913,33 +913,33 @@ class TDEUI_EXPORT TDEFontAction : public TDESelectAction
     
     TQ_PROPERTY( TQString font READ font WRITE setFont )
 public:
-    TDEFontAction( const TQString& text, const TDEShortcut& cut = TDEShortcut(), TQObject* parent = 0,
-                 const char* name = 0 );
+    TDEFontAction( const TQString& text, const TDEShortcut& cut = TDEShortcut(), TQObject* parent = nullptr,
+                 const char* name = nullptr );
     TDEFontAction( const TQString& text, const TDEShortcut& cut,
                  const TQObject* receiver, const char* slot, TQObject* parent,
-                 const char* name = 0 );
+                 const char* name = nullptr );
     TDEFontAction( const TQString& text, const TQIconSet& pix, const TDEShortcut& cut = TDEShortcut(),
-                 TQObject* parent = 0, const char* name = 0 );
+                 TQObject* parent = nullptr, const char* name = nullptr );
     TDEFontAction( const TQString& text, const TQString& pix, const TDEShortcut& cut = TDEShortcut(),
-                 TQObject* parent = 0, const char* name = 0 );
+                 TQObject* parent = nullptr, const char* name = nullptr );
     TDEFontAction( const TQString& text, const TQIconSet& pix, const TDEShortcut& cut,
                  const TQObject* receiver, const char* slot, TQObject* parent,
-                 const char* name = 0 );
+                 const char* name = nullptr );
     TDEFontAction( const TQString& text, const TQString& pix, const TDEShortcut& cut,
                  const TQObject* receiver, const char* slot, TQObject* parent,
-                 const char* name = 0 );
+                 const char* name = nullptr );
 
 // The ctors with fontListCriteria were added after 3.3-beta1.
 // This define is used in koffice. Remove when koffice has a dependency on tdelibs-3.3 or more.
 #define KFONTACTION_HAS_CRITERIA_ARG
     TDEFontAction( uint fontListCriteria, const TQString& text,
-                 const TDEShortcut& cut = TDEShortcut(), TQObject* parent = 0,
-                 const char* name = 0 );
+                 const TDEShortcut& cut = TDEShortcut(), TQObject* parent = nullptr,
+                 const char* name = nullptr );
     TDEFontAction( uint fontListCriteria, const TQString& text, const TQString& pix,
                  const TDEShortcut& cut = TDEShortcut(),
-                 TQObject* parent = 0, const char* name = 0 );
+                 TQObject* parent = nullptr, const char* name = nullptr );
 
-    TDEFontAction( TQObject* parent = 0, const char* name = 0 );
+    TDEFontAction( TQObject* parent = nullptr, const char* name = nullptr );
     ~TDEFontAction();
 
     TQString font() const {
@@ -964,21 +964,21 @@ class TDEUI_EXPORT TDEFontSizeAction : public TDESelectAction
     
     TQ_PROPERTY( int fontSize READ fontSize WRITE setFontSize )
 public:
-    TDEFontSizeAction( const TQString& text, const TDEShortcut& cut = TDEShortcut(), TQObject* parent = 0,
-                     const char* name = 0 );
+    TDEFontSizeAction( const TQString& text, const TDEShortcut& cut = TDEShortcut(), TQObject* parent = nullptr,
+                     const char* name = nullptr );
     TDEFontSizeAction( const TQString& text, const TDEShortcut& cut, const TQObject* receiver,
-                     const char* slot, TQObject* parent, const char* name = 0 );
+                     const char* slot, TQObject* parent, const char* name = nullptr );
     TDEFontSizeAction( const TQString& text, const TQIconSet& pix, const TDEShortcut& cut = TDEShortcut(),
-                     TQObject* parent = 0, const char* name = 0 );
+                     TQObject* parent = nullptr, const char* name = nullptr );
     TDEFontSizeAction( const TQString& text, const TQString& pix, const TDEShortcut& cut = TDEShortcut(),
-                     TQObject* parent = 0, const char* name = 0 );
+                     TQObject* parent = nullptr, const char* name = nullptr );
     TDEFontSizeAction( const TQString& text, const TQIconSet& pix, const TDEShortcut& cut,
                      const TQObject* receiver, const char* slot,
-                     TQObject* parent, const char* name = 0 );
+                     TQObject* parent, const char* name = nullptr );
     TDEFontSizeAction( const TQString& text, const TQString& pix, const TDEShortcut& cut,
                      const TQObject* receiver, const char* slot,
-                     TQObject* parent, const char* name = 0 );
-    TDEFontSizeAction( TQObject* parent = 0, const char* name = 0 );
+                     TQObject* parent, const char* name = nullptr );
+    TDEFontSizeAction( TQObject* parent = nullptr, const char* name = nullptr );
 
     virtual ~TDEFontSizeAction();
 
@@ -1025,13 +1025,13 @@ class TDEUI_EXPORT TDEActionMenu : public TDEAction
   TQ_PROPERTY( bool stickyMenu READ stickyMenu WRITE setStickyMenu )
 
 public:
-    TDEActionMenu( const TQString& text, TQObject* parent = 0,
-                 const char* name = 0 );
+    TDEActionMenu( const TQString& text, TQObject* parent = nullptr,
+                 const char* name = nullptr );
     TDEActionMenu( const TQString& text, const TQIconSet& icon,
-                 TQObject* parent = 0, const char* name = 0 );
+                 TQObject* parent = nullptr, const char* name = nullptr );
     TDEActionMenu( const TQString& text, const TQString& icon,
-                 TQObject* parent = 0, const char* name = 0 );
-    TDEActionMenu( TQObject* parent = 0, const char* name = 0 );
+                 TQObject* parent = nullptr, const char* name = nullptr );
+    TDEActionMenu( TQObject* parent = nullptr, const char* name = nullptr );
     virtual ~TDEActionMenu();
 
     virtual void insert( TDEAction*, int index = -1 );
@@ -1112,7 +1112,7 @@ public:
      * @param name An internal name for this action.
      */
     TDEToolBarPopupAction( const TQString& text, const TQString& icon, const TDEShortcut& cut = TDEShortcut(),
-                         TQObject* parent = 0, const char* name = 0 );
+                         TQObject* parent = nullptr, const char* name = nullptr );
 
     /**
      * Create a TDEToolBarPopupAction, with a text, an icon, an accelerator,
@@ -1131,7 +1131,7 @@ public:
      */
     TDEToolBarPopupAction( const TQString& text, const TQString& icon, const TDEShortcut& cut,
                          const TQObject* receiver, const char* slot,
-                         TQObject* parent = 0, const char* name = 0 );
+                         TQObject* parent = nullptr, const char* name = nullptr );
 
     /**
      * Create a TDEToolBarPopupAction, with a KGuiItem, an accelerator,
@@ -1356,7 +1356,7 @@ class TDEUI_EXPORT TDEActionSeparator : public TDEAction
     TQ_OBJECT
     
 public:
-    TDEActionSeparator( TQObject* parent = 0, const char* name = 0 );
+    TDEActionSeparator( TQObject* parent = nullptr, const char* name = nullptr );
     virtual ~TDEActionSeparator();
 
     virtual int plug( TQWidget *widget, int index = -1 );
@@ -1400,7 +1400,7 @@ public:
      */
     TDEPasteTextAction( const TQString& text, const TQString& icon, const TDEShortcut& cut,
                   const TQObject* receiver, const char* slot,
-                  TQObject* parent = 0, const char* name = 0 );
+                  TQObject* parent = nullptr, const char* name = nullptr );
 
     virtual ~TDEPasteTextAction();
 

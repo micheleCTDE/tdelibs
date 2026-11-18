@@ -916,7 +916,7 @@ class TDEPopupFrame::TDEPopupFramePrivate
 TDEPopupFrame::TDEPopupFrame(TQWidget* parent, const char*  name)
   : TQFrame(parent, name, (WFlags)WType_Popup),
     result(0), // rejected
-    main(0),
+    main(nullptr),
     d(new TDEPopupFramePrivate)
 {
   setFrameStyle(TQFrame::Box|TQFrame::Raised);

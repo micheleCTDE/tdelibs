@@ -76,7 +76,7 @@ KPushButton::~KPushButton()
     if( d )
     {
         delete d;
-        d = 0L;
+        d = nullptr;
     }
 }
 
@@ -204,7 +204,7 @@ void KPushButton::mouseMoveEvent( TQMouseEvent *e )
 
 TQDragObject * KPushButton::dragObject()
 {
-    return 0L;
+    return nullptr;
 }
 
 void KPushButton::startDrag()

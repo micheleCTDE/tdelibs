@@ -38,7 +38,7 @@ class TDEUI_EXPORT KWindowListMenu : public TDEPopupMenu
     TQ_OBJECT
 
 public:
-    KWindowListMenu( TQWidget *parent = 0, const char *name = 0 );
+    KWindowListMenu( TQWidget *parent = nullptr, const char *name = nullptr );
     virtual ~KWindowListMenu();
 
     void init();

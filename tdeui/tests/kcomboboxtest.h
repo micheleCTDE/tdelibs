@@ -14,7 +14,7 @@ class KComboBoxTest : public TQWidget
   TQ_OBJECT
     
 public:
-  KComboBoxTest ( TQWidget *parent=0, const char *name=0 );
+  KComboBoxTest ( TQWidget *parent=nullptr, const char *name=nullptr );
   ~KComboBoxTest();
 
 private slots:

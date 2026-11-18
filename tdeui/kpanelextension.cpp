@@ -33,7 +33,7 @@ class KPanelExtensionPrivate
 public:
     KPanelExtensionPrivate() 
       : _size(KPanelExtension::SizeSmall), 
-        _customMenu(0),
+        _customMenu(nullptr),
         _customSize(30),
         _reserveStrut(true)
     {}
@@ -50,7 +50,7 @@ KPanelExtension::KPanelExtension(const TQString& configFile, Type type,
   , _type(type)
   , _position( Top )
   , _alignment( LeftTop )
-  , _config(0)
+  , _config(nullptr)
   , _actions(actions)
 {
     d = new KPanelExtensionPrivate;

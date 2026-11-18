@@ -125,7 +125,7 @@ public:
         , autoExec(false)
         , lastHitIndex(-1)
         , state(TQt::NoButton)
-        , m_ctxMenu(0)
+        , m_ctxMenu(nullptr)
     {}
 
     ~TDEPopupMenuPrivate ()
@@ -156,7 +156,7 @@ public:
 };
 
 int TDEPopupMenu::TDEPopupMenuPrivate::s_highlightedItem(-1);
-TDEPopupMenu* TDEPopupMenu::TDEPopupMenuPrivate::s_contextedMenu(0);
+TDEPopupMenu* TDEPopupMenu::TDEPopupMenuPrivate::s_contextedMenu(nullptr);
 bool TDEPopupMenu::TDEPopupMenuPrivate::s_continueCtxMenuShow(true);
 
 TDEPopupMenu::TDEPopupMenu(TQWidget *parent, const char *name)
@@ -171,7 +171,7 @@ TDEPopupMenu::~TDEPopupMenu()
 {
     if (TDEPopupMenuPrivate::s_contextedMenu == this)
     {
-        TDEPopupMenuPrivate::s_contextedMenu = 0;
+        TDEPopupMenuPrivate::s_contextedMenu = nullptr;
         TDEPopupMenuPrivate::s_highlightedItem = -1;
     }
 
@@ -567,7 +567,7 @@ void TDEPopupMenu::showCtxMenu(TQPoint pos)
 
     if (TDEPopupMenuPrivate::s_highlightedItem == -1)
     {
-        TDEPopupMenuPrivate::s_contextedMenu = 0;
+        TDEPopupMenuPrivate::s_contextedMenu = nullptr;
         return;
     }
 

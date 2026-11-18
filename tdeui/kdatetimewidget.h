@@ -46,14 +46,14 @@ public:
   /**
    * Constructs a date and time selection widget.
    */
-  KDateTimeWidget(TQWidget * parent = 0, const char * name = 0);
+  KDateTimeWidget(TQWidget * parent = nullptr, const char * name = nullptr);
 
   /**
    * Constructs a date and time selection widget with the initial date and
    * time set to @p datetime.
    */
   KDateTimeWidget(const TQDateTime & datetime,
-                  TQWidget * parent = 0, const char * name = 0 );
+                  TQWidget * parent = nullptr, const char * name = nullptr );
 
   /**
    * Destructs the date and time selection widget.

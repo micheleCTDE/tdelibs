@@ -69,7 +69,7 @@ class HighContrastStylePlugin : public TQStylePlugin
 		{
 			if ( key == "highcontrast" )
 				return new HighContrastStyle();
-			return 0;
+			return nullptr;
 		}
 };
 
@@ -642,7 +642,7 @@ void HighContrastStyle::drawPrimitive (PrimitiveElement pe,
 			{
 				int x, y, w, h;
 				r.rect( &x, &y, &w, &h );
-				int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, NULL, NULL);
+				int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, nullptr, nullptr);
 				TQRect cr = visualRect( TQRect(x, y, checkcol, h), r );
 				drawRect (p, cr, 0, false);
 				break;
@@ -651,7 +651,7 @@ void HighContrastStyle::drawPrimitive (PrimitiveElement pe,
 			{
 				int x, y, w, h;
 				r.rect( &x, &y, &w, &h );
-				int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, NULL, NULL);
+				int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, nullptr, nullptr);
 
 				TQRect cr = visualRect( TQRect(x, y, checkcol, h), r );
 				bool reverse = TQApplication::reverseLayout();
@@ -863,7 +863,7 @@ void HighContrastStyle::drawControl (ControlElement element,
 		case CE_CheckBoxLabel:
 		case CE_ToolButtonLabel:
 		case CE_PushButtonLabel: {
-			const TQPixmap* pixmap = 0;
+			const TQPixmap* pixmap = nullptr;
 			TQPixmap icon;
 			TQString text;
 			bool popup = false;
@@ -887,7 +887,7 @@ void HighContrastStyle::drawControl (ControlElement element,
 			}
 			else if (element == CE_ToolButtonLabel) {
 				text = ceData.text;
-				pixmap = (ceData.fgPixmap.isNull())?NULL:&ceData.fgPixmap;
+				pixmap = (ceData.fgPixmap.isNull())?nullptr:&ceData.fgPixmap;
 				if (!ceData.iconSet.isNull())
 					icon = ceData.iconSet.pixmap (TQIconSet::Small, mode, state);
 				popup = (elementFlags & CEF_HasPopupMenu);
@@ -895,14 +895,14 @@ void HighContrastStyle::drawControl (ControlElement element,
 			}
 			else if (element == CE_PushButtonLabel) {
 				text = ceData.text;
-				pixmap = (ceData.fgPixmap.isNull())?NULL:&ceData.fgPixmap;
+				pixmap = (ceData.fgPixmap.isNull())?nullptr:&ceData.fgPixmap;
 				if (!ceData.iconSet.isNull())
 					icon = ceData.iconSet.pixmap (TQIconSet::Small, mode, state);
 				popup = (elementFlags & CEF_HasPopupMenu);
 				setColorsButton (p, cg, flags);
 			}
 			else {
-				pixmap = (ceData.fgPixmap.isNull())?NULL:&ceData.fgPixmap;
+				pixmap = (ceData.fgPixmap.isNull())?nullptr:&ceData.fgPixmap;
 				text = ceData.text;
 				setColorsNormal (p, cg);
 			}
@@ -918,7 +918,7 @@ void HighContrastStyle::drawControl (ControlElement element,
 			if (!icon.isNull())
 			{
 				// Center the iconset if there's no text or pixmap
-				if (text.isEmpty() && ((pixmap == 0) || pixmap->isNull()))
+				if (text.isEmpty() && (!pixmap || pixmap->isNull()))
 					p->drawPixmap (x + (w - icon.width())  / 2,
 								   y + (h - icon.height()) / 2, icon);
 				else
@@ -1406,7 +1406,7 @@ void HighContrastStyle::drawComplexControl (ComplexControl control,
 							boxflags = child->isOpen() ? TQStyle::Style_Off : TQStyle::Style_On;
 
 							// TDEStyle extension: Draw the box and expand/collapse indicator
-							drawTDEStylePrimitive( KPE_ListViewExpander, p, ceData, elementFlags, boxrect, cg, boxflags, opt, NULL );
+							drawTDEStylePrimitive( KPE_ListViewExpander, p, ceData, elementFlags, boxrect, cg, boxflags, opt, nullptr );
 
 							// dotlinery
 							p->setPen( cg.mid() );
@@ -1460,7 +1460,7 @@ void HighContrastStyle::drawComplexControl (ComplexControl control,
 						branchflags = TQStyle::Style_Horizontal;
 
 						// TDEStyle extension: Draw the horizontal branch
-						drawTDEStylePrimitive( KPE_ListViewBranch, p, ceData, elementFlags, branchrect, cg, branchflags, opt, NULL );
+						drawTDEStylePrimitive( KPE_ListViewBranch, p, ceData, elementFlags, branchrect, cg, branchflags, opt, nullptr );
 
 					} else {
 						// Vertical branch
@@ -1476,7 +1476,7 @@ void HighContrastStyle::drawComplexControl (ComplexControl control,
 							branchflags = TQStyle::Style_Default;
 
 						// TDEStyle extension: Draw the vertical branch
-						drawTDEStylePrimitive( KPE_ListViewBranch, p, ceData, elementFlags, branchrect, cg, branchflags, opt, NULL );
+						drawTDEStylePrimitive( KPE_ListViewBranch, p, ceData, elementFlags, branchrect, cg, branchflags, opt, nullptr );
 					}
 				}
 			}
@@ -1561,7 +1561,7 @@ TQRect HighContrastStyle::querySubControlMetrics( ComplexControl control,
 			break;
 		}
 		case CC_SpinWidget : {
-			int arrow = pixelMetric (PM_ScrollBarExtent, ceData, elementFlags, 0);
+			int arrow = pixelMetric (PM_ScrollBarExtent, ceData, elementFlags, nullptr);
 			switch (subcontrol)
 			{
 				case SC_SpinWidgetFrame:
@@ -1600,7 +1600,7 @@ int HighContrastStyle::pixelMetric(PixelMetric m, const TQStyleControlElementDat
 			return 2*basicLineWidth;
 
 		case PM_ButtonDefaultIndicator: {
-			if ((widget != 0) && !(elementFlags & CEF_IsEnabled))
+			if (widget && !(elementFlags & CEF_IsEnabled))
 				return 0;
 			else
 				return 2*basicLineWidth;
@@ -1612,7 +1612,7 @@ int HighContrastStyle::pixelMetric(PixelMetric m, const TQStyleControlElementDat
 
 		case PM_ScrollBarExtent: {
 			int h = 0;
-			if (widget != 0)
+			if (widget)
 				h = (2*TQFontMetrics(ceData.font).lineSpacing())/3;
 			
 			if (h > 9*basicLineWidth+4)
@@ -1634,7 +1634,7 @@ int HighContrastStyle::pixelMetric(PixelMetric m, const TQStyleControlElementDat
 
 		case PM_MenuButtonIndicator: {		// Arrow width
 			int h = 0;
-			if (widget != 0)
+			if (widget)
 				h = TQFontMetrics(ceData.font).lineSpacing()/2;
 			
 			if (h > 3*basicLineWidth)
@@ -1650,7 +1650,7 @@ int HighContrastStyle::pixelMetric(PixelMetric m, const TQStyleControlElementDat
 		case PM_IndicatorWidth:				// Checkbox size
 		case PM_IndicatorHeight: {
 			int h = 0;
-			if (widget != 0)
+			if (widget)
 				h = TQFontMetrics(ceData.font).lineSpacing()-2*basicLineWidth;
 			
 			if (h > 6*basicLineWidth)
@@ -1664,7 +1664,7 @@ int HighContrastStyle::pixelMetric(PixelMetric m, const TQStyleControlElementDat
 		}
 		case PM_DockWindowHandleExtent: {
 			int w = 0;
-			if (widget != 0)
+			if (widget)
 				w = TQFontMetrics(ceData.font).lineSpacing()/4;
 			if (w > 5*basicLineWidth)
 				return w;

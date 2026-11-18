@@ -50,8 +50,8 @@ public:
   /**
    * Default constructor.
    */
-  KSqueezedTextLabel( TQWidget *parent, const char *name = 0 );
-  KSqueezedTextLabel( const TQString &text, TQWidget *parent, const char *name = 0 );
+  KSqueezedTextLabel( TQWidget *parent, const char *name = nullptr );
+  KSqueezedTextLabel( const TQString &text, TQWidget *parent, const char *name = nullptr );
 
   virtual TQSize minimumSizeHint() const;
   virtual TQSize sizeHint() const;

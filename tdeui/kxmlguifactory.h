@@ -70,7 +70,7 @@ class TDEUI_EXPORT KXMLGUIFactory : public TQObject
    * Note that the ownership of the given KXMLGUIBuilder object won't be transferred to this
    * KXMLGUIFactory, so you have to take care of deleting it properly.
    */
-  KXMLGUIFactory( KXMLGUIBuilder *builder, TQObject *parent = 0, const char *name = 0 );
+  KXMLGUIFactory( KXMLGUIBuilder *builder, TQObject *parent = nullptr, const char *name = nullptr );
 
   /**
    * Destructor
@@ -78,10 +78,10 @@ class TDEUI_EXPORT KXMLGUIFactory : public TQObject
   ~KXMLGUIFactory();
 
   // XXX move to somewhere else? (Simon)
-  static TQString readConfigFile( const TQString &filename, bool never_null, const TDEInstance *instance = 0 );
-  static TQString readConfigFile( const TQString &filename, const TDEInstance *instance = 0 );
+  static TQString readConfigFile( const TQString &filename, bool never_null, const TDEInstance *instance = nullptr );
+  static TQString readConfigFile( const TQString &filename, const TDEInstance *instance = nullptr );
   static bool saveConfigFile( const TQDomDocument& doc, const TQString& filename,
-                              const TDEInstance *instance = 0 );
+                              const TDEInstance *instance = nullptr );
 
   static TQString documentToXML( const TQDomDocument& doc );
   static TQString elementToXML( const TQDomElement& elem );

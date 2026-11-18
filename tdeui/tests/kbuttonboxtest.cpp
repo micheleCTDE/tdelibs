@@ -28,7 +28,7 @@ int main(int argc, char **argv) {
 
   // example 1
   {
-    TQDialog *w = new TQDialog(0, "A common dialog", true);
+    TQDialog *w = new TQDialog(nullptr, "A common dialog", true);
     w->setCaption("Example 1");
     TQVBoxLayout *tl = new TQVBoxLayout(w, 5);
     TQLabel *l = new TQLabel("A very common dialog\n\n"\
@@ -59,7 +59,7 @@ int main(int argc, char **argv) {
 
   // example 2
   {    
-    TQDialog *w = new TQDialog(0, "Right aligned buttons", true);
+    TQDialog *w = new TQDialog(nullptr, "Right aligned buttons", true);
     w->setCaption("Example 2");
     TQVBoxLayout *tl = new TQVBoxLayout(w, 5);
     TQLabel *l = new TQLabel("Another common dialog\n\n"\
@@ -85,7 +85,7 @@ int main(int argc, char **argv) {
 
   // example 3
   {    
-    TQDialog *w = new TQDialog(0, "Middle aligned buttons", true);
+    TQDialog *w = new TQDialog(nullptr, "Middle aligned buttons", true);
     w->setCaption("Example 3");
     TQVBoxLayout *tl = new TQVBoxLayout(w, 5);
     TQLabel *l = new TQLabel("Another common dialog\n\n"\
@@ -112,7 +112,7 @@ int main(int argc, char **argv) {
 
   // example 4
   {    
-    TQDialog *w = new TQDialog(0, "Bad example", true);
+    TQDialog *w = new TQDialog(nullptr, "Bad example", true);
     w->setCaption("Example 4");
     TQVBoxLayout *tl = new TQVBoxLayout(w, 5);
     TQLabel *l = new TQLabel("A very bad example\n\n"\
@@ -143,7 +143,7 @@ int main(int argc, char **argv) {
 
   // example 5
   {    
-    TQDialog *w = new TQDialog(0, "Bad example", true);
+    TQDialog *w = new TQDialog(nullptr, "Bad example", true);
     w->setCaption("Example 5");
     TQVBoxLayout *tl = new TQVBoxLayout(w, 5);
     TQLabel *l = new TQLabel("A better solution for the bad example\n\n"\
@@ -175,7 +175,7 @@ int main(int argc, char **argv) {
 
   // example 6
   {    
-    TQDialog *w = new TQDialog(0, "Vertical", true);
+    TQDialog *w = new TQDialog(nullptr, "Vertical", true);
     w->setCaption("Example 6 (last)");
     TQHBoxLayout *tl = new TQHBoxLayout(w, 5);
     TQLabel *l = new TQLabel("Did I mention that it's possible\n"

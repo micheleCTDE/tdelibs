@@ -87,7 +87,7 @@ namespace
 		TQWidget* w2;
 	};
 	typedef TQMap<const TQWidget*,ShadowElements> ShadowMap;
-        static ShadowMap *_shadowMap = 0;
+        static ShadowMap *_shadowMap = nullptr;
         TQSingleCleanupHandler<ShadowMap> cleanupShadowMap;
         ShadowMap &shadowMap() {
 	    if ( !_shadowMap ) {
@@ -205,7 +205,7 @@ TDEStyle::TDEStyle( TDEStyleFlags flags, TDEStyleScrollBarType sbtype )
 	d->autoHideAccelerators = settings.readBoolEntry("/TDEStyle/Settings/AutoHideAccelerators", false);
 	d->menuDropShadow       = settings.readBoolEntry("/TDEStyle/Settings/MenuDropShadow", false);
 	d->semiTransparentRubberband = settings.readBoolEntry("/TDEStyle/Settings/SemiTransparentRubberband", false);
-	d->menuHandler = NULL;
+	d->menuHandler = nullptr;
 
 	if (useMenuTransparency) {
 		TQString effectEngine = settings.readEntry("/TDEStyle/Settings/MenuTransparencyEngine", "Disabled");
@@ -232,8 +232,8 @@ TDEStyle::TDEStyle( TDEStyleFlags flags, TDEStyleScrollBarType sbtype )
 		}
 	}
 	
-	d->verticalLine   = 0;
-	d->horizontalLine = 0;
+	d->verticalLine   = nullptr;
+	d->horizontalLine = nullptr;
 
 	// Create a transparency handler if only drop shadows are enabled.
 	if (!d->menuHandler && d->menuDropShadow)
@@ -248,7 +248,7 @@ TDEStyle::~TDEStyle()
 
 	delete d->menuHandler;
 
-	d->menuHandler = NULL;
+	d->menuHandler = nullptr;
 	delete d;
 }
 
@@ -1089,7 +1089,7 @@ int TDEStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &ceData
 			return 0;
 
 		case PM_PopupMenuScrollerHeight:
-			return pixelMetric( PM_ScrollBarExtent, ceData, elementFlags, 0);
+			return pixelMetric( PM_ScrollBarExtent, ceData, elementFlags, nullptr);
 
 		default:
 			return TQCommonStyle::pixelMetric( m, ceData, elementFlags, widget );
@@ -1330,7 +1330,7 @@ void TDEStyle::drawComplexControl( ComplexControl control,
 							boxflags = child->isOpen() ? TQStyle::Style_Off : TQStyle::Style_On;
 
 							// TDEStyle extension: Draw the box and expand/collapse indicator
-							drawTDEStylePrimitive( KPE_ListViewExpander, p, ceData, elementFlags, boxrect, cg, boxflags, opt, NULL );
+							drawTDEStylePrimitive( KPE_ListViewExpander, p, ceData, elementFlags, boxrect, cg, boxflags, opt, nullptr );
 
 							// dotlinery
 							p->setPen( cg.mid() );
@@ -1384,7 +1384,7 @@ void TDEStyle::drawComplexControl( ComplexControl control,
 						branchflags = TQStyle::Style_Horizontal;
 
 						// TDEStyle extension: Draw the horizontal branch
-						drawTDEStylePrimitive( KPE_ListViewBranch, p, ceData, elementFlags, branchrect, cg, branchflags, opt, NULL );
+						drawTDEStylePrimitive( KPE_ListViewBranch, p, ceData, elementFlags, branchrect, cg, branchflags, opt, nullptr );
 
 					} else {
 						// Vertical branch
@@ -1400,7 +1400,7 @@ void TDEStyle::drawComplexControl( ComplexControl control,
 							branchflags = TQStyle::Style_Default;
 
 						// TDEStyle extension: Draw the vertical branch
-						drawTDEStylePrimitive( KPE_ListViewBranch, p, ceData, elementFlags, branchrect, cg, branchflags, opt, NULL );
+						drawTDEStylePrimitive( KPE_ListViewBranch, p, ceData, elementFlags, branchrect, cg, branchflags, opt, nullptr );
 					}
 				}
 			}
@@ -1871,7 +1871,7 @@ int TDEStyle::styleHint( StyleHint sh, const TQStyleControlElementData &ceData, 
 			return d->menuAltKeyNavigation ? 1 : 0;
 
 		case SH_PopupMenu_SubMenuPopupDelay:
-			if ( styleHint( SH_PopupMenu_SloppySubMenus, ceData, elementFlags, TQStyleOption::Default, 0, w ) )
+			if ( styleHint( SH_PopupMenu_SloppySubMenus, ceData, elementFlags, TQStyleOption::Default, nullptr, w ) )
 				return TQMIN( 100, d->popupMenuDelay );
 			else
 				return d->popupMenuDelay;
@@ -1925,7 +1925,7 @@ bool TDEStyle::objectEventHandler( const TQStyleControlElementData &ceData, Cont
 			// This is nasty, but I see no other way to properly repaint
 			// filled frames in all QMenuBars and QToolBars.
 			// -- Karol.
-			TQFrame *frame = 0;
+			TQFrame *frame = nullptr;
 			if ( event->type() == TQEvent::Paint
 					&& (frame = ::tqt_cast<TQFrame*>(object)) )
 			{
@@ -2151,8 +2151,8 @@ void TransparencyHandler::createShadowWindows(const TQWidget* p)
 
 	// Create a fake drop-down shadow effect via blended Xwindows
 	ShadowElements se;
-	se.w1 = new TQWidget(0, 0, (WFlags)(WStyle_Customize | WType_Popup | WX11BypassWM) );
-	se.w2 = new TQWidget(0, 0, (WFlags)(WStyle_Customize | WType_Popup | WX11BypassWM) );
+	se.w1 = new TQWidget(nullptr, nullptr, (WFlags)(WStyle_Customize | WType_Popup | WX11BypassWM) );
+	se.w2 = new TQWidget(nullptr, nullptr, (WFlags)(WStyle_Customize | WType_Popup | WX11BypassWM) );
 	se.w1->setGeometry(shadow1);
 	se.w2->setGeometry(shadow2);
 	XSelectInput(tqt_xdisplay(), se.w1->winId(), StructureNotifyMask );

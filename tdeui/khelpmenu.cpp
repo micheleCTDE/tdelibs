@@ -51,7 +51,7 @@
 class KHelpMenuPrivate
 {
 public:
-    KHelpMenuPrivate():mSwitchApplicationLanguage(NULL)
+    KHelpMenuPrivate():mSwitchApplicationLanguage(nullptr)
     {
     }
     ~KHelpMenuPrivate()
@@ -65,18 +65,18 @@ public:
 
 KHelpMenu::KHelpMenu( TQWidget *parent, const TQString &aboutAppText,
 		      bool showWhatsThis )
-  : TQObject(parent), mMenu(0), mAboutApp(0), mAboutKDE(0), mBugReport(0),
+  : TQObject(parent), mMenu(nullptr), mAboutApp(nullptr), mAboutKDE(nullptr), mBugReport(nullptr),
     d(new KHelpMenuPrivate)
 {
   mParent = parent;
   mAboutAppText = aboutAppText;
   mShowWhatsThis = showWhatsThis;
-  d->mAboutData = 0;
+  d->mAboutData = nullptr;
 }
 
 KHelpMenu::KHelpMenu( TQWidget *parent, const TDEAboutData *aboutData,
 		      bool showWhatsThis, TDEActionCollection *actions )
-  : TQObject(parent), mMenu(0), mAboutApp(0), mAboutKDE(0), mBugReport(0),
+  : TQObject(parent), mMenu(nullptr), mAboutApp(nullptr), mAboutKDE(nullptr), mBugReport(nullptr),
     d(new KHelpMenuPrivate)
 {
   mParent = parent;
@@ -136,7 +136,7 @@ TDEPopupMenu* KHelpMenu::menu()
 
     if( mShowWhatsThis && kapp->authorizeTDEAction("help_whats_this") )
     {
-      TQToolButton* wtb = TQWhatsThis::whatsThisButton(0);
+      TQToolButton* wtb = TQWhatsThis::whatsThisButton(nullptr);
       mMenu->insertItem( wtb->iconSet(),i18n( "What's &This" ), menuWhatsThis);
       mMenu->connectItem( menuWhatsThis, this, TQ_SLOT(contextHelpActivated()) );
       delete wtb;
@@ -276,29 +276,29 @@ void KHelpMenu::timerExpired()
 {
   if( mAboutKDE && !mAboutKDE->isVisible() )
   {
-    delete mAboutKDE; mAboutKDE = 0;
+    delete mAboutKDE; mAboutKDE = nullptr;
   }
 
   if( mBugReport && !mBugReport->isVisible() )
   {
-    delete mBugReport; mBugReport = 0;
+    delete mBugReport; mBugReport = nullptr;
   }
 
   if( mAboutApp && !mAboutApp->isVisible() )
   {
-    delete mAboutApp; mAboutApp = 0;
+    delete mAboutApp; mAboutApp = nullptr;
   }
   
   if (d->mSwitchApplicationLanguage && !d->mSwitchApplicationLanguage->isVisible())
   {
-    delete d->mSwitchApplicationLanguage; d->mSwitchApplicationLanguage = 0;
+    delete d->mSwitchApplicationLanguage; d->mSwitchApplicationLanguage = nullptr;
   }
 }
 
 
 void KHelpMenu::menuDestroyed()
 {
-  mMenu = 0;
+  mMenu = nullptr;
 }
 
 

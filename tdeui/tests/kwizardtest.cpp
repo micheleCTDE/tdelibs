@@ -26,7 +26,7 @@
 int main(int argc, char **argv)
 {
   TDEApplication a(argc,argv,"kwizardtest");
-  KWizard *wiz = new KWizard(0, "kwizardtest", false);
+  KWizard *wiz = new KWizard(nullptr, "kwizardtest", false);
   TQObject::connect((TQObject*) wiz->cancelButton(), TQ_SIGNAL(clicked()),
 		   &a, TQ_SLOT(quit()));
   TQObject::connect((TQObject*) wiz->finishButton(), TQ_SIGNAL(clicked()),

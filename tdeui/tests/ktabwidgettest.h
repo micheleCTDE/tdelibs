@@ -17,7 +17,7 @@ class Test : public TQVBox
 {
   TQ_OBJECT
 public:
-  Test( TQWidget* parent=0, const char *name =0 );
+  Test( TQWidget* parent=nullptr, const char *name =nullptr );
 
 private slots:
   void addTab();

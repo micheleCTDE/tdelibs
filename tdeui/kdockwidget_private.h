@@ -56,7 +56,7 @@ public:
    * @param orient orientation. Either @p Vertical or @p Horizontal
    * @param pos procentual position of the splitter. Must be int [0...100].
    */
-  KDockSplitter(TQWidget *parent= 0, const char *name= 0, Orientation orient= TQt::Vertical, int pos= 50);
+  KDockSplitter(TQWidget *parent= nullptr, const char *name= nullptr, Orientation orient= TQt::Vertical, int pos= 50);
   virtual ~KDockSplitter(){}
 
   /**
@@ -67,7 +67,7 @@ public:
    * @param c0 the widget on top/left
    * @param c1 the widget on borrom/right
    */
-  void activate(TQWidget *c0, TQWidget *c1 = 0L);
+  void activate(TQWidget *c0, TQWidget *c1 = nullptr);
   /**
    * Disables the splitter.
    */
@@ -249,7 +249,7 @@ class TDEUI_EXPORT KDockButton_Private : public TQPushButton
 {
   TQ_OBJECT
 public:
-  KDockButton_Private( TQWidget *parent=0, const char *name=0 );
+  KDockButton_Private( TQWidget *parent=nullptr, const char *name=nullptr );
   ~KDockButton_Private();
 
 protected:
@@ -281,7 +281,7 @@ public slots:
   /**
    * Especially used for Tab page docking. Switching the pages requires additional setFocus() for the embedded widget.
    */
-  void slotFocusEmbeddedWidget(TQWidget* w = 0L);
+  void slotFocusEmbeddedWidget(TQWidget* w = nullptr);
 
 public:
  enum KDockWidgetResize
@@ -318,10 +318,10 @@ public:
         : TQObject( parent )
   {
     forceCloseButtonHidden=false;
-    toDesktopButton = 0;
+    toDesktopButton = nullptr;
     showToDesktopButton = true;
     topLevel = false;
-    dummy=0;
+    dummy=nullptr;
   }
   KDockButton_Private* toDesktopButton;
 

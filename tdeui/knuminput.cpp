@@ -80,11 +80,11 @@ KNumInput::KNumInput(KNumInput* below, TQWidget* parent, const char* name)
 
 void KNumInput::init()
 {
-    m_prev = m_next = 0;
+    m_prev = m_next = nullptr;
     m_colw1 = m_colw2 = 0;
 
-    m_label = 0;
-    m_slider = 0;
+    m_label = nullptr;
+    m_slider = nullptr;
     m_alignment = 0;
 }
 
@@ -101,7 +101,7 @@ void KNumInput::setLabel(const TQString & label, int a)
 {
     if(label.isEmpty()) {
         delete m_label;
-        m_label = 0;
+        m_label = nullptr;
         m_alignment = 0;
     }
     else {
@@ -359,7 +359,7 @@ void KIntNumInput::setRange(int lower, int upper, int step, bool slider)
     }
     else {
         delete m_slider;
-        m_slider = 0;
+        m_slider = nullptr;
     }
 
     // check that reference point is still inside valid range:
@@ -538,7 +538,7 @@ void KIntNumInput::setLabel(const TQString & label, int a)
 class KDoubleNumInput::KDoubleNumInputPrivate {
 public:
     KDoubleNumInputPrivate( double r )
-	: spin( 0 ),
+	: spin( nullptr ),
 	  referencePoint( r ),
 	  blockRelative ( 0 ) {}
     KDoubleSpinBox * spin;
@@ -605,7 +605,7 @@ void KDoubleNumInput::init(double value, double lower, double upper,
 			   double step, int precision )
 {
     // ### init no longer used members:
-    edit = 0;
+    edit = nullptr;
     m_range = true;
     m_value = 0.0;
     m_precision = 2;
@@ -786,7 +786,7 @@ void KDoubleNumInput::setRange(double lower, double upper, double step,
         m_slider->setTickInterval(major);
     } else {
         delete m_slider;
-        m_slider = 0;
+        m_slider = nullptr;
     }
 
     setReferencePoint( referencePoint() );
@@ -965,7 +965,7 @@ class KDoubleSpinBox::Private {
 public:
   Private( int precision=1 )
     : mPrecision( precision ),
-      mValidator( 0 )
+      mValidator( nullptr )
   {
   }
 
@@ -1030,7 +1030,7 @@ KDoubleSpinBox::KDoubleSpinBox( double lower, double upper, double step,
 }
 
 KDoubleSpinBox::~KDoubleSpinBox() {
-  delete d; d = 0;
+  delete d; d = nullptr;
 }
 
 bool KDoubleSpinBox::acceptLocalizedNumbers() const {

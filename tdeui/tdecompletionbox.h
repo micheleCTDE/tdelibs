@@ -54,7 +54,7 @@ public:
      * The parent widget is used to give the focus back when pressing the
      * up-button on the very first item.
      */
-    TDECompletionBox( TQWidget *parent, const char *name = 0 );
+    TDECompletionBox( TQWidget *parent, const char *name = nullptr );
 
     /**
      * Destroys the box

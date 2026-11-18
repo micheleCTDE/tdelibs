@@ -65,7 +65,7 @@ class TDEUI_EXPORT KProgressBoxDialog : public KDialogBase
          * @param text Text to display in the dialog
          * @param modal Set to true to make the dialog modal
          */
-        KProgressBoxDialog(TQWidget* parent = 0, const char* name = 0,
+        KProgressBoxDialog(TQWidget* parent = nullptr, const char* name = nullptr,
                         const TQString& caption = TQString::null,
                         const TQString& text = TQString::null,
                         bool modal = false);

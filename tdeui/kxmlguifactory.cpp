@@ -55,7 +55,7 @@ public:
         static const TQString &actionList = TDEGlobal::staticQString( "actionlist" );
         static const TQString &name = TDEGlobal::staticQString( "name" );
 
-        m_rootNode = new ContainerNode( 0L, TQString::null, 0L );
+        m_rootNode = new ContainerNode( nullptr, TQString::null, nullptr );
         m_defaultMergingName = defaultMergingName;
         tagActionList = actionList;
         attrName = name;
@@ -208,7 +208,7 @@ KXMLGUIFactory::KXMLGUIFactory( KXMLGUIBuilder *builder, TQObject *parent, const
 {
     d = new KXMLGUIFactoryPrivate;
     d->builder = builder;
-    d->guiClient = 0;
+    d->guiClient = nullptr;
     if ( d->builder )
     {
         d->builderContainerTags = d->builder->containerTags();
@@ -349,7 +349,7 @@ void KXMLGUIFactory::removeClient( KXMLGUIClient *client )
     d->clientName = client->domDocument().documentElement().attribute( d->attrName );
     d->clientBuilder = client->clientBuilder();
 
-    client->setFactory( 0L );
+    client->setFactory( nullptr );
 
     // if we don't have a build document for that client, yet, then create one by
     // cloning the original document, so that saving container information in the
@@ -390,7 +390,7 @@ TQWidget *KXMLGUIFactory::container( const TQString &containerName, KXMLGUIClien
 
     TQWidget *result = findRecursive( d->m_rootNode, useTagName );
 
-    d->guiClient = 0L;
+    d->guiClient = nullptr;
     d->m_containerName = TQString::null;
 
     d->popState();
@@ -444,7 +444,7 @@ TQWidget *KXMLGUIFactory::findRecursive( KXMLGUI::ContainerNode *node, bool tag 
             return cont;
     }
 
-    return 0L;
+    return nullptr;
 }
 
 TQPtrList<TQWidget> KXMLGUIFactory::findRecursive( KXMLGUI::ContainerNode *node,
@@ -555,7 +555,7 @@ int KXMLGUIFactory::configureShortcuts(bool bAllowLetterShortcuts , bool bSaveSe
 	KKeyDialog dlg( bAllowLetterShortcuts, dynamic_cast<TQWidget*>(parent()) );
 	TQPtrListIterator<KXMLGUIClient> it( d->m_clients );
 	KXMLGUIClient *client;
-	while( (client=it.current()) !=0 )
+	while((client=it.current()) != nullptr)
 	{
 		++it;
 		if(!client->xmlFile().isEmpty())

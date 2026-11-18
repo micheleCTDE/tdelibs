@@ -45,7 +45,7 @@ class TDEUI_EXPORT KKeyButton: public TQPushButton
 	/**
 	* Constructs  key button widget.
 	*/
-	KKeyButton( TQWidget *parent = 0, const char *name = 0 );
+	KKeyButton( TQWidget *parent = nullptr, const char *name = nullptr );
 	/**
 	* Destructs the key button widget.
 	*/

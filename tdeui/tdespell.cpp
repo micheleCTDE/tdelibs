@@ -969,7 +969,7 @@ void KSpell::checkList4 ()
   // read more if there is more, otherwise send next word
   if (!d->endOfResponse) {
     //kdDebug(750) << "checkList4: read more from response" << endl;
-    checkList3a(NULL);
+    checkList3a(nullptr);
   }
 }
 
@@ -1173,7 +1173,7 @@ void KSpell::check3 ()
   case KS_CONFIG:
     ksdlg->hide();
     emit done( origbuffer );
-    KMessageBox::information( 0, i18n("You have to restart the dialog for changes to take effect") );
+    KMessageBox::information( nullptr, i18n("You have to restart the dialog for changes to take effect") );
     //check( origbuffer.mid( lastpos ), true );
     return;
   case KS_STOP:
@@ -1390,7 +1390,7 @@ void KSpell::setIgnoreTitleCase(bool _ignore)
 int
 KSpell::modalCheck( TQString& text )
 {
-  return modalCheck( text,0 );
+  return modalCheck( text,nullptr );
 }
 
 int
@@ -1399,8 +1399,8 @@ KSpell::modalCheck( TQString& text, KSpellConfig* _kcs )
   modalreturn = 0;
   modaltext = text;
 
-  KSpell* spell = new KSpell( 0L, i18n("Spell Checker"), 0 ,
-                              0, _kcs, true, true );
+  KSpell* spell = new KSpell( nullptr, i18n("Spell Checker"), nullptr ,
+                              nullptr, _kcs, true, true );
 
   while (spell->status()!=Finished)
     kapp->processEvents();
@@ -1469,9 +1469,9 @@ void KSpell::initialize( TQWidget *_parent, const TQString &_caption,
   modaldlg = _modal;
   progressbar = _progressbar;
 
-  proc     = 0;
-  ksconfig = 0;
-  ksdlg    = 0;
+  proc     = nullptr;
+  ksconfig = nullptr;
+  ksdlg    = nullptr;
   lastpos  = 0;
 
   //won't be using the dialog in ksconfig, just the option values
@@ -1480,7 +1480,7 @@ void KSpell::initialize( TQWidget *_parent, const TQString &_caption,
   else
     ksconfig = new KSpellConfig;
 
-  codec = 0;
+  codec = nullptr;
   switch ( ksconfig->encoding() )
   {
   case KS_E_LATIN1:
@@ -1571,7 +1571,7 @@ void KSpell::initialize( TQWidget *_parent, const TQString &_caption,
 
 TQString KSpell::modaltext;
 int KSpell::modalreturn = 0;
-TQWidget* KSpell::modalWidgetHack = 0;
+TQWidget* KSpell::modalWidgetHack = nullptr;
 
 #include "tdespell.moc"
 

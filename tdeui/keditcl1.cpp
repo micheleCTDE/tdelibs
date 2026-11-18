@@ -60,9 +60,9 @@ KEdit::KEdit(TQWidget *_parent, const char *name)
 
     line_pos = col_pos = 0;
 
-    srchdialog = NULL;
-    replace_dialog= NULL;
-    gotodialog = NULL;
+    srchdialog = nullptr;
+    replace_dialog= nullptr;
+    gotodialog = nullptr;
 
     setAcceptDrops(true);
     KCursor::setAutoHideCursor( this, true );

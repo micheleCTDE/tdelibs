@@ -45,7 +45,7 @@ class TDEUI_EXPORT KMenuBar : public TQMenuBar
 
 public:
 
-    KMenuBar (TQWidget *parent=0, const char *name=0);
+    KMenuBar (TQWidget *parent=nullptr, const char *name=nullptr);
     ~KMenuBar ();
 
     /**

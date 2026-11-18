@@ -144,7 +144,7 @@ void KSwitchLanguageDialog::removeButtonClicked()
 {
     TQObject const *signalSender = sender();
     
-    if (signalSender == NULL)
+    if (!signalSender)
     {
         kdError() << "KSwitchLanguageDialog::removeButtonClicked() called directly, not using signal";
         return;
@@ -152,7 +152,7 @@ void KSwitchLanguageDialog::removeButtonClicked()
     
     KPushButton *removeButton = const_cast<KPushButton*>(::tqt_cast<const KPushButton*>(signalSender));
     
-    if (removeButton == NULL)
+    if (!removeButton)
     {
         kdError() << "KSwitchLanguageDialog::removeButtonClicked() called from something else than KPushButton";
         return;
@@ -297,7 +297,7 @@ void KSwitchLanguageDialogPrivate::addLanguageButton(const TQString & languageCo
         );
     
     LanguageRowData languageRowData;
-    KPushButton *removeButton = NULL;
+    KPushButton *removeButton = nullptr;
     
     if (primaryLanguage == false)
     {

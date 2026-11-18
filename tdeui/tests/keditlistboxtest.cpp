@@ -6,7 +6,7 @@ int main( int argc, char **argv )
 {
     TDEApplication app( argc, argv, "keditlistboxtest" );
 
-    KEditListBox::CustomEditor editor( new KComboBox( true, 0L, "test" ) );
+    KEditListBox::CustomEditor editor( new KComboBox( true, nullptr, "test" ) );
     KEditListBox *box = new KEditListBox( TQString::fromLatin1("KEditListBox"),
                                           editor );
     

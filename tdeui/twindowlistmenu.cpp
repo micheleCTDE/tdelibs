@@ -103,7 +103,7 @@ static bool standaloneDialog( const KWin::WindowInfo* info, const NameSortedInfo
         return info->transientFor() == tqt_xrootwin();
     }
     for( TQPtrListIterator< KWin::WindowInfo > it( list );
-         it.current() != NULL;
+         it.current();
          ++it )
         if( (*it)->groupLeader() == group )
             return false;

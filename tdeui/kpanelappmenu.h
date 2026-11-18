@@ -41,7 +41,7 @@ public:
     /**
      * Constructs a new menu with the given title.
      */
-    KPanelAppMenu(const TQString &title, TQObject *parent = 0, const char *name = 0 );
+    KPanelAppMenu(const TQString &title, TQObject *parent = nullptr, const char *name = nullptr );
     /**
      * Same as above, but with an icon for the submenu item.
      */

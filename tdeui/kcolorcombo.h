@@ -45,7 +45,7 @@ public:
     /**
      * Constructs a color combo box.
      */
-    KColorCombo( TQWidget *parent, const char *name = 0L );
+    KColorCombo( TQWidget *parent, const char *name = nullptr );
     ~KColorCombo();
 
     /**

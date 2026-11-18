@@ -28,7 +28,7 @@
 #include "tdelistbox.h"
 
 TDEListBox::TDEListBox( TQWidget *parent, const char *name, WFlags f )
-    : TQListBox( parent, name, f ), d(0)
+    : TQListBox( parent, name, f ), d(nullptr)
 {
     connect( this, TQ_SIGNAL( onViewport() ),
 	     this, TQ_SLOT( slotOnViewport() ) );
@@ -41,7 +41,7 @@ TDEListBox::TDEListBox( TQWidget *parent, const char *name, WFlags f )
         kapp->addKipcEventMask( KIPC::SettingsChanged );
     }
 
-    m_pCurrentItem = 0L;
+    m_pCurrentItem = nullptr;
 
     m_pAutoSelect = new TQTimer( this );
     connect( m_pAutoSelect, TQ_SIGNAL( timeout() ),
@@ -65,7 +65,7 @@ void TDEListBox::slotOnViewport()
         viewport()->unsetCursor();
 
     m_pAutoSelect->stop();
-    m_pCurrentItem = 0L;
+    m_pCurrentItem = nullptr;
 }
 
 

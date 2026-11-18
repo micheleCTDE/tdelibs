@@ -8,7 +8,7 @@
 class KColorWidget : public TQWidget
 {
 public:
-    KColorWidget(TQWidget *parent=0, const char *name=0);
+    KColorWidget(TQWidget *parent=nullptr, const char *name=nullptr);
     void doIntensityLoop();
 protected:
     void paintEvent(TQPaintEvent *ev);

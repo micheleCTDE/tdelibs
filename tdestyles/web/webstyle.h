@@ -55,7 +55,7 @@ class WebStyle : public TDEStyle
        int h,
        const TQColorGroup & g,
        bool sunken = false,
-       const TQBrush * fill = 0
+       const TQBrush * fill = nullptr
       );
 
     TQRect buttonRect(int x, int y, int w, int h);
@@ -69,7 +69,7 @@ class WebStyle : public TDEStyle
        int h,
        const TQColorGroup &,
        bool sunken = false,
-       const TQBrush * fill = 0
+       const TQBrush * fill = nullptr
       );
 
     void drawPushButton(TQPushButton *, TQPainter *);
@@ -162,7 +162,7 @@ class WebStyle : public TDEStyle
        bool sunken = false,
        bool editable = false, 
        bool enabled = true,
-       const TQBrush * fill = 0
+       const TQBrush * fill = nullptr
       );
 
     TQRect comboButtonRect(int x, int y, int w, int h);
@@ -194,7 +194,7 @@ class WebStyle : public TDEStyle
        int h, 
        const TQColorGroup &,
        bool enabled = true, 
-       const TQBrush * fill = 0
+       const TQBrush * fill = nullptr
       );
 
     void drawSlider
@@ -219,7 +219,7 @@ class WebStyle : public TDEStyle
        int h,
        const TQColorGroup &, 
        TDEToolBarPos,
-       TQBrush * fill = 0
+       TQBrush * fill = nullptr
       );
 
     void drawKBarHandle
@@ -231,7 +231,7 @@ class WebStyle : public TDEStyle
        int h,
        const TQColorGroup &,
        TDEToolBarPos, 
-       TQBrush * fill = 0
+       TQBrush * fill = nullptr
       );
 
     void drawKMenuBar
@@ -243,7 +243,7 @@ class WebStyle : public TDEStyle
        int h,
        const TQColorGroup &, 
        bool macMode,
-       TQBrush * fill = 0
+       TQBrush * fill = nullptr
       );
 
     void drawTDEToolBarButton
@@ -262,7 +262,7 @@ class WebStyle : public TDEStyle
        const TQString & btext = TQString::null,
        const TQPixmap * = 0,
        TQFont * = 0,
-       TQWidget * button = 0
+       TQWidget * button = nullptr
       );
 
     void drawKMenuItem
@@ -275,7 +275,7 @@ class WebStyle : public TDEStyle
        const TQColorGroup &, 
        bool active,
        TQMenuItem *, 
-       TQBrush * fill = 0
+       TQBrush * fill = nullptr
       );
 
     void drawPopupMenuItem

@@ -51,7 +51,7 @@ public:
   /**
    * Construct a progress bar.
    */
-  KProgress(TQWidget *parent=0, const char *name=0, WFlags f = 0);
+  KProgress(TQWidget *parent=nullptr, const char *name=nullptr, WFlags f = 0);
 
   /**
    * Construct a progress bar with a total number of steps.
@@ -59,7 +59,7 @@ public:
    * bar represents. For example, if the operation is to examine 50 files, this value would be 50. Before examining
    * the first file, call setProgress(0); call setProgress(50) after examining the last file.
    */
-  KProgress(int totalSteps, TQWidget *parent=0, const char *name=0, WFlags f = 0);
+  KProgress(int totalSteps, TQWidget *parent=nullptr, const char *name=nullptr, WFlags f = 0);
 
   /**
    * Destruct the progress bar.
@@ -198,7 +198,7 @@ class TDEUI_EXPORT KProgressDialog : public KDialogBase
          * @param text Text to display in the dialog
          * @param modal Set to true to make the dialog modal
          */
-        KProgressDialog(TQWidget* parent = 0, const char* name = 0,
+        KProgressDialog(TQWidget* parent = nullptr, const char* name = nullptr,
                         const TQString& caption = TQString::null,
                         const TQString& text = TQString::null,
                         bool modal = false);

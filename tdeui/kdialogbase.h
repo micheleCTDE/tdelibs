@@ -267,7 +267,7 @@ class TDEUI_EXPORT KDialogBase : public KDialog
      * @param user2 User button2 item.
      * @param user3 User button3 item.
      */
-    KDialogBase( TQWidget *parent=0, const char *name=0, bool modal=true,
+    KDialogBase( TQWidget *parent=nullptr, const char *name=nullptr, bool modal=true,
 		 const TQString &caption=TQString::null,
 		 int buttonMask=Ok|Apply|Cancel, ButtonCode defaultButton=Ok,
 		 bool separator=false,
@@ -304,7 +304,7 @@ class TDEUI_EXPORT KDialogBase : public KDialog
      */
     KDialogBase( int dialogFace, const TQString &caption,
 		 int buttonMask, ButtonCode defaultButton,
-		 TQWidget *parent=0, const char *name=0, bool modal=true,
+		 TQWidget *parent=nullptr, const char *name=nullptr, bool modal=true,
 		 bool separator=false,
 		 const KGuiItem &user1=KGuiItem(),
 		 const KGuiItem &user2=KGuiItem(),
@@ -339,7 +339,7 @@ class TDEUI_EXPORT KDialogBase : public KDialog
      */
 
     KDialogBase( KDialogBase::DialogType dialogFace, WFlags f,
-		 TQWidget *parent=0, const char *name=0, bool modal=true,
+		 TQWidget *parent=nullptr, const char *name=nullptr, bool modal=true,
 		 const TQString &caption=TQString::null,
 		 int buttonMask=Ok|Apply|Cancel, ButtonCode defaultButton=Ok,
 		 bool separator=false,
@@ -380,7 +380,7 @@ class TDEUI_EXPORT KDialogBase : public KDialog
      */
     KDialogBase( const TQString &caption, int buttonMask=Yes|No|Cancel,
 		 ButtonCode defaultButton=Yes, ButtonCode escapeButton=Cancel,
-		 TQWidget *parent=0, const char *name=0,
+		 TQWidget *parent=nullptr, const char *name=nullptr,
 		 bool modal=true, bool separator=false,
 		 const KGuiItem &yes = KStdGuiItem::yes(), // i18n("&Yes")
 		 const KGuiItem &no = KStdGuiItem::no(), // i18n("&No"),

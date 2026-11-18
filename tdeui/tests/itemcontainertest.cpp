@@ -214,7 +214,7 @@ int main( int argc, char ** argv )
 {
     app = new TDEApplication ( argc, argv, "ItemContainerTest" );
 
-    TopLevel *toplevel = new TopLevel(0, "itemcontainertest");
+    TopLevel *toplevel = new TopLevel(nullptr, "itemcontainertest");
 
     toplevel->show();
     toplevel->resize( 600, 300 );

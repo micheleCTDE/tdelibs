@@ -22,12 +22,12 @@ int main( int argc, char *argv[] )
   svalue = KInputDialog::getText( "_caption", "_label:", "_value", &ok );
   kdDebug() << "value1: " << svalue << ", ok: " << ok << endl;
 
-  svalue = KInputDialog::getText( "_caption", "_label:", "_value", &ok, 0L, 0L,
-    &TQRegExpValidator( TQRegExp( "[0-9]{3}\\-[0-9]{3}\\-[0-9]{4}" ), 0L ) );
+  svalue = KInputDialog::getText( "_caption", "_label:", "_value", &ok, nullptr, nullptr,
+    &TQRegExpValidator( TQRegExp( "[0-9]{3}\\-[0-9]{3}\\-[0-9]{4}" ), nullptr ) );
   kdDebug() << "value2: " << svalue << ", ok: " << ok << endl;
 
-  svalue = KInputDialog::getText( "_caption", "_label:", "_value", &ok, 0L, 0L,
-    0L, "900.900.900.900" );
+  svalue = KInputDialog::getText( "_caption", "_label:", "_value", &ok, nullptr, nullptr,
+    nullptr, "900.900.900.900" );
   kdDebug() << "value1: " << svalue << ", ok: " << ok << endl;
 
   ivalue = KInputDialog::getInteger( "_caption", "_label:", 64, 0, 255,

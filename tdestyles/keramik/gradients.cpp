@@ -41,7 +41,7 @@ namespace
 		int      m_height;
 		
 		GradientCacheEntry(int width, int height, const TQColor& color, bool menu):
-			m_pixmap(0), m_color(color.rgb()), m_menu(menu), m_width(width), m_height(height)
+			m_pixmap(nullptr), m_color(color.rgb()), m_menu(menu), m_width(width), m_height(height)
 		{}
 		
 		int key()
@@ -90,7 +90,7 @@ void GradientPainter::renderGradient( TQPainter* p, const TQRect& r, TQColor c,
 		height = 18;
 	
 	GradientCacheEntry entry (width, height, c, menu);
-	GradientCacheEntry* cacheEntry = 0;
+	GradientCacheEntry* cacheEntry = nullptr;
 	
 	cache.setAutoDelete(true);
 	
@@ -173,5 +173,5 @@ void GradientPainter::renderGradient( TQPainter* p, const TQRect& r, TQColor c,
 	if (!cacheOK)
 		delete imgToAdd;
 	
-	entry.m_pixmap = 0;//Don't free too early..
+	entry.m_pixmap = nullptr;//Don't free too early..
 }

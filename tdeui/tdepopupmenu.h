@@ -44,27 +44,27 @@ public:
      * Constructs a title widget with the user specified gradient, pixmap,
      * and colors.
      */
-    TDEPopupTitle(TQWidget *parent=0, const char *name=0);
+    TDEPopupTitle(TQWidget *parent=nullptr, const char *name=nullptr);
     /**
      * @deprecated
      * Constructs a title widget with the specified gradient and colors.
      */
     TDEPopupTitle(KPixmapEffect::GradientType gradient, const TQColor &color,
-                const TQColor &textColor, TQWidget *parent=0,
-                const char *name=0) TDE_DEPRECATED;
+                const TQColor &textColor, TQWidget *parent=nullptr,
+                const char *name=nullptr) TDE_DEPRECATED;
     /**
      * @deprecated
      * Constructs a title widget with the specified pixmap and colors.
      */
     TDEPopupTitle(const KPixmap &background, const TQColor &color,
-                const TQColor &textColor, TQWidget *parent=0,
-                const char *name=0) TDE_DEPRECATED;
+                const TQColor &textColor, TQWidget *parent=nullptr,
+                const char *name=nullptr) TDE_DEPRECATED;
     /**
      * Sets the title string and optional icon for the title widget.
      *
      * You will want to call this before inserting into a menu.
      */
-    void setTitle(const TQString &text, const TQPixmap *icon=0);
+    void setTitle(const TQString &text, const TQPixmap *icon=nullptr);
     /**
      * Returns the current title.
      */
@@ -127,7 +127,7 @@ public:
     /**
      * Constructs a TDEPopupMenu.
      */
-    TDEPopupMenu(TQWidget *parent=0, const char *name=0);
+    TDEPopupMenu(TQWidget *parent=nullptr, const char *name=nullptr);
 
     /**
      * Destructs the object
@@ -191,7 +191,7 @@ public:
      * Obsolete method provided for backwards compatibility only. Use the
      * normal constructor and insertTitle instead.
      */
-    TDEPopupMenu(const TQString &title, TQWidget *parent=0, const char *name=0) TDE_DEPRECATED;
+    TDEPopupMenu(const TQString &title, TQWidget *parent=nullptr, const char *name=nullptr) TDE_DEPRECATED;
 
     /**
      * @deprecated

@@ -37,7 +37,7 @@ class TDEUI_EXPORT KTabBar: public TQTabBar
     TQ_OBJECT
 
 public:
-    KTabBar( TQWidget* parent=0, const char* name=0 );
+    KTabBar( TQWidget* parent=nullptr, const char* name=nullptr );
     virtual ~KTabBar();
 
     virtual void setTabEnabled( int, bool );

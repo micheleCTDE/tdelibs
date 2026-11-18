@@ -48,8 +48,8 @@ class TDEUI_EXPORT KArrowButton : public TQPushButton
 		 * @param arrow The direction the arrrow should be pointing in
 		 * @param name An internal name for this widget
 		 */
-		KArrowButton(TQWidget *parent = 0, TQt::ArrowType arrow = TQt::UpArrow,
-			const char *name = 0);
+		KArrowButton(TQWidget *parent = nullptr, TQt::ArrowType arrow = TQt::UpArrow,
+			const char *name = nullptr);
 
 		/**
 		 * Destructor.

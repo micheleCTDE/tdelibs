@@ -144,7 +144,7 @@ class PlastikStylePlugin : public TQStylePlugin
         TQStyle* create( const TQString& key ) {
             if (key.lower() == "plastik")
                 return new PlastikStyle;
-            return 0;
+            return nullptr;
         }
 };
 
@@ -156,8 +156,8 @@ PlastikStyle::PlastikStyle() : TDEStyle( AllowMenuTransparency, ThreeButtonScrol
     kornMode(false),
     flatMode(false)
 {
-    horizontalLine = 0;
-    verticalLine = 0;
+    horizontalLine = nullptr;
+    verticalLine = nullptr;
 
     TQSettings settings;
     _contrast = settings.readNumEntry("/Qt/KDE/contrast", 6);
@@ -2072,7 +2072,7 @@ void PlastikStyle::drawPrimitive(PrimitiveElement pe,
 		{
 			int x, y, w, h;
 			r.rect( &x, &y, &w, &h );
-			int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, NULL, NULL);
+			int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, nullptr, nullptr);
 			TQRect cr = visualRect( TQRect( x + 2, y + 2, checkcol - 1, h - 4 ), r );
 			qDrawShadePanel( p, cr.x(), cr.y(), cr.width(), cr.height(), cg, true, 1, &cg.brush(TQColorGroup::Midlight) );
 			break;
@@ -2081,7 +2081,7 @@ void PlastikStyle::drawPrimitive(PrimitiveElement pe,
 		{
 			int x, y, w, h;
 			r.rect( &x, &y, &w, &h );
-			int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, NULL, NULL);
+			int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, nullptr, nullptr);
 			TQRect cr = visualRect( TQRect( x + 2, y + 2, checkcol - 1, h - 4 ), r );
 			qDrawShadePanel( p, cr.x(), cr.y(), cr.width(), cr.height(), cg, true, 1, &cg.brush(TQColorGroup::Midlight) );
 			break;
@@ -2090,7 +2090,7 @@ void PlastikStyle::drawPrimitive(PrimitiveElement pe,
 		{
 			int x, y, w, h;
 			r.rect( &x, &y, &w, &h );
-			int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, NULL, NULL);
+			int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, nullptr, nullptr);
 			TQRect cr = visualRect( TQRect( x + 2, y + 2, checkcol - 1, h - 4 ), r );
 			// Draw the checkmark
 			SFlags cflags = Style_On;
@@ -2468,7 +2468,7 @@ void PlastikStyle::drawControl(ControlElement element,
 
             // Make the label indicate if the button is a default button or not
             drawItem( p, TQRect(x, y, w, h), AlignCenter|ShowPrefix, ceData.colorGroup,
-                        (elementFlags & CEF_IsEnabled), (ceData.fgPixmap.isNull())?NULL:&ceData.fgPixmap, ceData.text, -1,
+                        (elementFlags & CEF_IsEnabled), (ceData.fgPixmap.isNull())?nullptr:&ceData.fgPixmap, ceData.text, -1,
                         &ceData.colorGroup.buttonText() );
 
 

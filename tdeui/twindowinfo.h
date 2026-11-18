@@ -44,7 +44,7 @@ public:
     /**
      * Creates a KWindowInfo with the specified parent.
      */
-    KWindowInfo( TQWidget *parent, const char *name=0 );
+    KWindowInfo( TQWidget *parent, const char *name=nullptr );
 
     /**
      * Cleans up.

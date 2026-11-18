@@ -7,7 +7,7 @@
 
 static const TDECmdLineOptions options[] =
 {
-   { "+file", "The image file to open", 0 },
+   { "+file", "The image file to open", nullptr },
    TDECmdLineLastOption
 };
 

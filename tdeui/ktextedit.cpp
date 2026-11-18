@@ -37,8 +37,8 @@ public:
     KTextEditPrivate()
         : customPalette( false ),
           checkSpellingEnabled( false ),
-          highlighter( 0 ),
-          spell( 0 )
+          highlighter( nullptr ),
+          spell( nullptr )
     {}
     ~KTextEditPrivate() {
         delete highlighter;
@@ -289,7 +289,7 @@ void KTextEdit::setCheckSpellingEnabled( bool check )
     else
     {
         delete d->highlighter;
-        d->highlighter = 0;
+        d->highlighter = nullptr;
     }
 }
 
@@ -317,7 +317,7 @@ void KTextEdit::setReadOnly(bool readOnly)
     if (readOnly)
     {
 	delete d->highlighter;
-	d->highlighter = 0;
+	d->highlighter = nullptr;
 	    
         bool custom = ownPalette();
         TQPalette p = palette();
@@ -351,7 +351,7 @@ void KTextEdit::checkSpelling()
 {
     delete d->spell;
     d->spell = new KSpell( this, i18n( "Spell Checking" ),
-                          this, TQ_SLOT( slotSpellCheckReady( KSpell *) ), 0, true, true);
+                          this, TQ_SLOT( slotSpellCheckReady( KSpell *) ), nullptr, true, true);
 
     connect( d->spell, TQ_SIGNAL( death() ),
              this, TQ_SLOT( spellCheckerFinished() ) );
@@ -392,7 +392,7 @@ void KTextEdit::posToRowCol(unsigned int pos, unsigned int &line, unsigned int &
 void KTextEdit::spellCheckerFinished()
 {
     delete d->spell;
-    d->spell = 0L;
+    d->spell = nullptr;
 }
 
 void KTextEdit::slotSpellCheckReady( KSpell *s )

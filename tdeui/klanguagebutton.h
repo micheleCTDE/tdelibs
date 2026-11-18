@@ -55,7 +55,7 @@ public:
    * @param parent The parent of the combo box
    * @param name The name of the combo box
    */
-  KLanguageButton(TQWidget * parent = 0, const char * name = 0);
+  KLanguageButton(TQWidget * parent = nullptr, const char * name = nullptr);
   
   /**
    * Constructs a version with static text. The parent parent is called name.
@@ -64,7 +64,7 @@ public:
    * @param parent The parent of the button
    * @param name The name of the button
    */
-  KLanguageButton(const TQString & text, TQWidget * parent = 0, const char * name = 0);
+  KLanguageButton(const TQString & text, TQWidget * parent = nullptr, const char * name = nullptr);
   
   /**
    * Deconstructor

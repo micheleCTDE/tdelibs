@@ -46,14 +46,14 @@ public:
 
 
 KSpellConfig::KSpellConfig (const KSpellConfig &_ksc)
-  : TQWidget(0, 0), nodialog(true)
-  , kc(0)
-  , cb1(0)
-  , cb2(0)
-  , dictlist(0)
-  , dictcombo(0)
-  , encodingcombo(0)
-  , clientcombo(0)
+  : TQWidget(nullptr, nullptr), nodialog(true)
+  , kc(nullptr)
+  , cb1(nullptr)
+  , cb2(nullptr)
+  , dictlist(nullptr)
+  , dictcombo(nullptr)
+  , encodingcombo(nullptr)
+  , clientcombo(nullptr)
 {
   d = new KSpellConfigPrivate;
   setReplaceAllList( _ksc.replaceAllList() );
@@ -71,13 +71,13 @@ KSpellConfig::KSpellConfig (const KSpellConfig &_ksc)
 KSpellConfig::KSpellConfig( TQWidget *parent, const char *name,
 			    KSpellConfig *_ksc, bool addHelpButton )
   : TQWidget (parent, name), nodialog(false)
-  , kc(0)
-  , cb1(0)
-  , cb2(0)
-  , dictlist(0)
-  , dictcombo(0)
-  , encodingcombo(0)
-  , clientcombo(0)
+  , kc(nullptr)
+  , cb1(nullptr)
+  , cb2(nullptr)
+  , dictlist(nullptr)
+  , dictcombo(nullptr)
+  , encodingcombo(nullptr)
+  , clientcombo(nullptr)
 {
   d = new KSpellConfigPrivate;
   kc = TDEGlobal::config();

@@ -89,9 +89,9 @@ public:
    * Make sure you have a TQStringList argument in your
    * implementation.
    */
-  TDECModule(TQWidget *parent=0, const char *name=0, const TQStringList &args=TQStringList() );
+  TDECModule(TQWidget *parent=nullptr, const char *name=nullptr, const TQStringList &args=TQStringList() );
 
-  TDECModule(TDEInstance *instance, TQWidget *parent=0, const TQStringList &args=TQStringList() );
+  TDECModule(TDEInstance *instance, TQWidget *parent=nullptr, const TQStringList &args=TQStringList() );
 
   /*
    * Destroys the module.

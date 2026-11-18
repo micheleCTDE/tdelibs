@@ -43,7 +43,7 @@ class TDEUI_EXPORT KTabWidget : public TQTabWidget
     TQ_PROPERTY( bool automaticResizeTabs READ automaticResizeTabs WRITE setAutomaticResizeTabs )
 
 public:
-    KTabWidget( TQWidget *parent = 0, const char *name = 0, WFlags f = 0 );
+    KTabWidget( TQWidget *parent = nullptr, const char *name = nullptr, WFlags f = 0 );
 
     /**
      * Destructor.

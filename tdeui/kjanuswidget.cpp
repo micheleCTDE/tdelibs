@@ -69,7 +69,7 @@ class KJanusWidget::IconListItem : public TQListBoxItem
 class KJanusWidget::KJanusWidgetPrivate
 {
 public:
-  KJanusWidgetPrivate() : mNextPageIndex(0), mListFrame( 0 ) { }
+  KJanusWidgetPrivate() : mNextPageIndex(0), mListFrame( nullptr ) { }
 
   int mNextPageIndex; // The next page index.
 
@@ -89,16 +89,16 @@ template class TQPtrList<TQListViewItem>;
 
 KJanusWidget::KJanusWidget( TQWidget *parent, const char *name, int face )
   : TQWidget( parent, name, 0 ),
-    mValid(false), mPageList(0),
-    mTitleList(0), mFace(face), mTitleLabel(0), mActivePageWidget(0),
-    mShowIconsInTreeList(false), d(0)
+    mValid(false), mPageList(nullptr),
+    mTitleList(nullptr), mFace(face), mTitleLabel(nullptr), mActivePageWidget(nullptr),
+    mShowIconsInTreeList(false), d(nullptr)
 {
   TQVBoxLayout *topLayout = new TQVBoxLayout( this );
 
   if( mFace == TreeList || mFace == IconList )
   {
     d = new KJanusWidgetPrivate;
-    d->mSplitter = 0;
+    d->mSplitter = nullptr;
 
     TQFrame *page;
     if( mFace == TreeList )
@@ -200,7 +200,7 @@ KJanusWidget::KJanusWidget( TQWidget *parent, const char *name, int face )
     connect(kapp,TQ_SIGNAL(tdedisplayFontChanged()),TQ_SLOT(slotFontChanged()));
   mValid = true;
 
-  setSwallowedWidget(0); // Set default size if 'mFace' is Swallow.
+  setSwallowedWidget(nullptr); // Set default size if 'mFace' is Swallow.
 }
 
 
@@ -243,7 +243,7 @@ TQFrame *KJanusWidget::addPage( const TQStringList &items, const TQString &heade
   if( !mValid )
   {
     kdDebug() << "addPage: Invalid object" << endl;
-    return 0;
+    return nullptr;
   }
 
   TQFrame *page = new TQFrame( FindParent(), "page" );
@@ -280,7 +280,7 @@ TQVBox *KJanusWidget::addVBoxPage( const TQStringList &items,
   if( !mValid )
   {
     kdDebug() << "addPage: Invalid object" << endl;
-    return 0;
+    return nullptr;
   }
 
   TQVBox *page = new TQVBox(FindParent() , "page" );
@@ -305,7 +305,7 @@ TQHBox *KJanusWidget::addHBoxPage( const TQStringList &items,
 {
   if( !mValid ) {
     kdDebug() << "addPage: Invalid object" << endl;
-    return 0;
+    return nullptr;
   }
 
   TQHBox *page = new TQHBox(FindParent(), "page");
@@ -332,7 +332,7 @@ TQGrid *KJanusWidget::addGridPage( int n, Orientation dir,
   if( !mValid )
   {
     kdDebug() << "addPage: Invalid object" << endl;
-    return 0;
+    return nullptr;
   }
 
   TQGrid *page = new TQGrid( n, dir, FindParent(), "page" );
@@ -356,7 +356,7 @@ TQGrid *KJanusWidget::addGridPage( int n, Orientation dir,
 void KJanusWidget::InsertTreeListItem(const TQStringList &items, const TQPixmap &pixmap, TQFrame *page)
 {
   bool isTop = true;
-  TQListViewItem *curTop = 0, *child, *last, *newChild;
+  TQListViewItem *curTop = nullptr, *child, *last, *newChild;
   unsigned int index = 1;
   TQStringList curPath;
 
@@ -374,7 +374,7 @@ void KJanusWidget::InsertTreeListItem(const TQStringList &items, const TQPixmap 
 
     // Now search for a child with the current Name, and if it we doesn't
     // find it, then remember the location of the last child.
-    for (last = 0; child && child->text(0) != name ; last = child, child = child->nextSibling());
+    for (last = nullptr; child && child->text(0) != name ; last = child, child = child->nextSibling());
 
     if (!last && !child) {
       // This node didn't have any children at all, lets just insert the
@@ -941,7 +941,7 @@ KJanusWidget::IconListBox::IconListBox( TQWidget *parent, const char *name,
 					WFlags f )
   :TDEListBox( parent, name, f ), mShowAll(false), mHeightValid(false),
    mWidthValid(false),
-   mOldItem(0) 
+   mOldItem(nullptr)
 {
 }
 
@@ -1013,7 +1013,7 @@ void KJanusWidget::IconListBox::leaveEvent( TQEvent *ev )
   if ( mOldItem && !mOldItem->isSelected() )
   {
     ((KJanusWidget::IconListItem *) mOldItem)->highlight( true );
-    mOldItem = 0;
+    mOldItem = nullptr;
   }
 } 
 
@@ -1040,7 +1040,7 @@ void KJanusWidget::IconListBox::slotOnItem(TQListBoxItem *qitem)
   }
   else
   {
-    mOldItem = 0;
+    mOldItem = nullptr;
   }
 }  
 
@@ -1104,7 +1104,7 @@ void KJanusWidget::IconListItem::highlight( bool erase )
 
 const TQPixmap &KJanusWidget::IconListItem::defaultPixmap()
 {
-  static TQPixmap *pix=0;
+  static TQPixmap *pix=nullptr;
   if( !pix )
   {
     pix = new TQPixmap( 32, 32 );
@@ -1247,7 +1247,7 @@ TQString KJanusWidget::pageTitle(int index) const
 TQWidget *KJanusWidget::pageWidget(int index) const
 {
   if (!d || !d->mIntToPage.contains(index))
-    return 0;
+    return nullptr;
   else
     return d->mIntToPage[index];
 }

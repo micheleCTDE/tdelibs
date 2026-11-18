@@ -13,7 +13,7 @@
 class KGradientWidget : public TQWidget
 {
 public:
-    KGradientWidget(TQWidget *parent=0, const char *name=0)
+    KGradientWidget(TQWidget *parent=nullptr, const char *name=nullptr)
         : TQWidget(parent, name){;}
 protected:
     void paintEvent(TQPaintEvent *ev);

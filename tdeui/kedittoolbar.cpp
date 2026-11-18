@@ -70,7 +70,7 @@ public:
   XmlData()
   {
     m_isModified = false;
-    m_actionCollection = 0;
+    m_actionCollection = nullptr;
   }
 
   TQString      m_xmlFile;
@@ -130,7 +130,7 @@ class ToolbarItemDrag : public TQStoredDrag
 {
 public:
   ToolbarItemDrag(ToolbarItem *toolbarItem,
-                    TQWidget *dragSource = 0, const char *name = 0)
+                    TQWidget *dragSource = nullptr, const char *name = nullptr)
     : TQStoredDrag( TOOLBARITEMMIMETYPE, dragSource, name )
   {
     if (toolbarItem) {
@@ -177,7 +177,7 @@ public:
 class ToolbarListView : public TDEListView
 {
 public:
-  ToolbarListView(TQWidget *parent=0, const char *name=0)
+  ToolbarListView(TQWidget *parent=nullptr, const char *name=nullptr)
     : TDEListView(parent, name)
   {
   }
@@ -193,7 +193,7 @@ protected:
         obj->setPixmap( *pm );
       return obj;
     }
-    return 0;
+    return nullptr;
   }
 
   virtual bool acceptDrag(TQDropEvent *event) const
@@ -218,8 +218,8 @@ public:
   {
     m_instance = instance;
     m_isPart   = false;
-    m_helpArea = 0L;
-    m_kdialogProcess = 0;
+    m_helpArea = nullptr;
+    m_kdialogProcess = nullptr;
   }
   ~KEditToolbarWidgetPrivate()
   {
@@ -372,7 +372,7 @@ public:
     KXMLGUIFactory* m_factory;
 };
 
-const char *KEditToolbar::s_defaultToolbar = 0L;
+const char *KEditToolbar::s_defaultToolbar = nullptr;
 
 KEditToolbar::KEditToolbar(TDEActionCollection *collection, const TQString& file,
                            bool global, TQWidget* parent, const char* name)
@@ -418,7 +418,7 @@ void KEditToolbar::init()
 {
     d = new KEditToolbarPrivate();
     d->m_accept = false;
-    d->m_factory = 0;
+    d->m_factory = nullptr;
 
     setMainWidget(m_widget);
 
@@ -427,7 +427,7 @@ void KEditToolbar::init()
     enableButtonApply(false);
 
     setMinimumSize(sizeHint());
-    s_defaultToolbar = 0L;
+    s_defaultToolbar = nullptr;
 }
 
 KEditToolbar::~KEditToolbar()
@@ -1017,7 +1017,7 @@ void KEditToolbarWidget::loadActionList(TQDomElement& elem)
         act->setText(1, action->plainText());
         if (action->hasIcon()) {
           if (!action->icon().isEmpty()) {
-            act->setPixmap(0, loader->loadIcon(action->icon(), TDEIcon::Toolbar, 16, TDEIcon::DefaultState, 0, true) );
+            act->setPixmap(0, loader->loadIcon(action->icon(), TDEIcon::Toolbar, 16, TDEIcon::DefaultState, nullptr, true) );
           }
           else { // Has iconset
             act->setPixmap(0, action->iconSet(TDEIcon::Toolbar).pixmap());
@@ -1044,7 +1044,7 @@ void KEditToolbarWidget::loadActionList(TQDomElement& elem)
     act->setText(1, action->plainText());
     if (action->hasIcon()) {
       if (!action->icon().isEmpty()) {
-        act->setPixmap(0, loader->loadIcon(action->icon(), TDEIcon::Toolbar, 16, TDEIcon::DefaultState, 0, true) );
+        act->setPixmap(0, loader->loadIcon(action->icon(), TDEIcon::Toolbar, 16, TDEIcon::DefaultState, nullptr, true) );
       }
       else { // Has iconset
         act->setPixmap(0, action->iconSet(TDEIcon::Toolbar).pixmap());
@@ -1161,7 +1161,7 @@ void KEditToolbarWidget::slotDropped(TDEListView *list, TQDropEvent *e, TQListVi
     removeActive(item);
   }
 
-  delete item; item = 0; // not neded anymore
+  delete item; item = nullptr; // not neded anymore
 
   // we're modified, so let this change
   emit enableOk(true);
@@ -1398,7 +1398,7 @@ void KEditToolbarWidget::slotChangeIcon()
   if ( !d->m_kdialogProcess->start( TDEProcess::NotifyOnExit ) ) {
     kdError(240) << "Can't run " << kdialogExe << endl;
     delete d->m_kdialogProcess;
-    d->m_kdialogProcess = 0;
+    d->m_kdialogProcess = nullptr;
     return;
   }
 
@@ -1425,7 +1425,7 @@ void KEditToolbarWidget::slotProcessExited( TDEProcess* )
        d->m_kdialogProcess->exitStatus() ||
        d->m_kdialogProcess->readln(icon, true) <= 0 ) {
     delete d->m_kdialogProcess;
-    d->m_kdialogProcess = 0;
+    d->m_kdialogProcess = nullptr;
     return;
   }
 
@@ -1449,7 +1449,7 @@ void KEditToolbarWidget::slotProcessExited( TDEProcess* )
   }
 
   delete d->m_kdialogProcess;
-  d->m_kdialogProcess = 0;
+  d->m_kdialogProcess = nullptr;
 }
 
 void KEditToolbar::virtual_hook( int id, void* data )

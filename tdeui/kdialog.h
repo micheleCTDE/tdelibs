@@ -60,7 +60,7 @@ class TDEUI_EXPORT KDialog : public TQDialog
      *
      * Takes the same arguments as TQDialog.
      */
-    KDialog(TQWidget *parent = 0, const char *name = 0,
+    KDialog(TQWidget *parent = nullptr, const char *name = nullptr,
 	    bool modal = false, WFlags f = 0);
 
     /**

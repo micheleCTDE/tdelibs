@@ -44,15 +44,15 @@ public:
     /**
      * Creates a color button.
      */
-    KColorButton( TQWidget *parent, const char *name = 0L );
+    KColorButton( TQWidget *parent, const char *name = nullptr );
 
     /**
      * Creates a color button with an initial color @p c.
      */
-    KColorButton( const TQColor &c, TQWidget *parent, const char *name = 0L );
+    KColorButton( const TQColor &c, TQWidget *parent, const char *name = nullptr );
     /// @since 3.1
     KColorButton( const TQColor &c, const TQColor &defaultColor, TQWidget *parent,
-                  const char *name=0L );
+                  const char *name=nullptr );
 
     virtual ~KColorButton();
 

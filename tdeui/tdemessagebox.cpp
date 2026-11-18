@@ -82,7 +82,7 @@ static TQPixmap themedMessageBoxIcon(TQMessageBox::Icon icon)
         break;
     }
 
-   TQPixmap ret = TDEGlobal::iconLoader()->loadIcon(icon_name, TDEIcon::NoGroup, TDEIcon::SizeMedium, TDEIcon::DefaultState, 0, true);
+   TQPixmap ret = TDEGlobal::iconLoader()->loadIcon(icon_name, TDEIcon::NoGroup, TDEIcon::SizeMedium, TDEIcon::DefaultState, nullptr, true);
 
    if (ret.isNull())
        return TQMessageBox::standardIcon(icon);
@@ -224,7 +224,7 @@ int KMessageBox::createKMessageBox(KDialogBase *dialog, TQPixmap icon,
     lay->addWidget( label2 );
     lay->addStretch();
 
-    TDEListBox *listbox = 0;
+    TDEListBox *listbox = nullptr;
     if (!strlist.isEmpty())
     {
        listbox=new TDEListBox( topcontents );
@@ -233,7 +233,7 @@ int KMessageBox::createKMessageBox(KDialogBase *dialog, TQPixmap icon,
        topcontents->setStretchFactor(listbox, 1);
     }
 
-    TQGuardedPtr<TQCheckBox> checkbox = 0;
+    TQGuardedPtr<TQCheckBox> checkbox = nullptr;
     if (!ask.isEmpty())
     {
        checkbox = new TQCheckBox(ask, topcontents);
@@ -390,7 +390,7 @@ KMessageBox::saveDontShowAgainContinue(const TQString &dontShowAgainName)
     config->sync();
 }
 
-TDEConfig* KMessageBox::againConfig = NULL;
+TDEConfig* KMessageBox::againConfig = nullptr;
 void
 KMessageBox::setDontShowAskAgainConfig(TDEConfig* cfg)
 {
@@ -433,7 +433,7 @@ KMessageBox::questionYesNoListWId(WId parent_id, const TQString &text,
     if( options & PlainCaption )
         dialog->setPlainCaption( caption );
 #ifdef TQ_WS_X11
-    if( parent == NULL && parent_id )
+    if( !parent && parent_id )
         XSetTransientForHint( tqt_xdisplay(), dialog->winId(), parent_id );
 #endif
 
@@ -484,7 +484,7 @@ KMessageBox::questionYesNoCancelWId(WId parent_id,
     if( options & PlainCaption )
         dialog->setPlainCaption( caption );
 #ifdef TQ_WS_X11
-    if( parent == NULL && parent_id )
+    if( !parent && parent_id )
         XSetTransientForHint( tqt_xdisplay(), dialog->winId(), parent_id );
 #endif
 
@@ -566,7 +566,7 @@ KMessageBox::warningYesNoListWId(WId parent_id, const TQString &text,
     if( options & PlainCaption )
         dialog->setPlainCaption( caption );
 #ifdef TQ_WS_X11
-    if( parent == NULL && parent_id )
+    if( !parent && parent_id )
         XSetTransientForHint( tqt_xdisplay(), dialog->winId(), parent_id );
 #endif
 
@@ -638,7 +638,7 @@ KMessageBox::warningContinueCancelListWId(WId parent_id, const TQString &text,
     if( options & PlainCaption )
         dialog->setPlainCaption( caption );
 #ifdef TQ_WS_X11
-    if( parent == NULL && parent_id )
+    if( !parent && parent_id )
         XSetTransientForHint( tqt_xdisplay(), dialog->winId(), parent_id );
 #endif
 
@@ -714,7 +714,7 @@ KMessageBox::warningYesNoCancelListWId(WId parent_id, const TQString &text,
     if( options & PlainCaption )
         dialog->setPlainCaption( caption );
 #ifdef TQ_WS_X11
-    if( parent == NULL && parent_id )
+    if( !parent && parent_id )
         XSetTransientForHint( tqt_xdisplay(), dialog->winId(), parent_id );
 #endif
 
@@ -765,11 +765,11 @@ KMessageBox::errorListWId(WId parent_id,  const TQString &text, const TQStringLi
     if( options & PlainCaption )
         dialog->setPlainCaption( caption );
 #ifdef TQ_WS_X11
-    if( parent == NULL && parent_id )
+    if( !parent && parent_id )
         XSetTransientForHint( tqt_xdisplay(), dialog->winId(), parent_id );
 #endif
 
-    createKMessageBox(dialog, TQMessageBox::Critical, text, strlist, TQString::null, 0, options);
+    createKMessageBox(dialog, TQMessageBox::Critical, text, strlist, TQString::null, nullptr, options);
 }
 
 void
@@ -795,11 +795,11 @@ KMessageBox::detailedErrorWId(WId parent_id,  const TQString &text,
     if( options & PlainCaption )
         dialog->setPlainCaption( caption );
 #ifdef TQ_WS_X11
-    if( parent == NULL && parent_id )
+    if( !parent && parent_id )
         XSetTransientForHint( tqt_xdisplay(), dialog->winId(), parent_id );
 #endif
 
-    createKMessageBox(dialog, TQMessageBox::Critical, text, TQStringList(), TQString::null, 0, options, details);
+    createKMessageBox(dialog, TQMessageBox::Critical, text, TQStringList(), TQString::null, nullptr, options, details);
 }
 
 void
@@ -842,11 +842,11 @@ KMessageBox::sorryWId(WId parent_id, const TQString &text,
     if( options & PlainCaption )
         dialog->setPlainCaption( caption );
 #ifdef TQ_WS_X11
-    if( parent == NULL && parent_id )
+    if( !parent && parent_id )
         XSetTransientForHint( tqt_xdisplay(), dialog->winId(), parent_id );
 #endif
 
-    createKMessageBox(dialog, TQMessageBox::Warning, text, TQStringList(), TQString::null, 0, options);
+    createKMessageBox(dialog, TQMessageBox::Warning, text, TQStringList(), TQString::null, nullptr, options);
 }
 
 void
@@ -872,11 +872,11 @@ KMessageBox::detailedSorryWId(WId parent_id, const TQString &text,
     if( options & PlainCaption )
         dialog->setPlainCaption( caption );
 #ifdef TQ_WS_X11
-    if( parent == NULL && parent_id )
+    if( !parent && parent_id )
         XSetTransientForHint( tqt_xdisplay(), dialog->winId(), parent_id );
 #endif
 
-    createKMessageBox(dialog, TQMessageBox::Warning, text, TQStringList(), TQString::null, 0, options, details);
+    createKMessageBox(dialog, TQMessageBox::Warning, text, TQStringList(), TQString::null, nullptr, options, details);
 }
 
 void
@@ -918,7 +918,7 @@ KMessageBox::informationListWId(WId parent_id,const TQString &text, const TQStri
     if( options & PlainCaption )
         dialog->setPlainCaption( caption );
 #ifdef TQ_WS_X11
-    if( parent == NULL && parent_id )
+    if( !parent && parent_id )
         XSetTransientForHint( tqt_xdisplay(), dialog->winId(), parent_id );
 #endif
 
@@ -986,7 +986,7 @@ KMessageBox::about(TQWidget *parent, const TQString &text,
         ret = TQMessageBox::standardIcon(TQMessageBox::Information);
     dialog->setIcon(ret);
 
-    createKMessageBox(dialog, ret, text, TQStringList(), TQString::null, 0, options);
+    createKMessageBox(dialog, ret, text, TQStringList(), TQString::null, nullptr, options);
     
     return;
 }

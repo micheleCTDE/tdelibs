@@ -218,7 +218,7 @@ KKeyChooser::KKeyChooser( TDEGlobalAccel* actions, TQWidget* parent,
 // (just checking against kdeglobals isn't enough, the shortcuts
 // might have changed in KKeyChooser and not being saved yet).
 // Also used when reassigning a shortcut from one chooser to another.
-static TQValueList< KKeyChooser* >* allChoosers = NULL;
+static TQValueList< KKeyChooser* >* allChoosers = nullptr;
 static KStaticDeleter< TQValueList< KKeyChooser* > > allChoosersDeleter;
 
 KKeyChooser::~KKeyChooser()
@@ -314,7 +314,7 @@ void KKeyChooser::initGUI( ActionType type, bool bAllowLetterShortcuts )
   //
   // ADD SEARCHLINE
   //
-  TQHBoxLayout* searchLayout = new TQHBoxLayout(0, 0, KDialog::spacingHint());
+  TQHBoxLayout* searchLayout = new TQHBoxLayout(nullptr, 0, KDialog::spacingHint());
   topLayout->addLayout(searchLayout, 10);
 
   TQToolButton *clearSearch = new TQToolButton(this);
@@ -452,7 +452,7 @@ void KKeyChooser::initGUI( ActionType type, bool bAllowLetterShortcuts )
   //if (type == Application || type == ApplicationGlobal)
   //  readStdKeys();
   connect( kapp, TQ_SIGNAL( settingsChanged( int )), TQ_SLOT( slotSettingsChanged( int )));
-  if( allChoosers == NULL )
+  if( !allChoosers )
         allChoosers = allChoosersDeleter.setObject( allChoosers, new TQValueList< KKeyChooser* > );
   allChoosers->append( this );
 }
@@ -465,7 +465,7 @@ void KKeyChooser::buildListView( uint iList, const TQString &title )
 
         if( m_type == Global || m_type == ApplicationGlobal )
 	    d->pList->setSorting( -1 );
-	TDEListViewItem *pProgramItem, *pGroupItem = 0, *pParentItem, *pItem;
+	TDEListViewItem *pProgramItem, *pGroupItem = nullptr, *pParentItem, *pItem;
 
 	TQString str = (title.isEmpty() ? i18n("Shortcuts") : title);
 	pParentItem = pProgramItem = pItem = new TDEListViewItem( d->pList, str );
@@ -640,7 +640,7 @@ void KKeyChooser::slotListItemDoubleClicked ( TQListViewItem *, const TQPoint & 
 void KKeyChooser::captureCurrentItem()
 {
   KKeyChooserItem* pItem = dynamic_cast<KKeyChooserItem*>( d->pList->currentItem() );
-  if( pItem != NULL && pItem->isConfigurable())
+  if( pItem && pItem->isConfigurable())
       d->pbtnShortcut->captureShortcut ( );
 }
 
@@ -789,7 +789,7 @@ bool KKeyChooser::isKeyPresent( const TDEShortcut& cut, bool bWarnUser )
         for( TQValueList< KKeyChooser* >::ConstIterator it = allChoosers->begin();
              it != allChoosers->end();
              ++it ) {
-            if( (*it) != this && (*it)->isKeyPresentLocally( cut, NULL, bWarnUser ))
+            if( (*it) != this && (*it)->isKeyPresentLocally( cut, nullptr, bWarnUser ))
                     return true;
             }
 	return false;
@@ -875,7 +875,7 @@ bool KKeyChooser::checkGlobalShortcutsConflict( const TDEShortcut& cut, bool bWa
 void KKeyChooser::removeStandardShortcut( const TQString& name, KKeyChooser* chooser, const TDEShortcut &origCut, const TDEShortcut &cut )
 {
     bool was_in_choosers = false;
-    if( allChoosers != NULL ) {
+    if( allChoosers ) {
         for( TQValueList< KKeyChooser* >::ConstIterator it = allChoosers->begin();
              it != allChoosers->end();
              ++it ) {
@@ -899,7 +899,7 @@ void KKeyChooser::removeStandardShortcut( const TQString& name, KKeyChooser* cho
 void KKeyChooser::removeGlobalShortcut( const TQString& name, KKeyChooser* chooser, const TDEShortcut &origCut, const TDEShortcut &cut )
 {
     bool was_in_choosers = false;
-    if( allChoosers != NULL ) {
+    if( allChoosers ) {
         for( TQValueList< KKeyChooser* >::ConstIterator it = allChoosers->begin();
              it != allChoosers->end();
              ++it ) {
@@ -913,7 +913,7 @@ void KKeyChooser::removeGlobalShortcut( const TQString& name, KKeyChooser* choos
         TDEShortcut newCut = origCut;
         removeFromShortcut(newCut, cut);
         actions.insert( name, "", "", newCut, newCut);
-	actions.writeActions( "Global Shortcuts", 0, true, true );
+	actions.writeActions( "Global Shortcuts", nullptr, true, true );
     }
 }
 

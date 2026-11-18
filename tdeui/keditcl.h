@@ -39,7 +39,7 @@ class TDEUI_EXPORT KEdGotoLine : public KDialogBase
     TQ_OBJECT
 
 public:
-    KEdGotoLine( TQWidget *parent=0, const char *name=0, bool modal=true );
+    KEdGotoLine( TQWidget *parent=nullptr, const char *name=nullptr, bool modal=true );
     int getLineNumber();
 
 public slots:
@@ -64,7 +64,7 @@ class TDEUI_EXPORT KEdFind : public KDialogBase
     TQ_PROPERTY( bool direction READ get_direction WRITE setDirection )
 public:
 
-    KEdFind( TQWidget *parent = 0, const char *name=0, bool modal=true);
+    KEdFind( TQWidget *parent = nullptr, const char *name=nullptr, bool modal=true);
     ~KEdFind();
 
     TQString getText() const;
@@ -112,7 +112,7 @@ class TDEUI_EXPORT KEdReplace : public KDialogBase
 
 public:
 
-    KEdReplace ( TQWidget *parent = 0, const char *name=0, bool modal=true );
+    KEdReplace ( TQWidget *parent = nullptr, const char *name=nullptr, bool modal=true );
     ~KEdReplace();
 
     TQString 	getText();
@@ -176,7 +176,7 @@ public:
     /**
      * The usual constructor.
      **/
-    KEdit (TQWidget *_parent=NULL, const char *name=NULL);
+    KEdit (TQWidget *_parent=nullptr, const char *name=nullptr);
 
     ~KEdit();
 

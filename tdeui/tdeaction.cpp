@@ -88,7 +88,7 @@ class TDEAction::TDEActionPrivate : public KGuiItem
 public:
   TDEActionPrivate() : KGuiItem()
   {
-    m_tdeaccel = 0;
+    m_tdeaccel = nullptr;
     m_configurable = true;
   }
 
@@ -105,7 +105,7 @@ public:
 
   struct Container
   {
-    Container() { m_container = 0; m_representative = 0; m_id = 0; }
+    Container() { m_container = nullptr; m_representative = nullptr; m_id = 0; }
     Container( const Container& s ) { m_container = s.m_container;
                                       m_id = s.m_id; m_representative = s.m_representative; }
     TQWidget* m_container;
@@ -163,7 +163,7 @@ TDEAction::TDEAction( const TQString& text, const TDEShortcut& cut,
                   TQObject* parent, const char* name )
  : TQObject( parent, name ), d(new TDEActionPrivate)
 {
-    initPrivate( text, cut, 0, 0 );
+    initPrivate( text, cut, nullptr, nullptr );
 }
 
 TDEAction::TDEAction( const TQString& text, const TDEShortcut& cut,
@@ -179,7 +179,7 @@ TDEAction::TDEAction( const TQString& text, const TQIconSet& pix,
                   TQObject* parent, const char* name )
  : TQObject( parent, name ), d(new TDEActionPrivate)
 {
-    initPrivate( text, cut, 0, 0 );
+    initPrivate( text, cut, nullptr, nullptr );
     setIconSet( pix );
 }
 
@@ -188,7 +188,7 @@ TDEAction::TDEAction( const TQString& text, const TQString& pix,
                   TQObject* parent, const char* name )
 : TQObject( parent, name ), d(new TDEActionPrivate)
 {
-    initPrivate( text, cut, 0, 0 );
+    initPrivate( text, cut, nullptr, nullptr );
     d->setIconName( pix );
 }
 
@@ -215,7 +215,7 @@ TDEAction::TDEAction( const TQString& text, const TQString& pix,
 TDEAction::TDEAction( TQObject* parent, const char* name )
  : TQObject( parent, name ), d(new TDEActionPrivate)
 {
-    initPrivate( TQString::null, TDEShortcut(), 0, 0 );
+    initPrivate( TQString::null, TDEShortcut(), nullptr, nullptr );
 }
 #endif // KDE 4: remove end
 
@@ -370,7 +370,7 @@ TDEAccel* TDEAction::tdeaccelCurrent()
   else if( m_parentCollection && m_parentCollection->tdeaccel() )
     return m_parentCollection->tdeaccel();
   else
-    return 0L;
+    return nullptr;
 }
 
 // Only to be called from initPrivate()
@@ -810,7 +810,7 @@ void TDEAction::unplugAccel()
   if ( d->m_tdeaccel )
   {
     d->m_tdeaccel->remove(name());
-    d->m_tdeaccel = 0;
+    d->m_tdeaccel = nullptr;
   }
 }
 
@@ -1172,7 +1172,7 @@ void TDEAction::slotDestroyed()
 #ifndef KDE_NO_COMPAT  // KDE 4: remove
   if ( o == d->m_tdeaccel )
   {
-    d->m_tdeaccel = 0;
+    d->m_tdeaccel = nullptr;
     return;
   }
 #endif  // KDE 4: remove end

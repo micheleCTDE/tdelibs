@@ -23,7 +23,7 @@ int main(int argc, char **argv)
 	int width = atoi(argv[1]);
 	int height = atoi(argv[2]);
 
-	TQImage *img = 0;
+	TQImage *img = nullptr;
 
 	KSVGIconEngine *svgEngine = new KSVGIconEngine();
 

@@ -46,7 +46,7 @@
 #include "kdialogbase_priv.h"
 #include "kdialogbase_priv.moc"
 
-KDialogBaseTile *KDialogBase::mTile = 0;
+KDialogBaseTile *KDialogBase::mTile = nullptr;
 
 int KDialogBaseButton::id()
 {
@@ -64,7 +64,7 @@ struct SButton : public TQt
 {
   SButton()
   {
-    box = 0;
+    box = nullptr;
     mask = 0;
     style = 0;
   }
@@ -84,7 +84,7 @@ struct SButton : public TQt
 
 class KDialogBase::KDialogBasePrivate {
 public:
-    KDialogBasePrivate() : bDetails(false), bFixed(false), bSettingDetails(false), detailsWidget(0) { }
+    KDialogBasePrivate() : bDetails(false), bFixed(false), bSettingDetails(false), detailsWidget(nullptr) { }
 
     bool bDetails;
     bool bFixed;
@@ -102,7 +102,7 @@ KDialogBase::KDialogBase( TQWidget *parent, const char *name, bool modal,
 			  const KGuiItem &user1, const KGuiItem &user2,
 			  const KGuiItem &user3 )
   :KDialog( parent, name, modal, (WFlags)WStyle_DialogBorder ),
-   mTopLayout(0), mMainWidget(0), mUrlHelp(0), mJanus(0), mActionSep(0),
+   mTopLayout(nullptr), mMainWidget(nullptr), mUrlHelp(nullptr), mJanus(nullptr), mActionSep(nullptr),
    mIsActivated(false), mShowTile(false), mMessageBoxMode(false),
    mButtonOrientation(TQt::Horizontal), d(new KDialogBasePrivate)
 {
@@ -124,7 +124,7 @@ KDialogBase::KDialogBase( int dialogFace, const TQString &caption,
 			  bool separator, const KGuiItem &user1,
 			  const KGuiItem &user2, const KGuiItem &user3 )
   :KDialog( parent, name, modal, (WFlags)WStyle_DialogBorder ),
-   mTopLayout(0), mMainWidget(0), mUrlHelp(0), mJanus(0), mActionSep(0),
+   mTopLayout(nullptr), mMainWidget(nullptr), mUrlHelp(nullptr), mJanus(nullptr), mActionSep(nullptr),
    mIsActivated(false), mShowTile(false), mMessageBoxMode(false),
    mButtonOrientation(TQt::Horizontal), d(new KDialogBasePrivate)
 {
@@ -153,7 +153,7 @@ KDialogBase::KDialogBase(  KDialogBase::DialogType dialogFace, WFlags f, TQWidge
 			  const KGuiItem &user1, const KGuiItem &user2,
 			  const KGuiItem &user3 )
   :KDialog( parent, name, modal, f ),
-   mTopLayout(0), mMainWidget(0), mUrlHelp(0), mJanus(0), mActionSep(0),
+   mTopLayout(nullptr), mMainWidget(nullptr), mUrlHelp(nullptr), mJanus(nullptr), mActionSep(nullptr),
    mIsActivated(false), mShowTile(false), mMessageBoxMode(false),
    mButtonOrientation(TQt::Horizontal), d(new KDialogBasePrivate)
 {
@@ -181,7 +181,7 @@ KDialogBase::KDialogBase( const TQString &caption, int buttonMask,
 			  bool separator, const KGuiItem &yes,
 			  const KGuiItem &no, const KGuiItem &cancel )
   :KDialog( parent, name, modal, (WFlags)WStyle_DialogBorder ),
-   mTopLayout(0), mMainWidget(0), mUrlHelp(0), mJanus(0), mActionSep(0),
+   mTopLayout(nullptr), mMainWidget(nullptr), mUrlHelp(nullptr), mJanus(nullptr), mActionSep(nullptr),
    mIsActivated(false), mShowTile(false), mMessageBoxMode(true),
    mButtonOrientation(TQt::Horizontal),mEscapeButton(escapeButton),
    d(new KDialogBasePrivate)
@@ -273,7 +273,7 @@ KPushButton *SButton::button( int key )
       return p;
     }
   }
-  return 0;
+  return nullptr;
 }
 
 void
@@ -406,7 +406,7 @@ void KDialogBase::enableButtonSeparator( bool state )
     {
       return;
     }
-    delete mActionSep; mActionSep = 0;
+    delete mActionSep; mActionSep = nullptr;
   }
 
   if( mIsActivated )
@@ -419,7 +419,7 @@ void KDialogBase::enableButtonSeparator( bool state )
 
 TQFrame *KDialogBase::plainPage()
 {
-	return ( mJanus ? mJanus->plainPage() : 0 );
+	return mJanus ? mJanus->plainPage() : nullptr;
 }
 
 
@@ -556,7 +556,7 @@ void KDialogBase::makeButtonBox( int buttonMask, ButtonCode defaultButton,
 {
   if( buttonMask == 0 )
   {
-    d->mButton.box = 0;
+    d->mButton.box = nullptr;
     return; // When we want no button box
   }
 
@@ -732,7 +732,7 @@ void KDialogBase::setButtonStyle( int style )
   }
 
   int numButton = 0;
-  TQPushButton *prevButton = 0;
+  TQPushButton *prevButton = nullptr;
   TQPushButton *newButton;
 
   for( int i=0; i<layoutMax; ++i )
@@ -1266,7 +1266,7 @@ void KDialogBase::enableLinkedHelp( bool state )
     {
       return;
     }
-    delete mUrlHelp; mUrlHelp = 0;
+    delete mUrlHelp; mUrlHelp = nullptr;
   }
 
   if( mIsActivated )
@@ -1296,26 +1296,26 @@ void KDialogBase::setHelpLinkText( const TQString &text )
 TQFrame *KDialogBase::addPage( const TQString &itemName, const TQString &header,
 			      const TQPixmap &pixmap )
 {
-  return ( mJanus ? mJanus->addPage( itemName, header, pixmap ) : 0);
+  return mJanus ? mJanus->addPage( itemName, header, pixmap ) : nullptr;
 }
 
 TQFrame *KDialogBase::addPage( const TQStringList &items, const TQString &header,
 			      const TQPixmap &pixmap )
 {
-  return ( mJanus ? mJanus->addPage( items, header, pixmap ) : 0);
+  return mJanus ? mJanus->addPage( items, header, pixmap ) : nullptr;
 }
 
 
 TQVBox *KDialogBase::addVBoxPage( const TQString &itemName,
 				 const TQString &header, const TQPixmap &pixmap )
 {
-  return ( mJanus ? mJanus->addVBoxPage( itemName, header, pixmap) : 0);
+  return mJanus ? mJanus->addVBoxPage( itemName, header, pixmap) : nullptr;
 }
 
 TQVBox *KDialogBase::addVBoxPage( const TQStringList &items,
 				 const TQString &header, const TQPixmap &pixmap )
 {
-  return ( mJanus ? mJanus->addVBoxPage( items, header, pixmap) : 0);
+  return mJanus ? mJanus->addVBoxPage( items, header, pixmap) : nullptr;
 }
 
 
@@ -1323,14 +1323,14 @@ TQHBox *KDialogBase::addHBoxPage( const TQString &itemName,
 				 const TQString &header,
 				 const TQPixmap &pixmap )
 {
-  return ( mJanus ? mJanus->addHBoxPage( itemName, header, pixmap ) : 0);
+  return mJanus ? mJanus->addHBoxPage( itemName, header, pixmap ) : nullptr;
 }
 
 TQHBox *KDialogBase::addHBoxPage( const TQStringList &items,
 				 const TQString &header,
 				 const TQPixmap &pixmap )
 {
-  return ( mJanus ? mJanus->addHBoxPage( items, header, pixmap ) : 0);
+  return mJanus ? mJanus->addHBoxPage( items, header, pixmap ) : nullptr;
 }
 
 
@@ -1338,14 +1338,14 @@ TQGrid *KDialogBase::addGridPage( int n, Orientation dir,
 				 const TQString &itemName,
 				 const TQString &header, const TQPixmap &pixmap )
 {
-  return ( mJanus ? mJanus->addGridPage( n, dir, itemName, header, pixmap) : 0);
+  return mJanus ? mJanus->addGridPage( n, dir, itemName, header, pixmap) : nullptr;
 }
 
 TQGrid *KDialogBase::addGridPage( int n, Orientation dir,
 				 const TQStringList &items,
 				 const TQString &header, const TQPixmap &pixmap )
 {
-  return ( mJanus ? mJanus->addGridPage( n, dir, items, header, pixmap) : 0);
+  return mJanus ? mJanus->addGridPage( n, dir, items, header, pixmap) : nullptr;
 }
 
 void KDialogBase::setFolderIcon(const TQStringList &path, const TQPixmap &pixmap)
@@ -1361,7 +1361,7 @@ TQFrame *KDialogBase::makeMainWidget()
   if( mJanus || mMainWidget )
   {
     printMakeMainWidgetError();
-    return 0;
+    return nullptr;
   }
 
   TQFrame *mainWidget = new TQFrame( this );
@@ -1375,7 +1375,7 @@ TQVBox *KDialogBase::makeVBoxMainWidget()
   if( mJanus || mMainWidget )
   {
     printMakeMainWidgetError();
-    return 0;
+    return nullptr;
   }
 
   TQVBox *mainWidget = new TQVBox( this );
@@ -1390,7 +1390,7 @@ TQHBox *KDialogBase::makeHBoxMainWidget()
   if( mJanus || mMainWidget )
   {
     printMakeMainWidgetError();
-    return 0;
+    return nullptr;
   }
 
   TQHBox *mainWidget = new TQHBox( this );
@@ -1405,7 +1405,7 @@ TQGrid *KDialogBase::makeGridMainWidget( int n, Orientation dir )
   if( mJanus || mMainWidget )
   {
     printMakeMainWidgetError();
-    return 0;
+    return nullptr;
   }
 
   TQGrid *mainWidget = new TQGrid( n, dir, this );
@@ -1445,12 +1445,12 @@ void KDialogBase::setMainWidget( TQWidget *widget )
       setupLayout();
     }
   }
-  if( mMainWidget != NULL )
+  if( mMainWidget )
   {
     TQFocusData* fd = focusData();
     TQWidget* prev = fd->last();
     for( TQPtrListIterator<KDialogBaseButton> it( d->mButton.list );
-	 it != NULL;
+	 it;
 	 ++it )
     {
       if( prev != *it )
@@ -1669,7 +1669,7 @@ const TQPixmap *KDialogBase::getBackgroundTile() { return backgroundTile(); }
 
 const TQPixmap *KDialogBase::backgroundTile()
 {
-  return ( mTile ? mTile->get() : 0);
+  return mTile ? mTile->get() : nullptr;
 }
 
 
@@ -1794,7 +1794,7 @@ KDialogBaseButton::KDialogBaseButton( const KGuiItem &item, int key,
 
 
 KDialogBaseTile::KDialogBaseTile( TQObject *parent, const char *name )
-  : TQObject( parent, name ), mPixmap(0)
+  : TQObject( parent, name ), mPixmap(nullptr)
 {
 }
 
@@ -1835,7 +1835,7 @@ const TQPixmap *KDialogBaseTile::get() const
 
 void KDialogBaseTile::cleanup()
 {
-  delete mPixmap; mPixmap = 0;
+  delete mPixmap; mPixmap = nullptr;
 }
 
 void KDialogBase::virtual_hook( int id, void* data )

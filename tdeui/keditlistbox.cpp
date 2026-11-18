@@ -78,7 +78,7 @@ void KEditListBox::init( bool checkAtEntering, int buttons,
 {
     d->m_checkAtEntering = checkAtEntering;
 
-    servNewButton = servRemoveButton = servUpButton = servDownButton = 0L;
+    servNewButton = servRemoveButton = servUpButton = servDownButton = nullptr;
     setSizePolicy(TQSizePolicy(TQSizePolicy::MinimumExpanding,
                               TQSizePolicy::MinimumExpanding));
 
@@ -129,7 +129,7 @@ void KEditListBox::setButtons( uint buttons )
         grid->addWidget(servNewButton, 2, 1);
     } else if ( ( buttons & Add ) == 0 && servNewButton ) {
         delete servNewButton;
-        servNewButton = 0;
+        servNewButton = nullptr;
     }
 
     if ( ( buttons & Remove ) && !servRemoveButton ) {
@@ -141,7 +141,7 @@ void KEditListBox::setButtons( uint buttons )
         grid->addWidget(servRemoveButton, 3, 1);
     } else if ( ( buttons & Remove ) == 0 && servRemoveButton ) {
         delete servRemoveButton;
-        servRemoveButton = 0;
+        servRemoveButton = nullptr;
     }
 
     if ( ( buttons & UpDown ) && !servUpButton ) {
@@ -158,8 +158,8 @@ void KEditListBox::setButtons( uint buttons )
         grid->addWidget(servUpButton, 4, 1);
         grid->addWidget(servDownButton, 5, 1);
     } else if ( ( buttons & UpDown ) == 0 && servUpButton ) {
-        delete servUpButton; servUpButton = 0;
-        delete servDownButton; servDownButton = 0;
+        delete servUpButton; servUpButton = nullptr;
+        delete servDownButton; servDownButton = nullptr;
     }
 
     d->buttons = buttons;
@@ -391,7 +391,7 @@ void KEditListBox::insertStrList(const char ** list, int numStrings, int index)
 TQStringList KEditListBox::items() const
 {
     TQStringList list;
-    for (TQListBoxItem const * i = m_listBox->firstItem(); i != 0; i = i->next() )
+    for (TQListBoxItem const * i = m_listBox->firstItem(); i != nullptr; i = i->next() )
 	list.append( i->text());
 
     return list;

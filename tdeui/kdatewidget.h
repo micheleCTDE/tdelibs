@@ -42,12 +42,12 @@ public:
   /**
    * Constructs a date selection widget.
    */
-  KDateWidget( TQWidget *parent=0, const char *name=0 );
+  KDateWidget( TQWidget *parent=nullptr, const char *name=nullptr );
 
   /**
    * Constructs a date selection widget with the initial date set to @p date.
    */
-  KDateWidget( TQDate date, TQWidget *parent=0, const char *name=0 );
+  KDateWidget( TQDate date, TQWidget *parent=nullptr, const char *name=nullptr );
 
   /**
    * Destructs the date selection widget.

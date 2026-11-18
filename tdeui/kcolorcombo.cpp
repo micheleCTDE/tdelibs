@@ -68,7 +68,7 @@
 #ifndef KDE_USE_FINAL
 #define STANDARD_PAL_SIZE 17
 
-static TQColor *standardPalette = 0;
+static TQColor *standardPalette = nullptr;
 
 static void createStandardPalette()
 {

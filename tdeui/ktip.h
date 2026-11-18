@@ -116,7 +116,7 @@ public:
      * @param parent Parent widget of TipDialog.
      * @param name The object name.
      */
-    KTipDialog(KTipDatabase *db, TQWidget *parent = 0, const char *name = 0);
+    KTipDialog(KTipDatabase *db, TQWidget *parent = nullptr, const char *name = nullptr);
     ~KTipDialog();
 
     /**

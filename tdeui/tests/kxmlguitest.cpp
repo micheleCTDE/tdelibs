@@ -39,7 +39,7 @@ int main( int argc, char **argv )
     shell->setInstance( new TDEInstance( "konqueror" ) );
     shell->instance()->dirs()->addResourceDir( "data", TQDir::currentDirPath() );
 
-    (void)new TDEAction( "Split", "view_left_right", 0, 0, 0, shell->actionCollection(), "splitviewh" );
+    (void)new TDEAction( "Split", "view_left_right", 0, nullptr, nullptr, shell->actionCollection(), "splitviewh" );
 
     shell->setXMLFile( "./kxmlguitest_shell.rc" );
 
@@ -47,7 +47,7 @@ int main( int argc, char **argv )
 
     Client *part = new Client;
 
-    (void)new TDEAction( "decfont", "zoom-out", 0, 0, 0, part->actionCollection(), "decFontSizes" );
+    (void)new TDEAction( "decfont", "zoom-out", 0, nullptr, nullptr, part->actionCollection(), "decFontSizes" );
     (void)new TDEAction( "sec", "unlock", TQt::ALT + TQt::Key_1, part, TQ_SLOT( slotSec() ), part->actionCollection(), "security" );
 
     part->setXMLFile( "./kxmlguitest_part.rc" );

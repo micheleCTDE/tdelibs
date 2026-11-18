@@ -64,14 +64,14 @@ public:
      * As of KDE 3.5.1, sets the dialog parent to the same as "parent" if that
      * argument is non-null and the dialogParent argument is null.
      */
-    KDualColorButton(TQWidget *parent=0, const char *name=0, TQWidget* dialogParent=0);
+    KDualColorButton(TQWidget *parent=nullptr, const char *name=nullptr, TQWidget* dialogParent=nullptr);
 
     /**
      * Constructs a new KDualColorButton with the supplied foreground and
      * background colors.
      */
     KDualColorButton(const TQColor &fgColor, const TQColor &bgColor,
-                     TQWidget *parent=0, const char *name=0, TQWidget* dialogParent=0);
+                     TQWidget *parent=nullptr, const char *name=nullptr, TQWidget* dialogParent=nullptr);
 
     ~KDualColorButton();
     /**

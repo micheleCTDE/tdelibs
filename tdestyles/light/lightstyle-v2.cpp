@@ -63,7 +63,7 @@ public:
     int ref;
 };
 
-static LightStyleV2Private *singleton = 0;
+static LightStyleV2Private *singleton = nullptr;
 
 
 LightStyleV2::LightStyleV2()
@@ -79,7 +79,7 @@ LightStyleV2::~LightStyleV2()
 {
     if (singleton && --singleton->ref <= 0) {
 	delete singleton;
-	singleton = 0;
+	singleton = nullptr;
     }
 }
 
@@ -89,7 +89,7 @@ void LightStyleV2::polishPopupMenu( const TQStyleControlElementData &ceData, Con
 }
 
 static void drawLightBevel(TQPainter *p, const TQRect &r, const TQColorGroup &cg,
-			   TQStyle::SFlags flags, const TQBrush *fill = 0)
+			   TQStyle::SFlags flags, const TQBrush *fill = nullptr)
 {
     TQRect br = r;
     bool sunken = (flags & (TQStyle::Style_Down | TQStyle::Style_On |
@@ -562,7 +562,7 @@ void LightStyleV2::drawPrimitive( PrimitiveElement pe,
     case PE_MenuItemIndicatorFrame:
     case PE_MenuItemIndicatorIconFrame:
 	{
-	    int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, data, NULL, NULL);
+	    int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, data, nullptr, nullptr);
 	    TQRect cr(r.left(), r.top(), checkcol, r.height());
 	    bool reverse = TQApplication::reverseLayout();
 	    if ( reverse ) {
@@ -573,7 +573,7 @@ void LightStyleV2::drawPrimitive( PrimitiveElement pe,
 	break;
     case PE_MenuItemIndicatorCheck:
 	{
-	    int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, data, NULL, NULL);
+	    int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, data, nullptr, nullptr);
 	    TQRect cr(r.left(), r.top(), checkcol, r.height());
 	    bool reverse = TQApplication::reverseLayout();
 	    if ( reverse ) {
@@ -1582,7 +1582,7 @@ TQSize LightStyleV2::sizeFromContents( ContentsType contents,
 		    h = TQMAX(h, mi->pixmap()->height());
 		else if (! mi->text().isNull())
 		    h = TQMAX(h, TQFontMetrics(ceData.font).height() + 2);
-		if (mi->iconSet() != 0)
+		if (mi->iconSet())
 		    h = TQMAX(h, mi->iconSet()->pixmap(TQIconSet::Small,
 						      TQIconSet::Normal).height());
 		h += 2;

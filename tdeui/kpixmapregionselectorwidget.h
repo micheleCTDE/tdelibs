@@ -48,7 +48,7 @@ public:
    /**
     * Constructor for a KPixmapRegionSelectorWidget.
     */
-   KPixmapRegionSelectorWidget( TQWidget *parent = 0L, const char *name=0L);
+   KPixmapRegionSelectorWidget( TQWidget *parent = nullptr, const char *name=nullptr);
 
    /**
     * Destructor for a KPixmapRegionSelectorWidget

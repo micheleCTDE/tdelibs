@@ -21,7 +21,7 @@ class MouseWidget : public TQFrame
 {
 TQ_OBJECT
 public:
-MouseWidget( TQWidget *parent=0, const char *name=0, WFlags f=0 );
+MouseWidget( TQWidget *parent=nullptr, const char *name=nullptr, WFlags f=0 );
 
 signals:
   void newXPos(int);
@@ -44,7 +44,7 @@ class KRulerTest : public TDEMainWindow
 {
 TQ_OBJECT
 public:
-KRulerTest( const char *name = 0L );
+KRulerTest( const char *name = nullptr );
 ~KRulerTest();
 
 private slots:

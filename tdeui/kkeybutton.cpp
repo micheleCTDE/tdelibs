@@ -146,7 +146,7 @@ void KKeyButton::drawButton( TQPainter *painter )
   painter->setClipping( false );
   if( width() > 12 && height() > 8 )
     qDrawShadePanel( painter, 6, 4, width() - 12, height() - 8,
-                     colorGroup(), true, 1, 0L );
+                     colorGroup(), true, 1, nullptr );
   if ( m_bEditing )
   {
     painter->setPen( colorGroup().base() );

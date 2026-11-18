@@ -13,7 +13,7 @@ class testWindow  : public TDEMainWindow
     TQ_OBJECT
 
 public:
-    testWindow (TQWidget *parent=0, const char *name=0);
+    testWindow (TQWidget *parent=nullptr, const char *name=nullptr);
     ~testWindow ();
     
 public slots:

@@ -24,7 +24,7 @@
 #include <tdelocale.h>
 #include <tdeapplication.h>
 
-KWhatsThisManager *KWhatsThisManager::s_instance = 0;
+KWhatsThisManager *KWhatsThisManager::s_instance = nullptr;
 
 class KWhatsThisUndefined : public TQWhatsThis
 {

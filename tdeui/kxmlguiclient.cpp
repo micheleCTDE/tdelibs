@@ -42,9 +42,9 @@ public:
   KXMLGUIClientPrivate()
   {
     m_instance = TDEGlobal::instance();
-    m_parent = 0L;
-    m_builder = 0L;
-    m_actionCollection = 0;
+    m_parent = nullptr;
+    m_builder = nullptr;
+    m_actionCollection = nullptr;
   }
   ~KXMLGUIClientPrivate()
   {
@@ -83,7 +83,7 @@ KXMLGUIClient::~KXMLGUIClient()
   TQPtrListIterator<KXMLGUIClient> it( d->m_children );
   for ( ; it.current(); ++it ) {
       assert( it.current()->d->m_parent == this );
-      it.current()->d->m_parent = 0;
+      it.current()->d->m_parent = nullptr;
   }
 
   delete d->m_actionCollection;
@@ -574,7 +574,7 @@ void KXMLGUIClient::removeChildClient( KXMLGUIClient *child )
 {
   assert( d->m_children.containsRef( child ) );
   d->m_children.removeRef( child );
-  child->d->m_parent = 0;
+  child->d->m_parent = nullptr;
 }
 
 /*bool KXMLGUIClient::addSuperClient( KXMLGUIClient *super )

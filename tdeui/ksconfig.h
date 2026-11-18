@@ -100,8 +100,8 @@ class TDEUI_EXPORT KSpellConfig : public TQWidget
      * activateHelp for more information.
      *
      */
-    KSpellConfig( TQWidget *parent=0, const char *name=0,
-		  KSpellConfig *spellConfig=0, bool addHelpButton = true );
+    KSpellConfig( TQWidget *parent=nullptr, const char *name=nullptr,
+		  KSpellConfig *spellConfig=nullptr, bool addHelpButton = true );
 
     KSpellConfig( const KSpellConfig & );
 
@@ -131,7 +131,7 @@ class TDEUI_EXPORT KSpellConfig : public TQWidget
      * @since 3.2
      *
      */
-    void fillDicts( TQComboBox* box, TQStringList* dictionaries = 0 );
+    void fillDicts( TQComboBox* box, TQStringList* dictionaries = nullptr );
 
     /**
      * @sect Options setting routines.

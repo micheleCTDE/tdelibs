@@ -60,7 +60,7 @@ class KCommandHistory::KCommandHistoryPrivate {
 public:
     KCommandHistoryPrivate() {
         m_savedAt=-1;
-        m_present=0;
+        m_present=nullptr;
     }
     ~KCommandHistoryPrivate() {}
     int m_savedAt;
@@ -70,7 +70,7 @@ public:
 ////////////
 
 KCommandHistory::KCommandHistory() :
-    m_undo(0), m_redo(0), m_undoLimit(50), m_redoLimit(30), m_first(false)
+    m_undo(nullptr), m_redo(nullptr), m_undoLimit(50), m_redoLimit(30), m_first(false)
 {
     d=new KCommandHistoryPrivate();
     m_commands.setAutoDelete(true);
@@ -103,8 +103,8 @@ KCommandHistory::KCommandHistory(TDEActionCollection * actionCollection, bool wi
     {
         m_undo = KStdAction::undo( this, TQ_SLOT( undo() ), actionCollection );
         m_redo = KStdAction::redo( this, TQ_SLOT( redo() ), actionCollection );
-        m_undoPopup = 0L;
-        m_redoPopup = 0L;
+        m_undoPopup = nullptr;
+        m_redoPopup = nullptr;
     }
     m_commands.setAutoDelete(true);
     clear();
@@ -123,7 +123,7 @@ void KCommandHistory::clear() {
         m_redo->setEnabled(false);
         m_redo->setText(i18n("&Redo"));
     }
-    d->m_present = 0L;
+    d->m_present = nullptr;
     d->m_savedAt=-42;
 }
 

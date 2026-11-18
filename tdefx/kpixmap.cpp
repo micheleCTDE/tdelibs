@@ -286,13 +286,13 @@ bool KPixmap::convertFromImage( const TQImage &img, int conversion_flags  )
     }
 }
 
-static TQColor* kpixmap_iconPalette = 0;
+static TQColor* kpixmap_iconPalette = nullptr;
 
 bool KPixmap::checkColorTable( const TQImage &image )
 {
     int i = 0;
 
-    if (kpixmap_iconPalette == 0) {
+    if (!kpixmap_iconPalette) {
 	kpixmap_iconPalette = new TQColor[40];
 	
 	// Standard palette

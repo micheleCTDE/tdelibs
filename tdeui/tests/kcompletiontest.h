@@ -30,7 +30,7 @@ class Form1 : public TQWidget
     TQ_OBJECT
 
 public:
-    Form1( TQWidget* parent = 0, const char* name = 0 );
+    Form1( TQWidget* parent = nullptr, const char* name = nullptr );
     ~Form1();
 
     TQGroupBox* GroupBox1;

@@ -84,7 +84,7 @@ TDEShortcutDialog::TDEShortcutDialog( const TDEShortcut& shortcut, bool bQtShort
 
 	m_iSeq = 0;
 	m_iKey = 0;
-	m_ptxtCurrent = 0;
+	m_ptxtCurrent = nullptr;
 	m_bRecording = false;
 	m_mod = 0;
 

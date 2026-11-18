@@ -51,13 +51,13 @@ public:
      */
     KTextEdit( const TQString& text,
                const TQString& context = TQString::null,
-               TQWidget * parent = 0, const char *name = 0 );
+               TQWidget * parent = nullptr, const char *name = nullptr );
     /**
      * Constructs a KTextEdit object. See TQTextEdit::QTextEdit
      * for details.
      */
 
-    KTextEdit( TQWidget *parent = 0L, const char *name = 0 );
+    KTextEdit( TQWidget *parent = nullptr, const char *name = nullptr );
     /**
      * Destroys the KTextEdit object.
      */

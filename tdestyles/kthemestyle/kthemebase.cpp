@@ -353,23 +353,23 @@ void KThemeBase::copyWidgetConfig( int sourceID, int destID, TQString *pixnames,
     if ( grLowColors[ sourceID ] )
         grLowColors[ destID ] = new TQColor( *grLowColors[ sourceID ] );
     else
-        grLowColors[ destID ] = NULL;
+        grLowColors[ destID ] = nullptr;
 
     if ( grHighColors[ sourceID ] )
         grHighColors[ destID ] = new TQColor( *grHighColors[ sourceID ] );
     else
-        grHighColors[ destID ] = NULL;
+        grHighColors[ destID ] = nullptr;
 
     if ( colors[ sourceID ] )
         colors[ destID ] = new TQColorGroup( *colors[ sourceID ] );
     else
-        colors[ destID ] = NULL;
+        colors[ destID ] = nullptr;
 
     // pixmap
     pixnames[ destID ] = pixnames[ sourceID ];
     duplicate[ destID ] = false;
-    pixmaps[ destID ] = NULL;
-    images[ destID ] = NULL;
+    pixmaps[ destID ] = nullptr;
+    images[ destID ] = nullptr;
     if ( !pixnames[ destID ].isEmpty() )
     {
         if ( scaleHints[ sourceID ] == TileScale && blends[ sourceID ] == 0.0 )
@@ -381,7 +381,7 @@ void KThemeBase::copyWidgetConfig( int sourceID, int destID, TQString *pixnames,
         {
             pixmaps[ destID ] = loadPixmap( pixnames[ destID ] );
             if ( scaleHints[ destID ] == TileScale && blends[ destID ] == 0.0 )
-                images[ destID ] = NULL;
+                images[ destID ] = nullptr;
             else
                 images[ destID ] = loadImage( pixnames[ destID ] );
         }
@@ -389,7 +389,7 @@ void KThemeBase::copyWidgetConfig( int sourceID, int destID, TQString *pixnames,
 
     // border pixmap
     pbDuplicate[ destID ] = false;
-    pbPixmaps[ destID ] = NULL;
+    pbPixmaps[ destID ] = nullptr;
     pbWidth[ destID ] = pbWidth[ sourceID ];
     brdnames[ destID ] = brdnames[ sourceID ];
     if ( !brdnames[ destID ].isEmpty() )
@@ -517,7 +517,7 @@ void KThemeBase::readConfig( TQt::GUIStyle /*style*/ )
     // Handle preblend items
     for ( i = 0; i < PREBLEND_ITEMS; ++i )
     {
-        if ( pixmaps[ preBlend[ i ] ] != NULL && blends[ preBlend[ i ] ] != 0.0 )
+        if ( pixmaps[ preBlend[ i ] ] && blends[ preBlend[ i ] ] != 0.0 )
             blend( preBlend[ i ] );
     }
 
@@ -568,7 +568,7 @@ void KThemeBase::applyConfigFile( TQSettings& config )
     if ( keys.contains( "foreground" ) )
     {
         d->overrideForeground = true;
-        d->overrideForegroundCol = readColorEntry( &config, ( configFileName + "foreground" ).latin1(), 0 );
+        d->overrideForegroundCol = readColorEntry( &config, ( configFileName + "foreground" ).latin1(), nullptr );
     }
     else
         d->overrideForeground = false;
@@ -576,7 +576,7 @@ void KThemeBase::applyConfigFile( TQSettings& config )
     if ( keys.contains( "background" ) )
     {
         d->overrideBackground = true;
-        d->overrideBackgroundCol = readColorEntry( &config, ( configFileName + "background" ).latin1(), 0 );
+        d->overrideBackgroundCol = readColorEntry( &config, ( configFileName + "background" ).latin1(), nullptr );
     }
     else
         d->overrideBackground = false;
@@ -586,7 +586,7 @@ void KThemeBase::applyConfigFile( TQSettings& config )
     if ( keys.contains( "selectForeground" ) )
     {
         d->overrideSelectForeground = true;
-        d->overrideSelectForegroundCol = readColorEntry( &config, ( configFileName + "selectForeground" ).latin1(), 0 );
+        d->overrideSelectForegroundCol = readColorEntry( &config, ( configFileName + "selectForeground" ).latin1(), nullptr );
     }
     else
         d->overrideSelectForeground = false;
@@ -594,7 +594,7 @@ void KThemeBase::applyConfigFile( TQSettings& config )
     if ( keys.contains( "selectBackground" ) )
     {
         d->overrideSelectBackground = true;
-        d->overrideSelectBackgroundCol = readColorEntry( &config, ( configFileName + "selectBackground" ).latin1(), 0 );
+        d->overrideSelectBackgroundCol = readColorEntry( &config, ( configFileName + "selectBackground" ).latin1(), nullptr );
     }
     else
         d->overrideSelectBackground = false;
@@ -602,7 +602,7 @@ void KThemeBase::applyConfigFile( TQSettings& config )
     if ( keys.contains( "windowBackground" ) )
     {
         d->overrideWindowBackground = true;
-        d->overrideWindowBackgroundCol = readColorEntry( &config, ( configFileName + "windowBackground" ).latin1(), 0 );
+        d->overrideWindowBackgroundCol = readColorEntry( &config, ( configFileName + "windowBackground" ).latin1(), nullptr );
     }
     else
         d->overrideWindowBackground = false;
@@ -611,7 +611,7 @@ void KThemeBase::applyConfigFile( TQSettings& config )
     if ( keys.contains( "windowForeground" ) )
     {
         d->overrideWindowForeground = true;
-        d->overrideWindowForegroundCol = readColorEntry( &config, ( configFileName + "windowForeground" ).latin1(), 0 );
+        d->overrideWindowForegroundCol = readColorEntry( &config, ( configFileName + "windowForeground" ).latin1(), nullptr );
     }
     else
         d->overrideWindowForeground = false;
@@ -662,7 +662,7 @@ TQImage* KThemeBase::loadImage( const TQString &name )
         return ( image );
     tqWarning( "KThemeBase: Unable to load image %s\n", name.latin1() );
     delete image;
-    return ( NULL );
+    return nullptr;
 }
 
 KThemePixmap* KThemeBase::loadPixmap( const TQString &name )
@@ -674,7 +674,7 @@ KThemePixmap* KThemeBase::loadPixmap( const TQString &name )
         return pixmap;
     tqWarning( "KThemeBase: Unable to load pixmap %s\n", name.latin1() );
     delete pixmap;
-    return ( NULL );
+    return nullptr;
 }
 
 
@@ -791,9 +791,9 @@ KThemePixmap* KThemeBase::scale( int w, int h, WidgetType widget ) const
 
 KThemePixmap* KThemeBase::scaleBorder( int w, int h, WidgetType widget ) const
 {
-    KThemePixmap * pixmap = NULL;
+    KThemePixmap * pixmap = nullptr;
     if ( !pbPixmaps[ widget ] && !pbWidth[ widget ] )
-        return ( NULL );
+        return nullptr;
     pixmap = cache->pixmap( w, h, widget, true );
     if ( pixmap )
     {
@@ -1293,7 +1293,7 @@ void KThemeBase::applyResourceGroup( TQSettings *config, int i )
 
     }
     else
-        colors[ i ] = NULL;
+        colors[ i ] = nullptr;
 
     // Pixmap
     tmpStr = config->readEntry( base + "Pixmap", "" );
@@ -1432,7 +1432,7 @@ void KThemeBase::readResourceGroup( int i, TQString *pixnames, TQString *brdname
                                         TQApplication::palette().active().
                                         background() ) );
     else
-        grLowColors[ i ] = NULL;
+        grLowColors[ i ] = nullptr;
 
     // Gradient high color
     if ( gradients[ i ] != GrNone )
@@ -1441,7 +1441,7 @@ void KThemeBase::readResourceGroup( int i, TQString *pixnames, TQString *brdname
                                         TQApplication::palette().active().
                                         background() ) );
     else
-        grHighColors[ i ] = NULL;
+        grHighColors[ i ] = nullptr;
 
     // Extended color attributes
     TQColor fg, bg;
@@ -1456,15 +1456,15 @@ void KThemeBase::readResourceGroup( int i, TQString *pixnames, TQString *brdname
         colors[ i ] = makeColorGroup( fg, bg, TQt::WindowsStyle );
     }
     else
-        colors[ i ] = NULL;
+        colors[ i ] = nullptr;
 
     // Pixmap
     int existing;
     tmpStr = prop[ "Pixmap" ];
     pixnames[ i ] = tmpStr;
     duplicate[ i ] = false;
-    pixmaps[ i ] = NULL;
-    images[ i ] = NULL;
+    pixmaps[ i ] = nullptr;
+    images[ i ] = nullptr;
     // Scan for duplicate pixmaps(two identical pixmaps, tile scale, no blend,
     // no pixmapped border)
     if ( !tmpStr.isEmpty() )
@@ -1487,7 +1487,7 @@ void KThemeBase::readResourceGroup( int i, TQString *pixnames, TQString *brdname
         pixmaps[ i ] = loadPixmap( tmpStr );
         // load and save images for scaled/blended widgets for speed.
         if ( scaleHints[ i ] == TileScale && blends[ i ] == 0.0 )
-            images[ i ] = NULL;
+            images[ i ] = nullptr;
         else
             images[ i ] = loadImage( tmpStr );
     }
@@ -1496,7 +1496,7 @@ void KThemeBase::readResourceGroup( int i, TQString *pixnames, TQString *brdname
     tmpStr = prop[ "PixmapBorder" ];
     brdnames[ i ] = tmpStr;
     pbDuplicate[ i ] = false;
-    pbPixmaps[ i ] = NULL;
+    pbPixmaps[ i ] = nullptr;
     pbWidth[ i ] = 0;
     if ( !tmpStr.isEmpty() )
     {
@@ -1678,10 +1678,10 @@ KThemePixmap::KThemePixmap( bool timer )
         t->start();
     }
     else
-        t = NULL;
+        t = nullptr;
     int i;
     for ( i = 0; i < 8; ++i )
-        b[ i ] = NULL;
+        b[ i ] = nullptr;
 }
 
 KThemePixmap::KThemePixmap( const KThemePixmap &p )
@@ -1693,13 +1693,13 @@ KThemePixmap::KThemePixmap( const KThemePixmap &p )
         t->start();
     }
     else
-        t = NULL;
+        t = nullptr;
     int i;
     for ( i = 0; i < 8; ++i )
         if ( p.b[ i ] )
             b[ i ] = new TQPixmap( *p.b[ i ] );
         else
-            b[ i ] = NULL;
+            b[ i ] = nullptr;
 }
 
 KThemePixmap::KThemePixmap( const KThemePixmap &p, const TQPixmap &p2 )
@@ -1711,13 +1711,13 @@ KThemePixmap::KThemePixmap( const KThemePixmap &p, const TQPixmap &p2 )
         t->start();
     }
     else
-        t = NULL;
+        t = nullptr;
     int i;
     for ( i = 0; i < 8; ++i )
         if ( p.b[ i ] )
             b[ i ] = new TQPixmap( *p.b[ i ] );
         else
-            b[ i ] = NULL;
+            b[ i ] = nullptr;
 }
 
 
@@ -1814,7 +1814,7 @@ bool KThemeCache::insert( KThemePixmap *pixmap, ScaleHint scale, int widgetID,
     key.data.border = border;
     key.data.mask = mask;
 
-    if ( cache.find( ( unsigned long ) key.cacheKey, true ) != NULL )
+    if (cache.find( ( unsigned long ) key.cacheKey, true ))
     {
         return ( true ); // a pixmap of this scale is already in there
     }

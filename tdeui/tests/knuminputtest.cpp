@@ -134,7 +134,7 @@ int main( int argc, char ** argv )
 {
     a = new TDEApplication ( argc, argv, "KNuminputTest" );
 
-    TopLevel *toplevel = new TopLevel(0, "knuminputtest");
+    TopLevel *toplevel = new TopLevel(nullptr, "knuminputtest");
 
     toplevel->show();
     a->setMainWidget(toplevel);

@@ -75,7 +75,7 @@ class HighColorStylePlugin : public TQStylePlugin
 			else if ( key == "b3" )
 				return new HighColorStyle( HighColorStyle::B3 );
 			
-			return 0;
+			return nullptr;
 		}
 };
 
@@ -104,7 +104,7 @@ GradientSet::GradientSet(const TQColor &baseColor)
 {
 	c = baseColor;
 	for(int i=0; i < GradientCount; i++)
-		gradients[i] = NULL;
+		gradients[i] = nullptr;
 }
 
 
@@ -696,7 +696,7 @@ void HighColorStyle::drawPrimitive( PrimitiveElement pe,
 
 			// Bevel
 			kColorBitmaps(p, cg, r.x(), r.y(), &lightBmp , &grayBmp,
-						  NULL, &dgrayBmp);
+						  nullptr, &dgrayBmp);
 			
 			// The center fill of the indicator (grayed out when disabled)
 			if ( flags & Style_Enabled )
@@ -856,7 +856,7 @@ void HighColorStyle::drawPrimitive( PrimitiveElement pe,
 		case PE_MenuItemIndicatorFrame: {
 				int x, y, w, h;
 				r.rect( &x, &y, &w, &h );
-				int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, NULL, NULL);
+				int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, nullptr, nullptr);
 				TQRect cr = visualRect( TQRect(x, y, checkcol, h), r );
 
 				int cx = reverse ? x+w - checkcol : x;
@@ -871,7 +871,7 @@ void HighColorStyle::drawPrimitive( PrimitiveElement pe,
 		case PE_MenuItemIndicatorIconFrame: {
 				int x, y, w, h;
 				r.rect( &x, &y, &w, &h );
-				int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, NULL, NULL);
+				int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, nullptr, nullptr);
 				TQRect cr = visualRect( TQRect(x, y, checkcol, h), r );
 				qDrawShadePanel( p, cr.x(), cr.y(), cr.width(), cr.height(), cg, true, 1, &cg.brush(TQColorGroup::Midlight) );
 			}
@@ -880,7 +880,7 @@ void HighColorStyle::drawPrimitive( PrimitiveElement pe,
 		case PE_MenuItemIndicatorCheck: {
 				int x, y, w, h;
 				r.rect( &x, &y, &w, &h );
-				int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, NULL, NULL);
+				int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, nullptr, nullptr);
 				TQRect cr = visualRect( TQRect(x, y, checkcol, h), r );
 
 				int cx = reverse ? x+w - checkcol : x;
@@ -1238,19 +1238,19 @@ void HighColorStyle::drawControl( ControlElement element,
 				if (elementFlags & CEF_IsEnabled) // Don't draw double-shadow when disabled
 					for(i=0; i<2; i++)
 						drawItem( p, TQRect(x+i+1, y+1, w, h), AlignCenter | ShowPrefix, 
-								ceData.colorGroup, (elementFlags & CEF_IsEnabled), NULL,
+								ceData.colorGroup, (elementFlags & CEF_IsEnabled), nullptr,
 								ceData.text, -1,	
 								(active ? &ceData.colorGroup.dark() : &ceData.colorGroup.mid()) );
 
 				// Normal Text
 				for(i=0; i<2; i++)
 					drawItem( p, TQRect(x+i, y, w, h), AlignCenter | ShowPrefix, 
-							ceData.colorGroup, (elementFlags & CEF_IsEnabled), ((i == 0) ? (ceData.fgPixmap.isNull())?NULL:&ceData.fgPixmap : NULL),
+							ceData.colorGroup, (elementFlags & CEF_IsEnabled), ((i == 0) ? (ceData.fgPixmap.isNull())?nullptr:&ceData.fgPixmap : nullptr),
 							ceData.text, -1,
 							(active ? &ceData.colorGroup.light() : &ceData.colorGroup.buttonText()) );
 			} else {
 				drawItem( p, TQRect(x, y, w, h), AlignCenter | ShowPrefix, ceData.colorGroup,
-						(elementFlags & CEF_IsEnabled), (ceData.fgPixmap.isNull())?NULL:&ceData.fgPixmap, ceData.text, -1,
+						(elementFlags & CEF_IsEnabled), (ceData.fgPixmap.isNull())?nullptr:&ceData.fgPixmap, ceData.text, -1,
 						(active ? &ceData.colorGroup.light() : &ceData.colorGroup.buttonText()) );
 			}
 

@@ -54,7 +54,7 @@ public:
   /**
    * Constructor. Parent must be TDEToolBar .
    */
-  TDEToolBarRadioGroup (TDEToolBar *_parent, const char *_name=0);
+  TDEToolBarRadioGroup (TDEToolBar *_parent, const char *_name=nullptr);
   /**
    * Destructor.
    */

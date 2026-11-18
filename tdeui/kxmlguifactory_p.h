@@ -110,8 +110,8 @@ typedef TQValueList<MergingIndex> MergingIndexList;
 struct TDEUI_EXPORT ContainerNode
 {
     ContainerNode( TQWidget *_container, const TQString &_tagName, const TQString &_name,
-                   ContainerNode *_parent = 0L, KXMLGUIClient *_client = 0L,
-                   KXMLGUIBuilder *_builder = 0L, int id = -1,
+                   ContainerNode *_parent = nullptr, KXMLGUIClient *_client = nullptr,
+                   KXMLGUIBuilder *_builder = nullptr, int id = -1,
                    const TQString &_mergingName = TQString::null,
                    const TQString &groupName = TQString::null,
                    const TQStringList &customTags = TQStringList(),
@@ -222,7 +222,7 @@ private:
 
 struct TDEUI_EXPORT BuildState
 {
-    BuildState() : guiClient( 0 ), builder( 0 ), clientBuilder( 0 ) {}
+    BuildState() : guiClient( nullptr ), builder( nullptr ), clientBuilder( nullptr ) {}
 
     void reset();
 

@@ -45,24 +45,24 @@ public:
     /**
      * Default constructor.
      */
-    KPushButton( TQWidget *parent, const char *name=0 );
+    KPushButton( TQWidget *parent, const char *name=nullptr );
 
     /**
      * Constructor, that sets the button-text to @p text
      */
-    KPushButton( const TQString &text, TQWidget *parent, const char *name=0);
+    KPushButton( const TQString &text, TQWidget *parent, const char *name=nullptr);
 
     /**
      * Constructor, that sets an icon and the button-text to @p text
      */
     KPushButton( const TQIconSet &icon, const TQString &text,
-		     TQWidget *parent, const char *name=0 );
+		     TQWidget *parent, const char *name=nullptr );
 
     /**
      * Constructor that takes a KGuiItem for the text, the icon, the tooltip
      * and the what's this help
      */
-    KPushButton( const KGuiItem &item, TQWidget *parent, const char *name = 0 );
+    KPushButton( const KGuiItem &item, TQWidget *parent, const char *name = nullptr );
 
     /**
      * Destructs the button.

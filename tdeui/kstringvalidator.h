@@ -75,7 +75,7 @@ public:
    **/
   KStringListValidator( const TQStringList & list=TQStringList(),
 			bool rejecting=true, bool fixupEnabled=false,
-			TQObject * parent=0, const char * name=0 )
+			TQObject * parent=nullptr, const char * name=nullptr )
     : TQValidator( parent, name ), mStringList( list ),
       mRejecting( rejecting ), mFixupEnabled( fixupEnabled ) {}
 
@@ -120,7 +120,7 @@ class TDEUI_EXPORT KMimeTypeValidator : public TQValidator
 {
   TQ_OBJECT
 public:
-  KMimeTypeValidator( TQObject* parent, const char* name=0)
+  KMimeTypeValidator( TQObject* parent, const char* name=nullptr)
     : TQValidator( parent, name ) {}
 
   /**

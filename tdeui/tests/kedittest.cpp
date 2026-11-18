@@ -5,8 +5,8 @@
 int main( int argc, char **argv )
 {
   TDEApplication app( argc, argv, "kedittest" );
-  KEdit *edit = new KEdit( 0L );
-  TQPopupMenu *pop = new TQPopupMenu( 0L );
+  KEdit *edit = new KEdit( nullptr );
+  TQPopupMenu *pop = new TQPopupMenu( nullptr );
   pop->insertItem( "Popupmenu item" );
   edit->installRBPopup( pop );
   edit->show();

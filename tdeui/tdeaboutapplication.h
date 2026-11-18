@@ -57,7 +57,7 @@ class TDEUI_EXPORT TDEAboutApplication : public TDEAboutDialog
      *        made visible using TQWidget::show(). Otherwise it will be
      *        modal and must be made visible using TQWidget::exec().
      */
-    TDEAboutApplication( TQWidget *parent=0, const char *name=0, bool modal=true );
+    TDEAboutApplication( TQWidget *parent=nullptr, const char *name=nullptr, bool modal=true );
 
     /**
      * Constructor. Mostly does the same stuff as the previous constructor, except
@@ -76,12 +76,12 @@ class TDEUI_EXPORT TDEAboutApplication : public TDEAboutDialog
      *        made visible using TQWidget::show(). Otherwise it will be
      *        modal and must be made visible using TQWidget::exec().
      */
-    TDEAboutApplication( const TDEAboutData *aboutData, TQWidget *parent=0, const char *name=0, bool modal=true );
+    TDEAboutApplication( const TDEAboutData *aboutData, TQWidget *parent=nullptr, const char *name=nullptr, bool modal=true );
 
 /*
  FIXME: The two constructors should be replaced with the following  after the lib freeze:
 
-    TDEAboutApplication( const TDEAboutData *aboutData=0, TQWidget *parent=0, const char *name=0, bool modal=true );
+    TDEAboutApplication( const TDEAboutData *aboutData=nullptr, TQWidget *parent=nullptr, const char *name=nullptr, bool modal=true );
 
  This will make buildDialog() obsolete as well (Frerich).
 */

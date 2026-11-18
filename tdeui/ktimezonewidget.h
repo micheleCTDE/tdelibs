@@ -70,7 +70,7 @@ public:
      * @param db The timezone database to use. If 0, the system timezone
      *           database is used.
      */
-    KTimezoneWidget(TQWidget *parent = 0, const char *name = 0, KTimezones *db = 0);
+    KTimezoneWidget(TQWidget *parent = nullptr, const char *name = nullptr, KTimezones *db = nullptr);
 
     /**
      * Destroys the timezone selection widget.

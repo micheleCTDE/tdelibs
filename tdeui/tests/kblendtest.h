@@ -13,7 +13,7 @@
 class KBlendWidget : public TQWidget
 {
 public:
-    KBlendWidget(TQWidget *parent=0, const char *name=0);
+    KBlendWidget(TQWidget *parent=nullptr, const char *name=nullptr);
 protected:
     void paintEvent(TQPaintEvent *ev);
 private:

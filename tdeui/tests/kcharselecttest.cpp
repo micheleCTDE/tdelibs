@@ -6,7 +6,7 @@ int main (int argc,char **argv)
 {
     TDEApplication app( argc, argv, "kcharselecttest" );
 
-    KCharSelect selector( 0, "char selector" );
+    KCharSelect selector( nullptr, "char selector" );
     selector.resize( selector.sizeHint() );
     selector.show();
     selector.setCaption( "KCharSelect Test" );

@@ -52,7 +52,7 @@ class TDEUI_EXPORT TDEAboutContainer : public TQFrame
   TQ_OBJECT
 
   public:
-    TDEAboutContainer( TQWidget *parent=0, const char *name=0,
+    TDEAboutContainer( TQWidget *parent=nullptr, const char *name=nullptr,
 		     int margin=0, int spacing=0,
 		     int childAlignment = AlignCenter,
 		     int innerAlignment = AlignCenter );
@@ -94,7 +94,7 @@ class TDEUI_EXPORT TDEAboutContributor : public TQFrame
   TQ_OBJECT
 
   public:
-    TDEAboutContributor( TQWidget *parent=0, const char *name=0,
+    TDEAboutContributor( TQWidget *parent=nullptr, const char *name=nullptr,
 		       const TQString &username=TQString::null,
 		       const TQString &email=TQString::null,
 		       const TQString &url=TQString::null,
@@ -156,7 +156,7 @@ public:
   /**
    * The Qt constructor.
    */
-  TDEAboutWidget(TQWidget* parent=0, const char* name=0 );
+  TDEAboutWidget(TQWidget* parent=nullptr, const char* name=nullptr );
 
   /**
    * Adjust the minimum size (after setting the properties of the image and
@@ -311,7 +311,7 @@ class TDEUI_EXPORT TDEAboutDialog : public KDialogBase
      * addContributor(), or setVersion().
      * The dialog will be laid out automatically.
      */
-    TDEAboutDialog( TQWidget *parent=0, const char *name=0, bool modal=true );
+    TDEAboutDialog( TQWidget *parent=nullptr, const char *name=nullptr, bool modal=true );
 
    /**
     * The extended constructor. (Constructor II).
@@ -339,8 +339,8 @@ class TDEUI_EXPORT TDEAboutDialog : public KDialogBase
     *
     */
     TDEAboutDialog( int dialogLayout, const TQString &caption, int buttonMask,
-		  ButtonCode defaultButton, TQWidget *parent=0,
-		  const char *name=0, bool modal=false, bool separator = false,
+		  ButtonCode defaultButton, TQWidget *parent=nullptr,
+		  const char *name=nullptr, bool modal=false, bool separator = false,
 		  const TQString &user1 = TQString::null,
 		  const TQString &user2 = TQString::null,
 		  const TQString &user3 = TQString::null );

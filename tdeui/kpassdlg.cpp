@@ -61,9 +61,9 @@ class KPasswordDialog::KPasswordDialogPrivate
 {
     public:
 	KPasswordDialogPrivate()
-	 : m_MatchLabel( 0 ), iconName( 0 ), allowEmptyPasswords( false ),
+	 : m_MatchLabel( nullptr ), iconName( nullptr ), allowEmptyPasswords( false ),
 	   minimumPasswordLength(0), maximumPasswordLength(KPasswordEdit::PassLen - 1),
-	   passwordStrengthWarningLevel(1), m_strengthBar(0),
+	   passwordStrengthWarningLevel(1), m_strengthBar(nullptr),
 	   reasonablePasswordLength(8)
 	    {}
 	TQLabel *m_MatchLabel;
@@ -179,7 +179,7 @@ bool KPasswordEdit::event(TQEvent *e) {
 KPasswordDialog::KPasswordDialog(Types type, bool enableKeep, int extraBttn,
                                  TQWidget *parent, const char *name)
     : KDialogBase(parent, name, true, "", Ok|Cancel|extraBttn,
-                  Ok, true), m_Keep(enableKeep? 1 : 0), m_Type(type), m_keepWarnLbl(0), d(new KPasswordDialogPrivate)
+                  Ok, true), m_Keep(enableKeep? 1 : 0), m_Type(type), m_keepWarnLbl(nullptr), d(new KPasswordDialogPrivate)
 {
     d->iconName = "password";
     init();
@@ -188,7 +188,7 @@ KPasswordDialog::KPasswordDialog(Types type, bool enableKeep, int extraBttn,
 KPasswordDialog::KPasswordDialog(Types type, bool enableKeep, int extraBttn, const TQString& icon,
 				  TQWidget *parent, const char *name )
     : KDialogBase(parent, name, true, "", Ok|Cancel|extraBttn,
-                  Ok, true), m_Keep(enableKeep? 1 : 0),  m_Type(type), m_keepWarnLbl(0), d(new KPasswordDialogPrivate)
+                  Ok, true), m_Keep(enableKeep? 1 : 0),  m_Type(type), m_keepWarnLbl(nullptr), d(new KPasswordDialogPrivate)
 {
     if ( icon.stripWhiteSpace().isEmpty() )
 	d->iconName = "password";
@@ -199,8 +199,8 @@ KPasswordDialog::KPasswordDialog(Types type, bool enableKeep, int extraBttn, con
 
 KPasswordDialog::KPasswordDialog(int type, TQString prompt, bool enableKeep,
                                  int extraBttn)
-    : KDialogBase(0L, "Password Dialog", true, "", Ok|Cancel|extraBttn,
-                  Ok, true), m_Keep(enableKeep? 1 : 0), m_Type(type), m_keepWarnLbl(0), d(new KPasswordDialogPrivate)
+    : KDialogBase(nullptr, "Password Dialog", true, "", Ok|Cancel|extraBttn,
+                  Ok, true), m_Keep(enableKeep? 1 : 0), m_Type(type), m_keepWarnLbl(nullptr), d(new KPasswordDialogPrivate)
 {
     d->iconName = "password";
     init();
@@ -224,7 +224,7 @@ void KPasswordDialog::init()
 
     // Row 1: pixmap + prompt
     TQLabel *lbl;
-    const TQPixmap pix( TDEGlobal::iconLoader()->loadIcon( d->iconName, TDEIcon::NoGroup, TDEIcon::SizeHuge, 0, 0, true));
+    const TQPixmap pix( TDEGlobal::iconLoader()->loadIcon( d->iconName, TDEIcon::NoGroup, TDEIcon::SizeHuge, 0, nullptr, true));
     if (!pix.isNull()) {
 	lbl = new TQLabel(m_pMain);
 	lbl->setPixmap(pix);
@@ -253,7 +253,7 @@ void KPasswordDialog::init()
     TQHBoxLayout *h_lay = new TQHBoxLayout();
     m_pGrid->addLayout(h_lay, 7, 2);
     m_pEdit = new KPasswordEdit(m_pMain);
-    m_pEdit2 = 0;
+    m_pEdit2 = nullptr;
     lbl->setBuddy(m_pEdit);
     TQSize size = m_pEdit->sizeHint();
     m_pEdit->setFixedHeight(size.height());

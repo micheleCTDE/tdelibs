@@ -51,7 +51,7 @@ const int KDialog::mSpacingSize = 6;
 template class TQPtrList<TQLayoutItem>;
 
 KDialog::KDialog(TQWidget *parent, const char *name, bool modal, WFlags f)
-  : TQDialog(parent, name, modal, f), d(0)
+  : TQDialog(parent, name, modal, f), d(nullptr)
 {
     KWhatsThisManager::init ();
 }
@@ -149,7 +149,7 @@ void KDialog::resizeLayout( TQWidget *w, int margin, int spacing )
     const TQObjectList l = w->childrenListObject();
     TQObjectListIterator itr(l);
     TQObject *o;
-    while ((o = itr.current()) != 0) {
+    while ((o = itr.current()) != nullptr) {
       if( o->isWidgetType() )
       {
 	resizeLayout( (TQWidget*)o, margin, spacing );
@@ -270,7 +270,7 @@ public:
 
 static KStaticDeleter<KDialogQueue> ksdkdq;
 
-KDialogQueue *KDialogQueue::_self=0;
+KDialogQueue *KDialogQueue::_self=nullptr;
 
 KDialogQueue* KDialogQueue::self()
 {
@@ -287,7 +287,7 @@ KDialogQueue::KDialogQueue() : d(new KDialogQueuePrivate)
 KDialogQueue::~KDialogQueue()
 {
    delete d;
-   _self = 0;
+   _self = nullptr;
 }
 
 // static
@@ -344,7 +344,7 @@ KSMModalDialogHeader::KSMModalDialogHeader(TQWidget* parent)
 
 	TQWidget* ticon = new TQWidget( frame );
 	TDEIconLoader * ldr = TDEGlobal::iconLoader();
-	TQPixmap trinityPixmap = ldr->loadIcon("kmenu", TDEIcon::Panel, TDEIcon::SizeLarge, TDEIcon::DefaultState, 0L, true);
+	TQPixmap trinityPixmap = ldr->loadIcon("kmenu", TDEIcon::Panel, TDEIcon::SizeLarge, TDEIcon::DefaultState, nullptr, true);
 
 	// Manually draw the alpha portions of the icon onto the widget background color...
 	TQRgb backgroundRgb = ticon->paletteBackgroundColor().rgb();
@@ -396,7 +396,7 @@ KSMModalDialogHeader::~KSMModalDialogHeader()
 }
 
 KSMModalDialog::KSMModalDialog(TQWidget* parent)
-  : TQWidget( 0, "systemmodaldialogclass", TQt::WStyle_Customize | TQt::WType_Dialog | TQt::WStyle_Title | TQt::WStyle_StaysOnTop | TQt::WDestructiveClose ), m_keepOnTopTimer(NULL), m_allowClose(false)
+  : TQWidget( nullptr, "systemmodaldialogclass", TQt::WStyle_Customize | TQt::WType_Dialog | TQt::WStyle_Title | TQt::WStyle_StaysOnTop | TQt::WDestructiveClose ), m_keepOnTopTimer(nullptr), m_allowClose(false)
 
 {
 	// Signal that we do not want any window controls to be shown at all

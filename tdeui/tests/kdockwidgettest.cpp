@@ -52,7 +52,7 @@ static const char*folder[]={
 
 
 DockApplication::DockApplication( const char* name )
-: KDockMainWindow( 0L, name )
+: KDockMainWindow( nullptr, name )
 {
   TQPixmap p(folder);
 
@@ -184,7 +184,7 @@ void DockApplication::initMenuBar()
 void DockApplication::initToolBars()
 {
   TQPixmap p(folder);
-  TDEToolBar* tool_bar_0 = toolBar(0);
+  TDEToolBar* tool_bar_0 = toolBar(nullptr);
   tool_bar_0->setFullSize(false);
   tool_bar_0->insertButton( p, 1 );
   tool_bar_0->insertButton(p, 2 );
@@ -219,7 +219,7 @@ void DockApplication::blueMain()
 
 void DockApplication::nullMain()
 {
-  setMainDockWidget( 0L );
+  setMainDockWidget( nullptr );
   updateButton();
 }
 

@@ -75,7 +75,7 @@ public:
 	    topLevel( false ),
 	    wasTopLevel( false ),
 #ifdef TQ_WS_X11
-	    selection( NULL ),
+	    selection( nullptr ),
 #endif
             min_size( 0, 0 )
 	{
@@ -208,7 +208,7 @@ void KMenuBar::setTopLevelMenuInternal(bool top_level)
   {
 #ifdef TQ_WS_X11
       delete d->selection;
-      d->selection = NULL;
+      d->selection = nullptr;
 #endif
       setBackgroundMode( PaletteButton );
       setFrameStyle( d->frameStyle );
