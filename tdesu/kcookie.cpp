@@ -69,7 +69,7 @@ void KCookie::blockSigChild()
     sigset_t sset;
     sigemptyset(&sset);
     sigaddset(&sset, SIGCHLD);
-    sigprocmask(SIG_BLOCK, &sset, 0L);
+    sigprocmask(SIG_BLOCK, &sset, nullptr);
 }
 
 void KCookie::unblockSigChild()
@@ -77,7 +77,7 @@ void KCookie::unblockSigChild()
     sigset_t sset;
     sigemptyset(&sset);
     sigaddset(&sset, SIGCHLD);
-    sigprocmask(SIG_UNBLOCK, &sset, 0L);
+    sigprocmask(SIG_UNBLOCK, &sset, nullptr);
 }
 
 void KCookie::getXCookie()

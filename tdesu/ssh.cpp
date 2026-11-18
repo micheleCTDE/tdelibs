@@ -45,7 +45,7 @@ SshProcess::SshProcess(const TQCString &host, const TQCString &user, const TQCSt
     m_User = user;
     m_Command = command;
     m_Stub = "tdesu_stub";
-    srand(time(0L));
+    srand(time(nullptr));
 }
 
 
@@ -68,7 +68,7 @@ int SshProcess::checkInstall(const char *password)
 
 int SshProcess::checkNeedPassword()
 {
-    return exec(0L, 2);
+    return exec(nullptr, 2);
 }
 
 

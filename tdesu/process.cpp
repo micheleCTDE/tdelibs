@@ -65,7 +65,7 @@ int PtyProcess::waitMS(int fd,int ms)
 	fd_set fds;
 	FD_ZERO(&fds);
 	FD_SET(fd,&fds);
-	return select(fd+1, &fds, 0L, 0L, &tv);
+	return select(fd+1, &fds, nullptr, nullptr, &tv);
 }
 
 /*
@@ -125,7 +125,7 @@ PtyProcess::PtyProcess()
 {
     m_bTerminal = false;
     m_bErase = false;
-    m_pPTY = 0L;
+    m_pPTY = nullptr;
     d = new PtyProcessPrivate;
 }
 
@@ -363,7 +363,7 @@ int PtyProcess::exec(const TQCString &command, const QCStringList &args)
     
     // set temporarily LC_ALL to C, for su (to be able to parse "Password:")
     const char* old_lc_all = getenv( "LC_ALL" );
-    if( old_lc_all != NULL )
+    if( old_lc_all )
         setenv( "TDESU_LC_ALL", old_lc_all, 1 );
     else
         unsetenv( "TDESU_LC_ALL" );
@@ -391,7 +391,7 @@ int PtyProcess::exec(const TQCString &command, const QCStringList &args)
     for (QCStringList::ConstIterator it=args.begin(); it!=args.end(); ++it)
         argp[i++] = *it;
 
-    argp[i] = 0L;
+    argp[i] = nullptr;
         
     execv(path, (char * const *)argp);
     kdError(900) << k_lineinfo << "execv(\"" << path << "\"): " << perror << "\n";
@@ -498,7 +498,7 @@ int PtyProcess::waitForChild()
         if (m_Fd != -1)
         {
             FD_SET(m_Fd, &fds);
-            ret = select(m_Fd+1, &fds, 0L, 0L, 0L);
+            ret = select(m_Fd+1, &fds, nullptr, nullptr, nullptr);
         }
         if (ret == -1) 
         {
@@ -602,7 +602,7 @@ int PtyProcess::SetupTTY(int fd)
 #endif
 
 #ifdef TIOCSCTTY
-    ioctl(slave, TIOCSCTTY, NULL);
+    ioctl(slave, TIOCSCTTY, nullptr);
 #endif
 
     // Connect stdin, stdout and stderr

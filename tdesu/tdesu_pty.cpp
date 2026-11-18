@@ -110,7 +110,7 @@ int PTY::getpt()
     // More preferred than the linux hacks
     char name[30];
     int master_fd, slave_fd;
-    if (openpty(&master_fd, &slave_fd, name, 0L, 0L) != -1)  {
+    if (openpty(&master_fd, &slave_fd, name, nullptr, nullptr) != -1)  {
 	ttyname = name;
 	name[5]='p';
 	ptyname = name;
@@ -249,7 +249,7 @@ int PTY::grantpt()
 	// Child: exec konsole_grantpty
 	if (ptyfd != pty_fileno && dup2(ptyfd, pty_fileno) < 0)
 	    _exit(1);
-	execlp("konsole_grantpty", "konsole_grantpty", "--grant", (void *)0);
+	execlp("konsole_grantpty", "konsole_grantpty", "--grant", static_cast<char *>(nullptr));
 	kdError(900) << k_lineinfo << "exec(): " << perror << "\n";
 	_exit(1);
     }

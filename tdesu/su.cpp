@@ -76,7 +76,7 @@ int SuProcess::checkInstall(const char *password)
 
 int SuProcess::checkNeedPassword()
 {
-    return exec(0L, NeedPassword);
+    return exec(nullptr, NeedPassword);
 }
 
 /*
@@ -279,7 +279,7 @@ int SuProcess::ConverseSU(const char *password)
                 }
                 if ((colon == 1) && (line[j] == ':')) 
                 {
-                    if (password == 0L)
+                    if (!password)
                         return killme;
                     if (!checkPid(m_Pid))
                     {
