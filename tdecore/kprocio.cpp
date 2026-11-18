@@ -158,7 +158,7 @@ void KProcIO::closeWhenDone()
      closeStdin();
      return;
   }
-  outbuffer.append(0);
+  outbuffer.append(nullptr);
   
   return;
 }

@@ -276,7 +276,7 @@ public:
     static TQString findLibrary( const char * name, const TDEInstance * instance = TDEGlobal::instance() );
 
 protected:
-    KLibLoader( TQObject* parent = 0, const char* name = 0 );
+    KLibLoader( TQObject* parent = nullptr, const char* name = nullptr );
 
 private slots:
     void slotLibraryDestroyed();
@@ -339,7 +339,7 @@ public:
      * @param parent the parent of the TQObject, 0 for no parent
      * @param name the name of the TQObject, 0 for no name
      */
-    KLibFactory( TQObject* parent = 0, const char* name = 0 );
+    KLibFactory( TQObject* parent = nullptr, const char* name = nullptr );
     virtual ~KLibFactory();
 
     /**
@@ -363,7 +363,7 @@ public:
      * @param args a list of arguments
      */
 
-     TQObject* create( TQObject* parent = 0, const char* name = 0, const char* classname = "TQObject", const TQStringList &args = TQStringList() );
+     TQObject* create( TQObject* parent = nullptr, const char* name = nullptr, const char* classname = "TQObject", const TQStringList &args = TQStringList() );
 
 signals:
     /**
@@ -391,7 +391,7 @@ protected:
      * @param className the name of the class
      * @param args a list of arguments
      */
-    virtual TQObject* createObject( TQObject* parent = 0, const char* name = 0,
+    virtual TQObject* createObject( TQObject* parent = nullptr, const char* name = nullptr,
                                    const char* className = "TQObject",
                                    const TQStringList &args = TQStringList() ) = 0;
 

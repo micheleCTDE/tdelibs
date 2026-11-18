@@ -46,7 +46,7 @@ class TDECORE_EXPORT KCalendarSystemHebrew : public KCalendarSystem
 {
 public:
   /** Constructor. Just like KCalendarSystem::KCalendarSystem(). */
-  KCalendarSystemHebrew(const TDELocale * locale = 0);
+  KCalendarSystemHebrew(const TDELocale * locale = nullptr);
   virtual ~KCalendarSystemHebrew();
 
   virtual int year (const TQDate & date) const;
@@ -65,7 +65,7 @@ public:
   virtual int daysInYear (const TQDate & date) const;
   virtual int daysInMonth (const TQDate & date) const;
   virtual int weeksInYear(int year) const;
-  virtual int weekNumber(const TQDate& date, int * yearNum = 0) const;
+  virtual int weekNumber(const TQDate& date, int * yearNum = nullptr) const;
 
   virtual TQString monthName (int month, int year, bool shortName = false) const;
   virtual TQString monthName (const TQDate & date, bool shortName = false ) const;

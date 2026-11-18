@@ -34,7 +34,7 @@
 #include <dcopclient.h>
 #include "netwm.h"
 
-static KWinModulePrivate* static_d = 0;
+static KWinModulePrivate* static_d = nullptr;
 
 static unsigned long windows_properties[ 2 ] = { NET::ClientList | NET::ClientListStacking |
 				     NET::NumberOfDesktops |
@@ -62,12 +62,12 @@ class KWinModulePrivate : public TQWidget, public NETRootInfo4
 {
 public:
     KWinModulePrivate(int _what)
-	: TQWidget(0,0), NETRootInfo4( tqt_xdisplay(),
-                                     _what >= KWinModule::INFO_WINDOWS ?
-                                     windows_properties : desktop_properties,
-                                     2,
-				     -1, false
-				     ),
+	: TQWidget(nullptr,nullptr), NETRootInfo4( tqt_xdisplay(),
+          _what >= KWinModule::INFO_WINDOWS ?
+          windows_properties : desktop_properties,
+          2,
+          -1, false
+          ),
           strutSignalConnected( false ),
           what( _what )
     {
@@ -155,7 +155,7 @@ KWinModule::~KWinModule()
     d->modules.removeRef( this );
     if ( d->modules.isEmpty() ) {
 	delete d;
-	static_d = 0;
+	static_d = nullptr;
     }
 }
 

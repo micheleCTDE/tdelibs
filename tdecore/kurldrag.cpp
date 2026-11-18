@@ -34,14 +34,14 @@ public:
 };
 
 KURLDrag::KURLDrag( const KURL::List &urls, TQWidget* dragSource, const char * name )
-    : TQUriDrag(dragSource, name), m_metaData(), d( 0 )
+    : TQUriDrag(dragSource, name), m_metaData(), d( nullptr )
 {
     init(urls);
 }
 
 KURLDrag::KURLDrag( const KURL::List &urls, const TQMap<TQString,TQString>& metaData,
                     TQWidget* dragSource, const char * name )
-    : TQUriDrag(dragSource, name), m_metaData(metaData), d( 0 )
+    : TQUriDrag(dragSource, name), m_metaData(metaData), d( nullptr )
 {
     init(urls);
 }
@@ -176,14 +176,14 @@ const char * KURLDrag::format( int i ) const
     else if ( i == 1 )
         return "application/x-tdeio-metadata";
     if ( d && d->m_exportAsText == false )
-        return 0;
+        return nullptr;
     if ( i == 2 )
         return "text/plain";
     else if ( i == 3 ) //Support this for apps that use plain XA_STRING clipboard
         return "text/plain;charset=ISO-8859-1";
     else if ( i == 4 ) //Support this for apps that use the UTF_STRING clipboard
         return "text/plain;charset=UTF-8";
-    else return 0;
+    else return nullptr;
 }
 
 TQByteArray KURLDrag::encodedData( const char* mime ) const
@@ -290,4 +290,4 @@ TQString KURLDrag::urlToString(const KURL &url)
 // deprecated ctor
 KURLDrag::KURLDrag( const TQStrList & urls, const TQMap<TQString,TQString>& metaData,
                     TQWidget * dragSource, const char* name ) :
-TQUriDrag( urls, dragSource, name ), m_urls( urls ), m_metaData( metaData ), d( 0 ) {}
+TQUriDrag( urls, dragSource, name ), m_urls( urls ), m_metaData( metaData ), d( nullptr ) {}

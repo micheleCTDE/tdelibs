@@ -241,12 +241,12 @@ class TDECORE_EXPORT TDEAboutData
     TDEAboutData( const char *appName,
                 const char *programName,
 		const char *version,
-		const char *shortDescription = 0,
+		const char *shortDescription = nullptr,
 		int licenseType = License_Unknown,
-		const char *copyrightStatement = 0,
-		const char *text = 0,
-		const char *homePageAddress = 0,
-		const char *bugsEmailAddress = 0
+		const char *copyrightStatement = nullptr,
+		const char *text = nullptr,
+		const char *homePageAddress = nullptr,
+		const char *bugsEmailAddress = nullptr
 		);
 
      ~TDEAboutData();
@@ -271,9 +271,9 @@ class TDECORE_EXPORT TDEAboutData
      *
      */
     void addAuthor( const char *name,
-		    const char *task=0,
-		    const char *emailAddress=0,
-		    const char *webAddress=0 );
+		    const char *task=nullptr,
+		    const char *emailAddress=nullptr,
+		    const char *webAddress=nullptr );
 
     /**
      * Defines a person that deserves credit. You can call this function
@@ -295,9 +295,9 @@ class TDECORE_EXPORT TDEAboutData
      *
      */
     void addCredit( const char *name,
-                    const char *task=0,
-		    const char *emailAddress=0,
-		    const char *webAddress=0 );
+                    const char *task=nullptr,
+		    const char *emailAddress=nullptr,
+		    const char *webAddress=nullptr );
 
     /**
      * Sets the name of the translator of the gui. Since this depends

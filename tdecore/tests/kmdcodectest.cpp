@@ -55,7 +55,7 @@ void MD5_testSuite ();
 void testCodec (const char*, Codec, bool);
 void MD5_verify (const char*, const char*, bool);
 void MD5_file (const char * , bool rawOutput = false);
-void MD5_string (const char *, const char *expected = 0, bool rawOutput = false);
+void MD5_string (const char *, const char *expected = nullptr, bool rawOutput = false);
 
 long readContent (const TQFile& f, long count, TQByteArray& buf)
 {
@@ -318,19 +318,19 @@ int main (int argc, char *argv[])
     const char *description = "Unit test for md5, base64 encode/decode and uuencode/decode facilities";
     TDECmdLineOptions options[] =
     {
-        { "c <digest>", "compare <digest> with the calculated digest for a string or file.", 0 },
-        { "d", "decode the given string or file using base64", 0 },
-        { "e", "encode the given string or file using base64", 0 },
+        { "c <digest>", "compare <digest> with the calculated digest for a string or file.", nullptr },
+        { "d", "decode the given string or file using base64", nullptr },
+        { "e", "encode the given string or file using base64", nullptr },
         { "f", "the filename to be used as input", "default" },
-        { "p", "encode the given string or file using quoted-printable", 0},
-        { "q", "decode the given string or file using quoted-printable", 0},
-        { "r", "calculate the raw md5 for the given string or file", 0 },
-        { "s", "the string to be used as input", 0 },
-        { "t", "perform a timed message-digest test", 0 },
-        { "u", "uuencode the given string or file", 0 },
-        { "x", "uudecode the given string or file", 0 },
-        { "z", "run a preset message-digest test", 0 },
-        { "+command", "[input1, input2,...]", 0 },
+        { "p", "encode the given string or file using quoted-printable", nullptr},
+        { "q", "decode the given string or file using quoted-printable", nullptr},
+        { "r", "calculate the raw md5 for the given string or file", nullptr },
+        { "s", "the string to be used as input", nullptr },
+        { "t", "perform a timed message-digest test", nullptr },
+        { "u", "uuencode the given string or file", nullptr },
+        { "x", "uudecode the given string or file", nullptr },
+        { "z", "run a preset message-digest test", nullptr },
+        { "+command", "[input1, input2,...]", nullptr },
         TDECmdLineLastOption
     };
 
@@ -383,7 +383,7 @@ int main (int argc, char *argv[])
             else
             {
               if ( isString )
-                MD5_string( args->arg( i ), 0, args->isSet("r") );
+                MD5_string( args->arg( i ), nullptr, args->isSet("r") );
               else
                 MD5_file( args->arg( i ), args->isSet("r") );
             }

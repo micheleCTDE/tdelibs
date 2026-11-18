@@ -183,7 +183,7 @@ TDEIconTheme::TDEIconTheme(const TQString& name, const TQString& appName)
     // Expand available sizes for scalable icons to their full range
     int i;
     TQMap<int,TQValueList<int> > scIcons;
-    for (TDEIconThemeDir *dir=mDirs.first(); dir!=0L; dir=mDirs.next())
+    for (TDEIconThemeDir *dir=mDirs.first(); dir != nullptr; dir=mDirs.next())
     {
         if ((dir->type() == TDEIcon::Scalable) && !scIcons.contains(dir->size()))
         {
@@ -297,7 +297,7 @@ TQStringList TDEIconTheme::queryIcons(int size, TDEIcon::Context context) const
     dirs.toFirst();
 
     // Find close match
-    TDEIconThemeDir *best = 0L;
+    TDEIconThemeDir *best = nullptr;
     for ( ; dirs.current(); ++dirs)
     {
         dir = dirs.current();
@@ -309,7 +309,7 @@ TQStringList TDEIconTheme::queryIcons(int size, TDEIcon::Context context) const
         delta = dw;
         best = dir;
     }
-    if (best == 0L)
+    if (!best)
         return TQStringList();
 
     return best->iconList();
@@ -435,16 +435,16 @@ TDEIcon TDEIconTheme::iconPath(const TQString& name, int size, TDEIcon::MatchTyp
 }
 
 // static
-TQString *TDEIconTheme::_theme = 0L;
+TQString *TDEIconTheme::_theme = nullptr;
 
 // static
-TQStringList *TDEIconTheme::_theme_list = 0L;
+TQStringList *TDEIconTheme::_theme_list = nullptr;
 
 // static
 TQString TDEIconTheme::current()
 {
     // Static pointer because of unloading problems wrt DSO's.
-    if (_theme != 0L)
+    if (_theme)
         return *_theme;
 
     _theme = new TQString();
@@ -466,7 +466,7 @@ TQString TDEIconTheme::current()
 TQStringList TDEIconTheme::list()
 {
     // Static pointer because of unloading problems wrt DSO's.
-    if (_theme_list != 0L)
+    if (_theme_list)
         return *_theme_list;
 
     _theme_list = new TQStringList();
@@ -503,9 +503,9 @@ TQStringList TDEIconTheme::list()
 void TDEIconTheme::reconfigure()
 {
     delete _theme;
-    _theme=0L;
+    _theme=nullptr;
     delete _theme_list;
-    _theme_list=0L;
+    _theme_list=nullptr;
 }
 
 // static

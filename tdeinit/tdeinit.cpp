@@ -108,11 +108,11 @@ extern int lt_dlopen_flag;
 //#if defined TQ_WS_X11 && ! defined K_WS_QTONLY
 #ifdef TQ_WS_X11
 static int X11fd = -1;
-static Display *X11display = 0;
+static Display *X11display = nullptr;
 static int X11_startup_notify_fd = -1;
-static Display *X11_startup_notify_display = 0;
+static Display *X11_startup_notify_display = nullptr;
 #endif
-static const TDEInstance *s_instance = 0;
+static const TDEInstance *s_instance = nullptr;
 #define MAX_SOCK_FILE 255
 static char sock_file[MAX_SOCK_FILE];
 static char sock_file_old[MAX_SOCK_FILE];
@@ -250,7 +250,7 @@ static void exitWithErrorMsg(const TQString &errorMsg)
 
 static void setup_tty( const char* tty )
 {
-    if( tty == NULL || *tty == '\0' )
+    if( !tty || *tty == '\0' )
         return;
     int fd = open( tty, O_WRONLY );
     if( fd < 0 )
@@ -312,7 +312,7 @@ const char* get_env_var( const char* var, int envc, const char* envs )
                 env_l++;
         }
     }
-    return NULL;
+    return nullptr;
 }
 
 #if defined TQ_WS_X11 && ! defined K_WS_QTONLY
@@ -324,7 +324,7 @@ static void init_startup_info( TDEStartupInfoId& id, const char* bin,
     // this may be called in a child, so it can't use display open using X11display
     // also needed for multihead
     X11_startup_notify_display = XOpenDisplay( dpy );
-    if( X11_startup_notify_display == NULL )
+    if( !X11_startup_notify_display )
         return;
     X11_startup_notify_fd = XConnectionNumber( X11_startup_notify_display );
     TDEStartupInfoData data;
@@ -337,7 +337,7 @@ static void init_startup_info( TDEStartupInfoId& id, const char* bin,
 
 static void complete_startup_info( TDEStartupInfoId& id, pid_t pid )
 {
-    if( X11_startup_notify_display == NULL )
+    if( !X11_startup_notify_display )
         return;
     if( pid == 0 ) // failure
         TDEStartupInfo::sendFinishX( X11_startup_notify_display, id );
@@ -349,7 +349,7 @@ static void complete_startup_info( TDEStartupInfoId& id, pid_t pid )
         TDEStartupInfo::sendChangeX( X11_startup_notify_display, id, data );
     }
     XCloseDisplay( X11_startup_notify_display );
-    X11_startup_notify_display = NULL;
+    X11_startup_notify_display = nullptr;
     X11_startup_notify_fd = -1;
 }
 #endif
@@ -360,7 +360,7 @@ TQCString execpath_avoid_loops( const TQCString& exec, int envc, const char* env
      if( envc > 0 ) /* use the passed environment */
      {
          const char* path = get_env_var( "PATH=", envc, envs );
-         if( path != NULL )
+         if( path )
              paths = TQStringList::split( TQRegExp( "[:\b]" ), path, true );
      }
      else
@@ -407,8 +407,8 @@ static void reset_oom_protect() {
    if( write( oom_pipe, &pid, sizeof( pid_t )) > 0 ) {
       sigsuspend( &oldsigs ); // wait for the signal to come
     }
-   sigprocmask( SIG_SETMASK, &oldsigs, NULL );
-   sigaction( SIGUSR1, &oldact, NULL );
+   sigprocmask( SIG_SETMASK, &oldsigs, nullptr );
+   sigaction( SIGUSR1, &oldact, nullptr );
    close( oom_pipe );
    oom_pipe = -1;
 }
@@ -418,10 +418,10 @@ static void reset_oom_protect() {
 #endif
 
 static pid_t launch(int argc, const char *_name, const char *args,
-                    const char *cwd=0, int envc=0, const char *envs=0,
+                    const char *cwd=nullptr, int envc=0, const char *envs=nullptr,
                     bool reset_env = false,
-                    const char *tty=0, bool avoid_loops = false,
-                    const char* startup_id_str = "0" )
+                    const char *tty=nullptr, bool avoid_loops = false,
+                    const char* startup_id_str = "nullptr" )
 {
   int launcher = 0;
   TQCString lib;
@@ -487,7 +487,7 @@ static pid_t launch(int argc, const char *_name, const char *args,
       init_startup_info( startup_id, name, envc, envs );
 #endif
 
-  d.errorMsg = 0;
+  d.errorMsg = nullptr;
   d.fork = fork();
   switch(d.fork) {
   case -1:
@@ -530,7 +530,7 @@ static pid_t launch(int argc, const char *_name, const char *args,
               tmp_env_count++)
              unset_envs.append( environ[ tmp_env_count ] );
          for( TQStrListIterator it( unset_envs );
-              it.current() != NULL ;
+              it.current() != nullptr ;
               ++it )
          {
              TQCString tmp( it.current());
@@ -567,7 +567,7 @@ static pid_t launch(int argc, const char *_name, const char *args,
           while(*args != 0) args++;
           args++;
        }
-       d.argv[argc] = 0;
+       d.argv[argc] = nullptr;
 
        /** Give the process a new name **/
 #ifdef HAVE_SYS_PRCTL_H
@@ -582,7 +582,7 @@ static pid_t launch(int argc, const char *_name, const char *args,
 #endif
      }
 
-     d.handle = 0;
+     d.handle = nullptr;
      if (libpath.isEmpty() && execpath.isEmpty())
      {
         TQString errorMsg = i18n("Could not find '%1' executable.").arg(TQFile::decodeName(_name));
@@ -608,7 +608,7 @@ static pid_t launch(int argc, const char *_name, const char *args,
           else
           {
              // Print warning
-             fprintf(stderr, "Could not open library %s: %s\n", lib.data(), ltdlError != 0 ? ltdlError : "(null)" );
+             fprintf(stderr, "Could not open library %s: %s\n", lib.data(), ltdlError ? ltdlError : "(null)" );
           }
        }
      }
@@ -640,7 +640,7 @@ static pid_t launch(int argc, const char *_name, const char *args,
            if (!d.sym )
            {
               const char * ltdlError = lt_dlerror();
-              fprintf(stderr, "Could not find kdemain: %s\n", ltdlError != 0 ? ltdlError : "(null)" );
+              fprintf(stderr, "Could not find kdemain: %s\n", ltdlError ? ltdlError : "(null)" );
               TQString errorMsg = i18n("Could not find 'kdemain' in '%1'.\n%2").arg(TQString(libpath))
                  .arg(ltdlError ? TQFile::decodeName(ltdlError) : i18n("Unknown error"));
               exitWithErrorMsg(errorMsg);
@@ -798,7 +798,7 @@ static void init_signals()
   act.sa_handler=sig_child_handler;
   sigemptyset(&(act.sa_mask));
   sigaddset(&(act.sa_mask), SIGCHLD);
-  sigprocmask(SIG_UNBLOCK, &(act.sa_mask), 0L);
+  sigprocmask(SIG_UNBLOCK, &(act.sa_mask), nullptr);
   act.sa_flags = SA_NOCLDSTOP;
 
   // CC: take care of SunOS which automatically restarts interrupted system
@@ -807,14 +807,14 @@ static void init_signals()
 #ifdef SA_RESTART
   act.sa_flags |= SA_RESTART;
 #endif
-  sigaction( SIGCHLD, &act, 0L);
+  sigaction( SIGCHLD, &act, nullptr);
 
   act.sa_handler=SIG_IGN;
   sigemptyset(&(act.sa_mask));
   sigaddset(&(act.sa_mask), SIGPIPE);
-  sigprocmask(SIG_UNBLOCK, &(act.sa_mask), 0L);
+  sigprocmask(SIG_UNBLOCK, &(act.sa_mask), nullptr);
   act.sa_flags = 0;
-  sigaction( SIGPIPE, &act, 0L);
+  sigaction( SIGPIPE, &act, nullptr);
 }
 
 static void init_tdeinit_socket()
@@ -1081,7 +1081,7 @@ static void launcher_died()
    close(d.launcher[0]);
    d.launcher[0] = -1;
 
-   pid_t pid = launch( 1, "tdelauncher", 0 );
+   pid_t pid = launch( 1, "tdelauncher", nullptr );
 #ifndef NDEBUG
    fprintf(stderr, "[tdeinit] Relaunching TDELauncher, pid = %ld result = %d\n", (long) pid, d.result);
 #endif
@@ -1097,7 +1097,7 @@ static void handle_launcher_request(int sock = -1)
    }
 
    tdelauncher_header request_header;
-   char *request_data = 0L;
+   char *request_data = nullptr;
    int result = read_socket(sock, (char *) &request_header, sizeof(request_header));
    if (result != 0)
    {
@@ -1139,10 +1139,10 @@ static void handle_launcher_request(int sock = -1)
       int argc = l;
       const char *name = request_data + sizeof(long);
       const char *args = name + strlen(name) + 1;
-      const char *cwd = 0;
+      const char *cwd = nullptr;
       int envc = 0;
-      const char *envs = 0;
-      const char *tty = 0;
+      const char *envs = nullptr;
+      const char *tty = nullptr;
       int avoid_loops = 0;
       const char *startup_id_str = "0";
 
@@ -1286,7 +1286,7 @@ static void handle_launcher_request(int sock = -1)
        fprintf(stderr,"[tdeinit] Terminating Trinity.\n");
 #endif
 #ifdef TQ_WS_X11
-       tdeinit_xio_errhandler( 0L );
+       tdeinit_xio_errhandler( nullptr );
 #endif
    }
    else if (request_header.cmd == LAUNCHER_TERMINATE_TDEINIT)
@@ -1338,7 +1338,7 @@ static void handle_requests(pid_t waitForPid)
 
       /* Handle dying children */
       do {
-        exit_pid = waitpid(-1, 0, WNOHANG);
+        exit_pid = waitpid(-1, nullptr, WNOHANG);
         if (exit_pid > 0)
         {
 // FIXME: This disabled fprintf might need to be reinstated when converting to kdDebug.
@@ -1383,7 +1383,7 @@ static void handle_requests(pid_t waitForPid)
       if(X11fd >= 0) FD_SET(X11fd, &rd_set);
 #endif
 
-      result = select(max_sock, &rd_set, &wr_set, &e_set, 0);
+      result = select(max_sock, &rd_set, &wr_set, &e_set, nullptr);
 
       /* Handle wrapper request */
       if ((result > 0) && (FD_ISSET(d.wrapper, &rd_set)))
@@ -1394,7 +1394,7 @@ static void handle_requests(pid_t waitForPid)
          if (sock >= 0)
          {
 #if defined(TDEINIT_USE_XFT) && defined(TDEINIT_USE_FONTCONFIG)
-            if( FcGetVersion() < 20390 && !FcConfigUptoDate(NULL))
+            if( FcGetVersion() < 20390 && !FcConfigUptoDate(nullptr))
                FcInitReinitialize();
 #endif
             if (fork() == 0)
@@ -1415,7 +1415,7 @@ static void handle_requests(pid_t waitForPid)
          if (sock >= 0)
          {
 #if defined(TDEINIT_USE_XFT) && defined(TDEINIT_USE_FONTCONFIG)
-            if( FcGetVersion() < 20390 && !FcConfigUptoDate(NULL))
+            if( FcGetVersion() < 20390 && !FcConfigUptoDate(nullptr))
                FcInitReinitialize();
 #endif
             if (fork() == 0)
@@ -1444,7 +1444,7 @@ static void handle_requests(pid_t waitForPid)
       {
         if(FD_ISSET(X11fd,&rd_set))
         {
-          if (X11display != 0) {
+          if (X11display) {
 	    XEvent event_return;
 	    while (XPending(X11display))
 	      XNextEvent(X11display, &event_return);
@@ -1497,7 +1497,7 @@ static void tdeinit_library_path()
    if (lt_dlinit())
    {
       const char * ltdlError = lt_dlerror();
-      fprintf(stderr, "[tdeinit] Can't initialize dynamic loading: %s\n", ltdlError != 0 ? ltdlError : "(null)" );
+      fprintf(stderr, "[tdeinit] Can't initialize dynamic loading: %s\n", ltdlError ? ltdlError : "(null)" );
    }
    if (!extra_path.isEmpty())
       lt_dlsetsearchpath(extra_path.data());
@@ -1615,8 +1615,8 @@ static void setupX()
 // Borrowed from tdebase/kaudio/kaudioserver.cpp
 static int initXconnection()
 {
-  X11display = XOpenDisplay(NULL);
-  if ( X11display != 0 ) {
+  X11display = XOpenDisplay(nullptr);
+  if ( X11display ) {
     XCreateSimpleWindow(X11display, DefaultRootWindow(X11display), 0,0,1,1, \
         0,
         BlackPixelOfScreen(DefaultScreenOfDisplay(X11display)),
@@ -1670,7 +1670,7 @@ void _main(void)
 
 static void secondary_child_handler(int)
 {
-   waitpid(-1, 0, WNOHANG);
+   waitpid(-1, nullptr, WNOHANG);
 }
 
 int main(int argc, char **argv, char **envp)
@@ -1752,7 +1752,7 @@ int main(int argc, char **argv, char **envp)
    // Don't make our instance the global instance
    // (do it only after tdeinit_library_path, that one indirectly uses TDEConfig,
    // which seems to be buggy and always use TDEGlobal instead of the maching TDEInstance)
-   TDEGlobal::_instance = 0L;
+   TDEGlobal::_instance = nullptr;
    // don't change envvars before tdeinit_initsetproctitle()
    unsetenv("LD_BIND_NOW");
    unsetenv("DYLD_BIND_AT_LAUNCH");
@@ -1809,7 +1809,7 @@ int main(int argc, char **argv, char **envp)
       if( new_startup )
          pid = launch( 2, "tdelauncher", "--new-startup" );
       else
-         pid = launch( 1, "tdelauncher", 0 );
+         pid = launch( 1, "tdelauncher", nullptr );
 #ifndef NDEBUG
       fprintf(stderr, "[tdeinit] Launched TDELauncher, pid = %ld result = %d\n", (long) pid, d.result);
 #endif
@@ -1837,7 +1837,7 @@ int main(int argc, char **argv, char **envp)
       {
          // Similar to TQApplication::create_xim()
 	 // but we need to use our own display
-	 XOpenIM (X11display, 0, 0, 0);
+	 XOpenIM (X11display, nullptr, nullptr, nullptr);
       }
 #endif
    }
@@ -1847,7 +1847,7 @@ int main(int argc, char **argv, char **envp)
       if( new_startup )
          pid = launch( 2, "kded", "--new-startup" );
       else
-         pid = launch( 1, "kded", 0 );
+         pid = launch( 1, "kded", nullptr );
 #ifndef NDEBUG
       fprintf(stderr, "[tdeinit] Launched KDED, pid = %ld result = %d\n", (long) pid, d.result);
 #endif
@@ -1858,7 +1858,7 @@ int main(int argc, char **argv, char **envp)
    {
       if (safe_argv[i][0] == '+')
       {
-         pid = launch( 1, safe_argv[i]+1, 0);
+         pid = launch( 1, safe_argv[i]+1, nullptr);
 #ifndef NDEBUG
       fprintf(stderr, "[tdeinit] Launched '%s', pid = %ld result = %d\n", safe_argv[i]+1, (long) pid, d.result);
 #endif
@@ -1874,7 +1874,7 @@ int main(int argc, char **argv, char **envp)
       }
       else
       {
-         pid = launch( 1, safe_argv[i], 0 );
+         pid = launch( 1, safe_argv[i], nullptr );
 #ifndef NDEBUG
       fprintf(stderr, "[tdeinit] Launched '%s', pid = %ld result = %d\n", safe_argv[i], (long) pid, d.result);
 #endif

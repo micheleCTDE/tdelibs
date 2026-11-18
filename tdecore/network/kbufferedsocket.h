@@ -69,7 +69,7 @@ public:
    * @param name        the internal name for this object
    */
   TDEBufferedSocket(const TQString& node = TQString::null, const TQString& service = TQString::null,
-		  TQObject* parent = 0L, const char *name = 0L);
+		  TQObject* parent = nullptr, const char *name = nullptr);
 
   /**
    * Destructor.
@@ -104,7 +104,7 @@ public:
   /**
    * Make use of buffers.
    */
-  virtual TQ_LONG waitForMore(int msecs, bool *timeout = 0L);
+  virtual TQ_LONG waitForMore(int msecs, bool *timeout = nullptr);
 
   /**
    * Reads data from the socket. Make use of buffers.

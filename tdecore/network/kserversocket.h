@@ -119,7 +119,7 @@ public:
    * @param parent		the parent TQObject object
    * @param name		the name of this object
    */
-  TDEServerSocket(TQObject* parent = 0L, const char *name = 0L);
+  TDEServerSocket(TQObject* parent = nullptr, const char *name = nullptr);
 
   /**
    * Construct this object specifying the service to listen on.
@@ -138,7 +138,7 @@ public:
    * @param parent		the parent TQObject object
    * @param name		the name of this object
    */
-  TDEServerSocket(const TQString& service, TQObject* parent = 0L, const char *name = 0L);
+  TDEServerSocket(const TQString& service, TQObject* parent = nullptr, const char *name = nullptr);
 
   /**
    * Construct this object specifying the node and service names to listen on.
@@ -159,7 +159,7 @@ public:
    * @param name		the name of this object
    */
   TDEServerSocket(const TQString& node, const TQString& service,
-		TQObject* parent = 0L, const char *name = 0L);
+		TQObject* parent = nullptr, const char *name = nullptr);
 
   /**
    * Destructor. This will close the socket, if open.

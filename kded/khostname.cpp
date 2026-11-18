@@ -40,8 +40,8 @@
 #include <kde_file.h>
 
 static TDECmdLineOptions options[] = {
-   { "+old", I18N_NOOP("Old hostname"), 0 },
-   { "+new", I18N_NOOP("New hostname"), 0 },
+   { "+old", I18N_NOOP("Old hostname"), nullptr },
+   { "+new", I18N_NOOP("New hostname"), nullptr },
    TDECmdLineLastOption
 };
 

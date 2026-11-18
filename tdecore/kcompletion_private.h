@@ -34,7 +34,7 @@ class TDECompTreeNode;
 class TDECORE_EXPORT TDECompTreeNodeList
 {
 public:
-    TDECompTreeNodeList() : first(0), last(0), m_count(0) {}
+    TDECompTreeNodeList() : first(nullptr), last(nullptr), m_count(0) {}
     TDECompTreeNode *begin() const { return first; }
     TDECompTreeNode *end() const { return last; }
 
@@ -150,7 +150,7 @@ class TDECORE_EXPORT TDECompletionMatchesWrapper
 {
 public:
     TDECompletionMatchesWrapper( bool sort = false )
-        : sortedList( sort ? new TDECompletionMatchesList : 0L ),
+        : sortedList( sort ? new TDECompletionMatchesList : nullptr ),
           dirty( false )
     {}
     ~TDECompletionMatchesWrapper() {
@@ -162,14 +162,14 @@ public:
             sortedList = new TDECompletionMatchesList;
         else if ( !sort ) {
             delete sortedList;
-            sortedList = 0L;
+            sortedList = nullptr;
         }
         stringList.clear();
         dirty = false;
     }
 
     bool sorting() const {
-        return sortedList != 0L;
+        return sortedList != nullptr;
     }
 
     void append( int i, const TQString& string ) {

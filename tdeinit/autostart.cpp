@@ -224,10 +224,10 @@ AutoStart::loadAutoStartList()
    TQPtrListIterator<AutoStartItem> it2(*m_startList);
    AutoStartItem *item1;
    AutoStartItem *item2;
-   while ((item1 = it1.current()) != 0) {
+   while ((item1 = it1.current()) != nullptr) {
        bool dupfound1 = false;
        it2.toFirst();
-       while ((item2 = it2.current()) != 0) {
+       while ((item2 = it2.current()) != nullptr) {
            bool dupfound2 = false;
            if (item2 != item1) {
                if (item1->service == item2->service) {
@@ -250,7 +250,7 @@ TQString
 AutoStart::startService()
 {
    if (m_startList->isEmpty())
-      return 0;
+      return nullptr;
 
    while(!m_started.isEmpty())
    {
@@ -300,5 +300,5 @@ AutoStart::startService()
       }
    }
 
-   return 0;
+   return nullptr;
 }

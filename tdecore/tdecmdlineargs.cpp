@@ -110,12 +110,12 @@ public:
    TDECmdLineArgsList() { }
 };
 
-TDECmdLineArgsList *TDECmdLineArgs::argsList = 0;
+TDECmdLineArgsList *TDECmdLineArgs::argsList = nullptr;
 int TDECmdLineArgs::argc = 0;
-char **TDECmdLineArgs::argv = 0;
-char *TDECmdLineArgs::mCwd = 0;
+char **TDECmdLineArgs::argv = nullptr;
+char *TDECmdLineArgs::mCwd = nullptr;
 static KStaticDeleter <char> mCwdd;
-const TDEAboutData *TDECmdLineArgs::about = 0;
+const TDEAboutData *TDECmdLineArgs::about = nullptr;
 bool TDECmdLineArgs::parsed = false;
 bool TDECmdLineArgs::ignoreUnknown = false;
 
@@ -198,7 +198,7 @@ TQString TDECmdLineArgs::cwd()
 
 const char * TDECmdLineArgs::appName()
 {
-   if (!argc) return 0;
+   if (!argc) return nullptr;
    return argv[0];
 }
 
@@ -309,7 +309,7 @@ TDECmdLineArgs::loadAppArgs( TQDataStream &ds)
 
 TDECmdLineArgs *TDECmdLineArgs::parsedArgs(const char *id)
 {
-   TDECmdLineArgs *args = argsList ? argsList->first() : 0;
+   TDECmdLineArgs *args = argsList ? argsList->first() : nullptr;
    while(args)
    {
       if ((id && ::qstrcmp(args->id, id) == 0) || (!id && !args->id))
@@ -326,7 +326,7 @@ TDECmdLineArgs *TDECmdLineArgs::parsedArgs(const char *id)
 
 void TDECmdLineArgs::removeArgs(const char *id)
 {
-   TDECmdLineArgs *args = argsList ? argsList->first() : 0;
+   TDECmdLineArgs *args = argsList ? argsList->first() : nullptr;
    while(args)
    {
       if (args->id && id && ::qstrcmp(args->id, id) == 0)
@@ -488,7 +488,7 @@ TDECmdLineArgs::findOption(const char *_opt, TQCString opt, int &i, bool _enable
          }
          break; // Unknown argument
       }
-      args = 0;
+      args = nullptr;
       result = 0;
    }
 
@@ -584,7 +584,7 @@ TDECmdLineArgs::parseAllArgs()
          }
          if (::qstrcmp(option, "help") == 0)
          {
-            usage(0);
+            usage(nullptr);
          }
          else if (strncmp(option, "help-",5) == 0)
          {
@@ -715,7 +715,7 @@ TDECmdLineArgs::tqt_argv()
       TDEApplication::addCmdLineOptions(); // Lazy bastards!
 
    static char** tqt_argv;
-   if( tqt_argv != NULL )
+   if( tqt_argv )
       return &tqt_argv;
 
    TDECmdLineArgs *args = parsedArgs("qt");
@@ -736,7 +736,7 @@ TDECmdLineArgs::tqt_argv()
    {
       tqt_argv[i+1] = tqstrdup((char *) args->arg(i));
    }
-   tqt_argv[i+1] = 0;
+   tqt_argv[i+1] = nullptr;
 
    return &tqt_argv;
 }
@@ -774,7 +774,7 @@ void
 TDECmdLineArgs::usage(const char *id)
 {
    enable_i18n();
-   assert(argsList != 0); // It's an error to call usage(...) without
+   assert(argsList); // It's an error to call usage(...) without
                           // having done addCmdLineOptions first!
 
    TQString optionFormatString   = "  %1 %2\n";
@@ -992,8 +992,8 @@ TDECmdLineArgs::TDECmdLineArgs( const TDECmdLineOptions *_options,
                             const char *_name, const char *_id)
   : options(_options), name(_name), id(_id)
 {
-  parsedOptionList = 0;
-  parsedArgList = 0;
+  parsedOptionList = nullptr;
+  parsedArgList = nullptr;
   isQt = (::qstrcmp(id, "qt") == 0);
 }
 
@@ -1012,9 +1012,9 @@ void
 TDECmdLineArgs::clear()
 {
    delete parsedArgList;
-   parsedArgList = 0;
+   parsedArgList = nullptr;
    delete parsedOptionList;
-   parsedOptionList = 0;
+   parsedOptionList = nullptr;
 }
 
 void
@@ -1024,7 +1024,7 @@ TDECmdLineArgs::reset()
       argsList->setAutoDelete( true );
       argsList->clear();
       delete argsList;
-      argsList = 0;
+      argsList = nullptr;
    }
    parsed = false;
 }
@@ -1056,12 +1056,12 @@ TDECmdLineArgs::load( TQDataStream &ds)
    if (parsedOptionList->count() == 0)
    {
       delete parsedOptionList;
-      parsedOptionList = 0;
+      parsedOptionList = nullptr;
    }
    if (parsedArgList->count() == 0)
    {
       delete parsedArgList;
-      parsedArgList = 0;
+      parsedArgList = nullptr;
    }
 }
 
@@ -1118,7 +1118,7 @@ TDECmdLineArgs::setOption(const TQCString &opt, const char *value)
 TQCString
 TDECmdLineArgs::getOption(const char *_opt) const
 {
-   TQCString *value = 0;
+   TQCString *value = nullptr;
    if (parsedOptionList)
    {
       value = parsedOptionList->find(_opt);
@@ -1198,7 +1198,7 @@ TDECmdLineArgs::isSet(const char *_opt) const
       exit(255);
    }
 
-   TQCString *value = 0;
+   TQCString *value = nullptr;
    if (parsedOptionList)
    {
       value = parsedOptionList->find(opt);
@@ -1281,7 +1281,7 @@ TDECmdLineArgs::addArgument(const char *argument)
 
 static const TDECmdLineOptions kde_tempfile_option[] =
 {
-   { "tempfile",       I18N_NOOP("The files/URLs opened by the application will be deleted after use"), 0},
+   { "tempfile",       I18N_NOOP("The files/URLs opened by the application will be deleted after use"), nullptr},
    TDECmdLineLastOption
 };
 

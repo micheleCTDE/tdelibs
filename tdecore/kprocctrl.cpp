@@ -51,7 +51,7 @@ void TDEProcessController::deref()
   if( !refCount ) {
     resetHandlers();
     delete theTDEProcessController;
-    theTDEProcessController = 0;
+    theTDEProcessController = nullptr;
   }
 }
 
@@ -108,7 +108,7 @@ void TDEProcessController::setupHandlers()
 
   act.sa_handler = SIG_IGN;
   act.sa_flags = 0;
-  sigaction( SIGPIPE, &act, 0L );
+  sigaction( SIGPIPE, &act, nullptr );
 
   act.sa_handler = theReaper;
   act.sa_flags = SA_NOCLDSTOP;
@@ -121,7 +121,7 @@ void TDEProcessController::setupHandlers()
 
   sigaddset( &act.sa_mask, SIGCHLD );
   // Make sure we don't block this signal. gdb tends to do that :-(
-  sigprocmask( SIG_UNBLOCK, &act.sa_mask, 0 );
+  sigprocmask( SIG_UNBLOCK, &act.sa_mask, nullptr );
 #else
   //TODO: win32
 #endif
@@ -134,7 +134,7 @@ void TDEProcessController::resetHandlers()
   handlerSet = false;
 
 #ifdef Q_OS_UNIX
-  sigaction( SIGCHLD, &oldChildHandlerData, 0 );
+  sigaction( SIGCHLD, &oldChildHandlerData, nullptr );
 #else
   //TODO: win32
 #endif
@@ -211,7 +211,7 @@ void TDEProcessController::slotDoHousekeeping()
   TQValueListIterator<int> ueit( unixProcessList.end() );
   while( uit != ueit )
   {
-    if( waitpid( *uit, 0, WNOHANG ) > 0 )
+    if( waitpid( *uit, nullptr, WNOHANG ) > 0 )
     {
       uit = unixProcessList.remove( uit );
       deref(); // counterpart to addProcess, can invalidate 'this'
@@ -227,7 +227,7 @@ bool TDEProcessController::waitForProcessExit( int timeout )
   {
     struct timeval tv, *tvp;
     if (timeout < 0)
-      tvp = 0;
+      tvp = nullptr;
     else
     {
       tv.tv_sec = timeout;
@@ -239,7 +239,7 @@ bool TDEProcessController::waitForProcessExit( int timeout )
     FD_ZERO( &fds );
     FD_SET( fd[0], &fds );
 
-    switch( select( fd[0]+1, &fds, 0, 0, tvp ) )
+    switch( select( fd[0]+1, &fds, nullptr, nullptr, tvp ) )
     {
     case -1:
       if( errno == EINTR )

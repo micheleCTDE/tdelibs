@@ -28,7 +28,7 @@
 class KMimeSourceFactoryPrivate
 {
 public:
-  inline KMimeSourceFactoryPrivate (TDEIconLoader* loader) : m_iconLoader(loader), m_instance(0L) {}
+  inline KMimeSourceFactoryPrivate (TDEIconLoader* loader) : m_iconLoader(loader), m_instance(nullptr) {}
   inline TDEIconLoader *iconLoader()
   {
     // If we don't have either of these, things are looking grim.

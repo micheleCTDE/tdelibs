@@ -77,10 +77,10 @@ public:
     TDEAboutDataPrivate()
         : translatorName("_: NAME OF TRANSLATORS\nYour names")
         , translatorEmail("_: EMAIL OF TRANSLATORS\nYour emails")
-        , productName(0)
-        , programLogo(0)
+        , productName(nullptr)
+        , programLogo(nullptr)
         , customAuthorTextEnabled(false)
-        , mTranslatedProgramName( 0 )
+        , mTranslatedProgramName( nullptr )
         {}
     ~TDEAboutDataPrivate()
         {
@@ -115,8 +115,8 @@ TDEAboutData::TDEAboutData( const char *appName,
   mCopyrightStatement( copyrightStatement ),
   mOtherText( text ),
   mHomepageAddress( homePageAddress ),
-  mBugEmailAddress( (bugsEmailAddress!=0)?bugsEmailAddress:defaultBugTracker ),
-  mLicenseText (0)
+  mBugEmailAddress( bugsEmailAddress ?bugsEmailAddress:defaultBugTracker ),
+  mLicenseText (nullptr)
 {
    d = new TDEAboutDataPrivate;
 
@@ -127,7 +127,7 @@ TDEAboutData::TDEAboutData( const char *appName,
      else
 	 mAppName = appName;
    } else
-     mAppName = 0;
+     mAppName = nullptr;
 }
 
 TDEAboutData::~TDEAboutData()
@@ -273,7 +273,7 @@ void
 TDEAboutData::translateInternalProgramName() const
 {
   delete[] d->mTranslatedProgramName;
-  d->mTranslatedProgramName = 0;
+  d->mTranslatedProgramName = nullptr;
   if( TDEGlobal::locale() )
       d->mTranslatedProgramName = tqstrdup( programName().utf8());
 }
@@ -337,7 +337,7 @@ TDEAboutData::translators() const
 {
     TQValueList<TDEAboutTranslator> personList;
 
-    if(d->translatorName == 0)
+    if(!d->translatorName)
         return personList;
 
     TQStringList nameList;

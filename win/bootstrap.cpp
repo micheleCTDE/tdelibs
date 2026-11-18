@@ -26,7 +26,7 @@
 
 #include "qeventloopex.h"
 
-QEventLoopEx* qeventloopex = 0;
+QEventLoopEx* qeventloopex = nullptr;
 
 /**
  Actions to perform at very early stage of KDE application life on MS Windows.
@@ -69,7 +69,7 @@ KDEWIN32_EXPORT void kde_bootstrap()
 			s = getenv("HOMEDRIVE");
 			s2 = getenv("HOMEPATH");
 			if (!s2)
-				s = 0;
+				s = nullptr;
 		}
 		if (!s) {
 			//no $HOME! : set a value from registry:
@@ -97,7 +97,7 @@ KDEWIN32_EXPORT void kde_bootstrap()
 			if (ok) {
 				ok = (0==access(path, R_OK));
 				if (!ok) {
-					CreateDirectoryA(path,NULL);
+					CreateDirectoryA(path,nullptr);
 					ok = (0==access(path, R_OK));
 					fprintf(stderr,"CreateDirectoryA(%s) = %d\n", path, ok);
 				}

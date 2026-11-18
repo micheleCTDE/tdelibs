@@ -61,7 +61,7 @@ static TQString pcsc_error_code_to_string(long errcode) {
 
 CryptoCardDeviceWatcher::CryptoCardDeviceWatcher() {
 #ifdef WITH_PCSC
-	m_readerStates = NULL;
+	m_readerStates = nullptr;
 #endif
 	m_cardPINPromptDone = true;
 	m_pinCallbacksEnabled = false;
@@ -81,7 +81,7 @@ void CryptoCardDeviceWatcher::run() {
 	long ret;
 
 	DWORD dword_readers;
-	LPSTR lpstring_readers = NULL;
+	LPSTR lpstring_readers = nullptr;
 
 	TQStringList readers;
 
@@ -91,23 +91,23 @@ void CryptoCardDeviceWatcher::run() {
 	TQEventLoop* eventLoop = TQApplication::eventLoop();
 	if (!eventLoop) return;
 
-	ret = SCardEstablishContext(SCARD_SCOPE_SYSTEM, NULL, NULL, &m_cardContext);
+	ret = SCardEstablishContext(SCARD_SCOPE_SYSTEM, nullptr, nullptr, &m_cardContext);
 	if (ret != SCARD_S_SUCCESS) {
 		printf("TDECryptographicCardDevice: PCSC SCardEstablishContext cannot connect to resource manager (%lX)", ret);
 		eventLoop->exit(0);
 		return;
 	}
 
-	ret = SCardListReaders(m_cardContext, NULL, NULL, &dword_readers);
+	ret = SCardListReaders(m_cardContext, nullptr, nullptr, &dword_readers);
 	if (ret == SCARD_S_SUCCESS) {
 		lpstring_readers = (LPSTR)malloc(sizeof(char)*dword_readers);
-		if (lpstring_readers == NULL) {
+		if (!lpstring_readers) {
 			printf("TDECryptographicCardDevice: insufficient memory, aborting");
 			eventLoop->exit(0);
 			return;
 		}
 
-		ret = SCardListReaders(m_cardContext, NULL, lpstring_readers, &dword_readers);
+		ret = SCardListReaders(m_cardContext, nullptr, lpstring_readers, &dword_readers);
 		if (ret == SCARD_S_SUCCESS) {
 			/* Extract reader names from the null separated string */
 			char *ptr = lpstring_readers;
@@ -119,7 +119,7 @@ void CryptoCardDeviceWatcher::run() {
 			free(lpstring_readers);
 
 			m_readerStates = (SCARD_READERSTATE*)calloc(readers.count(), sizeof(*m_readerStates));
-			if (m_readerStates == NULL) {
+			if (!m_readerStates) {
 				printf("TDECryptographicCardDevice: insufficient memory, aborting");
 				free(lpstring_readers);
 				eventLoop->exit(0);
@@ -136,7 +136,7 @@ void CryptoCardDeviceWatcher::run() {
 				if (m_terminationRequested) {
 					for (i=0; i<readers.count(); i++) {
 						free((char*)m_readerStates[i].szReader);
-						m_readerStates[i].szReader = NULL;
+						m_readerStates[i].szReader = nullptr;
 					}
 					eventLoop->exit(0);
 					return;
@@ -154,14 +154,14 @@ void CryptoCardDeviceWatcher::run() {
 					
 					ret = SCardConnect(m_cardContext, readers[i].ascii(), SCARD_SHARE_DIRECT, SCARD_PROTOCOL_T0 | SCARD_PROTOCOL_T1, &hCard, &dwActiveProtocol);
 					if (ret == SCARD_S_SUCCESS) {
-						ret = SCardGetAttrib(hCard, SCARD_ATTR_VENDOR_NAME, NULL, &cByte);
+						ret = SCardGetAttrib(hCard, SCARD_ATTR_VENDOR_NAME, nullptr, &cByte);
 						if (ret == SCARD_S_SUCCESS) {
 							char* data = new char[cByte];
 							ret = SCardGetAttrib(hCard, SCARD_ATTR_VENDOR_NAME, (LPBYTE)data, &cByte);
 							reader_vendor_name = data;
 							delete [] data;
 						}
-						ret = SCardGetAttrib(hCard, SCARD_ATTR_VENDOR_IFD_TYPE, NULL, &cByte);
+						ret = SCardGetAttrib(hCard, SCARD_ATTR_VENDOR_IFD_TYPE, nullptr, &cByte);
 						if (ret == SCARD_S_SUCCESS) {
 							char* data = new char[cByte];
 							ret = SCardGetAttrib(hCard, SCARD_ATTR_VENDOR_IFD_TYPE, (LPBYTE)data, &cByte);
@@ -253,7 +253,7 @@ TQString CryptoCardDeviceWatcher::getCardATR(TQString readerName) {
 
 	ret = SCardConnect(m_cardContext, readerName.ascii(), SCARD_SHARE_SHARED, SCARD_PROTOCOL_T0 | SCARD_PROTOCOL_T1, &hCard, &dwActiveProtocol);
 	if (ret == SCARD_S_SUCCESS) {
-		ret = SCardGetAttrib(hCard, SCARD_ATTR_ATR_STRING, NULL, &cByte);
+		ret = SCardGetAttrib(hCard, SCARD_ATTR_ATR_STRING, nullptr, &cByte);
 		if (ret == SCARD_S_SUCCESS) {
 			char* data = new char[cByte];
 			ret = SCardGetAttrib(hCard, SCARD_ATTR_ATR_STRING, (LPBYTE)data, &cByte);
@@ -352,7 +352,7 @@ int CryptoCardDeviceWatcher::initializePkcs() {
 	// pkcs11h_setLogLevel(PKCS11H_LOG_DEBUG2);
 
 #if 0
-	if ((rv = pkcs11h_setTokenPromptHook(_pkcs11h_hooks_token_prompt, NULL)) != CKR_OK) {
+	if ((rv = pkcs11h_setTokenPromptHook(_pkcs11h_hooks_token_prompt, nullptr)) != CKR_OK) {
 		printf("pkcs11h_setTokenPromptHook failed: %s\n", pkcs11h_getMessage(rv));
 		return -1;
 	}
@@ -393,20 +393,20 @@ int CryptoCardDeviceWatcher::retrieveCardCertificates(TQString readerName) {
 		return -1;
 	}
 
-	rv = pkcs11h_certificate_enumCertificateIds(PKCS11H_ENUM_METHOD_CACHE, NULL, PKCS11H_PROMPT_MASK_ALLOW_PIN_PROMPT, &issuers, &certs);
-	if ((rv != CKR_OK) || (certs == NULL)) {
+	rv = pkcs11h_certificate_enumCertificateIds(PKCS11H_ENUM_METHOD_CACHE, nullptr, PKCS11H_PROMPT_MASK_ALLOW_PIN_PROMPT, &issuers, &certs);
+	if (rv != CKR_OK || !certs) {
 		printf("Cannot enumerate certificates: %s\n", pkcs11h_getMessage(rv));
 		return -1;
 	}
 	printf("Successfully enumerated certificates\n");
 
 	int i = 0;
-	for (pkcs11h_certificate_id_list_t cert = certs; cert != NULL; cert = cert->next) {
+	for (pkcs11h_certificate_id_list_t cert = certs; cert; cert = cert->next) {
 		TQString label = cert->certificate_id->displayName;
 		printf("Certificate %d name: '%s'\n", i, label.ascii());
 
 		pkcs11h_certificate_t certificate;
-		rv = pkcs11h_certificate_create(certs->certificate_id, NULL, PKCS11H_PROMPT_MASK_ALLOW_PIN_PROMPT, PKCS11H_PIN_CACHE_INFINITE, &certificate);
+		rv = pkcs11h_certificate_create(certs->certificate_id, nullptr, PKCS11H_PROMPT_MASK_ALLOW_PIN_PROMPT, PKCS11H_PIN_CACHE_INFINITE, &certificate);
 		if (rv != CKR_OK) {
 			printf("Cannot read certificate: %s\n", pkcs11h_getMessage(rv));
 			pkcs11h_certificate_freeCertificateId(certs->certificate_id);
@@ -416,14 +416,14 @@ int CryptoCardDeviceWatcher::retrieveCardCertificates(TQString readerName) {
 
 		pkcs11h_certificate_freeCertificateId(certs->certificate_id);
 
-		pkcs11h_openssl_session_t openssl_session = NULL;
-		if ((openssl_session = pkcs11h_openssl_createSession(certificate)) == NULL) {
+		pkcs11h_openssl_session_t openssl_session = nullptr;
+		if (!(openssl_session = pkcs11h_openssl_createSession(certificate))) {
 			printf("Cannot initialize openssl session to retrieve cryptographic objects\n");
 			pkcs11h_certificate_freeCertificate(certificate);
 			ret = -1;
 			break;
 		}
-		certificate = NULL;	// the certificate object is managed by openssl_session
+		certificate = nullptr;	// the certificate object is managed by openssl_session
 
 		X509* x509_local;
 		x509_local = pkcs11h_openssl_session_getX509(openssl_session);
@@ -481,8 +481,8 @@ void CryptoCardDeviceWatcher::deleteAllCertificatesFromCache() {
 }
 
 TDECryptographicCardDevice::TDECryptographicCardDevice(TDEGenericDeviceType::TDEGenericDeviceType dt, TQString dn) : TDEGenericDevice(dt, dn),
-	m_watcherThread(NULL),
-	m_watcherObject(NULL),
+	m_watcherThread(nullptr),
+	m_watcherObject(nullptr),
 	m_cardPresent(false) {
 }
 
@@ -522,11 +522,11 @@ void TDECryptographicCardDevice::enableCardMonitoring(bool enable) {
 		if (m_watcherThread) {
 			m_watcherThread->wait();
 			delete m_watcherThread;
-			m_watcherThread = NULL;
+			m_watcherThread = nullptr;
 		}
 		if (m_watcherObject) {
 			delete m_watcherObject;
-			m_watcherObject = NULL;
+			m_watcherObject = nullptr;
 		}
 	}
 #endif
@@ -625,7 +625,7 @@ TQString TDECryptographicCardDevice::autoPIN() {
 	X509CertificatePtrListIterator it;
 	for (it = m_cardCertificates.begin(); it != m_cardCertificates.end(); ++it) {
 		X509* x509_cert = *it;
-		GENERAL_NAMES* subjectAltNames = (GENERAL_NAMES*)X509_get_ext_d2i(x509_cert, NID_subject_alt_name, NULL, NULL);
+		GENERAL_NAMES* subjectAltNames = (GENERAL_NAMES*)X509_get_ext_d2i(x509_cert, NID_subject_alt_name, nullptr, nullptr);
 		int altNameCount = sk_GENERAL_NAME_num(subjectAltNames);
 		for (i=0; i < altNameCount; i++) {
 			GENERAL_NAME* generalName = sk_GENERAL_NAME_value(subjectAltNames, i);
@@ -635,9 +635,9 @@ TQString TDECryptographicCardDevice::autoPIN() {
 					ASN1_TYPE* asnValue = otherName->value;
 					if (asnValue) {
 						// Found autopin structure
-						ASN1_TYPE* asnSeqValue = NULL;
-						ASN1_GENERALSTRING* asnGeneralString = NULL;
-						STACK_OF(ASN1_TYPE) *asnSeqValueStack = NULL;
+						ASN1_TYPE* asnSeqValue = nullptr;
+						ASN1_GENERALSTRING* asnGeneralString = nullptr;
+						STACK_OF(ASN1_TYPE) *asnSeqValueStack = nullptr;
 						long asn1SeqValueObjectLength;
 						int asn1SeqValueObjectTag;
 						int asn1SeqValueObjectClass;
@@ -645,7 +645,7 @@ TQString TDECryptographicCardDevice::autoPIN() {
 						int index = 0;	// Search for the PIN field
 
 						const uint8_t* asnSeqValueString = ASN1_STRING_get0_data(asnValue->value.sequence);
-						asnSeqValueStack = d2i_ASN1_SEQUENCE_ANY(NULL, &asnSeqValueString, ASN1_STRING_length(asnValue->value.sequence));
+						asnSeqValueStack = d2i_ASN1_SEQUENCE_ANY(nullptr, &asnSeqValueString, ASN1_STRING_length(asnValue->value.sequence));
 						asnSeqValue = sk_ASN1_TYPE_value(asnSeqValueStack, index);
 						if (asnSeqValue) {
 							if (ASN1_STRING_get0_data(asnSeqValue->value.octet_string)[0] == ((V_ASN1_CONSTRUCTED | V_ASN1_CONTEXT_SPECIFIC) + index)) {
@@ -653,7 +653,7 @@ TQString TDECryptographicCardDevice::autoPIN() {
 								returnCode = ASN1_get_object(&asn1SeqValueObjectData, &asn1SeqValueObjectLength, &asn1SeqValueObjectTag, &asn1SeqValueObjectClass, ASN1_STRING_length(asnSeqValue->value.sequence));
 								if (!(returnCode & 0x80)) {
 									if (returnCode == (V_ASN1_CONSTRUCTED + index)) {
-										if (d2i_ASN1_GENERALSTRING(&asnGeneralString, &asn1SeqValueObjectData, asn1SeqValueObjectLength) != NULL) {
+										if (d2i_ASN1_GENERALSTRING(&asnGeneralString, &asn1SeqValueObjectData, asn1SeqValueObjectLength)) {
 											retString = TQString((const char *)ASN1_STRING_get0_data(asnGeneralString));
 										}
 									}
@@ -711,18 +711,18 @@ int TDECryptographicCardDevice::decryptDataEncryptedWithCertPublicKey(TQValueLis
 		return -1;
 	}
 
-	rv = pkcs11h_certificate_enumCertificateIds(PKCS11H_ENUM_METHOD_CACHE, NULL, PKCS11H_PROMPT_MASK_ALLOW_PIN_PROMPT, &issuers, &certs);
-	if ((rv != CKR_OK) || (certs == NULL)) {
+	rv = pkcs11h_certificate_enumCertificateIds(PKCS11H_ENUM_METHOD_CACHE, nullptr, PKCS11H_PROMPT_MASK_ALLOW_PIN_PROMPT, &issuers, &certs);
+	if (rv != CKR_OK || !certs) {
 		if (errstr) *errstr = i18n("Cannot enumerate certificates: %1").arg(pkcs11h_getMessage(rv));
 		return -1;
 	}
 
 	int i = 0;
-	for (pkcs11h_certificate_id_list_t cert = certs; cert != NULL; cert = cert->next) {
+	for (pkcs11h_certificate_id_list_t cert = certs; cert; cert = cert->next) {
 		TQString label = cert->certificate_id->displayName;
 
 		pkcs11h_certificate_t certificate;
-		rv = pkcs11h_certificate_create(certs->certificate_id, NULL, PKCS11H_PROMPT_MASK_ALLOW_PIN_PROMPT, PKCS11H_PIN_CACHE_INFINITE, &certificate);
+		rv = pkcs11h_certificate_create(certs->certificate_id, nullptr, PKCS11H_PROMPT_MASK_ALLOW_PIN_PROMPT, PKCS11H_PIN_CACHE_INFINITE, &certificate);
 		if (rv != CKR_OK) {
 			if (errstr) *errstr = i18n("Cannot read certificate: %1").arg(pkcs11h_getMessage(rv));
 			pkcs11h_certificate_freeCertificateId(certs->certificate_id);
@@ -732,8 +732,8 @@ int TDECryptographicCardDevice::decryptDataEncryptedWithCertPublicKey(TQValueLis
 
 		pkcs11h_certificate_freeCertificateId(certs->certificate_id);
 
-		pkcs11h_openssl_session_t openssl_session = NULL;
-		if ((openssl_session = pkcs11h_openssl_createSession(certificate)) == NULL) {
+		pkcs11h_openssl_session_t openssl_session = nullptr;
+		if (!(openssl_session = pkcs11h_openssl_createSession(certificate))) {
 			if (errstr) *errstr = i18n("Cannot initialize openssl session to retrieve cryptographic objects");
 			pkcs11h_certificate_freeCertificate(certificate);
 			ret = -1;
@@ -749,8 +749,8 @@ int TDECryptographicCardDevice::decryptDataEncryptedWithCertPublicKey(TQValueLis
 		}
 
 		// Extract public key from X509 certificate
-		EVP_PKEY* x509_pubkey = NULL;
-		RSA* rsa_pubkey = NULL;
+		EVP_PKEY* x509_pubkey = nullptr;
+		RSA* rsa_pubkey = nullptr;
 		x509_pubkey = X509_get_pubkey(x509_local);
 		if (x509_pubkey) {
 			rsa_pubkey = EVP_PKEY_get1_RSA(x509_pubkey);
@@ -811,7 +811,7 @@ int TDECryptographicCardDevice::decryptDataEncryptedWithCertPublicKey(TQValueLis
 
 			size_t size = 0;
 			// Determine output buffer size
-			rv = pkcs11h_certificate_decryptAny(certificate, CKM_RSA_PKCS, (unsigned char*)ciphertext.data(), ciphertext.size(), NULL, &size);
+			rv = pkcs11h_certificate_decryptAny(certificate, CKM_RSA_PKCS, (unsigned char*)ciphertext.data(), ciphertext.size(), nullptr, &size);
 			if (rv != CKR_OK) {
 				if (errstr) *errstr = i18n("Cannot determine decrypted message length: %1 (%2)").arg(pkcs11h_getMessage(rv)).arg(rv);
 				if (rv == CKR_CANCEL) {
@@ -885,8 +885,8 @@ int TDECryptographicCardDevice::createNewSecretRSAKeyFromCertificate(TQByteArray
 	int retcode = -1;
 
 	// Extract public key from X509 certificate
-	EVP_PKEY* x509_pubkey = NULL;
-	RSA* rsa_pubkey = NULL;
+	EVP_PKEY* x509_pubkey = nullptr;
+	RSA* rsa_pubkey = nullptr;
 	x509_pubkey = X509_get_pubkey(certificate);
 	if (x509_pubkey) {
 		rsa_pubkey = EVP_PKEY_get1_RSA(x509_pubkey);

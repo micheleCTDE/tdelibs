@@ -63,7 +63,7 @@ public:
 KVMAllocator::KVMAllocator()
 {
    d = new KVMAllocatorPrivate;
-   d->tempfile = 0;
+   d->tempfile = nullptr;
    d->max_length = 0;
 }
 
@@ -101,7 +101,7 @@ KVMAllocator::allocate(size_t _size)
          block.start = free_block.start;
          block.length = _size;
          block.size = (_size + KVM_ALIGN) & ~KVM_ALIGN;
-         block.mmap = 0;
+         block.mmap = nullptr;
          free_block.size -= block.size;
          free_block.start += block.size;
          if (!free_block.size)
@@ -118,7 +118,7 @@ KVMAllocator::allocate(size_t _size)
    block.start = d->max_length;
    block.length = _size;
    block.size = (_size + KVM_ALIGN) & ~KVM_ALIGN;
-   block.mmap = 0;
+   block.mmap = nullptr;
    kdDebug(180)<<"VM alloc: using new block "<<(long)block.start<<" size ="<<(long)block.size<<" request = "<<_size<< endl;
    it = d->used_blocks.replace(block.start, block);
    d->max_length += block.size;
@@ -255,7 +255,7 @@ KVMAllocator::map(Block *block)
    if (block->mmap)
       return block->mmap;
 
-   void *result = mmap(0, block->length, PROT_READ| PROT_WRITE,
+   void *result = mmap(nullptr, block->length, PROT_READ| PROT_WRITE,
                        MAP_SHARED, d->tempfile->handle(), block->start);
    block->mmap = result;
    return block->mmap;
@@ -270,5 +270,5 @@ KVMAllocator::unmap(Block *block)
    // The following cast is necassery for Solaris.
    // (touch it and die). --Waba
    munmap((char *)block->mmap, block->length);
-   block->mmap = 0;
+   block->mmap = nullptr;
 }

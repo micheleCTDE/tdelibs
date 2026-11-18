@@ -715,7 +715,7 @@ public:
    * @return an error code indicating success (== 0) or failure (> 0).
    */
   static int startServiceByName( const TQString& _name, const TQString &URL,
-                TQString *error=0, TQCString *dcopService=0, int *pid=0, const TQCString &startup_id = "", bool noWait = false );
+                TQString *error=nullptr, TQCString *dcopService=nullptr, int *pid=nullptr, const TQCString &startup_id = "", bool noWait = false );
 
   /**
    * Starts a service based on the (translated) name of the service.
@@ -738,7 +738,7 @@ public:
    * @return an error code indicating success (== 0) or failure (> 0).
    */
   static int startServiceByName( const TQString& _name, const TQStringList &URLs=TQStringList(),
-                TQString *error=0, TQCString *dcopService=0, int *pid=0, const TQCString &startup_id = "", bool noWait = false );
+                TQString *error=nullptr, TQCString *dcopService=nullptr, int *pid=nullptr, const TQCString &startup_id = "", bool noWait = false );
 
   /**
    * Starts a service based on the desktop path of the service.
@@ -761,7 +761,7 @@ public:
    * @return an error code indicating success (== 0) or failure (> 0).
    */
   static int startServiceByDesktopPath( const TQString& _name, const TQString &URL,
-                TQString *error=0, TQCString *dcopService=0, int *pid = 0, const TQCString &startup_id = "", bool noWait = false );
+                TQString *error=nullptr, TQCString *dcopService=nullptr, int *pid = nullptr, const TQCString &startup_id = "", bool noWait = false );
 
   /**
    * Starts a service based on the desktop path of the service.
@@ -784,7 +784,7 @@ public:
    * @return an error code indicating success (== 0) or failure (> 0).
    */
   static int startServiceByDesktopPath( const TQString& _name, const TQStringList &URLs=TQStringList(),
-                TQString *error=0, TQCString *dcopService=0, int *pid = 0, const TQCString &startup_id = "", bool noWait = false );
+                TQString *error=nullptr, TQCString *dcopService=nullptr, int *pid = nullptr, const TQCString &startup_id = "", bool noWait = false );
 
   /**
    * Starts a service based on the desktop name of the service.
@@ -807,7 +807,7 @@ public:
    * @return an error code indicating success (== 0) or failure (> 0).
    */
   static int startServiceByDesktopName( const TQString& _name, const TQString &URL,
-                TQString *error=0, TQCString *dcopService=0, int *pid = 0, const TQCString &startup_id = "", bool noWait = false );
+                TQString *error=nullptr, TQCString *dcopService=nullptr, int *pid = nullptr, const TQCString &startup_id = "", bool noWait = false );
 
   /**
    * Starts a service based on the desktop name of the service.
@@ -830,7 +830,7 @@ public:
    * @return an error code indicating success (== 0) or failure (> 0).
    */
   static int startServiceByDesktopName( const TQString& _name, const TQStringList &URLs=TQStringList(),
-                TQString *error=0, TQCString *dcopService=0, int *pid = 0, const TQCString &startup_id = "", bool noWait = false );
+                TQString *error=nullptr, TQCString *dcopService=nullptr, int *pid = nullptr, const TQCString &startup_id = "", bool noWait = false );
 
   /**
    * Starts a program via tdeinit.
@@ -853,7 +853,7 @@ public:
                 TQString *error, int *pid, const TQCString& startup_id );
   // KDE4 merge with above with startup_id = ""
   static int tdeinitExec( const TQString& name, const TQStringList &args=TQStringList(),
-                TQString *error=0, int *pid = 0 );
+                TQString *error=nullptr, int *pid = nullptr );
 
   /**
    * Starts a program via tdeinit and wait for it to finish.
@@ -876,7 +876,7 @@ public:
                 TQString *error, int *pid, const TQCString& startup_id );
   // KDE4 merge with above with startup_id = ""
   static int tdeinitExecWait( const TQString& name, const TQStringList &args=TQStringList(),
-                TQString *error=0, int *pid = 0 );
+                TQString *error=nullptr, int *pid = nullptr );
 
   /**
    * Returns a text for the window caption.
@@ -891,7 +891,7 @@ public:
   /**
    * @deprecated
    */
-  TDE_DEPRECATED TDEStyle* tdestyle() const { return 0; }
+  TDE_DEPRECATED TDEStyle* tdestyle() const { return nullptr; }
 
   /**
    * Builds a caption that contains the application name along with the

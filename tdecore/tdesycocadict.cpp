@@ -52,12 +52,12 @@ KSycocaDictStringList::KSycocaDictStringList()
 }
 
 KSycocaDict::KSycocaDict()
-  : d(0), mStr(0), mOffset(0)
+  : d(nullptr), mStr(nullptr), mOffset(0)
 {
 }
 
 KSycocaDict::KSycocaDict(TQDataStream *str, int offset)
-  : d(0), mStr(str), mOffset(offset)
+  : d(nullptr), mStr(str), mOffset(offset)
 {
    TQ_UINT32 test1, test2;
    str->device()->at(offset);
@@ -175,7 +175,7 @@ void
 KSycocaDict::clear()
 {
    delete d;
-   d = 0;
+   d = nullptr;
 }
 
 uint
@@ -375,8 +375,8 @@ KSycocaDict::save(TQDataStream &str)
    //kdDebug(7011) << "Clearing hashtable..." << endl;
    for (unsigned int i=0; i < sz; i++)
    {
-      hashTable[i].entry = 0;
-      hashTable[i].duplicates = 0;
+      hashTable[i].entry = nullptr;
+      hashTable[i].duplicates = nullptr;
    }
 
    //kdDebug(7011) << "Filling hashtable..." << endl;

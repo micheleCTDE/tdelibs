@@ -82,7 +82,7 @@ public:
      usePty(TDEProcess::NoCommunication),
      addUtmp(false), useShell(false),
 #ifdef Q_OS_UNIX
-     pty(0),
+     pty(nullptr),
 #endif
      priority(0)
    {
@@ -115,11 +115,11 @@ TDEProcess::TDEProcess( TQObject* parent, const char *name )
     pid_(0),
     status(0),
     keepPrivs(false),
-    innot(0),
-    outnot(0),
-    errnot(0),
+    innot(nullptr),
+    outnot(nullptr),
+    errnot(nullptr),
     communication(NoCommunication),
-    input_data(0),
+    input_data(nullptr),
     input_sent(0),
     input_total(0)
 {
@@ -140,11 +140,11 @@ TDEProcess::TDEProcess()
     pid_(0),
     status(0),
     keepPrivs(false),
-    innot(0),
-    outnot(0),
-    errnot(0),
+    innot(nullptr),
+    outnot(nullptr),
+    errnot(nullptr),
     communication(NoCommunication),
-    input_data(0),
+    input_data(nullptr),
     input_sent(0),
     input_total(0)
 {
@@ -317,14 +317,14 @@ bool TDEProcess::start(RunMode runmode, Communication comm)
       arglist[0] = d->shell.data();
       arglist[1] = (char *) "-c";
       arglist[2] = shellCmd.data();
-      arglist[3] = 0;
+      arglist[3] = nullptr;
   }
   else
   {
       arglist = static_cast<char **>(malloc( (n + 1) * sizeof(char *)));
       for (uint i = 0; i < n; i++)
          arglist[i] = arguments[i].data();
-      arglist[n] = 0;
+      arglist[n] = nullptr;
   }
 
   run_mode = runmode;
@@ -339,7 +339,7 @@ bool TDEProcess::start(RunMode runmode, Communication comm)
   // We do this in the parent because if we do it in the child process
   // gdb gets confused when the application runs from gdb.
 #ifdef HAVE_INITGROUPS
-  struct passwd *pw = geteuid() ? 0 : getpwuid(getuid());
+  struct passwd *pw = geteuid() ? nullptr : getpwuid(getuid());
 #endif
 
   int fd[2];
@@ -366,7 +366,7 @@ bool TDEProcess::start(RunMode runmode, Communication comm)
         act.sa_handler = SIG_DFL;
         act.sa_flags = 0;
         for (int sig = 1; sig < NSIG; sig++)
-          sigaction(sig, &act, 0L);
+          sigaction(sig, &act, nullptr);
 
         if (d->priority)
             setpriority(PRIO_PROCESS, 0, d->priority);
@@ -421,7 +421,7 @@ bool TDEProcess::start(RunMode runmode, Communication comm)
      {
          // exec() failed
          close(fd[0]);
-         waitpid(pid_, 0, 0);
+         waitpid(pid_, nullptr, 0);
          pid_ = 0;
          commClose();
          return false;
@@ -469,7 +469,7 @@ bool TDEProcess::start(RunMode runmode, Communication comm)
     emit processExited(this);
     break;
   default: // NotifyOnExit & OwnGroup
-    input_data = 0; // Discard any data for stdin that might still be there
+    input_data = nullptr; // Discard any data for stdin that might still be there
     break;
   }
   return true;
@@ -526,7 +526,7 @@ bool TDEProcess::wait(int timeout)
 #endif
   struct timeval tv, *tvp;
   if (timeout < 0)
-    tvp = 0;
+    tvp = nullptr;
   else
   {
 #ifndef __linux__
@@ -557,7 +557,7 @@ bool TDEProcess::wait(int timeout)
     }
 #endif
 
-    switch( select( fd+1, &fds, 0, 0, tvp ) )
+    switch( select( fd+1, &fds, nullptr, nullptr, tvp ) )
     {
     case -1:
       if( errno == EINTR )
@@ -621,7 +621,7 @@ bool TDEProcess::writeStdin(const char *buffer, int buflen)
   // if there is still data pending, writing new data
   // to stdout is not allowed (since it could also confuse
   // kprocess ...)
-  if (input_data != 0)
+  if (input_data)
     return false;
 
   if (communication & Stdin) {
@@ -653,7 +653,7 @@ bool TDEProcess::closeStdin()
   if (communication & Stdin) {
     communication = (Communication) (communication & ~Stdin);
     delete innot;
-    innot = 0;
+    innot = nullptr;
     if (!(d->usePty & Stdin))
       close(in[1]);
     in[1] = -1;
@@ -667,7 +667,7 @@ bool TDEProcess::closeStdout()
   if (communication & Stdout) {
     communication = (Communication) (communication & ~Stdout);
     delete outnot;
-    outnot = 0;
+    outnot = nullptr;
     if (!(d->usePty & Stdout))
       close(out[0]);
     out[0] = -1;
@@ -681,7 +681,7 @@ bool TDEProcess::closeStderr()
   if (communication & Stderr) {
     communication = (Communication) (communication & ~Stderr);
     delete errnot;
-    errnot = 0;
+    errnot = nullptr;
     if (!(d->usePty & Stderr))
       close(err[0]);
     err[0] = -1;
@@ -737,7 +737,7 @@ void TDEProcess::slotSendData(int)
 {
   if (input_sent == input_total) {
     innot->setEnabled(false);
-    input_data = 0;
+    input_data = nullptr;
     emit wroteStdin(this);
   } else {
     int result = ::write(in[1], input_data+input_sent, input_total-input_sent);
@@ -787,7 +787,7 @@ void TDEProcess::setUsePty(Communication usePty, bool addUtmp)
       d->pty = new KPty;
   } else {
     delete d->pty;
-    d->pty = 0;
+    d->pty = nullptr;
   }
 }
 
@@ -1058,7 +1058,7 @@ void TDEProcess::commClose()
           max_fd = notfd;
         // If the process is still running we block until we
         // receive data or the process exits.
-        p_timeout = 0; // no timeout
+        p_timeout = nullptr; // no timeout
       } else {
         // If the process has already exited, we only check
         // the available data, we don't wait for more.
@@ -1066,7 +1066,7 @@ void TDEProcess::commClose()
         p_timeout = &timeout;
       }
 
-      int fds_ready = select(max_fd+1, &rfds, 0, 0, p_timeout);
+      int fds_ready = select(max_fd+1, &rfds, nullptr, nullptr, p_timeout);
       if (fds_ready < 0) {
         if (errno == EINTR)
           continue;

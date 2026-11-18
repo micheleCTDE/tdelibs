@@ -120,7 +120,7 @@ public:
   * @return The value for this key or a default font if no value was found.
   */
  TQFont readFontEntry( const TQString& rKey,
-		      const TQFont* pDefault = 0 ) const;
+		      const TQFont* pDefault = nullptr ) const;
  
  /**
   * Reads a TQColor.
@@ -134,7 +134,7 @@ public:
   * was found.
   */					
  TQColor readColorEntry( const TQString& rKey,
-			const TQColor* pDefault = 0 ) const;
+			const TQColor* pDefault = nullptr ) const;
 							
 	
  /**

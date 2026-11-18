@@ -48,8 +48,8 @@ public:
 };
 
 TDEConfigBase::TDEConfigBase()
-  : backEnd(0L), bDirty(false), bLocaleInitialized(false),
-    bReadOnly(false), bExpand(false), d(0)
+  : backEnd(nullptr), bDirty(false), bLocaleInitialized(false),
+    bReadOnly(false), bExpand(false), d(nullptr)
 {
     setGroup(TQString::null);
 }
@@ -294,7 +294,7 @@ TQString TDEConfigBase::readEntry( const char *pKey,
                 nEndPos++;
             aVarName = aValue.mid( nDollarPos+1, nEndPos-nDollarPos-1 );
           }
-          const char *pEnv = 0;
+          const char *pEnv = nullptr;
           if (!aVarName.isEmpty())
                pEnv = getenv( aVarName.ascii() );
           if (pEnv) {
@@ -1254,7 +1254,7 @@ bool TDEConfigBase::deleteGroup( const TQString& group, bool bDeep, bool bGlobal
       (*aIt).bDeleted = true;
       (*aIt).bDirty = true;
       (*aIt).bGlobal = bGlobal;
-      (*aIt).mValue = 0;
+      (*aIt).mValue = nullptr;
       putData(aIt.key(), *aIt, checkGroup);
       checkGroup = false;
       dirty = true;

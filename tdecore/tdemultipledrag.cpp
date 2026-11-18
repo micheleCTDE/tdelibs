@@ -71,7 +71,7 @@ const char* KMultipleDrag::format( int i ) const
         i -= *nit;
     if ( it.current() )
         return it.current()->format( i );
-    return 0;
+    return nullptr;
 }
 
 void KMultipleDrag::virtual_hook( int, void* )

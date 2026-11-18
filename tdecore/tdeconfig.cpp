@@ -280,7 +280,7 @@ void TDEConfig::setFileWriteMode(int mode)
 TDELockFile::Ptr TDEConfig::lockFile(bool bGlobal)
 {
   TDEConfigINIBackEnd *aBackEnd = dynamic_cast<TDEConfigINIBackEnd*>(backEnd);
-  if (!aBackEnd) return 0;
+  if (!aBackEnd) return nullptr;
   return aBackEnd->lockFile(bGlobal);
 }
 
@@ -329,7 +329,7 @@ void TDEConfig::virtual_hook( int id, void* data )
 { TDEConfigBase::virtual_hook( id, data ); }
 
 static KStaticDeleter< TQValueList<TDESharedConfig*> > sd;
-TQValueList<TDESharedConfig*> *TDESharedConfig::s_list = 0;
+TQValueList<TDESharedConfig*> *TDESharedConfig::s_list = nullptr;
 
 TDESharedConfig::Ptr TDESharedConfig::openConfig(const TQString& fileName, bool readOnly, bool useKDEGlobals )
 {

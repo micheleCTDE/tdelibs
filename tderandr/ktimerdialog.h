@@ -67,8 +67,8 @@ class KTimerDialog : public KDialogBase
      *
      * For the rest of the arguments, See @see KDialogBase .
      */
-    KTimerDialog( int msec, TimerStyle style=CountDown, TQWidget *parent=0,
-                 const char *name=0, bool modal=true,
+    KTimerDialog( int msec, TimerStyle style=CountDown, TQWidget *parent=nullptr,
+                 const char *name=nullptr, bool modal=true,
                  const TQString &caption=TQString::null,
                  int buttonMask=Ok|Apply|Cancel, ButtonCode defaultButton=Ok,
                  bool separator=false,

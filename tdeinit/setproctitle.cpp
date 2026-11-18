@@ -130,8 +130,8 @@ typedef unsigned int	*pt_entry_t;
 **	This allows "ps" listings to give more useful information.
 */
 
-char		**Argv = NULL;		/* pointer to argument vector */
-char		*LastArgv = NULL;	/* end of argv */
+char		**Argv = nullptr;		/* pointer to argument vector */
+char		*LastArgv = nullptr;	/* end of argv */
 
 void
 tdeinit_initsetproctitle(int argc, char **argv, char **envp)
@@ -146,15 +146,15 @@ tdeinit_initsetproctitle(int argc, char **argv, char **envp)
 	**  the top of memory.
 	*/
 
-	for (i = 0; envp[i] != NULL; i++)
+	for (i = 0; envp[i]; i++)
 		envpsize += strlen(envp[i]) + 1;
 	environ = (char **) malloc(sizeof (char *) * (i + 1));
-	if (environ == NULL)
+	if (!environ)
         	return;
 
-	for (i = 0; envp[i] != NULL; i++)
+	for (i = 0; envp[i]; i++)
 		environ[i] = strdup(envp[i]);
-	environ[i] = NULL;
+	environ[i] = nullptr;
 
 	/*
 	**  Save start and extent of argv for setproctitle.
@@ -182,7 +182,7 @@ tdeinit_initsetproctitle(int argc, char **argv, char **envp)
          * seems to be the only option
          */
 #ifndef __linux__
-	for (i=0; envp[i] != NULL; i++)
+	for (i=0; envp[i]; i++)
 	{
 		if (LastArgv + 1 == envp[i])
 			LastArgv = envp[i] + strlen(envp[i]);
@@ -260,7 +260,7 @@ setproctitle(const char *fmt, ...)
 	p = &Argv[0][i];
 	while (p < LastArgv)
 		*p++ = SPT_PADCHAR;
-	Argv[1] = NULL;
+	Argv[1] = nullptr;
 #  endif
 #  if SPT_TYPE == SPT_CHANGEARGV
 	Argv[0] = buf;

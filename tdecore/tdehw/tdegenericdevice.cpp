@@ -32,7 +32,7 @@ TDEGenericDevice::TDEGenericDevice(TDEGenericDeviceType::TDEGenericDeviceType dt
 	m_deviceType = dt;
 	m_deviceName = dn;
 
-	m_parentDevice = 0;
+	m_parentDevice = nullptr;
 	m_friendlyName = TQString::null;
 	m_blacklistedForUpdate = false;
 }
@@ -253,7 +253,7 @@ TQString TDEGenericDevice::friendlyName() {
 			else if (acpigentype.startsWith("device:")) {
 				acpigentype.remove(0, acpigentype.findRev(":")+1);
 				acpigentype.prepend("0x");
-				m_friendlyName = i18n("ACPI Node %1").arg(acpigentype.toUInt(0,0));
+				m_friendlyName = i18n("ACPI Node %1").arg(acpigentype.toUInt(nullptr,0));
 			}
 		}
 	}

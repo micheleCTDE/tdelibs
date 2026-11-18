@@ -266,8 +266,8 @@ void TDEConfigBackEnd::changeFileName(const TQString &_fileName,
 
    d->localLastModified = TQDateTime();
    d->localLastSize = 0;
-   d->localLockFile = 0;
-   d->globalLockFile = 0;
+   d->localLockFile = nullptr;
+   d->globalLockFile = nullptr;
 }
 
 TDELockFile::Ptr TDEConfigBackEnd::lockFile(bool bGlobal)
@@ -294,7 +294,7 @@ TDELockFile::Ptr TDEConfigBackEnd::lockFile(bool bGlobal)
          return d->localLockFile;
       }
    }
-   return 0;
+   return nullptr;
 }
 
 TDEConfigBackEnd::TDEConfigBackEnd(TDEConfigBase *_config,
@@ -372,7 +372,7 @@ bool TDEConfigINIBackEnd::parseConfigFiles()
       TQFile aConfigFile( *it );
       if (!aConfigFile.open( IO_ReadOnly ))
 	   continue;
-      parseSingleConfigFile( aConfigFile, 0L, true, (*it != mGlobalFileName) );
+      parseSingleConfigFile( aConfigFile, nullptr, true, (*it != mGlobalFileName) );
       aConfigFile.close();
       if (bFileImmutable)
          break;
@@ -404,7 +404,7 @@ bool TDEConfigINIBackEnd::parseConfigFiles()
       // we can already be sure that this file exists
       bool bIsLocal = (*it == mLocalFileName);
       if (aConfigFile.open( IO_ReadOnly )) {
-         parseSingleConfigFile( aConfigFile, 0L, false, !bIsLocal );
+         parseSingleConfigFile( aConfigFile, nullptr, false, !bIsLocal );
          aConfigFile.close();
          if (bFileImmutable)
             break;
@@ -549,7 +549,7 @@ void TDEConfigINIBackEnd::parseSingleConfigFile(TQFile &rFile,
       bool optionImmutable = groupOptionImmutable;
       bool optionDeleted = false;
       bool optionExpand = false;
-      const char *endOfKey = 0, *locale = 0, *elocale = 0;
+      const char *endOfKey = nullptr, *locale = nullptr, *elocale = nullptr;
       for (; (s < eof) && (*s != '\n'); s++)
       {
          if (*s == '=') //find the equal sign
@@ -635,7 +635,7 @@ void TDEConfigINIBackEnd::parseSingleConfigFile(TQFile &rFile,
                       continue; // We just ignore it
                   // We just store it as is to be able to write it back later.
                   endOfKey = elocale;
-                  locale = 0;
+                  locale = nullptr;
               }
           }
       }
@@ -651,7 +651,7 @@ void TDEConfigINIBackEnd::parseSingleConfigFile(TQFile &rFile,
       }
 
       KEntryKey aEntryKey(aCurrentGroup, decodeKey(key));
-      aEntryKey.bLocal = (locale != 0);
+      aEntryKey.bLocal = (locale != nullptr);
       aEntryKey.bDefault = bDefault;
 
       KEntry aEntry;
@@ -660,7 +660,7 @@ void TDEConfigINIBackEnd::parseSingleConfigFile(TQFile &rFile,
       aEntry.bImmutable = optionImmutable;
       aEntry.bDeleted = optionDeleted;
       aEntry.bExpand = optionExpand;
-      aEntry.bNLS = (locale != 0);
+      aEntry.bNLS = (locale != nullptr);
 
       if (pWriteBackMap) {
          // don't insert into the config object but into the temporary
@@ -755,7 +755,7 @@ void TDEConfigINIBackEnd::sync(bool bMerge)
       {
          lf = lockFile(false); // Lock file for local file
          if (lf && lf->isLocked())
-            lf = 0; // Already locked, we don't need to lock/unlock again
+            lf = nullptr; // Already locked, we don't need to lock/unlock again
 
          if (lf) 
          {
@@ -807,7 +807,7 @@ void TDEConfigINIBackEnd::sync(bool bMerge)
     if (checkAccess ( mGlobalFileName, W_OK )) {
       TDELockFile::Ptr lf = lockFile(true); // Lock file for global file
       if (lf && lf->isLocked())
-         lf = 0; // Already locked, we don't need to lock/unlock again
+         lf = nullptr; // Already locked, we don't need to lock/unlock again
 
       if (lf) 
       {
@@ -972,7 +972,7 @@ bool TDEConfigINIBackEnd::writeConfigFile(TQString filename, bool bGlobal,
     return true; // pretend we wrote it
 
   KEntryMap aTempMap;
-  TQFile *mergeFile = (bMerge ? new TQFile(filename) : 0);
+  TQFile *mergeFile = (bMerge ? new TQFile(filename) : nullptr);
   bool bEntriesLeft = getEntryMap(aTempMap, bGlobal, mergeFile);
   delete mergeFile;
   if (bFileImmutable)
@@ -1001,8 +1001,8 @@ bool TDEConfigINIBackEnd::writeConfigFile(TQString filename, bool bGlobal,
      }
   }
 
-  KSaveFile *pConfigFile = 0;
-  FILE *pStream = 0;
+  KSaveFile *pConfigFile = nullptr;
+  FILE *pStream = nullptr;
 
   if (createNew)
   {

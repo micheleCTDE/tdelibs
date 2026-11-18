@@ -164,7 +164,7 @@ public:
 };
 
 ContextWidget::ContextWidget()
-	: TQWidget(0,0)
+	: TQWidget(nullptr,nullptr)
     {
 	twin_net_create_atoms();
 	kapp->installX11EventFilter( this );
@@ -310,9 +310,9 @@ void KWin::setMainWindow( TQWidget* subwindow, WId mainwindow )
         /*
          Grmbl. See TQDialog::show(). That should get fixed in Qt somehow.
         */
-        if( tqt_cast< TQDialog* >( subwindow ) != NULL
-            && subwindow->parentWidget() == NULL
-            && kapp->mainWidget() != NULL )
+        if( tqt_cast< TQDialog* >( subwindow )
+            && !subwindow->parentWidget()
+            && kapp->mainWidget() )
         {
             kdWarning() << "KWin::setMainWindow(): There either mustn't be kapp->mainWidget(),"
                 " or the dialog must have a non-NULL parent, otherwise Qt will reset the change. Bummer." << endl;
@@ -368,7 +368,7 @@ KWin::Info KWin::info( WId win )
     if ( inf.name() ) {
 	w.name = TQString::fromUtf8( inf.name() );
     } else {
-	char* c = 0;
+	char* c = nullptr;
 	if ( XFetchName( tqt_xdisplay(), win, &c ) != 0 ) {
 	    w.name = TQString::fromLocal8Bit( c );
 	    XFree( c );
@@ -407,7 +407,7 @@ TQPixmap KWin::icon( WId win, int width, int height, bool scale, int flags )
         NETWinInfo info( tqt_xdisplay(), win, tqt_xrootwin(), NET::WMIcon );
         NETIcon ni = info.icon( width, height );
         if ( ni.data && ni.size.width > 0 && ni.size.height > 0 ) {
-    	    TQImage img( (uchar*) ni.data, (int) ni.size.width, (int) ni.size.height, 32, 0, 0, TQImage::IgnoreEndian );
+	    TQImage img( (uchar*) ni.data, (int) ni.size.width, (int) ni.size.height, 32, nullptr, 0, TQImage::IgnoreEndian );
 	    img.setAlphaBuffer( true );
 	    if ( scale && width > 0 && height > 0 &&img.size() != TQSize( width, height ) && !img.isNull() )
 	        img = TQImage(img).smoothScale( width, height );
@@ -484,7 +484,7 @@ TQPixmap KWin::icon( WId win, int width, int height, bool scale, int flags )
 	        TQString className = hint.res_class;
 
 	        TQPixmap pm = TDEGlobal::instance()->iconLoader()->loadIcon( className.lower(), TDEIcon::Small, iconWidth,
-								          TDEIcon::DefaultState, 0, true );
+								          TDEIcon::DefaultState, nullptr, true );
 	        if( scale && !pm.isNull() )
 		    result.convertFromImage( TQImage(pm.convertToImage()).smoothScale( width, height ) );
 	        else
@@ -501,7 +501,7 @@ TQPixmap KWin::icon( WId win, int width, int height, bool scale, int flags )
 	// as a last resort:
 	if ( result.isNull() ) {
 	    TQPixmap pm = TDEGlobal::instance()->iconLoader()->loadIcon(  "xapp", TDEIcon::Small, iconWidth,
-								       TDEIcon::DefaultState, 0, true );
+								       TDEIcon::DefaultState, nullptr, true );
 	    if( scale && !pm.isNull() )
 		result.convertFromImage( TQImage(pm.convertToImage()).smoothScale( width, height ) );
 	    else
@@ -740,7 +740,7 @@ class KWin::WindowInfoPrivate
     public:
 	WindowInfoPrivate()
 #ifdef TQ_WS_X11
-	: info( NULL )
+	: info( nullptr )
 #endif
 	{}
 #ifdef TQ_WS_X11
@@ -813,13 +813,13 @@ KWin::WindowInfo::WindowInfo( WId win, unsigned long properties, unsigned long p
 
 // this one is only to make TQValueList<> or similar happy
 KWin::WindowInfo::WindowInfo()
-    : d( NULL )
+    : d( nullptr )
 {
 }
 
 KWin::WindowInfo::~WindowInfo()
 {
-    if( d != NULL ) {
+    if( d ) {
 	if( --d->ref == 0 ) {
 	    delete d;
 	}
@@ -829,18 +829,18 @@ KWin::WindowInfo::~WindowInfo()
 KWin::WindowInfo::WindowInfo( const WindowInfo& wininfo )
     : d( wininfo.d )
 {
-    if( d != NULL )
+    if( d )
 	++d->ref;
 }
 
 KWin::WindowInfo& KWin::WindowInfo::operator=( const WindowInfo& wininfo )
 {
     if( d != wininfo.d ) {
-	if( d != NULL )
+	if( d )
 	    if( --d->ref == 0 )
 		delete d;
 	d = wininfo.d;
-	if( d != NULL )
+	if( d )
 	    ++d->ref;
     }
     return *this;
@@ -1238,12 +1238,12 @@ TQString KWin::readNameProperty( WId win, unsigned long atom )
 {
 #ifdef TQ_WS_X11
     XTextProperty tp;
-    char **text = NULL;
+    char **text = nullptr;
     int count;
 #endif
     TQString result;
 #ifdef TQ_WS_X11
-    if ( XGetTextProperty( tqt_xdisplay(), win, &tp, atom ) != 0 && tp.value != NULL ) 
+    if ( XGetTextProperty( tqt_xdisplay(), win, &tp, atom ) != 0 && tp.value )
     {
         if (!twin_UTF8_STRING)
           twin_UTF8_STRING = XInternAtom( tqt_xdisplay(), "UTF8_STRING", False);
@@ -1252,11 +1252,11 @@ TQString KWin::readNameProperty( WId win, unsigned long atom )
             result = TQString::fromUtf8 ( (const char*) tp.value );
         }
         else if ( XmbTextPropertyToTextList( tqt_xdisplay(), &tp, &text, &count) == Success &&
-                  text != NULL && count > 0 ) {
+                  text && count > 0 ) {
             result = TQString::fromLocal8Bit( text[0] );
         } else if ( tp.encoding == XA_STRING )
             result = TQString::fromLocal8Bit( (const char*) tp.value );
-        if( text != NULL )
+        if( text )
             XFreeStringList( text );
         XFree( tp.value );
     }

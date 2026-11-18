@@ -50,7 +50,7 @@ application palette (light and dark shades are\ncalculated)."), 0},
 
 static const TDECmdLineOptions options[] =
 {
-  { "hello ", I18N_NOOP("Says hello"), 0 },
+  { "hello ", I18N_NOOP("Says hello"), nullptr },
   TDECmdLineLastOption
 };
 

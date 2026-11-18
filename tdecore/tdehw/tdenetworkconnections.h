@@ -1107,7 +1107,7 @@ class TDECORE_EXPORT TDENetworkConnectionManager : public TQObject
 		* strings containing the reason for the failure if provided.
 		* @return true on success, false if invalid settings are detected.
 		*/
-		virtual bool verifyConnectionSettings(TDENetworkConnection* connection, TDENetworkConnectionErrorFlags::TDENetworkConnectionErrorFlags* type=NULL, TDENetworkErrorStringMap* reason=NULL) = 0;
+		virtual bool verifyConnectionSettings(TDENetworkConnection* connection, TDENetworkConnectionErrorFlags::TDENetworkConnectionErrorFlags* type=nullptr, TDENetworkErrorStringMap* reason=nullptr) = 0;
 
 		/**
 		* Initiates a connection with UUID @param uuid.
@@ -1433,7 +1433,7 @@ class TDECORE_EXPORT TDEGlobalNetworkManager : public TQObject
 		* strings containing the reason for the failure if provided.
 		* @return true on success, false if invalid settings are detected.
 		*/
-		virtual bool verifyConnectionSettings(TDENetworkConnection* connection, TDENetworkConnectionErrorFlags::TDENetworkConnectionErrorFlags* type=NULL, TDENetworkErrorStringMap* reason=NULL);
+		virtual bool verifyConnectionSettings(TDENetworkConnection* connection, TDENetworkConnectionErrorFlags::TDENetworkConnectionErrorFlags* type=nullptr, TDENetworkErrorStringMap* reason=nullptr);
 
 		/**
 		* Initiates a connection with UUID @param uuid.

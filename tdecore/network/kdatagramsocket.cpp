@@ -42,7 +42,7 @@ using namespace KNetwork;
  */
 
 KDatagramSocket::KDatagramSocket(TQObject* parent, const char *name)
-  : KClientSocketBase(parent, name), d(0L)
+  : KClientSocketBase(parent, name), d(nullptr)
 {
   peerResolver().setFamily(KResolver::KnownFamily);
   localResolver().setFamily(KResolver::KnownFamily);

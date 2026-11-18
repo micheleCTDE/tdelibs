@@ -46,7 +46,7 @@ static void sig_handler(int sig_num)
 
 static TDECmdLineOptions options[] =
 {
-  { "new-startup", "Internal", 0 },
+  { "new-startup", "Internal", nullptr },
   TDECmdLineLastOption
 };
 

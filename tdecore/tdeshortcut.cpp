@@ -31,9 +31,9 @@
 
 //----------------------------------------------------
 
-static KKey* g_pspec = 0;
-static KKeySequence* g_pseq = 0;
-static TDEShortcut* g_pcut = 0;
+static KKey* g_pspec = nullptr;
+static KKeySequence* g_pseq = nullptr;
+static TDEShortcut* g_pcut = nullptr;
 
 //----------------------------------------------------
 // KKey

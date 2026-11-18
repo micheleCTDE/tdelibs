@@ -58,7 +58,7 @@ TDEIconEffect::TDEIconEffect()
 TDEIconEffect::~TDEIconEffect()
 {
     delete d;
-    d = 0L;
+    d = nullptr;
 }
 
 void TDEIconEffect::init()
@@ -520,7 +520,7 @@ void TDEIconEffect::semiTransparent(TQPixmap &pix)
     }
 
     TQImage img;
-    if (pix.mask() != 0L)
+    if (pix.mask())
 	img = pix.mask()->convertToImage();
     else
     {

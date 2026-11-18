@@ -80,7 +80,7 @@ class TDECORE_EXPORT TDECrash
    * is installed to ensure the save function is called.
    * @param saveFunction the handler to install
    */
-  static void setEmergencySaveFunction (HandlerType saveFunction = (HandlerType)0);
+  static void setEmergencySaveFunction (HandlerType saveFunction = (HandlerType)nullptr);
   /**
    * Return the currently set emergency save function.
    * @return the emergency save function

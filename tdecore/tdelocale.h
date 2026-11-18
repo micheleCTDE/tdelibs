@@ -104,7 +104,7 @@ TDECORE_EXPORT TQString i18n(const char *singular, const char *plural, unsigned 
  * with our i18n method. We use uic -tr tr2i18n to redirect
  * to the right i18n() function
 **/
-inline TQString tr2i18n(const char* message, const char* =0) {
+inline TQString tr2i18n(const char* message, const char* =nullptr) {
   return i18n(message);
 }
 
@@ -140,7 +140,7 @@ public:
    * @param catalog The name of the main language file
    * @param config The configuration file to use.
    */
-  TDELocale( const TQString& catalog, TDEConfig *config = 0 );
+  TDELocale( const TQString& catalog, TDEConfig *config = nullptr );
 
   /**
    * Copy constructor.
@@ -631,7 +631,7 @@ public:
    *
    * @return The string converted to a double
    */
-  double readMoney(const TQString &numStr, bool * ok = 0) const;
+  double readMoney(const TQString &numStr, bool * ok = nullptr) const;
 
   /**
    * Converts a localized numeric string to a double.
@@ -642,7 +642,7 @@ public:
    *
    * @return The string converted to a double
    */
-  double readNumber(const TQString &numStr, bool * ok = 0) const;
+  double readNumber(const TQString &numStr, bool * ok = nullptr) const;
 
   /**
    * Converts a localized date string to a TQDate.
@@ -654,13 +654,13 @@ public:
    *
    * @return The string converted to a QDate
    */
-  TQDate readDate(const TQString &str, bool* ok = 0) const;
+  TQDate readDate(const TQString &str, bool* ok = nullptr) const;
 
   /**
    * Converts a localized date string to a TQDate, using the specified format.
    * You will usually not want to use this method.
    */
-  TQDate readDate( const TQString &intstr, const TQString &fmt, bool* ok = 0) const;
+  TQDate readDate( const TQString &intstr, const TQString &fmt, bool* ok = nullptr) const;
 
   enum ReadDateFlags {
       NormalFormat = 1,
@@ -680,7 +680,7 @@ public:
    * @return The string converted to a QDate
    * @since 3.2
    */
-  TQDate readDate(const TQString &str, ReadDateFlags flags, bool *ok = 0) const;
+  TQDate readDate(const TQString &str, ReadDateFlags flags, bool *ok = nullptr) const;
 
   /**
    * Converts a localized time string to a TQTime.
@@ -694,7 +694,7 @@ public:
    *
    * @return The string converted to a QTime
    */
-  TQTime readTime(const TQString &str, bool* ok = 0) const;
+  TQTime readTime(const TQString &str, bool* ok = nullptr) const;
 
   enum ReadTimeFlags {
       WithSeconds = 0, // default (no flag set)
@@ -714,7 +714,7 @@ public:
    * @return The string converted to a QTime
    * @since 3.2
    */
-  TQTime readTime(const TQString &str, ReadTimeFlags flags, bool *ok = 0) const;
+  TQTime readTime(const TQString &str, ReadTimeFlags flags, bool *ok = nullptr) const;
 
   /**
    * Returns the language used by this object. The domain AND the
@@ -1248,8 +1248,8 @@ private:
    */
   TQString translate_priv(const char *index,
 			 const char *text,
-			 const char ** original = 0,
-			 int* pluralType = 0) const;
+			 const char ** original = nullptr,
+			 int* pluralType = nullptr) const;
 
   /**
    * @internal function used to determine if we are using the en_US translation

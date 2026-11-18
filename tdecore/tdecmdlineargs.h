@@ -65,7 +65,7 @@ struct TDECORE_EXPORT TDECmdLineOptions
    const char *def; // Default
 };
 
-#define TDECmdLineLastOption { 0, 0, 0 }
+#define TDECmdLineLastOption { nullptr, nullptr, nullptr }
 
 class TDECmdLineArgsList;
 class TDEApplication;
@@ -355,8 +355,8 @@ public:
    * @param afterId The options are inserted after this set of options, can be 0.
    */
   static void addCmdLineOptions( const TDECmdLineOptions *options,
-				 const char *name=0, const char *id = 0,
-				 const char *afterId=0);
+				 const char *name=nullptr, const char *id = nullptr,
+				 const char *afterId=nullptr);
 
   /**
    * Access parsed arguments.
@@ -367,7 +367,7 @@ public:
    *
    * @param id The name of the options you are interested in, can be 0.
    */
-  static TDECmdLineArgs *parsedArgs(const char *id=0);
+  static TDECmdLineArgs *parsedArgs(const char *id=nullptr);
 
   /**
    * Get the CWD (Current Working Directory) associated with the
@@ -393,7 +393,7 @@ public:
    *        option specified by id. The id is the value set by
    *        addCmdLineOptions().
    **/
-  static void usage(const char *id = 0);
+  static void usage(const char *id = nullptr);
 
   /**
    * Print an error to stderr and the usage help to stdout and exit.

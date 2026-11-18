@@ -70,8 +70,8 @@ static const char localhostV6_data[] = { 0,0, 0,0,  0,0, 0,0,  0,0, 0,0,  0,0, 0
 
 const KIpAddress KIpAddress::localhostV4(&localhostV4_data, 4);
 const KIpAddress KIpAddress::localhostV6(&localhostV6_data, 6);
-const KIpAddress KIpAddress::anyhostV4(0L, 4);
-const KIpAddress KIpAddress::anyhostV6(0L, 6);
+const KIpAddress KIpAddress::anyhostV4(nullptr, 4);
+const KIpAddress KIpAddress::anyhostV6(nullptr, 6);
 
 // helper function to test if an IPv6 v4-mapped address is equal to its IPv4 counterpart
 static bool check_v4mapped(const TQ_UINT32* v6addr, TQ_UINT32 v4addr)
@@ -177,7 +177,7 @@ bool KIpAddress::setAddress(const void* raw, int version)
     return false;
 
   m_version = version;
-  if (raw != 0L)
+  if (raw)
     memcpy(m_data, raw, version == 4 ? 4 : 16);
   else
     memset(m_data, 0, 16);
@@ -235,7 +235,7 @@ struct our_sockaddr_in6
 // useful definitions
 #define MIN_SOCKADDR_LEN	sizeof(TQ_UINT16)
 #define SOCKADDR_IN_LEN		sizeof(sockaddr_in)
-#define MIN_SOCKADDR_IN6_LEN	((unsigned long) &(((our_sockaddr_in6*)0)->sin6_scope_id))
+#define MIN_SOCKADDR_IN6_LEN	((unsigned long) &(((our_sockaddr_in6*)nullptr)->sin6_scope_id))
 #define SOCKADDR_IN6_LEN	sizeof(our_sockaddr_in6)
 #define MIN_SOCKADDR_UN_LEN	(sizeof(TQ_UINT16) + sizeof(char))
 
@@ -270,14 +270,14 @@ public:
   TDESocketAddressData()
     : ref(this)
   {
-    addr.generic = 0L;
+    addr.generic = nullptr;
     curlen = 0;
     invalidate();
   }
 
   ~TDESocketAddressData()
   {
-    if (addr.generic != 0L)
+    if (addr.generic)
       free(addr.generic);
   }
 
@@ -309,7 +309,7 @@ public:
 	}
 
     // create new space
-    dup(0L, SOCKADDR_IN_LEN);
+    dup(nullptr, SOCKADDR_IN_LEN);
 
     addr.in->sin_family = AF_INET;
 #ifdef HAVE_STRUCT_SOCKADDR_SA_LEN
@@ -339,7 +339,7 @@ public:
 	}
 
     // make room
-    dup(0L, SOCKADDR_IN6_LEN);
+    dup(nullptr, SOCKADDR_IN6_LEN);
 #ifdef AF_INET6
     addr.in6->sin6_family = AF_INET6;
 #endif
@@ -384,7 +384,7 @@ void TDESocketAddressData::dup(const sockaddr* sa, TQ_UINT16 len, bool clear)
       addr.generic = (sockaddr*)realloc(addr.generic, curlen);
     }
 
-  if (sa != 0L)
+  if (sa)
     {
       memcpy(addr.generic, sa, len); // copy
 
@@ -443,8 +443,8 @@ TDESocketAddress::~TDESocketAddress()
   // prevent double-deletion, since we're already being deleted
   if (d)
     {
-      d->ref.KInetSocketAddress::d = 0L;
-      d->ref.KUnixSocketAddress::d = 0L;
+      d->ref.KInetSocketAddress::d = nullptr;
+      d->ref.KUnixSocketAddress::d = nullptr;
       delete d;
     }
 }
@@ -461,20 +461,20 @@ TDESocketAddress& TDESocketAddress::operator =(const TDESocketAddress& other)
 const sockaddr* TDESocketAddress::address() const
 {
   if (d->invalid())
-    return 0L;
+    return nullptr;
   return d->addr.generic;
 }
 
 sockaddr* TDESocketAddress::address()
 {
   if (d->invalid())
-    return 0L;
+    return nullptr;
   return d->addr.generic;
 }
 
 TDESocketAddress& TDESocketAddress::setAddress(const sockaddr* sa, TQ_UINT16 len)
 {
-  if (sa != 0L && len >= MIN_SOCKADDR_LEN)
+  if (sa && len >= MIN_SOCKADDR_LEN)
     d->dup(sa, len);
   else
     d->invalidate();
@@ -491,7 +491,7 @@ TQ_UINT16 TDESocketAddress::length() const
 
 TDESocketAddress& TDESocketAddress::setLength(TQ_UINT16 len)
 {
-  d->dup((sockaddr*)0L, len, false);
+  d->dup(nullptr, len, false);
 
   return *this;
 }
@@ -506,7 +506,7 @@ int TDESocketAddress::family() const
 TDESocketAddress& TDESocketAddress::setFamily(int family)
 {
   if (d->invalid())
-    d->dup((sockaddr*)0L, MIN_SOCKADDR_LEN);
+    d->dup(nullptr, MIN_SOCKADDR_LEN);
   d->addr.generic->sa_family = family;
 
   return *this;
@@ -984,7 +984,7 @@ TQString KUnixSocketAddress::pathname() const
 
 KUnixSocketAddress& KUnixSocketAddress::setPathname(const TQString& path)
 {
-  d->dup(0L, MIN_SOCKADDR_UN_LEN + path.length());
+  d->dup(nullptr, MIN_SOCKADDR_UN_LEN + path.length());
   d->addr.un->sun_family = AF_UNIX;
   strcpy(d->addr.un->sun_path, TQFile::encodeName(path));
 

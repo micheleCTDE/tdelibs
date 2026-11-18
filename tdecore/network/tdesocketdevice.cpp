@@ -69,7 +69,7 @@ public:
 
   inline TDESocketDevicePrivate()
   {
-    input = output = exception = 0L;
+    input = output = exception = nullptr;
     af = 0;
   }
 };
@@ -186,7 +186,7 @@ void TDESocketDevice::close()
       delete d->output;
       delete d->exception;
 
-      d->input = d->output = d->exception = 0L;
+      d->input = d->output = d->exception = nullptr;
 
       d->local.setFamily(AF_UNSPEC);
       d->peer.setFamily(AF_UNSPEC);
@@ -312,7 +312,7 @@ TDESocketDevice* TDESocketDevice::accept()
     {
       // can't accept without a socket
       setError(IO_AcceptError, NotCreated);
-      return 0L;
+      return nullptr;
     }
 
   struct sockaddr sa;
@@ -324,7 +324,7 @@ TDESocketDevice* TDESocketDevice::accept()
 	setError(IO_AcceptError, WouldBlock);
       else
 	setError(IO_AcceptError, UnknownError);
-      return NULL;
+      return nullptr;
     }
 
   return new TDESocketDevice(newfd);
@@ -382,7 +382,7 @@ TQ_LONG TDESocketDevice::waitForMore(int msecs, bool *timeout)
     return -1;			// there won't ever be anything to read...
 
   bool input;
-  if (!poll(&input, 0, 0, msecs, timeout))
+  if (!poll(&input, nullptr, nullptr, msecs, timeout))
     return -1;			// failed polling
 
   return bytesAvailable();
@@ -397,7 +397,7 @@ static int do_read_common(int sockfd, char *data, TQ_ULONG maxlen, TDESocketAddr
       retval = ::recvfrom(sockfd, data, maxlen, peek ? MSG_PEEK : 0, from->address(), &len);
     }
   else
-    retval = ::recvfrom(sockfd, data, maxlen, peek ? MSG_PEEK : 0, NULL, NULL);
+    retval = ::recvfrom(sockfd, data, maxlen, peek ? MSG_PEEK : 0, nullptr, nullptr);
 
   if (retval == -1)
     {
@@ -420,11 +420,11 @@ TQ_LONG TDESocketDevice::readBlock(char *data, TQ_ULONG maxlen)
   if (m_sockfd == -1)
     return -1;
 
-  if (maxlen == 0 || data == 0L)
+  if (maxlen == 0 || !data)
     return 0;			// can't read
 
   ssize_t retval;
-  int err = do_read_common(m_sockfd, data, maxlen, 0L, retval);
+  int err = do_read_common(m_sockfd, data, maxlen, nullptr, retval);
 
   if (err)
     {
@@ -441,7 +441,7 @@ TQ_LONG TDESocketDevice::readBlock(char *data, TQ_ULONG maxlen, TDESocketAddress
   if (m_sockfd == -1)
     return -1;			// nothing to do here
 
-  if (data == 0L || maxlen == 0)
+  if (!data || maxlen == 0)
     return 0;			// user doesn't want to read
 
   ssize_t retval;
@@ -462,11 +462,11 @@ TQ_LONG TDESocketDevice::peekBlock(char *data, TQ_ULONG maxlen)
   if (m_sockfd == -1)
     return -1;
 
-  if (maxlen == 0 || data == 0L)
+  if (maxlen == 0 || !data)
     return 0;			// can't read
 
   ssize_t retval;
-  int err = do_read_common(m_sockfd, data, maxlen, 0L, retval, true);
+  int err = do_read_common(m_sockfd, data, maxlen, nullptr, retval, true);
 
   if (err)
     {
@@ -483,7 +483,7 @@ TQ_LONG TDESocketDevice::peekBlock(char *data, TQ_ULONG maxlen, TDESocketAddress
   if (m_sockfd == -1)
     return -1;			// nothing to do here
 
-  if (data == 0L || maxlen == 0)
+  if (!data || maxlen == 0)
     return 0;			// user doesn't want to read
 
   ssize_t retval;
@@ -509,7 +509,7 @@ TQ_LONG TDESocketDevice::writeBlock(const char *data, TQ_ULONG len, const TDESoc
   if (m_sockfd == -1)
     return -1;			// can't write to unopen socket
 
-  if (data == 0L || len == 0)
+  if (!data || len == 0)
     return 0;			// nothing to be written
 
   ssize_t retval = ::sendto(m_sockfd, data, len, 0, to.address(), to.length());
@@ -618,7 +618,7 @@ TQSocketNotifier* TDESocketDevice::readNotifier() const
   if (m_sockfd == -1)
     {
       // socket doesn't exist; can't create notifier
-      return 0L;
+      return nullptr;
     }
 
   return d->input = createNotifier(TQSocketNotifier::Read);
@@ -636,7 +636,7 @@ TQSocketNotifier* TDESocketDevice::writeNotifier() const
   if (m_sockfd == -1)
     {
       // socket doesn't exist; can't create notifier
-      return 0L;
+      return nullptr;
     }
 
   return d->output = createNotifier(TQSocketNotifier::Write);
@@ -654,7 +654,7 @@ TQSocketNotifier* TDESocketDevice::exceptionNotifier() const
   if (m_sockfd == -1)
     {
       // socket doesn't exist; can't create notifier
-      return 0L;
+      return nullptr;
     }
 
   return d->exception = createNotifier(TQSocketNotifier::Exception);
@@ -721,7 +721,7 @@ bool TDESocketDevice::poll(bool *input, bool *output, bool *exception,
    */
 
   fd_set readfds, writefds, exceptfds;
-  fd_set *preadfds = 0L, *pwritefds = 0L, *pexceptfds = 0L;
+  fd_set *preadfds = nullptr, *pwritefds = nullptr, *pexceptfds = nullptr;
 
   if (input)
     {
@@ -747,7 +747,7 @@ bool TDESocketDevice::poll(bool *input, bool *output, bool *exception,
 
   int retval;
   if (timeout < 0)
-    retval = select(m_sockfd + 1, preadfds, pwritefds, pexceptfds, 0L);
+    retval = select(m_sockfd + 1, preadfds, pwritefds, pexceptfds, nullptr);
   else
     {
       // convert the milliseconds to timeval
@@ -791,7 +791,7 @@ bool TDESocketDevice::poll(int timeout, bool *timedout)
 TQSocketNotifier* TDESocketDevice::createNotifier(TQSocketNotifier::Type type) const
 {
   if (m_sockfd == -1)
-    return 0L;
+    return nullptr;
 
   return new TQSocketNotifier(m_sockfd, type);
 }
@@ -827,7 +827,7 @@ namespace
     operator T*() const { return obj; }
 
     bool isNull() const
-    { return obj == 0; }
+    { return obj == nullptr; }
   };
 }
 
@@ -839,7 +839,7 @@ static factoryMap factories;
 TDESocketDevice* TDESocketDevice::createDefault(TDESocketBase* parent)
 {
   TDESocketDevice* device = dynamic_cast<TDESocketDevice*>(parent);
-  if (device != 0L)
+  if (device)
     return device;
 
   KSocksSocketDevice::initSocks();
@@ -854,7 +854,7 @@ TDESocketDevice* TDESocketDevice::createDefault(TDESocketBase* parent)
 TDESocketDevice* TDESocketDevice::createDefault(TDESocketBase* parent, int capabilities)
 {
   TDESocketDevice* device = dynamic_cast<TDESocketDevice*>(parent);
-  if (device != 0L)
+  if (device)
     return device;
 
   TQMutexLocker locker(&defaultImplFactoryMutex);
@@ -864,7 +864,7 @@ TDESocketDevice* TDESocketDevice::createDefault(TDESocketBase* parent, int capab
       // found a match
       return it.data()->create(parent);
 
-  return 0L;			// no default
+  return nullptr;			// no default
 }
 
 TDESocketDeviceFactoryBase*

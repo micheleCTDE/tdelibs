@@ -545,7 +545,7 @@ public:
    *
    * @returns the number of bytes available
    */
-  virtual TQ_LONG waitForMore(int msecs, bool *timeout = 0L) = 0;
+  virtual TQ_LONG waitForMore(int msecs, bool *timeout = nullptr) = 0;
 
   /**
    * Reads data from the socket.

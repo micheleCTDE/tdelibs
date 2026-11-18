@@ -91,7 +91,7 @@ public:
      * manager.
      * @param parent the parent for the TQObject
      **/
-    KWinModule( TQObject* parent = 0 );
+    KWinModule( TQObject* parent = nullptr );
 
     /**
      * Destructor. Internal cleanup, nothing fancy.

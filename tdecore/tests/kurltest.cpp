@@ -82,7 +82,7 @@ void testAdjustPath()
 int main(int argc, char *argv[])
 {
   TDEApplication::disableAutoDcopRegistration();
-  TDECmdLineArgs::init( argc, argv, "kurltest", 0, 0, 0, 0 );
+  TDECmdLineArgs::init( argc, argv, "kurltest", nullptr, nullptr, nullptr, 0 );
   TDEApplication app( false, false );
 
   KURL::List lst;

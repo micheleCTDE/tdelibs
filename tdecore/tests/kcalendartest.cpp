@@ -22,9 +22,9 @@ static const char description[] = "KCalendarTest";
 
 static TDECmdLineOptions options[] =
 {
-  { "help", I18N_NOOP("Prints this help"), 0 },
-  { "type hijri|gregorian|jalali|hebrew", I18N_NOOP("Supported calendar types"), 0 },
-  { "date <date>", I18N_NOOP("Show day info"), 0 },
+  { "help", I18N_NOOP("Prints this help"), nullptr },
+  { "type hijri|gregorian|jalali|hebrew", I18N_NOOP("Supported calendar types"), nullptr },
+  { "date <date>", I18N_NOOP("Show day info"), nullptr },
 };
 
 int main(int argc, char **argv) {
@@ -34,9 +34,9 @@ int main(int argc, char **argv) {
 	
         TDEAboutData aboutData( "kcalendartest", "KCalendarTest" ,
                         "0.1", description, TDEAboutData::License_GPL,
-                        "(c) 2002, Carlos Moro", 0, 0,
+                        "(c) 2002, Carlos Moro", nullptr, nullptr,
                         "cfmoro@correo.uniovi.es");
-  	aboutData.addAuthor("Carlos Moro",0, "cfmoro@correo.uniovi.es");
+	aboutData.addAuthor("Carlos Moro",nullptr, "cfmoro@correo.uniovi.es");
 	
 
         TDECmdLineArgs::init( argc, argv, &aboutData );

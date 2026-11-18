@@ -824,7 +824,7 @@ class TDECORE_EXPORT TDEShortcut
 	/**
 	 * @internal
 	 */
-	TQString toStringInternal( const TDEShortcut* pcutDefault = 0 ) const;
+	TQString toStringInternal( const TDEShortcut* pcutDefault = nullptr ) const;
 
 	/**
 	 * Returns a null shortcut.

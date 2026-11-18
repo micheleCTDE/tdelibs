@@ -120,7 +120,7 @@ bool KUser::operator !=(const KUser& user) const {
 }
 
 void KUser::fillName(const char *name) {
-	fillPasswd(name ? ::getpwnam( name ) : 0);
+	fillPasswd(name ? ::getpwnam( name ) : nullptr);
 }
 
 void KUser::fillPasswd(struct passwd *p) {
@@ -336,7 +336,7 @@ bool KUserGroup::operator !=(const KUserGroup& user) const {
 }
 
 void KUserGroup::fillName(const char *name) {
-  fillGroup(name ? ::getgrnam( name ) : 0);
+  fillGroup(name ? ::getgrnam( name ) : nullptr);
 }
 
 void KUserGroup::fillGroup(struct group *p) {

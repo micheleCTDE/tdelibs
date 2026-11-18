@@ -63,7 +63,7 @@ static bool hasIPv6()
 #ifndef AF_INET6
   return false;
 #else
-  if (getenv("TDE_NO_IPV6") != 0L)
+  if (getenv("TDE_NO_IPV6"))
     return false;
 
   int fd = ::socket(AF_INET6, SOCK_STREAM, 0);
@@ -238,7 +238,7 @@ namespace
     unsigned buflen = 1024;
     int res;
     int my_h_errno;
-    char *buf = 0L;
+    char *buf = nullptr;
 
     // tqDebug("ResolveThread::run(): started threaded gethostbyname for %s (af = %d)", 
     //	   m_hostname.data(), m_af);
@@ -267,7 +267,7 @@ namespace
 				  &resultptr, &my_h_errno);
 	  }
 	else
-	  resultptr = 0;		// signal error
+	  resultptr = nullptr;		// signal error
 
 # elif defined(USE_GETHOSTBYNAME2)
 	// must lock mutex
@@ -282,10 +282,10 @@ namespace
 	    my_h_errno = h_errno;
 	  }
 	else
-	  resultptr = 0;
+	  resultptr = nullptr;
 # endif
 
-	if (resultptr != 0L)
+	if (resultptr)
 	  my_h_errno = 0;
 	// tqDebug("GetHostByNameThread::run(): gethostbyname for %s (af = %d) returned: %d",
 	//       m_hostname.data(), m_af, my_h_errno);
@@ -341,7 +341,7 @@ namespace
 	    return;
 	  }
       }
-    else if (he == 0L)
+	else if (!he)
       {
 	results.setError(KResolver::NoName);
 	return;			// this was an error
@@ -511,7 +511,7 @@ namespace
 
 	// if we are here, lookup succeeded
 	TQString canon;
-	const char *previous_canon = 0L;
+	const char *previous_canon = nullptr;
 
 	for (addrinfo* p = result; p; p = p->ai_next)
 	  {

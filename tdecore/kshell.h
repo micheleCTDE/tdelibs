@@ -90,7 +90,7 @@ namespace KShell {
      *  target, see Errors
      * @return a list of unquoted words or an empty list if an error occurred
      */
-    TDECORE_EXPORT TQStringList splitArgs( const TQString &cmd, int flags = 0, int *err = 0 );
+    TDECORE_EXPORT TQStringList splitArgs( const TQString &cmd, int flags = 0, int *err = nullptr );
 
     /**
      * Quotes and joins @p args together according to POSIX shell rules.

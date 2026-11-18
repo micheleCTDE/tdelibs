@@ -48,7 +48,7 @@ public:
   /**
    * Constructor.
    */
-  KMulticastSocketImpl(const TDESocketBase* = 0L);
+  KMulticastSocketImpl(const TDESocketBase* = nullptr);
 
   /**
    * Destructor

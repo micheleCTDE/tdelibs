@@ -30,10 +30,10 @@ void testkasciistricmp()
   assert( kasciistricmp( "test", "Test" ) == 0 );
   assert( kasciistricmp( "TeSt", "tEst" ) == 0 );
 
-  assert( kasciistricmp( 0, 0 ) == 0 );
+  assert( kasciistricmp( nullptr, nullptr ) == 0 );
   assert( kasciistricmp( "", "" ) == 0 );
-  assert( kasciistricmp( 0, "" ) < 0 );
-  assert( kasciistricmp( "", 0 ) > 0 );
+  assert( kasciistricmp( nullptr, "" ) < 0 );
+  assert( kasciistricmp( "", nullptr ) > 0 );
 
   assert( kasciistricmp( "", "foo" ) < 0 );
   assert( kasciistricmp( "foo", "" ) > 0 );
@@ -54,7 +54,7 @@ void testkasciistricmp()
 int main(int argc, char *argv[])
 {
   TDEApplication::disableAutoDcopRegistration();
-  TDECmdLineArgs::init( argc, argv, "kglobaltest", 0, 0, 0, 0 );
+  TDECmdLineArgs::init( argc, argv, "kglobaltest", nullptr, nullptr, nullptr, 0 );
   TDEApplication app( false, false );
 
   testkasciistricmp();

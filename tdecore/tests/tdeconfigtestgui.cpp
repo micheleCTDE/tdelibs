@@ -61,9 +61,9 @@
 
 TDEConfigTestView::TDEConfigTestView( TQWidget *parent, const char *name )
     : TQDialog( parent, name ),
-      pConfig( 0L ),
-      pFile( 0L ),
-      pStream( 0L )
+      pConfig( nullptr ),
+      pFile( nullptr ),
+      pStream( nullptr )
 {
   // Set the window caption/title
 
@@ -138,11 +138,11 @@ void TDEConfigTestView::appConfigEditReturnPressed()
 {
     // if there already was a config object, delete it and its associated data
     delete pConfig;
-    pConfig = 0L;
+    pConfig = nullptr;
     delete pFile;
-    pFile = 0L;
+    pFile = nullptr;
     delete pStream;
-    pStream = 0L;
+    pStream = nullptr;
 
   // create a new config object
   if( !pAppFileEdit->text().isEmpty() )

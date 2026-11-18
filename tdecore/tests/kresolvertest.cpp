@@ -102,7 +102,7 @@ bool try_ntop()
   ((unsigned char*)&in)[15] = 1;	// set this to be ::1
 
   printf("\tTrying to convert ::1 into string...");
-  if (inet_ntop(AF_INET6, &in, buf, sizeof(buf)) == NULL)
+  if (!inet_ntop(AF_INET6, &in, buf, sizeof(buf)))
     {
       printf("failed\n");
       return false;
@@ -214,7 +214,7 @@ bool testKernel()
   printf("succeeded\n");
 
   TDESocketAddress *ksin = KExtendedSocket::localAddress(sock);
-  if (ksin != NULL)
+  if (ksin)
     {
       printf("\tWe got socket %s\n", (const char*)ksin->pretty().latin1());
       delete ksin;
@@ -360,7 +360,7 @@ void go()
   /* Start with simple lookups */
   printf("Trying simple lookups\n"
 	 "All of the following look ups should work\n\n");
-  tryLookup(NULL, "/tmp/something");
+  tryLookup(nullptr, "/tmp/something");
   tryLookup("127.0.0.1", "80");
   tryLookup("localhost", "http");
 

@@ -37,7 +37,7 @@ class TDECORE_EXPORT KCalendarSystemJalali : public KCalendarSystem
 {
 public:
   /** Constructor. Just like KCalendarSystem::KCalendarSystem(). */
-  KCalendarSystemJalali(const TDELocale * locale = 0);
+  KCalendarSystemJalali(const TDELocale * locale = nullptr);
   virtual ~KCalendarSystemJalali();
 
 
@@ -59,7 +59,7 @@ public:
   virtual int daysInYear (const TQDate & date) const;
   virtual int daysInMonth (const TQDate & date) const;
   virtual int weeksInYear(int year) const;
-  virtual int weekNumber(const TQDate& date, int * yearNum = 0) const;
+  virtual int weekNumber(const TQDate& date, int * yearNum = nullptr) const;
 
   virtual TQString monthName (const TQDate & date, bool shortName = false ) const;
   virtual TQString monthNamePossessive(const TQDate & date, bool shortName = false ) const;

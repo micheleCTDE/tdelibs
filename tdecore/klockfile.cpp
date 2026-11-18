@@ -341,7 +341,7 @@ TDELockFile::LockResult TDELockFile::lock(int options)
         n = n * 2;
      
 #ifdef Q_OS_UNIX
-     select(0, 0, 0, 0, &tv);
+     select(0, nullptr, nullptr, nullptr, &tv);
 #else
      //TODO for win32
 #endif

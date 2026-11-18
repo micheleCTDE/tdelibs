@@ -71,7 +71,7 @@ int main(int argc, char **argv)
      if (!handle )
      {
         const char * ltdlError = lt_dlerror();
-        fprintf(stderr, "could not open %s: %s", libpath.data(), ltdlError != 0 ? ltdlError : "(null)" );
+        fprintf(stderr, "could not open %s: %s", libpath.data(), ltdlError ? ltdlError : "(null)" );
         exit(1);
      }  
 
@@ -82,7 +82,7 @@ int main(int argc, char **argv)
         if (!sym )
         {
            const char * ltdlError = lt_dlerror();
-           fprintf(stderr, "Could not find main: %s\n", ltdlError != 0 ? ltdlError : "(null)" );
+           fprintf(stderr, "Could not find main: %s\n", ltdlError ? ltdlError : "(null)" );
            exit(1);
         }
      }

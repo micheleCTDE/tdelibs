@@ -77,7 +77,7 @@ static void calculateGrabMasks()
 
 //----------------------------------------------------
 
-static TQValueList< TDEGlobalAccelPrivate* >* all_accels = 0;
+static TQValueList< TDEGlobalAccelPrivate* >* all_accels = nullptr;
 
 TDEGlobalAccelPrivate::TDEGlobalAccelPrivate()
 : TDEAccelBase( TDEAccelBase::NATIVE_KEYS )
@@ -85,7 +85,7 @@ TDEGlobalAccelPrivate::TDEGlobalAccelPrivate()
 , m_blockingDisabled( false )
 , m_suspended( false )
 {
-        if( all_accels == NULL )
+        if( !all_accels )
             all_accels = new TQValueList< TDEGlobalAccelPrivate* >;
         all_accels->append( this );
 	m_sConfigGroup = "Global Shortcuts";
@@ -102,7 +102,7 @@ TDEGlobalAccelPrivate::~TDEGlobalAccelPrivate()
         all_accels->remove( this );
         if( all_accels->count() == 0 ) {
             delete all_accels;
-            all_accels = NULL;
+            all_accels = nullptr;
         }
 }
 
@@ -114,7 +114,7 @@ void TDEGlobalAccelPrivate::setEnabled( bool bEnable )
 
 void TDEGlobalAccelPrivate::blockShortcuts( bool block )
 {
-        if( all_accels == NULL )
+        if( !all_accels )
             return;
         for( TQValueList< TDEGlobalAccelPrivate* >::ConstIterator it = all_accels->begin();
              it != all_accels->end();
@@ -151,11 +151,11 @@ bool TDEGlobalAccelPrivate::emitSignal( Signal )
 bool TDEGlobalAccelPrivate::connectKey( TDEAccelAction& action, const KKeyServer::Key& key )
 	{ return grabKey( key, true, &action ); }
 bool TDEGlobalAccelPrivate::connectKey( const KKeyServer::Key& key )
-	{ return grabKey( key, true, 0 ); }
+	{ return grabKey( key, true, nullptr ); }
 bool TDEGlobalAccelPrivate::disconnectKey( TDEAccelAction& action, const KKeyServer::Key& key )
 	{ return grabKey( key, false, &action ); }
 bool TDEGlobalAccelPrivate::disconnectKey( const KKeyServer::Key& key )
-	{ return grabKey( key, false, 0 ); }
+	{ return grabKey( key, false, nullptr ); }
 
 bool TDEGlobalAccelPrivate::grabKey( const KKeyServer::Key& key, bool bGrab, TDEAccelAction* pAction )
 {
@@ -309,7 +309,7 @@ void TDEGlobalAccelPrivate::fakeKeyPressed(unsigned int keyCode) {
                 static bool recursion_block = false;
                 if( !recursion_block ) {
                         recursion_block = true;
-		        TQPopupMenu* pMenu = createPopupMenu( 0, KKeySequence(key) );
+		        TQPopupMenu* pMenu = createPopupMenu( nullptr, KKeySequence(key) );
 		        connect( pMenu, TQ_SIGNAL(activated(int)), this, TQ_SLOT(slotActivated(int)) );
 		        pMenu->exec( TQPoint( 0, 0 ) );
 		        disconnect( pMenu, TQ_SIGNAL(activated(int)), this, TQ_SLOT(slotActivated(int)));
@@ -388,7 +388,7 @@ bool TDEGlobalAccelPrivate::x11KeyPress( const XEvent *pEvent )
                 static bool recursion_block = false;
                 if( !recursion_block ) {
                         recursion_block = true;
-		        TQPopupMenu* pMenu = createPopupMenu( 0, KKeySequence(key) );
+		        TQPopupMenu* pMenu = createPopupMenu( nullptr, KKeySequence(key) );
 		        connect( pMenu, TQ_SIGNAL(activated(int)), this, TQ_SLOT(slotActivated(int)) );
 		        pMenu->exec( TQPoint( 0, 0 ) );
 		        disconnect( pMenu, TQ_SIGNAL(activated(int)), this, TQ_SLOT(slotActivated(int)));
@@ -435,7 +435,7 @@ void TDEGlobalAccelPrivate::activate( TDEAccelAction* pAction, const KKeySequenc
 	} else {
                 int slot_id = pAction->objSlotPtr()->metaObject()->findSlot( normalizeSignalSlot( pAction->methodSlotPtr() ).data() + 1, true );
                 if( slot_id >= 0 )
-                    const_cast< TQObject* >( pAction->objSlotPtr())->tqt_invoke( slot_id, 0 );
+                    const_cast< TQObject* >( pAction->objSlotPtr())->tqt_invoke( slot_id, nullptr );
 	}
 }
 

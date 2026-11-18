@@ -39,7 +39,7 @@ public:
 KDEDModule::KDEDModule(const TQCString &name) : TQObject(), DCOPObject(name)
 {
    d = new KDEDModulePrivate;
-   d->objMap = 0;
+   d->objMap = nullptr;
    d->timeout = 0;
    connect(&(d->timer), TQ_SIGNAL(timeout()), this, TQ_SLOT(idle()));
 }
@@ -47,7 +47,7 @@ KDEDModule::KDEDModule(const TQCString &name) : TQObject(), DCOPObject(name)
 KDEDModule::~KDEDModule()
 {
    emit moduleDeleted(this);
-   delete d; d = 0;
+   delete d; d = nullptr;
 }
   
 void KDEDModule::setIdleTimeout(int secs)
@@ -69,7 +69,7 @@ void KDEDModule::insert(const TQCString &app, const TQCString &key, TDEShared *o
 
    // appKey acts as a placeholder
    KEntryKey appKey(app, 0);
-   d->objMap->replace(appKey, 0);
+   d->objMap->replace(appKey, nullptr);
 
    KEntryKey indexKey(app, key);
 
@@ -83,12 +83,12 @@ void KDEDModule::insert(const TQCString &app, const TQCString &key, TDEShared *o
 TDEShared * KDEDModule::find(const TQCString &app, const TQCString &key)
 {
    if (!d->objMap)
-      return 0;
+      return nullptr;
    KEntryKey indexKey(app, key);
 
    KDEDObjectMap::Iterator it = d->objMap->find(indexKey);
    if (it == d->objMap->end())
-      return 0;
+      return nullptr;
 
    return it.data().data();
 }

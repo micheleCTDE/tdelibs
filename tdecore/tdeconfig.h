@@ -162,7 +162,7 @@ public:
    * @param config optional config object to reuse
    * @since 3.2
    */
-  TDEConfig* copyTo(const TQString &file, TDEConfig *config=0) const;
+  TDEConfig* copyTo(const TQString &file, TDEConfig *config=nullptr) const;
 
   /**
    * Returns a lock file object for the configuration file or 0 if

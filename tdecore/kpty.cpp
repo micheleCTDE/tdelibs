@@ -306,7 +306,7 @@ bool KPty::open()
 #if defined(HAVE_OPENPTY)
   char cpty[16];
 
-  if (openpty(&d->masterFd, &d->slaveFd, cpty, NULL, &d->winSize) == 0) {
+  if (openpty(&d->masterFd, &d->slaveFd, cpty, nullptr, &d->winSize) == 0) {
     d->ttyName = cpty;
   } else {
     kdWarning(175) << "Can't open slave pseudo teletype" << endl;

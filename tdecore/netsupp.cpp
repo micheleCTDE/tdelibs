@@ -62,7 +62,7 @@
 #ifdef offsetof
 #undef offsetof
 #endif
-#define offsetof(TYPE, MEMBER) ((size_t) &((TYPE *)0)->MEMBER)
+#define offsetof(TYPE, MEMBER) ((size_t) &((TYPE *)nullptr)->MEMBER)
 
 /*
  * These constants tell the flags in KDE::resolverFlags
@@ -83,10 +83,10 @@ static void dofreeaddrinfo(struct addrinfo *ai)
   while (ai)
     {
       struct addrinfo *ai2 = ai;
-      if (ai->ai_canonname != NULL)
+      if (ai->ai_canonname)
 	free(ai->ai_canonname);
 
-      if (ai->ai_addr != NULL)
+      if (ai->ai_addr)
 	free(ai->ai_addr);
 
       ai = ai->ai_next;
@@ -98,7 +98,7 @@ void kde_freeaddrinfo(struct kde_addrinfo *ai)
 {
   if (ai->origin == KAI_LOCALUNIX)
     {
-      struct addrinfo *p, *last = NULL;
+      struct addrinfo *p, *last = nullptr;
       /* We've added one AF_UNIX socket in here, to the
        * tail of the linked list. We have to find it */
       for (p = ai->data; p; p = p->ai_next)
@@ -107,7 +107,7 @@ void kde_freeaddrinfo(struct kde_addrinfo *ai)
 	    {
 	      if (last)
 		{
-		  last->ai_next = NULL;
+		  last->ai_next = nullptr;
 		  freeaddrinfo(ai->data);
 		}
 	      dofreeaddrinfo(p);
@@ -131,11 +131,11 @@ make_unix(const char *name, const char *serv)
   int len;
 
   p = (addrinfo*)malloc(sizeof(*p));
-  if (p == NULL)
-    return NULL;
+  if (!p)
+    return nullptr;
   memset(p, 0, sizeof(*p));
 
-  if (name != NULL)
+  if (name)
     buf = name;
   else
     buf = serv;
@@ -146,11 +146,11 @@ make_unix(const char *name, const char *serv)
     len += 5;			// strlen("/tmp/");
 
   _sun = (sockaddr_un*)malloc(len);
-  if (_sun == NULL)
+  if (!_sun)
     {
       // Oops
       free(p);
-      return NULL;
+      return nullptr;
     }
 
   _sun->sun_family = AF_UNIX;
@@ -237,23 +237,23 @@ int kde_getaddrinfo(const char *name, const char *service,
 
   // allocate memory for results
   res = (kde_addrinfo*)malloc(sizeof(*res));
-  if (res == NULL)
+  if (!res)
     return EAI_MEMORY;
-  res->data = NULL;
+  res->data = nullptr;
   res->origin = KAI_SYSTEM;	// at first, it'll be only system data
 
-  struct addrinfo* last = NULL;
+  struct addrinfo* last = nullptr;
   
   // Skip the getaddrinfo call and the ipv6 check for a UNIX socket.
   if (hint && (hint->ai_family == PF_UNIX))
   {
-     if (service == NULL || *service == '\0')
+     if (!service || *service == '\0')
        goto out;		// can't be Unix if no service was requested
 
      // Unix sockets must be localhost
      // That is, either name is NULL or, if it's not, it must be empty,
      // "*" or "localhost"
-     if (name != NULL && !(name[0] == '\0' || (name[0] == '*' && name[1] == '\0') ||
+     if (name && !(name[0] == '\0' || (name[0] == '*' && name[1] == '\0') ||
 		strcmp("localhost", name) == 0))
        goto out;		// isn't localhost
 
@@ -272,7 +272,7 @@ int kde_getaddrinfo(const char *name, const char *service,
       // here we have modes 1 and 2 (no lookups)
       // this is shared code
       struct addrinfo our_hint;
-      if (hint != NULL)
+      if (hint)
 	{
 	  memcpy(&our_hint, hint, sizeof(our_hint));
 	  if (our_hint.ai_family == AF_UNSPEC)
@@ -298,19 +298,19 @@ int kde_getaddrinfo(const char *name, const char *service,
 
   // Now we have to check whether the user could want a Unix socket
 
-  if (service == NULL || *service == '\0')
+  if (!service || *service == '\0')
     goto out;			// can't be Unix if no service was requested
 
   // Unix sockets must be localhost
   // That is, either name is NULL or, if it's not, it must be empty,
   // "*" or "localhost"
-  if (name != NULL && !(name[0] == '\0' || (name[0] == '*' && name[1] == '\0') ||
+  if (name && !(name[0] == '\0' || (name[0] == '*' && name[1] == '\0') ||
 			strcmp("localhost", name) == 0))
     goto out;			// isn't localhost
 
   // Unix sockets can only be returned if the user asked for a PF_UNSPEC
   // or PF_UNIX socket type or gave us a NULL hint
-  if (hint != NULL && (hint->ai_family != PF_UNSPEC && hint->ai_family != PF_UNIX))
+  if (hint && hint->ai_family != PF_UNSPEC && hint->ai_family != PF_UNIX)
     goto out;			// user doesn't want Unix
 
   // If we got here, then it means that the user might be expecting Unix
@@ -328,13 +328,13 @@ int kde_getaddrinfo(const char *name, const char *service,
 
  do_unix:
   // So, give the user a PF_UNIX socket
-  p = make_unix(NULL, service);
-  if (p == NULL)
+  p = make_unix(nullptr, service);
+  if (!p)
     {
       err = EAI_MEMORY;
       goto out;
     }
-  if (hint != NULL)
+  if (hint)
     p->ai_socktype = hint->ai_socktype;
   if (p->ai_socktype == 0)
     p->ai_socktype = SOCK_STREAM; // default
@@ -348,7 +348,7 @@ int kde_getaddrinfo(const char *name, const char *service,
   return 0;
 
  out:
-  if (res->data != NULL)
+  if (res->data)
       freeaddrinfo(res->data);
   free(res);
   return err;
@@ -378,7 +378,7 @@ static int inet_lookup(const char *name, int portnum, int protonum,
 {
   struct addrinfo *q;
   struct hostent *h;
-  struct sockaddr **psa = NULL;
+  struct sockaddr **psa = nullptr;
   int len;
 
   // TODO
@@ -386,7 +386,7 @@ static int inet_lookup(const char *name, int portnum, int protonum,
 # ifdef AF_INET6
   if (hint->ai_family == AF_INET6)
     {
-      if (p != NULL)
+      if (p)
 	{
 	  *result = p;
 	  return 0;
@@ -396,16 +396,16 @@ static int inet_lookup(const char *name, int portnum, int protonum,
 # endif
 
   q = (addrinfo*)malloc(sizeof(*q));
-  if (q == NULL)
+  if (!q)
     {
       freeaddrinfo(p);
       return EAI_MEMORY;
     }
 
   h = gethostbyname(name);
-  if (h == NULL)
+  if (!h)
     {
-      if (p != NULL)
+      if (p)
 	{
 	  // There already is a suitable result
 	  *result = p;
@@ -440,7 +440,7 @@ static int inet_lookup(const char *name, int portnum, int protonum,
     {
       // We don't know what to do with these addresses
       // Or gethostbyname returned information we don't want
-      if (p != NULL)
+      if (p)
 	{
 	  *result = p;
 	  return 0;
@@ -455,7 +455,7 @@ static int inet_lookup(const char *name, int portnum, int protonum,
   q->ai_addrlen = len;
 
   q->ai_addr = (sockaddr*)malloc(len);
-  if (q->ai_addr == NULL)
+  if (!q->ai_addr)
     {
       free(q);
       freeaddrinfo(p);
@@ -489,7 +489,7 @@ static int inet_lookup(const char *name, int portnum, int protonum,
   if (hint->ai_flags & AI_CANONNAME)
     q->ai_canonname = strdup(h->h_name);
   else
-    q->ai_canonname = NULL;
+    q->ai_canonname = nullptr;
 
   q->ai_next = p;
   p = q;
@@ -498,7 +498,7 @@ static int inet_lookup(const char *name, int portnum, int protonum,
   for (psa = (sockaddr**)h->h_addr_list + 1; *psa; psa++)
     {
       q = (addrinfo*)malloc(sizeof(*q));
-      if (q == NULL)
+      if (!q)
 	{
 	  freeaddrinfo(p);
 	  return EAI_MEMORY;
@@ -506,7 +506,7 @@ static int inet_lookup(const char *name, int portnum, int protonum,
       memcpy(q, p, sizeof(*q));
 
       q->ai_addr = (sockaddr*)malloc(h->h_length);
-      if (q->ai_addr == NULL)
+      if (!q->ai_addr)
 	{
 	  freeaddrinfo(p);
 	  free(q);
@@ -537,7 +537,7 @@ static int inet_lookup(const char *name, int portnum, int protonum,
 	}
 # endif
 
-      if (q->ai_canonname != NULL)
+      if (q->ai_canonname)
 	q->ai_canonname = strdup(q->ai_canonname);
 
       q->ai_next = p;
@@ -557,7 +557,7 @@ static int make_inet(const char *name, int portnum, int protonum, struct addrinf
     {
       // This 'do' is here just so that we can 'break' out of it
 
-      if (name != NULL)
+      if (name)
 	{
 	  // first, try to use inet_pton before resolving
 	  // it will catch IP addresses given without having to go to lookup
@@ -568,7 +568,7 @@ static int make_inet(const char *name, int portnum, int protonum, struct addrinf
 	  struct in6_addr in6;
 
 	  if (hint->ai_family == AF_INET6 || (hint->ai_family == AF_UNSPEC &&
-					      strchr(name, ':') != NULL))
+					      strchr(name, ':')))
 	    {
 	      // yes, this is IPv6
 	      if (inet_pton(AF_INET6, name, &in6) != 1)
@@ -582,23 +582,23 @@ static int make_inet(const char *name, int portnum, int protonum, struct addrinf
 		}
 
 	      sin6 = (sockaddr_in6*)malloc(sizeof(*sin6));
-	      if (sin6 == NULL)
+	      if (!sin6)
 		{
 		  freeaddrinfo(p);
 		  return EAI_MEMORY;
 		}
 	      memcpy(&sin6->sin6_addr, &in6, sizeof(in6));
 
-	      if (strchr(name, '%') != NULL)
+	      if (strchr(name, '%'))
 		{
 		  errno = 0;
-		  sin6->sin6_scope_id = strtoul(strchr(name, '%') + 1, NULL, 10);
+		  sin6->sin6_scope_id = strtoul(strchr(name, '%') + 1, nullptr, 10);
 		  if (errno != 0)
 		    sin6->sin6_scope_id = 0; // no interface
 		}
 
 	      q = (addrinfo*)malloc(sizeof(*q));
-	      if (q == NULL)
+	      if (!q)
 		{
 		  freeaddrinfo(p);
 		  free(sin6);
@@ -617,7 +617,7 @@ static int make_inet(const char *name, int portnum, int protonum, struct addrinf
 	      q->ai_socktype = hint->ai_socktype;
 	      q->ai_protocol = protonum;
 	      q->ai_addrlen = sizeof(*sin6);
-	      q->ai_canonname = NULL;
+	      q->ai_canonname = nullptr;
 	      q->ai_addr = (sockaddr*)sin6;
 	      q->ai_next = p;
 
@@ -640,14 +640,14 @@ static int make_inet(const char *name, int portnum, int protonum, struct addrinf
 		}
 
 	      sin = (sockaddr_in*)malloc(sizeof(*sin));
-	      if (sin == NULL)
+	      if (!sin)
 		{
 		  freeaddrinfo(p);
 		  return EAI_MEMORY;
 		}
 
 	      q = (addrinfo*)malloc(sizeof(*q));
-	      if (q == NULL)
+	      if (!q)
 		{
 		  freeaddrinfo(p);
 		  free(sin);
@@ -666,7 +666,7 @@ static int make_inet(const char *name, int portnum, int protonum, struct addrinf
 	      q->ai_socktype = hint->ai_socktype;
 	      q->ai_protocol = protonum;
 	      q->ai_addrlen = sizeof(*sin);
-	      q->ai_canonname = NULL;
+	      q->ai_canonname = nullptr;
 	      q->ai_addr = (sockaddr*)sin;
 	      q->ai_next = p;
 	      *result = q;
@@ -680,7 +680,7 @@ static int make_inet(const char *name, int portnum, int protonum, struct addrinf
     } while (false);
 
   // This means localhost
-  if (name == NULL)
+  if (!name)
     {
       struct sockaddr_in *sin = (sockaddr_in*)malloc(sizeof(*sin));
 # ifdef AF_INET6
@@ -689,7 +689,7 @@ static int make_inet(const char *name, int portnum, int protonum, struct addrinf
 
       if (hint->ai_family == AF_INET || hint->ai_family == AF_UNSPEC)
 	{
-	  if (sin == NULL)
+	  if (!sin)
 	    {
 	      free(sin);
 	      freeaddrinfo(p);
@@ -698,7 +698,7 @@ static int make_inet(const char *name, int portnum, int protonum, struct addrinf
 
 	  // Do IPv4 first
 	  q = (addrinfo*)malloc(sizeof(*q));
-	  if (q == NULL)
+	  if (!q)
 	    {
 	      free(sin);
 	      freeaddrinfo(p);
@@ -719,7 +719,7 @@ static int make_inet(const char *name, int portnum, int protonum, struct addrinf
 	  q->ai_socktype = hint->ai_socktype;
 	  q->ai_protocol = protonum;
 	  q->ai_addrlen = sizeof(*sin);
-	  q->ai_canonname = NULL;
+	  q->ai_canonname = nullptr;
 	  q->ai_addr = (sockaddr*)sin;
 	  q->ai_next = p;
 	  p = q;
@@ -732,7 +732,7 @@ static int make_inet(const char *name, int portnum, int protonum, struct addrinf
 	{
 	  sin6 = (sockaddr_in6*)malloc(sizeof(*sin6));
 	  q = (addrinfo*)malloc(sizeof(*q));
-	  if (q == NULL || sin6 == NULL)
+	  if (!q || !sin6)
 	    {
 	      free(sin6);
 	      free(q);
@@ -758,7 +758,7 @@ static int make_inet(const char *name, int portnum, int protonum, struct addrinf
 	  q->ai_socktype = hint->ai_socktype;
 	  q->ai_protocol = protonum;
 	  q->ai_addrlen = sizeof(*sin6);
-	  q->ai_canonname = NULL;
+	  q->ai_canonname = nullptr;
 	  q->ai_addr = (sockaddr*)sin6;
 	  q->ai_next = p;
 	  p = q;
@@ -781,10 +781,10 @@ int getaddrinfo(const char *name, const char *serv,
   unsigned short portnum;	// remember to store in network byte order
   int protonum = IPPROTO_TCP;
   const char *proto = "tcp";
-  struct addrinfo *p = NULL;
+  struct addrinfo *p = nullptr;
 
   // Sanity checks:
-  if (hint == NULL || result == NULL)
+  if (!hint || !result)
     return EAI_BADFLAGS;
   if (hint->ai_family != AF_UNSPEC && hint->ai_family != AF_UNIX &&
       hint->ai_family != AF_INET
@@ -798,25 +798,25 @@ int getaddrinfo(const char *name, const char *serv,
     return EAI_SOCKTYPE;
 
   // Treat hostname of "*" as NULL, which means localhost
-  if (name != NULL && ((*name == '*' && name[1] == '\0') || *name == '\0'))
-    name = NULL;
+  if (name && ((*name == '*' && name[1] == '\0') || *name == '\0'))
+    name = nullptr;
   // Treat service of "*" as NULL, which I guess means no port (0)
-  if (serv != NULL && ((*serv == '*' && serv[1] == '\0') || *serv == '\0'))
-    serv = NULL;
+  if (serv && ((*serv == '*' && serv[1] == '\0') || *serv == '\0'))
+    serv = nullptr;
 
-  if (name == NULL && serv == NULL) // what the hell do you want?
+  if (!name && !serv) // what the hell do you want?
     return EAI_NONAME;
 
   // This is just to make it easier
-  if (name != NULL && strcmp(name, "localhost") == 0)
-     name = NULL;
+  if (name && strcmp(name, "localhost") == 0)
+     name = nullptr;
 
   // First, check for a Unix socket
   // family must be either AF_UNIX or AF_UNSPEC
   // either of name or serv must be set, the other must be NULL or empty
   if (hint->ai_family == AF_UNIX || hint->ai_family == AF_UNSPEC)
     {
-      if (name != NULL && serv != NULL)
+      if (name && serv)
 	{
 	  // This is not allowed
 	  if (hint->ai_family == AF_UNIX)
@@ -825,14 +825,14 @@ int getaddrinfo(const char *name, const char *serv,
       else
 	{
 	  p = make_unix(name, serv);
-	  if (p == NULL)
+	  if (!p)
 	    return EAI_MEMORY;
 
 	  p->ai_socktype = hint->ai_socktype;
 	  // If the name/service started with a slash, then this *IS*
 	  // only a Unix socket. Return.
-	  if (hint->ai_family == AF_UNIX || ((name != NULL && *name == '/') ||
-					      (serv != NULL && *serv == '/')))
+	  if (hint->ai_family == AF_UNIX || ((name && *name == '/') ||
+					      (serv && *serv == '/')))
 	    {
 	      *result = p;
 	      return 0;		// successful lookup
@@ -841,7 +841,7 @@ int getaddrinfo(const char *name, const char *serv,
     }
 
   // Lookup the service name, if required
-  if (serv != NULL)
+  if (serv)
     {
       char *tail;
       struct servent *sent;
@@ -857,9 +857,9 @@ int getaddrinfo(const char *name, const char *serv,
 	    }
 
 	  sent = getservbyname(serv, proto);
-	  if (sent == NULL)	// no service?
+	  if (!sent)	// no service?
 	    {
-	      if (p == NULL)
+	      if (!p)
 		return EAI_NONAME;
 	      else
 		return 0;	// a Unix socket available
@@ -898,7 +898,7 @@ char *gai_strerror(int errorcode)
   };
 
   if (errorcode > EAI_SYSTEM || errorcode < 0)
-    return NULL;
+    return nullptr;
 
   static char buffer[200];
   strcpy(buffer, i18n(messages[errorcode]).local8Bit());
@@ -907,14 +907,14 @@ char *gai_strerror(int errorcode)
 
 static void findport(unsigned short port, char *serv, size_t servlen, int flags)
 {
-  if (serv == NULL)
+  if (!serv)
     return;
 
   if ((flags & NI_NUMERICSERV) == 0)
     {
       struct servent *sent;
       sent = getservbyport(ntohs(port), flags & NI_DGRAM ? "udp" : "tcp");
-      if (sent != NULL && servlen > strlen(sent->s_name))
+      if (sent && servlen > strlen(sent->s_name))
 	{
 	  strcpy(serv, sent->s_name);
 	  return;
@@ -936,7 +936,7 @@ int getnameinfo(const struct sockaddr *sa, ksocklen_t salen,
       const sockaddr_in6 *sin6;
   } s;
 
-  if ((host == NULL || hostlen == 0) && (serv == NULL || servlen == 0))
+  if ((!host || hostlen == 0) && (!serv || servlen == 0))
     return 1;
 
   s.sa = sa;
@@ -945,9 +945,9 @@ int getnameinfo(const struct sockaddr *sa, ksocklen_t salen,
       if (salen < offsetof(struct sockaddr_un, sun_path) + strlen(s._sun->sun_path) + 1)
 	return 1;		// invalid socket
 
-      if (servlen && serv != NULL)
+      if (servlen && serv)
 	*serv = '\0';
-      if (host != NULL && hostlen > strlen(s._sun->sun_path))
+      if (host && hostlen > strlen(s._sun->sun_path))
 	strcpy(host, s._sun->sun_path);
 
       return 0;
@@ -964,11 +964,11 @@ int getnameinfo(const struct sockaddr *sa, ksocklen_t salen,
 	  // have to do lookup
 	  struct hostent *h = gethostbyaddr((const char*)&s.sin->sin_addr, sizeof(s.sin->sin_addr),
 					    AF_INET);
-	  if (h == NULL && flags & NI_NAMEREQD)
+	  if (!h && flags & NI_NAMEREQD)
 	    return 1;
-	  else if (h == NULL)
+	  else if (!h)
 	    inet_ntop(AF_INET, &s.sin->sin_addr, host, hostlen);
-	  else if (host != NULL && hostlen > strlen(h->h_name))
+	  else if (host && hostlen > strlen(h->h_name))
 	    strcpy(host, h->h_name);
 	  else
 	    return 1;		// error
@@ -989,11 +989,11 @@ int getnameinfo(const struct sockaddr *sa, ksocklen_t salen,
 	  // have to do lookup
 	  struct hostent *h = gethostbyaddr((const char*)&s.sin->sin_addr, sizeof(s.sin->sin_addr),
 					    AF_INET6);
-	  if (h == NULL && flags & NI_NAMEREQD)
+	  if (!h && flags & NI_NAMEREQD)
 	    return 1;
-	  else if (h == NULL)
+	  else if (!h)
 	    inet_ntop(AF_INET6, &s.sin6->sin6_addr, host, hostlen);
-	  else if (host != NULL && hostlen > strlen(h->h_name))
+	  else if (host && hostlen > strlen(h->h_name))
 	    strcpy(host, h->h_name);
 	  else
 	    return 1;		// error
@@ -1036,14 +1036,14 @@ const char* inet_ntop(int af, const void *cp, char *buf, size_t len)
 	}
 
       errno = ENOSPC;
-      return NULL;		// failed
+      return nullptr;		// failed
     }
 
 # ifdef AF_INET6
   if (af == AF_INET6)
     {
       TQ_UINT16 *p = (TQ_UINT16*)data;
-      TQ_UINT16 *longest = NULL, *cur = NULL;
+      TQ_UINT16 *longest = nullptr, *cur = nullptr;
       int longest_length = 0, cur_length;
       int i;
 
@@ -1055,16 +1055,16 @@ const char* inet_ntop(int af, const void *cp, char *buf, size_t len)
 	{
 	  // find the longest sequence of zeroes
 	  for (i = 0; i < 8; i++)
-	    if (cur == NULL && p[i] == 0)
+	    if (!cur && p[i] == 0)
 	      {
 		// a zero, start the sequence
 		cur = p + i;
 		cur_length = 1;
 	      }
-	    else if (cur != NULL && p[i] == 0)
+	    else if (cur && p[i] == 0)
 	      // part of the sequence
 	      cur_length++;
-	    else if (cur != NULL && p[i] != 0)
+	    else if (cur && p[i] != 0)
 	      {
 		// end of the sequence
 		if (cur_length > longest_length)
@@ -1072,9 +1072,9 @@ const char* inet_ntop(int af, const void *cp, char *buf, size_t len)
 		    longest_length = cur_length;
 		    longest = cur;
 		  }
-		cur = NULL;		// restart sequence
+		cur = nullptr;		// restart sequence
 	      }
-	  if (cur != NULL && cur_length > longest_length)
+	  if (cur && cur_length > longest_length)
 	    {
 	      longest_length = cur_length;
 	      longest = cur;
@@ -1105,12 +1105,12 @@ const char* inet_ntop(int af, const void *cp, char *buf, size_t len)
 	}
 
       errno = ENOSPC;
-      return NULL;
+      return nullptr;
     }
 # endif
 
   errno = EAFNOSUPPORT;
-  return NULL;			// a family we don't know about
+  return nullptr;			// a family we don't know about
 }
 
 #else	// HAVE_INET_NTOP
@@ -1149,7 +1149,7 @@ int inet_pton(int af, const char *cp, void *buf)
       TQ_UINT16 addr[8];
       const char *p = cp;
       int n = 0, start = 8;
-      bool has_v4 = strchr(p, '.') != NULL;
+      bool has_v4 = strchr(p, '.') != nullptr;
 
       memset(addr, 0, sizeof(addr));
 

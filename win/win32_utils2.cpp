@@ -51,14 +51,14 @@ TQString getWin32RegistryValue(HKEY key, const TQString &subKey, const TQString 
 		FAILURE;
 	}
 
-	if (ERROR_SUCCESS != RegQueryValueEx(hKey, item.ucs2(), NULL, NULL, NULL, &dwSize))
+	if (ERROR_SUCCESS != RegQueryValueEx(hKey, item.ucs2(), nullptr, nullptr, nullptr, &dwSize))
 	{
 		FAILURE;
 	}
 
 	lszValue = new TCHAR[dwSize];
 
-	if (ERROR_SUCCESS != RegQueryValueEx(hKey, item.ucs2(), NULL, &dwType, (LPBYTE)lszValue, &dwSize))
+	if (ERROR_SUCCESS != RegQueryValueEx(hKey, item.ucs2(), nullptr, &dwType, (LPBYTE)lszValue, &dwSize))
 	{
 		delete[] lszValue;
 		FAILURE;

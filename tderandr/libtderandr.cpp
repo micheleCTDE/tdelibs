@@ -66,7 +66,7 @@ TQString exec(const char * cmd) {
 	char buffer[128];
 	TQString result = "";
 	while(!feof(pipe)) {
-		if(fgets(buffer, 128, pipe) != NULL) {
+		if(fgets(buffer, 128, pipe)) {
 			result += buffer;
 		}
 	}
@@ -80,15 +80,15 @@ TQString capitalizeString(TQString in) {
 }
 
 TQString KRandrSimpleAPI::getIccFileName(TQString profileName, TQString screenName, TQString kde_confdir) {
-	KSimpleConfig *t_config = NULL;
-	KSimpleConfig *t_systemconfig = NULL;
+	KSimpleConfig *t_config = nullptr;
+	KSimpleConfig *t_systemconfig = nullptr;
 	int t_numberOfProfiles;
 	TQStringList t_cfgProfiles;
 	TQString retval;
 
-	if ((profileName != NULL) && (profileName != "")) {
+	if (!profileName.isEmpty()) {
 		t_config = new KSimpleConfig( TQString::fromLatin1( "kiccconfigrc" ));
-		t_config->setGroup(NULL);
+		t_config->setGroup(nullptr);
 		if (t_config->readBoolEntry("EnableICC", false) == true) {
 			t_config->setGroup(profileName);
 			retval = t_config->readEntry(screenName);
@@ -100,7 +100,7 @@ TQString KRandrSimpleAPI::getIccFileName(TQString profileName, TQString screenNa
 	}
 	else {
 		t_systemconfig = new KSimpleConfig( kde_confdir + TQString("/kicc/kiccconfigrc") );
-		t_systemconfig->setGroup(NULL);
+		t_systemconfig->setGroup(nullptr);
 		if (t_systemconfig->readBoolEntry("EnableICC", false) == true) {
 			retval = t_systemconfig->readEntry("ICCFile");
 		}
@@ -135,7 +135,7 @@ TQString KRandrSimpleAPI::applyIccFile(TQString screenName, TQString fileName) {
 			screenNumber = -1;
 			randr_display = tqt_xdisplay();
 			randr_screen_info = read_screen_info(randr_display);
-			if (randr_screen_info == NULL) {
+			if (!randr_screen_info) {
 				return "";
 			}
 			j=0;
@@ -166,7 +166,7 @@ TQString KRandrSimpleAPI::applyIccFile(TQString screenName, TQString fileName) {
 			xcalib_result[0]=0;
 
 			icc_command = TQString("xcalib \"%1\"").arg(fileName);
-			if ((pipe_xcalib = popen(icc_command.ascii(), "r")) == NULL)
+			if (!(pipe_xcalib = popen(icc_command.ascii(), "r")))
 			{
 				printf("Xcalib pipe error\n [xcalib apply]");
 			}
@@ -204,7 +204,7 @@ TQString KRandrSimpleAPI::applyIccFile(TQString screenName, TQString fileName) {
 			screenNumber = -1;
 			randr_display = tqt_xdisplay();
 			randr_screen_info = read_screen_info(randr_display);
-			if (randr_screen_info == NULL) {
+			if (!randr_screen_info) {
 				return "";
 			}
 			j=0;
@@ -235,7 +235,7 @@ TQString KRandrSimpleAPI::applyIccFile(TQString screenName, TQString fileName) {
 			xcalib_result[0]=0;
 
 			icc_command = TQString("xcalib -c");
-			if ((pipe_xcalib = popen(icc_command.ascii(), "r")) == NULL)
+			if (!(pipe_xcalib = popen(icc_command.ascii(), "r")))
 			{
 				printf("Xcalib pipe error\n [xcalib clear]");
 			}
@@ -277,7 +277,7 @@ TQString KRandrSimpleAPI::applyIccConfiguration(TQString profileName, TQString k
 	if (isValid() == true) {
 		randr_display = tqt_xdisplay();
 		randr_screen_info = read_screen_info(randr_display);
-		if (randr_screen_info == NULL) {
+		if (!randr_screen_info) {
 			return "";
 		}
 		for (i = 0; i < randr_screen_info->n_output; i++) {
@@ -389,8 +389,8 @@ TQString KRandrSimpleAPI::applySystemWideIccConfiguration(TQString kde_confdir) 
 	int i;
 	xcalib_result[0]=0;
 
-	icc_command = TQString("xcalib \"%1\"").arg(getIccFileName(NULL, "Default", kde_confdir));
-	if ((pipe_xcalib = popen(icc_command.ascii(), "r")) == NULL)
+	icc_command = TQString("xcalib \"%1\"").arg(getIccFileName(TQString::null, "Default", kde_confdir));
+	if (!(pipe_xcalib = popen(icc_command.ascii(), "r")))
 	{
 		printf("Xcalib pipe error [xcalib apply]\n");
 	}
@@ -426,7 +426,7 @@ TQStringList KRandrSimpleAPI::getDisplayConfigurationProfiles(TQString kde_confd
 		TQFileInfoListIterator it(*list);
 		TQFileInfo *fi;
 
-		while ((fi = it.current()) != 0) {
+		while ((fi = it.current()) != nullptr) {
 			if (fi->fileName() != "default") {
 				ret.append(fi->fileName());
 			}
@@ -701,12 +701,12 @@ bool KRandrSimpleAPI::applyDisplayConfiguration(TQPtrList<SingleScreenData> scre
 			}
 			
 			if(xrandr_command_output.startsWith("xrandr: Failed to get size of gamma for output")) {
-				KMessageBox::sorry(0, xrandr_command_output, i18n("Setting gamma failed."));
+				KMessageBox::sorry(nullptr, xrandr_command_output, i18n("Setting gamma failed."));
 			} else if (xrandr_command_output != "") {
 				applyDisplayConfiguration(oldconfig, false, kde_confdir);
 				accepted = false;
 				destroyScreenInformationObject(oldconfig);
-				KMessageBox::sorry(0, xrandr_command_output, i18n("XRandR encountered a problem"));
+				KMessageBox::sorry(nullptr, xrandr_command_output, i18n("XRandR encountered a problem"));
 				return accepted;
 			}
 		}
@@ -1054,7 +1054,7 @@ void KRandrSimpleAPI::applyHotplugRules(TQString kde_confdir) {
 	int j;
 	TQString bestRule;
 	int bestRuleMatchCount = 0;
-	SingleScreenData *screendata = NULL;
+	SingleScreenData *screendata = nullptr;
 	HotPlugRulesList::Iterator it;
 	for (it=rules.begin(); it != rules.end(); ++it) {
 		// Compare each rule against the current display configuration
@@ -1231,7 +1231,7 @@ TQPtrList<SingleScreenData> KRandrSimpleAPI::readCurrentDisplayConfiguration() {
 
 			// Get resolutions
 			bool screen_active;
-			RandRScreen *cur_screen = 0;
+			RandRScreen *cur_screen = nullptr;
 			if (RR_Disconnected == randr_screen_info->outputs[i]->info->connection) {
 				// Output DISCONNECTED
 				screen_active = false;
@@ -1502,7 +1502,7 @@ TQString KRandrSimpleAPI::clearIccConfiguration() {
 	xcalib_result[0]=0;
 
 	icc_command = TQString("xcalib -c");
-	if ((pipe_xcalib = popen(icc_command.ascii(), "r")) == NULL)
+	if (!(pipe_xcalib = popen(icc_command.ascii(), "r")))
 	{
 		printf("Xcalib pipe error [xcalib clear]\n");
 	}

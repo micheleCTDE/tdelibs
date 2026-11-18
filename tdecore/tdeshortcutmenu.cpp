@@ -37,7 +37,7 @@ TDEShortcutMenu::TDEShortcutMenu( TQWidget* pParent, TDEAccelActions* pActions, 
 	TQFont fontTitle = TDEGlobalSettings::menuFont();
 	fontTitle.setBold( true );
 	
-	pTitle = new TQLabel( "", (TQWidget*)0 );
+	pTitle = new TQLabel( "", nullptr );
 	pTitle->setFont( fontTitle );
 	pTitle->setFrameShape( TQFrame::Panel );	
 	

@@ -47,9 +47,9 @@ extern "C"
 
 static const TDECmdLineOptions options[] =
 {
-  { "setup", I18N_NOOP("Setup screen saver"), 0 },
-  { "window-id wid", I18N_NOOP("Run in the specified XWindow"), 0 },
-  { "root", I18N_NOOP("Run in the root XWindow"), 0 },
+  { "setup", I18N_NOOP("Setup screen saver"), nullptr },
+  { "window-id wid", I18N_NOOP("Run in the specified XWindow"), nullptr },
+  { "root", I18N_NOOP("Run in the root XWindow"), nullptr },
   { "demo", I18N_NOOP("Start screen saver in demo mode"), "default"},
   TDECmdLineLastOption
 };
@@ -111,7 +111,7 @@ TDE_EXPORT int main(int argc, char *argv[])
     TDEGlobal::locale()->insertCatalogue("klock");
     TDEGlobal::locale()->insertCatalogue("tdescreensaver");
 
-    DemoWindow *demoWidget = 0;
+    DemoWindow *demoWidget = nullptr;
     Window saveWin = 0;
     KScreenSaver *target;
 

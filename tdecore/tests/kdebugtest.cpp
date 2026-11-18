@@ -37,7 +37,7 @@ public:
     kdError(1202) << "Error !!!" << endl;
     kdError() << "Error with no area" << endl;
 
-    kdDebug() << "Printing a null TQWidget pointer: " << (TQWidget*)0 << endl;
+    kdDebug() << "Printing a null TQWidget pointer: " << static_cast<TQWidget *>(nullptr) << endl;
 
     kdDebug() << "char " << '^' << " " << char(26) << endl;
     TQPoint p(0,9);
@@ -88,7 +88,7 @@ public:
 int main(int argc, char** argv)
 {
   TQApplication app(argc, argv);
-  TestWidget widget(0, "NoNameWidget");
+  TestWidget widget(nullptr, "NoNameWidget");
   widget.setGeometry(45, 54, 120, 80);
   widget.show();
   app.setMainWidget(&widget);

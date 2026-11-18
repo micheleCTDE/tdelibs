@@ -157,7 +157,7 @@ const unsigned long netwm_sendevent_mask = (SubstructureRedirectMask|
 const long MAX_PROP_SIZE = 100000;
 
 static char *nstrdup(const char *s1) {
-    if (! s1) return (char *) 0;
+    if (! s1) return nullptr;
 
     int l = strlen(s1) + 1;
     char *s2 = new char[l];
@@ -167,7 +167,7 @@ static char *nstrdup(const char *s1) {
 
 
 static char *nstrndup(const char *s1, int l) {
-    if (! s1 || l == 0) return (char *) 0;
+    if (! s1 || l == 0) return nullptr;
 
     char *s2 = new char[l+1];
     strncpy(s2, s1, l);
@@ -177,7 +177,7 @@ static char *nstrndup(const char *s1, int l) {
 
 
 static Window *nwindup(Window *w1, int n) {
-    if (! w1 || n == 0) return (Window *) 0;
+    if (! w1 || n == 0) return nullptr;
 
     Window *w2 = new Window[n];
     while (n--)	w2[n] = w1[n];
@@ -461,7 +461,7 @@ static void readIcon(Display* display, Window window, Atom property, NETRArray<N
     Atom type_ret;
     int format_ret;
     unsigned long nitems_ret = 0, after_ret = 0;
-    unsigned char *data_ret = 0;
+    unsigned char *data_ret = nullptr;
 
     // reset
     for (int i = 0; i < icons.size(); i++)
@@ -470,7 +470,7 @@ static void readIcon(Display* display, Window window, Atom property, NETRArray<N
     icon_count = 0;
 
     // allocate buffers
-    unsigned char *buffer = 0;
+    unsigned char *buffer = nullptr;
     unsigned long offset = 0;
     unsigned long buffer_offset = 0;
     unsigned long bufsize = 0;
@@ -619,9 +619,9 @@ NETRootInfo::NETRootInfo(Display *display, Window supportWindow, const char *wmN
     p->supportwindow = supportWindow;
     p->number_of_desktops = p->current_desktop = 0;
     p->active = None;
-    p->clients = p->stacking = p->virtual_roots = (Window *) 0;
+    p->clients = p->stacking = p->virtual_roots = nullptr;
     p->clients_count = p->stacking_count = p->virtual_roots_count = 0;
-    p->kde_system_tray_windows = 0;
+    p->kde_system_tray_windows = nullptr;
     p->kde_system_tray_windows_count = 0;
     p->showing_desktop = false;
     p->desktop_layout_orientation = OrientationHorizontal;
@@ -671,9 +671,9 @@ NETRootInfo::NETRootInfo(Display *display, Window supportWindow, const char *wmN
     p->supportwindow = supportWindow;
     p->number_of_desktops = p->current_desktop = 0;
     p->active = None;
-    p->clients = p->stacking = p->virtual_roots = (Window *) 0;
+    p->clients = p->stacking = p->virtual_roots = nullptr;
     p->clients_count = p->stacking_count = p->virtual_roots_count = 0;
-    p->kde_system_tray_windows = 0;
+    p->kde_system_tray_windows = nullptr;
     p->kde_system_tray_windows_count = 0;
     p->showing_desktop = false;
     setDefaultProperties();
@@ -703,7 +703,7 @@ NETRootInfo::NETRootInfo(Display *display, const unsigned long properties[], int
     p = new NETRootInfoPrivate;
     p->ref = 1;
 
-    p->name = 0;
+    p->name = nullptr;
 
     p->display = display;
 
@@ -720,9 +720,9 @@ NETRootInfo::NETRootInfo(Display *display, const unsigned long properties[], int
     p->supportwindow = None;
     p->number_of_desktops = p->current_desktop = 0;
     p->active = None;
-    p->clients = p->stacking = p->virtual_roots = (Window *) 0;
+    p->clients = p->stacking = p->virtual_roots = nullptr;
     p->clients_count = p->stacking_count = p->virtual_roots_count = 0;
-    p->kde_system_tray_windows = 0;
+    p->kde_system_tray_windows = nullptr;
     p->kde_system_tray_windows_count = 0;
     p->showing_desktop = false;
     p->desktop_layout_orientation = OrientationHorizontal;
@@ -764,7 +764,7 @@ NETRootInfo::NETRootInfo(Display *display, unsigned long properties, int screen,
     p = new NETRootInfoPrivate;
     p->ref = 1;
 
-    p->name = 0;
+    p->name = nullptr;
 
     p->display = display;
 
@@ -781,9 +781,9 @@ NETRootInfo::NETRootInfo(Display *display, unsigned long properties, int screen,
     p->supportwindow = None;
     p->number_of_desktops = p->current_desktop = 0;
     p->active = None;
-    p->clients = p->stacking = p->virtual_roots = (Window *) 0;
+    p->clients = p->stacking = p->virtual_roots = nullptr;
     p->clients_count = p->stacking_count = p->virtual_roots_count = 0;
-    p->kde_system_tray_windows = 0;
+    p->kde_system_tray_windows = nullptr;
     p->kde_system_tray_windows_count = 0;
     p->showing_desktop = false;
     p->desktop_layout_orientation = OrientationHorizontal;
@@ -1038,7 +1038,7 @@ void NETRootInfo::setDesktopName(int desktop, const char *desktopName) {
 	num = ((p->number_of_desktops > p->desktop_names.size()) ?
 	       p->number_of_desktops : p->desktop_names.size());
     for (i = 0, proplen = 0; i < num; i++)
-	proplen += (p->desktop_names[i] != 0 ? strlen(p->desktop_names[i])+1 : 1 );
+	proplen += (p->desktop_names[i] ? strlen(p->desktop_names[i])+1 : 1 );
 
     char *prop = new char[proplen], *propp = prop;
 
@@ -2278,7 +2278,7 @@ void NETRootInfo::update( const unsigned long dirty_props[] )
 	        removeClient(p->clients[i]);
             p->clients_count = 0;
             delete[] p->clients;
-            p->clients = NULL;
+            p->clients = nullptr;
         }
 
 #ifdef    NETWMDEBUG
@@ -2346,14 +2346,14 @@ void NETRootInfo::update( const unsigned long dirty_props[] )
                 removeSystemTrayWin(p->kde_system_tray_windows[i]);
             p->kde_system_tray_windows_count = 0;
 	    delete [] p->kde_system_tray_windows;
-            p->kde_system_tray_windows = NULL;
+            p->kde_system_tray_windows = nullptr;
         }
     }
 
     if (dirty & ClientListStacking) {
         p->stacking_count = 0;
         delete[] p->stacking;
-        p->stacking = NULL;
+        p->stacking = nullptr;
 	if (XGetWindowProperty(p->display, p->root, net_client_list_stacking,
 			       0, MAX_PROP_SIZE, False, XA_WINDOW, &type_ret,
 			       &format_ret, &nitems_ret, &unused, &data_ret)
@@ -2552,7 +2552,7 @@ void NETRootInfo::update( const unsigned long dirty_props[] )
     if (dirty & SupportingWMCheck) {
         p->supportwindow = None;
         delete[] p->name;
-        p->name = NULL;
+        p->name = nullptr;
 	if (XGetWindowProperty(p->display, p->root, net_supporting_wm_check,
 			       0l, 1l, False, XA_WINDOW, &type_ret, &format_ret,
 			       &nitems_ret, &unused, &data_ret)
@@ -2587,7 +2587,7 @@ void NETRootInfo::update( const unsigned long dirty_props[] )
     if (dirty & VirtualRoots) {
         p->virtual_roots_count = 0;
         delete[] p->virtual_roots;
-        p->virtual_roots = NULL;
+        p->virtual_roots = nullptr;
 	if (XGetWindowProperty(p->display, p->root, net_virtual_roots,
 			       0, MAX_PROP_SIZE, False, XA_WINDOW, &type_ret,
 			       &format_ret, &nitems_ret, &unused, &data_ret)
@@ -2776,7 +2776,7 @@ NETRect NETRootInfo::workArea(int desktop) const {
 
 const char *NETRootInfo::desktopName(int desktop) const {
     if (desktop < 1) {
-	return 0;
+	return nullptr;
     }
 
     return p->desktop_names[desktop - 1];
@@ -2847,21 +2847,21 @@ NETWinInfo::NETWinInfo(Display *display, Window window, Window rootWindow,
     p->mapping_state_dirty = True;
     p->state = 0;
     p->types[ 0 ] = Unknown;
-    p->name = (char *) 0;
-    p->visible_name = (char *) 0;
-    p->icon_name = (char *) 0;
-    p->visible_icon_name = (char *) 0;
+    p->name = nullptr;
+    p->visible_name = nullptr;
+    p->icon_name = nullptr;
+    p->visible_icon_name = nullptr;
     p->desktop = p->pid = p->handled_icons = 0;
     p->user_time = -1U;
-    p->startup_id = NULL;
+    p->startup_id = nullptr;
     p->transient_for = None;
     p->window_group = None;
     p->allowed_actions = 0;
     p->has_net_support = false;
-    p->class_class = (char*) 0;
-    p->class_name = (char*) 0;
-    p->role = (char*) 0;
-    p->client_machine = (char*) 0;
+    p->class_class = nullptr;
+    p->class_name = nullptr;
+    p->role = nullptr;
+    p->client_machine = nullptr;
 
     // p->strut.left = p->strut.right = p->strut.top = p->strut.bottom = 0;
     // p->frame_strut.left = p->frame_strut.right = p->frame_strut.top =
@@ -2909,21 +2909,21 @@ NETWinInfo::NETWinInfo(Display *display, Window window, Window rootWindow,
     p->mapping_state_dirty = True;
     p->state = 0;
     p->types[ 0 ] = Unknown;
-    p->name = (char *) 0;
-    p->visible_name = (char *) 0;
-    p->icon_name = (char *) 0;
-    p->visible_icon_name = (char *) 0;
+    p->name = nullptr;
+    p->visible_name = nullptr;
+    p->icon_name = nullptr;
+    p->visible_icon_name = nullptr;
     p->desktop = p->pid = p->handled_icons = 0;
     p->user_time = -1U;
-    p->startup_id = NULL;
+    p->startup_id = nullptr;
     p->transient_for = None;
     p->window_group = None;
     p->allowed_actions = 0;
     p->has_net_support = false;
-    p->class_class = (char*) 0;
-    p->class_name = (char*) 0;
-    p->role = (char*) 0;
-    p->client_machine = (char*) 0;
+    p->class_class = nullptr;
+    p->class_name = nullptr;
+    p->role = nullptr;
+    p->client_machine = nullptr;
 
     // p->strut.left = p->strut.right = p->strut.top = p->strut.bottom = 0;
     // p->frame_strut.left = p->frame_strut.right = p->frame_strut.top =
@@ -2995,7 +2995,7 @@ void NETWinInfo::setIconInternal(NETRArray<NETIcon>& icons, int& icon_count, Ato
 
 	for (i = 0; i < icons.size(); i++) {
 	    delete [] icons[i].data;
-	    icons[i].data = 0;
+	    icons[i].data = nullptr;
 	    icons[i].size.width = 0;
 	    icons[i].size.height = 0;
 	}
@@ -3647,7 +3647,7 @@ NETIcon NETWinInfo::iconInternal(NETRArray<NETIcon>& icons, int icon_count, int 
     if ( !icon_count ) {
 	result.size.width = 0;
 	result.size.height = 0;
-	result.data = 0;
+	result.data = nullptr;
 	return result;
     }
 
@@ -4033,7 +4033,7 @@ void NETWinInfo::update(const unsigned long dirty_props[]) {
 
     if (dirty & WMName) {
         delete[] p->name;
-        p->name = NULL;
+        p->name = nullptr;
 	if (XGetWindowProperty(p->display, p->window, net_wm_name, 0l,
 			       MAX_PROP_SIZE, False, UTF8_STRING, &type_ret,
 			       &format_ret, &nitems_ret, &unused, &data_ret)
@@ -4049,7 +4049,7 @@ void NETWinInfo::update(const unsigned long dirty_props[]) {
 
     if (dirty & WMVisibleName) {
         delete[] p->visible_name;
-        p->visible_name = NULL;
+        p->visible_name = nullptr;
 	if (XGetWindowProperty(p->display, p->window, net_wm_visible_name, 0l,
 			       MAX_PROP_SIZE, False, UTF8_STRING, &type_ret,
 			       &format_ret, &nitems_ret, &unused, &data_ret)
@@ -4065,7 +4065,7 @@ void NETWinInfo::update(const unsigned long dirty_props[]) {
 
     if (dirty & WMIconName) {
         delete[] p->icon_name;
-        p->icon_name = NULL;
+        p->icon_name = nullptr;
 	if (XGetWindowProperty(p->display, p->window, net_wm_icon_name, 0l,
 			       MAX_PROP_SIZE, False, UTF8_STRING, &type_ret,
 			       &format_ret, &nitems_ret, &unused, &data_ret)
@@ -4082,7 +4082,7 @@ void NETWinInfo::update(const unsigned long dirty_props[]) {
     if (dirty & WMVisibleIconName)
     {
         delete[] p->visible_icon_name;
-        p->visible_icon_name = NULL;
+        p->visible_icon_name = nullptr;
 	if (XGetWindowProperty(p->display, p->window, net_wm_visible_icon_name, 0l,
 			       MAX_PROP_SIZE, False, UTF8_STRING, &type_ret,
 			       &format_ret, &nitems_ret, &unused, &data_ret)
@@ -4307,7 +4307,7 @@ void NETWinInfo::update(const unsigned long dirty_props[]) {
     if (dirty2 & WM2StartupId)
     {
         delete[] p->startup_id;
-        p->startup_id = NULL;
+        p->startup_id = nullptr;
 	if (XGetWindowProperty(p->display, p->window, net_startup_id, 0l,
 			       MAX_PROP_SIZE, False, UTF8_STRING, &type_ret,
 			       &format_ret, &nitems_ret, &unused, &data_ret)
@@ -4408,8 +4408,8 @@ void NETWinInfo::update(const unsigned long dirty_props[]) {
     if( dirty2 & WM2WindowClass ) {
         delete[] p->class_class;
         delete[] p->class_name;
-        p->class_class = NULL;
-        p->class_name = NULL;
+        p->class_class = nullptr;
+        p->class_name = nullptr;
         XClassHint hint;
         if( XGetClassHint( p->display, p->window, &hint )) {
             p->class_class = strdup( hint.res_class );
@@ -4421,7 +4421,7 @@ void NETWinInfo::update(const unsigned long dirty_props[]) {
 
     if( dirty2 & WM2WindowRole ) {
         delete[] p->role;
-        p->role = NULL;
+        p->role = nullptr;
 	if (XGetWindowProperty(p->display, p->window, wm_window_role, 0l,
 			       MAX_PROP_SIZE, False, XA_STRING, &type_ret,
 			       &format_ret, &nitems_ret, &unused, &data_ret)
@@ -4436,7 +4436,7 @@ void NETWinInfo::update(const unsigned long dirty_props[]) {
 
     if( dirty2 & WM2ClientMachine ) {
         delete[] p->client_machine;
-        p->client_machine = NULL;
+        p->client_machine = nullptr;
 	if (XGetWindowProperty(p->display, p->window, XA_WM_CLIENT_MACHINE, 0l,
 			       MAX_PROP_SIZE, False, XA_STRING, &type_ret,
 			       &format_ret, &nitems_ret, &unused, &data_ret)

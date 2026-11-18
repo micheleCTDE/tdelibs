@@ -55,7 +55,7 @@ public:
 	{
 		m_painter = painter;
 
-		m_clipSVP = 0;
+		m_clipSVP = nullptr;
 
 		m_fillColor = TQt::black;
 
@@ -91,7 +91,7 @@ public:
 		m_buffer = art_new(art_u8, m_rowstride * m_height);
 		memset(m_buffer, 0, m_rowstride * m_height);
 
-		m_tempBuffer = 0;
+		m_tempBuffer = nullptr;
 	}
 
 	~KSVGIconPainterHelper()
@@ -182,7 +182,7 @@ public:
 		m_tempBuffer = temp;
 
 		art_free(m_tempBuffer);
-		m_tempBuffer = 0;
+		m_tempBuffer = nullptr;
 	}
 
 	TQ_UINT32 toArtColor(const TQColor &color)
@@ -216,7 +216,7 @@ public:
 		if(!svp)
 			return;
 
-		ArtRender *render = art_render_new(0, 0, m_width, m_height, m_buffer, m_rowstride, 3, 8, ART_ALPHA_SEPARATE, 0);
+		ArtRender *render = art_render_new(0, 0, m_width, m_height, m_buffer, m_rowstride, 3, 8, ART_ALPHA_SEPARATE, nullptr);
 		art_render_svp(render, svp);
 
 		art_render_mask_solid(render, (opacity << 8) + opacity + (opacity >> 7));
@@ -265,7 +265,7 @@ public:
 	void drawPathInternal(ArtVpath *vec, double *affine)
 	{
 		ArtSVP *svp;
-		ArtSVP *fillSVP = 0, *strokeSVP = 0;
+		ArtSVP *fillSVP = nullptr, *strokeSVP = nullptr;
 
 		TQ_UINT32 fillColor = 0, strokeColor = 0;
 
@@ -411,7 +411,7 @@ public:
 		if(m_clipSVP)
 		{
 			art_svp_free(m_clipSVP);
-			m_clipSVP = 0;
+			m_clipSVP = nullptr;
 		}
 
 		if(fillSVP)
@@ -474,7 +474,7 @@ public:
 			linear->b = dy * scale;
 			linear->c = -(x1n * linear->a + y1n * linear->b);
 
-			ArtRender *render = art_render_new(0, 0, m_width, m_height, m_buffer, m_rowstride, 3, 8, ART_ALPHA_SEPARATE, 0);
+			ArtRender *render = art_render_new(0, 0, m_width, m_height, m_buffer, m_rowstride, 3, 8, ART_ALPHA_SEPARATE, nullptr);
 			art_render_svp(render, svp);
 
 			art_render_gradient_linear(render, linear, ART_FILTER_HYPER);
@@ -545,7 +545,7 @@ public:
 			art_affine_multiply(aff1, aff1, radial->affine);
 			art_affine_invert(radial->affine, aff1);
 
-			ArtRender *render = art_render_new(0, 0, m_width, m_height, m_buffer, m_rowstride, 3, 8, ART_ALPHA_SEPARATE, 0);
+			ArtRender *render = art_render_new(0, 0, m_width, m_height, m_buffer, m_rowstride, 3, 8, ART_ALPHA_SEPARATE, nullptr);
 			art_render_svp(render, svp);
 
 			art_render_gradient_radial(render, radial, ART_FILTER_HYPER);

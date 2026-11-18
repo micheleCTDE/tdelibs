@@ -74,11 +74,11 @@ KBuildServiceFactory::createEntry( const TQString& file, const char *resource )
   }
 
   if (name.isEmpty())
-     return 0;
+     return nullptr;
 
   // Is it a .desktop file?
   if (!name.endsWith(".desktop") && !name.endsWith(".kdelnk"))
-      return 0;
+      return nullptr;
 
   KDesktopFile desktopFile(file, true, resource);
 
@@ -91,7 +91,7 @@ KBuildServiceFactory::createEntry( const TQString& file, const char *resource )
      if (!serv->isDeleted())
         kdWarning(7012) << "Invalid Service : " << file << endl;
      delete serv;
-     return 0L;
+     return nullptr;
   }
 }
 

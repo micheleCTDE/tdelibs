@@ -29,7 +29,7 @@ template class TQDict<KSycocaEntry>;
 template class TQDict<TDESharedPtr<KSycocaEntry> >;
 
 KSycocaFactory::KSycocaFactory(KSycocaFactoryId factory_id)
- : m_resourceList(0), m_entryDict(0), m_sycocaDict(0)
+ : m_resourceList(nullptr), m_entryDict(nullptr), m_sycocaDict(nullptr)
 {
   if (!KSycoca::self()->isBuilding()) // read-only database ?
   {
@@ -55,8 +55,8 @@ KSycocaFactory::KSycocaFactory(KSycocaFactoryId factory_id)
    else
    {
       // Build new database!
-      m_str = 0;
-      m_resourceList = 0;
+      m_str = nullptr;
+      m_resourceList = nullptr;
       m_entryDict = new KSycocaEntryDict(977);
       m_entryDict->setAutoDelete(true);
       m_sycocaDict = new KSycocaDict();

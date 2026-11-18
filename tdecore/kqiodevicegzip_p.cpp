@@ -24,7 +24,7 @@
 
 KQIODeviceGZip::KQIODeviceGZip(const TQString& filename)
 {
-    m_gzfile=0;
+    m_gzfile=nullptr;
     m_ungetchar=-1;
     m_filename=filename;
     setFlags(IO_Sequential); // We have no direct access, so it is sequential!
@@ -57,7 +57,7 @@ bool KQIODeviceGZip::open(int mode)
         // We only support read only or write only, nothing else!
         return false;
     }
-    return (m_gzfile!=0);
+    return (m_gzfile!=nullptr);
 }
 
 void KQIODeviceGZip::close(void)
@@ -65,7 +65,7 @@ void KQIODeviceGZip::close(void)
     if (m_gzfile)
     {
         gzclose(m_gzfile);
-        m_gzfile=0;
+        m_gzfile=nullptr;
     }
 }
 

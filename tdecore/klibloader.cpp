@@ -66,7 +66,7 @@ public:
     TQString errorMessage;
 };
 
-KLibLoader* KLibLoader::s_self = 0;
+KLibLoader* KLibLoader::s_self = nullptr;
 
 // -------------------------------------------------------------------------
 
@@ -91,7 +91,7 @@ TQObject* KLibFactory::create( TQObject* parent, const char* name, const char* c
 
 TQObject* KLibFactory::createObject( TQObject*, const char*, const char*, const TQStringList &)
 {
-    return 0;
+    return nullptr;
 }
 
 
@@ -104,8 +104,8 @@ KLibrary::KLibrary( const TQString& libname, const TQString& filename, void * ha
     m_libname = libname;
     m_filename = filename;
     m_handle = handle;
-    m_factory = 0;
-    m_timer = 0;
+    m_factory = nullptr;
+    m_timer = nullptr;
 }
 
 KLibrary::~KLibrary()
@@ -131,7 +131,7 @@ KLibrary::~KLibrary()
     if ( m_factory ) {
 //	kdDebug(150) << " ... deleting the factory " << m_factory << endl;
 	delete m_factory;
-        m_factory = 0L;
+        m_factory = nullptr;
     }
 }
 
@@ -158,7 +158,7 @@ KLibFactory* KLibrary::factory()
     {
         KLibLoader::self()->d->errorMessage = i18n( "The library %1 does not offer an %2 function." ).arg( name(), "init_" + name() );
         kdWarning(150) << KLibLoader::self()->d->errorMessage << endl;
-        return 0;
+        return nullptr;
     }
 
     typedef KLibFactory* (*t_func)();
@@ -169,7 +169,7 @@ KLibFactory* KLibrary::factory()
     {
         KLibLoader::self()->d->errorMessage = i18n( "The library %1 does not offer a TDE compatible factory." ).arg( name() );
         kdWarning(150) << KLibLoader::self()->d->errorMessage << endl;
-        return 0;
+        return nullptr;
     }
 
     connect( m_factory, TQ_SIGNAL( objectCreated( TQObject * ) ),
@@ -185,7 +185,7 @@ void* KLibrary::symbol( const char* symname ) const
     {
         KLibLoader::self()->d->errorMessage = "KLibrary: " + TQString::fromLocal8Bit( lt_dlerror() ) + i18n( " %1 %2" ).arg( name() ).arg( symname );
         kdWarning(150) << KLibLoader::self()->d->errorMessage << endl;
-        return 0;
+        return nullptr;
     }
 
     return sym;
@@ -194,7 +194,7 @@ void* KLibrary::symbol( const char* symname ) const
 bool KLibrary::hasSymbol( const char* symname ) const
 {
     void* sym = lt_dlsym( (lt_dlhandle) m_handle, symname );
-    return (sym != 0L );
+    return (sym != nullptr );
 }
 
 void KLibrary::unload() const
@@ -277,10 +277,10 @@ KLibWrapPrivate::KLibWrapPrivate(KLibrary *l, lt_dlhandle h)
  : lib(l), ref_count(1), handle(h), name(l->name()), filename(l->fileName())
 {
     unload_mode = UNKNOWN;
-    if (lt_dlsym(handle, "__kde_do_not_unload") != 0) {
+    if (lt_dlsym(handle, "__kde_do_not_unload")) {
 //        kdDebug(150) << "Will not unload " << name << endl;
         unload_mode = DONT_UNLOAD;
-    } else if (lt_dlsym(handle, "__kde_do_unload") != 0) {
+    } else if (lt_dlsym(handle, "__kde_do_unload")) {
         unload_mode = UNLOAD;
     }
 }
@@ -298,7 +298,7 @@ void KLibLoader::cleanUp()
     return;
 
   delete s_self;
-  s_self = 0L;
+  s_self = nullptr;
 }
 
 KLibLoader::KLibLoader( TQObject* parent, const char* name )
@@ -308,9 +308,9 @@ KLibLoader::KLibLoader( TQObject* parent, const char* name )
     d = new KLibLoaderPrivate;
     lt_dlinit();
     d->unload_mode = KLibLoaderPrivate::UNKNOWN;
-    if (getenv("TDE_NOUNLOAD") != 0)
+    if (getenv("TDE_NOUNLOAD"))
         d->unload_mode = KLibLoaderPrivate::DONT_UNLOAD;
-    else if (getenv("TDE_DOUNLOAD") != 0)
+    else if (getenv("TDE_DOUNLOAD"))
         d->unload_mode = KLibLoaderPrivate::UNLOAD;
     d->loaded_stack.setAutoDelete( true );
 }
@@ -327,10 +327,10 @@ KLibLoader::~KLibLoader()
       d->pending_close.append(it.current());
     }
 
-    close_pending(0);
+    close_pending(nullptr);
 
     delete d;
-    d = 0L;
+    d = nullptr;
 }
 
 static inline TQCString makeLibName( const char* name )
@@ -392,7 +392,7 @@ return tmp;
 KLibrary* KLibLoader::library( const char *name )
 {
     if (!name)
-        return 0;
+        return nullptr;
 
     KLibWrapPrivate* wrap = m_libs[name];
     if (wrap) {
@@ -425,7 +425,7 @@ KLibrary* KLibLoader::library( const char *name )
         kdDebug(150) << "library=" << name << ": No file named " << libname << " found in paths." << endl;
 #endif
         d->errorMessage = i18n("Library files for \"%1\" not found in paths.").arg(TQString(libname));
-        return 0;
+        return nullptr;
       }
 
       lt_dlhandle handle = lt_dlopen( TQFile::encodeName(libfile) );
@@ -436,7 +436,7 @@ KLibrary* KLibLoader::library( const char *name )
             d->errorMessage = TQString::fromLocal8Bit(errmsg);
         else
             d->errorMessage = TQString::null;
-        return 0;
+        return nullptr;
       }
       else
         d->errorMessage = TQString::null;
@@ -479,7 +479,7 @@ KLibFactory* KLibLoader::factory( const char* name )
 {
     KLibrary* lib = library( name );
     if ( !lib )
-        return 0;
+        return nullptr;
 
     return lib->factory();
 }
@@ -493,7 +493,7 @@ void KLibLoader::slotLibraryDestroyed()
     if ( it.current()->lib == lib )
     {
       KLibWrapPrivate *wrap = it.current();
-      wrap->lib = 0;  /* the KLibrary object is already away */
+      wrap->lib = nullptr;  /* the KLibrary object is already away */
       m_libs.remove( it.currentKey() );
       close_pending( wrap );
       return;
@@ -514,7 +514,7 @@ void KLibLoader::close_pending(KLibWrapPrivate *wrap)
       disconnect( wrap->lib, TQ_SIGNAL( destroyed() ),
                   this, TQ_SLOT( slotLibraryDestroyed() ) );
       KLibrary* to_delete = wrap->lib;
-      wrap->lib = 0L; // unset first, because KLibrary dtor can cause
+      wrap->lib = nullptr; // unset first, because KLibrary dtor can cause
       delete to_delete; // recursive call to close_pending()
     }
   }

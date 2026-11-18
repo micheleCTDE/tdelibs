@@ -172,7 +172,7 @@ KSocksSocketDevice* KSocksSocketDevice::accept()
     {
       // can't accept without a socket
       setError(IO_AcceptError, NotCreated);
-      return 0L;
+      return nullptr;
     }
 
   struct sockaddr sa;
@@ -184,7 +184,7 @@ KSocksSocketDevice* KSocksSocketDevice::accept()
 	setError(IO_AcceptError, WouldBlock);
       else
 	setError(IO_AcceptError, UnknownError);
-      return NULL;
+      return nullptr;
     }
 
   return new KSocksSocketDevice(newfd);
@@ -199,7 +199,7 @@ static int socks_read_common(int sockfd, char *data, TQ_ULONG maxlen, TDESocketA
       retval = KSocks::self()->recvfrom(sockfd, data, maxlen, peek ? MSG_PEEK : 0, from->address(), &len);
     }
   else
-    retval = KSocks::self()->recvfrom(sockfd, data, maxlen, peek ? MSG_PEEK : 0, NULL, NULL);
+    retval = KSocks::self()->recvfrom(sockfd, data, maxlen, peek ? MSG_PEEK : 0, nullptr, nullptr);
 
   if (retval == -1)
     {
@@ -220,11 +220,11 @@ TQ_LONG KSocksSocketDevice::readBlock(char *data, TQ_ULONG maxlen)
   if (m_sockfd == -1)
     return -1;
 
-  if (maxlen == 0 || data == 0L)
+  if (maxlen == 0 || !data)
     return 0;			// can't read
 
   ssize_t retval;
-  int err = socks_read_common(m_sockfd, data, maxlen, 0L, retval);
+  int err = socks_read_common(m_sockfd, data, maxlen, nullptr, retval);
 
   if (err)
     {
@@ -241,7 +241,7 @@ TQ_LONG KSocksSocketDevice::readBlock(char *data, TQ_ULONG maxlen, TDESocketAddr
   if (m_sockfd == -1)
     return -1;			// nothing to do here
 
-  if (data == 0L || maxlen == 0)
+  if (!data || maxlen == 0)
     return 0;			// user doesn't want to read
 
   ssize_t retval;
@@ -262,11 +262,11 @@ TQ_LONG KSocksSocketDevice::peekBlock(char *data, TQ_ULONG maxlen)
   if (m_sockfd == -1)
     return -1;
 
-  if (maxlen == 0 || data == 0L)
+  if (maxlen == 0 || !data)
     return 0;			// can't read
 
   ssize_t retval;
-  int err = socks_read_common(m_sockfd, data, maxlen, 0L, retval, true);
+  int err = socks_read_common(m_sockfd, data, maxlen, nullptr, retval, true);
 
   if (err)
     {
@@ -283,7 +283,7 @@ TQ_LONG KSocksSocketDevice::peekBlock(char *data, TQ_ULONG maxlen, TDESocketAddr
   if (m_sockfd == -1)
     return -1;			// nothing to do here
 
-  if (data == 0L || maxlen == 0)
+  if (!data || maxlen == 0)
     return 0;			// user doesn't want to read
 
   ssize_t retval;
@@ -309,7 +309,7 @@ TQ_LONG KSocksSocketDevice::writeBlock(const char *data, TQ_ULONG len, const TDE
   if (m_sockfd == -1)
     return -1;			// can't write to unopen socket
 
-  if (data == 0L || len == 0)
+  if (!data || len == 0)
     return 0;			// nothing to be written
 
   ssize_t retval = KSocks::self()->sendto(m_sockfd, data, len, 0, to.address(), to.length());
@@ -400,7 +400,7 @@ bool KSocksSocketDevice::poll(bool *input, bool *output, bool *exception,
 
   resetError();
   fd_set readfds, writefds, exceptfds;
-  fd_set *preadfds = 0L, *pwritefds = 0L, *pexceptfds = 0L;
+  fd_set *preadfds = nullptr, *pwritefds = nullptr, *pexceptfds = nullptr;
 
   if (input)
     {
@@ -426,7 +426,7 @@ bool KSocksSocketDevice::poll(bool *input, bool *output, bool *exception,
 
   int retval;
   if (timeout < 0)
-    retval = KSocks::self()->select(m_sockfd + 1, preadfds, pwritefds, pexceptfds, 0L);
+    retval = KSocks::self()->select(m_sockfd + 1, preadfds, pwritefds, pexceptfds, nullptr);
   else
     {
       // convert the milliseconds to timeval
@@ -467,7 +467,7 @@ void KSocksSocketDevice::initSocks()
   if (init)
     return;
 
-  if (kapp == 0L)
+  if (!kapp)
     return;			// no TDEApplication, so don't initialise
                                 // this should, however, test for TDEInstance
 

@@ -134,7 +134,7 @@ static TQValueList< TDEIconLoaderDebug > *kiconloaders;
 TDEIconLoader::TDEIconLoader(const TQString& _appname, TDEStandardDirs *_dirs)
 {
 #ifdef TDEICONLOADER_DEBUG
-    if( kiconloaders == NULL )
+    if( !kiconloaders )
         kiconloaders = new TQValueList< TDEIconLoaderDebug>();
     // check for the (very unlikely case) that new TDEIconLoader gets allocated
     // at exactly same address like some previous one
@@ -151,7 +151,7 @@ TDEIconLoader::TDEIconLoader(const TQString& _appname, TDEStandardDirs *_dirs)
 #endif
     d = new TDEIconLoaderPrivate;
     d->q = this;
-    d->mpGroups = 0L;
+    d->mpGroups = nullptr;
     d->imgDict.setAutoDelete(true);
     d->links.setAutoDelete(true);
 
@@ -179,7 +179,7 @@ void TDEIconLoader::init( const TQString& _appname, TDEStandardDirs *_dirs )
 {
     // If this is unequal to 0, the iconloader is initialized
     // successfully.
-    d->mpThemeRoot = 0L;
+    d->mpThemeRoot = nullptr;
 
     d->appname = _appname;
     d->extraDesktopIconsLoaded = false;
@@ -207,7 +207,7 @@ void TDEIconLoader::init( const TQString& _appname, TDEStandardDirs *_dirs )
             kdError(264) << "Error: standard icon theme"
                          << " \"" << TDEIconTheme::defaultThemeName() << "\" "
                          << " not found!" << endl;
-            d->mpGroups=0L;
+            d->mpGroups=nullptr;
             return;
         }
     }
@@ -217,7 +217,7 @@ void TDEIconLoader::init( const TQString& _appname, TDEStandardDirs *_dirs )
     addBaseThemes(d->mpThemeRoot, appname);
 
     // These have to match the order in kicontheme.h
-    static const char * const groups[] = { "Desktop", "Toolbar", "MainToolbar", "Small", "Panel", 0L };
+    static const char * const groups[] = { "Desktop", "Toolbar", "MainToolbar", "Small", "Panel", nullptr };
     TDEConfig *config = TDEGlobal::config();
     TDEConfigGroupSaver cs(config, "dummy");
 
@@ -225,7 +225,7 @@ void TDEIconLoader::init( const TQString& _appname, TDEStandardDirs *_dirs )
     d->mpGroups = new TDEIconGroup[(int) TDEIcon::LastGroup];
     for (TDEIcon::Group i=TDEIcon::FirstGroup; i<TDEIcon::LastGroup; i++)
     {
-	if (groups[i] == 0L)
+	if (!groups[i])
 	    break;
 	config->setGroup(TQString::fromLatin1(groups[i]) + "Icons");
 	d->mpGroups[i].size = config->readNumEntry("Size", 0);
@@ -281,7 +281,7 @@ TDEIconLoader::~TDEIconLoader()
 #endif
     /* antlarr: There's no need to delete d->mpThemeRoot as it's already
        deleted when the elements of d->links are deleted */
-    d->mpThemeRoot=0;
+    d->mpThemeRoot=nullptr;
     delete[] d->mpGroups;
     delete d;
 }
@@ -516,7 +516,7 @@ inline TQString TDEIconLoader::unknownIconPath( int size ) const
 TQString TDEIconLoader::iconPath(const TQString& _name, int group_or_size,
 			      bool canReturnNull) const
 {
-    if (d->mpThemeRoot == 0L)
+    if (!d->mpThemeRoot)
 	return TQString::null;
 
     if (!TQDir::isRelativePath(_name))
@@ -588,7 +588,7 @@ TQPixmap TDEIconLoader::loadIcon(const TQString& _name, TDEIcon::Group group, in
     TQString key;
     bool absolutePath=false, favIconOverlay=false;
 
-    if (d->mpThemeRoot == 0L)
+    if (!d->mpThemeRoot)
 	return pix;
 
     // Special case for absolute path icons.
@@ -608,7 +608,7 @@ TQPixmap TDEIconLoader::loadIcon(const TQString& _name, TDEIcon::Group group, in
         key += TQString::number(size); key += '_';
 	key += name;
 	bool inCache = TQPixmapCache::find(key, pix);
-	if (inCache && (path_store == 0L))
+	if (inCache && !path_store)
 	    return pix;
 
 	TQString path = (absolutePath) ? name :
@@ -626,7 +626,7 @@ TQPixmap TDEIconLoader::loadIcon(const TQString& _name, TDEIcon::Group group, in
 	    }
 	}
 
-	if (path_store != 0L)
+	if (path_store)
 	    *path_store = path;
 	if (inCache)
 	    return pix;
@@ -698,14 +698,14 @@ TQPixmap TDEIconLoader::loadIcon(const TQString& _name, TDEIcon::Group group, in
 
     // Is the icon in the cache?
     bool inCache = TQPixmapCache::find(key, pix);
-    if (inCache && (path_store == 0L))
+    if (inCache && !path_store)
 	return pix;
 
-    TQImage *img = 0;
+    TQImage *img = nullptr;
     int iconType;
     int iconThreshold;
 
-    if ( ( path_store != 0L ) ||
+    if ( path_store ||
          noEffectKey != d->lastImageKey )
     {
         // No? load it.
@@ -742,7 +742,7 @@ TQPixmap TDEIconLoader::loadIcon(const TQString& _name, TDEIcon::Group group, in
             }
         }
 
-        if (path_store != 0L)
+        if (path_store)
             *path_store = icon.path;
         if (inCache)
             return pix;
@@ -795,16 +795,16 @@ TQPixmap TDEIconLoader::loadIcon(const TQString& _name, TDEIcon::Group group, in
 	TQImage *ovl;
 	TDEIconTheme *theme = d->mpThemeRoot->theme;
 	if ((overlay & TDEIcon::LockOverlay) &&
-		((ovl = loadOverlay(theme->lockOverlay(), size)) != 0L))
+		((ovl = loadOverlay(theme->lockOverlay(), size)) != nullptr))
 	    TDEIconEffect::overlay(*img, *ovl);
 	if ((overlay & TDEIcon::LinkOverlay) &&
-		((ovl = loadOverlay(theme->linkOverlay(), size)) != 0L))
+		((ovl = loadOverlay(theme->linkOverlay(), size)) != nullptr))
 	    TDEIconEffect::overlay(*img, *ovl);
 	if ((overlay & TDEIcon::ZipOverlay) &&
-		((ovl = loadOverlay(theme->zipOverlay(), size)) != 0L))
+		((ovl = loadOverlay(theme->zipOverlay(), size)) != nullptr))
 	    TDEIconEffect::overlay(*img, *ovl);
 	if ((overlay & TDEIcon::ShareOverlay) &&
-	    ((ovl = loadOverlay(theme->shareOverlay(), size)) != 0L))
+	    ((ovl = loadOverlay(theme->shareOverlay(), size)) != nullptr))
 	  TDEIconEffect::overlay(*img, *ovl);
         if (overlay & TDEIcon::HiddenOverlay)
         {
@@ -876,14 +876,14 @@ TQImage *TDEIconLoader::loadOverlay(const TQString &name, int size) const
 {
     TQString key = name + '_' + TQString::number(size);
     TQImage *image = d->imgDict.find(key);
-    if (image != 0L)
+    if (image)
 	return image;
 
     TDEIcon icon = findMatchingIcon(name, size);
     if (!icon.isValid())
     {
 	kdDebug(264) << "Overlay " << name << "not found." << endl;
-	return 0L;
+	return nullptr;
     }
     image = new TQImage(icon.path);
     // In some cases (since size in findMatchingIcon() is more a hint than a
@@ -990,7 +990,7 @@ TQStringList TDEIconLoader::loadAnimated(const TQString& name, TDEIcon::Group gr
         return lst;
 
     struct dirent* ep;
-    while( ( ep = readdir( dp ) ) != 0L )
+    while(( ep = readdir( dp ) ) != nullptr)
     {
         TQString fn(TQFile::decodeName(ep->d_name));
         if(!(fn.left(4)).toUInt())
@@ -1006,7 +1006,7 @@ TQStringList TDEIconLoader::loadAnimated(const TQString& name, TDEIcon::Group gr
 TDEIconTheme *TDEIconLoader::theme() const
 {
     if (d->mpThemeRoot) return d->mpThemeRoot->theme;
-    return 0L;
+    return nullptr;
 }
 
 int TDEIconLoader::currentSize(TDEIcon::Group group) const
@@ -1183,7 +1183,7 @@ TQIconSet TDEIconLoader::loadIconSet( const TQString& name, TDEIcon::Group g, in
 
     if(canReturnNull && immediateExistenceCheck)
     { // we need to find out if the icon actually exists
-        TQPixmap pm = loadIcon( name, g, s, TDEIcon::DefaultState, NULL, true );
+        TQPixmap pm = loadIcon( name, g, s, TDEIcon::DefaultState, nullptr, true );
         if( pm.isNull())
             return TQIconSet();
 
@@ -1202,14 +1202,14 @@ TQIconSet TDEIconLoader::loadIconSetNonDelayed( const TQString& name,
                                              int s, bool canReturnNull )
 {
     TQIconSet iconset;
-    TQPixmap tmp = loadIcon(name, g, s, TDEIcon::ActiveState, NULL, canReturnNull);
+    TQPixmap tmp = loadIcon(name, g, s, TDEIcon::ActiveState, nullptr, canReturnNull);
     iconset.setPixmap( tmp, TQIconSet::Small, TQIconSet::Active );
     // we don't use QIconSet's resizing anyway
     iconset.setPixmap( tmp, TQIconSet::Large, TQIconSet::Active );
-    tmp = loadIcon(name, g, s, TDEIcon::DisabledState, NULL, canReturnNull);
+    tmp = loadIcon(name, g, s, TDEIcon::DisabledState, nullptr, canReturnNull);
     iconset.setPixmap( tmp, TQIconSet::Small, TQIconSet::Disabled );
     iconset.setPixmap( tmp, TQIconSet::Large, TQIconSet::Disabled );
-    tmp = loadIcon(name, g, s, TDEIcon::DefaultState, NULL, canReturnNull);
+    tmp = loadIcon(name, g, s, TDEIcon::DefaultState, nullptr, canReturnNull);
     iconset.setPixmap( tmp, TQIconSet::Small, TQIconSet::Normal );
     iconset.setPixmap( tmp, TQIconSet::Large, TQIconSet::Normal );
     return iconset;
@@ -1255,7 +1255,7 @@ TQPixmap* TDEIconFactory::createPixmap( const TQIconSet&, TQIconSet::Size, TQIco
                 kdWarning() << "Current:" << endl;
                 kdWarning() << kdBacktrace() << endl;
                 abort();
-                return NULL;
+                return nullptr;
 #endif
                 }
             break;
@@ -1271,7 +1271,7 @@ TQPixmap* TDEIconFactory::createPixmap( const TQIconSet&, TQIconSet::Size, TQIco
         kdWarning() << "Icon:" << iconName << endl;
         kdWarning() << kdBacktrace() << endl;
         abort();
-        return NULL;
+        return nullptr;
 #endif
         }
 #endif
@@ -1284,11 +1284,11 @@ TQPixmap* TDEIconFactory::createPixmap( const TQIconSet&, TQIconSet::Size, TQIco
     { // active and normal icon are usually the same
 	if( loader->iconEffect()->fingerprint(group, TDEIcon::ActiveState )
             == loader->iconEffect()->fingerprint(group, TDEIcon::DefaultState ))
-            return 0; // so let TQIconSet simply duplicate it
+            return nullptr; // so let TQIconSet simply duplicate it
     }
     // ignore passed size
     // ignore passed state (i.e. on/off)
-    TQPixmap pm = loader->loadIcon( iconName, group, size, state, 0, canReturnNull );
+    TQPixmap pm = loader->loadIcon( iconName, group, size, state, nullptr, canReturnNull );
     return new TQPixmap( pm );
     }
 

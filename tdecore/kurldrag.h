@@ -54,7 +54,7 @@ public:
    * but should be 0 when copying to the clipboard
    * @param name the name of the TQObject
    */
-  KURLDrag( const KURL::List &urls, TQWidget* dragSource = 0, const char * name = 0 );
+  KURLDrag( const KURL::List &urls, TQWidget* dragSource = nullptr, const char * name = nullptr );
   /**
    * Constructs an object to drag the list of URLs in @p urls.
    * This version also includes metadata.
@@ -66,7 +66,7 @@ public:
    * @see metaData()
    */
   KURLDrag( const KURL::List &urls, const TQMap<TQString, TQString>& metaData,
-            TQWidget* dragSource = 0, const char * name = 0 );
+            TQWidget* dragSource = nullptr, const char * name = nullptr );
 
   virtual ~KURLDrag();
 
@@ -82,13 +82,13 @@ public:
   /**
    * @deprecated Is equivalent with "new KURLDrag(urls, dragSource, name)".
    */
-  static KURLDrag * newDrag( const KURL::List &urls, TQWidget* dragSource = 0, const char * name = 0 ) TDE_DEPRECATED;
+  static KURLDrag * newDrag( const KURL::List &urls, TQWidget* dragSource = nullptr, const char * name = nullptr ) TDE_DEPRECATED;
 
   /**
    * @deprecated Is equivalent with "new KURLDrag(urls, metaData, dragSource, name)".
    */
   static KURLDrag * newDrag( const KURL::List &urls, const TQMap<TQString, TQString>& metaData,
-                             TQWidget* dragSource = 0, const char * name = 0 ) TDE_DEPRECATED;
+                             TQWidget* dragSource = nullptr, const char * name = nullptr ) TDE_DEPRECATED;
 
   /**
    * Meta-data to associate with those URLs.

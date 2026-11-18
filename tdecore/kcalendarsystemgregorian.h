@@ -44,7 +44,7 @@ class TDECORE_EXPORT KCalendarSystemGregorian: public KCalendarSystem
 {
 public:
   /** Constructor. Just like KCalendarSystem::KCalendarSystem(). */
-  KCalendarSystemGregorian (const TDELocale * locale = 0);
+  KCalendarSystemGregorian (const TDELocale * locale = nullptr);
   virtual ~KCalendarSystemGregorian ();
 
   virtual int year (const TQDate & date) const;
@@ -64,7 +64,7 @@ public:
   virtual int daysInYear (const TQDate & date) const;
   virtual int daysInMonth (const TQDate & date) const;
   virtual int weeksInYear(int year) const;
-  virtual int weekNumber(const TQDate& date, int * yearNum = 0) const;
+  virtual int weekNumber(const TQDate& date, int * yearNum = nullptr) const;
 
   virtual int yearStringToInteger(const TQString & sNum, int & iLength) const;
 

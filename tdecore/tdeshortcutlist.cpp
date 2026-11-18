@@ -55,7 +55,7 @@ int TDEShortcutList::index( const KKeySequence& seq ) const
 
 const TDEInstance* TDEShortcutList::instance() const
 {
-	return 0;
+	return nullptr;
 }
 
 TQVariant TDEShortcutList::getOther( Other, uint ) const

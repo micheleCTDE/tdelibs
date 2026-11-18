@@ -58,9 +58,9 @@ public:
 
 	void reset() {
 		m_bStopped = false;
-		m_hThread = NULL;
+		m_hThread = nullptr;
 		m_sockUpdate = 0;
-		m_evPendingListEmpty = NULL;
+		m_evPendingListEmpty = nullptr;
 		sn_highest = 0;
 	}
 	bool m_bStopped;
@@ -95,7 +95,7 @@ QSockNotTypeEx::QSockNotTypeEx()
 QSockNotTypeEx::~QSockNotTypeEx()
 {
 	delete list;
-	list = 0;
+	list = nullptr;
 }
 
 QEventLoopEx::QEventLoopEx( TQObject *parent, const char *name) : 
@@ -111,10 +111,10 @@ QEventLoopEx::QEventLoopEx( TQObject *parent, const char *name) :
 	InitializeCriticalSection(&d->m_csVec);
 	InitializeCriticalSection(&d->m_csPendingList);
 
-	d->m_evPendingListEmpty = CreateEvent(NULL,TRUE,FALSE,NULL);
+	d->m_evPendingListEmpty = CreateEvent(nullptr,TRUE,FALSE,nullptr);
 
 	d->m_sockUpdate = socket(AF_INET,SOCK_DGRAM,0);
-	d->m_hThread = CreateThread(NULL,0,ThreadProc,this,0,&dwThreadId);
+	d->m_hThread = CreateThread(nullptr,0,ThreadProc,this,0,&dwThreadId);
 #ifdef _DEBUG_EVENTLOOPEX
 	tqDebug( "QEventLoopEx::QEventLoopEx leave");
 #endif	
@@ -425,7 +425,7 @@ void QEventLoopEx::run()
 				&d->sn_vec[0].select_fds,
 				&d->sn_vec[1].select_fds,
 				&d->sn_vec[2].select_fds,
-				NULL );
+				nullptr );
 #ifdef _DEBUG_EVENTLOOPEX	
 		tqDebug("QEventLoopEx: select returned %d",nsel);
 #endif

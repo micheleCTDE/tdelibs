@@ -47,8 +47,8 @@ TDEAccelAction::TDEAccelAction()
 {
 	//kdDebug(125) << "TDEAccelAction(): this = " << this << endl;
 	d = new TDEAccelActionPrivate;
-	m_pObjSlot = 0;
-	m_psMethodSlot = 0;
+	m_pObjSlot = nullptr;
+	m_psMethodSlot = nullptr;
 	m_bConfigurable = true;
 	m_bEnabled = true;
 	m_nIDAccel = 0;
@@ -84,8 +84,8 @@ TDEAccelAction::~TDEAccelAction()
 void TDEAccelAction::clear()
 {
 	m_cut.clear();
-	m_pObjSlot = 0;
-	m_psMethodSlot = 0;
+	m_pObjSlot = nullptr;
+	m_psMethodSlot = nullptr;
 	m_bConfigurable = true;
 	m_bEnabled = true;
 	m_nIDAccel = 0;
@@ -237,13 +237,13 @@ class TDEAccelActionsPrivate
 TDEAccelActions::TDEAccelActions()
 {
 	kdDebug(125) << "TDEAccelActions(): this = " << this << endl;
-	initPrivate( 0 );
+	initPrivate( nullptr );
 }
 
 TDEAccelActions::TDEAccelActions( const TDEAccelActions& actions )
 {
 	kdDebug(125) << "TDEAccelActions( actions = " << &actions << " ): this = " << this << endl;
-	initPrivate( 0 );
+	initPrivate( nullptr );
 	init( actions );
 }
 
@@ -264,7 +264,7 @@ void TDEAccelActions::initPrivate( TDEAccelBase* pTDEAccelBase )
 {
 	m_pTDEAccelBase = pTDEAccelBase;
 	m_nSizeAllocated = m_nSize = 0;
-	m_prgActions = 0;
+	m_prgActions = nullptr;
 	//d = new TDEAccelActionsPrivate;
 }
 
@@ -276,7 +276,7 @@ void TDEAccelActions::clear()
 	delete[] m_prgActions;
 
 	m_nSizeAllocated = m_nSize = 0;
-	m_prgActions = 0;
+	m_prgActions = nullptr;
 }
 
 bool TDEAccelActions::init( const TDEAccelActions& actions )
@@ -288,7 +288,7 @@ bool TDEAccelActions::init( const TDEAccelActions& actions )
 		if( pAction )
 			m_prgActions[i] = new TDEAccelAction( *pAction );
 		else
-			m_prgActions[i] = 0;
+			m_prgActions[i] = nullptr;
 	}
 
 	return true;
@@ -311,7 +311,7 @@ bool TDEAccelActions::init( TDEConfigBase& config, const TQString& sGroup )
 
 		m_prgActions[i] = new TDEAccelAction( it.key(), it.key(), it.key(),
 			cuts, cuts,
-			0, 0,          // pObjSlot, psMethodSlot,
+			nullptr, nullptr,          // pObjSlot, psMethodSlot,
 			true, false ); // bConfigurable, bEnabled
 	}
 
@@ -330,7 +330,7 @@ void TDEAccelActions::resize( uint nSize )
 
 		// Null out new pointers
 		for( uint i = m_nSizeAllocated; i < nSizeAllocated; i++ )
-			prgActions[i] = 0;
+			prgActions[i] = nullptr;
 
 		delete[] m_prgActions;
 		m_prgActions = prgActions;
@@ -374,7 +374,7 @@ void TDEAccelActions::updateShortcuts( TDEAccelActions& actions2 )
 int TDEAccelActions::actionIndex( const TQString& sAction ) const
 {
 	for( uint i = 0; i < m_nSize; i++ ) {
-		if( m_prgActions[i] == 0 )
+		if( !m_prgActions[i] )
 			kdWarning(125) << "TDEAccelActions::actionPtr( " << sAction << " ): encountered null pointer at m_prgActions[" << i << "]" << endl;
 		else if( m_prgActions[i]->m_sName == sAction )
 			return (int) i;
@@ -395,24 +395,24 @@ const TDEAccelAction* TDEAccelActions::actionPtr( uint i ) const
 TDEAccelAction* TDEAccelActions::actionPtr( const TQString& sAction )
 {
 	int i = actionIndex( sAction );
-	return (i >= 0) ? m_prgActions[i] : 0;
+	return (i >= 0) ? m_prgActions[i] : nullptr;
 }
 
 const TDEAccelAction* TDEAccelActions::actionPtr( const TQString& sAction ) const
 {
 	int i = actionIndex( sAction );
-	return (i >= 0) ? m_prgActions[i] : 0;
+	return (i >= 0) ? m_prgActions[i] : nullptr;
 }
 
 TDEAccelAction* TDEAccelActions::actionPtr( KKeySequence cut )
 {
 	for( uint i = 0; i < m_nSize; i++ ) {
-		if( m_prgActions[i] == 0 )
+		if( !m_prgActions[i] )
 			kdWarning(125) << "TDEAccelActions::actionPtr( " << cut.toStringInternal() << " ): encountered null pointer at m_prgActions[" << i << "]" << endl;
 		else if( m_prgActions[i]->contains( cut ) )
 			return m_prgActions[i];
 	}
-	return 0;
+	return nullptr;
 }
 
 TDEAccelAction& TDEAccelActions::operator []( uint i )
@@ -429,7 +429,7 @@ TDEAccelAction* TDEAccelActions::insert( const TQString& sName, const TQString& 
 {
 	if( actionPtr( sName ) ) {
 		kdWarning(125) << "TDEAccelActions::insertLabel( " << sName << ", " << sLabel << " ): action with same name already present." << endl;
-		return 0;
+		return nullptr;
 	}
 
 	TDEAccelAction* pAction = new TDEAccelAction;
@@ -450,7 +450,7 @@ TDEAccelAction* TDEAccelActions::insert( const TQString& sAction, const TQString
 	//kdDebug(125) << "TDEAccelActions::insert()2 begin" << endl;
 	if( actionPtr( sAction ) ) {
 		kdWarning(125) << "TDEAccelActions::insert( " << sAction << " ): action with same name already present." << endl;
-		return 0;
+		return nullptr;
 	}
 
 	TDEAccelAction* pAction = new TDEAccelAction(
@@ -511,7 +511,7 @@ bool TDEAccelActions::writeActions( const TQString &sGroup, TDEConfigBase* pConf
 	TDEConfigGroupSaver cs( pConfig, sGroup );
 
 	for( uint i = 0; i < m_nSize; i++ ) {
-		if( m_prgActions[i] == 0 ) {
+		if( !m_prgActions[i] ) {
 			kdWarning(125) << "TDEAccelActions::writeActions(): encountered null pointer at m_prgActions[" << i << "]" << endl;
 			continue;
 		}

@@ -30,7 +30,7 @@ Boston, MA 02110-1301, USA.
 
 class TGlibEventLoop : public TQEventLoop {
 public:
-	TGlibEventLoop(TQObject *parent = 0, const char *name = 0);
+	TGlibEventLoop(TQObject *parent = nullptr, const char *name = nullptr);
 	~TGlibEventLoop();
 
 	virtual bool processEvents(ProcessEventsFlags flags);

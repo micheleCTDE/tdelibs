@@ -52,7 +52,7 @@ class TDECORE_EXPORT TDEGlobalAccel : public TQObject
 	 * @param pParent the parent of the TQObject
 	 * @param psName the name of the TQObject
 	 */
-	TDEGlobalAccel( TQObject* pParent, const char* psName = 0 );
+	TDEGlobalAccel( TQObject* pParent, const char* psName = nullptr );
 	virtual ~TDEGlobalAccel();
 
 	/**
@@ -176,7 +176,7 @@ class TDECORE_EXPORT TDEGlobalAccel : public TQObject
 	 *                 configuration file
 	 * @return true if successful, false otherwise
 	 */
-	bool readSettings( TDEConfigBase* pConfig = 0 );
+	bool readSettings( TDEConfigBase* pConfig = nullptr );
 
 	/**
 	 * Write the current shortcuts to @p pConfig,
@@ -187,7 +187,7 @@ class TDECORE_EXPORT TDEGlobalAccel : public TQObject
 	 * @return true if successful, false otherwise
 	 * @since 3.1
 	 */
-	bool writeSettings( TDEConfigBase* pConfig = 0 ) const;
+	bool writeSettings( TDEConfigBase* pConfig = nullptr ) const;
 	// BCI: merge these two writeSettings methods in KDE 4.0
 	/**
 	 * Write the current shortcuts to @p pConfig,

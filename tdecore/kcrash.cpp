@@ -57,10 +57,10 @@
 #include <X11/Xlib.h>
 #endif
 
-TDECrash::HandlerType TDECrash::_emergencySaveFunction = 0;
-TDECrash::HandlerType TDECrash::_crashHandler = 0;
-const char *TDECrash::appName = 0;
-const char *TDECrash::appPath = 0;
+TDECrash::HandlerType TDECrash::_emergencySaveFunction = nullptr;
+TDECrash::HandlerType TDECrash::_crashHandler = nullptr;
+const char *TDECrash::appName = nullptr;
+const char *TDECrash::appPath = nullptr;
 bool TDECrash::safer = false;
 
 // This function sets the function which should be called when the
@@ -109,7 +109,7 @@ TDECrash::setCrashHandler (HandlerType handler)
   sigaddset(&mask, SIGABRT);
 #endif
 
-  sigprocmask(SIG_UNBLOCK, &mask, 0);
+  sigprocmask(SIG_UNBLOCK, &mask, nullptr);
 #endif //Q_OS_UNIX
 
   _crashHandler = handler;
@@ -197,7 +197,7 @@ TDECrash::defaultCrashHandler (int sig)
           argv[i++] = pidtxt;
 
           const TDEInstance *instance = TDEGlobal::_instance;
-          const TDEAboutData *about = instance ? instance->aboutData() : 0;
+          const TDEAboutData *about = instance ? instance->aboutData() : nullptr;
           if (about) {
             if (about->internalVersion()) {
               argv[i++] = "--appversion";
@@ -224,7 +224,7 @@ TDECrash::defaultCrashHandler (int sig)
             argv[i++] = "--safer";
 
           // NULL terminated list
-          argv[i] = NULL;
+          argv[i] = nullptr;
 
           startDrKonqi( argv, i );
           _exit(253);
@@ -332,7 +332,7 @@ void TDECrash::startDirectly( const char* argv[], int )
   {
     alarm(0); // Seems we made it....
     // wait for child to exit
-    waitpid(pid, NULL, 0);
+    waitpid(pid, nullptr, 0);
     _exit(253);
   }
 }
@@ -365,8 +365,8 @@ static char *getDisplay()
       display = ":0";
    }
    result = (char*)malloc(strlen(display)+1);
-   if (result == NULL)
-      return NULL;
+   if (!result)
+      return nullptr;
 
    strcpy(result, display);
    screen = strrchr(result, '.');
@@ -477,7 +477,7 @@ static int openSocket()
 
   /* append $DISPLAY */
   display = getDisplay();
-  if (display == NULL)
+  if (!display)
   {
      fprintf(stderr, "[kcrash] Error: Could not determine display.\n");
      return -1;

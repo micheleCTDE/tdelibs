@@ -37,7 +37,7 @@ using namespace KNetwork;
 using namespace KNetwork::Internal;
 
 KResolverWorkerBase::KResolverWorkerBase()
-  : th(0L), input(0L), m_finished(0), m_reserved(0)
+  : th(nullptr), input(nullptr), m_finished(0), m_reserved(0)
 {
 }
 
@@ -115,7 +115,7 @@ bool KResolverWorkerBase::enqueue(KResolverWorkerBase* worker)
 {
   RequestData *myself = th->data;
   RequestData *newrequest = new RequestData;
-  newrequest->obj = 0;
+  newrequest->obj = nullptr;
   newrequest->input = input; // same input
   newrequest->requestor = myself;
   newrequest->nRequests = 0;

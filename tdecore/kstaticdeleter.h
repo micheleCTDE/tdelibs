@@ -73,7 +73,7 @@ public:
  */
 template<class type> class KStaticDeleter : public KStaticDeleterBase {
 public:
-    KStaticDeleter() { deleteit = 0; globalReference = 0; array = false; }
+    KStaticDeleter() { deleteit = nullptr; globalReference = nullptr; array = false; }
     /**
      * Sets the object to delete and registers the object to be
      * deleted to TDEGlobal. If the given object is 0, the former
@@ -84,7 +84,7 @@ public:
      **/
     TDE_DEPRECATED type *setObject( type *obj, bool isArray = false) {
         deleteit = obj;
-        globalReference = 0;
+        globalReference = nullptr;
 	array = isArray;
 	if (obj)
             TDEGlobal::registerStaticDeleter(this);
@@ -119,12 +119,12 @@ public:
      */
     virtual void destructObject() {
         if (globalReference)
-           *globalReference = 0;
+           *globalReference = nullptr;
 	if (array)
 	   delete [] deleteit;
 	else
 	   delete deleteit;
-    	deleteit = 0;
+	deleteit = nullptr;
     }
     virtual ~KStaticDeleter() {
     	TDEGlobal::unregisterStaticDeleter(this);

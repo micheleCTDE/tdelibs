@@ -115,7 +115,7 @@ bool KSrvResolverWorker::run()
   // block
   (*sem)++;
   delete sem;
-  sem = 0L;
+  sem = nullptr;
 
   if (rawResults.isEmpty())
     {
@@ -157,7 +157,7 @@ bool KSrvResolverWorker::run()
 	  e.name = srv.name;
 	  e.port = srv.port;
 	  e.weight = srv.weight;
-	  e.resolver = 0L;
+	  e.resolver = nullptr;
 	  r.entries.append(e);
 
 	  ++it;
@@ -234,7 +234,7 @@ void KSrvResolverWorker::dnsResultsReady()
   (*sem)--;
   rawResults = dns->servers();
   dns->deleteLater();
-  dns = 0L;
+  dns = nullptr;
 }
 
 namespace KNetwork
@@ -245,7 +245,7 @@ namespace KNetwork
     void initSrvWorker() TDE_NO_EXPORT;
     void initSrvWorker()
     {
-      if (getenv("TDE_NO_SRV") != NULL)
+      if (getenv("TDE_NO_SRV"))
 	return;
       
       KResolverWorkerFactoryBase::registerNewWorker(new KResolverWorkerFactory<KSrvResolverWorker>);

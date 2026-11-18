@@ -52,7 +52,7 @@ public:
 	ArtGradientStop *parseGradientStops(TQDomElement element, int &offsets)
 	{
 		if (!element.hasChildNodes())
-			return 0;
+			return nullptr;
 
 		TQValueList<ArtGradientStop> stopList;
 
@@ -150,7 +150,7 @@ public:
 		}
 
 		if (stopList.isEmpty())
-			return 0;
+			return nullptr;
 
 		ArtGradientStop *stops = new ArtGradientStop[stopList.count()];
 
@@ -226,7 +226,7 @@ public:
 			applyList.prepend(new TQDomNamedNodeMap(shape.attributes()));
 
 		// Apply parent attributes
-		for(TQDomNamedNodeMap *map = applyList.first(); map != 0; map = applyList.next())
+		for(TQDomNamedNodeMap *map = applyList.first(); map != nullptr; map = applyList.next())
 		{
 			TQDomNamedNodeMap attr = *map;
 
@@ -519,7 +519,7 @@ struct KSVGIconEngine::Private
 
 KSVGIconEngine::KSVGIconEngine() : d(new Private())
 {
-	d->painter = 0;
+	d->painter = nullptr;
 	d->helper = new KSVGIconEngineHelper(this);
 
 	d->width = 0.0;

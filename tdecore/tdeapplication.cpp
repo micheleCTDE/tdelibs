@@ -321,16 +321,16 @@ public:
   TDEApplicationPrivate()
     :   actionRestrictions( false ),
 	refCount( 1 ),
-	oldIceIOErrorHandler( 0 ),
-	checkAccelerators( 0 ),
+	oldIceIOErrorHandler( nullptr ),
+	checkAccelerators( nullptr ),
 	overrideStyle( TQString::null ),
 	startup_id( "0" ),
-	app_started_timer( NULL ),
-	m_KAppDCOPInterface( 0L ),
+	app_started_timer( nullptr ),
+	m_KAppDCOPInterface( nullptr ),
 	session_save( false )
 #ifdef TQ_WS_X11
-	,oldXErrorHandler( NULL )
-	,oldXIOErrorHandler( NULL )
+	,oldXErrorHandler( nullptr )
+	,oldXIOErrorHandler( nullptr )
 #elif defined TQ_WS_WIN
 	,qassistantclient( 0 )
 #endif
@@ -513,7 +513,7 @@ public:
 };
 
 
-static TQPtrList<TQWidget>*x11Filter = 0;
+static TQPtrList<TQWidget>*x11Filter = nullptr;
 static bool autoDcopRegistration = true;
 
 void TDEApplication::installX11EventFilter( TQWidget* filter )
@@ -538,7 +538,7 @@ void TDEApplication::removeX11EventFilter( const TQWidget* filter )
     x11Filter->removeRef( filter );
     if ( x11Filter->isEmpty() ) {
         delete x11Filter;
-        x11Filter = 0;
+        x11Filter = nullptr;
     }
 }
 
@@ -633,7 +633,7 @@ bool TDEApplication::notify(TQObject *receiver, TQEvent *event)
 #endif
         if( w->isTopLevel() && !w->testWFlags( WX11BypassWM ) && !w->isPopup() && !event->spontaneous())
         {
-            if( d->app_started_timer == NULL )
+            if( !d->app_started_timer )
             {
                 d->app_started_timer = new TQTimer( this, "app_started_timer" );
                 connect( d->app_started_timer, TQ_SIGNAL( timeout()), TQ_SLOT( checkAppStartedSlot()));
@@ -641,13 +641,13 @@ bool TDEApplication::notify(TQObject *receiver, TQEvent *event)
             if( !d->app_started_timer->isActive())
                 d->app_started_timer->start( 0, true );
         }
-        if( w->isTopLevel() && ( w->icon() == NULL || w->icon()->isNull()))
+        if( w->isTopLevel() && ( !w->icon() || w->icon()->isNull()))
         {
             // icon() cannot be null pixmap, it'll be the "unknown" icon - so check if there is this application icon
-            static TQPixmap* ic = NULL;
-            if( ic == NULL )
+            static TQPixmap* ic = nullptr;
+            if( !ic )
                 ic = new TQPixmap( TDEGlobal::iconLoader()->loadIcon( iconName(),
-                    TDEIcon::NoGroup, 0, TDEIcon::DefaultState, NULL, true ));
+                    TDEIcon::NoGroup, 0, TDEIcon::DefaultState, nullptr, true ));
             if( !ic->isNull())
             {
                 w->setIcon( *ic );
@@ -670,7 +670,7 @@ void TDEApplication::checkAppStartedSlot()
 // the help class for session management communication
 static TQPtrList<KSessionManaged>* sessionClients()
 {
-    static TQPtrList<KSessionManaged>* session_clients = 0L;
+    static TQPtrList<KSessionManaged>* session_clients = nullptr;
     if ( !session_clients )
         session_clients = new TQPtrList<KSessionManaged>;
     return session_clients;
@@ -690,25 +690,25 @@ TQString TDEApplication::sessionConfigName() const
 }
 
 #ifdef TQ_WS_X11
-static SmcConn mySmcConnection = 0;
-static SmcConn tmpSmcConnection = 0;
+static SmcConn mySmcConnection = nullptr;
+static SmcConn tmpSmcConnection = nullptr;
 #else
 // FIXME(E): Implement for Qt Embedded
 // Possibly "steal" XFree86's libSM?
 #endif
-static TQTime* smModificationTime = 0;
+static TQTime* smModificationTime = nullptr;
 
 TDEApplication::TDEApplication( int& argc, char** argv, const TQCString& rAppName,
                             bool allowStyles, bool GUIenabled, bool SMenabled ) :
   TQApplication( argc, argv, GUIenabled, SMenabled ), TDEInstance(rAppName),
 #ifdef TQ_WS_X11
-  display(0L),
+  display(nullptr),
   argb_visual(false),
 #endif
   d (new TDEApplicationPrivate())
 {
-    aIconPixmap.pm.icon = 0L;
-    aIconPixmap.pm.miniIcon = 0L;
+    aIconPixmap.pm.icon = nullptr;
+    aIconPixmap.pm.miniIcon = nullptr;
     read_app_startup_id();
     if (!GUIenabled)
        allowStyles = false;
@@ -730,13 +730,13 @@ TDEApplication::TDEApplication( int& argc, char** argv, const TQCString& rAppNam
                             bool allowStyles, bool GUIenabled ) :
   TQApplication( argc, argv, GUIenabled ), TDEInstance(rAppName),
 #ifdef TQ_WS_X11
-  display(0L),
+  display(nullptr),
   argb_visual(false),
 #endif
   d (new TDEApplicationPrivate())
 {
-    aIconPixmap.pm.icon = 0L;
-    aIconPixmap.pm.miniIcon = 0L;
+    aIconPixmap.pm.icon = nullptr;
+    aIconPixmap.pm.miniIcon = nullptr;
     read_app_startup_id();
     if (!GUIenabled)
        allowStyles = false;
@@ -755,13 +755,13 @@ TDEApplication::TDEApplication( bool allowStyles, bool GUIenabled, bool SMenable
   TQApplication( *TDECmdLineArgs::tqt_argc(), *TDECmdLineArgs::tqt_argv(), GUIenabled, SMenabled ),	// We need to be able to run command line apps
   TDEInstance( TDECmdLineArgs::about),
 #ifdef TQ_WS_X11
-  display(0L),
+  display(nullptr),
   argb_visual(false),
 #endif
   d (new TDEApplicationPrivate)
 {
-    aIconPixmap.pm.icon = 0L;
-    aIconPixmap.pm.miniIcon = 0L;
+    aIconPixmap.pm.icon = nullptr;
+    aIconPixmap.pm.miniIcon = nullptr;
     read_app_startup_id();
     if (!GUIenabled)
        allowStyles = false;
@@ -781,13 +781,13 @@ TDEApplication::TDEApplication( bool allowStyles, bool GUIenabled ) :
   TQApplication( *TDECmdLineArgs::tqt_argc(), *TDECmdLineArgs::tqt_argv(), GUIenabled ),	// We need to be able to run command line apps
   TDEInstance( TDECmdLineArgs::about),
 #ifdef TQ_WS_X11
-  display(0L),
+  display(nullptr),
   argb_visual(false),
 #endif
   d (new TDEApplicationPrivate)
 {
-    aIconPixmap.pm.icon = 0L;
-    aIconPixmap.pm.miniIcon = 0L;
+    aIconPixmap.pm.icon = nullptr;
+    aIconPixmap.pm.miniIcon = nullptr;
     read_app_startup_id();
     if (!GUIenabled)
        allowStyles = false;
@@ -804,10 +804,10 @@ TDEApplication::TDEApplication( bool allowStyles, bool GUIenabled ) :
 TDEApplication::TDEApplication( Display *dpy, bool allowStyles ) :
   TQApplication( dpy, *TDECmdLineArgs::tqt_argc(), *TDECmdLineArgs::tqt_argv(),
                 getX11RGBAVisual(dpy), getX11RGBAColormap(dpy) ),
-  TDEInstance( TDECmdLineArgs::about), display(0L), d (new TDEApplicationPrivate)
+  TDEInstance( TDECmdLineArgs::about), display(nullptr), d (new TDEApplicationPrivate)
 {
-    aIconPixmap.pm.icon = 0L;
-    aIconPixmap.pm.miniIcon = 0L;
+    aIconPixmap.pm.icon = nullptr;
+    aIconPixmap.pm.miniIcon = nullptr;
     read_app_startup_id();
     useStyles = allowStyles;
     setName( instanceName() );
@@ -820,10 +820,10 @@ TDEApplication::TDEApplication( Display *dpy, bool allowStyles ) :
 TDEApplication::TDEApplication( Display *dpy, bool disable_argb, TQt::HANDLE visual, TQt::HANDLE colormap, bool allowStyles ) :
   TQApplication( dpy, *TDECmdLineArgs::tqt_argc(), *TDECmdLineArgs::tqt_argv(),
                 disable_argb?visual:getX11RGBAVisual(dpy), disable_argb?colormap:getX11RGBAColormap(dpy) ),
-  TDEInstance( TDECmdLineArgs::about), display(0L), d (new TDEApplicationPrivate)
+  TDEInstance( TDECmdLineArgs::about), display(nullptr), d (new TDEApplicationPrivate)
 {
-    aIconPixmap.pm.icon = 0L;
-    aIconPixmap.pm.miniIcon = 0L;
+    aIconPixmap.pm.icon = nullptr;
+    aIconPixmap.pm.miniIcon = nullptr;
     read_app_startup_id();
     useStyles = allowStyles;
     if (disable_argb) argb_visual = false;
@@ -838,12 +838,12 @@ TDEApplication::TDEApplication( Display *dpy, TQt::HANDLE visual, TQt::HANDLE co
 		            bool allowStyles ) :
   TQApplication( dpy, *TDECmdLineArgs::tqt_argc(), *TDECmdLineArgs::tqt_argv(),
                 visual?visual:getX11RGBAVisual(dpy), colormap?colormap:getX11RGBAColormap(dpy) ),
-  TDEInstance( TDECmdLineArgs::about), display(0L), d (new TDEApplicationPrivate)
+  TDEInstance( TDECmdLineArgs::about), display(nullptr), d (new TDEApplicationPrivate)
 {
     if ((visual) && (colormap))
         getX11RGBAInformation(dpy);
-    aIconPixmap.pm.icon = 0L;
-    aIconPixmap.pm.miniIcon = 0L;
+    aIconPixmap.pm.icon = nullptr;
+    aIconPixmap.pm.miniIcon = nullptr;
     read_app_startup_id();
     useStyles = allowStyles;
     setName( instanceName() );
@@ -857,12 +857,12 @@ TDEApplication::TDEApplication( Display *dpy, TQt::HANDLE visual, TQt::HANDLE co
 		            bool allowStyles, TDEInstance * _instance ) :
   TQApplication( dpy, *TDECmdLineArgs::tqt_argc(), *TDECmdLineArgs::tqt_argv(),
                 visual?visual:getX11RGBAVisual(dpy), colormap?colormap:getX11RGBAColormap(dpy) ),
-  TDEInstance( _instance ), display(0L), d (new TDEApplicationPrivate)
+  TDEInstance( _instance ), display(nullptr), d (new TDEApplicationPrivate)
 {
     if ((visual) && (colormap))
         getX11RGBAInformation(dpy);
-    aIconPixmap.pm.icon = 0L;
-    aIconPixmap.pm.miniIcon = 0L;
+    aIconPixmap.pm.icon = nullptr;
+    aIconPixmap.pm.miniIcon = nullptr;
     read_app_startup_id();
     useStyles = allowStyles;
     setName( instanceName() );
@@ -878,13 +878,13 @@ TDEApplication::TDEApplication( bool allowStyles, bool GUIenabled, TDEInstance* 
                 GUIenabled ),
   TDEInstance( _instance ),
 #ifdef TQ_WS_X11
-  display(0L),
+  display(nullptr),
 #endif
   argb_visual(false),
   d (new TDEApplicationPrivate)
 {
-    aIconPixmap.pm.icon = 0L;
-    aIconPixmap.pm.miniIcon = 0L;
+    aIconPixmap.pm.icon = nullptr;
+    aIconPixmap.pm.miniIcon = nullptr;
     read_app_startup_id();
     if (!GUIenabled)
        allowStyles = false;
@@ -901,12 +901,12 @@ TDEApplication::TDEApplication( bool allowStyles, bool GUIenabled, TDEInstance* 
 TDEApplication::TDEApplication(Display *display, int& argc, char** argv, const TQCString& rAppName,
                            bool allowStyles, bool GUIenabled ) :
   TQApplication( display ), TDEInstance(rAppName),
-  display(0L),
+  display(nullptr),
   argb_visual(false),
   d (new TDEApplicationPrivate())
 {
-    aIconPixmap.pm.icon = 0L;
-    aIconPixmap.pm.miniIcon = 0L;
+    aIconPixmap.pm.icon = nullptr;
+    aIconPixmap.pm.miniIcon = nullptr;
     read_app_startup_id();
     if (!GUIenabled)
        allowStyles = false;
@@ -956,7 +956,7 @@ void TDEApplication::iceIOErrorHandler( _IceConn *conn )
     emit shutDown();
 
 #ifdef TQ_WS_X11
-    if ( d->oldIceIOErrorHandler != NULL )
+    if ( d->oldIceIOErrorHandler )
       (*d->oldIceIOErrorHandler)( conn );
 #endif
     exit( 1 );
@@ -1028,7 +1028,7 @@ void TDEApplication::init(bool GUIenabled)
   dcopAutoRegistration();
   dcopClientPostInit();
 
-  smw = 0;
+  smw = nullptr;
 
   // Initial KIPC event mask.
 #if defined TQ_WS_X11
@@ -1105,7 +1105,7 @@ void TDEApplication::init(bool GUIenabled)
 #ifdef TQ_WS_MACX
   if (GUIenabled) {
       TQPixmap pixmap = TDEGlobal::iconLoader()->loadIcon( TDECmdLineArgs::appName(),
-              TDEIcon::NoGroup, TDEIcon::SizeLarge, TDEIcon::DefaultState, 0L, false );
+              TDEIcon::NoGroup, TDEIcon::SizeLarge, TDEIcon::DefaultState, nullptr, false );
       if (!pixmap.isNull()) {
           TQImage i = pixmap.convertToImage().convertDepth(32).smoothScale(40, 40);
           for(int y = 0; y < i.height(); y++) {
@@ -1114,8 +1114,8 @@ void TDEApplication::init(bool GUIenabled)
                   *(l+x) = 255;
           }
           CGColorSpaceRef cs = CGColorSpaceCreateDeviceRGB();
-          CGDataProviderRef dp = CGDataProviderCreateWithData(NULL,
-                  i.bits(), i.numBytes(), NULL);
+          CGDataProviderRef dp = CGDataProviderCreateWithData(nullptr,
+                  i.bits(), i.numBytes(), nullptr);
           CGImageRef ir = CGImageCreate(i.width(), i.height(), 8, 32, i.bytesPerLine(),
                   cs, kCGImageAlphaNoneSkipFirst, dp,
                   0, 0, kCGRenderingIntentDefault);
@@ -1142,14 +1142,14 @@ void TDEApplication::init(bool GUIenabled)
   // install appdata resource type
   TDEGlobal::dirs()->addResourceType("appdata", TDEStandardDirs::kde_default("data")
                                    + TQString::fromLatin1(name()) + '/');
-  pSessionConfig = 0L;
+  pSessionConfig = nullptr;
   bSessionManagement = true;
 
 #ifdef TQ_WS_X11
   // register a communication window for desktop changes (Matthias)
   if (GUIenabled && kde_have_kipc )
   {
-    smw = new TQWidget(0,0);
+    smw = new TQWidget(nullptr,nullptr);
     long data = 1;
     XChangeProperty(tqt_xdisplay(), smw->winId(),
 		    atom_DesktopWindow, atom_DesktopWindow,
@@ -1171,7 +1171,7 @@ static int my_system (const char *command) {
       return -1;
    if (pid == 0) {
       const char* shell = "/bin/sh";
-      execl(shell, shell, "-c", command, (void *)0);
+      execl(shell, shell, "-c", command, (void *)nullptr);
       ::_exit(127);
    }
    do {
@@ -1345,10 +1345,10 @@ bool TDEApplication::requestShutDown(
 
     if (! tmpSmcConnection) {
 	char cerror[256];
-	char* myId = 0;
-	char* prevId = 0;
+	char* myId = nullptr;
+	char* prevId = nullptr;
 	SmcCallbacks cb;
-	tmpSmcConnection = SmcOpenConnection( 0, 0, 1, 0,
+	tmpSmcConnection = SmcOpenConnection( nullptr, nullptr, 1, 0,
 					      0, &cb,
 					      prevId,
 					      &myId,
@@ -1459,12 +1459,12 @@ static void checkRestartVersion( TQSessionManager& sm )
     unsigned char* data;
     if( XGetWindowProperty( dpy, RootWindow( dpy, 0 ), XInternAtom( dpy, "TDE_FULL_SESSION", False ),
         0, 1, False, AnyPropertyType, &type, &format, &nitems, &after, &data ) == Success ) {
-        if( data != NULL )
+        if( data )
             XFree( data );
         if( type == XA_STRING && format == 8 ) { // session set, check if TDE_SESSION_VERSION is not set (meaning KDE3)
             if( XGetWindowProperty( dpy, RootWindow( dpy, 0 ), XInternAtom( dpy, "TDE_SESSION_VERSION", False ),
                 0, 1, False, AnyPropertyType, &type, &format, &nitems, &after, &data ) == Success ) {
-                if( data != NULL )
+                if( data )
                     XFree( data ); // KDE4 or newer
                 if( type == None )
                     return; // we run in our native session, no need to wrap
@@ -1508,7 +1508,7 @@ void TDEApplication::saveState( TQSessionManager& sm )
     // name, meaning the user still might need it eventually.
     if ( pSessionConfig ) {
         delete pSessionConfig;
-        pSessionConfig = 0;
+        pSessionConfig = nullptr;
     }
 
     // tell the session manager about our new lifecycle
@@ -1636,51 +1636,51 @@ static const TDECmdLineOptions qt_options[] =
 {
   //FIXME: Check if other options are specific to Qt/X11
 #ifdef TQ_WS_X11
-   { "display <displayname>", I18N_NOOP("Use the X-server display 'displayname'"), 0},
+   { "display <displayname>", I18N_NOOP("Use the X-server display 'displayname'"), nullptr},
 #else
    { "display <displayname>", I18N_NOOP("Use the QWS display 'displayname'"), 0},
 #endif
-   { "session <sessionId>", I18N_NOOP("Restore the application for the given 'sessionId'"), 0},
-   { "cmap", I18N_NOOP("Causes the application to install a private color\nmap on an 8-bit display"), 0},
-   { "ncols <count>", I18N_NOOP("Limits the number of colors allocated in the color\ncube on an 8-bit display, if the application is\nusing the TQApplication::ManyColor color\nspecification"), 0},
-   { "nograb", I18N_NOOP("tells TQt to never grab the mouse or the keyboard"), 0},
-   { "dograb", I18N_NOOP("running under a debugger can cause an implicit\n-nograb, use -dograb to override"), 0},
-   { "sync", I18N_NOOP("switches to synchronous mode for debugging"), 0},
-   { "fn", 0, 0},
-   { "font <fontname>", I18N_NOOP("defines the application font"), 0},
-   { "bg", 0, 0},
-   { "background <color>", I18N_NOOP("sets the default background color and an\napplication palette (light and dark shades are\ncalculated)"), 0},
-   { "fg", 0, 0},
-   { "foreground <color>", I18N_NOOP("sets the default foreground color"), 0},
-   { "btn", 0, 0},
-   { "button <color>", I18N_NOOP("sets the default button color"), 0},
-   { "name <name>", I18N_NOOP("sets the application name"), 0},
-   { "title <title>", I18N_NOOP("sets the application title (caption)"), 0},
+   { "session <sessionId>", I18N_NOOP("Restore the application for the given 'sessionId'"), nullptr},
+   { "cmap", I18N_NOOP("Causes the application to install a private color\nmap on an 8-bit display"), nullptr},
+   { "ncols <count>", I18N_NOOP("Limits the number of colors allocated in the color\ncube on an 8-bit display, if the application is\nusing the TQApplication::ManyColor color\nspecification"), nullptr},
+   { "nograb", I18N_NOOP("tells TQt to never grab the mouse or the keyboard"), nullptr},
+   { "dograb", I18N_NOOP("running under a debugger can cause an implicit\n-nograb, use -dograb to override"), nullptr},
+   { "sync", I18N_NOOP("switches to synchronous mode for debugging"), nullptr},
+   { "fn", nullptr, nullptr},
+   { "font <fontname>", I18N_NOOP("defines the application font"), nullptr},
+   { "bg", nullptr, nullptr},
+   { "background <color>", I18N_NOOP("sets the default background color and an\napplication palette (light and dark shades are\ncalculated)"), nullptr},
+   { "fg", nullptr, nullptr},
+   { "foreground <color>", I18N_NOOP("sets the default foreground color"), nullptr},
+   { "btn", nullptr, nullptr},
+   { "button <color>", I18N_NOOP("sets the default button color"), nullptr},
+   { "name <name>", I18N_NOOP("sets the application name"), nullptr},
+   { "title <title>", I18N_NOOP("sets the application title (caption)"), nullptr},
 #ifdef TQ_WS_X11
-   { "visual TrueColor", I18N_NOOP("forces the application to use a TrueColor visual on\nan 8-bit display"), 0},
-   { "inputstyle <inputstyle>", I18N_NOOP("sets XIM (X Input Method) input style. Possible\nvalues are onthespot, overthespot, offthespot and\nroot"), 0 },
-   { "im <XIM server>", I18N_NOOP("set XIM server"),0},
-   { "noxim", I18N_NOOP("disable XIM"), 0 },
+   { "visual TrueColor", I18N_NOOP("forces the application to use a TrueColor visual on\nan 8-bit display"), nullptr},
+   { "inputstyle <inputstyle>", I18N_NOOP("sets XIM (X Input Method) input style. Possible\nvalues are onthespot, overthespot, offthespot and\nroot"), nullptr },
+   { "im <XIM server>", I18N_NOOP("set XIM server"),nullptr},
+   { "noxim", I18N_NOOP("disable XIM"), nullptr },
 #endif
 #ifdef TQ_WS_QWS
    { "qws", I18N_NOOP("forces the application to run as QWS Server"), 0},
 #endif
-   { "reverse", I18N_NOOP("mirrors the whole layout of widgets"), 0},
+   { "reverse", I18N_NOOP("mirrors the whole layout of widgets"), nullptr},
    TDECmdLineLastOption
 };
 
 static const TDECmdLineOptions kde_options[] =
 {
-   { "caption <caption>",       I18N_NOOP("Use 'caption' as name in the titlebar"), 0},
-   { "icon <icon>",             I18N_NOOP("Use 'icon' as the application icon"), 0},
-   { "miniicon <icon>",         I18N_NOOP("Use 'icon' as the icon in the titlebar"), 0},
-   { "config <filename>",       I18N_NOOP("Use alternative configuration file"), 0},
-   { "dcopserver <server>",     I18N_NOOP("Use the DCOP Server specified by 'server'"), 0},
-   { "nocrashhandler",          I18N_NOOP("Disable crash handler, to get core dumps"), 0},
-   { "waitforwm",          I18N_NOOP("Waits for a WM_NET compatible windowmanager"), 0},
-   { "style <style>", I18N_NOOP("sets the application GUI style"), 0},
-   { "geometry <geometry>", I18N_NOOP("sets the client geometry of the main widget - see man X for the argument format"), 0},
-   { "smkey <sessionKey>", 0, 0}, // this option is obsolete and exists only to allow smooth upgrades from sessions
+   { "caption <caption>",       I18N_NOOP("Use 'caption' as name in the titlebar"), nullptr},
+   { "icon <icon>",             I18N_NOOP("Use 'icon' as the application icon"), nullptr},
+   { "miniicon <icon>",         I18N_NOOP("Use 'icon' as the icon in the titlebar"), nullptr},
+   { "config <filename>",       I18N_NOOP("Use alternative configuration file"), nullptr},
+   { "dcopserver <server>",     I18N_NOOP("Use the DCOP Server specified by 'server'"), nullptr},
+   { "nocrashhandler",          I18N_NOOP("Disable crash handler, to get core dumps"), nullptr},
+   { "waitforwm",          I18N_NOOP("Waits for a WM_NET compatible windowmanager"), nullptr},
+   { "style <style>", I18N_NOOP("sets the application GUI style"), nullptr},
+   { "geometry <geometry>", I18N_NOOP("sets the client geometry of the main widget - see man X for the argument format"), nullptr},
+   { "smkey <sessionKey>", nullptr, nullptr}, // this option is obsolete and exists only to allow smooth upgrades from sessions
                                   // saved under Qt 3.0.x -- Qt 3.1.x includes the session key now automatically in
 				  // the session id (Simon)
    TDECmdLineLastOption
@@ -1769,12 +1769,12 @@ void TDEApplication::parseCommandLine( )
        }
     }
 
-    bool nocrashhandler = (getenv("TDE_DEBUG") != NULL);
+    bool nocrashhandler = (getenv("TDE_DEBUG") != nullptr);
     if (!nocrashhandler && args->isSet("crashhandler"))
     {
         // set default crash handler / set emergency save function to nothing
         TDECrash::setCrashHandler(TDECrash::defaultCrashHandler);
-        TDECrash::setEmergencySaveFunction(NULL);
+        TDECrash::setEmergencySaveFunction(nullptr);
 
         TDECrash::setApplicationName(TQString(args->appName()));
     }
@@ -1855,9 +1855,9 @@ extern void kDebugCleanup();
 TDEApplication::~TDEApplication()
 {
   delete aIconPixmap.pm.miniIcon;
-  aIconPixmap.pm.miniIcon = 0L;
+  aIconPixmap.pm.miniIcon = nullptr;
   delete aIconPixmap.pm.icon;
-  aIconPixmap.pm.icon = 0L;
+  aIconPixmap.pm.icon = nullptr;
   delete d->m_KAppDCOPInterface;
 
   // First call the static deleters and then call KLibLoader::cleanup()
@@ -1875,26 +1875,26 @@ TDEApplication::~TDEApplication()
   TDEProcessController::deref();
 
 #ifdef TQ_WS_X11
-  if ( d->oldXErrorHandler != NULL )
+  if ( d->oldXErrorHandler )
       XSetErrorHandler( d->oldXErrorHandler );
-  if ( d->oldXIOErrorHandler != NULL )
+  if ( d->oldXIOErrorHandler )
       XSetIOErrorHandler( d->oldXIOErrorHandler );
-  if ( d->oldIceIOErrorHandler != NULL )
+  if ( d->oldIceIOErrorHandler )
       IceSetIOErrorHandler( d->oldIceIOErrorHandler );
 #endif
 
   delete d;
-  KApp = 0;
+  KApp = nullptr;
 
 #ifdef TQ_WS_X11
-  mySmcConnection = 0;
+  mySmcConnection = nullptr;
   delete smModificationTime;
-  smModificationTime = 0;
+  smModificationTime = nullptr;
 
   // close the temporary smc connection
   if (tmpSmcConnection) {
-      SmcCloseConnection( tmpSmcConnection, 0, 0 );
-      tmpSmcConnection = 0;
+      SmcCloseConnection( tmpSmcConnection, 0, nullptr );
+      tmpSmcConnection = nullptr;
   }
 #else
   // FIXME(E): Implement for Qt Embedded
@@ -1936,7 +1936,7 @@ bool TDEApplication::isCompositionManagerAvailable() {
 	}
 
 	free(filename);
-	filename = NULL;
+	filename = nullptr;
 
 	return have_manager;
 }
@@ -1949,7 +1949,7 @@ bool TDEApplication::detectCompositionManagerAvailable(bool force_available, boo
 	else {
 		// See if compositing has been enabled
 		TDECmdLineArgs *qtargs = TDECmdLineArgs::parsedArgs("qt");
-		char *displayname = 0;
+		char *displayname = nullptr;
 		if ( qtargs->isSet("display"))
 			displayname = qtargs->getOption( "display" ).data();
 
@@ -1959,7 +1959,7 @@ bool TDEApplication::detectCompositionManagerAvailable(bool force_available, boo
 		compositing_manager_available = false;
 		XSetErrorHandler(x11_error);
 		if (!XQueryExtension (dpy, COMPOSITE_NAME, &composite_opcode, &composite_event, &composite_error)) {
-			XSetErrorHandler(NULL);
+			XSetErrorHandler(nullptr);
 			compositing_manager_available = false;
 		}
 		else {
@@ -1974,7 +1974,7 @@ bool TDEApplication::detectCompositionManagerAvailable(bool force_available, boo
 					XCompositeUnredirectSubwindows(dpy, root_window, CompositeRedirectManual);
 					compositing_manager_available = false;
 				}
-				XSetErrorHandler(NULL);
+				XSetErrorHandler(nullptr);
 				XCloseDisplay(dpy);
 			}
 			else {
@@ -2012,14 +2012,14 @@ bool TDEApplication::detectCompositionManagerAvailable(bool force_available, boo
 	}
 
 	free(filename);
-	filename = NULL;
+	filename = nullptr;
 
 	return compositing_manager_available;
 }
 
 Display* TDEApplication::openX11RGBADisplay() {
 	TDECmdLineArgs *qtargs = TDECmdLineArgs::parsedArgs("qt");
-	char *display = 0;
+	char *display = nullptr;
 	if ( qtargs->isSet("display"))
 		display = qtargs->getOption( "display" ).data();
 
@@ -2038,7 +2038,7 @@ TQt::HANDLE TDEApplication::getX11RGBAVisual(Display *dpy) {
 		return argb_x11_visual;
 	}
 	else {
-		return (TQt::HANDLE)NULL;
+		return (TQt::HANDLE)nullptr;
 	}
 }
 
@@ -2048,7 +2048,7 @@ TQt::HANDLE TDEApplication::getX11RGBAColormap(Display *dpy) {
 		return argb_x11_colormap;
 	}
 	else {
-		return (TQt::HANDLE)NULL;
+		return (TQt::HANDLE)nullptr;
 	}
 }
 
@@ -2064,7 +2064,7 @@ void TDEApplication::getX11RGBAInformation(Display *dpy) {
 
 	int screen = DefaultScreen( dpy );
 	Colormap colormap = 0;
-	Visual *visual = 0;
+	Visual *visual = nullptr;
 	int event_base, error_base;
 	
 	if ( XRenderQueryExtension( dpy, &event_base, &error_base ) ) {
@@ -2135,7 +2135,7 @@ bool TDEApplication::detectCompositionManagerAvailable(bool force_available, boo
 	}
 
 	free(filename);
-	filename = NULL;
+	filename = nullptr;
 
 	return false;
 }
@@ -2317,7 +2317,7 @@ void TDEApplication::invokeEditSlot( const char *slot )
   if( idx < 0 )
     return;
 
-  object->tqt_invoke( idx, 0 );
+  object->tqt_invoke( idx, nullptr );
 }
 
 void TDEApplication::addKipcEventMask(int id)
@@ -2676,7 +2676,7 @@ void TDEApplication::invokeHelp( const TQString& anchor,
    TQString error;
    if ( !dcopClient()->isApplicationRegistered("khelpcenter") )
    {
-       if (startServiceByDesktopName("khelpcenter", url, &error, 0, 0, startup_id, false))
+       if (startServiceByDesktopName("khelpcenter", url, &error, nullptr, nullptr, startup_id, false))
        {
            if (Tty != kapp->type())
                TQMessageBox::critical(kapp->mainWidget(), i18n("Could not Launch Help Center"),
@@ -2711,7 +2711,7 @@ void TDEApplication::invokeHTMLHelp( const TQString& _filename, const TQString& 
    TQString error;
    if ( !dcopClient()->isApplicationRegistered("khelpcenter") )
    {
-       if (startServiceByDesktopName("khelpcenter", url, &error, 0, 0, "", false))
+       if (startServiceByDesktopName("khelpcenter", url, &error, nullptr, nullptr, "", false))
        {
            if (Tty != kapp->type())
                TQMessageBox::critical(kapp->mainWidget(), i18n("Could not Launch Help Center"),
@@ -2983,7 +2983,7 @@ void TDEApplication::invokeMailer(const TQString &_to, const TQString &_cc, cons
    TQString error;
    // TODO this should check if cmd has a .desktop file, and use data from it, together
    // with sending more ASN data
-   if (tdeinitExec(cmd, cmdTokens, &error, NULL, startup_id )) {
+   if (tdeinitExec(cmd, cmdTokens, &error, nullptr, startup_id )) {
      if (Tty != kapp->type()) {
        TQMessageBox::critical(kapp->mainWidget(), i18n("Could not Launch Mail Client"),
              i18n("Could not launch the mail client:\n\n%1").arg(error), i18n("&OK"));
@@ -3007,7 +3007,7 @@ void TDEApplication::invokeBrowser( const TQString &url, const TQCString& startu
 {
    TQString error;
 
-   if (startServiceByDesktopName("kfmclient", url, &error, 0, 0, startup_id, false))
+   if (startServiceByDesktopName("kfmclient", url, &error, nullptr, nullptr, startup_id, false))
    {
       if (Tty != kapp->type())
           TQMessageBox::critical(kapp->mainWidget(), i18n("Could not Launch Browser"),
@@ -3213,7 +3213,7 @@ TDEApplication::tdeinitExec( const TQString& name, const TQStringList &args,
                            TQString *error, int *pid, const TQCString& startup_id )
 {
    return startServiceInternal("tdeinit_exec(TQString,TQStringList,TQValueList<TQCString>,TQCString)",
-        name, args, error, 0, pid, startup_id, false);
+        name, args, error, nullptr, pid, startup_id, false);
 }
 
 int
@@ -3228,7 +3228,7 @@ TDEApplication::tdeinitExecWait( const TQString& name, const TQStringList &args,
                            TQString *error, int *pid, const TQCString& startup_id )
 {
    return startServiceInternal("tdeinit_exec_wait(TQString,TQStringList,TQValueList<TQCString>,TQCString)",
-        name, args, error, 0, pid, startup_id, false);
+        name, args, error, nullptr, pid, startup_id, false);
 }
 
 TQString TDEApplication::tempSaveName( const TQString& pFilename ) const
@@ -3402,7 +3402,7 @@ int TDEApplication::random()
       {
             // No /dev/urandom... try something else.
             srand(getpid());
-            seed = rand()+time(0);
+            seed = rand()+time(nullptr);
       }
       if (fd >= 0) close(fd);
       srand(seed);
@@ -3698,7 +3698,7 @@ void TDEApplication::installSigpipeHandler()
     act.sa_handler = SIG_IGN;
     sigemptyset( &act.sa_mask );
     act.sa_flags = 0;
-    sigaction( SIGPIPE, &act, 0 );
+    sigaction( SIGPIPE, &act, nullptr );
 #endif
 }
 

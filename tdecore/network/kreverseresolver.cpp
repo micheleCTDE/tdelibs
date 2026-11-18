@@ -56,7 +56,7 @@ namespace
   {
   public:
     ReverseThread(const TDESocketAddress& addr, int flags)
-      : m_addr(addr), m_flags(flags), m_parent(0L)
+      : m_addr(addr), m_flags(flags), m_parent(nullptr)
     { }
 
     virtual ~ReverseThread()
@@ -106,7 +106,7 @@ public:
   bool success;
 
   inline KReverseResolverPrivate(const TDESocketAddress& _addr)
-    : addr(_addr), worker(0L), success(false)
+    : addr(_addr), worker(nullptr), success(false)
   { }
 };
 
@@ -120,12 +120,12 @@ KReverseResolver::KReverseResolver(const TDESocketAddress& addr, int flags,
 KReverseResolver::~KReverseResolver()
 {
   if (d->worker)
-    d->worker->m_parent = 0L;
+    d->worker->m_parent = nullptr;
 }
 
 bool KReverseResolver::isRunning() const
 {
-  return d->worker != 0L;
+  return d->worker != nullptr;
 }
 
 bool KReverseResolver::success() const
@@ -155,16 +155,16 @@ const TDESocketAddress& KReverseResolver::address() const
 
 bool KReverseResolver::start()
 {
-  if (d->worker != 0L)
+  if (d->worker)
     return true;		// already started
 
   d->worker = new ReverseThread(d->addr, d->flags);
   d->worker->m_parent = this;
 
   RequestData *req = new RequestData;
-  req->obj = 0L;
-  req->input = 0L;
-  req->requestor = 0L;
+  req->obj = nullptr;
+  req->input = nullptr;
+  req->requestor = nullptr;
   req->worker = d->worker;
   KResolverManager::manager()->dispatch(req);
   return true;
@@ -182,7 +182,7 @@ bool KReverseResolver::event(TQEvent *e)
 
   // don't delete d->worker!
   // KResolverManager::doNotifying takes care of that, if it hasn't already
-  d->worker = 0L;
+  d->worker = nullptr;
 
   // emit signal
   emit finished(*this);

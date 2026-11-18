@@ -74,7 +74,7 @@ VirtualRootWindowOfScreen(Screen *screen)
 VirtualRootWindowOfScreen(screen) Screen *screen;
 #endif /* !__STDC__ */
 {
-	static Screen *save_screen = (Screen *)0;
+	static Screen *save_screen = nullptr;
 	static Window root = (Window)0;
 
 	if (screen != save_screen) {
@@ -94,7 +94,7 @@ VirtualRootWindowOfScreen(screen) Screen *screen;
 				Atom actual_type;
 				int actual_format;
 				unsigned long nitems, bytesafter;
-				unsigned char *newRoot = 0;
+				unsigned char *newRoot = nullptr;
 
 				if (XGetWindowProperty(dpy, children[i],
 					__SWM_VROOT, 0, 1, False, XA_WINDOW,

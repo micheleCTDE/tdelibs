@@ -66,7 +66,7 @@ template class TQPtrList<KSycocaFactory>;
 class KSycocaPrivate {
 public:
     KSycocaPrivate() {
-        database = 0;
+        database = nullptr;
         readError = false;
         updateSig = 0;
         autoRebuild = true;
@@ -87,8 +87,8 @@ int KSycoca::version()
 
 // Read-only constructor
 KSycoca::KSycoca()
-  : DCOPObject("tdesycoca"), m_lstFactories(0), m_str(0), m_barray(0), bNoDatabase(false),
-    m_sycoca_size(0), m_sycoca_mmap(0), m_timeStamp(0)
+  : DCOPObject("tdesycoca"), m_lstFactories(nullptr), m_str(nullptr), m_barray(nullptr), bNoDatabase(false),
+    m_sycoca_size(0), m_sycoca_mmap(nullptr), m_timeStamp(0)
 {
    d = new KSycocaPrivate;
    // Register app as able to receive DCOP messages
@@ -108,9 +108,9 @@ bool KSycoca::openDatabase( bool openDummyIfNotFound )
 {
    bool result = true;
   
-   m_sycoca_mmap = 0;
-   m_str = 0;
-   m_barray = 0;
+   m_sycoca_mmap = nullptr;
+   m_str = nullptr;
+   m_barray = nullptr;
    TQString path;
    TQCString tdesycoca_env = getenv("TDESYCOCA");
    if (tdesycoca_env.isEmpty())
@@ -138,12 +138,12 @@ bool KSycoca::openDatabase( bool openDummyIfNotFound )
      fcntl(database->handle(), F_SETFD, FD_CLOEXEC);
      m_sycoca_size = database->size();
 #ifdef HAVE_MMAP
-     m_sycoca_mmap = (const char *) mmap(0, m_sycoca_size,
+     m_sycoca_mmap = (const char *) mmap(nullptr, m_sycoca_size,
                                 PROT_READ, MAP_SHARED,
                                 database->handle(), 0);
      /* POSIX mandates only MAP_FAILED, but we are paranoid so check for
         null pointer too.  */
-     if (m_sycoca_mmap == (const char*) MAP_FAILED || m_sycoca_mmap == 0)
+     if (m_sycoca_mmap == (const char*) MAP_FAILED || !m_sycoca_mmap)
      {
         kdDebug(7011) << "mmap failed. (length = " << m_sycoca_size << ")" << endl;
 #endif
@@ -170,7 +170,7 @@ bool KSycoca::openDatabase( bool openDummyIfNotFound )
 
      // No database file
      delete database;
-     database = 0;
+     database = nullptr;
 
      bNoDatabase = true;
      if (openDummyIfNotFound)
@@ -197,8 +197,8 @@ bool KSycoca::openDatabase( bool openDummyIfNotFound )
 
 // Read-write constructor - only for KBuildSycoca
 KSycoca::KSycoca( bool /* dummy */ )
-  : DCOPObject("tdesycoca_building"), m_lstFactories(0), m_str(0), m_barray(0), bNoDatabase(false),
-    m_sycoca_size(0), m_sycoca_mmap(0)
+  : DCOPObject("tdesycoca_building"), m_lstFactories(nullptr), m_str(nullptr), m_barray(nullptr), bNoDatabase(false),
+    m_sycoca_size(0), m_sycoca_mmap(nullptr)
 {
    d = new KSycocaPrivate;
    m_lstFactories = new KSycocaFactoryList();
@@ -223,12 +223,12 @@ KSycoca::~KSycoca()
 {
    closeDatabase();
    delete d;
-   _self = 0L;
+   _self = nullptr;
 }
 
 void KSycoca::closeDatabase()
 {
-   TQIODevice *device = 0;
+   TQIODevice *device = nullptr;
    if (m_str)
       device = m_str->device();
 #ifdef HAVE_MMAP
@@ -239,23 +239,23 @@ void KSycoca::closeDatabase()
       // Solaris has munmap(char*, size_t) and everything else should
       // be happy with a char* for munmap(void*, size_t)
       munmap((char*) m_sycoca_mmap, m_sycoca_size);
-      m_sycoca_mmap = 0;
+      m_sycoca_mmap = nullptr;
    }
 #endif
 
    delete m_str;
-   m_str = 0;
+   m_str = nullptr;
    delete device;
    if (d->database != device)
       delete d->database;
    if (m_barray) delete m_barray;
-   m_barray = 0;
-   device = 0;
-   d->database = 0;
+   m_barray = nullptr;
+   device = nullptr;
+   d->database = nullptr;
    // It is very important to delete all factories here
    // since they cache information about the database file
    delete m_lstFactories;
-   m_lstFactories = 0L;
+   m_lstFactories = nullptr;
 }
 
 void KSycoca::addFactory( KSycocaFactory *factory )
@@ -337,14 +337,14 @@ TQDataStream * KSycoca::findFactory(KSycocaFactoryId id)
            // Ok, the new database should be here now, open it.
          }
          if (!openDatabase(false))
-            return 0L; // Still no database - uh oh
+            return nullptr; // Still no database - uh oh
       }
    }
    // rewind and check
    if (!checkVersion(false))
    {
      kdWarning(7011) << "Outdated database found" << endl;
-     return 0L;
+     return nullptr;
    }
    TQ_INT32 aId;
    TQ_INT32 aOffset;
@@ -365,7 +365,7 @@ TQDataStream * KSycoca::findFactory(KSycocaFactoryId id)
          return m_str;
       }
    }
-   return 0;
+   return nullptr;
 }
 
 TQString KSycoca::kfsstnd_prefixes()
@@ -439,7 +439,7 @@ TQString KSycoca::determineRelativePath( const TQString & _fullpath, const char 
   return sRelativeFilePath;
 }
 
-KSycoca * KSycoca::_self = 0L;
+KSycoca * KSycoca::_self = nullptr;
 
 void KSycoca::flagError()
 {

@@ -77,7 +77,7 @@ KBuildImageIOFactory::addEntry(KSycocaEntry *newEntry, const char *resource)
       if (format->mType == _format->mType)
       {
          // Already in list
-         format = 0;
+         format = nullptr;
          break;
       }
    }

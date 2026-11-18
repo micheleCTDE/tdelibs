@@ -52,7 +52,7 @@ TDEAccelBase::TDEAccelBase( int fInitCode )
 	m_sConfigGroup = "Shortcuts";
 	m_bConfigIsGlobal = false;
 	m_bAutoUpdate = false;
-	mtemp_pActionRemoving = 0;
+	mtemp_pActionRemoving = nullptr;
 }
 
 TDEAccelBase::~TDEAccelBase()
@@ -78,7 +78,7 @@ const TDEAccelAction* TDEAccelBase::actionPtr( const TQString& sAction ) const
 TDEAccelAction* TDEAccelBase::actionPtr( const KKeyServer::Key& key )
 {
 	if( !m_mapKeyToAction.contains( key ) )
-		return 0;
+		return nullptr;
 	// Note: If more than one action is connected to a single key, nil will be returned.
 	return m_mapKeyToAction[key].pAction;
 }
@@ -367,7 +367,7 @@ bool TDEAccelBase::updateConnections()
 			}
 			// Indicate that no single action is associated with this key.
 			m_rgActionsNonUnique.append( info.pAction );
-			info.pAction = 0;
+			info.pAction = nullptr;
 		}
 
 		kdDebug(125) << "mapKeyToAction[" << key.key().toStringInternal() << "] = " << info.pAction << endl;
@@ -483,7 +483,7 @@ bool TDEAccelBase::insertConnection( TDEAccelAction* pAction )
 					}
 					// Else this is a multi-key shortcut,
 					else {
-						m_mapKeyToAction[key] = ActionInfo( 0, 0, 0 );
+						m_mapKeyToAction[key] = ActionInfo( nullptr, 0, 0 );
 						// Insert into non-unique list if it's not already there.
 						if( m_rgActionsNonUnique.findIndex( pAction ) == -1 )
 							m_rgActionsNonUnique.append( pAction );
@@ -495,7 +495,7 @@ bool TDEAccelBase::insertConnection( TDEAccelAction* pAction )
 					//  check is necessary.
 					// TODO: make this more efficient where possible.
 					if( m_mapKeyToAction[key].pAction != pAction
-					    && m_mapKeyToAction[key].pAction != 0 ) {
+					    && m_mapKeyToAction[key].pAction ) {
 						kdDebug(125) << "Key conflict with action = " << m_mapKeyToAction[key].pAction->name() 
 							<< " key = " << key.key().toStringInternal() << " : call updateConnections()" << endl;
 						return updateConnections();
@@ -530,7 +530,7 @@ bool TDEAccelBase::removeConnection( TDEAccelAction* pAction )
 	if( m_rgActionsNonUnique.findIndex( pAction ) >= 0 ) {
 		mtemp_pActionRemoving = pAction;
 		bool b = updateConnections();
-		mtemp_pActionRemoving = 0;
+		mtemp_pActionRemoving = nullptr;
 		return b;
 	}
 

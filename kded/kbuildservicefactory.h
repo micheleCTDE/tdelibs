@@ -50,7 +50,7 @@ public:
    */
   virtual KSycocaEntry * createEntry(const TQString &file, const char *resource);
 
-  virtual KService * createEntry( int ) { assert(0); return 0L; }
+  virtual KService * createEntry( int ) { assert(0); return nullptr; }
 
   /**
    * Add a new entry.

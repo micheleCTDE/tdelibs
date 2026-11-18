@@ -43,7 +43,7 @@ public:
   /** 
    * Constructor.
    */
-  KSocksSocketDevice(const TDESocketBase* = 0L);
+  KSocksSocketDevice(const TDESocketBase* = nullptr);
 
   /**
    * Construct from a file descriptor.
@@ -116,8 +116,8 @@ public:
   /**
    * Overrides polling.
    */
-  virtual bool poll(bool* input, bool* output, bool* exception = 0L,
-		    int timeout = -1, bool* timedout = 0L);
+  virtual bool poll(bool* input, bool* output, bool* exception = nullptr,
+		    int timeout = -1, bool* timedout = nullptr);
 
 private:
   static void initSocks();

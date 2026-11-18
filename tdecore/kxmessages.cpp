@@ -40,7 +40,7 @@ const long BROADCAST_MASK = PropertyChangeMask;
 KXMessages::KXMessages( const char* accept_broadcast_P, TQWidget* parent_P )
     : TQWidget( parent_P )
     {
-    if( accept_broadcast_P != NULL )
+    if( accept_broadcast_P )
         {
         ( void ) kapp->desktop(); //trigger desktop widget creation to select root window events
         kapp->installX11EventFilter( this ); // i.e. PropertyChangeMask
@@ -57,7 +57,7 @@ KXMessages::KXMessages( const char* accept_broadcast_P, TQWidget* parent_P )
 KXMessages::KXMessages( const char* accept_broadcast_P, TQWidget* parent_P, bool obsolete_P )
     : TQWidget( parent_P )
     {
-    if( accept_broadcast_P != NULL )
+    if( accept_broadcast_P )
         {
         ( void ) kapp->desktop(); //trigger desktop widget creation to select root window events
         kapp->installX11EventFilter( this ); // i.e. PropertyChangeMask
@@ -115,7 +115,7 @@ bool KXMessages::broadcastMessageX( Display* disp, const char* msg_type_P,
 bool KXMessages::broadcastMessageX( Display* disp, const char* msg_type_P,
     const TQString& message_P, int screen_P, bool obsolete_P )
     {
-    if( disp == NULL )
+    if( !disp )
         return false;
     Atom a2 = XInternAtom( disp, msg_type_P, false );
     Atom a1 = obsolete_P ? a2 : XInternAtom( disp, TQCString( msg_type_P ) + "_BEGIN", false );
@@ -138,7 +138,7 @@ bool KXMessages::sendMessageX( Display* disp, WId w_P, const char* msg_type_P,
 bool KXMessages::sendMessageX( Display* disp, WId w_P, const char* msg_type_P,
     const TQString& message_P, bool obsolete_P )
     {
-    if( disp == NULL )
+    if( !disp )
         return false;
     Atom a2 = XInternAtom( disp, msg_type_P, false );
     Atom a1 = obsolete_P ? a2 : XInternAtom( disp, TQCString( msg_type_P ) + "_BEGIN", false );

@@ -1719,7 +1719,7 @@ public:
    *
    * @see relativeURL()
    */
-  static TQString relativePath(const TQString &base_dir, const TQString &path, bool *isParent=0);
+  static TQString relativePath(const TQString &base_dir, const TQString &path, bool *isParent=nullptr);
 
   /**
    * @brief Determines which URI mode is suitable for processing URIs of a

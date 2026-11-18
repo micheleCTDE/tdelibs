@@ -72,7 +72,7 @@ IdleSlave::IdleSlave(TDESocket *socket)
    mConn.connect(this, TQ_SLOT(gotInput()));
    mConn.send( CMD_SLAVE_STATUS );
    mPid = 0;
-   mBirthDate = time(0);
+   mBirthDate = time(nullptr);
    mOnHold = false;
 }
 
@@ -170,7 +170,7 @@ TDELauncher::TDELauncher(int _tdeinitSocket, bool new_startup)
     dontBlockReading(false), newStartup( new_startup )
 {
 #ifdef TQ_WS_X11
-   mCached_dpy = NULL;
+   mCached_dpy = nullptr;
 #endif
    connect(&mAutoTimer, TQ_SIGNAL(timeout()), this, TQ_SLOT(slotAutoStart()));
    requestList.setAutoDelete(true);
@@ -204,7 +204,7 @@ TDELauncher::TDELauncher(int _tdeinitSocket, bool new_startup)
    connect(tdeinitNotifier, TQ_SIGNAL( activated( int )),
            this, TQ_SLOT( slotKDEInitData( int )));
    tdeinitNotifier->setEnabled( true );
-   lastRequest = 0;
+   lastRequest = nullptr;
    bProcessingQueue = false;
 
    mSlaveDebug = getenv("TDE_SLAVE_DEBUG_WAIT");
@@ -238,7 +238,7 @@ void TDELauncher::close()
    }
 #if defined TQ_WS_X11 && ! defined K_WS_QTONLY
 //#ifdef TQ_WS_X11
-   if( mCached_dpy != NULL )
+   if( mCached_dpy )
        XCloseDisplay( mCached_dpy );
 #endif
 }
@@ -294,7 +294,7 @@ TDELauncher::process(const TQCString &fun, const TQByteArray &data,
       TQValueList<TQCString> envs;
       TQCString startup_id = "";
       DCOPresult.result = -1;
-      DCOPresult.dcopName = 0;
+      DCOPresult.dcopName = nullptr;
       DCOPresult.error = TQString::null;
       DCOPresult.pid = 0;
       stream >> serviceName >> urls;
@@ -536,7 +536,7 @@ TDELauncher::slotKDEInitData(int)
       timeval tm = { 0, 0 };
       FD_ZERO ( &in );
       FD_SET( tdeinitSocket, &in );
-      select( tdeinitSocket + 1, &in, 0, 0, &tm );
+      select( tdeinitSocket + 1, &in, nullptr, nullptr, &tm );
       if( !FD_ISSET( tdeinitSocket, &in ))
          return;
    }
@@ -594,7 +594,7 @@ TDELauncher::slotKDEInitData(int)
          break;
        }
      }
-     lastRequest = 0;
+     lastRequest = nullptr;
      return;
    }
    if (lastRequest && (request_header.cmd == LAUNCHER_ERROR))
@@ -602,7 +602,7 @@ TDELauncher::slotKDEInitData(int)
      lastRequest->status = TDELaunchRequest::Error;
      if (!requestData.isEmpty())
         lastRequest->errorMsg = TQString::fromUtf8((char *) requestData.data());
-     lastRequest = 0;
+     lastRequest = nullptr;
      return;
    }
 
@@ -750,18 +750,18 @@ TDELauncher::requestDone(TDELaunchRequest *request)
 //#ifdef TQ_WS_X11
       if (!request->startup_dpy.isEmpty())
       {
-         Display* dpy = NULL;
-         if( (mCached_dpy != NULL) &&
+         Display* dpy = nullptr;
+         if( (mCached_dpy) &&
               (request->startup_dpy == XDisplayString( mCached_dpy )))
             dpy = mCached_dpy;
-         if( dpy == NULL )
+         if( !dpy )
             dpy = XOpenDisplay( request->startup_dpy );
          if( dpy )
          {
             TDEStartupInfoId id;
             id.initId( request->startup_id );
             TDEStartupInfo::sendFinishX( dpy, id );
-            if( mCached_dpy != dpy && mCached_dpy != NULL )
+            if( mCached_dpy != dpy && mCached_dpy )
                XCloseDisplay( mCached_dpy );
             mCached_dpy = dpy;
          }
@@ -874,7 +874,7 @@ TDELauncher::requestStart(TDELaunchRequest *request)
    do {
       slotKDEInitData( tdeinitSocket );
    }
-   while (lastRequest != 0);
+   while (lastRequest);
    dontBlockReading = true;
 }
 
@@ -886,15 +886,15 @@ TDELauncher::exec_blind( const TQCString &name, const TQValueList<TQCString> &ar
    request->autoStart = false;
    request->name = name;
    request->arg_list =  arg_list;
-   request->dcop_name = 0;
+   request->dcop_name = nullptr;
    request->dcop_service_type = KService::DCOP_None;
    request->pid = 0;
    request->status = TDELaunchRequest::Launching;
-   request->transaction = 0; // No confirmation is send
+   request->transaction = nullptr; // No confirmation is send
    request->envs = envs;
    // Find service, if any - strip path if needed
    KService::Ptr service = KService::serviceByDesktopName( name.mid( name.findRev( '/' ) + 1 ));
-   if (service != NULL)
+   if (service)
        send_service_startup_info( request,  service,
            startup_id, TQValueList< TQCString >());
    else // no .desktop file, no startup info
@@ -910,14 +910,14 @@ bool
 TDELauncher::start_service_by_name(const TQString &serviceName, const TQStringList &urls,
     const TQValueList<TQCString> &envs, const TQCString& startup_id, bool blind)
 {
-   KService::Ptr service = 0;
+   KService::Ptr service = nullptr;
    // Find service
    service = KService::serviceByName(serviceName);
    if (!service)
    {
       DCOPresult.result = ENOENT;
       DCOPresult.error = i18n("Could not find service '%1'.").arg(serviceName);
-      cancel_service_startup_info( NULL, startup_id, envs ); // cancel it if any
+      cancel_service_startup_info( nullptr, startup_id, envs ); // cancel it if any
       return false;
    }
    return start_service(service, urls, envs, startup_id, blind);
@@ -927,7 +927,7 @@ bool
 TDELauncher::start_service_by_desktop_path(const TQString &serviceName, const TQStringList &urls,
     const TQValueList<TQCString> &envs, const TQCString& startup_id, bool blind)
 {
-   KService::Ptr service = 0;
+   KService::Ptr service = nullptr;
    // Find service
    if (serviceName[0] == '/')
    {
@@ -942,7 +942,7 @@ TDELauncher::start_service_by_desktop_path(const TQString &serviceName, const TQ
    {
       DCOPresult.result = ENOENT;
       DCOPresult.error = i18n("Could not find service '%1'.").arg(serviceName);
-      cancel_service_startup_info( NULL, startup_id, envs ); // cancel it if any
+      cancel_service_startup_info( nullptr, startup_id, envs ); // cancel it if any
       return false;
    }
    return start_service(service, urls, envs, startup_id, blind);
@@ -952,14 +952,14 @@ bool
 TDELauncher::start_service_by_desktop_name(const TQString &serviceName, const TQStringList &urls,
     const TQValueList<TQCString> &envs, const TQCString& startup_id, bool blind)
 {
-   KService::Ptr service = 0;
+   KService::Ptr service = nullptr;
    // Find service
    service = KService::serviceByDesktopName(serviceName);
    if (!service)
    {
       DCOPresult.result = ENOENT;
       DCOPresult.error = i18n("Could not find service '%1'.").arg(serviceName);
-      cancel_service_startup_info( NULL, startup_id, envs ); // cancel it if any
+      cancel_service_startup_info( nullptr, startup_id, envs ); // cancel it if any
       return false;
    }
    return start_service(service, urls, envs, startup_id, blind);
@@ -974,7 +974,7 @@ TDELauncher::start_service(KService::Ptr service, const TQStringList &_urls,
    {
       DCOPresult.result = ENOEXEC;
       DCOPresult.error = i18n("Service '%1' is malformatted.").arg(service->desktopEntryPath());
-      cancel_service_startup_info( NULL, startup_id, envs ); // cancel it if any
+      cancel_service_startup_info( nullptr, startup_id, envs ); // cancel it if any
       return false;
    }
    TDELaunchRequest *request = new TDELaunchRequest;
@@ -1011,7 +1011,7 @@ TDELauncher::start_service(KService::Ptr service, const TQStringList &_urls,
       DCOPresult.result = ENOEXEC;
       DCOPresult.error = i18n("Service '%1' is malformatted.").arg(service->desktopEntryPath());
       delete request;
-      cancel_service_startup_info( NULL, startup_id, envs );
+      cancel_service_startup_info( nullptr, startup_id, envs );
       return false;
    }
 
@@ -1033,7 +1033,7 @@ TDELauncher::start_service(KService::Ptr service, const TQStringList &_urls,
    }
 
    request->pid = 0;
-   request->transaction = 0;
+   request->transaction = nullptr;
    request->envs = envs;
    send_service_startup_info( request, service, startup_id, envs );
 
@@ -1061,20 +1061,20 @@ TDELauncher::send_service_startup_info( TDELaunchRequest *request, KService::Ptr
         return;
     TDEStartupInfoId id;
     id.initId( startup_id );
-    const char* dpy_str = NULL;
+    const char* dpy_str = nullptr;
     for( TQValueList<TQCString>::ConstIterator it = envs.begin();
          it != envs.end();
          ++it )
         if( strncmp( *it, "DISPLAY=", 8 ) == 0 )
             dpy_str = static_cast< const char* >( *it ) + 8;
-    Display* dpy = NULL;
-    if( dpy_str != NULL && mCached_dpy != NULL
+    Display* dpy = nullptr;
+    if( dpy_str && mCached_dpy
         && qstrcmp( dpy_str, XDisplayString( mCached_dpy )) == 0 )
         dpy = mCached_dpy;
-    if( dpy == NULL )
+    if( !dpy )
         dpy = XOpenDisplay( dpy_str );
     request->startup_id = id.id();
-    if( dpy == NULL )
+    if( !dpy )
     {
         cancel_service_startup_info( request, startup_id, envs );
         return;
@@ -1092,7 +1092,7 @@ TDELauncher::send_service_startup_info( TDELaunchRequest *request, KService::Ptr
         data.setSilent( TDEStartupInfoData::Yes );
     // the rest will be sent by tdeinit
     TDEStartupInfo::sendStartupX( dpy, id, data );
-    if( mCached_dpy != dpy && mCached_dpy != NULL )
+    if( mCached_dpy != dpy && mCached_dpy )
         XCloseDisplay( mCached_dpy );
     mCached_dpy = dpy;
     return;
@@ -1107,28 +1107,28 @@ TDELauncher::cancel_service_startup_info( TDELaunchRequest* request, const TQCSt
 {
 #if defined TQ_WS_X11 && ! defined K_WS_QTONLY
 //#ifdef TQ_WS_X11 // TDEStartup* isn't implemented for Qt/Embedded yet
-    if( request != NULL )
+    if( request )
         request->startup_id = "0";
     if( !startup_id.isEmpty() && startup_id != "0" )
     {
-        const char* dpy_str = NULL;
+        const char* dpy_str = nullptr;
         for( TQValueList<TQCString>::ConstIterator it = envs.begin();
              it != envs.end();
              ++it )
             if( strncmp( *it, "DISPLAY=", 8 ) == 0 )
                 dpy_str = static_cast< const char* >( *it ) + 8;
-        Display* dpy = NULL;
-        if( dpy_str != NULL && mCached_dpy != NULL
+        Display* dpy = nullptr;
+        if( dpy_str && mCached_dpy
             && qstrcmp( dpy_str, XDisplayString( mCached_dpy )) == 0 )
             dpy = mCached_dpy;
-        if( dpy == NULL )
+        if( !dpy )
             dpy = XOpenDisplay( dpy_str );
-        if( dpy == NULL )
+        if( !dpy )
             return;
         TDEStartupInfoId id;
         id.initId( startup_id );
         TDEStartupInfo::sendFinishX( dpy, id );
-        if( mCached_dpy != dpy && mCached_dpy != NULL )
+        if( mCached_dpy != dpy && mCached_dpy )
            XCloseDisplay( mCached_dpy );
         mCached_dpy = dpy;
     }
@@ -1156,7 +1156,7 @@ TDELauncher::tdeinit_exec(const TQString &app, const TQStringList &args,
       request->dcop_service_type = KService::DCOP_Wait;
    else
       request->dcop_service_type = KService::DCOP_None;
-   request->dcop_name = 0;
+   request->dcop_name = nullptr;
    request->pid = 0;
 #ifdef TQ_WS_X11
    request->startup_id = startup_id;
@@ -1166,7 +1166,7 @@ TDELauncher::tdeinit_exec(const TQString &app, const TQStringList &args,
    {
        // Find service, if any - strip path if needed
        KService::Ptr service = KService::serviceByDesktopName( app.mid( app.findRev( '/' ) + 1 ));
-       if (service != NULL)
+       if (service)
            send_service_startup_info( request,  service,
                startup_id, TQValueList< TQCString >());
        else // no .desktop file, no startup info
@@ -1315,14 +1315,14 @@ TDELauncher::requestSlave(const TQString &protocol,
     request->autoStart = false;
     request->name = name;
     request->arg_list =  arg_list;
-    request->dcop_name = 0;
+    request->dcop_name = nullptr;
     request->dcop_service_type = KService::DCOP_None;
     request->pid = 0;
 #ifdef TQ_WS_X11
     request->startup_id = "0";
 #endif
     request->status = TDELaunchRequest::Launching;
-    request->transaction = 0; // No confirmation is send
+    request->transaction = nullptr; // No confirmation is send
     requestStart(request);
     pid_t pid = request->pid;
 
@@ -1404,7 +1404,7 @@ void
 TDELauncher::idleTimeout()
 {
     bool keepOneFileSlave=true;
-    time_t now = time(0);
+    time_t now = time(nullptr);
     IdleSlave *slave;
     for(slave = mSlaveList.first(); slave; slave = mSlaveList.next())
     {

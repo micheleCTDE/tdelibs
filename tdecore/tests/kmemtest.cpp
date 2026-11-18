@@ -111,8 +111,8 @@ void *mmapFile(const char *file)
       exit(-1);
    }   
      
-   void *ptr = mmap(0, stat_s.st_size, PROT_READ, MAP_SHARED, fd, 0);
-   if (ptr == 0)
+   void *ptr = mmap(nullptr, stat_s.st_size, PROT_READ, MAP_SHARED, fd, 0);
+   if (!ptr)
    {
       printf("mmap: %s\n", strerror(errno));
       exit(-1);

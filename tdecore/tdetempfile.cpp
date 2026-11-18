@@ -61,10 +61,10 @@ KTempFile::KTempFile(TQString filePrefix, TQString fileExtension, int mode)
 {
    bAutoDelete = false;
    mFd = -1;
-   mStream = 0;
-   mFile = 0;
-   mTextStream = 0;
-   mDataStream = 0;
+   mStream = nullptr;
+   mFile = nullptr;
+   mTextStream = nullptr;
+   mDataStream = nullptr;
    mError = 0;
    bOpen = false;
    if (fileExtension.isEmpty())
@@ -80,10 +80,10 @@ KTempFile::KTempFile(bool)
 {
    bAutoDelete = false;
    mFd = -1;
-   mStream = 0;
-   mFile = 0;
-   mTextStream = 0;
-   mDataStream = 0;
+   mStream = nullptr;
+   mFile = nullptr;
+   mTextStream = nullptr;
+   mDataStream = nullptr;
    mError = 0;
    bOpen = false;
 }
@@ -159,7 +159,7 @@ FILE *
 KTempFile::fstream()
 {
    if (mStream) return mStream;
-   if (mFd < 0) return 0;
+   if (mFd < 0) return nullptr;
 
    // Create a stream
    mStream = KDE_fdopen(mFd, "r+");
@@ -174,7 +174,7 @@ TQFile *
 KTempFile::file()
 {
    if (mFile) return mFile;
-   if ( !fstream() ) return 0;
+   if ( !fstream() ) return nullptr;
 
    mFile = new TQFile();
    mFile->setName( name() );
@@ -186,7 +186,7 @@ TQTextStream *
 KTempFile::textStream()
 {
    if (mTextStream) return mTextStream;
-   if ( !file() ) return 0; // Initialize mFile
+   if ( !file() ) return nullptr; // Initialize mFile
 
    mTextStream = new TQTextStream( mFile );
    return mTextStream;
@@ -196,7 +196,7 @@ TQDataStream *
 KTempFile::dataStream()
 {
    if (mDataStream) return mDataStream;
-   if ( !file() ) return 0;  // Initialize mFile
+   if ( !file() ) return nullptr;  // Initialize mFile
 
    mDataStream = new TQDataStream( mFile );
    return mDataStream;
@@ -257,9 +257,9 @@ bool
 KTempFile::close()
 {
    int result = 0;
-   delete mTextStream; mTextStream = 0;
-   delete mDataStream; mDataStream = 0;
-   delete mFile; mFile = 0;
+   delete mTextStream; mTextStream = nullptr;
+   delete mDataStream; mDataStream = nullptr;
+   delete mFile; mFile = nullptr;
 
    if (mStream)
    {
@@ -268,7 +268,7 @@ KTempFile::close()
          mError = ENOSPC; // Assume disk full.
          
       result = fclose(mStream);
-      mStream = 0;
+      mStream = nullptr;
       mFd = -1;
       if (result != 0) {
          kdWarning() << "KTempFile: Error trying to close " << mTmpName << ": " << strerror(errno) << endl;

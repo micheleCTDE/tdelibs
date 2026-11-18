@@ -6,7 +6,7 @@
 #include "kipctest.h"
 
 MyObject::MyObject()
-    : TQObject(0L, "testobj")
+    : TQObject(nullptr, "testobj")
 {
     connect(kapp, TQ_SIGNAL(tdedisplayPaletteChanged()), TQ_SLOT(slotPaletteChanged()));
     connect(kapp, TQ_SIGNAL(tdedisplayFontChanged()), TQ_SLOT(slotFontChanged()));

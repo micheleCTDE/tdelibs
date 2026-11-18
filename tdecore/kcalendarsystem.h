@@ -47,7 +47,7 @@ public:
    *
    * @param locale It will use this locale for translations, 0 means global.
    */
-  KCalendarSystem(const TDELocale * locale = 0);
+  KCalendarSystem(const TDELocale * locale = nullptr);
 
   /**
    * Descructor.
@@ -227,7 +227,7 @@ public:
    * @param yearNum The year the date belongs to
    * @return week number
    */
-  virtual int weekNumber(const TQDate& date, int * yearNum = 0) const = 0;
+  virtual int weekNumber(const TQDate& date, int * yearNum = nullptr) const = 0;
 
   /**
    * Gets specific calendar type month name for a given month number

@@ -935,7 +935,7 @@ TQCString KMD5::base64Digest()
 
 void KMD5::init()
 {
-    d = 0;
+    d = nullptr;
     reset();
 }
 
@@ -1357,7 +1357,7 @@ TQCString KMD4::base64Digest()
 
 void KMD4::init()
 {
-    d = 0;
+    d = nullptr;
     reset();
 }
 

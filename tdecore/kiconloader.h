@@ -92,7 +92,7 @@ public:
      * @see TDEGlobal::iconLoader()
      * @see TDEInstance::iconLoader()
      */
-    TDEIconLoader(const TQString& appname=TQString::null, TDEStandardDirs *dirs = 0);
+    TDEIconLoader(const TQString& appname=TQString::null, TDEStandardDirs *dirs = nullptr);
 
     /**
      * Cleanup
@@ -127,7 +127,7 @@ public:
      *         @p canReturnNull.
      */
     TQPixmap loadIcon(const TQString& name, TDEIcon::Group group, int size=0,
-		     int state=TDEIcon::DefaultState, TQString *path_store=0L,
+		     int state=TDEIcon::DefaultState, TQString *path_store=nullptr,
 		     bool canReturnNull=false) const;
 
     /**

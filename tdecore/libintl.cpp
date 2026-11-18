@@ -101,7 +101,7 @@ struct kde_loaded_l10nfile
 
   const void *data;
 
-  kde_loaded_l10nfile() : filename(0), decided(0), data(0) {}
+  kde_loaded_l10nfile() : filename(nullptr), decided(0), data(nullptr) {}
 };
 
 void k_nl_load_domain(struct kde_loaded_l10nfile *__domain);
@@ -169,13 +169,13 @@ k_nl_find_msg (struct kde_loaded_l10nfile *domain_file, const char *msgid)
   if (domain_file->decided == 0)
     k_nl_load_domain (domain_file);
 
-  if (domain_file->data == NULL)
-    return NULL;
+  if (!domain_file->data)
+    return nullptr;
 
   domain = (struct loaded_domain *) domain_file->data;
 
   /* Locate the MSGID and its translation.  */
-  if (domain->hash_size > 2 && domain->hash_tab != NULL)
+  if (domain->hash_size > 2 && domain->hash_tab)
     {
       /* Use the hashing table.  */
       nls_uint32 len = strlen (msgid);
@@ -186,7 +186,7 @@ k_nl_find_msg (struct kde_loaded_l10nfile *domain_file, const char *msgid)
 
       if (nstr == 0)
 	/* Hash table entry is empty.  */
-	return NULL;
+	return nullptr;
 
       if (W (domain->must_swap, domain->orig_tab[nstr - 1].length) == len
 	  && strcmp (msgid,
@@ -205,7 +205,7 @@ k_nl_find_msg (struct kde_loaded_l10nfile *domain_file, const char *msgid)
 	  nstr = W (domain->must_swap, domain->hash_tab[idx]);
 	  if (nstr == 0)
 	    /* Hash table entry is empty.  */
-	    return NULL;
+	    return nullptr;
 
 	  if (W (domain->must_swap, domain->orig_tab[nstr - 1].length) == len
 	      && strcmp (msgid,
@@ -240,7 +240,7 @@ k_nl_find_msg (struct kde_loaded_l10nfile *domain_file, const char *msgid)
     }
 
   /* If an translation is found return this.  */
-  return bottom >= top ? NULL : (char *) domain->data
+  return bottom >= top ? nullptr : (char *) domain->data
                                 + W (domain->must_swap,
 				     domain->trans_tab[act].offset);
 }
@@ -285,13 +285,13 @@ k_nl_load_domain (struct kde_loaded_l10nfile *domain_file)
   struct loaded_domain *domain;
 
   domain_file->decided = 1;
-  domain_file->data = NULL;
+  domain_file->data = nullptr;
 
   /* If the record does not represent a valid locale the FILENAME
      might be NULL.  This can happen when according to the given
      specification the locale file name is different for XPG and CEN
      syntax.  */
-  if (domain_file->filename == NULL)
+  if (!domain_file->filename)
     return;
 
   /* Try to open the addressed file.  */
@@ -311,7 +311,7 @@ k_nl_load_domain (struct kde_loaded_l10nfile *domain_file)
 #if (defined HAVE_MMAP && defined HAVE_MUNMAP && !defined DISALLOW_MMAP)
   /* Now we are ready to load the file.  If mmap() is available we try
      this first.  If not available or it failed we try to load it.  */
-  data = (struct mo_file_header *) mmap (NULL, st.st_size, PROT_READ,
+  data = (struct mo_file_header *) mmap (nullptr, st.st_size, PROT_READ,
 					 MAP_PRIVATE, fd, 0);
 
   if (data != (struct mo_file_header *) -1)
@@ -330,7 +330,7 @@ k_nl_load_domain (struct kde_loaded_l10nfile *domain_file)
       char *read_ptr;
 
       data = (struct mo_file_header *) malloc (st.st_size);
-      if (data == NULL)
+      if (!data)
 	return;
 
       to_read = st.st_size;
@@ -368,7 +368,7 @@ k_nl_load_domain (struct kde_loaded_l10nfile *domain_file)
 
   domain_file->data
     = (struct loaded_domain *) malloc (sizeof (struct loaded_domain));
-  if (domain_file->data == NULL)
+  if (!domain_file->data)
     return;
 
   domain = (struct loaded_domain *) domain_file->data;
@@ -401,7 +401,7 @@ k_nl_load_domain (struct kde_loaded_l10nfile *domain_file)
 #endif
 	free (data);
       free (domain);
-      domain_file->data = NULL;
+      domain_file->data = nullptr;
       return;
     }
 }

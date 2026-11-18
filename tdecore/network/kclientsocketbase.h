@@ -298,7 +298,7 @@ public:
   /**
    * Waits for more data. Reimplemented from TDESocketBase.
    */
-  virtual TQ_LONG waitForMore(int msecs, bool *timeout = 0L);
+  virtual TQ_LONG waitForMore(int msecs, bool *timeout = nullptr);
 
   /**
    * Reads data from a socket. Reimplemented from TDESocketBase.
