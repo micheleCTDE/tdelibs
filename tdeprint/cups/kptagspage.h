@@ -27,7 +27,7 @@ class TQTable;
 class KPTagsPage : public KPrintDialogPage
 {
 public:
-	KPTagsPage(bool ro = false, TQWidget *parent = 0, const char *name = 0);
+	KPTagsPage(bool ro = false, TQWidget *parent = nullptr, const char *name = nullptr);
 	~KPTagsPage();
 
 	void getOptions(TQMap<TQString,TQString>& opts, bool incldef = false);

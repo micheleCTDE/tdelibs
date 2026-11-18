@@ -33,7 +33,7 @@ class TDEPRINT_EXPORT KMPropertyPage : public CJanusWidget, public KMPrinterPage
 {
 	TQ_OBJECT
 public:
-	KMPropertyPage(TQWidget *parent = 0, const char *name = 0);
+	KMPropertyPage(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KMPropertyPage();
 
 	void addPropPage(KMPropWidget*);

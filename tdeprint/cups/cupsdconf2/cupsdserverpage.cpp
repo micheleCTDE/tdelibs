@@ -110,13 +110,13 @@ CupsdServerPage::CupsdServerPage(TQWidget *parent, const char *name)
 	m1->addWidget(language_, 5, 1);
 	m1->addWidget(printcap_, 6, 1);
 	m1->addWidget(printcapformat_, 7, 1);
-	TQHBoxLayout	*m2 = new TQHBoxLayout(0, 0, 5);
+	TQHBoxLayout	*m2 = new TQHBoxLayout(nullptr, 0, 5);
 	m1->addLayout(m2, 2, 1);
 	m2->addWidget(classification_);
 	m2->addWidget(otherclassname_);
 	TQWidget	*w = new TQWidget(this);
 	w->setFixedWidth(20);
-	TQHBoxLayout	*m3 = new TQHBoxLayout(0, 0, 0);
+	TQHBoxLayout	*m3 = new TQHBoxLayout(nullptr, 0, 0);
 	m1->addLayout(m3, 3, 1);
 	m3->addWidget(w);
 	m3->addWidget(classoverride_);

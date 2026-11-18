@@ -28,7 +28,7 @@ class TQCheckBox;
 class KPHpgl2Page : public KPrintDialogPage
 {
 public:
-	KPHpgl2Page(TQWidget *parent = 0, const char *name = 0);
+	KPHpgl2Page(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KPHpgl2Page();
 
 	void setOptions(const TQMap<TQString,TQString>& opts);

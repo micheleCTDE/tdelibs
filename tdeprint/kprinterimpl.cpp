@@ -381,7 +381,7 @@ int KPrinterImpl::doFilterFiles(KPrinter *printer, TQStringList& files, const TQ
 		TQString	mime = KMimeMagic::self()->findFileType(*it)->mimeType();
 		if (inputMimeTypes.find(mime) == inputMimeTypes.end())
 		{
-			if (KMessageBox::warningContinueCancel(0,
+			if (KMessageBox::warningContinueCancel(nullptr,
 				"<p>" + i18n("The MIME type %1 is not supported as input of the filter chain "
 				     "(this may happen with non-CUPS spoolers when performing page selection "
 				     "on a non-PostScript file). Do you want TDE to convert the file to a supported "
@@ -407,7 +407,7 @@ int KPrinterImpl::doFilterFiles(KPrinter *printer, TQStringList& files, const TQ
 					TQStringList	filters = KXmlCommandManager::self()->autoConvert(mime, targetMime);
 					if (filters.count() == 0)
 					{
-						KMessageBox::error(0, i18n("No appropriate filter found. Select another target format."));
+						KMessageBox::error(nullptr, i18n("No appropriate filter found. Select another target format."));
 					}
 					else
 					{
@@ -419,7 +419,7 @@ int KPrinterImpl::doFilterFiles(KPrinter *printer, TQStringList& files, const TQ
 						}
 						else
 						{
-							KMessageBox::error(0,
+							KMessageBox::error(nullptr,
 								i18n("<qt>Operation failed with message:<br>%1<br>Select another target format.</qt>").arg(printer->errorMessage()));
 						}
 					}
@@ -483,7 +483,7 @@ int KPrinterImpl::autoConvertFiles(KPrinter *printer, TQStringList& files, bool 
 		if ( mime == "application/x-zerosize" )
 		{
 			// special case of empty file
-			KMessageBox::information( NULL,
+			KMessageBox::information( nullptr,
 					i18n( "<qt>The print file is empty and will be ignored:<p>%1</p></qt>" ).arg( *it ),
 					TQString::null, "emptyFileNotPrinted" );
 			if ( flag )
@@ -493,7 +493,7 @@ int KPrinterImpl::autoConvertFiles(KPrinter *printer, TQStringList& files, bool 
 		}
 		else if (mimeTypes.findIndex(mime) == -1)
 		{
-			if ((result=KMessageBox::warningYesNoCancel(NULL,
+			if ((result=KMessageBox::warningYesNoCancel(nullptr,
 					       i18n("<qt>The file format <em> %1 </em> is not directly supported by the current print system. You "
 						    "now have 3 options: "
 						    "<ul> "
@@ -514,7 +514,7 @@ int KPrinterImpl::autoConvertFiles(KPrinter *printer, TQStringList& files, bool 
 				TQStringList	flist = KXmlCommandManager::self()->autoConvert(mime, primaryMimeType);
 				if (flist.count() == 0)
 				{
-					KMessageBox::error(NULL,
+					KMessageBox::error(nullptr,
 							i18n("<qt>No appropriate filter was found to convert the file format %1 into %2.<br>"
 							     "<ul>"
 							     "<li>Go to <i>System Options -> Commands</i> to look through the list of "

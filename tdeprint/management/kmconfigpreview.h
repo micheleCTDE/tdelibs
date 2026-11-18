@@ -28,7 +28,7 @@ class KURLRequester;
 class KMConfigPreview : public KMConfigPage
 {
 public:
-	KMConfigPreview(TQWidget *parent = 0, const char *name = 0);
+	KMConfigPreview(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	void loadConfig(TDEConfig*);
 	void saveConfig(TDEConfig*);

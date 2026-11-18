@@ -70,7 +70,7 @@ protected:
 	void loadDesktop();
 	void saveDesktop();
 	void check(bool use_xml = false);
-	DrGroup* parseGroup(const TQDomElement& e, DrGroup *grp = 0);
+	DrGroup* parseGroup(const TQDomElement& e, DrGroup *grp = nullptr);
 	DrBase* parseArgument(const TQDomElement& e);
 	void parseIO(const TQDomElement& e, int n);
 	TQDomElement createIO(TQDomDocument&, int, const TQString&);
@@ -98,12 +98,12 @@ public:
 	void saveCommand(KXmlCommand *xmlCmd);
 	TQStringList commandList();
 	TQStringList commandListWithDescription();
-	TQString selectCommand(TQWidget *parent = 0);
+	TQString selectCommand(TQWidget *parent = nullptr);
 
 	TQStringList autoConvert(const TQString& mimesrc, const TQString& mimedest);
 	int insertCommand(TQStringList& list, const TQString& filtername, bool defaultToStart = true);
-	bool checkCommand(const TQString&, int inputCheck = Advanced, int outputCheck = Advanced, TQString *msg = 0);
-	bool configure(KXmlCommand*, TQWidget *parent = 0);
+	bool checkCommand(const TQString&, int inputCheck = Advanced, int outputCheck = Advanced, TQString *msg = nullptr);
+	bool configure(KXmlCommand*, TQWidget *parent = nullptr);
 	void cleanUp();
 
 	static KXmlCommandManager* self();

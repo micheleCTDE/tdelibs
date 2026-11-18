@@ -22,7 +22,7 @@
 CupsdPage::CupsdPage(TQWidget *parent, const char *name)
 	: TQWidget(parent, name)
 {
-	conf_ = 0;
+	conf_ = nullptr;
 }
 
 CupsdPage::~CupsdPage()

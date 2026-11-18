@@ -28,7 +28,7 @@ class TQCheckBox;
 class KMConfigCupsDir : public KMConfigPage
 {
 public:
-	KMConfigCupsDir(TQWidget *parent = 0);
+	KMConfigCupsDir(TQWidget *parent = nullptr);
 
 	void loadConfig(TDEConfig*);
 	void saveConfig(TDEConfig*);

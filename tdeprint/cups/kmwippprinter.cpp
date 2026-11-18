@@ -79,8 +79,8 @@ KMWIppPrinter::KMWIppPrinter(TQWidget *parent, const char *name)
 
 	// layout
 	TQHBoxLayout	*lay3 = new TQHBoxLayout(this, 0, 10);
-	TQVBoxLayout	*lay2 = new TQVBoxLayout(0, 0, 0);
-	TQHBoxLayout	*lay4 = new TQHBoxLayout(0, 0, 0);
+	TQVBoxLayout	*lay2 = new TQVBoxLayout(nullptr, 0, 0);
+	TQHBoxLayout	*lay4 = new TQHBoxLayout(nullptr, 0, 0);
 
 	lay3->addWidget(m_list,1);
 	lay3->addLayout(lay2,1);
@@ -146,7 +146,7 @@ void KMWIppPrinter::slotScanFinished()
 
 void KMWIppPrinter::slotPrinterSelected(TQListViewItem *item)
 {
-	m_ippreport->setEnabled(item != 0);
+	m_ippreport->setEnabled(item != nullptr);
 	if (!item) return;
 
 	// trying to get printer attributes

@@ -78,7 +78,7 @@ void KPreviewProc::slotProcessExited(TDEProcess* proc)
 class KPrintPreview::KPrintPreviewPrivate
 {
 public:
-	KPrintPreviewPrivate(KPrintPreview *dlg) : gvpart_(0)
+	KPrintPreviewPrivate(KPrintPreview *dlg) : gvpart_(nullptr)
 	{
 		mainwidget_ = new TQWidget(dlg, "MainWidget");
 		toolbar_ = new TDEToolBar(mainwidget_, "PreviewToolBar", true);
@@ -107,7 +107,7 @@ public:
 static KLibFactory* componentFactory()
 {
 	kdDebug(500) << "tdeprint: querying trader for 'application/postscript' service" << endl;
-	KLibFactory	*factory(0);
+	KLibFactory	*factory(nullptr);
 	factory = KLibLoader::self()->factory("libkghostviewpart");
         if( factory )
             return factory;
@@ -194,7 +194,7 @@ void KPrintPreview::initView(KLibFactory *factory)
 				if ( a.attribute( "name" ) == "goToPage" )
 					continue;
 				TDEAction *act = d->gvpart_->action( a );
-				if ( act != 0 )
+				if ( act )
 					d->plugAction( act );
 			}
 		}
@@ -234,7 +234,7 @@ void KPrintPreview::openFile(const TQString& file)
 
 bool KPrintPreview::isValid() const
 {
-	return (d->gvpart_ != 0);
+	return d->gvpart_;
 }
 
 bool KPrintPreview::preview(const TQString& file, bool previewOnly, WId parentId)
@@ -246,11 +246,11 @@ bool KPrintPreview::preview(const TQString& file, bool previewOnly, WId parentId
 
 	TDEConfig	*conf = KMFactory::self()->printConfig();
 	conf->setGroup("General");
-	KLibFactory	*factory(0);
+	KLibFactory	*factory(nullptr);
 	bool	externalPreview = conf->readBoolEntry("ExternalPreview", false);
 	TQWidget	*parentW = TQWidget::find(parentId);
 	TQString	exe;
-	if (!externalPreview && isPS && (factory = componentFactory()) != 0)
+	if (!externalPreview && isPS && (factory = componentFactory()))
 	{
 		KPrintPreview	dlg(parentW, previewOnly);
 		dlg.initView(factory);

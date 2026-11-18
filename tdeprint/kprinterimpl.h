@@ -35,7 +35,7 @@ class TDEPRINT_EXPORT KPrinterImpl : public TQObject
 {
 	TQ_OBJECT
 public:
-	KPrinterImpl(TQObject *parent = 0, const char *name = 0);
+	KPrinterImpl(TQObject *parent = nullptr, const char *name = nullptr);
 	virtual ~KPrinterImpl();
 
 	virtual bool setupCommand(TQString& cmd, KPrinter*);
@@ -53,7 +53,7 @@ public:
 	const TQMap<TQString,TQString>& loadOptions() const 	{ return m_options; }
 	TQString tempFile();
 	TQString quote(const TQString&);
-	void statusMessage(const TQString&, KPrinter* = 0);
+	void statusMessage(const TQString&, KPrinter* = nullptr);
 
 protected:
 	bool startPrinting(const TQString& cmd, KPrinter *printer, const TQStringList& files, bool removeflag = false);

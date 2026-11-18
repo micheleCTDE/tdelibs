@@ -32,7 +32,7 @@ class KPImagePage : public KPrintDialogPage
 {
 	TQ_OBJECT
 public:
-	KPImagePage(DrMain *driver = 0, TQWidget *parent = 0, const char *name = 0);
+	KPImagePage(DrMain *driver = nullptr, TQWidget *parent = nullptr, const char *name = nullptr);
 	~KPImagePage();
 
 	void setOptions(const TQMap<TQString,TQString>& opts);

@@ -36,7 +36,7 @@
 class TDERadioButton : public TQRadioButton
 {
 public:
-	TDERadioButton(const TQString& txt, TQWidget *parent = 0, const char *name = 0);
+	TDERadioButton(const TQString& txt, TQWidget *parent = nullptr, const char *name = nullptr);
 };
 
 TDERadioButton::TDERadioButton(const TQString& txt, TQWidget *parent, const char *name)

@@ -32,7 +32,7 @@ class KFileList : public TQWidget
 {
 	TQ_OBJECT
 public:
-	KFileList(TQWidget *parent = 0, const char *name = 0);
+	KFileList(TQWidget *parent = nullptr, const char *name = nullptr);
 	virtual ~KFileList();
 
 	void setFileList(const TQStringList&);

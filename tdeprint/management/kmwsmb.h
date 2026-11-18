@@ -30,7 +30,7 @@ class KMWSmb : public KMWizardPage
 {
 	TQ_OBJECT
 public:
-	KMWSmb(TQWidget *parent = 0, const char *name = 0);
+	KMWSmb(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	bool isValid(TQString&);
 	void updatePrinter(KMPrinter*);

@@ -29,7 +29,7 @@ class IppReportDlg : public KDialogBase
 {
 	TQ_OBJECT
 public:
-	IppReportDlg(TQWidget *parent = 0, const char *name = 0);
+	IppReportDlg(TQWidget *parent = nullptr, const char *name = nullptr);
 	static void report(IppRequest *req, int group, const TQString& caption = TQString::null);
 
 protected slots:

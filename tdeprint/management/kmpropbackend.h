@@ -29,7 +29,7 @@ class TQLabel;
 class TDEPRINT_EXPORT KMPropBackend : public KMPropWidget
 {
 public:
-	KMPropBackend(TQWidget *parent = 0, const char *name = 0);
+	KMPropBackend(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KMPropBackend();
 
 	void setPrinter(KMPrinter*);

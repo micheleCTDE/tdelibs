@@ -34,7 +34,7 @@ class KPPosterPage : public KPrintDialogPage
 {
 	TQ_OBJECT
 public:
-	KPPosterPage( TQWidget *parent = 0, const char *name = 0 );
+	KPPosterPage( TQWidget *parent = nullptr, const char *name = nullptr );
 	~KPPosterPage();
 
 	void setOptions( const TQMap<TQString,TQString>& opts );

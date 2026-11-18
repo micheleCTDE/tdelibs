@@ -32,7 +32,7 @@ class KMWLocal : public KMWizardPage
 {
 	TQ_OBJECT
 public:
-	KMWLocal(TQWidget *parent = 0, const char *name = 0);
+	KMWLocal(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	bool isValid(TQString&);
 	void updatePrinter(KMPrinter*);

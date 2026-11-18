@@ -27,7 +27,7 @@ class TQTextView;
 class KMPropUsers : public KMPropWidget
 {
 public:
-	KMPropUsers(TQWidget *parent = 0, const char *name = 0);
+	KMPropUsers(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KMPropUsers();
 
 	void setPrinter(KMPrinter*);

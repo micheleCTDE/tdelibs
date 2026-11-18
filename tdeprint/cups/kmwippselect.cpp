@@ -86,7 +86,7 @@ void KMWIppSelect::initPrinter(KMPrinter *p)
 		while (attr)
 		{
 			if (ippGetName(attr) && strcmp(ippGetName(attr),"printer-name") == 0)
-				m_list->insertItem(SmallIcon("tdeprint_printer"),TQString::fromLatin1(ippGetString(attr, 0, NULL)));
+				m_list->insertItem(SmallIcon("tdeprint_printer"),TQString::fromLatin1(ippGetString(attr, 0, nullptr)));
 			attr = ippNextAttribute(req.request());
 		}
 		m_list->sort();

@@ -29,7 +29,7 @@ TreeListBoxItem::TreeListBoxItem(TQListBox *lb, const TQPixmap& pix, const TQStr
 	else
 		m_path = TQStringList::split('/', text(), false);
 	m_depth = m_path.count()-1;
-	m_child = m_next = m_parent = 0;
+	m_child = m_next = m_parent = nullptr;
 
 	// insert into QListBox
 	if (m_depth == 0)
@@ -52,7 +52,7 @@ TreeListBoxItem::TreeListBoxItem(TQListBox *lb, const TQPixmap& pix, const TQStr
 		}
 		// search last "child" of the parent item, to put the new one
 		// at the end
-		TreeListBoxItem	*childItem = static_cast<TreeListBoxItem*>(parentItem), *prevItem = 0;
+		TreeListBoxItem	*childItem = static_cast<TreeListBoxItem*>(parentItem), *prevItem = nullptr;
 		while (childItem->next())
 		{
 			TreeListBoxItem	*nextItem = static_cast<TreeListBoxItem*>(childItem->next());

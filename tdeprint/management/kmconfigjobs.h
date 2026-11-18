@@ -28,7 +28,7 @@ class KMConfigJobs : public KMConfigPage
 {
 	TQ_OBJECT
 public:
-	KMConfigJobs(TQWidget *parent = 0, const char *name = 0);
+	KMConfigJobs(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	void loadConfig(TDEConfig*);
 	void saveConfig(TDEConfig*);

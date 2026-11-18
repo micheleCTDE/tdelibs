@@ -74,9 +74,9 @@ static int trials = 5;
 	// be sure to create the CupsInfos object -> password
 	// management is handled correctly.
 	CupsInfos::self();
-	m_cupsdconf = 0;
-	m_currentprinter = 0;
-	m_socket = 0;
+	m_cupsdconf = nullptr;
+	m_currentprinter = nullptr;
+	m_socket = nullptr;
 
 	setHasManagement(true);
 	setPrinterOperationMask(KMManager::PrinterAll);
@@ -243,7 +243,7 @@ bool KMCupsManager::completePrinter(KMPrinter *p)
 	{
 		// driver informations
 		TQString	ppdname = downloadDriver(p);
-		ppd_file_t	*ppd = (ppdname.isEmpty() ? NULL : ppdOpenFile(ppdname.local8Bit()));
+		ppd_file_t	*ppd = (ppdname.isEmpty() ? nullptr : ppdOpenFile(ppdname.local8Bit()));
 		if (ppd)
 		{
 			KMDBEntry	entry;
@@ -530,7 +530,7 @@ void KMCupsManager::processRequest(IppRequest* req)
 		TQString	attrname(ippGetName(attr));
 		if (attrname == "printer-name")
 		{
-			TQString	value = TQString::fromLocal8Bit(ippGetString(attr, 0, NULL));
+			TQString	value = TQString::fromLocal8Bit(ippGetString(attr, 0, nullptr));
 			printer->setName(value);
 			printer->setPrinterName(value);
 		}
@@ -556,11 +556,11 @@ void KMCupsManager::processRequest(IppRequest* req)
 		}
 		else if (attrname == "printer-uri-supported")
 		{
-			printer->setUri(KURL(ippGetString(attr, 0, NULL)));
+			printer->setUri(KURL(ippGetString(attr, 0, nullptr)));
 		}
 		else if (attrname == "printer-location")
 		{
-			printer->setLocation(TQString::fromLocal8Bit(ippGetString(attr, 0, NULL)));
+			printer->setLocation(TQString::fromLocal8Bit(ippGetString(attr, 0, nullptr)));
 		}
 		else if (attrname == "printer-is-accepting-jobs")
 		{
@@ -581,18 +581,18 @@ void KMCupsManager::processRequest(IppRequest* req)
 DrMain* KMCupsManager::loadPrinterDriver(KMPrinter *p, bool)
 {
 	if (!p) 
-		return NULL;
+		return nullptr;
 
 	if (p->isClass(true)) 
 	{
-		KMPrinter *first_class_member = NULL;
+		KMPrinter *first_class_member = nullptr;
 		/* find the first printer in the class */
  		first_class_member = findPrinter(p->members().first());
 	  
-		if (first_class_member == NULL) 
+		if (!first_class_member)
 		{
 			/* we didn't find a printer in the class */
-			return NULL;
+			return nullptr;
 		}
 		else
 		{
@@ -601,7 +601,7 @@ DrMain* KMCupsManager::loadPrinterDriver(KMPrinter *p, bool)
 	}
 
 	TQString	fname = downloadDriver(p);
-	DrMain	*driver(0);
+	DrMain	*driver(nullptr);
 	if (!fname.isEmpty())
 	{
 		driver = loadDriverFile(fname);
@@ -638,7 +638,7 @@ DrMain* KMCupsManager::loadMaticDriver(const TQString& drname)
 	{
 		setErrorMsg(i18n("Unable to find the executable foomatic-datafile "
 					"in your PATH. Check that Foomatic is correctly installed."));
-		return NULL;
+		return nullptr;
 	}
 
 	KPipeProcess	in;
@@ -672,7 +672,7 @@ DrMain* KMCupsManager::loadMaticDriver(const TQString& drname)
 				"Either that driver does not exist, or you don't have "
 				"the required permissions to perform that operation.").arg(comps[1]).arg(comps[2]));
 	TQFile::remove(tmpFile);
-	return NULL;
+	return nullptr;
 }
 
 DrMain* KMCupsManager::loadDriverFile(const TQString& fname)
@@ -690,7 +690,7 @@ DrMain* KMCupsManager::loadDriverFile(const TQString& fname)
 			setErrorMsg( msg );
 		return driver;
 	}
-	return NULL;
+	return nullptr;
 }
 
 void KMCupsManager::saveDriverFile(DrMain *driver, const TQString& filename)
@@ -707,7 +707,7 @@ void KMCupsManager::saveDriverFile(DrMain *driver, const TQString& filename)
 		TQTextStream	tin(in), tout(&out);
 		TQString		line, keyword;
 		bool 		isnumeric(false);
-		DrBase		*opt(0);
+		DrBase		*opt(nullptr);
 
 		while (!tin.eof())
 		{
@@ -749,7 +749,7 @@ void KMCupsManager::saveDriverFile(DrMain *driver, const TQString& filename)
 			{
 				int	p = line.find(':',8);
 				keyword = line.mid(8,p-8);
-				DrBase *bopt = 0;
+				DrBase *bopt = nullptr;
 				if ( keyword == "PageRegion" || keyword == "ImageableArea" || keyword == "PaperDimension" )
 					bopt = driver->findOption( TQString::fromLatin1( "PageSize" ) );
 				else
@@ -826,7 +826,7 @@ void* KMCupsManager::loadCupsdConfFunction(const char *name)
 		if (!m_cupsdconf)
 		{
 			setErrorMsg(i18n("Library cupsdconf not found. Check your installation."));
-			return NULL;
+			return nullptr;
 		}
 	}
 	void*	func = m_cupsdconf->symbol(name);
@@ -840,7 +840,7 @@ void KMCupsManager::unloadCupsdConf()
 	if (m_cupsdconf)
 	{
 		KLibLoader::self()->unloadLibrary("libcupsdconf");
-		m_cupsdconf = 0;
+		m_cupsdconf = nullptr;
 	}
 }
 
@@ -886,10 +886,10 @@ TQStringList KMCupsManager::detectLocalPrinters()
 		while (attr)
 		{
 			TQString	attrname(ippGetName(attr));
-			if (attrname == "device-info") desc = ippGetString(attr, 0, NULL);
-			else if (attrname == "device-make-and-model") printer = ippGetString(attr, 0, NULL);
-			else if (attrname == "device-uri") uri = ippGetString(attr, 0, NULL);
-			else if ( attrname == "device-class" ) cl = ippGetString(attr, 0, NULL);
+			if (attrname == "device-info") desc = ippGetString(attr, 0, nullptr);
+			else if (attrname == "device-make-and-model") printer = ippGetString(attr, 0, nullptr);
+			else if (attrname == "device-uri") uri = ippGetString(attr, 0, nullptr);
+			else if ( attrname == "device-class" ) cl = ippGetString(attr, 0, nullptr);
 			nextAttr = ippNextAttribute(req.request());
 			if (attrname.isEmpty() || (!nextAttr))
 			{
@@ -965,7 +965,7 @@ void KMCupsManager::printerIppReport()
 		}
 		else
 		{
-			KMessageBox::error(0, "<p>"+i18n("Unable to retrieve printer information. Error received:")+"</p>"+req.statusMessage());
+			KMessageBox::error(nullptr, "<p>"+i18n("Unable to retrieve printer information. Error received:")+"</p>"+req.statusMessage());
 		}
 	}
 }

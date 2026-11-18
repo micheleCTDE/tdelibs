@@ -26,7 +26,7 @@
 KMDriverDialog::KMDriverDialog(TQWidget *parent, const char *name)
 : KDialogBase(KDialogBase::Swallow,i18n("Configure"),KDialogBase::Ok|KDialogBase::Cancel,KDialogBase::Ok,parent,name,true,false)
 {
-	m_view = new DriverView(0);
+	m_view = new DriverView(nullptr);
 	setMainWidget(m_view);
 
 	resize(400,450);

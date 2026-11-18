@@ -40,7 +40,7 @@ KMJob* LpqHelper::parseLineLpr(const TQString& line)
 {
 	TQString	rank = line.left(7);
 	if (!rank[0].isDigit() && rank != "active")
-		return NULL;
+		return nullptr;
 	KMJob	*job = new KMJob;
 	job->setState((rank[0].isDigit() ? KMJob::Queued : KMJob::Printing));
 	job->setOwner(line.mid(7, 11).stripWhiteSpace());
@@ -58,7 +58,7 @@ KMJob* LpqHelper::parseLineLPRng(const TQString& line)
 {
 	TQString	rank = line.left(7).stripWhiteSpace();
 	if (!rank[0].isDigit() && rank != "active" && rank != "hold")
-		return NULL;
+		return nullptr;
 	KMJob	*job = new KMJob;
 	job->setState((rank[0].isDigit() ? KMJob::Queued : (rank == "hold" ? KMJob::Held : KMJob::Printing)));
 	int	p = line.find('@', 7), q = line.find(' ', 7);

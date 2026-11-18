@@ -42,7 +42,7 @@ class KPrinter;
 class LprHandler
 {
 public:
-	LprHandler(const TQString& name, KMManager *mgr = 0);
+	LprHandler(const TQString& name, KMManager *mgr = nullptr);
 	virtual ~LprHandler();
 
 	virtual bool validate(PrintcapEntry*);
@@ -50,7 +50,7 @@ public:
 	virtual bool completePrinter(KMPrinter*, PrintcapEntry*, bool shortmode = true);
 	virtual DrMain* loadDriver(KMPrinter*, PrintcapEntry*, bool = false);
 	virtual DrMain* loadDbDriver(const TQString&);
-	virtual bool savePrinterDriver(KMPrinter*, PrintcapEntry*, DrMain*, bool* = 0);
+	virtual bool savePrinterDriver(KMPrinter*, PrintcapEntry*, DrMain*, bool* = nullptr);
 	virtual PrintcapEntry* createEntry(KMPrinter*);
 	virtual bool removePrinter(KMPrinter*, PrintcapEntry*);
 	virtual TQString printOptions(KPrinter*);

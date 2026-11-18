@@ -73,7 +73,7 @@ void DrBase::getOptions(TQMap<TQString,TQString>& opts, bool incldef)
 
 DrBase* DrBase::clone()
 {
-	DrBase	*opt(0);
+	DrBase	*opt(nullptr);
 	switch (type())
 	{
 		case Main: opt = new DrMain; break;
@@ -139,7 +139,7 @@ void DrMain::addPageSize(DrPageSize *ps)
 
 void DrMain::removeOptionGlobally(const TQString& name)
 {
-	DrGroup	*grp(0);
+	DrGroup	*grp(nullptr);
 	DrBase	*opt = findOption(name, &grp);
 
 	if (opt && grp)
@@ -152,7 +152,7 @@ void DrMain::removeOptionGlobally(const TQString& name)
 
 void DrMain::removeGroupGlobally(DrGroup *grp)
 {
-	DrGroup	*parent(0);
+	DrGroup	*parent(nullptr);
 	if (findGroup(grp, &parent) && parent)
 	{
 		parent->removeGroup(grp);
@@ -253,7 +253,7 @@ DriverItem* DrGroup::createItem(DriverItem *parent, DriverItem *after)
 
 void DrGroup::createTree(DriverItem *parent)
 {
-	DriverItem	*item(0);
+	DriverItem	*item(nullptr);
 
 	TQPtrListIterator<DrGroup>	lit(m_subgroups);
 	for (;lit.current();++lit)
@@ -280,7 +280,7 @@ DrBase* DrGroup::findOption(const TQString& name, DrGroup **parentGroup)
 
 DrGroup* DrGroup::findGroup(DrGroup *grp, DrGroup ** parentGroup)
 {
-	DrGroup	*group = (m_subgroups.findRef(grp) == -1 ? 0 : grp);
+	DrGroup	*group = (m_subgroups.findRef(grp) == -1 ? nullptr : grp);
 	if (!group)
 	{
 		TQPtrListIterator<DrGroup>	it(m_subgroups);
@@ -409,7 +409,7 @@ DrChoiceGroup::~DrChoiceGroup()
 DriverItem* DrChoiceGroup::createItem(DriverItem *parent, DriverItem*)
 {
 	createTree(parent);
-	return NULL;
+	return nullptr;
 }
 
 /**************************
@@ -546,7 +546,7 @@ DrListOption::DrListOption()
 	m_type = DrBase::List;
 
 	m_choices.setAutoDelete(true);
-	m_current = 0;
+	m_current = nullptr;
 }
 
 DrListOption::~DrListOption()
@@ -585,7 +585,7 @@ DrBase* DrListOption::findChoice(const TQString& txt)
 	for (;it.current();++it)
 		if (it.current()->name() == txt)
 			return it.current();
-	return NULL;
+	return nullptr;
 }
 
 DrBase* DrListOption::clone()
@@ -638,12 +638,12 @@ void DrListOption::setChoice(int choicenum)
  ************************/
 
 DrConstraint::DrConstraint(const TQString& o1, const TQString& o2, const TQString& c1, const TQString& c2)
-: m_opt1(o1), m_opt2(o2), m_choice1(c1), m_choice2(c2), m_option1(0), m_option2(0)
+: m_opt1(o1), m_opt2(o2), m_choice1(c1), m_choice2(c2), m_option1(nullptr), m_option2(nullptr)
 {
 }
 
 DrConstraint::DrConstraint(const DrConstraint& d)
-: m_opt1(d.m_opt1), m_opt2(d.m_opt2), m_choice1(d.m_choice1), m_choice2(d.m_choice2), m_option1(0), m_option2(0)
+: m_opt1(d.m_opt1), m_opt2(d.m_opt2), m_choice1(d.m_choice1), m_choice2(d.m_choice2), m_option1(nullptr), m_option2(nullptr)
 {
 }
 

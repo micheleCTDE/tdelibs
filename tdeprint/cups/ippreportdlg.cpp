@@ -90,7 +90,7 @@ void IppReportDlg::report(IppRequest *req, int group, const TQString& caption)
 		dlg.exec();
 	}
 	else
-		KMessageBox::error(0, i18n("Internal error: unable to generate HTML report."));
+		KMessageBox::error(nullptr, i18n("Internal error: unable to generate HTML report."));
 }
 
 #include "ippreportdlg.moc"

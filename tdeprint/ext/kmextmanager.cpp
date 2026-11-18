@@ -26,7 +26,7 @@ KMExtManager::KMExtManager(TQObject *parent, const char *name, const TQStringLis
 : KMManager(parent,name)
 {
 	setHasManagement(false);
-	m_psprinter = 0;
+	m_psprinter = nullptr;
 }
 
 KMExtManager::~KMExtManager()

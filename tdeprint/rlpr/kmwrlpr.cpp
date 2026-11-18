@@ -38,7 +38,7 @@ static TQListViewItem* rlpr_findChild(TQListViewItem *c, const TQString& txt)
 	while (item)
 		if (item->text(0) == txt) return item;
 		else item = item->nextSibling();
-	return NULL;
+	return nullptr;
 }
 
 //*****************************************************************************************************
@@ -66,7 +66,7 @@ KMWRlpr::KMWRlpr(TQWidget *parent, const char *name)
 	connect(m_view,TQ_SIGNAL(selectionChanged(TQListViewItem*)),TQ_SLOT(slotPrinterSelected(TQListViewItem*)));
 
 	TQHBoxLayout	*lay0 = new TQHBoxLayout(this, 0, 10);
-	TQVBoxLayout	*lay1 = new TQVBoxLayout(0, 0, 5);
+	TQVBoxLayout	*lay1 = new TQVBoxLayout(nullptr, 0, 5);
 	lay0->addWidget(m_view,1);
 	lay0->addLayout(lay1,1);
 	lay1->addWidget(m_hostlabel);

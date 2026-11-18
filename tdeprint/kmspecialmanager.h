@@ -31,7 +31,7 @@ class DrMain;
 class KMSpecialManager : public TQObject
 {
 public:
-	KMSpecialManager(KMManager *parent, const char *name = 0);
+	KMSpecialManager(KMManager *parent, const char *name = nullptr);
 
 	bool loadPrinters();
 	bool savePrinters();

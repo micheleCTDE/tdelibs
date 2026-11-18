@@ -35,7 +35,7 @@ class TDEPRINT_EXPORT KPCopiesPage : public KPrintDialogPage, public KPReloadObj
 {
 	TQ_OBJECT
 public:
-	KPCopiesPage(KPrinter *prt = 0, TQWidget *parent = 0, const char *name = 0);
+	KPCopiesPage(KPrinter *prt = nullptr, TQWidget *parent = nullptr, const char *name = nullptr);
 	~KPCopiesPage();
 
 	void setOptions(const TQMap<TQString,TQString>& opts);

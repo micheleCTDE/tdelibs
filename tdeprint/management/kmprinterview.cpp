@@ -56,11 +56,11 @@ KMPrinterView::~KMPrinterView()
 
 void KMPrinterView::setPrinterList(TQPtrList<KMPrinter> *list)
 {
-	if (m_type != KMPrinterView::Tree || list == 0)
+	if (m_type != KMPrinterView::Tree || !list)
 		m_iconview->setPrinterList(list);
-	if (m_type == KMPrinterView::Tree || list == 0)
+	if (m_type == KMPrinterView::Tree || !list)
 		m_listview->setPrinterList(list);
-	m_listset = ( list != 0 );
+	m_listset = list;
 }
 
 void KMPrinterView::setPrinter( KMPrinter *p )

@@ -230,7 +230,7 @@ KPPosterPage::KPPosterPage( TQWidget *parent, const char *name )
 	l1->addMultiCellWidget( m_preview, 4, 4, 0, 2 );
 	l1->addMultiCellWidget( m_cutmargin, 6, 6, 0, 2 );
 	l1->addMultiCellWidget( m_lockbtn, 0, 1, 2, 2 );
-	TQHBoxLayout *l2 = new TQHBoxLayout( 0, 0, 5 );
+	TQHBoxLayout *l2 = new TQHBoxLayout( nullptr, 0, 5 );
 	l1->addMultiCellLayout( l2, 7, 7, 0, 2 );
 	l2->addWidget( selectionlab );
 	l2->addWidget( m_selection );

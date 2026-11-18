@@ -80,7 +80,7 @@ public:
 	virtual TQString valueText();
 	virtual TQString prettyText();
 	virtual void setValueText(const TQString&);
-	virtual DriverItem* createItem(DriverItem *parent, DriverItem *after = 0);
+	virtual DriverItem* createItem(DriverItem *parent, DriverItem *after = nullptr);
 	virtual void setOptions(const TQMap<TQString,TQString>& opts);
 	virtual void getOptions(TQMap<TQString,TQString>& opts, bool incldef = false);
 	virtual DrBase* clone();
@@ -117,9 +117,9 @@ public:
 	void removeGroup(DrGroup *grp);
 	bool isEmpty();
 
-	virtual DriverItem* createItem(DriverItem *parent, DriverItem *after = 0);
-	DrBase* findOption(const TQString& name, DrGroup **parentGroup = 0);
-	DrGroup* findGroup(DrGroup *grp, DrGroup **parentGroup = 0);
+	virtual DriverItem* createItem(DriverItem *parent, DriverItem *after = nullptr);
+	DrBase* findOption(const TQString& name, DrGroup **parentGroup = nullptr);
+	DrGroup* findGroup(DrGroup *grp, DrGroup **parentGroup = nullptr);
 	void setOptions(const TQMap<TQString,TQString>& opts);
 	void getOptions(TQMap<TQString,TQString>& opts, bool incldef = false);
 	DrBase* clone();
@@ -188,7 +188,7 @@ public:
 	DrChoiceGroup();
 	~DrChoiceGroup();
 
-	DriverItem* createItem(DriverItem *parent, DriverItem *after = 0);
+	DriverItem* createItem(DriverItem *parent, DriverItem *after = nullptr);
 };
 
 /***********************
@@ -293,7 +293,7 @@ public:
 	virtual void setValueText(const TQString& s);
 	void setOptions(const TQMap<TQString,TQString>& opts);
 	void getOptions(TQMap<TQString,TQString>& opts, bool incldef = false);
-	DriverItem* createItem(DriverItem *parent, DriverItem *after = 0);
+	DriverItem* createItem(DriverItem *parent, DriverItem *after = nullptr);
 	DrBase* clone();
 
 protected:

@@ -28,7 +28,7 @@ class KMJob;
 class JobItem : public TQListViewItem, public KMObject
 {
 public:
-	JobItem(TQListView *parent, KMJob *job = 0);
+	JobItem(TQListView *parent, KMJob *job = nullptr);
 	~JobItem();
 	void init(KMJob *job);
 	int compare(TQListViewItem*, int, bool) const;

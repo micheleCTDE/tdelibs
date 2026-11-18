@@ -27,7 +27,7 @@ class TQLabel;
 class KMPropRlpr : public KMPropWidget
 {
 public:
-	KMPropRlpr(TQWidget *parent = 0, const char *name = 0);
+	KMPropRlpr(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KMPropRlpr();
 
 	void setPrinter(KMPrinter*);

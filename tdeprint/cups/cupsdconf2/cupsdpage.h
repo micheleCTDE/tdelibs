@@ -28,7 +28,7 @@ class CupsdPage : public TQWidget
 {
 	TQ_OBJECT
 public:
-	CupsdPage(TQWidget *parent = 0, const char *name = 0);
+	CupsdPage(TQWidget *parent = nullptr, const char *name = nullptr);
 	virtual ~CupsdPage();
 
 	virtual bool loadConfig(CupsdConf *conf, TQString& msg) = 0;

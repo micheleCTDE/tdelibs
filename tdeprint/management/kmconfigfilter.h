@@ -30,7 +30,7 @@ class KMConfigFilter : public KMConfigPage
 {
 	TQ_OBJECT
 public:
-	KMConfigFilter(TQWidget *parent = 0, const char *name = 0);
+	KMConfigFilter(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	void loadConfig(TDEConfig*);
 	void saveConfig(TDEConfig*);

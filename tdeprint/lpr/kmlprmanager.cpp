@@ -50,7 +50,7 @@ KMLprManager::KMLprManager(TQObject *parent, const char *name, const TQStringLis
 	m_entries.setAutoDelete(true);
 
 	m_lpchelper = new LpcHelper(this);
-	m_currentprinter = 0;
+	m_currentprinter = nullptr;
 
 	setHasManagement(getuid() == 0);
 	setPrinterOperationMask(
@@ -89,7 +89,7 @@ void KMLprManager::listPrinters()
 		if (f.exists() && f.open(IO_ReadOnly))
 		{
 			reader.setPrintcapFile(&f);
-			while ((entry = reader.nextEntry()) != NULL)
+			while ((entry = reader.nextEntry()) != nullptr)
 			{
 				TQPtrListIterator<LprHandler>	it(m_handlerlist);
 				for (; it.current(); ++it)
@@ -159,10 +159,10 @@ void KMLprManager::initHandlers()
 LprHandler* KMLprManager::findHandler(KMPrinter *prt)
 {
 	TQString	handlerstr(prt->option("kde-lpr-handler"));
-	LprHandler	*handler(0);
-	if (handlerstr.isEmpty() || (handler = m_handlers.find(handlerstr)) == NULL)
+	LprHandler	*handler(nullptr);
+	if (handlerstr.isEmpty() || !(handler = m_handlers.find(handlerstr)))
 	{
-		return NULL;
+		return nullptr;
 	}
 	return handler;
 }
@@ -172,7 +172,7 @@ PrintcapEntry* KMLprManager::findEntry(KMPrinter *prt)
 	PrintcapEntry	*entry = m_entries.find(prt->printerName());
 	if (!entry)
 	{
-		return NULL;
+		return nullptr;
 	}
 	return entry;
 }
@@ -214,7 +214,7 @@ void KMLprManager::checkPrinterState(KMPrinter *prt)
 DrMain* KMLprManager::loadPrinterDriver(KMPrinter *prt, bool config)
 {
 	if (!prt)
-		return NULL;
+		return nullptr;
 
 	LprHandler	*handler = findHandler(prt);
 	PrintcapEntry	*entry = findEntry(prt);
@@ -225,7 +225,7 @@ DrMain* KMLprManager::loadPrinterDriver(KMPrinter *prt, bool config)
 			driver->set("handler", handler->name());
 		return driver;
 	}
-	return NULL;
+	return nullptr;
 }
 
 DrMain* KMLprManager::loadFileDriver(const TQString& filename)
@@ -240,7 +240,7 @@ DrMain* KMLprManager::loadFileDriver(const TQString& filename)
 			driver->set("handler", handler->name());
 		return driver;
 	}
-	return NULL;
+	return nullptr;
 }
 
 bool KMLprManager::enablePrinter(KMPrinter *prt, bool state)
@@ -314,7 +314,7 @@ bool KMLprManager::createPrinter(KMPrinter *prt)
 	PrintcapEntry	*oldEntry = m_entries.find(prt->printerName());
 
 	// look for the handler and re-create entry
-	LprHandler	*handler(0);
+	LprHandler	*handler(nullptr);
 	// To look for the handler, either we base ourselves
 	// on the driver (1: new printer, 2: modifying driver)
 	// or we use the handler of the existing printer
@@ -469,7 +469,7 @@ void KMLprManager::validatePluginActions(TDEActionCollection *coll, KMPrinter *p
 void KMLprManager::slotEditPrintcap()
 {
 	if (!m_currentprinter ||
-	    KMessageBox::warningContinueCancel(NULL,
+	    KMessageBox::warningContinueCancel(nullptr,
 	    i18n("Editing a printcap entry manually should only be "
 		 "done by confirmed system administrator. This may "
 		 "prevent your printer from working. Do you want to "
@@ -478,7 +478,7 @@ void KMLprManager::slotEditPrintcap()
 		return;
 
 	PrintcapEntry	*entry = findEntry(m_currentprinter);
-	EditEntryDialog	dlg(entry, NULL);
+	EditEntryDialog	dlg(entry, nullptr);
 	if (dlg.exec())
 	{
 	}

@@ -28,7 +28,7 @@
 class TDEPRINT_EXPORT SidePixmap : public TQFrame
 {
 public:
-	SidePixmap(TQWidget *parent = 0, const char *name = 0);
+	SidePixmap(TQWidget *parent = nullptr, const char *name = nullptr);
 	TQSize sizeHint() const;
 	bool isValid();
 

@@ -115,7 +115,7 @@ struct PS_private
 
 PPDLoader::PPDLoader()
 {
-	m_option = 0;
+	m_option = nullptr;
 	m_ps.setAutoDelete( true );
 }
 
@@ -151,7 +151,7 @@ DrMain* PPDLoader::readFromFile( const TQString& filename )
 
 		FILE* file = popen(command.ascii(), "r");
 		if (file) {
-			char * line = NULL;
+			char * line = nullptr;
 			size_t len = 0;
 			ssize_t read;
 
@@ -169,7 +169,7 @@ DrMain* PPDLoader::readFromFile( const TQString& filename )
 		}
 		else {
 			fprintf(stderr, "Can't open driver file : %s\n", compressedFilename.ascii());
-			return 0;
+			return nullptr;
 		}
 
 		ppdFilenameIsTempFile = true;
@@ -177,7 +177,7 @@ DrMain* PPDLoader::readFromFile( const TQString& filename )
 
 	// Initialization
 	m_groups.clear();
-	m_option = NULL;
+	m_option = nullptr;
 	m_fonts.clear();
 	// Open driver file
 	TQIODevice *d = KFilterDev::deviceForFile( ppdFilename );
@@ -221,7 +221,7 @@ DrMain* PPDLoader::readFromFile( const TQString& filename )
 	}
 	else
 		kdWarning( 500 ) << "PPD read error, unable to open device for file " << ppdFilename << endl;
-	return 0;
+	return nullptr;
 }
 
 DrMain* PPDLoader::loadDriver( const TQString& filename, TQString* msg )
@@ -267,7 +267,7 @@ bool PPDLoader::endUi( const TQString& name )
 		else
 		{
 			TQString defval = m_option->get( "default" );
-			DrGroup *grp = 0;
+			DrGroup *grp = nullptr;
 			if ( !defval.isEmpty() )
 				m_option->setValueText( defval );
 			if ( m_groups.size() == 1 )
@@ -282,7 +282,7 @@ bool PPDLoader::endUi( const TQString& name )
 			if ( grp->get( "text" ).contains( "install", false ) )
 				m_option->set( "fixed", "1" );
 		}
-		m_option = 0;
+		m_option = nullptr;
 		return true;
 	}
 	return false;
@@ -343,7 +343,7 @@ bool PPDLoader::putStatement( const TQString& keyword, const TQString& name, con
 			TQString type = values[ 0 ];
 			if ( type == "float" || type == "int" )
 			{
-				DrBase *opt = 0;
+				DrBase *opt = nullptr;
 				if ( type == "float" )
 					opt = new DrFloatOption;
 				else
@@ -460,7 +460,7 @@ bool PPDLoader::putFooProcessedData( const TQVariant& var )
 				o->set( "default", opt[ "default" ].toString() );
 				o->setValueText( o->get( "default" ) );
 
-				DrGroup *grp = 0;
+				DrGroup *grp = nullptr;
 				DrBase *old = m_groups.top()->findOption( o->name(), &grp );
 				if ( old )
 				{
@@ -544,7 +544,7 @@ DrGroup* PPDLoader::findOrCreateGroupForOption( const TQString& optname )
 	else
 		grpname = "Others";
 
-	DrGroup *grp = 0;
+	DrGroup *grp = nullptr;
 	for ( TQPtrListIterator<DrGroup> it( m_groups[ 0 ]->groups() ); it.current(); ++it )
 		if ( it.current()->name() == grpname )
 		{

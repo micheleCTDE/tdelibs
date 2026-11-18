@@ -57,7 +57,7 @@ public:
 	void setErrorMsg( const TQString& msg );
 	TQString errorMsg() const;
 
-	static DrMain* loadDriver( const TQString& filename, TQString* msg = NULL );
+	static DrMain* loadDriver( const TQString& filename, TQString* msg = nullptr );
 
 private:
 	TQValueStack<DrGroup*> m_groups;

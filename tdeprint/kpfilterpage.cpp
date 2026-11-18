@@ -176,7 +176,7 @@ KPFilterPage::KPFilterPage(TQWidget *parent, const char *name)
 
 	TQGridLayout	*l1 = new TQGridLayout(this, 2, 2, 0, KDialog::spacingHint());
 	l1->setColStretch(0, 1);
-	TQVBoxLayout	*l2 = new TQVBoxLayout(0, 0, 1);
+	TQVBoxLayout	*l2 = new TQVBoxLayout(nullptr, 0, 1);
 	l1->addWidget(m_view, 0, 0);
 	l1->addLayout(l2, 0, 1);
 	l2->addWidget(m_add);
@@ -188,7 +188,7 @@ KPFilterPage::KPFilterPage(TQWidget *parent, const char *name)
 	l2->addWidget(m_configure);
 	l2->addStretch(1);
 	l1->addMultiCellWidget(m_info, 1, 1, 0, 1);
-	slotItemSelected(0);
+	slotItemSelected(nullptr);
 
 	resize(100,50);
 }
@@ -200,7 +200,7 @@ KPFilterPage::~KPFilterPage()
 void KPFilterPage::updateButton()
 {
 /*  TQListViewItem	*item = m_view->currentItem();
-  bool state=(item!=0);
+  bool state=(item!=nullptr);
   m_remove->setEnabled(state);
   m_up->setEnabled((state && item->itemAbove() != 0));
   m_down->setEnabled((state && item->itemBelow() != 0));
@@ -218,7 +218,7 @@ void KPFilterPage::slotAddClicked()
 		if (!cmd) return; // Error
 		TQStringList	filters = activeList();
 		int		pos = KXmlCommandManager::self()->insertCommand(filters, cmd->name());
-		TQListViewItem	*prev(0);
+		TQListViewItem	*prev(nullptr);
 		if (pos > 0)
 		{
 			prev = m_view->firstChild();
@@ -281,10 +281,10 @@ void KPFilterPage::slotConfigureClicked()
 
 void KPFilterPage::slotItemSelected(TQListViewItem *item)
 {
-	m_remove->setEnabled((item != 0));
-	m_up->setEnabled((item != 0 && item->itemAbove() != 0));
-	m_down->setEnabled((item != 0 && item->itemBelow() != 0));
-	m_configure->setEnabled((item != 0));
+	m_remove->setEnabled(item != nullptr);
+	m_up->setEnabled(item && item->itemAbove());
+	m_down->setEnabled(item && item->itemBelow());
+	m_configure->setEnabled(item != nullptr);
 	updateInfo();
 }
 
@@ -305,11 +305,11 @@ void KPFilterPage::setOptions(const TQMap<TQString,TQString>& opts)
 	}
 	// add needed filters
 	m_view->clear();
-	TQListViewItem	*item(0);
+	TQListViewItem	*item(nullptr);
 	for (TQStringList::ConstIterator sit=filters.begin(); sit!=filters.end(); ++sit)
 	{
-		KXmlCommand	*f(0);
-		if ((f=m_activefilters.find(*sit)) == 0)
+		KXmlCommand	*f(nullptr);
+		if (!(f=m_activefilters.find(*sit)))
 		{
 			f = KXmlCommandManager::self()->loadCommand(*sit);
 			if (f)
@@ -353,7 +353,7 @@ TQStringList KPFilterPage::activeList()
 
 KXmlCommand* KPFilterPage::currentFilter()
 {
-	KXmlCommand	*filter(0);
+	KXmlCommand	*filter(nullptr);
 	if (m_view->selectedItem())
 		filter = m_activefilters.find(m_view->selectedItem()->text(1));
 	return filter;

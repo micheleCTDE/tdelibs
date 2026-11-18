@@ -29,7 +29,7 @@ class TQCheckBox;
 class KMProxyWidget : public TQGroupBox
 {
 public:
-	KMProxyWidget(TQWidget *parent = 0, const char *name = 0);
+	KMProxyWidget(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	void loadConfig(TDEConfig*);
 	void saveConfig(TDEConfig*);

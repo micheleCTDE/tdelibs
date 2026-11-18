@@ -57,7 +57,7 @@ KMInfoPage::KMInfoPage(TQWidget *parent, const char *name)
 	m_modellabel->setAlignment(TQt::AlignRight|TQt::AlignVCenter);
 
 	TQGridLayout	*lay0 = new TQGridLayout(this, 11, 2, 0, 5);
-	TQHBoxLayout	*lay1 = new TQHBoxLayout(0, 0, 10);
+	TQHBoxLayout	*lay1 = new TQHBoxLayout(nullptr, 0, 10);
 	lay0->addRowSpacing(7,20);
 	lay0->setRowStretch(7,0);
 	lay0->setRowStretch(10,1);

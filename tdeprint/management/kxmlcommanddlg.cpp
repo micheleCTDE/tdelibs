@@ -64,7 +64,7 @@ TQListViewItem* findPrev(TQListViewItem *item)
 	if (prev && prev->depth() == item->depth())
 		return prev;
 	else
-		return 0;
+		return nullptr;
 }
 
 TQListViewItem* findNext(TQListViewItem *item)
@@ -75,13 +75,13 @@ TQListViewItem* findNext(TQListViewItem *item)
 	if (next && next->depth() == item->depth())
 		return next;
 	else
-		return 0;
+		return nullptr;
 }
 
 KXmlCommandAdvancedDlg::KXmlCommandAdvancedDlg(TQWidget *parent, const char *name)
 : TQWidget(parent, name)
 {
-	m_xmlcmd = 0;
+	m_xmlcmd = nullptr;
 
 	m_command = new TQLineEdit(this);
 	m_view = new TDEListView(this);
@@ -176,13 +176,13 @@ KXmlCommandAdvancedDlg::KXmlCommandAdvancedDlg(TQWidget *parent, const char *nam
 	TQLabel *m_commentlab = new TQLabel( i18n( "Comment:" ), this );
 
 	TQVBoxLayout	*l2 = new TQVBoxLayout(this, 0, KDialog::spacingHint());
-	TQHBoxLayout	*l3 = new TQHBoxLayout(0, 0, KDialog::spacingHint());
-	TQVBoxLayout	*l7 = new TQVBoxLayout(0, 0, 0);
+	TQHBoxLayout	*l3 = new TQHBoxLayout(nullptr, 0, KDialog::spacingHint());
+	TQVBoxLayout	*l7 = new TQVBoxLayout(nullptr, 0, 0);
 	l2->addLayout(l3, 0);
 	l3->addWidget(m_commandlab);
 	l3->addWidget(m_command);
-	TQHBoxLayout	*l0 = new TQHBoxLayout(0, 0, KDialog::spacingHint());
-	TQGridLayout	*l10 = new TQGridLayout(0, 2, 2, 0, KDialog::spacingHint());
+	TQHBoxLayout	*l0 = new TQHBoxLayout(nullptr, 0, KDialog::spacingHint());
+	TQGridLayout	*l10 = new TQGridLayout(nullptr, 2, 2, 0, KDialog::spacingHint());
 	l2->addLayout(l0, 1);
 	l0->addLayout(l10);
 	l10->addMultiCellWidget(m_view, 0, 0, 0, 1);
@@ -218,7 +218,7 @@ KXmlCommandAdvancedDlg::KXmlCommandAdvancedDlg(TQWidget *parent, const char *nam
 
 	TQHBoxLayout	*l4 = new TQHBoxLayout(w2, 0, KDialog::spacingHint());
 	l4->addWidget(m_values);
-	TQVBoxLayout	*l6 = new TQVBoxLayout(0, 0, 0);
+	TQVBoxLayout	*l6 = new TQVBoxLayout(nullptr, 0, 0);
 	l4->addLayout(l6);
 	l6->addWidget(m_addval);
 	l6->addWidget(m_delval);
@@ -246,7 +246,7 @@ KXmlCommandAdvancedDlg::KXmlCommandAdvancedDlg(TQWidget *parent, const char *nam
 	TQVBoxLayout	*l11 = new TQVBoxLayout(gb->layout());
 	l11->addWidget(m_stack);
 
-	TQVBoxLayout *l12 = new TQVBoxLayout( 0, 0, 0 );
+	TQVBoxLayout *l12 = new TQVBoxLayout( nullptr, 0, 0 );
 	l2->addSpacing( 10 );
 	l2->addLayout( l12 );
 	l12->addWidget( m_commentlab );
@@ -276,7 +276,7 @@ KXmlCommandAdvancedDlg::KXmlCommandAdvancedDlg(TQWidget *parent, const char *nam
 	connect(m_delval, TQ_SIGNAL(clicked()), TQ_SLOT(slotChanged()));
 	connect( m_persistent, TQ_SIGNAL( toggled(bool) ), TQ_SLOT( slotChanged() ) );
 	m_dummy->setEnabled(false);
-	viewItem(0);
+	viewItem(nullptr);
 
 	/**
 	 * Add some short help for the normal (non expert) user
@@ -390,12 +390,12 @@ void KXmlCommandAdvancedDlg::parseXmlCommand(KXmlCommand *xmlcmd)
 	m_outputpipe->setText(xmlcmd->io(false, true));
 	m_comment->setText( xmlcmd->comment() );
 
-	viewItem(0);
+	viewItem(nullptr);
 }
 
 void KXmlCommandAdvancedDlg::parseGroupItem(DrGroup *grp, TQListViewItem *parent)
 {
-	TQListViewItem	*item(0);
+	TQListViewItem	*item(nullptr);
 
 	TQPtrListIterator<DrGroup>	git(grp->groups());
 	for (; git.current(); ++git)
@@ -433,13 +433,13 @@ void KXmlCommandAdvancedDlg::parseGroupItem(DrGroup *grp, TQListViewItem *parent
 void KXmlCommandAdvancedDlg::slotSelectionChanged(TQListViewItem *item)
 {
 	if (item && item->depth() == 0)
-		item = 0;
+		item = nullptr;
 	viewItem(item);
 }
 
 void KXmlCommandAdvancedDlg::viewItem(TQListViewItem *item)
 {
-	m_dummy->setEnabled((item != 0));
+	m_dummy->setEnabled(item != nullptr);
 	m_name->setText("");
 	m_desc->setText("");
 	m_format->setText("");
@@ -454,7 +454,7 @@ void KXmlCommandAdvancedDlg::viewItem(TQListViewItem *item)
 		m_name->setText(item->text(1));
 		m_desc->setText(item->text(0));
 
-		DrBase	*opt = (m_opts.contains(item->text(1)) ? m_opts[item->text(1)] : 0);
+		DrBase	*opt = (m_opts.contains(item->text(1)) ? m_opts[item->text(1)] : nullptr);
 		if (opt)
 		{
 			bool	isgroup = (opt->type() < DrBase::String);
@@ -481,7 +481,7 @@ void KXmlCommandAdvancedDlg::viewItem(TQListViewItem *item)
 				case DrBase::List:
 					{
 						TQPtrListIterator<DrBase>	it(*(static_cast<DrListOption*>(opt)->choices()));
-						TQListViewItem	*item(0);
+						TQListViewItem	*item(nullptr);
 						for (; it.current(); ++it)
 						{
 							item = new TQListViewItem(m_values, item, it.current()->name(), it.current()->get("text"));
@@ -498,8 +498,8 @@ void KXmlCommandAdvancedDlg::viewItem(TQListViewItem *item)
 			m_addopt->setEnabled(isgroup);
 
 			TQListViewItem	*prevItem = findPrev(item), *nextItem = findNext(item);
-			DrBase	*prevOpt = (prevItem && m_opts.contains(prevItem->text(1)) ? m_opts[prevItem->text(1)] : 0);
-			DrBase	*nextOpt = (nextItem && m_opts.contains(nextItem->text(1)) ? m_opts[nextItem->text(1)] : 0);
+			DrBase	*prevOpt = (prevItem && m_opts.contains(prevItem->text(1)) ? m_opts[prevItem->text(1)] : nullptr);
+			DrBase	*nextOpt = (nextItem && m_opts.contains(nextItem->text(1)) ? m_opts[nextItem->text(1)] : nullptr);
 			m_up->setEnabled(prevOpt && !(prevOpt->type() < DrBase::String && opt->type() >= DrBase::String));
 			m_down->setEnabled(nextOpt && !(isgroup && nextOpt->type() >= DrBase::String));
 
@@ -571,7 +571,7 @@ void KXmlCommandAdvancedDlg::slotApplyChanges()
 
 		m_apply->setEnabled(false);
 
-		DrBase	*opt = (m_opts.contains(item->text(1)) ? m_opts[item->text(1)] : 0);
+		DrBase	*opt = (m_opts.contains(item->text(1)) ? m_opts[item->text(1)] : nullptr);
 		m_opts.remove(item->text(1));
 		delete opt;
 
@@ -705,11 +705,11 @@ void KXmlCommandAdvancedDlg::removeItem(TQListViewItem *item)
 
 void KXmlCommandAdvancedDlg::slotMoveUp()
 {
-	TQListViewItem	*item = m_view->currentItem(), *prev = 0;
+	TQListViewItem	*item = m_view->currentItem(), *prev = nullptr;
 	if (item && (prev=findPrev(item)))
 	{
-		TQListViewItem	*after(0);
-		if ((after=findPrev(prev)) != 0)
+		TQListViewItem	*after(nullptr);
+		if ((after=findPrev(prev)))
 			item->moveItem(after);
 		else
 		{
@@ -724,7 +724,7 @@ void KXmlCommandAdvancedDlg::slotMoveUp()
 
 void KXmlCommandAdvancedDlg::slotMoveDown()
 {
-	TQListViewItem	*item = m_view->currentItem(), *next = 0;
+	TQListViewItem	*item = m_view->currentItem(), *next = nullptr;
 	if (item && (next=findNext(item)))
 	{
 		item->moveItem(next);
@@ -739,14 +739,14 @@ void KXmlCommandAdvancedDlg::slotCommandChanged(const TQString& cmd)
 	m_outputfile->parentWidget()->setEnabled(cmd.find("%filteroutput") != -1);
 	m_view->setEnabled(cmd.find("%filterargs") != -1);
 	m_name->parentWidget()->setEnabled(m_view->isEnabled());
-	slotSelectionChanged((m_view->isEnabled() ? m_view->currentItem() : 0));
+	slotSelectionChanged((m_view->isEnabled() ? m_view->currentItem() : nullptr));
 	m_view->setOpen(m_view->firstChild(), m_view->isEnabled());
 }
 
 void KXmlCommandAdvancedDlg::slotValueSelected(TQListViewItem *item)
 {
 	m_addval->setEnabled(m_type->currentItem() != 4 || m_values->childCount() < 2);
-	m_delval->setEnabled(item != 0);
+	m_delval->setEnabled(item != nullptr);
 }
 
 void KXmlCommandAdvancedDlg::slotOptionRenamed(TQListViewItem *item, int)
@@ -767,7 +767,7 @@ void KXmlCommandAdvancedDlg::recreateGroup(TQListViewItem *item, DrGroup *grp)
 	TQListViewItem	*child = item->firstChild();
 	while (child)
 	{
-		DrBase	*opt = (m_opts.contains(child->text(1)) ? m_opts[child->text(1)] : 0);
+		DrBase	*opt = (m_opts.contains(child->text(1)) ? m_opts[child->text(1)] : nullptr);
 		if (opt)
 		{
 			if (opt->type() == DrBase::Group)
@@ -792,7 +792,7 @@ bool KXmlCommandAdvancedDlg::editCommand(KXmlCommand *xmlcmd, TQWidget *parent)
 	if (!xmlcmd)
 		return false;
 
-	KDialogBase	dlg(parent, 0, true, i18n("Command Edit for %1").arg(xmlcmd->name()), KDialogBase::Ok|KDialogBase::Cancel, KDialogBase::Ok, false);
+	KDialogBase	dlg(parent, nullptr, true, i18n("Command Edit for %1").arg(xmlcmd->name()), KDialogBase::Ok|KDialogBase::Cancel, KDialogBase::Ok, false);
 	KXmlCommandAdvancedDlg	*xmldlg = new KXmlCommandAdvancedDlg(&dlg);
 	dlg.setMainWidget(xmldlg);
 	//dlg.enableButton(KDialogBase::Ok, false);
@@ -807,7 +807,7 @@ bool KXmlCommandAdvancedDlg::editCommand(KXmlCommand *xmlcmd, TQWidget *parent)
 		xmlcmd->setComment( xmldlg->m_comment->text().replace( TQRegExp( "\n" ), " " ) );
 
 		// need to recreate the driver tree structure
-		DrMain	*driver = (xmldlg->m_opts.contains("__root__") ? static_cast<DrMain*>(xmldlg->m_opts["__root__"]) : 0);
+		DrMain	*driver = (xmldlg->m_opts.contains("__root__") ? static_cast<DrMain*>(xmldlg->m_opts["__root__"]) : nullptr);
 		if (!driver && xmldlg->m_opts.count() > 0)
 		{
 			kdDebug() << "KXmlCommandAdvancedDlg: driver structure not found, creating one" << endl;
@@ -831,7 +831,7 @@ KXmlCommandDlg::KXmlCommandDlg(TQWidget *parent, const char *name)
 : KDialogBase(parent, name, true, TQString::null, Ok|Cancel|Details, Ok, true)
 {
 	setButtonText(Details, i18n("&Mime Type Settings"));
-	m_cmd = 0;
+	m_cmd = nullptr;
 
 	TQWidget	*dummy = new TQWidget(this, "TopDetail");
 	TQWidget	*topmain = new TQWidget(this, "TopMain");
@@ -876,20 +876,20 @@ KXmlCommandDlg::KXmlCommandDlg(TQWidget *parent, const char *name)
 	KSeparator	*sep1 = new KSeparator(TQFrame::HLine, dummy);
 
 	TQVBoxLayout	*l0 = new TQVBoxLayout(topmain, 0, 10);
-	TQGridLayout	*l5 = new TQGridLayout(0, 2, 2, 0, 5);
+	TQGridLayout	*l5 = new TQGridLayout(nullptr, 2, 2, 0, 5);
 	l0->addLayout(l5);
 	l5->addWidget(m_idnamelab, 0, 0);
 	l5->addWidget(m_idname, 0, 1);
 	l5->addWidget(m_desclab, 1, 0);
 	l5->addWidget(m_description, 1, 1);
 	l0->addWidget(m_gb2);
-	TQHBoxLayout	*l3 = new TQHBoxLayout(0, 0, 0);
+	TQHBoxLayout	*l3 = new TQHBoxLayout(nullptr, 0, 0);
 	l0->addLayout(l3);
 	l3->addWidget(m_edit);
 	l3->addStretch(1);
 
 	TQVBoxLayout	*l7 = new TQVBoxLayout(dummy, 0, 10);
-	TQHBoxLayout	*l6 = new TQHBoxLayout(0, 0, 5);
+	TQHBoxLayout	*l6 = new TQHBoxLayout(nullptr, 0, 5);
 	l7->addWidget(sep1);
 	l7->addLayout(l6);
 	l6->addWidget(m_mimetypelab, 0);
@@ -904,7 +904,7 @@ KXmlCommandDlg::KXmlCommandDlg(TQWidget *parent, const char *name)
 	l2->setRowStretch(3, 1);
 	TQHBoxLayout	*l4 = new TQHBoxLayout(m_gb2->layout(), 10);
 	l4->addWidget(m_requirements);
-	TQVBoxLayout	*l8 = new TQVBoxLayout(0, 0, 0);
+	TQVBoxLayout	*l8 = new TQVBoxLayout(nullptr, 0, 0);
 	l4->addLayout(l8);
 	l8->addWidget(m_addreq);
 	l8->addWidget(m_removereq);
@@ -944,7 +944,7 @@ void KXmlCommandDlg::setCommand(KXmlCommand *xmlCmd)
 
 	m_requirements->clear();
 	TQStringList	list = xmlCmd->requirements();
-	TQListViewItem	*item(0);
+	TQListViewItem	*item(nullptr);
 	for (TQStringList::ConstIterator it=list.begin(); it!=list.end(); ++it)
 	{
 		item = new TQListViewItem(m_requirements, item, *it);
@@ -995,7 +995,7 @@ bool KXmlCommandDlg::editCommand(KXmlCommand *xmlCmd, TQWidget *parent)
 	if (!xmlCmd)
 		return false;
 
-	KXmlCommandDlg	xmldlg(parent, 0);
+	KXmlCommandDlg	xmldlg(parent, nullptr);
 	xmldlg.setCommand(xmlCmd);
 
 	return (xmldlg.exec() == Accepted);

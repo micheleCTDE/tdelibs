@@ -28,7 +28,7 @@ class KMWClass : public KMWizardPage
 {
 	TQ_OBJECT
 public:
-	KMWClass(TQWidget *parent = 0, const char *name = 0);
+	KMWClass(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KMWClass();
 
 	bool isValid(TQString&);

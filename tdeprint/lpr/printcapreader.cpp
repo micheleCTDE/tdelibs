@@ -57,14 +57,14 @@ void PrintcapReader::unputLine(const TQString& s)
 PrintcapEntry* PrintcapReader::nextEntry()
 {
     if (!m_stream.device())
-        return NULL;
+        return nullptr;
 
     TQString line, comment, name, fields, buf;
     // skip comments, keep last one
     while (1)
     {
 	    if (!nextLine(line))
-		    return NULL;
+		    return nullptr;
 	    else if (line.isEmpty())
 		    continue;
 	    else if (line[0] == '#')
@@ -172,5 +172,5 @@ PrintcapEntry* PrintcapReader::nextEntry()
         // kdDebug() << endl;
         return entry;
     }
-    return NULL;
+    return nullptr;
 }

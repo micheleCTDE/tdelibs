@@ -35,7 +35,7 @@
 #include <kdebug.h>
 
 KPTextPage::KPTextPage(DrMain *driver, TQWidget *parent, const char *name)
-: KPrintDialogPage(0, driver, parent, name)
+: KPrintDialogPage(nullptr, driver, parent, name)
 {
 	//WhatsThis strings.... (added by pfeifle@kde.org)
 	TQString whatsThisCPITextPage = i18n( " <qt> "

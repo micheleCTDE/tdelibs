@@ -224,13 +224,13 @@ KPCopiesPage::KPCopiesPage(KPrinter *prt, TQWidget *parent, const char *name)
 	TQVBoxLayout	*l3 = new TQVBoxLayout(m_pagebox->layout(), 5);
 	l3->addWidget(m_all);
 	l3->addWidget(m_current);
-	TQHBoxLayout	*l4 = new TQHBoxLayout(0, 0, 5);
+	TQHBoxLayout	*l4 = new TQHBoxLayout(nullptr, 0, 5);
 	l3->addLayout(l4);
 	l4->addWidget(m_range,0);
 	l4->addWidget(m_rangeedit,1);
 	//l3->addWidget(m_rangeexpl);
 	l3->addWidget(sepline);
-	TQHBoxLayout	*l2 = new TQHBoxLayout(0, 0, 5);
+	TQHBoxLayout	*l2 = new TQHBoxLayout(nullptr, 0, 5);
 	l3->addLayout(l2);
 	l2->addWidget(m_pagesetlabel,0);
 	l2->addWidget(m_pageset,1);

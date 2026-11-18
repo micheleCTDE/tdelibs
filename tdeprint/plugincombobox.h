@@ -32,7 +32,7 @@ class TDEPRINT_EXPORT PluginComboBox : public TQWidget, public KPReloadObject
 {
 	TQ_OBJECT
 public:
-	PluginComboBox(TQWidget *parent = 0, const char *name = 0);
+	PluginComboBox(TQWidget *parent = nullptr, const char *name = nullptr);
 
 protected slots:
 	void slotActivated(int);

@@ -51,7 +51,7 @@ class TreeListBox : public TQListBox
 {
 	friend class TreeListBoxItem;
 public:
-	TreeListBox(TQWidget *parent = 0, const char *name = 0);
+	TreeListBox(TQWidget *parent = nullptr, const char *name = nullptr);
 
 protected:
 	virtual void paintCell(TQPainter *p, int row, int col);
@@ -66,7 +66,7 @@ private:
 class TreeComboBox : public TQComboBox
 {
 public:
-	TreeComboBox(TQWidget *parent = 0, const char *name = 0);
+	TreeComboBox(TQWidget *parent = nullptr, const char *name = nullptr);
 	void insertItem(const TQPixmap& pix, const TQString& txt, bool oneBlock = false);
 
 private:

@@ -36,7 +36,7 @@ KMWDriverSelect::KMWDriverSelect(TQWidget *parent, const char *name)
 	m_ID = KMWizard::DriverSelect;
 	m_title = i18n("Driver Selection");
 	m_nextpage = KMWizard::DriverTest;
-	m_entries = NULL;
+	m_entries = nullptr;
 
 	m_list = new TDEListBox(this);
 	TQLabel	*l1 = new TQLabel(this);
@@ -49,7 +49,7 @@ KMWDriverSelect::KMWDriverSelect(TQWidget *parent, const char *name)
 	TQVBoxLayout	*main_ = new TQVBoxLayout(this, 0, 10);
 	main_->addWidget(l1,0);
 	main_->addWidget(m_list,1);
-	TQHBoxLayout	*lay0 = new TQHBoxLayout(0, 0, 0);
+	TQHBoxLayout	*lay0 = new TQHBoxLayout(nullptr, 0, 0);
 	main_->addLayout(lay0,0);
 	lay0->addStretch(1);
 	lay0->addWidget(m_drivercomment);
@@ -99,7 +99,7 @@ void KMWDriverSelect::updatePrinter(KMPrinter *p)
 	}
 	else
 	{
-		p->setDbEntry(0);
+		p->setDbEntry(nullptr);
 		p->setDriverInfo(TQString::null);
 	}
 }

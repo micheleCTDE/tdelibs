@@ -45,7 +45,7 @@ extern "C"
 
 	TDEPRINT_EXPORT TQString select_command( TQWidget* parent )
 	{
-		KDialogBase dlg( parent, 0, true, i18n( "Select Command" ), KDialogBase::Ok|KDialogBase::Cancel );
+		KDialogBase dlg( parent, nullptr, true, i18n( "Select Command" ), KDialogBase::Ok|KDialogBase::Cancel );
 		KXmlCommandSelector *xmlSel = new KXmlCommandSelector( false, &dlg, "CommandSelector", &dlg );
 		dlg.setMainWidget( xmlSel );
 		if ( dlg.exec() )

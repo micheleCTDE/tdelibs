@@ -50,7 +50,7 @@ class TDEPRINT_EXPORT KMJobViewer : public TDEMainWindow, public KMPrinterPage, 
 {
 	TQ_OBJECT
 public:
-	KMJobViewer(TQWidget *parent = 0, const char *name = 0);
+	KMJobViewer(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KMJobViewer();
 
 	void setPrinter(const TQString& prname);

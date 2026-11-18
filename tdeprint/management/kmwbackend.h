@@ -30,7 +30,7 @@ class TQVBoxLayout;
 class TDEPRINT_EXPORT KMWBackend : public KMWizardPage
 {
 public:
-	KMWBackend(TQWidget *parent = 0, const char *name = 0);
+	KMWBackend(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	bool isValid(TQString&);
 	void initPrinter(KMPrinter*);

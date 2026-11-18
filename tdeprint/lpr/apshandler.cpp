@@ -213,13 +213,13 @@ PrintcapEntry* ApsHandler::createEntry(KMPrinter *prt)
 	if (prot != "parallel" && prot != "lpd" && prot != "smb" && prot != "ncp")
 	{
 		manager()->setErrorMsg(i18n("Unsupported backend: %1.").arg(prot));
-		return NULL;
+		return nullptr;
 	}
 	TQString	path = sysconfDir() + "/" + prt->printerName();
 	if (!TDEStandardDirs::makeDir(path, 0755))
 	{
 		manager()->setErrorMsg(i18n("Unable to create directory %1.").arg(path));
-		return NULL;
+		return nullptr;
 	}
 	if (prot == "smb" || prot == "ncp")
 	{
@@ -239,7 +239,7 @@ PrintcapEntry* ApsHandler::createEntry(KMPrinter *prt)
 					if (work.isEmpty())
 					{
 						manager()->setErrorMsg(i18n("Missing element: %1.").arg("Workgroup"));
-						return NULL;
+						return nullptr;
 					}
 					t << "SMB_SERVER='" << server << "'" << endl;
 					t << "SMB_PRINTER='" << printer << "'" << endl;
@@ -256,13 +256,13 @@ PrintcapEntry* ApsHandler::createEntry(KMPrinter *prt)
 				else
 				{
 					manager()->setErrorMsg( i18n( "Invalid printer backend specification: %1" ).arg( prt->device() ) );
-					return NULL;
+					return nullptr;
 				}
 			}
 			else
 			{
 				manager()->setErrorMsg(i18n("Unable to create the file %1.").arg(f.name()));
-				return NULL;
+				return nullptr;
 			}
 		}
 		else
@@ -287,13 +287,13 @@ PrintcapEntry* ApsHandler::createEntry(KMPrinter *prt)
 				else
 				{
 					manager()->setErrorMsg( i18n( "Invalid printer backend specification: %1" ).arg( prt->device() ) );
-					return NULL;
+					return nullptr;
 				}
 			}
 			else
 			{
 				manager()->setErrorMsg(i18n("Unable to create the file %1.").arg(f.name()));
-				return NULL;
+				return nullptr;
 			}
 		}
 		// change file permissions

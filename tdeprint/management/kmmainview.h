@@ -54,7 +54,7 @@ class TDEPRINT_EXPORT KMMainView : public TQWidget, public KPReloadObject
 {
 	TQ_OBJECT
 public:
-	KMMainView(TQWidget *parent = 0, const char *name = 0, TDEActionCollection *coll = 0);
+	KMMainView(TQWidget *parent = nullptr, const char *name = nullptr, TDEActionCollection *coll = nullptr);
 	~KMMainView();
 
 	void setOrientation(int);

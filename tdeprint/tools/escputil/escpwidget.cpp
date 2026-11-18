@@ -37,9 +37,9 @@
 class EscpFactory : public KLibFactory
 {
 public:
-	EscpFactory(TQObject *parent = 0, const char *name = 0) : KLibFactory(parent, name) {}
+	EscpFactory(TQObject *parent = nullptr, const char *name = nullptr) : KLibFactory(parent, name) {}
 protected:
-	TQObject* createObject(TQObject *parent = 0, const char *name = 0, const char * className = "TQObject", const TQStringList& args = TQStringList())
+	TQObject* createObject(TQObject *parent = nullptr, const char *name = nullptr, const char * className = "TQObject", const TQStringList& args = TQStringList())
 	{
                Q_UNUSED(className);
 		KDialogBase	*dlg = new KDialogBase(static_cast<TQWidget*>(parent), name, true, i18n("EPSON InkJet Printer Utilities"), KDialogBase::Close);
@@ -122,7 +122,7 @@ EscpWidget::EscpWidget(TQWidget *parent, const char *name)
 	sep->setFixedHeight(10);
 
 	TQGridLayout	*l0 = new TQGridLayout(this, 8, 2, 10, 10);
-	TQGridLayout	*l1 = new TQGridLayout(0, 2, 2, 0, 5);
+	TQGridLayout	*l1 = new TQGridLayout(nullptr, 2, 2, 0, 5);
 	l0->addMultiCellLayout(l1, 0, 0, 0, 1);
 	l1->addWidget(printerlab, 0, 0);
 	l1->addWidget(devicelab, 1, 0);

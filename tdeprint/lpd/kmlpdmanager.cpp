@@ -401,7 +401,7 @@ DrMain* KMLpdManager::loadDbDriver(KMDBEntry *entry)
 			return dr;
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 PrintcapEntry* KMLpdManager::findPrintcapEntry(const TQString& name)
@@ -416,7 +416,7 @@ DrMain* KMLpdManager::loadPrinterDriver(KMPrinter *printer, bool config)
 {
 	PrintcapEntry	*entry = findPrintcapEntry(printer->name());
 	if (!entry)
-		return NULL;
+		return nullptr;
 
 	// check for printtool driver (only for configuration)
 	TQString	sd = entry->arg("sd"), dr(entry->comment(7));
@@ -425,7 +425,7 @@ DrMain* KMLpdManager::loadPrinterDriver(KMPrinter *printer, bool config)
 		TQMap<TQString,TQString>	map = loadPrinttoolCfgFile(sd+"/postscript.cfg");
 		PrinttoolEntry	*ptentry = findPrinttoolEntry(dr);
 		if (!ptentry)
-			return NULL;
+			return nullptr;
 		DrMain	*dr = ptentry->createDriver();
 		dr->setOptions(map);
 		map = loadPrinttoolCfgFile(sd+"/general.cfg");
@@ -440,7 +440,7 @@ DrMain* KMLpdManager::loadPrinterDriver(KMPrinter *printer, bool config)
 		setErrorMsg(i18n("No driver found (raw printer)"));
 	else
 		setErrorMsg(i18n("Printer type not recognized."));
-	return NULL;
+	return nullptr;
 }
 
 bool KMLpdManager::checkGsDriver(const TQString& gsdriver)

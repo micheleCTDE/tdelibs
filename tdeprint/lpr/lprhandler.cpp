@@ -102,7 +102,7 @@ bool LprHandler::completePrinter(KMPrinter *prt, PrintcapEntry *entry, bool)
 DrMain* LprHandler::loadDriver(KMPrinter*, PrintcapEntry*, bool)
 {
 	manager()->setErrorMsg(i18n("Unrecognized entry."));
-	return NULL;
+	return nullptr;
 }
 
 bool LprHandler::savePrinterDriver(KMPrinter*, PrintcapEntry*, DrMain*, bool*)
@@ -114,7 +114,7 @@ bool LprHandler::savePrinterDriver(KMPrinter*, PrintcapEntry*, DrMain*, bool*)
 DrMain* LprHandler::loadDbDriver(const TQString&)
 {
 	manager()->setErrorMsg(i18n("Unrecognized entry."));
-	return NULL;
+	return nullptr;
 }
 
 PrintcapEntry* LprHandler::createEntry(KMPrinter *prt)
@@ -125,7 +125,7 @@ PrintcapEntry* LprHandler::createEntry(KMPrinter *prt)
 	if (!prot.isEmpty() && prot != "parallel" && prot != "file" && prot != "lpd" && prot != "socket")
 	{
 		manager()->setErrorMsg(i18n("Unsupported backend: %1.").arg(prot));
-		return NULL;
+		return nullptr;
 	}
 	PrintcapEntry	*entry = new PrintcapEntry;
 	entry->comment = "# Default handler";
@@ -179,8 +179,8 @@ DrMain* LprHandler::loadToolDriver(const TQString& filename)
 		TQValueStack<DrGroup*>	groups;
 		TQTextStream	t(&f);
 		TQStringList	l;
-		DrListOption	*lopt(0);
-		DrBase	*opt(0);
+		DrListOption	*lopt(nullptr);
+		DrBase	*opt(nullptr);
 
 		groups.push(driver);
 		driver->set("text", "Tool Driver");
@@ -203,8 +203,8 @@ DrMain* LprHandler::loadToolDriver(const TQString& filename)
 			}
 			else if (l[0] == "OPTION")
 			{
-				opt = 0;
-				lopt = 0;
+				opt = nullptr;
+				lopt = nullptr;
 				if (l.count() > 3)
 				{
 					if (l[3] == "STRING")
@@ -242,7 +242,7 @@ DrMain* LprHandler::loadToolDriver(const TQString& filename)
 		}
 		return driver;
 	}
-	return NULL;
+	return nullptr;
 }
 
 TQString LprHandler::driverDirectory()

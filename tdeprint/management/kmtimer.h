@@ -54,7 +54,7 @@ private slots:
 private:
 	static KMTimer	*m_self;
 	int	m_count;
-	KMTimer(TQObject *parent = 0, const char *name = 0);
+	KMTimer(TQObject *parent = nullptr, const char *name = nullptr);
 	void releaseTimer(bool do_emit = false);
 	void startTimer(int delay = -1);
 };

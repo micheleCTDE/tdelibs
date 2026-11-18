@@ -50,7 +50,7 @@ static const char* const config_stddirs[] = {
 	"/usr/local/etc/",
 	"/opt/etc/",
 	"/opt/local/etc/",
-	0
+	nullptr
 };
 
 bool KdeprintChecker::check(TDEConfig *conf, const TQString& group)

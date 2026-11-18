@@ -32,14 +32,14 @@ class LocationDialog : public KDialogBase
 {
 	TQ_OBJECT
 public:
-	LocationDialog(TQWidget *parent = 0, const char *name = 0);
+	LocationDialog(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	void setInfos(CupsdConf*);
 	void fillLocation(CupsLocation*);
 	void setLocation(CupsLocation*);
 
-	static bool newLocation(CupsLocation*, TQWidget *parent = 0, CupsdConf *conf = 0);
-	static bool editLocation(CupsLocation*, TQWidget *parent = 0, CupsdConf *conf = 0);
+	static bool newLocation(CupsLocation*, TQWidget *parent = nullptr, CupsdConf *conf = nullptr);
+	static bool editLocation(CupsLocation*, TQWidget *parent = nullptr, CupsdConf *conf = nullptr);
 
 protected slots:
 	void slotTypeChanged(int);

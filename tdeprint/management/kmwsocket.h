@@ -31,7 +31,7 @@ class KMWSocket : public KMWizardPage
 {
 	TQ_OBJECT
 public:
-	KMWSocket(TQWidget *parent = 0, const char *name = 0);
+	KMWSocket(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KMWSocket();
 
 	bool isValid(TQString&);

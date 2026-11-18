@@ -444,7 +444,7 @@ public:
 	 * @param forceExpand force the expansion of the dialog (the show/hide button will be hidden)
 	 * @returns boolean value corresponding to the button clicked by the user
 	 */
-	bool setup(TQWidget *parent = 0, const TQString& caption = TQString::null, bool forceExpand = false);
+	bool setup(TQWidget *parent = nullptr, const TQString& caption = TQString::null, bool forceExpand = false);
 	/**
 	 * See TQPrinter::margins().
 	 */
@@ -714,7 +714,7 @@ public:
 	 * user clicked "Cancel" in the file dialog.
 	 * @see setup()
 	 */
-	bool autoConfigure(const TQString& prname = TQString::null, TQWidget *parent = 0);
+	bool autoConfigure(const TQString& prname = TQString::null, TQWidget *parent = nullptr);
 	/**
 	 * Set the default document filename. This filename will be used as the
 	 * default basename for the output file, instead of the default "print".

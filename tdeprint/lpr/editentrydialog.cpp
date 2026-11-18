@@ -56,8 +56,8 @@ EditEntryDialog::EditEntryDialog(PrintcapEntry *entry, TQWidget *parent, const c
 	m_name = new TQLineEdit(w);
 
 	TQVBoxLayout	*l0 = new TQVBoxLayout(w, 0, 10);
-	TQHBoxLayout	*l1 = new TQHBoxLayout(0, 0, 10);
-	TQHBoxLayout	*l2 = new TQHBoxLayout(0, 0, 5);
+	TQHBoxLayout	*l1 = new TQHBoxLayout(nullptr, 0, 10);
+	TQHBoxLayout	*l2 = new TQHBoxLayout(nullptr, 0, 5);
 	l0->addLayout(l1);
 	l1->addWidget(lab0);
 	l1->addWidget(m_aliases);
@@ -72,7 +72,7 @@ EditEntryDialog::EditEntryDialog(PrintcapEntry *entry, TQWidget *parent, const c
 		setCaption(i18n("Printcap Entry: %1").arg(entry->name));
 		m_fields = entry->fields;
 		m_aliases->setText(entry->aliases.join("|"));
-		TQListViewItem	*root = new TQListViewItem(m_view, entry->name), *item = 0;
+		TQListViewItem	*root = new TQListViewItem(m_view, entry->name), *item = nullptr;
 		root->setSelectable(false);
 		root->setOpen(true);
 		root->setPixmap(0, SmallIcon("document-print"));
@@ -82,7 +82,7 @@ EditEntryDialog::EditEntryDialog(PrintcapEntry *entry, TQWidget *parent, const c
 
 	m_block = true;
 	enableButton(Ok, false);
-	slotItemSelected(NULL);
+	slotItemSelected(nullptr);
 	slotTypeChanged(0);
 	m_block = false;
 

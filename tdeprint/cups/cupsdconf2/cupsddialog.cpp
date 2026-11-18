@@ -109,7 +109,7 @@ const char* getPassword(const char*)
 	TQString	user(cupsUser());
 	TQString	pass;
 
-	if (TDEIO::PasswordDialog::getNameAndPassword(user, pass, NULL) == TQDialog::Accepted)
+	if (TDEIO::PasswordDialog::getNameAndPassword(user, pass, nullptr) == TQDialog::Accepted)
 	{
 		cupsSetUser(user.latin1());
 		pass_string = pass;
@@ -119,7 +119,7 @@ const char* getPassword(const char*)
 			return pass_string.latin1();
 	}
 	else
-		return NULL;
+		return nullptr;
 }
 
 //---------------------------------------------------
@@ -135,7 +135,7 @@ CupsdDialog::CupsdDialog(TQWidget *parent, const char *name)
 
 	pagelist_.setAutoDelete(false);
 	filename_ = "";
-	conf_ = 0;
+	conf_ = nullptr;
 	constructDialog();
 
         setCaption(i18n("CUPS Server Configuration"));
@@ -163,15 +163,15 @@ void CupsdDialog::addConfPage(CupsdPage *page)
 
 void CupsdDialog::constructDialog()
 {
-	addConfPage(new CupsdSplash(0));
-	addConfPage(new CupsdServerPage(0));
-	addConfPage(new CupsdNetworkPage(0));
-	addConfPage(new CupsdSecurityPage(0));
-	addConfPage(new CupsdLogPage(0));
-	addConfPage(new CupsdJobsPage(0));
-	addConfPage(new CupsdFilterPage(0));
-	addConfPage(new CupsdDirPage(0));
-	addConfPage(new CupsdBrowsingPage(0));
+	addConfPage(new CupsdSplash(nullptr));
+	addConfPage(new CupsdServerPage(nullptr));
+	addConfPage(new CupsdNetworkPage(nullptr));
+	addConfPage(new CupsdSecurityPage(nullptr));
+	addConfPage(new CupsdLogPage(nullptr));
+	addConfPage(new CupsdJobsPage(nullptr));
+	addConfPage(new CupsdFilterPage(nullptr));
+	addConfPage(new CupsdDirPage(nullptr));
+	addConfPage(new CupsdBrowsingPage(nullptr));
 
 	conf_ = new CupsdConf();
 	for (pagelist_.first();pagelist_.current();pagelist_.next())

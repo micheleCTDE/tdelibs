@@ -31,7 +31,7 @@ class TDEPRINT_EXPORT KMPropWidget : public TQWidget
 {
 	TQ_OBJECT
 public:
-	KMPropWidget(TQWidget *parent = 0, const char *name = 0);
+	KMPropWidget(TQWidget *parent = nullptr, const char *name = nullptr);
 	virtual ~KMPropWidget();
 
 	virtual void setPrinter(KMPrinter*);

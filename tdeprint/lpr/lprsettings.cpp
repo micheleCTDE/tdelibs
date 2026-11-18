@@ -28,7 +28,7 @@
 #define LPDCONF "/etc/lpd.conf"
 #define PRINTCAP "/etc/printcap"
 
-LprSettings* LprSettings::m_self = 0;
+LprSettings* LprSettings::m_self = nullptr;
 
 LprSettings::LprSettings(TQObject *parent, const char *name)
 : TQObject(parent, name), KPReloadObject(true)
@@ -38,7 +38,7 @@ LprSettings::LprSettings(TQObject *parent, const char *name)
 
 LprSettings::~LprSettings()
 {
-	m_self = 0;
+	m_self = nullptr;
 }
 
 LprSettings* LprSettings::self()

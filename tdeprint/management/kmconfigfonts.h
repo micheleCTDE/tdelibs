@@ -31,7 +31,7 @@ class KMConfigFonts : public KMConfigPage
 {
 	TQ_OBJECT
 public:
-	KMConfigFonts(TQWidget *parent = 0, const char *name = 0);
+	KMConfigFonts(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	void loadConfig(TDEConfig*);
 	void saveConfig(TDEConfig*);

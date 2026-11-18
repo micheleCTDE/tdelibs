@@ -56,7 +56,7 @@ KMWOther::KMWOther(TQWidget *parent, const char *name)
 	connect( m_uriview, TQ_SIGNAL( pressed( TQListViewItem* ) ), TQ_SLOT( slotPressed( TQListViewItem* ) ) );
 
 	TQVBoxLayout	*lay1 = new TQVBoxLayout(this, 0, 15);
-	TQVBoxLayout	*lay2 = new TQVBoxLayout(0, 0, 5);
+	TQVBoxLayout	*lay2 = new TQVBoxLayout(nullptr, 0, 5);
 	lay1->addWidget(l1);
 	lay1->addLayout(lay2);
 	lay1->addWidget( m_uriview );
@@ -74,7 +74,7 @@ void KMWOther::initPrinter(KMPrinter *p)
 		if ( l.isEmpty() || l.count() % 4 != 0 )
 			return;
 
-		TQListViewItem *item = 0, *lastparent = 0, *root;
+		TQListViewItem *item = nullptr, *lastparent = nullptr, *root;
 		root = new TQListViewItem( m_uriview, i18n( "CUPS Server %1:%2" ).arg( CupsInfos::self()->host() ).arg( CupsInfos::self()->port() ) );
 		root->setPixmap( 0, SmallIcon( "gear" ) );
 		root->setOpen( true );

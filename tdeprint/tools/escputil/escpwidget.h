@@ -32,7 +32,7 @@ class EscpWidget : public TQWidget
 	TQ_OBJECT
 
 public:
-	EscpWidget(TQWidget *parent = 0, const char *name = 0);
+	EscpWidget(TQWidget *parent = nullptr, const char *name = nullptr);
 	void setDevice(const TQString&);
 	void setPrinterName(const TQString&);
 

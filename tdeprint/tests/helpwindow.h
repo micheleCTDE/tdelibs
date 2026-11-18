@@ -24,7 +24,7 @@ class HelpWindow : public TDEMainWindow
 {
     TQ_OBJECT
 public:
-    HelpWindow( const TQString& home_,  const TQString& path, TQWidget* parent = 0, const char *name=0 );
+    HelpWindow( const TQString& home_,  const TQString& path, TQWidget* parent = nullptr, const char *name=nullptr );
     ~HelpWindow();
 
 private slots:

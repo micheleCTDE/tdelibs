@@ -69,7 +69,7 @@ public:
 		ServerAll        = 0xF
 	};
 
-	KMManager(TQObject *parent = 0, const char *name = 0);
+	KMManager(TQObject *parent = nullptr, const char *name = nullptr);
 	virtual ~KMManager();
 
     static KMManager* self();
@@ -98,7 +98,7 @@ public:
 	bool completePrinter(const TQString& name);
 	bool setDefaultPrinter(const TQString& name);
 	int printerOperationMask() const 	{ return m_printeroperationmask; }
-	int addPrinterWizard(TQWidget *parent = 0);
+	int addPrinterWizard(TQWidget *parent = nullptr);
 
 	// special printer management functions
 	bool createSpecialPrinter(KMPrinter *p);
@@ -125,13 +125,13 @@ public:
 	virtual bool validateDbDriver(KMDBEntry *entry);
 
 	// configuration functions
-	bool invokeOptionsDialog(TQWidget *parent = 0);
+	bool invokeOptionsDialog(TQWidget *parent = nullptr);
 	virtual TQString stateInformation();
 
 	// server functions
 	int serverOperationMask() const 	{ return m_serveroperationmask; }
 	virtual bool restartServer();
-	virtual bool configureServer(TQWidget *parent = 0);
+	virtual bool configureServer(TQWidget *parent = nullptr);
 	virtual TQStringList detectLocalPrinters();
 
 	// additional actions (for print manager)

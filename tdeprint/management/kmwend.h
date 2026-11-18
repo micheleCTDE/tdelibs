@@ -27,7 +27,7 @@ class TQTextView;
 class KMWEnd : public KMWizardPage
 {
 public:
-	KMWEnd(TQWidget *parent = 0, const char *name = 0);
+	KMWEnd(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	void initPrinter(KMPrinter*);
 

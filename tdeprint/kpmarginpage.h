@@ -29,7 +29,7 @@ class KPrinter;
 class KPMarginPage : public KPrintDialogPage
 {
 public:
-	KPMarginPage(KPrinter *prt, DrMain *driver, TQWidget *parent = 0, const char *name = 0);
+	KPMarginPage(KPrinter *prt, DrMain *driver, TQWidget *parent = nullptr, const char *name = nullptr);
 	~KPMarginPage();
 
 	void setOptions(const TQMap<TQString,TQString>& opts);

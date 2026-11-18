@@ -78,7 +78,7 @@ DrBase* Foomatic2Loader::createValue( const TQString& name, const TQStringVarian
 DrBase* Foomatic2Loader::createOption( const TQStringVariantMap& m ) const
 {
 	TQString type = m.operator[]( "type" ).toString();
-	DrBase *opt = NULL;
+	DrBase *opt = nullptr;
 	if ( type == "enum" )
 	{
 		DrListOption *lopt = new DrListOption;
@@ -139,7 +139,7 @@ DrBase* Foomatic2Loader::createOption( const TQStringVariantMap& m ) const
 DrMain* Foomatic2Loader::buildDriver() const
 {
 	if ( m_foodata.isEmpty() )
-		return NULL;
+		return nullptr;
 
 	TQVariant v = m_foodata.find( "VAR" ).data();
 	if ( !v.isNull() && v.type() == TQVariant::Map )
@@ -165,7 +165,7 @@ DrMain* Foomatic2Loader::buildDriver() const
 				if ( opt )
 				{
 					TQString group = DrGroup::groupForOption( opt->name() );
-					DrGroup *grp = NULL;
+					DrGroup *grp = nullptr;
 					if ( !groups.contains( group ) )
 					{
 						grp = new DrGroup;
@@ -201,7 +201,7 @@ DrMain* Foomatic2Loader::buildDriver() const
 		}
 		return driver;
 	}
-	return NULL;
+	return nullptr;
 }
 
 DrMain* Foomatic2Loader::modifyDriver( DrMain *driver ) const
@@ -209,7 +209,7 @@ DrMain* Foomatic2Loader::modifyDriver( DrMain *driver ) const
 	if ( !m_foodata.isEmpty() )
 	{
 		TQValueList<DrBase*> optList;
-		DrGroup *grp = NULL;
+		DrGroup *grp = nullptr;
 
 		TQVariant V = m_foodata.find( "VAR" ).data();
 		if ( !V.isNull() && V.type() == TQVariant::Map )
@@ -298,5 +298,5 @@ DrMain* Foomatic2Loader::loadDriver( const TQString& filename )
 	if ( loader.readFromFile( filename ) )
 		return loader.buildDriver();
 	else
-		return NULL;
+		return nullptr;
 }

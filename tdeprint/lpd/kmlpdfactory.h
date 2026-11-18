@@ -25,11 +25,11 @@
 class KLpdFactory : public KLibFactory
 {
 public:
-	KLpdFactory(TQObject *parent = 0, const char *name = 0);
+	KLpdFactory(TQObject *parent = nullptr, const char *name = nullptr);
 	virtual ~KLpdFactory();
 
 protected:
-	TQObject* createObject(TQObject *parent = 0, const char *name = 0, const char *className = "TQObject", const TQStringList& args = TQStringList());
+	TQObject* createObject(TQObject *parent = nullptr, const char *name = nullptr, const char *className = "TQObject", const TQStringList& args = TQStringList());
 };
 
 #endif

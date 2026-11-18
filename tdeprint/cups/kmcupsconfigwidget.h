@@ -29,7 +29,7 @@ class TDEConfig;
 class KMCupsConfigWidget : public TQWidget
 {
 public:
-	KMCupsConfigWidget(TQWidget *parent = 0, const char *name = 0);
+	KMCupsConfigWidget(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	void load();
 	void save(bool sync = true);

@@ -59,7 +59,7 @@ public:
 		NoAutoCollate = 0x100
 	};
 
-	KMUiManager(TQObject *parent = 0, const char *name = 0);
+	KMUiManager(TQObject *parent = nullptr, const char *name = nullptr);
 	virtual ~KMUiManager();
 
 	// print management
@@ -69,7 +69,7 @@ public:
 
 	// print dialog
 	void addPrintDialogPage(KPrintDialogPage *page)		{ m_printdialogpages.append(page); }
-	int copyFlags(KPrinter *pr = 0, bool usePlugin = true);
+	int copyFlags(KPrinter *pr = nullptr, bool usePlugin = true);
 	int dialogFlags();
 	void setupPrintDialog(KPrintDialog*);
 	virtual void setupPrintDialogPages(TQPtrList<KPrintDialogPage>*);

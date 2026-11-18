@@ -41,7 +41,7 @@ class SocketConfig : public KDialogBase
 	friend class KMWSocketUtil;
 	TQ_OBJECT
 public:
-	SocketConfig(KMWSocketUtil *util, TQWidget *parent = 0, const char *name = 0);
+	SocketConfig(KMWSocketUtil *util, TQWidget *parent = nullptr, const char *name = nullptr);
 	~SocketConfig();
 
 protected slots:
@@ -59,11 +59,11 @@ class KMWSocketUtil
 public:
 	KMWSocketUtil();
 
-	bool checkPrinter(const TQString& host, int port, TQString* hostname = 0);
+	bool checkPrinter(const TQString& host, int port, TQString* hostname = nullptr);
 
 	const TQPtrList<SocketInfo>* printerList() { return &printerlist_; }
-	bool scanNetwork(TQProgressBar *bar = 0);
-	void configureScan(TQWidget *parent = 0);
+	bool scanNetwork(TQProgressBar *bar = nullptr);
+	void configureScan(TQWidget *parent = nullptr);
 	void setDefaultPort(int p) { port_ = p; }
 
 private:

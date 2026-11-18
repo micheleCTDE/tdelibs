@@ -150,7 +150,7 @@ KFileList::KFileList(TQWidget *parent, const char *name)
 		"Leave empty for <b>&lt;STDIN&gt;</b>."));
 
 	TQHBoxLayout	*l0 = new TQHBoxLayout(this, 0, KDialog::spacingHint());
-	TQVBoxLayout	*l1 = new TQVBoxLayout(0, 0, 1);
+	TQVBoxLayout	*l1 = new TQVBoxLayout(nullptr, 0, 1);
 	l0->addWidget(m_files);
 	l0->addLayout(l1);
 	l1->addWidget(m_add);
@@ -212,7 +212,7 @@ void KFileList::addFiles(const KURL::List& files)
 void KFileList::setFileList(const TQStringList& files)
 {
 	m_files->clear();
-	TQListViewItem *item = 0;
+	TQListViewItem *item = nullptr;
 	for (TQStringList::ConstIterator it=files.begin(); it!=files.end(); ++it)
 	{
 		KURL	url = KURL::fromPathOrURL( *it );

@@ -70,5 +70,5 @@ void KMPages::initialize()
 	m_pages.append(instpage);
 
 	// initialize pages
-	setPrinter(0);
+	setPrinter(nullptr);
 }

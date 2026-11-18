@@ -49,8 +49,8 @@ KMWSmb::KMWSmb(TQWidget *parent, const char *name)
 	m_printer = new TQLineEdit(this);
 
 	TQVBoxLayout	*lay0 = new TQVBoxLayout(this, 0, 10);
-	TQGridLayout	*lay1 = new TQGridLayout(0, 3, 2, 0, 10);
-	TQHBoxLayout	*lay3 = new TQHBoxLayout(0, 0, 10);
+	TQGridLayout	*lay1 = new TQGridLayout(nullptr, 3, 2, 0, 10);
+	TQHBoxLayout	*lay3 = new TQHBoxLayout(nullptr, 0, 10);
 	lay0->addLayout(lay1,0);
 	lay0->addWidget(m_view,1);
 	lay0->addLayout(lay3,0);

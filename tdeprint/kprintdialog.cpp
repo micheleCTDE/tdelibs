@@ -258,7 +258,7 @@ KPrintDialog::KPrintDialog(TQWidget *parent, const char *name)
 	d = new KPrintDialogPrivate;
 
 	d->m_pages.setAutoDelete(false);
-	d->m_printer = 0;
+	d->m_printer = nullptr;
 	setCaption(i18n("Print"));
 
 	// widget creation
@@ -353,7 +353,7 @@ KPrintDialog::KPrintDialog(TQWidget *parent, const char *name)
 	l1->addWidget(d->m_dummy,1);
 	l1->addWidget(d->m_plugin,0);
 	l1->addWidget(d->m_persistent);
-	TQHBoxLayout	*l2 = new TQHBoxLayout(0, 0, 10);
+	TQHBoxLayout	*l2 = new TQHBoxLayout(nullptr, 0, 10);
 	l1->addLayout(l2);
 	l2->addWidget(d->m_extbtn,0);
 	l2->addWidget(d->m_options,0);
@@ -364,14 +364,14 @@ KPrintDialog::KPrintDialog(TQWidget *parent, const char *name)
 	TQGridLayout	*l3 = new TQGridLayout(m_pbox->layout(),3,3,7);
 	l3->setColStretch(1,1);
 	l3->setRowStretch(0,1);
-	TQGridLayout	*l4 = new TQGridLayout(0, 5, 2, 0, 5);
+	TQGridLayout	*l4 = new TQGridLayout(nullptr, 5, 2, 0, 5);
 	l3->addMultiCellLayout(l4,0,0,0,1);
 	l4->addWidget(m_printerlabel,0,0);
 	l4->addWidget(m_statelabel,1,0);
 	l4->addWidget(m_typelabel,2,0);
 	l4->addWidget(m_locationlabel,3,0);
 	l4->addWidget(m_commentlabel,4,0);
-	TQHBoxLayout	*ll4 = new TQHBoxLayout(0, 0, 3);
+	TQHBoxLayout	*ll4 = new TQHBoxLayout(nullptr, 0, 3);
 	l4->addLayout(ll4,0,1);
 	ll4->addWidget(d->m_printers,1);
 	ll4->addWidget(d->m_filter,0);
@@ -382,7 +382,7 @@ KPrintDialog::KPrintDialog(TQWidget *parent, const char *name)
 	l4->addWidget(d->m_location,3,1);
 	l4->addWidget(d->m_comment,4,1);
 	l4->setColStretch(1,1);
-	TQVBoxLayout	*l5 = new TQVBoxLayout(0, 0, 10);
+	TQVBoxLayout	*l5 = new TQVBoxLayout(nullptr, 0, 10);
 	l3->addLayout(l5,0,2);
 	l5->addWidget(d->m_properties,0);
 	l5->addWidget(d->m_default,0);
@@ -535,7 +535,7 @@ KPrintDialog* KPrintDialog::printerDialog(KPrinter *printer, TQWidget *parent, c
 		}
 		return dlg;
 	}
-	return NULL;
+	return nullptr;
 }
 
 void KPrintDialog::initialize(KPrinter *printer)
@@ -655,7 +655,7 @@ void KPrintDialog::done(int result)
 	if (result == Accepted && d->m_printer)
 	{
 		TQMap<TQString,TQString>	opts;
-		KMPrinter		*prt(0);
+		KMPrinter		*prt(nullptr);
 
 		// get options from global pages
 		TQString	msg;

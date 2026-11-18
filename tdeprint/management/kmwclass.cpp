@@ -53,8 +53,8 @@ KMWClass::KMWClass(TQWidget *parent, const char *name)
 	TQLabel	*l2 = new TQLabel(i18n("Class printers:"), this);
 
         TQHBoxLayout	*lay1 = new TQHBoxLayout(this, 0, 15);
-        TQVBoxLayout	*lay2 = new TQVBoxLayout(0, 0, 20);
-        TQVBoxLayout	*lay3 = new TQVBoxLayout(0, 0, 0), *lay4 = new TQVBoxLayout(0, 0, 0);
+        TQVBoxLayout	*lay2 = new TQVBoxLayout(nullptr, 0, 20);
+        TQVBoxLayout	*lay3 = new TQVBoxLayout(nullptr, 0, 0), *lay4 = new TQVBoxLayout(nullptr, 0, 0);
         lay1->addLayout(lay3, 1);
         lay1->addLayout(lay2, 0);
 	lay1->addLayout(lay4, 1);

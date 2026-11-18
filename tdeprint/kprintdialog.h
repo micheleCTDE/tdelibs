@@ -42,7 +42,7 @@ class TDEPRINT_EXPORT KPrintDialog : public KDialog, public KPReloadObject
 {
 	TQ_OBJECT
 public:
-	KPrintDialog(TQWidget *parent = 0, const char *name = 0);
+	KPrintDialog(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KPrintDialog();
 
 	void setFlags(int f);

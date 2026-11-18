@@ -28,7 +28,7 @@ class TDEConfig;
 class KMConfigProxy : public KMConfigPage
 {
 public:
-	KMConfigProxy(TQWidget *parent = 0);
+	KMConfigProxy(TQWidget *parent = nullptr);
 
 	void loadConfig(TDEConfig*);
 	void saveConfig(TDEConfig*);

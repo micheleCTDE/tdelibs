@@ -25,7 +25,7 @@
 class KMLpdUiManager : public KMUiManager
 {
 public:
-	KMLpdUiManager(TQObject *parent = 0, const char *name = 0);
+	KMLpdUiManager(TQObject *parent = nullptr, const char *name = nullptr);
 	~KMLpdUiManager();
 
 	void setupWizard(KMWizard*);

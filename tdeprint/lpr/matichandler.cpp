@@ -71,7 +71,7 @@ KMPrinter* MaticHandler::createPrinter(PrintcapEntry *entry)
 		//	prt->addType(KMPrinter::Remote);
 		return prt;
 	}
-	return NULL;
+	return nullptr;
 }
 
 bool MaticHandler::completePrinter(KMPrinter *prt, PrintcapEntry *entry, bool shortmode)
@@ -234,7 +234,7 @@ DrMain* MaticHandler::loadDriver(KMPrinter*, PrintcapEntry *entry, bool)
 		return driver;
 	}
 	else
-		return NULL;
+		return nullptr;
 }
 
 DrMain* MaticHandler::loadDbDriver(const TQString& path)
@@ -243,7 +243,7 @@ DrMain* MaticHandler::loadDbDriver(const TQString& path)
 	if (comps.count() < 3 || comps[0] != "foomatic")
 	{
 		manager()->setErrorMsg(i18n("Internal error."));
-		return NULL;
+		return nullptr;
 	}
 
 	TQString	tmpFile = locateLocal("tmp", "foomatic_" + tdeApp->randomString(8));
@@ -253,7 +253,7 @@ DrMain* MaticHandler::loadDbDriver(const TQString& path)
 	{
 		manager()->setErrorMsg(i18n("Unable to find the executable foomatic-datafile "
 		                            "in your PATH. Check that Foomatic is correctly installed."));
-		return NULL;
+		return nullptr;
 	}
 
 	KPipeProcess	in;
@@ -286,7 +286,7 @@ DrMain* MaticHandler::loadDbDriver(const TQString& path)
 	manager()->setErrorMsg(i18n("Unable to create the Foomatic driver [%1,%2]. "
 	                            "Either that driver does not exist, or you don't have "
 	                            "the required permissions to perform that operation.").arg(comps[1]).arg(comps[2]));
-	return NULL;
+	return nullptr;
 }
 
 bool MaticHandler::savePrinterDriver(KMPrinter *prt, PrintcapEntry *entry, DrMain *driver, bool*)
@@ -374,7 +374,7 @@ bool MaticHandler::savePpdFile(DrMain *driver, const TQString& filename)
 			{
 				if (line.find("'default'") != -1)
 				{
-					DrBase	*opt = (optname.isEmpty() ? NULL : driver->findOption(optname));
+					DrBase	*opt = (optname.isEmpty() ? nullptr : driver->findOption(optname));
 					if (opt)
 					{
 						line.replace(foo2, "'"+opt->valueText()+"',");
@@ -419,7 +419,7 @@ PrintcapEntry* MaticHandler::createEntry(KMPrinter *prt)
 		 prot != "parallel")
 	{
 		manager()->setErrorMsg(i18n("Unsupported backend: %1.").arg(prot));
-		return NULL;
+		return nullptr;
 	}
 	if (m_exematicpath.isEmpty())
 	{
@@ -427,7 +427,7 @@ PrintcapEntry* MaticHandler::createEntry(KMPrinter *prt)
 		                            "Check that Foomatic is correctly installed "
 		                            "and that lpdomatic is installed in a standard "
 		                            "location."));
-		return NULL;
+		return nullptr;
 	}
 	PrintcapEntry	*entry = new PrintcapEntry;
 	entry->addField("lf", Field::String, "/var/log/lp-errs");

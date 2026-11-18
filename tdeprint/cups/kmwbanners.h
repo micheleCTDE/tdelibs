@@ -28,7 +28,7 @@ class TQComboBox;
 class KMWBanners : public KMWizardPage
 {
 public:
-	KMWBanners(TQWidget *parent = 0, const char *name = 0);
+	KMWBanners(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	void initPrinter(KMPrinter*);
 	void updatePrinter(KMPrinter*);

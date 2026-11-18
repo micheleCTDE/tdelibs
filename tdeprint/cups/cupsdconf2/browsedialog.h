@@ -31,12 +31,12 @@ class BrowseDialog : public KDialogBase
 	TQ_OBJECT
 
 public:
-	BrowseDialog(TQWidget *parent = 0, const char *name = 0);
+	BrowseDialog(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	TQString addressString();
 	void setInfos(CupsdConf*);
-	static TQString newAddress(TQWidget *parent = 0, CupsdConf *conf = 0);
-	static TQString editAddress(const TQString& s, TQWidget *parent = 0, CupsdConf *conf = 0);
+	static TQString newAddress(TQWidget *parent = nullptr, CupsdConf *conf = nullptr);
+	static TQString editAddress(const TQString& s, TQWidget *parent = nullptr, CupsdConf *conf = nullptr);
 
 protected slots:
 	void slotTypeChanged(int);

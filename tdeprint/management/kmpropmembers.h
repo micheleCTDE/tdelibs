@@ -27,7 +27,7 @@ class TQTextView;
 class TDEPRINT_EXPORT KMPropMembers : public KMPropWidget
 {
 public:
-	KMPropMembers(TQWidget *parent = 0, const char *name = 0);
+	KMPropMembers(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KMPropMembers();
 
 	void setPrinter(KMPrinter*);

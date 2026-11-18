@@ -147,7 +147,7 @@ MarginWidget::MarginWidget(TQWidget *parent, const char* name, bool allowMetricU
 
 	m_custom = new TQCheckBox(i18n("&Use custom margins"), this);
 	  TQWhatsThis::add(m_custom, whatsThisCheckboxMarginWidget);
-	m_top = new MarginValueWidget(0, 0.0, this);
+	m_top = new MarginValueWidget(nullptr, 0.0, this);
 	  TQWhatsThis::add(m_top, whatsThisTopMarginWidget);
 	m_bottom = new MarginValueWidget(m_top, 0.0, this);
 	  TQWhatsThis::add(m_bottom, whatsThisBottomMarginWidget);
@@ -244,8 +244,8 @@ void MarginWidget::setSymetricMargins(bool on)
 	}
 	else
 	{
-		disconnect(m_top, 0, m_bottom, 0);
-		disconnect(m_left, 0, m_right, 0);
+		disconnect(m_top, nullptr, m_bottom, nullptr);
+		disconnect(m_left, nullptr, m_right, nullptr);
 	}
 	m_preview->setSymetric(on);
 }

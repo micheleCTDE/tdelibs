@@ -39,7 +39,7 @@ const char* cupsGetPasswordCB(const char*)
 	return CupsInfos::self()->getPasswordCB();
 }
 
-CupsInfos* CupsInfos::unique_ = 0;
+CupsInfos* CupsInfos::unique_ = nullptr;
 
 CupsInfos* CupsInfos::self()
 {
@@ -109,7 +109,7 @@ const char* CupsInfos::getPasswordCB()
 	TQPair<TQString,TQString> pwd = KMFactory::self()->requestPassword( count_, login_, host_, port_ );
 
 	if ( pwd.first.isEmpty() && pwd.second.isEmpty() )
-		return NULL;
+		return nullptr;
 	setLogin( pwd.first );
 	setPassword( pwd.second );
 	return pwd.second.latin1();

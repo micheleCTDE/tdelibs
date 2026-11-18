@@ -60,7 +60,7 @@
 class KJobListView : public TDEListView
 {
 public:
-	KJobListView( TQWidget *parent = 0, const char *name = 0 );
+	KJobListView( TQWidget *parent = nullptr, const char *name = nullptr );
 
 protected:
 	bool acceptDrag( TQDropEvent* ) const;
@@ -84,14 +84,14 @@ bool KJobListView::acceptDrag( TQDropEvent *e ) const
 KMJobViewer::KMJobViewer(TQWidget *parent, const char *name)
 : TDEMainWindow(parent,name)
 {
-	m_view = 0;
-	m_pop = 0;
+	m_view = nullptr;
+	m_pop = nullptr;
 	m_jobs.setAutoDelete(false);
 	m_items.setAutoDelete(false);
 	m_printers.setAutoDelete(false);
 	m_type = KMJobManager::ActiveJobs;
-	m_stickybox = 0;
-	m_standalone = ( parent == NULL );
+	m_stickybox = nullptr;
+	m_standalone = ( parent == nullptr );
 
 	setToolBarsMovable(false);
 	init();
@@ -277,13 +277,13 @@ void KMJobViewer::initActions()
 	TDEToggleAction	*uact = new TDEToggleAction(i18n("Show Only User Jobs"), "preferences-desktop-personal", 0, actionCollection(), "view_user_jobs");
 	uact->setCheckedState(KGuiItem(i18n("Hide Only User Jobs"),"preferences-desktop-personal"));
 	connect(uact, TQ_SIGNAL(toggled(bool)), TQ_SLOT(slotUserOnly(bool)));
-	m_userfield = new TQLineEdit(0);
+	m_userfield = new TQLineEdit(nullptr);
 	m_userfield->setText(getenv("USER"));
 	connect(m_userfield, TQ_SIGNAL(returnPressed()), TQ_SLOT(slotUserChanged()));
 	connect(uact, TQ_SIGNAL(toggled(bool)), m_userfield, TQ_SLOT(setEnabled(bool)));
 	m_userfield->setEnabled(false);
 	m_userfield->setSizePolicy(TQSizePolicy(TQSizePolicy::Fixed, TQSizePolicy::Fixed));
-	KWidgetAction	*ufact = new KWidgetAction(m_userfield, i18n("User Name"), 0, 0, 0, actionCollection(), "view_username");
+	KWidgetAction	*ufact = new KWidgetAction(m_userfield, i18n("User Name"), 0, nullptr, nullptr, actionCollection(), "view_username");
 
 	if (!m_pop)
 	{
@@ -426,7 +426,7 @@ JobItem* KMJobViewer::findItem(const TQString& uri)
 	TQPtrListIterator<JobItem>	it(m_items);
 	for (;it.current();++it)
 		if (it.current()->jobUri() == uri) return it.current();
-	return 0;
+	return nullptr;
 }
 
 void KMJobViewer::slotSelectionChanged()
@@ -597,7 +597,7 @@ void KMJobViewer::slotClose()
 void KMJobViewer::loadPluginActions()
 {
 	int	mpopindex(7), toolbarindex(!m_standalone?7:8), menuindex(7);
-	TQMenuData	*menu(0);
+	TQMenuData	*menu(nullptr);
 
 	if (m_standalone)
 	{
@@ -715,7 +715,7 @@ void KMJobViewer::slotConfigure()
 {
 	KMTimer::self()->hold();
 
-	KDialogBase	dlg(this, 0, true, i18n("Print Job Settings"), KDialogBase::Ok|KDialogBase::Cancel);
+	KDialogBase	dlg(this, nullptr, true, i18n("Print Job Settings"), KDialogBase::Ok|KDialogBase::Cancel);
 	KMConfigJobs	*w = new KMConfigJobs(&dlg);
 	dlg.setMainWidget(w);
 	dlg.resize(300, 10);
@@ -746,7 +746,7 @@ void KMJobViewer::slotDropped( TQDropEvent *e, TQListViewItem* )
 	for ( KURL::List::ConstIterator it = uris.begin();
 	      it != uris.end(); ++it)
 	{
-		if ( TDEIO::NetAccess::download( *it, target, 0 ) )
+		if ( TDEIO::NetAccess::download( *it, target, nullptr ) )
 			files << target;
 	}
 

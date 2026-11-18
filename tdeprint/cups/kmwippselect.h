@@ -27,7 +27,7 @@ class TDEListBox;
 class KMWIppSelect : public KMWizardPage
 {
 public:
-	KMWIppSelect(TQWidget *parent = 0, const char *name = 0);
+	KMWIppSelect(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	bool isValid(TQString&);
 	void initPrinter(KMPrinter*);

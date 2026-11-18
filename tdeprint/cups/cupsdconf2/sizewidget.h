@@ -28,7 +28,7 @@ class TQComboBox;
 class SizeWidget : public TQWidget
 {
 public:
-	SizeWidget( TQWidget *parent = 0, const char *name = 0 );
+	SizeWidget( TQWidget *parent = nullptr, const char *name = nullptr );
 
 	void setSizeString( const TQString& sizeString );
 	TQString sizeString() const;

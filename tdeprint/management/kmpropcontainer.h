@@ -30,7 +30,7 @@ class KMPropContainer : public TQWidget
 {
 	TQ_OBJECT
 public:
-	KMPropContainer(TQWidget *parent = 0, const char *name = 0);
+	KMPropContainer(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KMPropContainer();
 
 	void setWidget(KMPropWidget*);

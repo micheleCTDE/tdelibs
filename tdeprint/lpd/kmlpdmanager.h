@@ -30,7 +30,7 @@ class GsChecker;
 class KMLpdManager : public KMManager
 {
 public:
-	KMLpdManager(TQObject *parent = 0, const char *name = 0);
+	KMLpdManager(TQObject *parent = nullptr, const char *name = nullptr);
 	~KMLpdManager();
 
 	bool completePrinterShort(KMPrinter*);

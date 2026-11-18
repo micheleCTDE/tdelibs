@@ -31,7 +31,7 @@ public:
 	KPrintActionPrivate()
 	{
 		type = All;
-		parentWidget = 0;
+		parentWidget = nullptr;
 	}
 
 	PrinterType	type;

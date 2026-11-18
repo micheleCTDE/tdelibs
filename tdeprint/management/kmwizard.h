@@ -60,7 +60,7 @@ public:
 		Custom  = 100
 	};
 
-	KMWizard(TQWidget *parent = 0, const char *name = 0);
+	KMWizard(TQWidget *parent = nullptr, const char *name = nullptr);
 	~KMWizard();
 
 	void configure(int start, int end, bool inclusive = true);

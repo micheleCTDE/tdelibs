@@ -37,7 +37,7 @@
 class LprSettings : public TQObject, public KPReloadObject
 {
 public:
-	LprSettings(TQObject *parent = 0, const char *name = 0);
+	LprSettings(TQObject *parent = nullptr, const char *name = nullptr);
 	~LprSettings();
 
 	static LprSettings* self();

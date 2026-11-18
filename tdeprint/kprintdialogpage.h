@@ -94,11 +94,11 @@ public:
 	/**
 	 * Standard constructor.
 	 */
-	KPrintDialogPage(TQWidget *parent = 0, const char *name = 0);
+	KPrintDialogPage(TQWidget *parent = nullptr, const char *name = nullptr);
 	/**
 	 * Modified constructor. For internal use only.
 	 */
-	KPrintDialogPage(KMPrinter *pr, DrMain *dr = 0, TQWidget *parent = 0, const char *name = 0);
+	KPrintDialogPage(KMPrinter *pr, DrMain *dr = nullptr, TQWidget *parent = nullptr, const char *name = nullptr);
 	/**
 	 * Destructor
 	 */

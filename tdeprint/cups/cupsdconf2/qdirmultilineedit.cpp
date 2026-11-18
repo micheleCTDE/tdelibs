@@ -47,7 +47,7 @@ QDirMultiLineEdit::QDirMultiLineEdit(TQWidget *parent, const char *name)
 	m_view->setFixedHeight(TQMAX(m_view->fontMetrics().lineSpacing()*3+m_view->lineWidth()*2, m_add->sizeHint().height()*2));
 
 	TQHBoxLayout	*l0 = new TQHBoxLayout(this, 0, 3);
-	TQVBoxLayout	*l1 = new TQVBoxLayout(0, 0, 0);
+	TQVBoxLayout	*l1 = new TQVBoxLayout(nullptr, 0, 0);
 	l0->addWidget(m_view);
 	l0->addLayout(l1);
 	l1->addWidget(m_add);
@@ -103,7 +103,7 @@ void QDirMultiLineEdit::slotRemoveClicked()
 
 void QDirMultiLineEdit::slotSelected(TQListViewItem *item)
 {
-	m_remove->setEnabled((item != NULL));
+	m_remove->setEnabled(item != nullptr);
 }
 
 #include "qdirmultilineedit.moc"

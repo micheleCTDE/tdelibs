@@ -36,7 +36,7 @@ public:
 	DrMain* loadDbDriver(const TQString&);
 	void reset();
 	PrintcapEntry* createEntry(KMPrinter*);
-	bool savePrinterDriver(KMPrinter*, PrintcapEntry*, DrMain*, bool* = 0);
+	bool savePrinterDriver(KMPrinter*, PrintcapEntry*, DrMain*, bool* = nullptr);
 	bool removePrinter(KMPrinter*, PrintcapEntry*);
 	TQString printOptions(KPrinter*);
 

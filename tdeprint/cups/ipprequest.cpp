@@ -89,7 +89,7 @@ void dumpRequest(ipp_t *req, bool answer = false, const TQString& s = TQString::
 				case IPP_TAG_TEXTLANG:
 				case IPP_TAG_CHARSET:
 				case IPP_TAG_LANGUAGE:
-					s += ippGetString(attr, i, NULL);
+					s += ippGetString(attr, i, nullptr);
 					break;
 				default:
 					break;
@@ -133,7 +133,7 @@ TQString errorString(int status)
 
 IppRequest::IppRequest()
 {
-	request_ = 0;
+	request_ = nullptr;
 	port_ = -1;
 	host_ = TQString();
 	dump_ = 0;
@@ -152,7 +152,7 @@ void IppRequest::init()
 	if (request_)
 	{
 		ippDelete(request_);
-		request_ = 0;
+		request_ = nullptr;
 	}
 	request_ = ippNew();
 	//kdDebug(500) << "tdeprint: IPP request, lang=" << TDEGlobal::locale()->language() << endl;
@@ -160,15 +160,15 @@ void IppRequest::init()
 	cups_lang_t*	lang = cupsLangGet(langstr.data());
 	// default charset to UTF-8 (ugly hack)
 	lang->encoding = CUPS_UTF8;
-	ippAddString(request_, IPP_TAG_OPERATION, IPP_TAG_CHARSET, "attributes-charset", NULL, cupsLangEncoding(lang));
-	ippAddString(request_, IPP_TAG_OPERATION, IPP_TAG_LANGUAGE, "attributes-natural-language", NULL, lang->language);
+	ippAddString(request_, IPP_TAG_OPERATION, IPP_TAG_CHARSET, "attributes-charset", nullptr, cupsLangEncoding(lang));
+	ippAddString(request_, IPP_TAG_OPERATION, IPP_TAG_LANGUAGE, "attributes-natural-language", nullptr, lang->language);
 	cupsLangFree(lang);
 }
 
 void IppRequest::addString_p(int group, int type, const TQString& name, const TQString& value)
 {
 	if (!name.isEmpty())
-		ippAddString(request_,(ipp_tag_t)group,(ipp_tag_t)type,name.latin1(),NULL,(value.isEmpty() ? "" : value.local8Bit().data()));
+		ippAddString(request_,(ipp_tag_t)group,(ipp_tag_t)type,name.latin1(),nullptr,(value.isEmpty() ? "" : value.local8Bit().data()));
 }
 
 void IppRequest::addStringList_p(int group, int type, const TQString& name, const TQStringList& values)
@@ -187,7 +187,7 @@ void IppRequest::addStringList_p(int group, int type, const TQString& name, cons
 		//> References update to pointers
 		for(unsigned i_vl = 0; i_vl < values.count(); i_vl++)
 		    vlsRefs[i_vl] = vlsBuf.data()+(intptr_t)vlsRefs[i_vl];
-		ippAddStrings(request_,(ipp_tag_t)group,(ipp_tag_t)type,name.latin1(),(int)(values.count()),NULL,(const char**)&vlsRefs);
+		ippAddStrings(request_,(ipp_tag_t)group,(ipp_tag_t)type,name.latin1(),(int)(values.count()),nullptr,(const char**)&vlsRefs);
 	}
 }
 
@@ -200,7 +200,7 @@ void IppRequest::addIntegerList_p(int group, int type, const TQString& name, con
 {
 	if (!name.isEmpty())
 	{
-		ipp_attribute_t	*attr = ippAddIntegers(request_,(ipp_tag_t)group,(ipp_tag_t)type,name.latin1(),(int)(values.count()),NULL);
+		ipp_attribute_t	*attr = ippAddIntegers(request_,(ipp_tag_t)group,(ipp_tag_t)type,name.latin1(),(int)(values.count()),nullptr);
 		int	i(0);
 		for (TQValueList<int>::ConstIterator it=values.begin(); it != values.end(); ++it, i++)
 			ippSetInteger(request_, &attr, i, *it);
@@ -216,7 +216,7 @@ void IppRequest::addBoolean(int group, const TQString& name, const TQValueList<b
 {
 	if (!name.isEmpty())
 	{
-		ipp_attribute_t	*attr = ippAddBooleans(request_,(ipp_tag_t)group,name.latin1(),(int)(values.count()),NULL);
+		ipp_attribute_t	*attr = ippAddBooleans(request_,(ipp_tag_t)group,name.latin1(),(int)(values.count()),nullptr);
 		int	i(0);
 		for (TQValueList<bool>::ConstIterator it=values.begin(); it != values.end(); ++it, i++)
 			ippSetBoolean(request_, &attr, i, (char)(*it));
@@ -270,7 +270,7 @@ bool IppRequest::stringValue_p(const TQString& name, TQString& value, int type)
 	ipp_attribute_t	*attr = ippFindAttribute(request_, name.latin1(), (ipp_tag_t)type);
 	if (attr)
 	{
-		value = TQString::fromLocal8Bit(ippGetString(attr, 0, NULL));
+		value = TQString::fromLocal8Bit(ippGetString(attr, 0, nullptr));
 		return true;
 	}
 	else return false;
@@ -284,7 +284,7 @@ bool IppRequest::stringListValue_p(const TQString& name, TQStringList& values, i
 	if (attr)
 	{
 		for (int i=0;i<ippGetCount(attr);i++)
-			values.append(TQString::fromLocal8Bit(ippGetString(attr, i, NULL)));
+			values.append(TQString::fromLocal8Bit(ippGetString(attr, i, nullptr)));
 		return true;
 	}
 	else return false;
@@ -309,26 +309,26 @@ bool IppRequest::doFileRequest(const TQString& res, const TQString& filename)
 	if (myHost.isEmpty()) myHost = CupsInfos::self()->host();
 	if (myPort <= 0) myPort = CupsInfos::self()->port();
 	http_t *HTTP = httpConnect2(
-		myHost.latin1(), myPort, NULL, AF_UNSPEC,
-		HTTP_ENCRYPTION_IF_REQUESTED, 1, 30000, NULL);
+		myHost.latin1(), myPort, nullptr, AF_UNSPEC,
+		HTTP_ENCRYPTION_IF_REQUESTED, 1, 30000, nullptr);
 
-	connect_ = (HTTP != NULL);
+	connect_ = HTTP;
 
-	if (HTTP == NULL)
+	if (!HTTP)
 	{
 		ippDelete(request_);
-		request_ = 0;
+		request_ = nullptr;
 		return false;
 	}
 
-   httpSetAuthString( HTTP, NULL, cups_authstring.data() );
+   httpSetAuthString( HTTP, nullptr, cups_authstring.data() );
 
 	if (dump_ > 0)
 	{
 		dumpRequest(request_, false, "Request to "+myHost+":"+TQString::number(myPort));
 	}
 
-	request_ = cupsDoFileRequest(HTTP, request_, (res.isEmpty() ? "/" : res.latin1()), (filename.isEmpty() ? NULL : filename.latin1()));
+	request_ = cupsDoFileRequest(HTTP, request_, (res.isEmpty() ? "/" : res.latin1()), (filename.isEmpty() ? nullptr : filename.latin1()));
 	cups_authstring = httpGetAuthString( HTTP );
 	httpClose(HTTP);
 
@@ -397,7 +397,7 @@ bool IppRequest::htmlReport(int group, TQTextStream& output)
 				case IPP_TAG_CHARSET:
 				case IPP_TAG_LANGUAGE:
 				case IPP_TAG_MIMETYPE:
-					output << ippGetString(attr, i, NULL);
+					output << ippGetString(attr, i, nullptr);
 					break;
 				case IPP_TAG_RESOLUTION:
 					int xres;
@@ -486,7 +486,7 @@ TQMap<TQString,TQString> IppRequest::toMap(int group)
 					case IPP_TAG_TEXTLANG:
 					case IPP_TAG_CHARSET:
 					case IPP_TAG_LANGUAGE:
-						value.append(TQString::fromLocal8Bit(ippGetString(attr, i, NULL))).append(",");
+						value.append(TQString::fromLocal8Bit(ippGetString(attr, i, nullptr))).append(",");
 						break;
 					default:
 						break;
@@ -507,7 +507,7 @@ void IppRequest::setMap(const TQMap<TQString,TQString>& opts)
 		return;
 
 	TQRegExp	re("^\"|\"$");
-	cups_option_t	*options = NULL;
+	cups_option_t	*options = nullptr;
 	int	n = 0;
 	for (TQMap<TQString,TQString>::ConstIterator it=opts.begin(); it!=opts.end(); ++it)
 	{
@@ -538,4 +538,4 @@ void IppRequest::setMap(const TQMap<TQString,TQString>& opts)
 }
 
 ipp_attribute_t* IppRequest::first()
-{ return (request_ ? ippFirstAttribute(request_) : NULL); }
+{ return (request_ ? ippFirstAttribute(request_) : nullptr); }

@@ -28,14 +28,14 @@
 class LPRngToolHandler : public LprHandler
 {
 public:
-	LPRngToolHandler(KMManager *mgr = 0);
+	LPRngToolHandler(KMManager *mgr = nullptr);
 
 	bool validate(PrintcapEntry*);
 	bool completePrinter(KMPrinter*, PrintcapEntry*, bool = true);
 	DrMain* loadDriver(KMPrinter*, PrintcapEntry*, bool = false);
 	DrMain* loadDbDriver(const TQString&);
 	PrintcapEntry* createEntry(KMPrinter*);
-	bool savePrinterDriver(KMPrinter*, PrintcapEntry*, DrMain*, bool* = 0);
+	bool savePrinterDriver(KMPrinter*, PrintcapEntry*, DrMain*, bool* = nullptr);
 	TQString printOptions(KPrinter*);
 
 protected:

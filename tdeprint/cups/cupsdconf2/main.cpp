@@ -26,7 +26,7 @@
 
 static TDECmdLineOptions options[] =
 {
-	{ "+[file]", I18N_NOOP("Configuration file to load"), 0},
+	{ "+[file]", I18N_NOOP("Configuration file to load"), nullptr},
 	TDECmdLineLastOption
 };
 

@@ -369,8 +369,8 @@ KPImagePage::KPImagePage(DrMain *driver, TQWidget *parent, const char *name)
 	l2->addWidget(m_size);
 	l2->addStretch(1);
 	TQGridLayout	*l3 = new TQGridLayout(positionbox->layout(), 2, 2, 10);
-	TQHBoxLayout	*l4 = new TQHBoxLayout(0, 0, 10);
-	TQVBoxLayout	*l5 = new TQVBoxLayout(0, 0, 10);
+	TQHBoxLayout	*l4 = new TQHBoxLayout(nullptr, 0, 10);
+	TQVBoxLayout	*l5 = new TQVBoxLayout(nullptr, 0, 10);
 	l3->addLayout(l4, 0, 1);
 	l3->addLayout(l5, 1, 0);
 	l3->addWidget(m_position, 1, 1);

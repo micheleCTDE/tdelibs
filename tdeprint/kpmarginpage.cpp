@@ -36,14 +36,14 @@
 #include <tdeglobal.h>
 
 KPMarginPage::KPMarginPage(KPrinter *prt, DrMain *driver, TQWidget *parent, const char *name)
-: KPrintDialogPage(0, driver, parent, name)
+: KPrintDialogPage(nullptr, driver, parent, name)
 {
 	m_printer = prt;
 	setTitle(i18n("Margins"));
 	m_usedriver = true;
 
 	TQGroupBox	*box = new TQGroupBox(1, TQt::Vertical, i18n("Margins"), this);
-	m_margin = new MarginWidget(box, "MarginWidget", (m_printer != 0));
+	m_margin = new MarginWidget(box, "MarginWidget", m_printer);
 	//m_margin->setSymetricMargins(true);
 	//if (m_printer)
 	//	m_margin->setResolution(m_printer->resolution());

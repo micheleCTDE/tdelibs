@@ -75,7 +75,7 @@ KMJob* KMJobManager::findJob(const TQString& uri)
 	for (;it.current();++it)
 		if (it.current()->uri() == uri)
 			return it.current();
-	return 0;
+	return nullptr;
 }
 
 void KMJobManager::addJob(KMJob *job)

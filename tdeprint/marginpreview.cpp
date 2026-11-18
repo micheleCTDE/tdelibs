@@ -83,7 +83,7 @@ void MarginPreview::setPageSize(float w, float h)
 	float	old_b(height_-bottom_), old_r(width_-right_);
 	width_ = w;
 	height_ = h;
-	resizeEvent(NULL);
+	resizeEvent(nullptr);
 	setMargins(top_,old_b,left_,old_r);
 	update();
 }
@@ -323,7 +323,7 @@ void MarginPreview::enableRubberBand(bool on)
 		state_ = None;
 	else if (!on && state_ > Fixed)
 	{
-		mouseReleaseEvent(NULL);
+		mouseReleaseEvent(nullptr);
 		state_ = Fixed;
 	}
 }

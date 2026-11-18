@@ -30,12 +30,12 @@ struct CupsdConf;
 class PortDialog : public KDialogBase
 {
 public:
-	PortDialog(TQWidget *parent = 0, const char *name = 0);
+	PortDialog(TQWidget *parent = nullptr, const char *name = nullptr);
 
 	TQString listenString();
 	void setInfos(CupsdConf*);
-	static TQString newListen(TQWidget *parent = 0, CupsdConf *conf = 0);
-	static TQString editListen(const TQString& s, TQWidget *parent = 0, CupsdConf *conf = 0);
+	static TQString newListen(TQWidget *parent = nullptr, CupsdConf *conf = nullptr);
+	static TQString editListen(const TQString& s, TQWidget *parent = nullptr, CupsdConf *conf = nullptr);
 
 private:
 	TQLineEdit	*address_;
