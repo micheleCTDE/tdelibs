@@ -364,7 +364,7 @@ KServiceGroup::SuSEentries(bool sort, bool excludeNoDisplay, bool allowSeparator
         group =
             KServiceGroupFactory::self()->findGroupByDesktopPath(relPath(), true);
 
-        if (0 == group) // No guarantee that we still exist!
+        if (!group) // No guarantee that we still exist!
             return List();
     }
 

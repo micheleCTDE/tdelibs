@@ -321,7 +321,7 @@ KCookieDetail::KCookieDetail( KHttpCookieList cookieList, int cookieCount,
 #endif
     }
     m_cookieList = cookieList;
-    m_cookie = 0;
+    m_cookie = nullptr;
     slotNextCookie();
 }
 

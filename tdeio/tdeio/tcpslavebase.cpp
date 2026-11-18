@@ -99,7 +99,7 @@ TCPSlaveBase::TCPSlaveBase(unsigned short int defaultPort,
               m_iSock(-1),
               m_iDefaultPort(defaultPort),
               m_sServiceName(protocol),
-              fp(0)
+              fp(nullptr)
 {
     // We have to have two constructors, so don't add anything
     // else in here. Put it in doConstructorStuff() instead.
@@ -117,7 +117,7 @@ TCPSlaveBase::TCPSlaveBase(unsigned short int defaultPort,
               m_bIsSSL(useSSL),
               m_iDefaultPort(defaultPort),
               m_sServiceName(protocol),
-              fp(0)
+              fp(nullptr)
 {
     doConstructorStuff();
     if (useSSL)
@@ -128,12 +128,12 @@ TCPSlaveBase::TCPSlaveBase(unsigned short int defaultPort,
 void TCPSlaveBase::doConstructorStuff()
 {
     d = new TcpSlaveBasePrivate;
-    d->kssl = 0L;
+    d->kssl = nullptr;
     d->ip = "";
-    d->cc = 0L;
+    d->cc = nullptr;
     d->usingTLS = false;
-    d->dcc = 0L;
-    d->pkcs = 0L;
+    d->dcc = nullptr;
+    d->pkcs = nullptr;
     d->status = -1;
     d->timeout = KProtocolManager::connectTimeout();
     d->block = false;
@@ -392,7 +392,7 @@ bool TCPSlaveBase::connectToHost( const TQString &host,
     // Since we want to use stdio on the socket,
     // we must fdopen it to get a file pointer,
     // if it fails, close everything up
-    if ((fp = KDE_fdopen(m_iSock, "w+")) == 0) {
+    if (!(fp = KDE_fdopen(m_iSock, "w+"))) {
         closeDescriptor();
         return false;
     }
@@ -408,7 +408,7 @@ void TCPSlaveBase::closeDescriptor()
     stopTLS();
     if (fp) {
         fclose(fp);
-        fp=0;
+        fp=nullptr;
         m_iSock=-1;
         if (m_bIsSSL)
             d->kssl->close();
@@ -438,7 +438,7 @@ void TCPSlaveBase::cleanSSL()
 
     if (m_bIsSSL) {
         delete d->kssl;
-        d->kssl = 0;
+        d->kssl = nullptr;
     }
     d->militantSSL = false;
 }
@@ -545,7 +545,7 @@ KSSLCertificateHome::KSSLAuthAction aa;
   // Delete the old cert since we're certainly done with it now
   if (d->pkcs) {
      delete d->pkcs;
-     d->pkcs = NULL;
+     d->pkcs = nullptr;
   }
 
   if (!d->kssl) return;
@@ -705,7 +705,7 @@ KSSLCertificateHome::KSSLAuthAction aa;
                                          "client certificate for the session "
                                          "failed."), i18n("SSL"));
          delete pkcs;  // we don't need this anymore
-         pkcs = 0L;
+         pkcs = nullptr;
       } else {
          kdDebug(7029) << "Client SSL certificate is being used." << endl;
          setMetaData("ssl_using_client_cert", "TRUE");
@@ -1174,7 +1174,7 @@ bool TCPSlaveBase::isConnectionValid()
     int retval;
 #ifdef Q_OS_UNIX
     do {
-       retval = KSocks::self()->select(m_iSock+1, &rdfs, NULL, NULL, &tv);
+       retval = KSocks::self()->select(m_iSock+1, &rdfs, nullptr, nullptr, &tv);
        if (wasKilled())
           return false; // Beam us out of here
     } while ((retval == -1) && (errno == EAGAIN));
@@ -1232,9 +1232,9 @@ bool TCPSlaveBase::waitForResponse( int t )
   int n = t;
 
 reSelect:
-  startTime = time(NULL);
+  startTime = time(nullptr);
 #ifdef Q_OS_UNIX
-  rc = KSocks::self()->select(m_iSock+1, &rd, NULL, NULL, &timeout);
+  rc = KSocks::self()->select(m_iSock+1, &rd, nullptr, nullptr, &timeout);
 #else
   rc = -1;
 #endif
@@ -1250,7 +1250,7 @@ reSelect:
   // Well it returned but it wasn't set.  Let's see if it
   // returned too early (perhaps from an errant signal) and
   // start over with the remaining time
-  int timeDone = time(NULL) - startTime;
+  int timeDone = time(nullptr) - startTime;
   if (timeDone < n)
   {
     n -= timeDone;

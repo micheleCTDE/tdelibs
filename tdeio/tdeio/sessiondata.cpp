@@ -99,7 +99,7 @@ SessionData::AuthDataList::~AuthDataList()
   purgeCachedData();
 #ifdef Q_OS_UNIX
   delete m_tdesuClient;
-  m_tdesuClient = 0;
+  m_tdesuClient = nullptr;
 #endif
 }
 
@@ -221,7 +221,7 @@ public:
 
 SessionData::SessionData()
 {
-  authData = 0;
+  authData = nullptr;
   d = new SessionDataPrivate;
 }
 
@@ -229,8 +229,8 @@ SessionData::~SessionData()
 {
   delete d;
   delete authData;
-  d = 0L;
-  authData = 0L;
+  d = nullptr;
+  authData = nullptr;
 }
 
 void SessionData::configDataFor( MetaData &configData, const TQString &proto,

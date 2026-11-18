@@ -36,7 +36,7 @@
 static const char * const s_uritypes[] = { "NET_PROTOCOL", "LOCAL_FILE", "LOCAL_DIR", "EXECUTABLE", "HELP", "SHELL", "BLOCKED", "ERROR", "UNKNOWN" };
 #define NO_FILTERING -2
 
-void filter( const char* u, const char * expectedResult = 0, int expectedUriType = -1, TQStringList list = TQStringList(), const char * abs_path = 0, bool checkForExecutables = true )
+void filter( const char* u, const char * expectedResult = nullptr, int expectedUriType = -1, TQStringList list = TQStringList(), const char * abs_path = nullptr, bool checkForExecutables = true )
 {
     TQString a = TQString::fromUtf8( u );
     KURIFilterData * m_filterData = new KURIFilterData;
@@ -147,7 +147,7 @@ static const char version[] = "1.5";
 
 static const TDECmdLineOptions options[] =
 {
-   { "s", I18N_NOOP("Use space as keyword delimeter for web shortcuts"), 0},
+   { "s", I18N_NOOP("Use space as keyword delimeter for web shortcuts"), nullptr},
    TDECmdLineLastOption
 };
 
@@ -243,7 +243,7 @@ int main(int argc, char **argv)
     filter( "/", "/", KURIFilterData::LOCAL_DIR, "tdeshorturifilter" );
     filter( "~/.bashrc", TQDir::homeDirPath().local8Bit()+"/.bashrc", KURIFilterData::LOCAL_FILE, "tdeshorturifilter" );
     filter( "~", TQDir::homeDirPath().local8Bit(), KURIFilterData::LOCAL_DIR, "tdeshorturifilter", "/tmp" );
-    filter( "~foobar", 0, KURIFilterData::ERROR, "tdeshorturifilter" );
+    filter( "~foobar", nullptr, KURIFilterData::ERROR, "tdeshorturifilter" );
     filter( "user@host.domain", "mailto:user@host.domain", KURIFilterData::NET_PROTOCOL ); // new in KDE-3.2
 
     // Windows style SMB (UNC) URL. Should be converted into the valid smb format...
@@ -257,9 +257,9 @@ int main(int argc, char **argv)
      Automatic searching tests. NOTE: If the Default search engine is set to 'None',
      this stuff will fail as the status returned will then be KURIFilterData::UNKNOWN.
     */
-    filter( "gg:", 0 , KURIFilterData::NET_PROTOCOL );
-    filter( "KDE", 0 , KURIFilterData::NET_PROTOCOL );
-    filter( "FTP", 0 , KURIFilterData::NET_PROTOCOL );
+    filter( "gg:", nullptr , KURIFilterData::NET_PROTOCOL );
+    filter( "KDE", nullptr , KURIFilterData::NET_PROTOCOL );
+    filter( "FTP", nullptr , KURIFilterData::NET_PROTOCOL );
 
     // If your default search engine is set to 'Google', you can uncomment the test below.
     filter( "gg:", "http://www.google.com/search?q=gg%3A&ie=UTF-8&oe=UTF-8", KURIFilterData::NET_PROTOCOL );
@@ -270,7 +270,7 @@ int main(int argc, char **argv)
     // a search using the default search engine
     // 'ls' is a bit of a special case though, due to the toplevel domain called 'ls'
     filter( "cp", "http://www.google.com/search?q=cp&ie=UTF-8&oe=UTF-8", KURIFilterData::NET_PROTOCOL,
-            TQStringList(), 0, false /* don't check for executables, see konq_misc.cpp */ );
+            TQStringList(), nullptr, false /* don't check for executables, see konq_misc.cpp */ );
 
     // Executable tests - No IKWS in minicli
     filter( "cp", "cp", KURIFilterData::EXECUTABLE, minicliFilters );
@@ -278,8 +278,8 @@ int main(int argc, char **argv)
     filter( "xwininfo", "xwininfo", KURIFilterData::EXECUTABLE, minicliFilters );
     filter( "KDE", "KDE", NO_FILTERING, minicliFilters );
     filter( "I/dont/exist", "I/dont/exist", NO_FILTERING, minicliFilters );
-    filter( "/I/dont/exist", 0, KURIFilterData::ERROR, minicliFilters );
-    filter( "/I/dont/exist#a", 0, KURIFilterData::ERROR, minicliFilters );
+    filter( "/I/dont/exist", nullptr, KURIFilterData::ERROR, minicliFilters );
+    filter( "/I/dont/exist#a", nullptr, KURIFilterData::ERROR, minicliFilters );
     filter( "kfmclient --help", "kfmclient --help", KURIFilterData::EXECUTABLE, minicliFilters ); // the args are in argsAndOptions()
     filter( "/usr/bin/gs", "/usr/bin/gs", KURIFilterData::EXECUTABLE, minicliFilters );
     filter( "/usr/bin/gs -q -option arg1", "/usr/bin/gs -q -option arg1", KURIFilterData::EXECUTABLE, minicliFilters ); // the args are in argsAndOptions()
@@ -292,7 +292,7 @@ int main(int argc, char **argv)
     TQCString home = getenv("HOME");
     TQCString tdehome = getenv("TDEHOME");
 
-    filter( "$SOMEVAR/tdelibs/tdeio", 0, KURIFilterData::ERROR ); // note: this dir doesn't exist...
+    filter( "$SOMEVAR/tdelibs/tdeio", nullptr, KURIFilterData::ERROR ); // note: this dir doesn't exist...
     filter( "$ETC/passwd", "/etc/passwd", KURIFilterData::LOCAL_FILE );
     if( !qtdir.isEmpty() ) {
         filter( "$TQTDIR/doc/html/functions.html#s", TQCString("file://")+qtdir+"/doc/html/functions.html#s", KURIFilterData::LOCAL_FILE );
@@ -327,7 +327,7 @@ int main(int argc, char **argv)
     TDEStandardDirs::makeDir( tdehome+"/share/Dir[Bracket" );
     filter( "$TDEHOME/share/Dir[Bracket", tdehome+"/share/Dir[Bracket", KURIFilterData::LOCAL_DIR );
 
-    filter( "$HOME/$TDEDIR/tdebase/kcontrol/ebrowsing", 0, KURIFilterData::ERROR );
+    filter( "$HOME/$TDEDIR/tdebase/kcontrol/ebrowsing", nullptr, KURIFilterData::ERROR );
     filter( "$1/$2/$3", "http://www.google.com/search?q=$1/$2/$3&ie=UTF-8&oe=UTF-8", KURIFilterData::NET_PROTOCOL );  // can be used as bogus or valid test. Currently triggers default search, i.e. google
     filter( "$$$$", "http://www.google.com/search?q=$$$$&ie=UTF-8&oe=UTF-8", KURIFilterData::NET_PROTOCOL ); // worst case scenarios.
 
@@ -336,7 +336,7 @@ int main(int argc, char **argv)
     // itself if the requested environment variable
     // is not already set.
     if( !qtdir.isEmpty() ) {
-        filter( "$TQTDIR", 0, KURIFilterData::LOCAL_DIR, "tdeshorturifilter" ); //use specific filter.
+        filter( "$TQTDIR", nullptr, KURIFilterData::LOCAL_DIR, "tdeshorturifilter" ); //use specific filter.
     }
     filter( "$HOME", home, KURIFilterData::LOCAL_DIR, "tdeshorturifilter" ); //use specific filter.
 
@@ -346,7 +346,7 @@ int main(int argc, char **argv)
     filter( sc.sprintf("bug%c55798", delimiter), "http://bugs.trinitydesktop.org/show_bug.cgi?id=55798", KURIFilterData::NET_PROTOCOL );
 
     filter( sc.sprintf("gg%cC++", delimiter), "http://www.google.com/search?q=C%2B%2B&ie=UTF-8&oe=UTF-8", KURIFilterData::NET_PROTOCOL );
-    filter( sc.sprintf("ya%cfoo bar was here", delimiter), 0, -1 ); // this triggers default search, i.e. google
+    filter( sc.sprintf("ya%cfoo bar was here", delimiter), nullptr, -1 ); // this triggers default search, i.e. google
     filter( sc.sprintf("gg%cwww.kde.org", delimiter), "http://www.google.com/search?q=www.kde.org&ie=UTF-8&oe=UTF-8", KURIFilterData::NET_PROTOCOL );
     filter( sc.sprintf("av%c+rock +sample", delimiter), "http://www.altavista.com/cgi-bin/query?pg=q&kl=XX&stype=stext&q=%2Brock+%2Bsample", KURIFilterData::NET_PROTOCOL );
     filter( sc.sprintf("gg%cé", delimiter) /*eaccent in utf8*/, "http://www.google.com/search?q=%C3%A9&ie=UTF-8&oe=UTF-8", KURIFilterData::NET_PROTOCOL );
@@ -358,7 +358,7 @@ int main(int argc, char **argv)
     filter( "config", tdehome+"/share/config", KURIFilterData::LOCAL_DIR, "tdeshorturifilter", tdehome+"/share" );
 
     // Clean up
-    TDEIO::NetAccess::del( tdehome, 0 );
+    TDEIO::NetAccess::del( tdehome, nullptr );
 
     kdDebug() << "All tests done. Go home..." << endl;
     return 0;

@@ -47,7 +47,7 @@ static TQString aclAsString(const acl_t acl);
 
 class KACL::KACLPrivate {
 public:
-    KACLPrivate() : m_acl( 0 ) { init(); }
+    KACLPrivate() : m_acl( nullptr ) { init(); }
 #ifdef USE_POSIX_ACL
     KACLPrivate( acl_t acl )
         : m_acl( acl ) { init(); }
@@ -130,7 +130,7 @@ bool KACL::isValid() const
 bool KACL::isExtended() const
 {
 #ifdef USE_POSIX_ACL
-    return ( acl_equiv_mode( d->m_acl, NULL ) != 0 );
+    return ( acl_equiv_mode( d->m_acl, nullptr ) != 0 );
 #else
     return false;
 #endif
@@ -148,12 +148,12 @@ static acl_entry_t entryForTag( acl_t acl, acl_tag_t tag )
             return entry;
         ret = acl_get_entry( acl, ACL_NEXT_ENTRY, &entry );
     }
-    return 0;
+    return nullptr;
 }
 
 static unsigned short entryToPermissions( acl_entry_t entry )
 {
-    if ( entry == 0 ) return 0;
+    if ( !entry ) return 0;
     acl_permset_t permset;
     if ( acl_get_permset( entry, &permset ) != 0 ) return 0;
     return( acl_get_perm( permset, ACL_READ ) << 2 |
@@ -163,7 +163,7 @@ static unsigned short entryToPermissions( acl_entry_t entry )
 
 static void permissionsToEntry( acl_entry_t entry, unsigned short v )
 {
-    if ( entry == 0 ) return;
+    if ( !entry ) return;
     acl_permset_t permset;
     if ( acl_get_permset( entry, &permset ) != 0 ) return;
     acl_clear_perms( permset );
@@ -276,7 +276,7 @@ unsigned short KACL::maskPermissions( bool &exists ) const
     exists = true;
 #ifdef USE_POSIX_ACL
     acl_entry_t entry = entryForTag( d->m_acl, ACL_MASK );
-    if ( entry == 0 ) {
+    if ( !entry ) {
         exists = false;
         return 0;
     }
@@ -290,7 +290,7 @@ unsigned short KACL::maskPermissions( bool &exists ) const
 bool KACL::KACLPrivate::setMaskPermissions( unsigned short v )
 {
     acl_entry_t entry = entryForTag( m_acl, ACL_MASK );
-    if ( entry == 0 ) {
+    if ( !entry ) {
         acl_create_entry( &m_acl, &entry );
         acl_set_tag_type( entry, ACL_MASK );
     }
@@ -378,7 +378,7 @@ bool KACL::KACLPrivate::setNamedUserOrGroupPermissions( const TQString& name, un
         // 23.1.1 of 1003.1e states that as soon as there is a named user or
         // named group entry, there needs to be a mask entry as well, so add
         // one, if the user hasn't explicitely set one.
-        if ( entryForTag( newACL, ACL_MASK ) == 0 ) {
+        if ( !entryForTag( newACL, ACL_MASK ) ) {
             acl_calc_mask( &newACL );
         }
     }
@@ -477,7 +477,7 @@ bool KACL::KACLPrivate::setAllUsersOrGroups( const TQValueList< TQPair<TQString,
         // 23.1.1 of 1003.1e states that as soon as there is a named user or
         // named group entry, there needs to be a mask entry as well, so add
         // one, if the user hasn't explicitely set one.
-        if ( entryForTag( newACL, ACL_MASK ) == 0 ) {
+        if ( !entryForTag( newACL, ACL_MASK ) ) {
             acl_calc_mask( &newACL );
         }
     }
@@ -653,7 +653,7 @@ TQString KACL::KACLPrivate::getGroupName( gid_t gid ) const
 
 static TQString aclAsString(const acl_t acl)
 {
-    char *aclString = acl_to_text( acl, 0 );
+    char *aclString = acl_to_text( acl, nullptr );
     TQString ret = TQString::fromLatin1( aclString );
     acl_free( (void*)aclString );
     return ret;

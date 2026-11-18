@@ -180,7 +180,7 @@ bool KNFSShare::isDirectoryShared( const TQString & path ) const {
   if ( path[path.length()-1] != '/' )
        fixedPath += '/';
   
-  return d->sharedPaths.find(fixedPath) != 0;
+  return d->sharedPaths.find(fixedPath) != nullptr;
 }
 
 TQStringList KNFSShare::sharedDirectories() const {
@@ -205,7 +205,7 @@ void KNFSShare::slotFileChange( const TQString & path ) {
   emit changed();     
 }
 
-KNFSShare* KNFSShare::_instance = 0L; 
+KNFSShare* KNFSShare::_instance = nullptr;
 static KStaticDeleter<KNFSShare> ksdNFSShare;
 
 KNFSShare* KNFSShare::instance() {

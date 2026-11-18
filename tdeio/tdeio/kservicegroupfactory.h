@@ -47,7 +47,7 @@ public:
    * Construct a KServiceGroup from a config file.
    */
   virtual KSycocaEntry *createEntry(const TQString &, const char *)
-    { assert(0); return 0; }
+    { assert(0); return nullptr; }
 
   /**
    * Find a group ( by desktop path, e.g. "Applications/Editors")

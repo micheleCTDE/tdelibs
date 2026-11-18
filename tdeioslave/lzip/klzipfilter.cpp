@@ -90,7 +90,7 @@ void KLzipFilter::init( int mode )
         terminate();
 
     d->mode = mode;
-    d->nextIn = 0;
+    d->nextIn = nullptr;
     d->availIn = 0;
     d->inputFinished = false;
     d->finishCalled = false;
@@ -130,15 +130,15 @@ void KLzipFilter::terminate()
     if ( d->encoder )
     {
         LZ_compress_close( d->encoder );
-        d->encoder = 0;
+        d->encoder = nullptr;
     }
     if ( d->decoder )
     {
         LZ_decompress_close( d->decoder );
-        d->decoder = 0;
+        d->decoder = nullptr;
     }
 
-    d->nextIn = 0;
+    d->nextIn = nullptr;
     d->availIn = 0;
     d->initialized = false;
     d->inputFinished = false;

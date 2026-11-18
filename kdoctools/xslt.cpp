@@ -72,16 +72,16 @@ TQString transform( const TQString &pat, const TQString& tss,
     xsltTransformContextPtr ctxt;
 
     ctxt = xsltNewTransformContext(style_sheet, doc);
-    if (ctxt == NULL)
+    if (!ctxt)
         return parsed;
 
     INFO(i18n("Applying stylesheet"));
     TQValueVector<const char *> p = params;
-    p.append( NULL );
+    p.append( nullptr );
     xmlDocPtr res = xsltApplyStylesheet(style_sheet, doc, const_cast<const char **>(&p[0]));
     xmlFreeDoc(doc);
-    if (res != NULL) {
-        xmlOutputBufferPtr outp = xmlOutputBufferCreateIO(writeToQString, (xmlOutputCloseCallback)closeQString, &parsed, 0);
+    if (res) {
+        xmlOutputBufferPtr outp = xmlOutputBufferCreateIO(writeToQString, (xmlOutputCloseCallback)closeQString, &parsed, nullptr);
         outp->written = 0;
         INFO(i18n("Writing document"));
         xsltSaveResultTo ( outp, res, style_sheet );
@@ -201,14 +201,14 @@ static TQIODevice *getBZip2device(const TQString &fileName )
 {
     TQFile * f = new TQFile( fileName );
     KLibFactory * factory = static_cast<KLibFactory*>(init_kbzip2filter());
-    KFilterBase * base = static_cast<KFilterBase*>( factory->create(0, "bzip2" ) );
+    KFilterBase * base = static_cast<KFilterBase*>( factory->create(nullptr, "bzip2" ) );
 
     if ( base )
     {
         base->setDevice(f, true);
         return new KFilterDev(base, true);
     }
-    return 0;
+    return nullptr;
 }
 
 bool saveToCache( const TQString &contents, const TQString &filename )

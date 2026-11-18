@@ -141,7 +141,7 @@ public:
   typedef enum { ModifyMode, InsertionMode } BookmarkEditType;
 
   KBookmarkEditDialog( const TQString& title, const TQString& url, KBookmarkManager *, BookmarkEditType editType, const TQString& address = TQString::null,
-                       TQWidget * = 0, const char * = 0, const TQString& caption = i18n( "Add Bookmark" ) );
+                       TQWidget * = nullptr, const char * = nullptr, const TQString& caption = i18n( "Add Bookmark" ) );
 
   TQString finalUrl() const;
   TQString finalTitle() const;
@@ -177,7 +177,7 @@ private:
 class KBookmarkFolderTree
 {
 public:
-  static TQListView* createTree( KBookmarkManager *, TQWidget * = 0, const char * = 0, const TQString& = TQString::null );
+  static TQListView* createTree( KBookmarkManager *, TQWidget * = nullptr, const char * = nullptr, const TQString& = TQString::null );
   static void fillTree( TQListView*, KBookmarkManager *, const TQString& = TQString::null );
   static TQString selectedAddress( TQListView* );
   static void setAddress( TQListView *, const TQString & );

@@ -50,7 +50,7 @@ public:
      */
     PasswordDialog( const TQString& prompt, const TQString& user,
                     bool enableKeep = false, bool modal=true,
-                    TQWidget* parent=0, const char* name=0 );
+                    TQWidget* parent=nullptr, const char* name=nullptr );
 
     /**
      * Destructor

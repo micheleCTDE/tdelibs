@@ -60,7 +60,7 @@ KPreviewWidgetBase * KFileMetaPreview::previewProviderFor( const TQString& mimeT
     // often the first highlighted item, where we can be sure, there is no plugin
     // (this "folders reflect icons" is a konq-specific thing, right?)
     if ( mimeType == "inode/directory" ) 
-        return 0L;
+        return nullptr;
 
     KPreviewWidgetBase *provider = m_previewProviders.find( mimeType );
     if ( provider )
@@ -134,7 +134,7 @@ KPreviewWidgetBase * KFileMetaPreview::previewProviderFor( const TQString& mimeT
         }
     }
 
-    return 0L;
+    return nullptr;
 }
 
 void KFileMetaPreview::showPreview(const KURL &url)
@@ -185,7 +185,7 @@ KPreviewWidgetBase * KFileMetaPreview::createAudioPreview( TQWidget *parent )
     if ( !factory )
     {
         s_tryAudioPreview = false;
-        return 0L;
+        return nullptr;
     }
 
     return dynamic_cast<KPreviewWidgetBase*>( factory->create( parent, "tdefileaudiopreview" ));

@@ -56,9 +56,9 @@ KFileSharePropsPlugin::KFileSharePropsPlugin( KPropertiesDialog *_props )
 {
     d = new Private;
     d->m_vBox = _props->addVBoxPage( i18n("&Share") );
-    d->m_configProc = 0;
+    d->m_configProc = nullptr;
     properties->setFileSharingPage(d->m_vBox);
-    m_widget = 0L;
+    m_widget = nullptr;
     init();
 }
 
@@ -98,9 +98,9 @@ void KFileSharePropsPlugin::init()
     // more than once, to update the page if something changed (e.g. after
     // the user has been authorized)
     delete m_widget;
-    m_rbShare = 0L;
-    m_rbUnShare = 0L;
-    m_rbSharerw = 0L;
+    m_rbShare = nullptr;
+    m_rbUnShare = nullptr;
+    m_rbSharerw = nullptr;
     m_widget = new TQWidget( d->m_vBox );
     TQVBoxLayout * vbox = new TQVBoxLayout( m_widget );
     //TQHBoxLayout * hbox = new TQHBoxLayout( vbox );
@@ -217,7 +217,7 @@ void KFileSharePropsPlugin::init()
           vbox->addWidget( new TQLabel( i18n("File sharing is disabled."),
                     m_widget ), 0 );
         }
-        TQHBoxLayout* hBox = new TQHBoxLayout( (TQWidget *)0L );
+        TQHBoxLayout* hBox = new TQHBoxLayout( static_cast<TQWidget *>(nullptr) );
         vbox->addLayout( hBox, 0 );
         m_pbConfig = new TQPushButton( i18n("Configure File Sharing..."), m_widget );
         connect( m_pbConfig, TQ_SIGNAL( clicked() ), TQ_SLOT( slotConfigureFileSharing() ) );
@@ -241,7 +241,7 @@ void KFileSharePropsPlugin::slotConfigureFileSharing()
     if (!d->m_configProc->start( TDEProcess::NotifyOnExit ))
     {
        delete d->m_configProc;
-       d->m_configProc = 0;
+       d->m_configProc = nullptr;
        return;
     }
     connect(d->m_configProc, TQ_SIGNAL(processExited(TDEProcess *)),
@@ -252,7 +252,7 @@ void KFileSharePropsPlugin::slotConfigureFileSharing()
 void KFileSharePropsPlugin::slotConfigureFileSharingDone()
 {
     delete d->m_configProc;
-    d->m_configProc = 0;
+    d->m_configProc = nullptr;
     KFileShare::readConfig();
     KFileShare::readShareList();
     init();

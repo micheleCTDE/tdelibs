@@ -79,7 +79,7 @@ KURIFilterData::KURIFilterData( const KURIFilterData& data )
 KURIFilterData::~KURIFilterData()
 {
     delete d;
-    d = 0;
+    d = nullptr;
 }
 
 void KURIFilterData::init( const KURL& url )
@@ -186,7 +186,7 @@ TQString KURIFilterData::iconName()
                 if (service && service->icon() != TQString::fromLatin1( "unknown" )) {
                     m_strIconName = service->icon();
                 }
-                else if ( !TDEGlobal::iconLoader()->loadIcon( exeName, TDEIcon::NoGroup, 16, TDEIcon::DefaultState, 0, true ).isNull() ) {
+                else if ( !TDEGlobal::iconLoader()->loadIcon( exeName, TDEIcon::NoGroup, 16, TDEIcon::DefaultState, nullptr, true ).isNull() ) {
                     m_strIconName = exeName;
                 }
                 else {
@@ -200,7 +200,7 @@ TQString KURIFilterData::iconName()
 		if (service && service->icon() != TQString::fromLatin1( "unknown" )) {
 			m_strIconName = service->icon();
 		}
-		else if ( !TDEGlobal::iconLoader()->loadIcon( exeName, TDEIcon::NoGroup, 16, TDEIcon::DefaultState, 0, true ).isNull() ) {
+		else if ( !TDEGlobal::iconLoader()->loadIcon( exeName, TDEIcon::NoGroup, 16, TDEIcon::DefaultState, nullptr, true ).isNull() ) {
 			m_strIconName = exeName;
 		}
 		else {
@@ -210,12 +210,12 @@ TQString KURIFilterData::iconName()
 		// Try to load from elf file (if supported)
 		// Check for an embedded icon
 		unsigned int icon_size;
-		libr_icon *icon = NULL;
-		libr_file *handle = NULL;
+		libr_icon *icon = nullptr;
+		libr_file *handle = nullptr;
 		libr_access_t access = LIBR_READ;
 		char libr_can_continue = 1;
 
-		if((handle = libr_open(const_cast<char*>(m_pURI.path().ascii()), access)) == NULL)
+		if(!(handle = libr_open(const_cast<char*>(m_pURI.path().ascii()), access)))
 		{
 			kdWarning() << "failed to open file " << m_pURI.path() << endl;
 			libr_can_continue = 0;
@@ -229,7 +229,7 @@ TQString KURIFilterData::iconName()
 				// See if the embedded icon name matches any icon file names already on the system
 				// If it does, use the system icon instead of the embedded one
 				int iconresnamefound = 0;
-				iconentry *entry = NULL;
+				iconentry *entry = nullptr;
 				iconlist icons;
 				if(!get_iconlist(handle, &icons))
 				{
@@ -248,9 +248,9 @@ TQString KURIFilterData::iconName()
 					libr_can_continue = 0;
 				}
 				else {
-					while((entry = get_nexticon(&icons, entry)) != NULL)
+					while((entry = get_nexticon(&icons, entry)) != nullptr)
 					{
-						if(icon == NULL)
+						if(!icon)
 						{
 							// Try loading this icon as fallback
 							icon = libr_icon_geticon_byname(handle, entry->name);
@@ -433,7 +433,7 @@ void KURIFilter::loadPlugins()
 
     for (; it != end; ++it )
     {
-      KURIFilterPlugin *plugin = KParts::ComponentFactory::createInstanceFromService<KURIFilterPlugin>( *it, 0, (*it)->desktopEntryName().latin1() );
+      KURIFilterPlugin *plugin = KParts::ComponentFactory::createInstanceFromService<KURIFilterPlugin>( *it, nullptr, (*it)->desktopEntryName().latin1() );
       if ( plugin )
         m_lstPlugins.append( plugin );
     }

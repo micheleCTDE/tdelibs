@@ -112,7 +112,7 @@ public:
       bUseCache = false;
       bCachedRead = false;
       bCachedWrite = false;
-      fcache = 0;
+      fcache = nullptr;
       bMustRevalidate = false;
       cacheExpireDateOffset = 0;
       bErrorPage = false;

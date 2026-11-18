@@ -71,7 +71,7 @@ const char* KBookmarkDrag::format( int i ) const
 	return "text/uri-list";
     else if ( i == 2 )
 	return "text/plain";
-    else return 0;
+    else return nullptr;
 }
 
 TQByteArray KBookmarkDrag::encodedData( const char* mime ) const

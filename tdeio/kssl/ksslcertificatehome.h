@@ -41,10 +41,10 @@ public:
 	static KSSLPKCS12* getCertificateByHost(TQString host, TQString password, KSSLAuthAction* aa);
 	static KSSLPKCS12* getCertificateByName(TQString name, TQString password);
 	static KSSLPKCS12* getCertificateByName(TQString name);
-	static TQString getDefaultCertificateName(TQString host, KSSLAuthAction *aa = NULL);
-	static TQString getDefaultCertificateName(KSSLAuthAction *aa = NULL);
-	static KSSLPKCS12* getDefaultCertificate(TQString password, KSSLAuthAction *aa = NULL);
-	static KSSLPKCS12* getDefaultCertificate(KSSLAuthAction *aa = NULL);
+	static TQString getDefaultCertificateName(TQString host, KSSLAuthAction *aa = nullptr);
+	static TQString getDefaultCertificateName(KSSLAuthAction *aa = nullptr);
+	static KSSLPKCS12* getDefaultCertificate(TQString password, KSSLAuthAction *aa = nullptr);
+	static KSSLPKCS12* getDefaultCertificate(KSSLAuthAction *aa = nullptr);
 	static bool hasCertificateByName(TQString name);
 
 

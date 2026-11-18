@@ -40,7 +40,7 @@ public:
 };
 
 KAr::KAr( const TQString& filename )
-    : KArchive( 0L )
+    : KArchive( nullptr )
 {
     //kdDebug(7042) << "KAr(filename) reached." << endl;
     m_filename = filename;
@@ -91,7 +91,7 @@ bool KAr::openArchive( int mode )
         return false;
     }
 
-    char *ar_longnames = 0;
+    char *ar_longnames = nullptr;
     while (! dev->atEnd()) {
         TQCString ar_header;
         ar_header.resize(61);
@@ -150,7 +150,7 @@ bool KAr::openArchive( int mode )
         kdDebug(7042) << "Filename: " << name << " Size: " << size << endl;
 
         KArchiveEntry* entry;
-        entry = new KArchiveFile(this, name, mode, date, /*uid*/ 0, /*gid*/ 0, 0, dev->at(), size);
+        entry = new KArchiveFile(this, name, mode, date, /*uid*/ nullptr, /*gid*/ nullptr, nullptr, dev->at(), size);
         rootDir()->addEntry(entry); // Ar files don't support directorys, so everything in root
 
         dev->at( dev->at() + size ); // Skip contents

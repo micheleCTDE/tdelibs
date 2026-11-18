@@ -23,7 +23,7 @@
 #include "kremoteencoding.h"
 
 KRemoteEncoding::KRemoteEncoding(const char *name)
-  : codec(0L), d(0L)
+  : codec(nullptr), d(nullptr)
 {
   setEncoding(name);
 }
@@ -83,7 +83,7 @@ void KRemoteEncoding::setEncoding(const char *name)
   else
     codec = TQTextCodec::codecForMib( 106 ); // fallback to UTF-8
 
-  if (codec == 0L)
+  if (!codec)
     codec = TQTextCodec::codecForMib(1);
 
   kdDebug() << k_funcinfo << "setting encoding " << codec->name()

@@ -25,7 +25,7 @@
 
 static TDECmdLineOptions options[] =
 {
-  { "+filename", "the filename to test", 0 },
+  { "+filename", "the filename to test", nullptr },
   TDECmdLineLastOption
 };
 

@@ -64,8 +64,8 @@ TDE_EXPORT void kimgio_rgb_write(TQImageIO *io)
 
 SGIImage::SGIImage(TQImageIO *io) :
 	m_io(io),
-	m_starttab(0),
-	m_lengthtab(0)
+	m_starttab(nullptr),
+	m_lengthtab(nullptr)
 {
 	m_dev = io->ioDevice();
 	m_stream.setDevice(m_dev);

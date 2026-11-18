@@ -54,12 +54,12 @@ using namespace TDEIO;
 
 Connection::Connection()
 {
-    f_out = 0;
+    f_out = nullptr;
     fd_in = -1;
-    socket = 0;
-    notifier = 0;
-    receiver = 0;
-    member = 0;
+    socket = nullptr;
+    notifier = nullptr;
+    receiver = nullptr;
+    member = nullptr;
     m_suspended = false;
     tasks.setAutoDelete(true);
 }
@@ -86,9 +86,9 @@ void Connection::resume()
 void Connection::close()
 {
     delete notifier;
-    notifier = 0;
+    notifier = nullptr;
     delete socket;
-    socket = 0;
+    socket = nullptr;
 
     // TDESocket has already closed the file descriptor, but we need to
     // close the file-stream as well otherwise we leak memory. 
@@ -97,7 +97,7 @@ void Connection::close()
     // KDE4: fix this
     if (f_out)
        fclose(f_out);
-    f_out = 0;
+    f_out = nullptr;
     fd_in = -1;
     tasks.clear();
 }
@@ -131,7 +131,7 @@ void Connection::dequeue()
 void Connection::init(TDESocket *sock)
 {
     delete notifier;
-    notifier = 0;
+    notifier = nullptr;
 #ifdef Q_OS_UNIX //TODO: not yet available on WIN32
     delete socket;
     socket = sock;
@@ -151,7 +151,7 @@ void Connection::init(TDESocket *sock)
 void Connection::init(int _fd_in, int fd_out)
 {
     delete notifier;
-    notifier = 0;
+    notifier = nullptr;
     fd_in = _fd_in;
     f_out = KDE_fdopen( fd_out, "wb" );
     if (receiver && ( fd_in != -1 )) {
@@ -170,7 +170,7 @@ void Connection::connect(TQObject *_receiver, const char *_member)
     receiver = _receiver;
     member = _member;
     delete notifier;
-    notifier = 0;
+    notifier = nullptr;
     if (receiver && (fd_in != -1 )) {
 	notifier = new TQSocketNotifier(fd_in, TQSocketNotifier::Read);
         if ( m_suspended )
@@ -181,7 +181,7 @@ void Connection::connect(TQObject *_receiver, const char *_member)
 
 bool Connection::sendnow( int _cmd, const TQByteArray &data )
 {
-    if (f_out == 0) {
+    if (!f_out) {
 	return false;
     }
 
@@ -242,11 +242,11 @@ int Connection::read( int* _cmd, TQByteArray &data )
 
     char *p = buffer;
     while( *p == ' ' ) p++;
-    long int len = strtol( p, 0L, 16 );
+    long int len = strtol( p, nullptr, 16 );
 
     p = buffer + 7;
     while( *p == ' ' ) p++;
-    long int cmd = strtol( p, 0L, 16 );
+    long int cmd = strtol( p, nullptr, 16 );
 
     data.resize( len );
 

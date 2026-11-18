@@ -40,7 +40,7 @@ class TDEProcess;
 class TDEIO_EXPORT KDiskFreeSp : public TQObject
 {  TQ_OBJECT
 public:
-   KDiskFreeSp( TQObject *parent=0, const char *name=0 );
+   KDiskFreeSp( TQObject *parent=nullptr, const char *name=nullptr );
    /**
     * Destructor - this object autodeletes itself when it's done
     */

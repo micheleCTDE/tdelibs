@@ -149,7 +149,7 @@ bool KAppTreeListItem::isDirectory()
 // ----------------------------------------------------------------------
 
 TDEApplicationTree::TDEApplicationTree( TQWidget *parent )
-    : TDEListView( parent ), currentitem(0)
+    : TDEListView( parent ), currentitem(nullptr)
 {
     addColumn( i18n("Known Applications") );
     setRootIsDecorated( true );
@@ -175,7 +175,7 @@ bool TDEApplicationTree::isDirSel()
 
 static TQPixmap appIcon(const TQString &iconName)
 {
-    TQPixmap normal = TDEGlobal::iconLoader()->loadIcon(iconName, TDEIcon::Small, 0, TDEIcon::DefaultState, 0L, true);
+    TQPixmap normal = TDEGlobal::iconLoader()->loadIcon(iconName, TDEIcon::Small, 0, TDEIcon::DefaultState, nullptr, true);
     // make sure they are not larger than 20x20
     if (normal.width() > 20 || normal.height() > 20)
     {
@@ -290,7 +290,7 @@ void TDEApplicationTree::resizeEvent( TQResizeEvent * e)
 void TDEApplicationTree::cleanupTree()
 {
 	TQListViewItem *item=firstChild();
-	while(item!=0)
+	while(item != nullptr)
 	{
 		if(item->isExpandable())
 		{
@@ -390,9 +390,9 @@ void KOpenWithDlg::init( const TQString& _text, const TQString& _value )
   d = new KOpenWithDlgPrivate;
   bool bReadOnly = tdeApp && !tdeApp->authorize("shell_access");
   m_terminaldirty = false;
-  m_pTree = 0L;
-  m_pService = 0L;
-  d->curService = 0L;
+  m_pTree = nullptr;
+  m_pService = nullptr;
+  d->curService = nullptr;
 
   TQBoxLayout *topLayout = new TQVBoxLayout( this, KDialog::marginHint(),
           KDialog::spacingHint() );
@@ -475,7 +475,7 @@ void KOpenWithDlg::init( const TQString& _text, const TQString& _value )
 
   topLayout->addWidget(terminal);
 
-  TQBoxLayout* nocloseonexitLayout = new TQHBoxLayout( 0, 0, KDialog::spacingHint() );
+  TQBoxLayout* nocloseonexitLayout = new TQHBoxLayout( nullptr, 0, KDialog::spacingHint() );
   TQSpacerItem* spacer = new TQSpacerItem( 20, 0, TQSizePolicy::Fixed, TQSizePolicy::Minimum );
   nocloseonexitLayout->addItem( spacer );
 
@@ -501,7 +501,7 @@ void KOpenWithDlg::init( const TQString& _text, const TQString& _value )
     topLayout->addWidget(remember);
   }
   else
-    remember = 0L;
+    remember = nullptr;
 
   // Use KButtonBox for the aligning pushbuttons nicely
   KButtonBox* b = new KButtonBox( this );
@@ -531,7 +531,7 @@ void KOpenWithDlg::init( const TQString& _text, const TQString& _value )
 KOpenWithDlg::~KOpenWithDlg()
 {
     delete d;
-    d = 0;
+    d = nullptr;
 }
 
 // ----------------------------------------------------------------------
@@ -584,7 +584,7 @@ void KOpenWithDlg::slotTextChanged()
 {
     kdDebug(250)<<"KOpenWithDlg::slotTextChanged"<<endl;
     // Forget about the service
-    d->curService = 0L;
+    d->curService = nullptr;
     d->ok->setEnabled( !edit->url().isEmpty());
 }
 
@@ -686,7 +686,7 @@ void KOpenWithDlg::slotOK()
     kdDebug(250) << "Setting m_command to " << m_command << endl;
   }
   if ( m_pService && terminal->isChecked() != m_pService->terminal() )
-      m_pService = 0L; // It's not exactly this service we're running
+      m_pService = nullptr; // It's not exactly this service we're running
 
   bool bRemember = remember && remember->isChecked();
 
@@ -739,7 +739,7 @@ void KOpenWithDlg::slotOK()
       maxPreference = offerList.first().preference();
   }
 
-  TDEDesktopFile *desktop = 0;
+  TDEDesktopFile *desktop = nullptr;
   if (!oldPath.isEmpty() && (oldPath != newPath))
   {
      TDEDesktopFile orig(oldPath, true);
@@ -841,7 +841,7 @@ void KOpenWithDlg::accept()
 #ifndef KDE_NO_COMPAT
 bool KFileOpenWithHandler::displayOpenWithDialog( const KURL::List& urls )
 {
-    KOpenWithDlg l( urls, i18n("Open with:"), TQString::null, 0L );
+    KOpenWithDlg l( urls, i18n("Open with:"), TQString::null, nullptr );
     if ( l.exec() )
     {
       KService::Ptr service = l.service();

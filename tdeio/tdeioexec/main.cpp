@@ -51,17 +51,17 @@ static const char description[] =
 
 static TDECmdLineOptions options[] =
 {
-   { "tempfiles", I18N_NOOP("Treat URLs as local files and delete them afterwards"), 0 },
-   { "suggestedfilename <file name>", I18N_NOOP("Suggested file name for the downloaded file"), 0 },
-   { "+command", I18N_NOOP("Command to execute"), 0 },
-   { "+[URLs]", I18N_NOOP("URL(s) or local file(s) used for 'command'"), 0 },
+   { "tempfiles", I18N_NOOP("Treat URLs as local files and delete them afterwards"), nullptr },
+   { "suggestedfilename <file name>", I18N_NOOP("Suggested file name for the downloaded file"), nullptr },
+   { "+command", I18N_NOOP("Command to execute"), nullptr },
+   { "+[URLs]", I18N_NOOP("URL(s) or local file(s) used for 'command'"), nullptr },
    TDECmdLineLastOption
 };
 
 
 int jobCounter = 0;
 
-TQPtrList<TDEIO::Job>* jobList = 0L;
+TQPtrList<TDEIO::Job>* jobList = nullptr;
 
 KIOExec::KIOExec()
 {
@@ -83,7 +83,7 @@ KIOExec::KIOExec()
     {
         KURL url = args->url(i);
         // we need to map system:/ etc to make sure we get this right
-        url = TDEIO::NetAccess::mostLocalURL( url, 0 );
+        url = TDEIO::NetAccess::mostLocalURL( url, nullptr );
 
         //kdDebug() << "url=" << url.url() << " filename=" << url.fileName() << endl;
         // A local file, not an URL ?
@@ -99,9 +99,9 @@ KIOExec::KIOExec()
         else
         {
             if ( !url.isValid() )
-                KMessageBox::error( 0L, i18n( "The URL %1\nis malformed" ).arg( url.url() ) );
+                KMessageBox::error( nullptr, i18n( "The URL %1\nis malformed" ).arg( url.url() ) );
             else if ( tempfiles )
-                KMessageBox::error( 0L, i18n( "Remote URL %1\nnot allowed with --tempfiles switch" ).arg( url.url() ) );
+                KMessageBox::error( nullptr, i18n( "Remote URL %1\nnot allowed with --tempfiles switch" ).arg( url.url() ) );
             else
             // We must fetch the file
             {
@@ -140,7 +140,7 @@ KIOExec::KIOExec()
 
     counter = 0;
     if ( counter == expectedCounter )
-        slotResult( 0L );
+        slotResult( nullptr );
 }
 
 void KIOExec::slotResult( TDEIO::Job * job )
@@ -150,7 +150,7 @@ void KIOExec::slotResult( TDEIO::Job * job )
         // That error dialog would be queued, i.e. not immediate...
         //job->showErrorDialog();
         if ( (job->error() != TDEIO::ERR_USER_CANCELED) )
-            KMessageBox::error( 0L, job->errorString() );
+            KMessageBox::error( nullptr, job->errorString() );
 
         TQString path = static_cast<TDEIO::FileCopyJob*>(job)->destURL().path();
 
@@ -233,22 +233,22 @@ void KIOExec::slotRunApp()
         {
             if ( tempfiles )
             {
-                if ( KMessageBox::questionYesNo( 0L,
+                if ( KMessageBox::questionYesNo( nullptr,
                                                  i18n( "The supposedly temporary file\n%1\nhas been modified.\nDo you still want to delete it?" ).arg(dest.prettyURL()),
                                                  i18n( "File Changed" ), KStdGuiItem::del(), i18n("Do Not Delete") ) != KMessageBox::Yes )
                     continue; // don't delete the temp file
             }
             else if ( ! dest.isLocalFile() )  // no upload when it's already a local file
             {
-                if ( KMessageBox::questionYesNo( 0L,
+                if ( KMessageBox::questionYesNo( nullptr,
                                                  i18n( "The file\n%1\nhas been modified.\nDo you want to upload the changes?" ).arg(dest.prettyURL()),
                                                  i18n( "File Changed" ), i18n("Upload"), i18n("Do Not Upload") ) == KMessageBox::Yes )
                 {
                     kdDebug() << TQString(TQString("src='%1'  dest='%2'").arg(src).arg(dest.url())).ascii() << endl;
                     // Do it the synchronous way.
-                    if ( !TDEIO::NetAccess::upload( src, dest, 0 ) )
+                    if ( !TDEIO::NetAccess::upload( src, dest, nullptr ) )
                     {
-                        KMessageBox::error( 0L, TDEIO::NetAccess::lastErrorString() );
+                        KMessageBox::error( nullptr, TDEIO::NetAccess::lastErrorString() );
                         continue; // don't delete the temp file
                     }
                 }
@@ -274,11 +274,11 @@ int main( int argc, char **argv )
     TDEAboutData aboutData( "tdeioexec", I18N_NOOP("KIOExec"),
         VERSION, description, TDEAboutData::License_GPL,
         "(c) 1998-2000,2003 The KFM/Konqueror Developers");
-    aboutData.addAuthor("David Faure",0, "faure@kde.org");
-    aboutData.addAuthor("Stephan Kulow",0, "coolo@kde.org");
-    aboutData.addAuthor("Bernhard Rosenkraenzer",0, "bero@arklinux.org");
-    aboutData.addAuthor("Waldo Bastian",0, "bastian@kde.org");
-    aboutData.addAuthor("Oswald Buddenhagen",0, "ossi@kde.org");
+    aboutData.addAuthor("David Faure",nullptr, "faure@kde.org");
+    aboutData.addAuthor("Stephan Kulow",nullptr, "coolo@kde.org");
+    aboutData.addAuthor("Bernhard Rosenkraenzer",nullptr, "bero@arklinux.org");
+    aboutData.addAuthor("Waldo Bastian",nullptr, "bastian@kde.org");
+    aboutData.addAuthor("Oswald Buddenhagen",nullptr, "ossi@kde.org");
 
     TDECmdLineArgs::init( argc, argv, &aboutData );
     TDECmdLineArgs::addCmdLineOptions( options );

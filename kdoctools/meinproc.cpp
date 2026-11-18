@@ -51,7 +51,7 @@ void parseEntry(PairList &list, xmlNodePtr cur, int base)
 
     /* We don't care what the top level element name is */
     cur = cur->xmlChildrenNode;
-    while (cur != NULL) {
+    while (cur) {
 
         if ( cur->type == XML_TEXT_NODE ) {
             TQString words = TQString::fromUtf8( ( char* )cur->content );
@@ -74,16 +74,16 @@ void parseEntry(PairList &list, xmlNodePtr cur, int base)
 
 static TDECmdLineOptions options[] =
 {
-    { "stylesheet <xsl>",  I18N_NOOP( "Stylesheet to use" ), 0 },
-    { "stdout", I18N_NOOP( "Output whole document to stdout" ), 0 },
-    { "o", 0, 0 },
-    { "output <file>", I18N_NOOP("Output whole document to file" ), 0 },
-    { "htdig", I18N_NOOP( "Create a ht://dig compatible index" ), 0 },
-    { "check", I18N_NOOP( "Check the document for validity" ), 0 },
-    { "cache <file>", I18N_NOOP( "Create a cache file for the document" ), 0},
-    { "srcdir <dir>", I18N_NOOP( "Set the srcdir, for tdelibs" ), 0},
-    { "param <key>=<value>", I18N_NOOP( "Parameters to pass to the stylesheet" ), 0},
-    { "+xml", I18N_NOOP("The file to transform"), 0},
+    { "stylesheet <xsl>",  I18N_NOOP( "Stylesheet to use" ), nullptr },
+    { "stdout", I18N_NOOP( "Output whole document to stdout" ), nullptr },
+    { "o", nullptr, nullptr },
+    { "output <file>", I18N_NOOP("Output whole document to file" ), nullptr },
+    { "htdig", I18N_NOOP( "Create a ht://dig compatible index" ), nullptr },
+    { "check", I18N_NOOP( "Check the document for validity" ), nullptr },
+    { "cache <file>", I18N_NOOP( "Create a cache file for the document" ), nullptr},
+    { "srcdir <dir>", I18N_NOOP( "Set the srcdir, for tdelibs" ), nullptr},
+    { "param <key>=<value>", I18N_NOOP( "Parameters to pass to the stylesheet" ), nullptr},
+    { "+xml", I18N_NOOP("The file to transform"), nullptr},
     TDECmdLineLastOption // End of options.
 };
 
@@ -146,7 +146,7 @@ int main(int argc, char **argv) {
 #endif
         TQFileInfo file( TQFile::decodeName(args->arg( 0 )) );
 #if !defined(PATH_MAX) && defined(__GLIBC__)
-        if ( !(pwd_buffer = getcwd( NULL, 0 ) ) )
+        if ( !(pwd_buffer = getcwd( nullptr, 0 ) ) )
 #else
         if ( !getcwd( pwd_buffer, sizeof(pwd_buffer) - 1 ) )
 #endif
@@ -224,7 +224,7 @@ int main(int argc, char **argv) {
             params.append( tqstrdup( tuple.mid( ch + 1 ) )  );
         }
     }
-    params.append( NULL );
+    params.append( nullptr );
 
     bool index = args->isSet( "htdig" );
     TQString tss = args->getOption( "stylesheet" );
@@ -239,7 +239,7 @@ int main(int argc, char **argv) {
         xsltStylesheetPtr style_sheet =
             xsltParseStylesheetFile((const xmlChar *)tss.latin1());
 
-        if (style_sheet != NULL) {
+        if (style_sheet) {
 
             xmlDocPtr doc = xmlParseFile( TQFile::encodeName( args->arg( 0 ) ) );
 
@@ -247,7 +247,7 @@ int main(int argc, char **argv) {
 
             xmlFreeDoc(doc);
             xsltFreeStylesheet(style_sheet);
-            if (res != NULL) {
+            if (res) {
                 xmlNodePtr cur = xmlDocGetRootElement(res);
                 if (!cur || xmlStrcmp(cur->name, (const xmlChar *) "entry")) {
                     fprintf(stderr,"document of the wrong type, root node != entry");

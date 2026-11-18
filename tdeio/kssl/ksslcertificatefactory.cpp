@@ -35,9 +35,9 @@ KSSLCertificateFactory::generateSelfSigned(KSSLKeyType /*keytype*/) {
   int rc;
 
   // FIXME: generate the private key
-  if (keytype == KEYTYPE_UNKNOWN || (key=EVP_PKEY_new()) == NULL) {
+  if (keytype == KEYTYPE_UNKNOWN || !(key=EVP_PKEY_new())) {
     X509_NAME_free(x509name);
-    return NULL;
+    return nullptr;
   }
 
   switch(keytype) {
@@ -50,7 +50,7 @@ KSSLCertificateFactory::generateSelfSigned(KSSLKeyType /*keytype*/) {
   case KEYTYPE_DSA:
     if (!DSA_generate_key(dsa_params)) goto end;
     if (!EVP_PKEY_assign_DSA(pkey,dsa_params)) goto end;
-    dsa_params=NULL; 
+    dsa_params=nullptr;
     if (pkey->type == EVP_PKEY_DSA)
       digest=EVP_dss1();
     break;
@@ -69,13 +69,13 @@ KSSLCertificateFactory::generateSelfSigned(KSSLKeyType /*keytype*/) {
   if (rc != 0) {
     X509_free(x509);
     X509_NAME_free(x509name);
-    return NULL;
+    return nullptr;
   }
   rc = X509_set_subject_name(x509, x509name);
   if (rc != 0) {
     X509_free(x509);
     X509_NAME_free(x509name);
-    return NULL;
+    return nullptr;
   }
   ASN1_INTEGER_set(X509_get_serialNumber(*x509), 0);
 
@@ -85,38 +85,38 @@ KSSLCertificateFactory::generateSelfSigned(KSSLKeyType /*keytype*/) {
   beforeafter = ASN1_UTCTIME_new();
   if (!X509_gmtime_adj(beforeafter, -60*60*24)) {     // yesterday
     X509_free(x509);
-    return NULL;
+    return nullptr;
   }
   if (!X509_set_notBefore(x509, beforeafter)) {
     X509_free(x509);
-    return NULL;
+    return nullptr;
   }
   if (!X509_gmtime_adj(beforeafter, 60*60*24*364)) {  // a year from yesterday
     X509_free(x509);
-    return NULL;
+    return nullptr;
   }
   if (!X509_set_notAfter(x509, beforeafter)) {
     X509_free(x509);
-    return NULL;
+    return nullptr;
   }
   ASN1_UTCTIME_free(beforeafter);
 
   if (!X509_set_pubkey(x509, key)) {
     X509_free(x509);
-    return NULL;
+    return nullptr;
   }
 
   rc = X509_sign(x509, key, EVP_sha1());
   if (rc != 0) {
     X509_free(x509);
-    return NULL;
+    return nullptr;
   }
 
   newCert = new KSSLCertificate;
   newCert->setCert(x509);
   return newCert;  
 #else
-  return NULL;
+  return nullptr;
 #endif
 }
 

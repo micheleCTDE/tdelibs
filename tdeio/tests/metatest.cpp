@@ -11,18 +11,18 @@
 
  static TDECmdLineOptions options[] = 
   {
-     { "+file", "File name", 0 },
-     { "addgroup ", "Add a group to a file", 0},
-     { "removegroup ", "Remove a group from a file", 0},
-     { "removeitem ", "Remove the item from --group from a file", 0},
-     { "group ", "Specify a group to work on", 0},
-     { "validator", "Create a validator for an item and show its class", 0},
-     { "item ", "Specify an item to work on", 0},
-     { "add ", "Add the --item to the --group and set the value", 0},
-     { "autogroupadd", "Automatically add a group if none is found", 0},
-     { "set ", "Set the value of --item in --group", 0},
-     { "groups",  "list the groups of this file", 0 },
-     { "mimetypeinfo ", "the mimetype info for a mimetype", 0 },
+     { "+file", "File name", nullptr },
+     { "addgroup ", "Add a group to a file", nullptr},
+     { "removegroup ", "Remove a group from a file", nullptr},
+     { "removeitem ", "Remove the item from --group from a file", nullptr},
+     { "group ", "Specify a group to work on", nullptr},
+     { "validator", "Create a validator for an item and show its class", nullptr},
+     { "item ", "Specify an item to work on", nullptr},
+     { "add ", "Add the --item to the --group and set the value", nullptr},
+     { "autogroupadd", "Automatically add a group if none is found", nullptr},
+     { "set ", "Set the value of --item in --group", nullptr},
+     { "groups",  "list the groups of this file", nullptr },
+     { "mimetypeinfo ", "the mimetype info for a mimetype", nullptr },
      TDECmdLineLastOption
   };
   
@@ -308,7 +308,7 @@ int main( int argc, char **argv )
     
     if (thumbitem.isValid() && thumbitem.value().canCast(TQVariant::Image))
     {
-        TQLabel* label = new TQLabel(0);
+        TQLabel* label = new TQLabel(nullptr);
         app.setMainWidget(label);
         TQPixmap pix;
         pix.convertFromImage(thumbitem.value().toImage());

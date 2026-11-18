@@ -38,7 +38,7 @@
 KFileShare::Authorization KFileShare::s_authorization = NotInitialized;
 //TQStringList* KFileShare::s_shareList = 0L;
 //static KStaticDeleter<TQStringList> sdShareList;
-TQMap<TQString,TQString>* KFileShare::s_shareMap = 0L;
+TQMap<TQString,TQString>* KFileShare::s_shareMap = nullptr;
 static KStaticDeleter<TQMap<TQString,TQString> > sdShareMap;
 
 KFileShare::ShareMode KFileShare::s_shareMode;
@@ -67,7 +67,7 @@ KFileSharePrivate::~KFileSharePrivate()
   KDirWatch::self()->removeFile(FILESHARECONF);
 }
 
-KFileSharePrivate *KFileSharePrivate::_self=0L;
+KFileSharePrivate *KFileSharePrivate::_self=nullptr;
 
 static KStaticDeleter<KFileSharePrivate> kstFileShare;
 

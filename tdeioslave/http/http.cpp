@@ -229,7 +229,7 @@ HTTPProtocol::HTTPProtocol( const TQCString &protocol, const TQCString &pool,
   m_bProxyAuthValid = false;
 
   m_iSize = NO_SIZE;
-  m_lineBufUnget = 0;
+  m_lineBufUnget = nullptr;
 
   m_protocol = protocol;
 
@@ -2199,7 +2199,7 @@ bool HTTPProtocol::httpOpen()
     return false;
   }
 
-  m_request.fcache = 0;
+  m_request.fcache = nullptr;
   m_request.bCachedRead = false;
   m_request.bCachedWrite = false;
   m_request.bMustRevalidate = false;
@@ -2219,7 +2219,7 @@ bool HTTPProtocol::httpOpen()
      {
         if (m_request.fcache)
           fclose(m_request.fcache);
-        m_request.fcache = 0;
+        m_request.fcache = nullptr;
      }
      if ((m_request.cache == TDEIO::CC_CacheOnly) || (m_request.cache == TDEIO::CC_Cache))
         m_request.bMustRevalidate = false;
@@ -3095,7 +3095,7 @@ try_again:
          {
             TQString age = cacheControl.mid(8).stripWhiteSpace();
             if (!age.isNull())
-              maxAge = STRTOLL(age.latin1(), 0, 10);
+              maxAge = STRTOLL(age.latin1(), nullptr, 10);
          }
       }
       hasCacheDirective = true;
@@ -3105,7 +3105,7 @@ try_again:
     else if (strncasecmp(buf, "Content-length:", 15) == 0) {
       char* len = trimLead(buf + 15);
       if (len)
-        m_iSize = STRTOLL(len, 0, 10);
+        m_iSize = STRTOLL(len, nullptr, 10);
     }
 
     else if (strncasecmp(buf, "Content-location:", 17) == 0) {
@@ -3495,7 +3495,7 @@ try_again:
       maxAge -= currentAge;
     if (maxAge <=0)
       maxAge = 0;
-    expireDate = time(0) + maxAge;
+    expireDate = time(nullptr) + maxAge;
   }
 
   if (!expireDate)
@@ -3508,13 +3508,13 @@ try_again:
     {
        long diff = static_cast<long>(difftime(dateHeader, lastModifiedDate));
        if (diff < 0)
-          expireDate = time(0) + 1;
+          expireDate = time(nullptr) + 1;
        else
-          expireDate = time(0) + (diff / 10);
+          expireDate = time(nullptr) + (diff / 10);
     }
     else
     {
-       expireDate = time(0) + DEFAULT_CACHE_EXPIRE;
+       expireDate = time(nullptr) + DEFAULT_CACHE_EXPIRE;
     }
   }
 
@@ -3544,7 +3544,7 @@ try_again:
       // Yippie, we can use the cached version.
       // Update the cache with new "Expire" headers.
       fclose(m_request.fcache);
-      m_request.fcache = 0;
+      m_request.fcache = nullptr;
       updateExpireDate( expireDate, true );
       m_request.fcache = checkCacheEntry( ); // Re-read cache entry
 
@@ -3562,7 +3562,7 @@ try_again:
      {
        // Validation failed. Close cache.
        fclose(m_request.fcache);
-       m_request.fcache = 0;
+       m_request.fcache = nullptr;
      }
   }
 
@@ -3837,7 +3837,7 @@ try_again:
     TQString tmp;
     tmp.setNum(expireDate);
     setMetaData("expire-date", tmp);
-    tmp.setNum(time(0)); // Cache entry will be created shortly.
+    tmp.setNum(time(nullptr)); // Cache entry will be created shortly.
     setMetaData("cache-creation-date", tmp);
   }
 
@@ -3994,7 +3994,7 @@ void HTTPProtocol::httpClose( bool keepAlive )
   if (m_request.fcache)
   {
      fclose(m_request.fcache);
-     m_request.fcache = 0;
+     m_request.fcache = nullptr;
      if (m_request.bCachedWrite)
      {
         TQString filename = m_request.cef + ".new";
@@ -4167,7 +4167,7 @@ int HTTPProtocol::readChunked()
      }
      #endif
 
-     long long trunkSize = STRTOLL(m_bufReceive.data(), 0, 16);
+     long long trunkSize = STRTOLL(m_bufReceive.data(), nullptr, 16);
      if (trunkSize < 0)
      {
         kdDebug(7113) << "(" << m_pid << ") Negative chunk size" << endl;
@@ -4440,7 +4440,7 @@ bool HTTPProtocol::readBody( bool dataInternal /* = false */ )
   m_cpMimeBuffer = false;
   m_mimeTypeBuffer.resize(0);
   struct timeval last_tv;
-  gettimeofday( &last_tv, 0L );
+  gettimeofday( &last_tv, nullptr );
 
   HTTPFilterChain chain;
 
@@ -4466,7 +4466,7 @@ bool HTTPProtocol::readBody( bool dataInternal /* = false */ )
   // any transfer-encoding applied to the message-body. If the message is
   // received with a transfer-encoding, that encoding MUST be removed
   // prior to checking the Content-MD5 value against the received entity.
-  HTTPFilterMD5 *md5Filter = 0;
+  HTTPFilterMD5 *md5Filter = nullptr;
   if ( useMD5 )
   {
      md5Filter = new HTTPFilterMD5;
@@ -4688,7 +4688,7 @@ void HTTPProtocol::cacheUpdate( const KURL& url, bool no_cache, time_t expireDat
      if (m_request.fcache)
      {
        fclose(m_request.fcache);
-       m_request.fcache = 0;
+       m_request.fcache = nullptr;
        ::unlink( TQFile::encodeName(m_request.cef) );
      }
   }
@@ -4756,7 +4756,7 @@ FILE* HTTPProtocol::checkCacheEntry( bool readWrite)
 
    FILE *fs = fopen( TQFile::encodeName(CEF), mode); // Open for reading and writing
    if (!fs)
-      return 0;
+      return nullptr;
 
    char buffer[401];
    bool ok = true;
@@ -4768,7 +4768,7 @@ FILE* HTTPProtocol::checkCacheEntry( bool readWrite)
       ok = false;
 
    time_t date;
-   time_t currentDate = time(0);
+   time_t currentDate = time(nullptr);
 
    // URL
    if (ok && (!fgets(buffer, 400, fs)))
@@ -4789,7 +4789,7 @@ FILE* HTTPProtocol::checkCacheEntry( bool readWrite)
       ok = false;
    if (ok)
    {
-      date = (time_t) strtoul(buffer, 0, 10);
+      date = (time_t) strtoul(buffer, nullptr, 10);
       m_request.creationDate = date;
       if (m_maxCacheAge && (difftime(currentDate, date) > m_maxCacheAge))
       {
@@ -4806,7 +4806,7 @@ FILE* HTTPProtocol::checkCacheEntry( bool readWrite)
    {
       if (m_request.cache == CC_Verify)
       {
-         date = (time_t) strtoul(buffer, 0, 10);
+         date = (time_t) strtoul(buffer, nullptr, 10);
          // After the expire date we need to revalidate.
          if (!date || difftime(currentDate, date) >= 0)
             m_request.bMustRevalidate = true;
@@ -4840,7 +4840,7 @@ FILE* HTTPProtocol::checkCacheEntry( bool readWrite)
 
    fclose(fs);
    unlink( TQFile::encodeName(CEF));
-   return 0;
+   return nullptr;
 }
 
 void HTTPProtocol::updateExpireDate(time_t expireDate, bool updateCreationDate)
@@ -4862,7 +4862,7 @@ void HTTPProtocol::updateExpireDate(time_t expireDate, bool updateCreationDate)
         long cacheCreationDateOffset = ftell(fs);
         if (ok && !fgets(buffer, 400, fs))
             ok = false;
-        creationDate = strtoul(buffer, 0, 10);
+        creationDate = strtoul(buffer, nullptr, 10);
         if (!creationDate)
             ok = false;
 
@@ -4871,7 +4871,7 @@ void HTTPProtocol::updateExpireDate(time_t expireDate, bool updateCreationDate)
            if (!ok || fseek(fs, cacheCreationDateOffset, SEEK_SET))
               return;
            TQString date;
-           date.setNum( time(0) );
+           date.setNum( time(nullptr) );
            date = date.leftJustify(16);
            fputs(date.latin1(), fs);      // Creation date
            fputc('\n', fs);
@@ -4928,7 +4928,7 @@ void HTTPProtocol::createCacheEntry( const TQString &mimetype, time_t expireDate
    fputc('\n', m_request.fcache);
 
    TQString date;
-   m_request.creationDate = time(0);
+   m_request.creationDate = time(nullptr);
    date.setNum( m_request.creationDate );
    date = date.leftJustify(16);
    fputs(date.latin1(), m_request.fcache);      // Creation date
@@ -4966,7 +4966,7 @@ void HTTPProtocol::writeCacheEntry( const char *buffer, int nbytes)
    {
       kdWarning(7113) << "(" << m_pid << ") writeCacheEntry: writing " << nbytes << " bytes failed." << endl;
       fclose(m_request.fcache);
-      m_request.fcache = 0;
+      m_request.fcache = nullptr;
       TQString filename = m_request.cef + ".new";
       ::unlink( TQFile::encodeName(filename) );
       return;
@@ -4977,7 +4977,7 @@ void HTTPProtocol::writeCacheEntry( const char *buffer, int nbytes)
       kdDebug(7113) << "writeCacheEntry: File size reaches " << file_pos
                     << "Kb, exceeds cache limits. (" << m_maxCacheSize << "Kb)" << endl;
       fclose(m_request.fcache);
-      m_request.fcache = 0;
+      m_request.fcache = nullptr;
       TQString filename = m_request.cef + ".new";
       ::unlink( TQFile::encodeName(filename) );
       return;
@@ -4988,7 +4988,7 @@ void HTTPProtocol::closeCacheEntry()
 {
    TQString filename = m_request.cef + ".new";
    int result = fclose( m_request.fcache);
-   m_request.fcache = 0;
+   m_request.fcache = nullptr;
    if (result == 0)
    {
       if (::rename( TQFile::encodeName(filename), TQFile::encodeName(m_request.cef)) == 0)
@@ -5026,14 +5026,14 @@ void HTTPProtocol::cleanCache()
    }
    else
    {
-      time_t age = (time_t) difftime( time(0), stat_buf.st_mtime );
+      time_t age = (time_t) difftime( time(nullptr), stat_buf.st_mtime );
       if (age > maxAge) //
         doClean = true;
    }
    if (doClean)
    {
       // Touch file.
-      utime(TQFile::encodeName(cleanFile), 0);
+      utime(TQFile::encodeName(cleanFile), nullptr);
       TDEApplication::startServiceByDesktopPath("http_cache_cleaner.desktop");
    }
 }
@@ -5557,7 +5557,7 @@ TQString HTTPProtocol::createNegotiateAuth()
   major_status = gss_import_name(&minor_status, &input_token,
                                  GSS_C_NT_HOSTBASED_SERVICE, &server);
 
-  input_token.value = NULL;
+  input_token.value = nullptr;
   input_token.length = 0;
 
   if (GSS_ERROR(major_status)) {
@@ -5571,8 +5571,8 @@ TQString HTTPProtocol::createNegotiateAuth()
                                       &ctx, server, mech_oid,
                                       req_flags, GSS_C_INDEFINITE,
                                       GSS_C_NO_CHANNEL_BINDINGS,
-                                      GSS_C_NO_BUFFER, NULL, &output_token,
-                                      NULL, NULL);
+                                      GSS_C_NO_BUFFER, nullptr, &output_token,
+                                      nullptr, nullptr);
 
 
   if (GSS_ERROR(major_status) || (output_token.length == 0)) {

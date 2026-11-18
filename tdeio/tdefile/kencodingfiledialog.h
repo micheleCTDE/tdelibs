@@ -85,7 +85,7 @@ public:
                     const TQString& encoding = TQString::null,
 		    const TQString& filter = TQString::null,
 		    const TQString& caption = TQString::null, KFileDialog::OperationMode type = KFileDialog::Opening,
-                    TQWidget *parent= 0, const char *name="", bool modal = true);
+                    TQWidget *parent= nullptr, const char *name="", bool modal = true);
     /**
      * Destructs the file dialog.
      */
@@ -128,7 +128,7 @@ public:
     static Result getOpenFileNameAndEncoding(const TQString& encoding=TQString::null,
    				   const TQString& startDir= TQString::null,
 				   const TQString& filter= TQString::null,
-				   TQWidget *parent= 0,
+				   TQWidget *parent= nullptr,
 				   const TQString& caption = TQString::null);
 
     /**
@@ -160,7 +160,7 @@ public:
     static Result getOpenFileNamesAndEncoding(const TQString& encoding=TQString::null,
 					const TQString& startDir= TQString::null,
 					const TQString& filter= TQString::null,
-					TQWidget *parent = 0,
+					TQWidget *parent = nullptr,
 					const TQString& caption= TQString::null);
 
     /**
@@ -192,7 +192,7 @@ public:
     static Result getOpenURLAndEncoding(const TQString& encoding=TQString::null,
 			   const TQString& startDir = TQString::null,
 			   const TQString& filter= TQString::null,
-			   TQWidget *parent= 0,
+			   TQWidget *parent= nullptr,
 			   const TQString& caption = TQString::null);
 
 
@@ -227,7 +227,7 @@ public:
     static Result getOpenURLsAndEncoding(const TQString& encoding=TQString::null,
 				  const TQString& startDir= TQString::null,
 				  const TQString& filter= TQString::null,
-				  TQWidget *parent = 0,
+				  TQWidget *parent = nullptr,
 				  const TQString& caption= TQString::null);
 
 
@@ -263,7 +263,7 @@ public:
     static Result getSaveFileNameAndEncoding(const TQString& encoding=TQString::null,
 				   const TQString& startDir=TQString::null,
 				   const TQString& filter= TQString::null,
-				   TQWidget *parent= 0,
+				   TQWidget *parent= nullptr,
 				   const TQString& caption = TQString::null);
 
 
@@ -298,7 +298,7 @@ public:
     static Result getSaveURLAndEncoding(const TQString& encoding=TQString::null,
 			   const TQString& startDir= TQString::null,
 			   const TQString& filter= TQString::null,
-			   TQWidget *parent= 0,
+			   TQWidget *parent= nullptr,
 			   const TQString& caption = TQString::null);
 
 

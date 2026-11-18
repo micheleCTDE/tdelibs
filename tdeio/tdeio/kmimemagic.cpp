@@ -170,7 +170,7 @@ int KMimeMagic::apprentice( const TQString& magicfile ) {
 	TQString maindatabase = magicfile;
 	if (maindatabase == "") {
 #ifdef HAVE_LIBMAGIC_GETPATH
-		maindatabase = magic_getpath(0, FILE_LOAD);
+		maindatabase = magic_getpath(nullptr, FILE_LOAD);
 #else
 		maindatabase = TQString(LIBMAGIC_PATH);
 #endif
@@ -236,10 +236,10 @@ void KMimeMagic::init( const TQString& _configfile ) {
 
 	/* initialize libmagic */
 	conf->magic = magic_open(MAGIC_MIME_TYPE);
-	magicResult = NULL;
+	magicResult = nullptr;
 	conf->followLinks = false;
 
-        conf->utimeConf = 0L; // created on demand
+        conf->utimeConf = nullptr; // created on demand
 	/* on the first time through we read the magic file */
 	result = apprentice(_configfile);
 	if (result == -1) {

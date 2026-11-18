@@ -28,7 +28,7 @@
 using namespace TDEIO;
 
 SpeedTest::SpeedTest( const KURL & url )
-    : TQObject(0, "speed")
+    : TQObject(nullptr, "speed")
 {
     Job *job = listRecursive( url );
     //Job *job = del( KURL("file:" + TQDir::currentDirPath()) ); DANGEROUS !
@@ -59,7 +59,7 @@ void SpeedTest::finished(Job*) {
 
 static TDECmdLineOptions options[] =
 {
-  { "+[URL]", "the URL to list", 0 },
+  { "+[URL]", "the URL to list", nullptr },
   TDECmdLineLastOption
 };
 

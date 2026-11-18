@@ -89,7 +89,7 @@ void KOperaBookmarkImporter::parseOperaBookmarks( )
 
 TQString KOperaBookmarkImporter::operaBookmarksFile()
 {
-   static KOperaBookmarkImporterImpl *p = 0;
+   static KOperaBookmarkImporterImpl *p = nullptr;
    if (!p) 
        p = new KOperaBookmarkImporterImpl; 
    return p->findDefaultLocation();

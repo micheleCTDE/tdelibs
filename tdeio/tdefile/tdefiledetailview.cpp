@@ -47,7 +47,7 @@
 class KFileDetailView::KFileDetailViewPrivate
 {
 public:
-   KFileDetailViewPrivate() : dropItem(0)
+   KFileDetailViewPrivate() : dropItem(nullptr)
    { }
 
    KFileListViewItem *dropItem;
@@ -166,7 +166,7 @@ KFileItem * KFileDetailView::currentFileItem() const
     if ( current )
         return current->fileInfo();
 
-    return 0L;
+    return nullptr;
 }
 
 void KFileDetailView::clearSelection()
@@ -191,7 +191,7 @@ void KFileDetailView::invertSelection()
 void KFileDetailView::slotActivateMenu (TQListViewItem *item,const TQPoint& pos )
 {
     if ( !item ) {
-        sig->activateMenu( 0, pos );
+        sig->activateMenu( nullptr, pos );
         return;
     }
     KFileListViewItem *i = (KFileListViewItem*) item;
@@ -464,7 +464,7 @@ void KFileDetailView::ensureItemVisible( const KFileItem *i )
 // we're in multiselection mode
 void KFileDetailView::slotSelectionChanged()
 {
-    sig->highlightFile( 0L );
+    sig->highlightFile( nullptr );
 }
 
 KFileItem * KFileDetailView::firstFileItem() const
@@ -472,7 +472,7 @@ KFileItem * KFileDetailView::firstFileItem() const
     KFileListViewItem *item = static_cast<KFileListViewItem*>( firstChild() );
     if ( item )
         return item->fileInfo();
-    return 0L;
+    return nullptr;
 }
 
 KFileItem * KFileDetailView::nextItem( const KFileItem *fileItem ) const
@@ -482,7 +482,7 @@ KFileItem * KFileDetailView::nextItem( const KFileItem *fileItem ) const
         if ( item && item->itemBelow() )
             return ((KFileListViewItem*) item->itemBelow())->fileInfo();
         else
-            return 0L;
+            return nullptr;
     }
     else
         return firstFileItem();
@@ -495,7 +495,7 @@ KFileItem * KFileDetailView::prevItem( const KFileItem *fileItem ) const
         if ( item && item->itemAbove() )
             return ((KFileListViewItem*) item->itemAbove())->fileInfo();
         else
-            return 0L;
+            return nullptr;
     }
     else
         return firstFileItem();
@@ -598,7 +598,7 @@ void KFileDetailView::contentsDragEnterEvent( TQDragEnterEvent *e )
     }
     else
     {
-       d->dropItem = 0;
+       d->dropItem = nullptr;
        d->autoOpenTimer.stop();
     }
 }
@@ -624,20 +624,20 @@ void KFileDetailView::contentsDragMoveEvent( TQDragMoveEvent *e )
     }
     else
     {
-       d->dropItem = 0;
+       d->dropItem = nullptr;
        d->autoOpenTimer.stop();
     }
 }
 
 void KFileDetailView::contentsDragLeaveEvent( TQDragLeaveEvent * )
 {
-    d->dropItem = 0;
+    d->dropItem = nullptr;
     d->autoOpenTimer.stop();
 }
 
 void KFileDetailView::contentsDropEvent( TQDropEvent *e )
 {
-    d->dropItem = 0;
+    d->dropItem = nullptr;
     d->autoOpenTimer.stop();
 
     if ( ! acceptDrag( e ) ) { // can we decode this ?
@@ -647,7 +647,7 @@ void KFileDetailView::contentsDropEvent( TQDropEvent *e )
     e->acceptAction();     // Yes
 
     KFileListViewItem *item = dynamic_cast<KFileListViewItem*>(itemAt( contentsToViewport( e->pos() ) ));
-    KFileItem * fileItem = 0;
+    KFileItem * fileItem = nullptr;
     if (item)
         fileItem = item->fileInfo();
 

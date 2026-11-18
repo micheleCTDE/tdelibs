@@ -147,7 +147,7 @@ int FileProtocol::setACL( const char *path, mode_t perm, bool directoryDefault )
     const TQString defaultACLString = metaData( "DEFAULT_ACL_STRING" );
     // Empty strings mean leave as is
     if ( !ACLString.isEmpty() ) {
-        acl_t acl = 0;
+        acl_t acl = nullptr;
         if ( ACLString == "ACL_DELETE" ) {
             // user told us to delete the extended ACL, so let's write only
             // the minimal (UNIX permission bits) part
@@ -686,7 +686,7 @@ void FileProtocol::copy( const KURL &src, const KURL &dest,
     if ( acl && !isExtendedACL( acl ) ) {
         kdDebug(7101) << _dest.data() << " doesn't have extended ACL" << endl;
         acl_free( acl );
-        acl = NULL;
+        acl = nullptr;
     }
 #endif
     totalSize( buff_src.st_size );
@@ -1196,11 +1196,11 @@ void FileProtocol::listDir( const KURL& url)
 	return;
     }
 
-    DIR *dp = 0L;
+    DIR *dp = nullptr;
     KDE_struct_dirent *ep;
 
     dp = opendir( _path.data() );
-    if ( dp == 0 ) {
+    if ( !dp ) {
         switch (errno)
         {
 #ifdef ENOMEDIUM
@@ -1221,7 +1221,7 @@ void FileProtocol::listDir( const KURL& url)
     // files where TQFile::encodeName(TQFile::decodeName(a)) != a.
     TQStrList entryNames;
 
-    while ( ( ep = KDE_readdir( dp ) ) != 0L ) {
+    while (( ep = KDE_readdir( dp ) ) != nullptr) {
 	entryNames.append( ep->d_name );
     }
 
@@ -1237,7 +1237,7 @@ void FileProtocol::listDir( const KURL& url)
        to see for the user what the problem would be */
 #if !defined(PATH_MAX) && defined(__GLIBC__)
     char *path_buffer;
-    path_buffer = getcwd(NULL, 0);
+    path_buffer = getcwd(nullptr, 0);
 #else
     char path_buffer[PATH_MAX];
     (void) getcwd(path_buffer, PATH_MAX - 1);
@@ -1537,7 +1537,7 @@ void FileProtocol::unmount( const TQString& _point )
 		kdDebug(7101) << "VOLMGT: looking for "
 			<< _point.local8Bit() << endl;
 
-		if( (mnttab = KDE_fopen( MNTTAB, "r" )) == NULL ) {
+		if(!(mnttab = KDE_fopen( MNTTAB, "r" ))) {
 			err = "couldn't open mnttab";
 			kdDebug(7101) << "VOLMGT: " << err << endl;
 			error( TDEIO::ERR_COULD_NOT_UNMOUNT, err );
@@ -1550,7 +1550,7 @@ void FileProtocol::unmount( const TQString& _point )
 		 *  media_findname() won't work in this case), we have to
 		 *  look ourselves...
 		 */
-		devname = NULL;
+		devname = nullptr;
 		rewind( mnttab );
 		while( getmntent( mnttab, &mnt ) == 0 ) {
 			if( strcmp( _point.local8Bit(), mnt.mnt_mountp ) == 0 ){
@@ -1560,7 +1560,7 @@ void FileProtocol::unmount( const TQString& _point )
 		}
 		fclose( mnttab );
 
-		if( devname == NULL ) {
+		if( !devname ) {
 			err = "not in mnttab";
 			kdDebug(7101) << "VOLMGT: "
 				<< TQFile::encodeName(_point).data()
@@ -1797,7 +1797,7 @@ static TQString testLogFile( const char *_filename )
     }
 
     FILE * f = KDE_fopen( _filename, "rb" );
-    if ( f == 0L ) {
+    if ( !f ) {
 	unlink( _filename );
 	result = i18n("Could not read %1").arg(TQFile::decodeName(_filename));
 	return result;
@@ -1805,9 +1805,9 @@ static TQString testLogFile( const char *_filename )
 
     result = "";
     const char *p = "";
-    while ( p != 0L ) {
+    while ( p ) {
 	p = fgets( buffer, sizeof(buffer)-1, f );
-	if ( p != 0L )
+	if ( p )
 	    result += TQString::fromLocal8Bit(buffer);
     }
 
@@ -1827,12 +1827,12 @@ static TQString testLogFile( const char *_filename )
 
 static bool isExtendedACL( acl_t acl )
 {
-    return ( acl_equiv_mode( acl, 0 ) != 0 );
+    return ( acl_equiv_mode( acl, nullptr ) != 0 );
 }
 
 static TQString aclAsString(  acl_t acl )
 {
-    char *aclString = acl_to_text( acl, 0 );
+    char *aclString = acl_to_text( acl, nullptr );
     TQString ret = TQString::fromLatin1( aclString );
     acl_free( (void*)aclString );
     return ret;
@@ -1845,15 +1845,15 @@ static void appendACLAtoms( const TQCString & path, UDSEntry& entry, mode_t type
     if ( acl_extended_file( path.data() ) == 0 ) return;
 #endif
 
-    acl_t acl = 0;
-    acl_t defaultAcl = 0;
+    acl_t acl = nullptr;
+    acl_t defaultAcl = nullptr;
     UDSAtom atom;
     bool isDir = S_ISDIR( type );
     // do we have an acl for the file, and/or a default acl for the dir, if it is one?
     if ( ( acl = acl_get_file( path.data(), ACL_TYPE_ACCESS ) ) ) {
         if ( !isExtendedACL( acl ) ) {
             acl_free( acl );
-            acl = 0;
+            acl = nullptr;
         }
     }
 

@@ -93,7 +93,7 @@ KBookmarkImporterBase* KBookmarkImporterBase::factory( const TQString &type )
   else if (type == "opera")
     return new KOperaBookmarkImporterImpl;
   else 
-    return 0;
+    return nullptr;
 }
 
 #include <kbookmarkimporter.moc>

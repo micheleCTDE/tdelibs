@@ -68,7 +68,7 @@ public:
      *                  Set this to 0L if you want to add all events yourself with
      * addApplicationEvents().
      */
-    KNotifyDialog( TQWidget *parent = 0, const char *name = 0,
+    KNotifyDialog( TQWidget *parent = nullptr, const char *name = nullptr,
                    bool modal = true,
                    const TDEAboutData *aboutData =
                    TDEGlobal::instance()->aboutData() );
@@ -87,7 +87,7 @@ public:
      * @see exec for the return values.
      * @return The value of TQDialog::exec()
      */
-    static int configure( TQWidget *parent = 0, const char *name = 0,
+    static int configure( TQWidget *parent = nullptr, const char *name = nullptr,
                           const TDEAboutData *aboutData = TDEGlobal::instance()->aboutData() );
 
     /**
@@ -191,7 +191,7 @@ namespace KNotify
         TQ_OBJECT
 
     public:
-        KNotifyWidget( TQWidget* parent = 0, const char* name = 0,
+        KNotifyWidget( TQWidget* parent = nullptr, const char* name = nullptr,
                        bool handleAllApps = false );
         ~KNotifyWidget();
 
@@ -273,7 +273,7 @@ namespace KNotify
         static TQString makeRelative( const TQString& );
         void addToView( const EventList& events );
         void widgetChanged( TQListViewItem *item,
-                            int what, bool on, TQWidget *buddy = 0L );
+                            int what, bool on, TQWidget *buddy = nullptr );
         void selectItem( TQListViewItem *item );
 
         ApplicationList m_visibleApps;

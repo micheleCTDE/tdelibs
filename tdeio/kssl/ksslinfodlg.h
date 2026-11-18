@@ -58,7 +58,7 @@ public:
 	 *  @param name the internal name of this instance
 	 *  @param modal true if the dialog should be modal
 	 */
-	KSSLInfoDlg(bool secureConnection, TQWidget *parent=0L, const char *name=0L, bool modal=false);
+	KSSLInfoDlg(bool secureConnection, TQWidget *parent=nullptr, const char *name=nullptr, bool modal=false);
 
 	/**
 	 *  Destroy this dialog
@@ -118,7 +118,7 @@ public:
 	 *  @param mailCatcher the class which catches click events on e-mail
 	 *         addresses
 	 */
-	static KSSLCertBox *certInfoWidget(TQWidget *parent, const TQString &certName, TQWidget *mailCatcher=0);
+	static KSSLCertBox *certInfoWidget(TQWidget *parent, const TQString &certName, TQWidget *mailCatcher=nullptr);
 
 private:
 	TQScrollView *buildCertInfo(const TQString &certName);
@@ -155,7 +155,7 @@ public:
 	 *  @param name the internal name of this instance
 	 *  @param f widget flags for the object
 	 */
-	KSSLCertBox(TQWidget *parent=0L, const char *name=0L, WFlags f=0);
+	KSSLCertBox(TQWidget *parent=nullptr, const char *name=nullptr, WFlags f=0);
 
 	/**
 	 *  Change the contents of the widget
@@ -163,7 +163,7 @@ public:
 	 *  @param certName the name ("subject") of the certificate
 	 *  @param mailCatcher the widget which catches the url open events
 	 */
-	void setValues(TQString certName, TQWidget *mailCatcher=0L);
+	void setValues(TQString certName, TQWidget *mailCatcher=nullptr);
 
 private:
 	TQFrame *_frame;

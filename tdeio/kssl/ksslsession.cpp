@@ -27,7 +27,7 @@
 #include <kopenssl.h>
 #include <kmdcodec.h>
 
-KSSLSession::KSSLSession() : _session(0L) {
+KSSLSession::KSSLSession() : _session(nullptr) {
 }
 
 
@@ -35,7 +35,7 @@ KSSLSession::~KSSLSession() {
 #ifdef KSSL_HAVE_SSL
 	if (_session) {
 		KOpenSSLProxy::self()->SSL_SESSION_free(static_cast<SSL_SESSION*>(_session));
-		_session = 0L;
+		_session = nullptr;
 	}
 #endif
 }
@@ -46,7 +46,7 @@ TQString rc;
 #ifdef KSSL_HAVE_SSL
 TQByteArray qba;
 SSL_SESSION *session = static_cast<SSL_SESSION*>(_session);
-unsigned int slen = KOpenSSLProxy::self()->i2d_SSL_SESSION(session, 0L);
+unsigned int slen = KOpenSSLProxy::self()->i2d_SSL_SESSION(session, nullptr);
 unsigned char *csess = new unsigned char[slen];
 unsigned char *p = csess;
 
@@ -65,12 +65,12 @@ return rc;
 
 
 KSSLSession *KSSLSession::fromString(const TQString& s) {
-KSSLSession *session = 0L;
+KSSLSession *session = nullptr;
 #ifdef KSSL_HAVE_SSL
 TQByteArray qba, qbb = s.local8Bit().copy();
 	KCodecs::base64Decode(qbb, qba);
 	unsigned char *qbap = reinterpret_cast<unsigned char *>(qba.data());
-	SSL_SESSION *ss = KOSSL::self()->d2i_SSL_SESSION(0L, &qbap, qba.size());
+	SSL_SESSION *ss = KOSSL::self()->d2i_SSL_SESSION(nullptr, &qbap, qba.size());
         if (ss) {
 		session = new KSSLSession;
 		session->_session = ss;

@@ -65,11 +65,11 @@ KFilterDev::~KFilterDev()
 // Cumbersome API. To be removed in KDE 3.0.
 TQIODevice* KFilterDev::createFilterDevice(KFilterBase* base, TQFile* file)
 {
-   if (file==0)
-      return 0;
+   if (!file)
+      return nullptr;
 
    //we don't need a filter
-   if (base==0)
+   if (!base)
        return new TQFile(file->name()); // A bit strange IMHO. We ask for a TQFile but we create another one !?! (DF)
 
    base->setDevice(file);
@@ -94,7 +94,7 @@ TQIODevice * KFilterDev::deviceForFile( const TQString & fileName, const TQStrin
     else
     {
         delete f;
-        return 0L;
+        return nullptr;
     }
 }
 
@@ -105,15 +105,15 @@ TQIODevice * KFilterDev::device( TQIODevice* inDevice, const TQString & mimetype
 
 TQIODevice * KFilterDev::device( TQIODevice* inDevice, const TQString & mimetype, bool autoDeleteInDevice )
 {
-   if (inDevice==0)
-      return 0;
+   if (!inDevice)
+      return nullptr;
    KFilterBase * base = KFilterBase::findFilterByMimeType(mimetype);
    if ( base )
    {
       base->setDevice(inDevice, autoDeleteInDevice);
       return new KFilterDev(base, true /* auto-delete "base" */);
    }
-   return 0;
+   return nullptr;
 }
 
 bool KFilterDev::open( int mode )
@@ -152,7 +152,7 @@ void KFilterDev::close()
         return;
     //kdDebug(7005) << "KFilterDev::close" << endl;
     if ( filter->mode() == IO_WriteOnly )
-        writeBlock( 0L, 0 ); // finish writing
+        writeBlock( nullptr, 0 ); // finish writing
     //kdDebug(7005) << "KFilterDev::close. Calling terminate()." << endl;
 
     filter->terminate();
@@ -203,7 +203,7 @@ bool KFilterDev::at( TQIODevice::Offset pos )
         d->ungetchBuffer.resize(0);
         d->bNeedHeader = !d->bSkipHeaders;
         d->result = KFilterBase::OK;
-        filter->setInBuffer(0L,0);
+        filter->setInBuffer(nullptr,0);
         filter->reset();
         return filter->device()->reset();
     }
@@ -363,7 +363,7 @@ TQ_LONG KFilterDev::writeBlock( const char *data /*0 to finish*/, TQ_ULONG len )
     if ( d->result != KFilterBase::OK )
         return 0;
 
-    bool finish = (data == 0L);
+    bool finish = (data == nullptr);
     if (!finish)
     {
         filter->setInBuffer( data, len );

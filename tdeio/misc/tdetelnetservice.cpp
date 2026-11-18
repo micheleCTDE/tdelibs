@@ -31,7 +31,7 @@
 
 static const TDECmdLineOptions options[] =
 {
-	{"+url", 0, 0},
+	{"+url", nullptr, nullptr},
 	TDECmdLineLastOption
 };
 
@@ -72,7 +72,7 @@ int main(int argc, char **argv)
         
         if (!app.authorize("shell_access"))
         {
-            KMessageBox::sorry(0, 
+            KMessageBox::sorry(nullptr,
             	i18n("You do not have permission to access the %1 protocol.").arg(url.protocol()));
             return 3;
         }

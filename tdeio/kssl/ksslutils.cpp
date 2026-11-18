@@ -92,7 +92,7 @@ TQString ASN1_UTCTIME_QString(ASN1_UTCTIME *tm) {
 
 
 TQString ASN1_INTEGER_QString(ASN1_INTEGER *aint) {
-	char *rep = KOSSL::self()->i2s_ASN1_INTEGER(NULL, aint);
+	char *rep = KOSSL::self()->i2s_ASN1_INTEGER(nullptr, aint);
 	TQString yy = rep;
 	KOSSL::self()->CRYPTO_free(rep);
 	return yy;

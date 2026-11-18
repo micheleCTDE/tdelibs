@@ -54,8 +54,8 @@ class KFileIconView::KFileIconViewPrivate
 public:
     KFileIconViewPrivate( KFileIconView *parent ) {
         previewIconSize = 60;
-        job = 0;
-        dropItem = 0;
+        job = nullptr;
+        dropItem = nullptr;
 
         noArrangement = false;
 	ignoreMaximumSize = false;
@@ -118,7 +118,7 @@ KFileIconView::KFileIconView(TQWidget *parent, const char *name)
 
     setViewName( i18n("Icon View") );
 
-    toolTip = 0;
+    toolTip = nullptr;
     setResizeMode( Adjust );
     setMaxItemWidth( 300 );
     setWordWrapIconText( false );
@@ -236,13 +236,13 @@ void KFileIconView::writeConfig( TDEConfig *kc, const TQString& group )
 void KFileIconView::removeToolTip()
 {
     delete toolTip;
-    toolTip = 0;
+    toolTip = nullptr;
 }
 
 void KFileIconView::showToolTip( TQIconViewItem *item )
 {
     delete toolTip;
-    toolTip = 0;
+    toolTip = nullptr;
 
     if ( !item )
 	return;
@@ -250,7 +250,7 @@ void KFileIconView::showToolTip( TQIconViewItem *item )
     int w = maxItemWidth() - ( itemTextPos() == TQIconView::Bottom ? 0 :
 			       item->pixmapRect().width() ) - 4;
     if ( fontMetrics().width( item->text() ) >= w ) {
-	toolTip = new TQLabel( TQString::fromLatin1(" %1 ").arg(item->text()), 0,
+	toolTip = new TQLabel( TQString::fromLatin1(" %1 ").arg(item->text()), nullptr,
 			      "myToolTip",
 			      (WFlags)(WStyle_StaysOnTop | WStyle_Customize | WStyle_NoBorder | WStyle_Tool | WX11BypassWM) );
 	toolTip->setFrameStyle( TQFrame::Plain | TQFrame::Box );
@@ -275,7 +275,7 @@ void KFileIconView::showToolTip( TQIconViewItem *item )
 void KFileIconView::slotActivateMenu( TQIconViewItem* item, const TQPoint& pos )
 {
     if ( !item ) {
-	sig->activateMenu( 0, pos );
+	sig->activateMenu( nullptr, pos );
 	return;
     }
     KFileIconViewItem *i = (KFileIconViewItem*) item;
@@ -384,7 +384,7 @@ KFileItem * KFileIconView::currentFileItem() const
     if ( current )
         return current->fileInfo();
 
-    return 0L;
+    return nullptr;
 }
 
 void KFileIconView::highlighted( TQIconViewItem *item )
@@ -452,7 +452,7 @@ void KFileIconView::updateView( bool b )
             // recalculate item parameters but avoid an in-place repaint
             item->setPixmap( (item->fileInfo())->pixmap( myIconSize ), true, false );
             item = static_cast<KFileIconViewItem *>(item->nextItem());
-        } while ( item != 0L );
+        } while ( item != nullptr );
     }
 }
 
@@ -514,7 +514,7 @@ void KFileIconView::ensureItemVisible( const KFileItem *i )
 
 void KFileIconView::slotSelectionChanged()
 {
-    sig->highlightFile( 0L );
+    sig->highlightFile( nullptr );
 }
 
 void KFileIconView::slotSmallColumns()
@@ -560,7 +560,7 @@ void KFileIconView::stopPreview()
 {
     if ( d->job ) {
         d->job->kill();
-        d->job = 0L;
+        d->job = nullptr;
     }
 }
 
@@ -604,7 +604,7 @@ void KFileIconView::showPreviews()
 void KFileIconView::slotPreviewResult( TDEIO::Job *job )
 {
     if ( job == d->job )
-        d->job = 0L;
+        d->job = nullptr;
 }
 
 void KFileIconView::gotPreview( const KFileItem *item, const TQPixmap& pix )
@@ -651,7 +651,7 @@ KFileItem * KFileIconView::firstFileItem() const
     KFileIconViewItem *item = static_cast<KFileIconViewItem*>( firstItem() );
     if ( item )
         return item->fileInfo();
-    return 0L;
+    return nullptr;
 }
 
 KFileItem * KFileIconView::nextItem( const KFileItem *fileItem ) const
@@ -661,7 +661,7 @@ KFileItem * KFileIconView::nextItem( const KFileItem *fileItem ) const
         if ( item && item->nextItem() )
             return ((KFileIconViewItem*) item->nextItem())->fileInfo();
     }
-    return 0L;
+    return nullptr;
 }
 
 KFileItem * KFileIconView::prevItem( const KFileItem *fileItem ) const
@@ -671,7 +671,7 @@ KFileItem * KFileIconView::prevItem( const KFileItem *fileItem ) const
         if ( item && item->prevItem() )
             return ((KFileIconViewItem*) item->prevItem())->fileInfo();
     }
-    return 0L;
+    return nullptr;
 }
 
 void KFileIconView::setSorting( TQDir::SortSpec spec )
@@ -874,7 +874,7 @@ void KFileIconView::contentsDragEnterEvent( TQDragEnterEvent *e )
     }
     else
     {
-       d->dropItem = 0;
+       d->dropItem = nullptr;
        d->autoOpenTimer.stop();
     }
 }
@@ -900,20 +900,20 @@ void KFileIconView::contentsDragMoveEvent( TQDragMoveEvent *e )
     }
     else
     {
-       d->dropItem = 0;
+       d->dropItem = nullptr;
        d->autoOpenTimer.stop();
     }
 }
 
 void KFileIconView::contentsDragLeaveEvent( TQDragLeaveEvent * )
 {
-    d->dropItem = 0;
+    d->dropItem = nullptr;
     d->autoOpenTimer.stop();
 }
 
 void KFileIconView::contentsDropEvent( TQDropEvent *e )
 {
-    d->dropItem = 0;
+    d->dropItem = nullptr;
     d->autoOpenTimer.stop();
 
     if ( ! acceptDrag( e ) ) { // can we decode this ?
@@ -923,7 +923,7 @@ void KFileIconView::contentsDropEvent( TQDropEvent *e )
     e->acceptAction();     // Yes
 
     KFileIconViewItem *item = dynamic_cast<KFileIconViewItem*>(findItem( contentsToViewport( e->pos() ) ));
-    KFileItem * fileItem = 0;
+    KFileItem * fileItem = nullptr;
     if (item)
         fileItem = item->fileInfo();
 

@@ -18,7 +18,7 @@
 
 static const TDECmdLineOptions options[] =
 {
-  {"+[directory ...]", "Directory(ies) to watch", 0},
+  {"+[directory ...]", "Directory(ies) to watch", nullptr},
   TDECmdLineLastOption
 };
 

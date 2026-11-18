@@ -8,7 +8,7 @@ class SMTP;
 class BugMailer : public TQObject {
     TQ_OBJECT
 public:
-    BugMailer(SMTP* s) : TQObject(0, "mailer"), sm(s) {}
+    BugMailer(SMTP* s) : TQObject(nullptr, "mailer"), sm(s) {}
 
 public slots:
     void slotError(int);

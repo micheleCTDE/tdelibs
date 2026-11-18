@@ -102,7 +102,7 @@ class KDirListerTest : public TQWidget
 {
    TQ_OBJECT
 public:
-   KDirListerTest( TQWidget *parent=0, const char *name=0 );
+   KDirListerTest( TQWidget *parent=nullptr, const char *name=nullptr );
    ~KDirListerTest();
 
 public slots:

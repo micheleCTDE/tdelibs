@@ -89,17 +89,17 @@ typedef struct {
 IconOptions elficon_options = {
 	"acefgmrstv",
 	{
-		{"add-icon", 0, 0, 'a'},
-		{"clear-icons", 0, 0, 'c'},
-		{"set-empty-uuid", 0, 0, 'e'},
-		{"find-icon", 0, 0, 'f'},
-		{"get-uuid", 0, 0, 'g'},
-		{"write-metadata", 0, 0, 'm'},
-		{"retrieve-icon", 0, 0, 'r'},
-		{"set-uuid", 0, 0, 's'},
-		{"tde-autoadd-icon", 0, 0, 't'},
-		{"version", 0, 0, 'v'},
-		{NULL, 0, 0, 0}
+		{"add-icon", 0, nullptr, 'a'},
+		{"clear-icons", 0, nullptr, 'c'},
+		{"set-empty-uuid", 0, nullptr, 'e'},
+		{"find-icon", 0, nullptr, 'f'},
+		{"get-uuid", 0, nullptr, 'g'},
+		{"write-metadata", 0, nullptr, 'm'},
+		{"retrieve-icon", 0, nullptr, 'r'},
+		{"set-uuid", 0, nullptr, 's'},
+		{"tde-autoadd-icon", 0, nullptr, 't'},
+		{"version", 0, nullptr, 'v'},
+		{nullptr, 0, nullptr, 0}
     },
     {
         N_("add an icon to the ELF file"),
@@ -124,12 +124,12 @@ typedef struct {
 RcOptions elfres_options = {
 	"aclrv",
 	{
-		{"add", 0, 0, 'a'},
-		{"clear", 0, 0, 'c'},
-		{"list", 0, 0, 'l'},
-		{"retrieve", 0, 0, 'r'},
-		{"version", 0, 0, 'v'},
-		{NULL, 0, 0, 0}
+		{"add", 0, nullptr, 'a'},
+		{"clear", 0, nullptr, 'c'},
+		{"list", 0, nullptr, 'l'},
+		{"retrieve", 0, nullptr, 'r'},
+		{"version", 0, nullptr, 'v'},
+		{nullptr, 0, nullptr, 0}
     },
     {
         N_("add a resource to the ELF file"),
@@ -262,12 +262,12 @@ print_icon_usage:
  */
 int add_resource(libr_file *libr_handle, char *resource_name, char *input_file)
 {
-	char *buffer = NULL;
-	FILE *handle = NULL;
+	char *buffer = nullptr;
+	FILE *handle = nullptr;
 	off_t size, len;
 	int ret = FALSE;
 	
-	if((handle = fopen(input_file, "r")) == NULL)
+	if(!(handle = fopen(input_file, "r")))
 	{
 		errorf(_("open \"%s\" failed: %m"), input_file);
 		return FALSE;
@@ -280,7 +280,7 @@ int add_resource(libr_file *libr_handle, char *resource_name, char *input_file)
 	}
 	/* Allocate buffers for the uncompressed and compressed data */
 	buffer = (char *) malloc(size);
-	if(buffer == NULL)
+	if(!buffer)
 	{
 		errorf(_("failed to create buffer: %m"));
 		goto done_handle;
@@ -340,8 +340,8 @@ done_buffer:
 void get_resource(libr_file *handle, char *section_name, char *output_file)
 {
 	size_t buffer_size = 0;
-	char *buffer = NULL;
-	FILE *file = NULL;
+	char *buffer = nullptr;
+	FILE *file = nullptr;
 	off_t len;
 	
 	/* Get the resource from the ELF binary */
@@ -358,7 +358,7 @@ void get_resource(libr_file *handle, char *section_name, char *output_file)
 		goto fail;
 	}
 	/* Store the resource to the disk */
-	if((file = fopen(output_file, "w")) == NULL)
+	if(!(file = fopen(output_file, "w")))
 	{
 		errorf(_("open \"%s\" failed"), output_file);
 		goto fail;
@@ -371,7 +371,7 @@ void get_resource(libr_file *handle, char *section_name, char *output_file)
 	
 fail:
 	/* Close remaining resources */
-	if(file != NULL)
+	if(file)
 		fclose(file);
 	free(buffer);
 }
@@ -402,7 +402,7 @@ void list_resources(libr_file *handle)
 	{
 		char *name = libr_list(handle, i);
 		
-		if(name == NULL)
+		if(!name)
 		{
 			printf(_("error!\n"));
 			continue;
@@ -417,9 +417,9 @@ void list_resources(libr_file *handle)
  */
 int main_console(int argc, char **argv)
 {
-	char *section = NULL, *input_file = NULL, *output_file = NULL;
+	char *section = nullptr, *input_file = nullptr, *output_file = nullptr;
 	libr_access_t access = LIBR_READ;
-	libr_file *handle = NULL;
+	libr_file *handle = nullptr;
 	eMode mode;
 	
 	/* Process command-line arguments */
@@ -435,7 +435,7 @@ int main_console(int argc, char **argv)
 		access = LIBR_READ_WRITE;
 	}
 	printf("opening executable file %s...\n", argv[PARAM_ELF_FILE]); fflush(stdout);
-	if((handle = libr_open(argv[PARAM_ELF_FILE], access)) == NULL)
+	if(!(handle = libr_open(argv[PARAM_ELF_FILE], access)))
 	{
 		errorf(_("failed to open file \"%s\": %s"), argv[PARAM_ELF_FILE], libr_errmsg());
 		return EX_SOFTWARE;
@@ -447,11 +447,11 @@ int main_console(int argc, char **argv)
 		case MODE_FIND_ICON:
 		{
 			unsigned int icon_size;
-			libr_icon *icon = NULL;
+			libr_icon *icon = nullptr;
 			
 			sscanf(argv[PARAM_ICON_SIZE], "%d", &icon_size);
 			icon = libr_icon_geticon_bysize(handle, icon_size);
-			if(icon == NULL)
+			if(!icon)
 			{
 				errorf(_("failed to obtain ELF icon: %s"), libr_errmsg());
 				goto fail;
@@ -518,16 +518,16 @@ int main_console(int argc, char **argv)
 			section = ICON_SECTION;
 			/* intentional fall-through */
 		case MODE_CLEAR_RESOURCE:
-			if(section == NULL)
+			if(!section)
 				section = argv[PARAM_RESOURCE_NAME];
 			clear_resource(handle, section);
 			break;
 		case MODE_ADD_ICON:
 		{
-			libr_icon *icon = NULL;
+			libr_icon *icon = nullptr;
 
 			icon = libr_icon_newicon_byfile(LIBR_PNG, 0, argv[PARAM_ICON_FILE]);
-			if(icon == NULL)
+			if(!icon)
 			{
 				errorf(_("failed to open icon file \"%s\": %s"), argv[PARAM_ICON_FILE], libr_errmsg());
 				goto fail;
@@ -564,10 +564,10 @@ int main_console(int argc, char **argv)
 				printf("found %s\n", systemIcon.ascii());
 			}
 
-			libr_icon *icon = NULL;
+			libr_icon *icon = nullptr;
 
 			icon = libr_icon_newicon_byfile(LIBR_PNG, 0, const_cast<char*>(systemIcon.ascii()));
-			if(icon == NULL)
+			if(!icon)
 			{
 				errorf(_("failed to open icon file \"%s\": %s"), systemIcon.ascii(), libr_errmsg());
 				goto fail;
@@ -584,7 +584,7 @@ int main_console(int argc, char **argv)
 			libr_icon_close(icon);
 		}	break;
 		case MODE_ADD_RESOURCE:
-			if(section == NULL)
+			if(!section)
 			{
 				section = argv[PARAM_RESOURCE_NAME];
 				input_file = argv[PARAM_RESOURCE_FILE];
@@ -593,10 +593,10 @@ int main_console(int argc, char **argv)
 			break;
 		case MODE_RETRIEVE_ICON:
 		{
-			libr_icon *icon = NULL;
+			libr_icon *icon = nullptr;
 
 			icon = libr_icon_geticon_byname(handle, argv[PARAM_ICON_NAME]);
-			if(icon == NULL)
+			if(!icon)
 			{
 				errorf(_("failed to get icon named \"%s\": %s"), argv[PARAM_ICON_NAME], libr_errmsg());
 				goto fail;
@@ -610,7 +610,7 @@ int main_console(int argc, char **argv)
 			libr_icon_close(icon);
 		}	break;
 		case MODE_RETRIEVE_RESOURCE:
-			if(section == NULL)
+			if(!section)
 			{
 				section = argv[PARAM_RESOURCE_NAME];
 				output_file = argv[PARAM_RESOURCE_FILE];

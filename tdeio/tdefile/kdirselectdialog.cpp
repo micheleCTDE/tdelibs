@@ -53,8 +53,8 @@ class KDirSelectDialog::KDirSelectDialogPrivate
 public:
     KDirSelectDialogPrivate()
     {
-        urlCombo = 0L;
-        branch = 0L;
+        urlCombo = nullptr;
+        branch = nullptr;
         comboLocked = false;
     }
 
@@ -93,7 +93,7 @@ KDirSelectDialog::KDirSelectDialog(const TQString &startDir, bool localOnly,
       m_localOnly( localOnly )
 {
     d = new KDirSelectDialogPrivate;
-    d->branch = 0L;
+    d->branch = nullptr;
 
     TQFrame *page = makeMainWidget();
     TQHBoxLayout *hlay = new TQHBoxLayout( page, 0, spacingHint() );
@@ -425,7 +425,7 @@ void KDirSelectDialog::slotMkdir()
     for ( ; it != dirs.end(); ++it )
     {
         folderurl.addPath( *it );
-        exists = TDEIO::NetAccess::exists( folderurl, false, 0 );
+        exists = TDEIO::NetAccess::exists( folderurl, false, nullptr );
         writeOk = !exists && TDEIO::NetAccess::mkdir( folderurl, topLevelWidget() );
     }
 

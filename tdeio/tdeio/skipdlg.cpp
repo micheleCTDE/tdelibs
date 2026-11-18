@@ -51,7 +51,7 @@ SkipDlg::SkipDlg(TQWidget *parent, bool _multi, const TQString& _error_text, boo
     KWin::setState( winId(), NET::StaysOnTop );
 #endif
 
-  b0 = b1 = b2 = 0L;
+  b0 = b1 = b2 = nullptr;
 
   setCaption( i18n( "Information" ) );
 
@@ -136,7 +136,7 @@ SkipDlg_Result TDEIO::open_SkipDlg( bool _multi, const TQString& _error_text )
 {
   Q_ASSERT(tdeApp);
 
-  SkipDlg dlg( 0L, _multi, _error_text, true );
+  SkipDlg dlg( nullptr, _multi, _error_text, true );
   return (SkipDlg_Result) dlg.exec();
 }
 

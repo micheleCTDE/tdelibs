@@ -126,7 +126,7 @@ struct ParseFileInfo {
 
   ParseFileInfo() : perm(0100644), uid(-1), gid(-1), extralen(0),
   	exttimestamp_seen(false), newinfounix_seen(false) {
-    ctime = mtime = atime = time(0);
+    ctime = mtime = atime = time(nullptr);
   }
 };
 
@@ -312,12 +312,12 @@ class KZip::KZipPrivate
 public:
     KZipPrivate()
         : m_crc( 0 ),
-          m_currentFile( 0L ),
-          m_currentDev( 0L ),
+          m_currentFile( nullptr ),
+          m_currentDev( nullptr ),
           m_compression( 8 ),
           m_extraField( KZip::NoExtraField ),
 	  m_offset( 0L ),
-          m_saveFile( 0 ) {}
+          m_saveFile( nullptr ) {}
 
     unsigned long           m_crc;         // checksum
     KZipFileEntry*          m_currentFile; // file currently being written
@@ -333,7 +333,7 @@ public:
 };
 
 KZip::KZip( const TQString& filename )
-    : KArchive( 0L )
+    : KArchive( nullptr )
 {
     //kdDebug(7040) << "KZip(filename) reached." << endl;
     Q_ASSERT( !filename.isEmpty() );
@@ -381,7 +381,7 @@ bool KZip::openArchive( int mode )
             if ( d->m_saveFile->status() != 0 ) {
                 kdWarning(7040) << "KSaveFile creation for " << m_filename << " failed, " << strerror( d->m_saveFile->status() ) << endl;
                 delete d->m_saveFile;
-                d->m_saveFile = 0;
+                d->m_saveFile = nullptr;
                 return false;
             }
             Q_ASSERT( d->m_saveFile->file() );
@@ -751,7 +751,7 @@ kdDebug(7040) << "dev->at() now : " << dev->at() << endl;
                 if ( ent && ent->isDirectory() )
                 {
                     //kdDebug(7040) << "Directory already exists, NOT going to add it again" << endl;
-                    entry = 0L;
+                    entry = nullptr;
                 }
                 else
                 {
@@ -1042,9 +1042,9 @@ bool KZip::closeArchive()
 
     if ( d->m_saveFile ) {
         d->m_saveFile->close();
-        setDevice( 0 );
+        setDevice( nullptr );
         delete d->m_saveFile;
-        d->m_saveFile = 0;
+        d->m_saveFile = nullptr;
     }
 
     //kdDebug(7040) << __FILE__" reached." << endl;
@@ -1062,15 +1062,15 @@ bool KZip::writeDir(const TQString& name, const TQString& user, const TQString& 
     }
 
     mode_t perm = 040755;
-    time_t the_time = time(0);
-    return writeFile(dirName, user, group, 0, perm, the_time, the_time, the_time, 0);
+    time_t the_time = time(nullptr);
+    return writeFile(dirName, user, group, 0, perm, the_time, the_time, the_time, nullptr);
 }
 
 // Doesn't need to be reimplemented anymore. Remove for KDE-4.0
 bool KZip::writeFile( const TQString& name, const TQString& user, const TQString& group, uint size, const char* data )
 {
     mode_t mode = 0100644;
-    time_t the_time = time(0);
+    time_t the_time = time(nullptr);
     return KArchive::writeFile( name, user, group, size, mode, the_time,
     			the_time, the_time, data );
 }
@@ -1088,7 +1088,7 @@ bool KZip::writeFile( const TQString& name, const TQString& user,
 bool KZip::prepareWriting( const TQString& name, const TQString& user, const TQString& group, uint size )
 {
     mode_t dflt_perm = 0100644;
-    time_t the_time = time(0);
+    time_t the_time = time(nullptr);
     return prepareWriting(name,user,group,size,dflt_perm,
     		the_time,the_time,the_time);
 }
@@ -1280,11 +1280,11 @@ bool KZip::doneWriting( uint size )
 {
     if ( d->m_currentFile->encoding() == 8 ) {
         // Finish
-        (void)d->m_currentDev->writeBlock( 0, 0 );
+        (void)d->m_currentDev->writeBlock( nullptr, 0 );
         delete d->m_currentDev;
     }
     // If 0, d->m_currentDev was device() - don't delete ;)
-    d->m_currentDev = 0L;
+    d->m_currentDev = nullptr;
 
     Q_ASSERT( d->m_currentFile );
     //kdDebug(7040) << "donewriting reached." << endl;
@@ -1306,7 +1306,7 @@ bool KZip::doneWriting( uint size )
     //kdDebug(7040) << "crc: " << d->m_crc << endl;
     d->m_currentFile->setCRC32( d->m_crc );
 
-    d->m_currentFile = 0L;
+    d->m_currentFile = nullptr;
 
     // update saved offset for appending new files
     d->m_offset = device()->at();
@@ -1430,7 +1430,7 @@ void KZip::abort()
 {
     if ( d->m_saveFile ) {
         d->m_saveFile->abort();
-        setDevice( 0 );
+        setDevice( nullptr );
     }
 }
 
@@ -1461,7 +1461,7 @@ TQIODevice* KZipFileEntry::device() const
         // On top of that, create a device that uncompresses the zlib data
         TQIODevice* filterDev = KFilterDev::device( limitedDev, "application/x-gzip" );
         if ( !filterDev )
-            return 0L; // ouch
+            return nullptr; // ouch
         static_cast<KFilterDev *>(filterDev)->setSkipHeaders(); // Just zlib, not gzip
         bool b = filterDev->open( IO_ReadOnly );
         Q_ASSERT( b );
@@ -1471,5 +1471,5 @@ TQIODevice* KZipFileEntry::device() const
     kdError() << "This zip file contains files compressed with method "
               << encoding() <<", this method is currently not supported by KZip,"
               <<" please use a command-line tool to handle this file." << endl;
-    return 0L;
+    return nullptr;
 }

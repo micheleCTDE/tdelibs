@@ -45,7 +45,7 @@ KEncodingFileDialog::KEncodingFileDialog(const TQString& startDir, const TQStrin
     
   TDEToolBar *tb = toolBar();
   tb->insertSeparator();
-  int index = tb->insertCombo(TQStringList(), -1 /*id*/, false /*writable*/, 0 /*signal*/, 0 /*receiver*/, 0 /*slot*/ );
+  int index = tb->insertCombo(TQStringList(), -1 /*id*/, false /*writable*/, nullptr /*signal*/, nullptr /*receiver*/, nullptr /*slot*/ );
   d->encoding = tb->getCombo( tb->idAt( index ) );
   if ( !d->encoding )
       return;

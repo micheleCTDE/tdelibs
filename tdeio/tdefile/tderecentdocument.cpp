@@ -111,7 +111,7 @@ void TDERecentDocument::add(const KURL& url, const TQString& desktopEntryName)
         if(tmp.readEntry(TQString::fromLatin1("X-TDE-LastOpenedWith"))
 	   == desktopEntryName)
 	{
-            utime(TQFile::encodeName(ddesktop), NULL);
+            utime(TQFile::encodeName(ddesktop), nullptr);
             return;
         }
         // if not append a (num) to it

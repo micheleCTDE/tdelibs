@@ -53,7 +53,7 @@ public:
     {}
 
     // we use this one for the streaming operators
-    Data() : mimeTypeInfo( 0L )
+    Data() : mimeTypeInfo( nullptr )
     {}
 
     ~Data()
@@ -75,7 +75,7 @@ public:
 };
 
 //this is our null data
-KFileMetaInfoItem::Data* KFileMetaInfoItem::Data::null = 0L;
+KFileMetaInfoItem::Data* KFileMetaInfoItem::Data::null = nullptr;
 static KStaticDeleter<KFileMetaInfoItem::Data> sd_KFileMetaInfoItemData;
 
 KFileMetaInfoItem::Data* KFileMetaInfoItem::Data::makeNull()
@@ -262,7 +262,7 @@ void KFileMetaInfoItem::deref()
 //        kdDebug(7033) << "item " << d->key
 //                      << " is finally deleted\n";
         delete d;
-        d = 0;
+        d = nullptr;
     }
 }
 
@@ -277,7 +277,7 @@ public:
         : TQShared(),
           url(_url),
           what(_what),
-          mimeTypeInfo( 0L )
+          mimeTypeInfo( nullptr )
     {}
 
     // wee use this one for the streaming operators
@@ -756,13 +756,13 @@ void KFileMetaInfo::deref()
     {
 //        kdDebug(7033) << "metainfo object for " << d->url.path << " is finally deleted\n";
         delete d;
-        d = 0;
+        d = nullptr;
     }
 
 }
 
 
-KFileMetaInfo::Data* KFileMetaInfo::Data::null = 0L;
+KFileMetaInfo::Data* KFileMetaInfo::Data::null = nullptr;
 static KStaticDeleter<KFileMetaInfo::Data> sd_KFileMetaInfoData;
 
 KFileMetaInfo::Data* KFileMetaInfo::Data::makeNull()
@@ -924,7 +924,7 @@ KFileMetaInfoProvider::KFileMetaInfoProvider()
 KFileMetaInfoProvider::~KFileMetaInfoProvider()
 {
     m_plugins.clear();
-    sd.setObject( 0 );
+    sd.setObject( nullptr );
 }
 
 KFilePlugin* KFileMetaInfoProvider::loadPlugin( const TQString& mimeType, const TQString& protocol )
@@ -944,11 +944,11 @@ KFilePlugin* KFileMetaInfoProvider::loadPlugin( const TQString& mimeType, const 
     }
     const TDETrader::OfferList offers = TDETrader::self()->query( queryMimeType, "KFilePlugin", query, TQString::null );
     if ( offers.isEmpty() )
-        return 0;
+        return nullptr;
     KService::Ptr service = *(offers.begin());
     Q_ASSERT( service && service->isValid() );
     if ( !service || !service->isValid() )
-        return 0;
+        return nullptr;
 
     KFilePlugin* plugin = KParts::ComponentFactory::createInstanceFromService<KFilePlugin>
                           ( service, this, mimeType.local8Bit() );
@@ -967,7 +967,7 @@ KFilePlugin* KFileMetaInfoProvider::loadAndRegisterPlugin( const TQString& mimeT
     if ( !plugin ) {
         // No plugin found. Remember that, to save time.
         m_plugins.insert( protocol.isEmpty() ? mimeType : protocol, new CachedPluginInfo );
-        return 0;
+        return nullptr;
     }
 
     if ( !protocol.isEmpty() ) {
@@ -986,7 +986,7 @@ KFilePlugin* KFileMetaInfoProvider::loadAndRegisterPlugin( const TQString& mimeT
             first = false;
         }
         // Hopefully the above includes the mimetype we asked for!
-        if ( m_pendingMimetypeInfos.find( mimeType ) == 0 )
+        if ( !m_pendingMimetypeInfos.find( mimeType ) )
             kdWarning(7033) << plugin->className() << " was created for " << mimeType << " but doesn't call addMimeTypeInfo for it!" << endl;
     }
     m_pendingMimetypeInfos.clear();
@@ -1096,7 +1096,7 @@ const KFileMimeTypeInfo * KFileMetaInfoProvider::mimeTypeInfo( const TQString& m
     if ( cache ) {
         return cache->mimeTypeInfo;
     }
-    return 0;
+    return nullptr;
 }
 
 KFileMimeTypeInfo * KFileMetaInfoProvider::addMimeTypeInfo(
@@ -1150,13 +1150,13 @@ public:
     Data(const TQString& _name)
         : TQShared(),
           name(_name),
-          mimeTypeInfo(0L),
+          mimeTypeInfo(nullptr),
           dirty( false ),
           added( false )
     {}
 
     // we use this one for the streaming operators
-    Data() : mimeTypeInfo(0L) {}
+    Data() : mimeTypeInfo(nullptr) {}
     ~Data() {
         if ( this == null )
             delete mimeTypeInfo;
@@ -1348,7 +1348,7 @@ void KFileMetaInfoGroup::deref()
 //        kdDebug(7033) << "metainfo group " << d->name
 //                      << " is finally deleted\n";
         delete d;
-        d = 0;
+        d = nullptr;
     }
 
 }
@@ -1449,7 +1449,7 @@ KFileMetaInfoItem KFileMetaInfoGroup::appendItem(const TQString& key,
     return item;
 }
 
-KFileMetaInfoGroup::Data* KFileMetaInfoGroup::Data::null = 0L;
+KFileMetaInfoGroup::Data* KFileMetaInfoGroup::Data::null = nullptr;
 static KStaticDeleter<KFileMetaInfoGroup::Data> sd_KFileMetaInfoGroupData;
 
 KFileMetaInfoGroup::Data* KFileMetaInfoGroup::Data::makeNull()
@@ -1539,7 +1539,7 @@ TQValidator * KFileMimeTypeInfo::createValidator(const TQString& group,
     KFilePlugin* plugin = KFileMetaInfoProvider::self()->plugin(m_mimeType);
     if (plugin) return plugin->createValidator(mimeType(), group, key,
                                                parent, name);
-    return 0;
+    return nullptr;
 }
 
 
@@ -1551,7 +1551,7 @@ KFileMimeTypeInfo::GroupInfo::GroupInfo( const TQString& name,
     : m_name( name ),
       m_translatedName( translatedName ),
       m_attr( 0 ),
-      m_variableItemInfo( 0 )
+      m_variableItemInfo( nullptr )
 
 {
     m_itemDict.setAutoDelete( true );

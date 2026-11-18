@@ -57,12 +57,12 @@ public:
 	KSSLPrivate() {
 		lastInitTLS = false;
 		kossl = KOpenSSLProxy::self();
-		session = 0L;
+		session = nullptr;
 	}
 
 	~KSSLPrivate() {
 		delete session;
-		session = 0L;
+		session = nullptr;
 	}
 
 	bool lastInitTLS;
@@ -85,7 +85,7 @@ KSSL::KSSL(bool init) {
 	m_bAutoReconfig = true;
 	m_cfg = new KSSLSettings();
 #ifdef KSSL_HAVE_SSL  
-	d->m_ssl = 0L;
+	d->m_ssl = nullptr;
 #endif  
 
 	if (init)
@@ -140,7 +140,7 @@ bool KSSL::TLSInit() {
 	m_pi.reset();
 
 	d->m_ctx = d->kossl->SSL_CTX_new(d->m_meth);
-	if (d->m_ctx == 0L) {
+	if (!d->m_ctx) {
 		return false;
 	}
 
@@ -190,7 +190,7 @@ else if (m_cfg->sslv3()) kdDebug(7029) << "SSL3 method" << endl;
 */
 
 	d->m_ctx = d->kossl->SSL_CTX_new(d->m_meth);
-	if (d->m_ctx == 0L) {
+	if (!d->m_ctx) {
 		return false;
 	}
 
@@ -212,14 +212,14 @@ bool KSSL::takeSession(KSSLSession *session) {
 #ifdef KSSL_HAVE_SSL
 	if (!session) {
 		delete d->session;
-		d->session = 0L;
+		d->session = nullptr;
 		return true;
 	}
 
 	// Take session reference
 	d->session = new KSSLSession;
 	d->session->_session = session->_session;
-	session->_session = 0L;
+	session->_session = nullptr;
 
 	return true;
 #else
@@ -235,12 +235,12 @@ void KSSL::close() {
 		return;
 
 	delete d->session;
-	d->session = 0L;
+	d->session = nullptr;
 
 	if (d->m_ssl) {
 		d->kossl->SSL_shutdown(d->m_ssl);
 		d->kossl->SSL_free(d->m_ssl);
-		d->m_ssl = 0L;
+		d->m_ssl = nullptr;
 	}
 
 	d->kossl->SSL_CTX_free(d->m_ctx);
@@ -290,7 +290,7 @@ int rc;
 		} else {
 			kdDebug(7029) << "Error attempting to reuse session." << endl;
 			delete d->session;
-			d->session = 0;
+			d->session = nullptr;
 		}
 	}
 
@@ -298,7 +298,7 @@ int rc;
 	if (!setVerificationLogic()) {
 		d->kossl->SSL_shutdown(d->m_ssl);
 		d->kossl->SSL_free(d->m_ssl);
-		d->m_ssl = 0;
+		d->m_ssl = nullptr;
 		return -1;
 	}
 */
@@ -317,7 +317,7 @@ int rc;
 	if (rc == 0) {
 		d->kossl->SSL_shutdown(d->m_ssl);
 		d->kossl->SSL_free(d->m_ssl);
-		d->m_ssl = 0;
+		d->m_ssl = nullptr;
 		return rc;
 	}
 #ifdef SSL_CTRL_SET_TLSEXT_HOSTNAME
@@ -335,7 +335,7 @@ int rc;
 			      << d->kossl->SSL_get_error(d->m_ssl, rc) << endl;
 		d->kossl->SSL_shutdown(d->m_ssl);
 		d->kossl->SSL_free(d->m_ssl);
-		d->m_ssl = 0;
+		d->m_ssl = nullptr;
 		return -1;
 	}
 
@@ -343,7 +343,7 @@ int rc;
 		if (d->session) {
 			kdDebug(7029) << "Session reuse failed.  New session used instead." << endl;
 			delete d->session;
-			d->session = 0L;
+			d->session = nullptr;
 		}
 	}
 
@@ -379,7 +379,7 @@ int rc;
 		} else {
 			kdDebug(7029) << "Error attempting to reuse session." << endl;
 			delete d->session;
-			d->session = 0;
+			d->session = nullptr;
 		}
 	}
 
@@ -387,7 +387,7 @@ int rc;
 	if (!setVerificationLogic()) {
 		d->kossl->SSL_shutdown(d->m_ssl);
 		d->kossl->SSL_free(d->m_ssl);
-		d->m_ssl = 0;
+		d->m_ssl = nullptr;
 		return -1;
 	}
 */
@@ -406,7 +406,7 @@ int rc;
 	if (rc == 0) {
 		d->kossl->SSL_shutdown(d->m_ssl);
 		d->kossl->SSL_free(d->m_ssl);
-		d->m_ssl = 0;
+		d->m_ssl = nullptr;
 		return rc;
 	}
 #ifdef SSL_CTRL_SET_TLSEXT_HOSTNAME
@@ -432,7 +432,7 @@ connect_again:
 			d->kossl->ERR_print_errors_fp(stderr);
 			d->kossl->SSL_shutdown(d->m_ssl);
 			d->kossl->SSL_free(d->m_ssl);
-			d->m_ssl = 0;
+			d->m_ssl = nullptr;
 			return -1;
 		}
 	}
@@ -441,7 +441,7 @@ connect_again:
 		if (d->session) {
 			kdDebug(7029) << "Session reuse failed.  New session used instead." << endl;
 			delete d->session;
-			d->session = 0L;
+			d->session = nullptr;
 		}
 	}
 

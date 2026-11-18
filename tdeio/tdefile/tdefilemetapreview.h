@@ -20,7 +20,7 @@ class TDEIO_EXPORT KFileMetaPreview : public KPreviewWidgetBase
     TQ_OBJECT
 
 public:
-    KFileMetaPreview(TQWidget *parent, const char *name = 0);
+    KFileMetaPreview(TQWidget *parent, const char *name = nullptr);
     ~KFileMetaPreview();
 
     virtual void addPreviewProvider( const TQString& mimeType,

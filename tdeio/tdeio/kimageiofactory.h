@@ -111,7 +111,7 @@ protected: // Internal stuff
    * @internal Not used.
    */
   virtual KSycocaEntry *createEntry(const TQString &, const char *)
-    { return 0; }                                                    
+    { return nullptr; }
 
   /**
    * @internal 

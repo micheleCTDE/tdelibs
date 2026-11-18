@@ -80,7 +80,7 @@ public:
     /**
      * Add a group of .desktop/.kdelnk entries
      */
-    void addDesktopGroup( const TQString &relPath, KAppTreeListItem *item = 0 );
+    void addDesktopGroup( const TQString &relPath, KAppTreeListItem *item = nullptr );
 
     bool isDirSel();
 

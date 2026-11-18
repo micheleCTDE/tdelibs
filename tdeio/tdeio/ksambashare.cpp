@@ -203,7 +203,7 @@ bool KSambaShare::isDirectoryShared( const TQString & path ) const {
   if ( path[path.length()-1] != '/' )
        fixedPath += '/';
   
-  return d->sharedPaths.find(fixedPath) != 0;
+  return d->sharedPaths.find(fixedPath) != nullptr;
 }
 
 TQStringList KSambaShare::sharedDirectories() const {
@@ -225,7 +225,7 @@ void KSambaShare::slotFileChange( const TQString & path ) {
   emit changed();     
 }
 
-KSambaShare* KSambaShare::_instance = 0L; 
+KSambaShare* KSambaShare::_instance = nullptr;
 static KStaticDeleter<KSambaShare> ksdSambaShare;
 
 KSambaShare* KSambaShare::instance() {

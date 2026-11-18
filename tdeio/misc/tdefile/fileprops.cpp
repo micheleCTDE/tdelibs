@@ -196,63 +196,63 @@ TQStringList FileProps::createKeyValueList( const KFileMetaInfoGroup& g,
 // "key" may be a list of keys, separated by commas
 static TDECmdLineOptions options[] =
 {
-    { "m", 0, 0 }, // short option for --mimetype
-    { "nomimetype", I18N_NOOP("Do not print the mimetype of the given file(s)"), 0 },
+    { "m", nullptr, nullptr }, // short option for --mimetype
+    { "nomimetype", I18N_NOOP("Do not print the mimetype of the given file(s)"), nullptr },
 
-    { "ls", 0, 0 }, // short option for --listsupported
+    { "ls", nullptr, nullptr }, // short option for --listsupported
     { "listsupported <mimetype>",
       I18N_NOOP("List all supported metadata keys of the given file(s). "
                 "If mimetype is not specified, the mimetype of the given "
                 "files is used." ), "file" },
 
-    { "lp", 0, 0 }, // short option for --listpreferred
+    { "lp", nullptr, nullptr }, // short option for --listpreferred
     { "listpreferred <mimetype>",
       I18N_NOOP("List all preferred metadata keys of the given file(s). "
                 "If mimetype is not specified, the mimetype of the given "
                 "files is used." ), "file" },
 
-    { "la", 0, 0 }, // short option for --listavailable
+    { "la", nullptr, nullptr }, // short option for --listavailable
     { "listavailable",
       I18N_NOOP("List all metadata keys which have a value in the given "
-                "file(s)."), 0 },
+                "file(s)."), nullptr },
 
-    { "sm", 0, 0 }, // short option for --supportedMimetypes
+    { "sm", nullptr, nullptr }, // short option for --supportedMimetypes
     { "supportedMimetypes",
       I18N_NOOP("Prints all mimetypes for which metadata support is "
-                "available."), 0 },
+                "available."), nullptr },
 
-    { "q", 0, 0 }, // short option for --quiet
+    { "q", nullptr, nullptr }, // short option for --quiet
     { "quiet",
       I18N_NOOP("Do not print a warning when more than one file was given "
-                "and they do not all have the same mimetype."), 0 },
+                "and they do not all have the same mimetype."), nullptr },
 
-    { "av", 0, 0 }, // short option for --allValues
+    { "av", nullptr, nullptr }, // short option for --allValues
     { "allValues",
       I18N_NOOP("Prints all metadata values, available in the given "
-                "file(s)."), 0 },
+                "file(s)."), nullptr },
 
-    { "pv", 0, 0 }, // short option for --preferredValues
+    { "pv", nullptr, nullptr }, // short option for --preferredValues
     { "preferredValues",
       I18N_NOOP("Prints the preferred metadata values, available in the "
-                "given file(s)."), 0 },
+                "given file(s)."), nullptr },
 
     { "dialog",
       I18N_NOOP("Opens a TDE properties dialog to allow viewing and "
-                "modifying of metadata of the given file(s)"), 0 },
+                "modifying of metadata of the given file(s)"), nullptr },
 
     { "getValue <key>",
       I18N_NOOP("Prints the value for 'key' of the given file(s). 'key' "
-                "may also be a comma-separated list of keys"), 0 },
+                "may also be a comma-separated list of keys"), nullptr },
 
     { "setValue <key=value>",
       I18N_NOOP("Attempts to set the value 'value' for the metadata key "
-                "'key' for the given file(s)"), 0 },
+                "'key' for the given file(s)"), nullptr },
 
     { "!groups <arguments>", I18N_NOOP("The group to get values from or set values to"),
-      0 },
+      nullptr },
 
     { "+[files]",
-      I18N_NOOP("The file (or a number of files) to operate on."), 0 },
+      I18N_NOOP("The file (or a number of files) to operate on."), nullptr },
     TDECmdLineLastOption
 };
 
@@ -294,7 +294,7 @@ static KFileItemList * fileItemList( const TDECmdLineArgs *args )
 static void showPropertiesDialog( const TDECmdLineArgs *args )
 {
     KFileItemList *items = fileItemList( args );
-    new KPropertiesDialog( *items, 0L, "props dialog", true );
+    new KPropertiesDialog( *items, nullptr, "props dialog", true );
     delete items;
 }
 
@@ -410,10 +410,10 @@ int main( int argc, char **argv )
 	  "tdefile", I18N_NOOP( "tdefile" ), TDEFILEVERSION,
 	  I18N_NOOP("A commandline tool to read and modify metadata of files." ),
 	  TDEAboutData::License_LGPL, "(c) 2002, Carsten Pfeiffer",
-	  0 /*text*/, "http://devel-home.kde.org/~pfeiffer/",
+	  nullptr /*text*/, "http://devel-home.kde.org/~pfeiffer/",
 	  "pfeiffer@kde.org" );
 
-    about.addAuthor( "Carsten Pfeiffer", 0, "pfeiffer@kde.org",
+    about.addAuthor( "Carsten Pfeiffer", nullptr, "pfeiffer@kde.org",
 		     "http://devel-home.kde.org/~pfeiffer/" );
 
     TDECmdLineArgs::init( argc, argv, &about );

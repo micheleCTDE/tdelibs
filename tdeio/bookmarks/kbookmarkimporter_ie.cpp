@@ -76,7 +76,7 @@ void KIEBookmarkImporter::parseIEBookmarks_dir( TQString dirname, TQString folde
    TQFileInfoListIterator it( *list );
    TQFileInfo *fi;
 
-   while ( (fi = it.current()) != 0 ) {
+   while ((fi = it.current()) != nullptr) {
       ++it;
 
       if (fi->fileName() == "." || fi->fileName() == "..") continue;
@@ -106,7 +106,7 @@ void KIEBookmarkImporter::parseIEBookmarks( )
 
 TQString KIEBookmarkImporter::IEBookmarksDir()
 {
-   static KIEBookmarkImporterImpl* p = 0;
+   static KIEBookmarkImporterImpl* p = nullptr;
    if (!p) 
        p = new KIEBookmarkImporterImpl;
    return p->findDefaultLocation();

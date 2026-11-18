@@ -174,7 +174,7 @@ TDE_EXPORT acl_t acl_from_mode(mode_t mode)
 
     if ( error ) {
         acl_free ( &newACL );
-        return NULL;
+        return nullptr;
     }
 
     return newACL;

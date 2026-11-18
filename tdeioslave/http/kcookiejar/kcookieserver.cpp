@@ -135,7 +135,7 @@ bool KCookieServer::cookiesPending( const TQString &url, KHttpCookieList *cookie
 
   mCookieJar->extractDomains( fqdn, domains );
   for( KHttpCookie *cookie = mPendingCookies->first();
-       cookie != 0L;
+       cookie;
        cookie = mPendingCookies->next())
   {
        if (cookie->match( fqdn, domains, path))
@@ -169,7 +169,7 @@ void KCookieServer::addCookies( const TQString &url, const TQCString &cookieHead
        mAdvicePending = true;
        while (!mPendingCookies->isEmpty())
        {
-          checkCookies(0);
+          checkCookies(nullptr);
        }
        mAdvicePending = false;
     }
@@ -228,7 +228,7 @@ void KCookieServer::checkCookies( KHttpCookieList *cookieList)
         cookie = mPendingCookies->next();
     }
 
-    KCookieWin *kw = new KCookieWin( 0L, currentList,
+    KCookieWin *kw = new KCookieWin( nullptr, currentList,
                                      mCookieJar->preferredDefaultPolicy(),
                                      mCookieJar->showCookieDetails() );
     KCookieAdvice userAdvice = kw->advice(mCookieJar, currentCookie);
@@ -362,7 +362,7 @@ bool KCookieServer::cookieMatches( KHttpCookiePtr c,
         fqdn == c->host()) &&
        (c->path()   == path) &&
        (c->name()   == name) &&
-       (!c->isExpired(time(0)));
+       (!c->isExpired(time(nullptr)));
     }
     return false;
 }

@@ -52,8 +52,8 @@ public:
      */
     KDirSelectDialog(const TQString& startDir = TQString::null,
                      bool localOnly = false,
-                     TQWidget *parent = 0L,
-                     const char *name = 0, bool modal = false);
+                     TQWidget *parent = nullptr,
+                     const char *name = nullptr, bool modal = false);
 
     /**
      */
@@ -80,7 +80,7 @@ public:
      * or no URL was selected.
      */
     static KURL selectDirectory( const TQString& startDir = TQString::null,
-                                 bool localOnly = false, TQWidget *parent = 0L,
+                                 bool localOnly = false, TQWidget *parent = nullptr,
                                  const TQString& caption = TQString::null);
 
     /**

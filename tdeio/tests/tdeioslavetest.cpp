@@ -29,10 +29,10 @@
 using namespace TDEIO;
 
 KioslaveTest::KioslaveTest( TQString src, TQString dest, uint op, uint pr )
-  : TDEMainWindow(0, "")
+  : TDEMainWindow(nullptr, "")
 {
 
-  job = 0L;
+  job = nullptr;
 
   main_widget = new TQWidget( this, "");
   TQBoxLayout *topLayout = new TQVBoxLayout( main_widget, 10, 5 );
@@ -164,7 +164,7 @@ KioslaveTest::KioslaveTest( TQString src, TQString dest, uint op, uint pr )
   main_widget->setMinimumSize( main_widget->sizeHint() );
   setCentralWidget( main_widget );
 
-  slave = 0;
+  slave = nullptr;
 //  slave = TDEIO::Scheduler::getConnectedSlave(KURL("ftp://ftp.kde.org"));
   TDEIO::Scheduler::connect(TQ_SIGNAL(slaveConnected(TDEIO::Slave*)),
 	this, TQ_SLOT(slotSlaveConnected()));
@@ -237,7 +237,7 @@ void KioslaveTest::startJob() {
     observe = false;
   }
 
-  SimpleJob *myJob = 0;
+  SimpleJob *myJob = nullptr;
 
   switch ( selectedOperation ) {
   case List:
@@ -331,7 +331,7 @@ void KioslaveTest::slotResult( TDEIO::Job * _job )
   }
 
   if (job == _job)
-     job = 0L;
+     job = nullptr;
   pbStart->setEnabled( true );
   pbStop->setEnabled( false );
 }
@@ -344,7 +344,7 @@ void KioslaveTest::slotSlaveConnected()
 void KioslaveTest::slotSlaveError()
 {
    kdDebug() << "Error connected." << endl;
-   slave = 0;
+   slave = nullptr;
 }
 
 static void printACL( const TQString& acl )
@@ -453,7 +453,7 @@ void KioslaveTest::slotDataReq(TDEIO::Job*, TQByteArray &data)
          "This is a test file\n",
          "You can safely delete it.\n",
          "BIG\n",
-         0
+         nullptr
        };
     const char *fileData = fileDataArray[putBuffer++];
 
@@ -472,7 +472,7 @@ void KioslaveTest::slotDataReq(TDEIO::Job*, TQByteArray &data)
 void KioslaveTest::stopJob() {
   kdDebug() << "KioslaveTest::stopJob()" << endl;
   job->kill();
-  job = 0L;
+  job = nullptr;
 
   pbStop->setEnabled( false );
   pbStart->setEnabled( true );
@@ -482,13 +482,13 @@ static const char version[] = "v0.0.0 0000";   // :-)
 static const char description[] = "Test for tdeioslaves";
 static TDECmdLineOptions options[] =
 {
- { "s", 0, 0 },
+ { "s", nullptr, nullptr },
  { "src <src>", "Source URL", "" },
- { "d", 0, 0 },
+ { "d", nullptr, nullptr },
  { "dest <dest>", "Destination URL", "" },
- { "o", 0, 0 },
+ { "o", nullptr, nullptr },
  { "operation <operation>", "Operation (list,listrecursive,stat,get,put,copy,move,del,shred,mkdir)", "copy" },
- { "p", 0, 0 },
+ { "p", nullptr, nullptr },
  { "progress <progress>", "Progress Type (none,default,status)", "default" },
  TDECmdLineLastOption
 };

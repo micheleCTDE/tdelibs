@@ -33,7 +33,7 @@
 
 KImageFilePreview::KImageFilePreview( TQWidget *parent )
     : KPreviewWidgetBase( parent ),
-      m_job( 0L )
+      m_job( nullptr )
 {
     TDEConfig *config = TDEGlobal::config();
     TDEConfigGroupSaver cs( config, ConfigGroup );
@@ -167,14 +167,14 @@ void KImageFilePreview::slotFailed( const KFileItem* item )
 void KImageFilePreview::slotResult( TDEIO::Job *job )
 {
     if ( job == m_job )
-        m_job = 0L;
+        m_job = nullptr;
 }
 
 void KImageFilePreview::clearPreview()
 {
     if ( m_job ) {
         m_job->kill();
-        m_job = 0L;
+        m_job = nullptr;
     }
 
     imageLabel->clear();

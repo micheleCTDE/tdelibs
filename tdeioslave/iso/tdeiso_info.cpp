@@ -40,8 +40,8 @@ static const char version[] = "v0.0.1";
 
 static const TDECmdLineOptions options[] =
 {
-	{ "exists <filename>", I18N_NOOP("Returns 0 if the file exists, -1 if it does not"), 0 },
-	{ "!+device", I18N_NOOP("The device on which to execute the specified command.  Example: /dev/sr0"), 0 },
+	{ "exists <filename>", I18N_NOOP("Returns 0 if the file exists, -1 if it does not"), nullptr },
+	{ "!+device", I18N_NOOP("The device on which to execute the specified command.  Example: /dev/sr0"), nullptr },
 	TDECmdLineLastOption // End of options.
 };
 
@@ -50,7 +50,7 @@ int main(int argc, char *argv[])
 	TDEAboutData aboutData( "tdeiso_info", I18N_NOOP("TDE ISO information utility"),
 		version, description, TDEAboutData::License_GPL,
 		"(c) 2013, Timothy Pearson");
-		aboutData.addAuthor("Timothy Pearson",0, "kb9vqf@pearsoncomputing.net");
+		aboutData.addAuthor("Timothy Pearson",nullptr, "kb9vqf@pearsoncomputing.net");
 	TDECmdLineArgs::init(argc, argv, &aboutData);
  	TDECmdLineArgs::addCmdLineOptions(options);
 	TDEUniqueApplication::addCmdLineOptions();

@@ -39,7 +39,7 @@
 
 KDataToolInfo::KDataToolInfo()
 {
-    m_service = 0;
+    m_service = nullptr;
 }
 
 KDataToolInfo::KDataToolInfo( const KService::Ptr& service, TDEInstance* instance )
@@ -51,7 +51,7 @@ KDataToolInfo::KDataToolInfo( const KService::Ptr& service, TDEInstance* instanc
     {
         kdDebug(30003) << "The service " << m_service->name().latin1()
                        << " does not feature the service type KDataTool" << endl;
-        m_service = 0;
+        m_service = nullptr;
     }
 }
 
@@ -146,7 +146,7 @@ TQStringList KDataToolInfo::userCommands() const
 KDataTool* KDataToolInfo::createTool( TQObject* parent, const char* name ) const
 {
     if ( !m_service )
-        return 0;
+        return nullptr;
 
     KDataTool* tool = KParts::ComponentFactory::createInstanceFromService<KDataTool>( m_service, parent, name );
     if ( tool )
@@ -267,7 +267,7 @@ TQPtrList<TDEAction> KDataToolAction::dataToolActionList( const TQValueList<KDat
  *************************************************/
 
 KDataTool::KDataTool( TQObject* parent, const char* name )
-    : TQObject( parent, name ), m_instance( 0L )
+    : TQObject( parent, name ), m_instance( nullptr )
 {
 }
 

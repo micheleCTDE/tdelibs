@@ -45,7 +45,7 @@
 class KTar::KTarPrivate
 {
 public:
-    KTarPrivate() : tarEnd( 0 ), tmpFile( 0 ) {}
+    KTarPrivate() : tarEnd( 0 ), tmpFile( nullptr ) {}
     TQStringList dirList;
     int tarEnd;
     KTempFile* tmpFile;
@@ -57,7 +57,7 @@ public:
 };
 
 KTar::KTar( const TQString& filename, const TQString & _mimetype )
-    : KArchive( 0 )
+    : KArchive( nullptr )
 {
     m_filename = filename;
     d = new KTarPrivate;
@@ -573,7 +573,7 @@ bool KTar::closeArchive()
 bool KTar::writeDir( const TQString& name, const TQString& user, const TQString& group )
 {
     mode_t perm = 040755;
-    time_t the_time = time(0);
+    time_t the_time = time(nullptr);
     return writeDir(name,user,group,perm,the_time,the_time,the_time);
 #if 0
     if ( !isOpened() )
@@ -635,7 +635,7 @@ bool KTar::writeDir( const TQString& name, const TQString& user, const TQString&
 bool KTar::prepareWriting( const TQString& name, const TQString& user, const TQString& group, uint size )
 {
     mode_t dflt_perm = 0100644;
-    time_t the_time = time(0);
+    time_t the_time = time(nullptr);
     return prepareWriting(name,user,group,size,dflt_perm,
     		the_time,the_time,the_time);
 }

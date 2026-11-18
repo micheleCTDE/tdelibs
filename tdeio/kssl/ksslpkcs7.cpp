@@ -36,8 +36,8 @@
 
 
 KSSLPKCS7::KSSLPKCS7() {
-   _pkcs = NULL;
-   _cert = NULL;
+   _pkcs = nullptr;
+   _cert = nullptr;
    kossl = KOSSL::self();
 }
 
@@ -55,7 +55,7 @@ KSSLPKCS7* KSSLPKCS7::fromString(TQString base64) {
 #ifdef KSSL_HAVE_SSL
 KTempFile ktf;
 
-    if (base64.isEmpty()) return NULL;
+    if (base64.isEmpty()) return nullptr;
     TQByteArray qba, qbb = TQCString(base64.latin1()).copy();
     KCodecs::base64Decode(qbb, qba);
     ktf.file()->writeBlock(qba);
@@ -64,7 +64,7 @@ KTempFile ktf;
     ktf.unlink();
     return rc;
 #endif
-return NULL;
+return nullptr;
 }
 
 
@@ -72,24 +72,24 @@ return NULL;
 KSSLPKCS7* KSSLPKCS7::loadCertFile(TQString filename) {
 #ifdef KSSL_HAVE_SSL
 TQFile qf(filename);
-PKCS7 *newpkcs = NULL;
+PKCS7 *newpkcs = nullptr;
 
   if (!qf.open(IO_ReadOnly))
-    return NULL;
+    return nullptr;
 
   FILE *fp = fdopen(qf.handle(), "r");
-  if (!fp) return NULL;
+  if (!fp) return nullptr;
 
   newpkcs = KOSSL::self()->d2i_PKCS7_fp(fp, &newpkcs);
 
-  if (!newpkcs) return NULL;
+  if (!newpkcs) return nullptr;
 
   KSSLPKCS7 *c = new KSSLPKCS7;
   c->setCert(newpkcs);
 
   return c;
 #endif
-return NULL;
+return nullptr;
 }
 
 
@@ -119,7 +119,7 @@ TQString base64;
 unsigned char *p;
 int len;
 
-   len = kossl->i2d_PKCS7(_pkcs, NULL);
+   len = kossl->i2d_PKCS7(_pkcs, nullptr);
    if (len >= 0) {
        char *buf = new char[len];
        p = (unsigned char *)buf;

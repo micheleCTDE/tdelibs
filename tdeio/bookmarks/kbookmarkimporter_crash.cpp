@@ -137,14 +137,14 @@ TQStringList TDECrashBookmarkImporterImpl::getCrashLogs()
     TQStringList crashFiles;
 
     int count = 0;
-    for ( ; (( fi = it.current() ) != 0) && (count < 20); ++it, ++count ) 
+    for ( ; (( fi = it.current() ) != nullptr) && (count < 20); ++it, ++count )
     {
         bool stillAlive = activeLogs.contains( fi->absFilePath() );
         if ( !stillAlive )
             crashFiles << fi->absFilePath();
     }
     // Delete remaining ones
-    for ( ; ( fi = it.current() ) != 0; ++it ) 
+    for ( ; ( fi = it.current() )  != nullptr; ++it )
     {
         TQFile::remove( fi->absFilePath() );
     }
@@ -185,7 +185,7 @@ void TDECrashBookmarkImporterImpl::parse()
 
 TQString TDECrashBookmarkImporter::crashBookmarksDir() 
 {
-    static TDECrashBookmarkImporterImpl *p = 0;
+    static TDECrashBookmarkImporterImpl *p = nullptr;
     if (!p)
         p = new TDECrashBookmarkImporterImpl;
     return p->findDefaultLocation();

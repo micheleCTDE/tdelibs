@@ -170,7 +170,7 @@ void KURLComboBox::setURLs( TQStringList urls, OverLoadResolving remove )
 
     it = urls.begin();
 
-    KURLComboItem *item = 0L;
+    KURLComboItem *item = nullptr;
     KURL u;
 
     while ( it != urls.end() ) {

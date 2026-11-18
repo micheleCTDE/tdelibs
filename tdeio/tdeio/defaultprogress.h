@@ -51,7 +51,7 @@ public:
    * @param name the name of the dialog, can be 0
    * @since 3.1
    */
-  DefaultProgress( TQWidget* parent, const char* name = 0 );
+  DefaultProgress( TQWidget* parent, const char* name = nullptr );
   ~DefaultProgress();
 
   bool keepOpen() const;

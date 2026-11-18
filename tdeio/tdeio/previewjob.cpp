@@ -121,7 +121,7 @@ PreviewJob::PreviewJob( const KFileItemList &items, int width, int height,
     d = new PreviewJobPrivate;
     d->tOrig = 0;
     d->shmid = -1;
-    d->shmaddr = 0;
+    d->shmaddr = nullptr;
     d->initialItems = items;
     d->enabledPlugins = enabledPlugins;
     d->width = width;
@@ -134,7 +134,7 @@ PreviewJob::PreviewJob( const KFileItemList &items, int width, int height,
     d->bScale = scale;
     d->bSave = save && scale;
     d->succeeded = false;
-    d->currentItem.item = 0;
+    d->currentItem.item = nullptr;
     d->thumbRoot = TQDir::homeDirPath() + "/.thumbnails/";
     d->ignoreMaximumSize = false;
 
@@ -148,7 +148,7 @@ PreviewJob::~PreviewJob()
 #ifdef Q_OS_UNIX
     if (d->shmaddr) {
         shmdt((char*)d->shmaddr);
-        shmctl(d->shmid, IPC_RMID, 0);
+        shmctl(d->shmid, IPC_RMID, nullptr);
     }
 #endif
     delete d;
@@ -288,7 +288,7 @@ void PreviewJob::determineNextFile()
             emitFailed();
         if (d->deleteItems) {
             delete d->currentItem.item;
-            d->currentItem.item = 0L;
+            d->currentItem.item = nullptr;
         }
     }
     // No more items ?
@@ -409,8 +409,8 @@ bool PreviewJob::statResultThumbnail()
     TQImage thumb;
     if ( !thumb.load( d->thumbPath + d->thumbName ) ) return false;
 
-    if ( thumb.text( "Thumb::URI", 0 ) != d->origName ||
-         thumb.text( "Thumb::MTime", 0 ).toInt() != d->tOrig ) return false;
+    if ( thumb.text( "Thumb::URI", nullptr ) != d->origName ||
+         thumb.text( "Thumb::MTime", nullptr ).toInt() != d->tOrig ) return false;
 
     // Found it, use it
     emitPreview( thumb );
@@ -463,21 +463,21 @@ void PreviewJob::createThumbnail( TQString pixPath )
     {
         if (d->shmaddr) {
             shmdt((char*)d->shmaddr);
-            shmctl(d->shmid, IPC_RMID, 0);
+            shmctl(d->shmid, IPC_RMID, nullptr);
         }
         d->shmid = shmget(IPC_PRIVATE, d->cacheWidth * d->cacheHeight * 4, IPC_CREAT|0600);
         if (d->shmid != -1)
         {
-            d->shmaddr = (uchar *)(shmat(d->shmid, 0, SHM_RDONLY));
+            d->shmaddr = (uchar *)(shmat(d->shmid, nullptr, SHM_RDONLY));
             if (d->shmaddr == (uchar *)-1)
             {
-                shmctl(d->shmid, IPC_RMID, 0);
-                d->shmaddr = 0;
+                shmctl(d->shmid, IPC_RMID, nullptr);
+                d->shmaddr = nullptr;
                 d->shmid = -1;
             }
         }
         else
-            d->shmaddr = 0;
+            d->shmaddr = nullptr;
     }
     if (d->shmid != -1)
         job->addMetaData("shmid", TQString().setNum(d->shmid));
@@ -498,7 +498,7 @@ void PreviewJob::slotThumbData(TDEIO::Job *, const TQByteArray &data)
         int width, height, depth;
         bool alpha;
         str >> width >> height >> depth >> alpha;
-        thumb = TQImage(d->shmaddr, width, height, depth, 0, 0, TQImage::IgnoreEndian);
+        thumb = TQImage(d->shmaddr, width, height, depth, nullptr, 0, TQImage::IgnoreEndian);
         thumb.setAlphaBuffer(alpha);
     }
     else
@@ -507,11 +507,11 @@ void PreviewJob::slotThumbData(TDEIO::Job *, const TQByteArray &data)
 
     if (save)
     {
-        thumb.setText("Thumb::URI", 0, d->origName);
-        thumb.setText("Thumb::MTime", 0, TQString::number(d->tOrig));
-        thumb.setText("Thumb::Size", 0, number(d->currentItem.item->size()));
-        thumb.setText("Thumb::Mimetype", 0, d->currentItem.item->mimetype());
-        thumb.setText("Software", 0, "KDE Thumbnail Generator");
+        thumb.setText("Thumb::URI", nullptr, d->origName);
+        thumb.setText("Thumb::MTime", nullptr, TQString::number(d->tOrig));
+        thumb.setText("Thumb::Size", nullptr, number(d->currentItem.item->size()));
+        thumb.setText("Thumb::Mimetype", nullptr, d->currentItem.item->mimetype());
+        thumb.setText("Software", nullptr, "KDE Thumbnail Generator");
         KTempFile temp(d->thumbPath + "kde-tmp-", ".png");
         if (temp.status() == 0) //Only try to write out the thumbnail if we
         {                       //actually created the temp file.

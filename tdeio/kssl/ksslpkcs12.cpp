@@ -36,10 +36,10 @@
 
 
 KSSLPKCS12::KSSLPKCS12() {
-   _pkcs = NULL;
-   _pkey = NULL;
-   _cert = NULL;
-   _caStack = NULL;
+   _pkcs = nullptr;
+   _pkey = nullptr;
+   _cert = nullptr;
+   _caStack = nullptr;
    kossl = KOSSL::self();
 }
 
@@ -66,7 +66,7 @@ KSSLPKCS12* KSSLPKCS12::fromString(TQString base64, TQString password) {
 #ifdef KSSL_HAVE_SSL
 KTempFile ktf;
 
-    if (base64.isEmpty()) return NULL;
+    if (base64.isEmpty()) return nullptr;
     TQByteArray qba, qbb = TQCString(base64.latin1()).copy();
     KCodecs::base64Decode(qbb, qba);
     ktf.file()->writeBlock(qba);
@@ -75,7 +75,7 @@ KTempFile ktf;
     ktf.unlink();
     return rc;
 #endif
-return NULL;
+return nullptr;
 }
 
 
@@ -83,20 +83,20 @@ return NULL;
 KSSLPKCS12* KSSLPKCS12::loadCertFile(TQString filename, TQString password) {
 #ifdef KSSL_HAVE_SSL
 TQFile qf(filename);
-PKCS12 *newpkcs = NULL;
+PKCS12 *newpkcs = nullptr;
 
   if (!qf.open(IO_ReadOnly))
-    return NULL;
+    return nullptr;
 
   FILE *fp = fdopen(qf.handle(), "r");
-  if (!fp) return NULL;
+  if (!fp) return nullptr;
 
   newpkcs = KOSSL::self()->d2i_PKCS12_fp(fp, &newpkcs);
 
   fclose(fp);
   if (!newpkcs) {
 	KOSSL::self()->ERR_clear_error();
-	return NULL;
+	return nullptr;
   }
 
   KSSLPKCS12 *c = new KSSLPKCS12;
@@ -104,12 +104,12 @@ PKCS12 *newpkcs = NULL;
 
   // Now we parse it to see if we can decrypt it and interpret it
   if (!c->parse(password)) {
-        delete c;  c = NULL;
+        delete c;  c = nullptr;
   }
 
   return c;
 #endif
-return NULL;
+return nullptr;
 }
 
 
@@ -133,7 +133,7 @@ return false;
 
 bool KSSLPKCS12::parse(TQString pass) {
 #ifdef KSSL_HAVE_SSL
-X509 *x = NULL;
+X509 *x = nullptr;
 
   assert(_pkcs);   // if you're calling this before pkcs gets set, it's a BUG!
 
@@ -147,9 +147,9 @@ X509 *x = NULL;
       }
       kossl->OPENSSL_sk_free(_caStack);
    }
-   _pkey = NULL;
-   _caStack = NULL;
-   _cert = NULL;
+   _pkey = nullptr;
+   _caStack = nullptr;
+   _cert = nullptr;
 
   int rc = kossl->PKCS12_parse(_pkcs, pass.latin1(), &_pkey, &x, &_caStack);
 
@@ -164,8 +164,8 @@ X509 *x = NULL;
         return true;
      }
   } else {
-    _caStack = NULL;
-    _pkey = NULL;
+    _caStack = nullptr;
+    _pkey = nullptr;
     kossl->ERR_clear_error();
   }
 #endif
@@ -189,7 +189,7 @@ TQString base64;
 unsigned char *p;
 int len;
 
-   len = kossl->i2d_PKCS12(_pkcs, NULL);
+   len = kossl->i2d_PKCS12(_pkcs, nullptr);
    if (len >= 0) {
        char *buf = new char[len];
        p = (unsigned char *)buf;

@@ -34,7 +34,7 @@ using namespace TDEIO;
 class TDETraderSorter
 {
 public:
-  TDETraderSorter() { m_pService = 0; };
+  TDETraderSorter() { m_pService = nullptr; };
   TDETraderSorter( const TDETraderSorter& s ) : m_userPreference( s.m_userPreference ),
     m_bAllowAsDefault( s.m_bAllowAsDefault ),
     m_traderPreference( s.m_traderPreference ), m_pService( s.m_pService ) { }
@@ -84,7 +84,7 @@ bool TDETraderSorter::operator< ( const TDETraderSorter& _o ) const
 
 // --------------------------------------------------
 
-TDETrader* TDETrader::s_self = 0;
+TDETrader* TDETrader::s_self = nullptr;
 static KStaticDeleter<TDETrader> ktradersd;
 
 TDETrader* TDETrader::self()

@@ -61,7 +61,7 @@ public:
       serviceName.replace("&", "&&");
 
       TQPixmap normal = TDEGlobal::instance()->iconLoader()->loadIcon(s->icon(), TDEIcon::Small,
-                              0, TDEIcon::DefaultState, 0L, true);
+                              0, TDEIcon::DefaultState, nullptr, true);
 
       // make sure they are not larger than 16x16
       if (normal.width() > 16 || normal.height() > 16) {
@@ -86,7 +86,7 @@ public:
 
 KCustomMenuEditor::KCustomMenuEditor(TQWidget *parent)
   : KDialogBase(parent, "custommenueditor", true, i18n("Menu Editor"), Ok|Cancel, Ok, true),
-    m_listView(0)
+    m_listView(nullptr)
 {
     d = new KCustomMenuEditorPrivate;
    TQHBox *page = makeHBoxMainWidget();
@@ -107,7 +107,7 @@ KCustomMenuEditor::KCustomMenuEditor(TQWidget *parent)
 KCustomMenuEditor::~KCustomMenuEditor()
 {
     delete d;
-    d=0;
+    d=nullptr;
 }
 
 void KCustomMenuEditor::refreshButton()
@@ -123,7 +123,7 @@ KCustomMenuEditor::load(TDEConfigBase *cfg)
 {
    cfg->setGroup(TQString::null);
    int count = cfg->readNumEntry("NrOfItems");
-   TQListViewItem *last = 0;
+   TQListViewItem *last = nullptr;
    for(int i = 0; i < count; i++)
    {
       TQString entry = cfg->readPathEntry(TQString("Item%1").arg(i+1));

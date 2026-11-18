@@ -45,7 +45,7 @@ using namespace TDEIO;
 
 template class TQIntDict<TDEIO::Job>;
 
-Observer * Observer::s_pObserver = 0L;
+Observer * Observer::s_pObserver = nullptr;
 
 const int KDEBUG_OBSERVER = 7007; // Should be 7028
 
@@ -269,23 +269,23 @@ int Observer::messageBox( int progressId, int type, const TQString &text,
 
     switch (type) {
         case TDEIO::SlaveBase::QuestionYesNo:
-            result = KMessageBox::questionYesNo( 0L, // parent ?
+            result = KMessageBox::questionYesNo( nullptr, // parent ?
                                                text, caption, buttonYes, buttonNo, dontAskAgainName );
             break;
         case TDEIO::SlaveBase::WarningYesNo:
-            result = KMessageBox::warningYesNo( 0L, // parent ?
+            result = KMessageBox::warningYesNo( nullptr, // parent ?
                                               text, caption, buttonYes, buttonNo, dontAskAgainName );
             break;
         case TDEIO::SlaveBase::WarningContinueCancel:
-            result = KMessageBox::warningContinueCancel( 0L, // parent ?
+            result = KMessageBox::warningContinueCancel( nullptr, // parent ?
                                               text, caption, buttonYes, dontAskAgainName );
             break;
         case TDEIO::SlaveBase::WarningYesNoCancel:
-            result = KMessageBox::warningYesNoCancel( 0L, // parent ?
+            result = KMessageBox::warningYesNoCancel( nullptr, // parent ?
                                               text, caption, buttonYes, buttonNo, dontAskAgainName );
             break;
         case TDEIO::SlaveBase::Information:
-            KMessageBox::information( 0L, // parent ?
+            KMessageBox::information( nullptr, // parent ?
                                       text, caption, dontAskAgainName );
             result = 1; // whatever
             break;
@@ -297,7 +297,7 @@ int Observer::messageBox( int progressId, int type, const TQString &text,
             Observer_stub observer( observerAppId, "TDEIO::Observer" );
 
             TDEIO::MetaData meta = observer.metadata( progressId );
-            KSSLInfoDlg *kid = new KSSLInfoDlg(meta["ssl_in_use"].upper()=="TRUE", 0L /*parent?*/, 0L, true);
+            KSSLInfoDlg *kid = new KSSLInfoDlg(meta["ssl_in_use"].upper()=="TRUE", nullptr /*parent?*/, nullptr, true);
             KSSLCertificate *x = KSSLCertificate::fromString(meta["ssl_peer_certificate"].local8Bit());
             if (x) {
                // Set the chain back onto the certificate
@@ -328,7 +328,7 @@ int Observer::messageBox( int progressId, int type, const TQString &text,
                delete x;
                kdDebug(7024) << "SSL Info dialog closed" << endl;
             } else {
-               KMessageBox::information( 0L, // parent ?
+               KMessageBox::information( nullptr, // parent ?
                                          i18n("The peer SSL certificate appears to be corrupt."), i18n("SSL") );
             }
             // This doesn't have to get deleted.  It deletes on it's own.
@@ -340,7 +340,7 @@ int Observer::messageBox( int progressId, int type, const TQString &text,
             result = 0;
             break;
     }
-    KMessageBox::setDontShowAskAgainConfig(0);
+    KMessageBox::setDontShowAskAgainConfig(nullptr);
     delete config;
     return result;
 #if 0

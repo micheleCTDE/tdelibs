@@ -54,7 +54,7 @@ KFilePreview::~KFilePreview()
     // don't delete the preview, we can reuse it
     // (it will get deleted by ~KDirOperator)
     if ( preview && preview->parentWidget() == this ) {
-        preview->reparent(0L, 0, TQPoint(0, 0), false);
+        preview->reparent(nullptr, 0, TQPoint(0, 0), false);
     }
 }
 
@@ -62,7 +62,7 @@ void KFilePreview::init( KFileView *view )
 {
     setViewName( i18n("Preview") );
 
-    left = 0L;
+    left = nullptr;
     setFileView( view );
 
     preview = new TQWidget((TQSplitter*)this, "preview");

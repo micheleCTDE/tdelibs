@@ -33,10 +33,10 @@ static const char version[] = "1.0";
 
 static const TDECmdLineOptions options[] =
 {
- { "shutdown", I18N_NOOP("Shut down cookie jar"), 0 },
- { "remove <domain>", I18N_NOOP("Remove cookies for domain"), 0 },
- { "remove-all", I18N_NOOP("Remove all cookies"), 0 },
- { "reload-config", I18N_NOOP("Reload configuration file"), 0 },
+ { "shutdown", I18N_NOOP("Shut down cookie jar"), nullptr },
+ { "remove <domain>", I18N_NOOP("Remove cookies for domain"), nullptr },
+ { "remove-all", I18N_NOOP("Remove all cookies"), nullptr },
+ { "reload-config", I18N_NOOP("Reload configuration file"), nullptr },
  TDECmdLineLastOption
 };
 

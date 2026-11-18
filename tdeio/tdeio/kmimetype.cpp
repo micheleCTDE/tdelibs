@@ -62,7 +62,7 @@
 template class TDESharedPtr<KMimeType>;
 template class TQValueList<KMimeType::Ptr>;
 
-KMimeType::Ptr KMimeType::s_pDefaultType = 0L;
+KMimeType::Ptr KMimeType::s_pDefaultType = nullptr;
 bool KMimeType::s_bChecked = false;
 
 void KMimeType::buildDefaultType()
@@ -107,7 +107,7 @@ void KMimeType::checkEssentialMimeTypes()
   // Lets do some rescue here.
   if ( !KServiceTypeFactory::self()->checkMimeTypes() )
   {
-    KMessageBoxWrapper::error( 0L, i18n( "No mime types installed." ) );
+    KMessageBoxWrapper::error( nullptr, i18n( "No mime types installed." ) );
     return; // no point in going any further
   }
 
@@ -135,7 +135,7 @@ void KMimeType::errorMissingMimeType( const TQString& _type )
 {
   TQString tmp = i18n( "Could not find mime type\n%1" ).arg( _type );
 
-  KMessageBoxWrapper::sorry( 0, tmp );
+  KMessageBoxWrapper::sorry( nullptr, tmp );
 }
 
 KMimeType::Ptr KMimeType::mimeType( const TQString& _name )
@@ -625,7 +625,7 @@ TQString KFolderType::icon( const KURL& _url, bool _is_local ) const
     if ( !empty_icon.isEmpty() )
     {
       bool isempty = false;
-      DIR *dp = 0L;
+      DIR *dp = nullptr;
       struct dirent *ep;
       dp = opendir( TQFile::encodeName(_url.path()) );
       if ( dp )
@@ -634,11 +634,11 @@ TQString KFolderType::icon( const KURL& _url, bool _is_local ) const
         // Note that readdir isn't guaranteed to return "." and ".." first (#79826)
         ep=readdir( dp ); if ( ep ) entries.append( ep->d_name );
         ep=readdir( dp ); if ( ep ) entries.append( ep->d_name );
-        if ( (ep=readdir( dp )) == 0L ) // third file is NULL entry -> empty directory
+        if ((ep=readdir( dp )) == nullptr) // third file is NULL entry -> empty directory
           isempty = true;
         else {
           entries.append( ep->d_name );
-          if ( readdir( dp ) == 0 ) { // only three
+          if ( readdir( dp ) == nullptr ) { // only three
             // check if we got "." ".." and ".directory"
             isempty = entries.find( "." ) != entries.end() &&
                       entries.find( ".." ) != entries.end() &&
@@ -646,7 +646,7 @@ TQString KFolderType::icon( const KURL& _url, bool _is_local ) const
           }
         }
         if (!isempty && !strcmp(ep->d_name, ".directory"))
-          isempty = (readdir(dp) == 0L);
+          isempty = (readdir(dp) == nullptr);
         closedir( dp );
       }
 
@@ -801,7 +801,7 @@ pid_t KDEDesktopMimeType::run( const KURL& u, bool _is_local )
   {
     TQString tmp = i18n("The desktop entry file %1 "
                        "has no Type=... entry.").arg(u.path() );
-    KMessageBoxWrapper::error( 0, tmp);
+    KMessageBoxWrapper::error( nullptr, tmp);
     return 0;
   }
 
@@ -821,7 +821,7 @@ pid_t KDEDesktopMimeType::run( const KURL& u, bool _is_local )
 
 
   TQString tmp = i18n("The desktop entry of type\n%1\nis unknown.").arg( type );
-  KMessageBoxWrapper::error( 0, tmp);
+  KMessageBoxWrapper::error( nullptr, tmp);
 
   return 0;
 }
@@ -835,7 +835,7 @@ pid_t KDEDesktopMimeType::runFSDevice( const KURL& _url, const TDESimpleConfig &
   if ( dev.isEmpty() )
   {
     TQString tmp = i18n("The desktop entry file\n%1\nis of type FSDevice but has no Dev=... entry.").arg( _url.path() );
-    KMessageBoxWrapper::error( 0, tmp);
+    KMessageBoxWrapper::error( nullptr, tmp);
     return retval;
   }
 
@@ -881,7 +881,7 @@ pid_t KDEDesktopMimeType::runLink( const KURL& _url, const TDESimpleConfig &cfg 
   if ( u.isEmpty() )
   {
     TQString tmp = i18n("The desktop entry file\n%1\nis of type Link but has no URL=... entry.").arg( _url.prettyURL() );
-    KMessageBoxWrapper::error( 0, tmp );
+    KMessageBoxWrapper::error( nullptr, tmp );
     return 0;
   }
 
@@ -908,7 +908,7 @@ pid_t KDEDesktopMimeType::runMimeType( const KURL& url , const TDESimpleConfig &
   args << url.path();
 
   int pid;
-  if ( !TDEApplication::tdeinitExec("kfmclient", args, 0, &pid) )
+  if ( !TDEApplication::tdeinitExec("kfmclient", args, nullptr, &pid) )
       return pid;
 
   TDEProcess p;
@@ -937,7 +937,7 @@ TQValueList<KDEDesktopMimeType::Service> KDEDesktopMimeType::builtinServices( co
     if ( dev.isEmpty() )
     {
       TQString tmp = i18n("The desktop entry file\n%1\nis of type FSDevice but has no Dev=... entry.").arg( _url.path() );
-      KMessageBoxWrapper::error( 0, tmp);
+      KMessageBoxWrapper::error( nullptr, tmp);
     }
     else
     {
@@ -1077,7 +1077,7 @@ TQValueList<KDEDesktopMimeType::Service> KDEDesktopMimeType::userDefinedServices
     if ( bInvalidMenu )
     {
       TQString tmp = i18n("The desktop entry file\n%1\n has an invalid menu entry\n%2.").arg( path ).arg( *it );
-      KMessageBoxWrapper::error( 0, tmp );
+      KMessageBoxWrapper::error( nullptr, tmp );
     }
   }
 
@@ -1119,7 +1119,7 @@ void KDEDesktopMimeType::executeService( const KURL::List& urls, KDEDesktopMimeT
     if ( dev.isEmpty() )
     {
       TQString tmp = i18n("The desktop entry file\n%1\nis of type FSDevice but has no Dev=... entry.").arg( path );
-      KMessageBoxWrapper::error( 0, tmp );
+      KMessageBoxWrapper::error( nullptr, tmp );
       return;
     }
     TQString mp = TDEIO::findDeviceMountPoint( dev );

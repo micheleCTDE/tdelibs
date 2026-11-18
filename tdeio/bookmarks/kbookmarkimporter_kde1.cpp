@@ -57,11 +57,11 @@ void KBookmarkImporter::scanIntern( TQDomElement & parentElem, const TQString & 
     DIR *dp;
     struct dirent *ep;
     dp = opendir( TQFile::encodeName(_path) );
-    if ( dp == 0L )
+    if ( !dp )
         return;
 
     // Loop thru all directory entries
-    while ( ( ep = readdir( dp ) ) != 0L )
+    while (( ep = readdir( dp ) ) != nullptr)
     {
         if ( strcmp( ep->d_name, "." ) != 0 && strcmp( ep->d_name, ".." ) != 0 )
         {
@@ -97,7 +97,7 @@ void KBookmarkImporter::scanIntern( TQDomElement & parentElem, const TQString & 
                 TQString type = cfg.readEntry( "Type" );
                 // Is it really a bookmark file ?
                 if ( type == "Link" )
-                    parseBookmark( parentElem, ep->d_name, cfg, 0 /* desktop group */ );
+                    parseBookmark( parentElem, ep->d_name, cfg, nullptr /* desktop group */ );
                 else
                     kdWarning(7043) << "  Not a link ? Type=" << type << endl;
             }

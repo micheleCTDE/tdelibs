@@ -138,7 +138,7 @@ namespace TDEIO {
          * @return the following strings: caption, error + description,
 	 *         causes+solutions
          */
-        TQStringList detailedErrorStrings(const KURL *reqUrl = 0L,
+        TQStringList detailedErrorStrings(const KURL *reqUrl = nullptr,
                                          int method = -1) const;
 
         /**
@@ -149,7 +149,7 @@ namespace TDEIO {
          * @param parent the parent widget for the dialog box, can be 0 for
 	 *        top-level
          */
-        void showErrorDialog( TQWidget * parent = 0L );
+        void showErrorDialog( TQWidget * parent = nullptr );
 
         /**
          * Enable or disable the automatic error handling. When automatic
@@ -164,7 +164,7 @@ namespace TDEIO {
 	 *        Can be 0 for top-level
 	 * @see isAutoErrorHandlingEnabled(), showErrorDialog()
          */
-        void setAutoErrorHandlingEnabled( bool enable, TQWidget *parentWidget = 0 );
+        void setAutoErrorHandlingEnabled( bool enable, TQWidget *parentWidget = nullptr );
 
         /**
          * Returns whether automatic error handling is enabled or disabled.

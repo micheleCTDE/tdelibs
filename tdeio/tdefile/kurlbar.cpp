@@ -92,7 +92,7 @@ KURLBarItem::KURLBarItem( KURLBar *parent,
                           const TQString& icon, TDEIcon::Group group )
     : TQListBoxPixmap( TDEIconLoader::unknown() /*, parent->listBox()*/ ),
       m_url( url ),
-      m_pixmap( 0L ),
+      m_pixmap( nullptr ),
       m_parent( parent ),
       m_appLocal( false )
 {
@@ -104,7 +104,7 @@ KURLBarItem::KURLBarItem( KURLBar *parent,
                           const TQString& icon, TDEIcon::Group group )
     : TQListBoxPixmap( TDEIconLoader::unknown() /*, parent->listBox()*/ ),
       m_url( url ),
-      m_pixmap( 0L ),
+      m_pixmap( nullptr ),
       m_parent( parent ),
       m_appLocal( false )
 {
@@ -333,16 +333,16 @@ public:
 
 KURLBar::KURLBar( bool useGlobalItems, TQWidget *parent, const char *name, WFlags f )
     : TQFrame( parent, name, f ),
-      m_activeItem( 0L ),
+      m_activeItem( nullptr ),
       m_useGlobal( useGlobalItems ),
       m_isModified( false ),
       m_isImmutable( false ),
-      m_listBox( 0L ),
+      m_listBox( nullptr ),
       m_iconSize( TDEIcon::SizeMedium )
 {
     d = new KURLBarPrivate();
 
-    setListBox( 0L );
+    setListBox( nullptr );
     setSizePolicy( TQSizePolicy( isVertical() ?
                                 TQSizePolicy::Maximum :
                                 TQSizePolicy::Preferred,
@@ -560,7 +560,7 @@ void KURLBar::setCurrentItem( const KURL& url )
     }
 
     if ( !hasURL ) {
-        m_activeItem = 0L;
+        m_activeItem = nullptr;
         m_listBox->clearSelection();
     }
 }
@@ -570,7 +570,7 @@ KURLBarItem * KURLBar::currentItem() const
     TQListBoxItem *item = m_listBox->item( m_listBox->currentItem() );
     if ( item )
         return static_cast<KURLBarItem *>( item );
-    return 0L;
+    return nullptr;
 }
 
 KURL KURLBar::currentURL() const
@@ -737,7 +737,7 @@ void KURLBar::slotContextMenuRequested( TQListBoxItem *_item, const TQPoint& pos
                        IconSize );
     popup->insertSeparator();
 
-    if (item != 0L && item->isPersistent())
+    if (item && item->isPersistent())
     {
         popup->insertItem(SmallIconSet("edit"), i18n("&Edit Entry..."), EditItem);
         popup->insertSeparator();
@@ -745,7 +745,7 @@ void KURLBar::slotContextMenuRequested( TQListBoxItem *_item, const TQPoint& pos
 
     popup->insertItem(SmallIconSet("document-new"), i18n("&Add Entry..."), AddItem);
 
-    if (item != 0L && item->isPersistent())
+    if (item && item->isPersistent())
     {
         popup->insertItem( SmallIconSet("edit-delete"), i18n("&Remove Entry"),
                           RemoveItem );
@@ -772,7 +772,7 @@ void KURLBar::slotContextMenuRequested( TQListBoxItem *_item, const TQPoint& pos
     }
 
     // reset current item
-    m_activeItem = 0L;
+    m_activeItem = nullptr;
     setCurrentItem( lastURL );
 }
 
@@ -855,7 +855,7 @@ TQDragObject * KURLBarListBox::dragObject()
     if ( !urls.isEmpty() ) // ### use custom drag-object with description etc.?
         return new KURLDrag( urls, this, "urlbar drag" );
 
-    return 0L;
+    return nullptr;
 }
 
 void KURLBarListBox::contentsDragEnterEvent( TQDragEnterEvent *e )
@@ -984,7 +984,7 @@ KURLBarItemDialog::KURLBarItemDialog( bool allowGlobal, const KURL& url,
                               .arg(appName));
     }
     else
-        m_appLocal = 0L;
+        m_appLocal = nullptr;
     connect(m_urlEdit->lineEdit(),TQ_SIGNAL(textChanged ( const TQString & )),this,TQ_SLOT(urlChanged(const TQString & )));
     m_edit->setFocus();
     setMainWidget( box );

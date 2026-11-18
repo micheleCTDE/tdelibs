@@ -199,7 +199,7 @@ private:
     inline KFileListViewItem * viewItem( const KFileItem *item ) const {
         if ( item )
             return (KFileListViewItem *) item->extraData( this );
-        return 0L;
+        return nullptr;
     }
 
     void setSortingKey( KFileListViewItem *item, const KFileItem *i );

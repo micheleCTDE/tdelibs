@@ -36,7 +36,7 @@ static const char *description = "KCookiejar regression test";
 static KCookieJar *jar;
 static TQCString *lastYear;
 static TQCString *nextYear;
-static TDEConfig *config = 0;
+static TDEConfig *config = nullptr;
 
 
 static TDECmdLineOptions options[] =

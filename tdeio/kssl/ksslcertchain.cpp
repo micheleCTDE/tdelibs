@@ -58,7 +58,7 @@ public:
 
 KSSLCertChain::KSSLCertChain() {
   d = new KSSLCertChainPrivate;
-  _chain = NULL;
+  _chain = nullptr;
 }
 
 
@@ -132,12 +132,12 @@ if (_chain) {
       d->kossl->X509_free(x5);
     }
     d->kossl->OPENSSL_sk_free(x);
-    _chain = NULL;
+    _chain = nullptr;
 }
 
   if (chain.count() == 0) return;
-  _chain = reinterpret_cast<STACK_OF(X509)*>(d->kossl->OPENSSL_sk_new(NULL));
-  for (KSSLCertificate *x = chain.first(); x != 0; x = chain.next()) {
+  _chain = reinterpret_cast<STACK_OF(X509)*>(d->kossl->OPENSSL_sk_new(nullptr));
+  for (KSSLCertificate *x = chain.first(); x != nullptr; x = chain.next()) {
     d->kossl->OPENSSL_sk_push((STACK_OF(X509) *)_chain, d->kossl->X509_dup(x->getCert()));
   }
 
@@ -156,12 +156,12 @@ void KSSLCertChain::setChain(void *stack_of_x509) {
           d->kossl->X509_free(x5);
         }
         d->kossl->OPENSSL_sk_free(x);
-        _chain = NULL;
+        _chain = nullptr;
     }
 
     if (!stack_of_x509) return;
 
-    _chain = reinterpret_cast<STACK_OF(X509)*>(d->kossl->OPENSSL_sk_new(NULL));
+    _chain = reinterpret_cast<STACK_OF(X509)*>(d->kossl->OPENSSL_sk_new(nullptr));
     STACK_OF(X509) *x = (STACK_OF(X509) *)stack_of_x509;
 
    for (int i = 0; i < d->kossl->OPENSSL_sk_num(x); i++) {
@@ -171,7 +171,7 @@ void KSSLCertChain::setChain(void *stack_of_x509) {
    }
 
 #else
-    _chain = NULL;
+    _chain = nullptr;
 #endif
 }
 

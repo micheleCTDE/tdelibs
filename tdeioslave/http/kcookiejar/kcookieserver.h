@@ -70,7 +70,7 @@ k_dcop:
   void shutdown();
 
 public:
-  bool cookiesPending(const TQString &url, KHttpCookieList *cookieList=0);
+  bool cookiesPending(const TQString &url, KHttpCookieList *cookieList=nullptr);
   void addCookies(const TQString &url, const TQCString &cookieHeader,
                   long windowId, bool useDOMFormat);
   void checkCookies(KHttpCookieList *cookieList);

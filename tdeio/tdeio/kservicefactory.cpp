@@ -73,7 +73,7 @@ KServiceFactory::KServiceFactory()
 
 KServiceFactory::~KServiceFactory()
 {
-   _self = 0L;
+   _self = nullptr;
    delete m_nameDict;
    delete m_relNameDict;
    delete m_menuIdDict;
@@ -89,14 +89,14 @@ KServiceFactory * KServiceFactory::self()
 
 KService * KServiceFactory::findServiceByName(const TQString &_name)
 {
-   if (!m_sycocaDict) return 0; // Error!
+   if (!m_sycocaDict) return nullptr; // Error!
 
    // Warning : this assumes we're NOT building a database
    // But since findServiceByName isn't called in that case...
    // [ see KServiceTypeFactory for how to do it if needed ]
 
    int offset = m_sycocaDict->find_string( _name );
-   if (!offset) return 0; // Not found
+   if (!offset) return nullptr; // Not found
 
    KService * newService = createEntry(offset);
 
@@ -105,21 +105,21 @@ KService * KServiceFactory::findServiceByName(const TQString &_name)
    {
       // No it wasn't...
       delete newService;
-      newService = 0; // Not found
+      newService = nullptr; // Not found
    }
    return newService;
 }
 
 KService * KServiceFactory::findServiceByDesktopName(const TQString &_name)
 {
-   if (!m_nameDict) return 0; // Error!
+   if (!m_nameDict) return nullptr; // Error!
 
    // Warning : this assumes we're NOT building a database
    // But since findServiceByName isn't called in that case...
    // [ see KServiceTypeFactory for how to do it if needed ]
 
    int offset = m_nameDict->find_string( _name );
-   if (!offset) return 0; // Not found
+   if (!offset) return nullptr; // Not found
 
    KService * newService = createEntry(offset);
 
@@ -128,21 +128,21 @@ KService * KServiceFactory::findServiceByDesktopName(const TQString &_name)
    {
       // No it wasn't...
       delete newService;
-      newService = 0; // Not found
+      newService = nullptr; // Not found
    }
    return newService;
 }
 
 KService * KServiceFactory::findServiceByDesktopPath(const TQString &_name)
 {
-   if (!m_relNameDict) return 0; // Error!
+   if (!m_relNameDict) return nullptr; // Error!
 
    // Warning : this assumes we're NOT building a database
    // But since findServiceByName isn't called in that case...
    // [ see KServiceTypeFactory for how to do it if needed ]
 
    int offset = m_relNameDict->find_string( _name );
-   if (!offset) return 0; // Not found
+   if (!offset) return nullptr; // Not found
 
    KService * newService = createEntry(offset);
 
@@ -151,21 +151,21 @@ KService * KServiceFactory::findServiceByDesktopPath(const TQString &_name)
    {
       // No it wasn't...
       delete newService;
-      newService = 0; // Not found
+      newService = nullptr; // Not found
    }
    return newService;
 }
 
 KService * KServiceFactory::findServiceByMenuId(const TQString &_menuId)
 {
-   if (!m_menuIdDict) return 0; // Error!
+   if (!m_menuIdDict) return nullptr; // Error!
 
    // Warning : this assumes we're NOT building a database
    // But since findServiceByMenuId isn't called in that case...
    // [ see KServiceTypeFactory for how to do it if needed ]
 
    int offset = m_menuIdDict->find_string( _menuId );
-   if (!offset) return 0; // Not found
+   if (!offset) return nullptr; // Not found
 
    KService * newService = createEntry(offset);
 
@@ -174,14 +174,14 @@ KService * KServiceFactory::findServiceByMenuId(const TQString &_menuId)
    {
       // No it wasn't...
       delete newService;
-      newService = 0; // Not found
+      newService = nullptr; // Not found
    }
    return newService;
 }
 
 KService* KServiceFactory::createEntry(int offset)
 {
-   KService * newEntry = 0L;
+   KService * newEntry = nullptr;
    KSycocaType type;
    TQDataStream *str = KSycoca::self()->findEntry(offset, type);
    switch(type)
@@ -192,13 +192,13 @@ KService* KServiceFactory::createEntry(int offset)
 
      default:
         kdError(7011) << TQString(TQString("KServiceFactory: unexpected object entry in KSycoca database (type = %1)").arg((int)type)) << endl;
-        return 0;
+        return nullptr;
    }
    if (!newEntry->isValid())
    {
       kdError(7011) << "KServiceFactory: corrupt object in KSycoca database!\n" << endl;
       delete newEntry;
-      newEntry = 0;
+      newEntry = nullptr;
    }
    return newEntry;
 }
@@ -284,7 +284,7 @@ KService::List KServiceFactory::offers( int serviceTypeOffset )
    return list;
 }
 
-KServiceFactory *KServiceFactory::_self = 0;
+KServiceFactory *KServiceFactory::_self = nullptr;
 
 void KServiceFactory::virtual_hook( int id, void* data )
 { KSycocaFactory::virtual_hook( id, data ); }

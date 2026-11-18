@@ -213,7 +213,7 @@ void TDEIconCanvas::stopLoading()
 
 void TDEIconCanvas::slotCurrentChanged(TQIconViewItem *item)
 {
-    emit nameChanged((item != 0L) ? item->text() : TQString::null);
+    emit nameChanged(item ? item->text() : TQString::null);
 }
 
 class TDEIconDialog::TDEIconDialogPrivate
@@ -223,7 +223,7 @@ class TDEIconDialog::TDEIconDialogPrivate
         m_bStrictIconSize = true;
 	m_bLockUser = false;
 	m_bLockCustomDir = false;
-	searchLine = 0;
+	searchLine = nullptr;
     }
     ~TDEIconDialogPrivate() {}
     bool m_bStrictIconSize, m_bLockUser, m_bLockCustomDir;
@@ -286,7 +286,7 @@ void TDEIconDialog::init()
     //
     // ADD SEARCHLINE
     //
-    TQHBoxLayout *searchLayout = new TQHBoxLayout(0, 0, KDialog::spacingHint());
+    TQHBoxLayout *searchLayout = new TQHBoxLayout(nullptr, 0, KDialog::spacingHint());
     top->addLayout(searchLayout);
 
     TQToolButton *clearSearch = new TQToolButton(main);
@@ -677,7 +677,7 @@ void TDEIconButton::init( TDEIconLoader *loader )
     mbUser = false;
 
     mpLoader = loader;
-    mpDialog = 0L;
+    mpDialog = nullptr;
     connect(this, TQ_SIGNAL(clicked()), TQ_SLOT(slotChangeIcon()));
 }
 

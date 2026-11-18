@@ -55,11 +55,11 @@ public:
    TQString useragent;
 };
 
-static KProtocolManagerPrivate* d = 0;
+static KProtocolManagerPrivate* d = nullptr;
 static KStaticDeleter<KProtocolManagerPrivate> kpmpksd;
 
 KProtocolManagerPrivate::KProtocolManagerPrivate()
-                        :config(0), http_config(0), init_busy(false)
+                        :config(nullptr), http_config(nullptr), init_busy(false)
 {
    kpmpksd.setObject(d, this);
 }
@@ -293,7 +293,7 @@ void KProtocolManager::badProxy( const TQString &proxy )
 */
 static bool revmatch(const char *host, const char *nplist)
 {
-  if (host == 0)
+  if (!host)
     return false;
 
   const char *hptr = host + strlen( host ) - 1;
@@ -380,7 +380,7 @@ TQString KProtocolManager::slaveProtocol(const KURL &url, TQString &proxy)
 
            // If the hostname does not contain a dot, check if
            // <local> is part of noProxy.
-           if (!isRevMatch && host && (strchr(host, '.') == NULL))
+           if (!isRevMatch && host && !strchr(host, '.'))
               isRevMatch = revmatch("<local>", no_proxy);
         }
 

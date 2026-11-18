@@ -61,7 +61,7 @@ public:
     */
    KFileTreeBranch( KFileTreeView*, const KURL& url, const TQString& name,
                     const TQPixmap& pix, bool showHidden = false,
-		    KFileTreeViewItem *branchRoot = 0 );
+		    KFileTreeViewItem *branchRoot = nullptr );
 
    /**
     * @returns the root url of the branch.

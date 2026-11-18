@@ -11,14 +11,14 @@
  */
 int get_iconlist(libr_file *file_handle, iconlist *icons)
 {
-	if(icons == NULL)
+	if(!icons)
 	{
 		/* Need to be able to return SOMETHING */
 		return false;
 	}
 	/* Obtain the icon resource list */
 	icons->buffer = libr_malloc(file_handle, ICON_SECTION, &(icons->size));
-	if(icons->buffer == NULL)
+	if(!icons->buffer)
 		return false;
 	return true;
 }
@@ -31,16 +31,16 @@ iconentry *get_nexticon(iconlist *icons, iconentry *last_entry)
 	size_t i;
 	
 	/* The icon list is needed both for the data buffer and for a call-specific iconentry instance */ 
-	if(icons == NULL)
-		return NULL;
+	if(!icons)
+		return nullptr;
 	/* If this is the first call (last_entry == NULL) then return the first entry */
-	if(last_entry == NULL)
+	if(!last_entry)
 		icons->entry.offset = sizeof(uint32_t)+sizeof(UUID);
 	else
 		icons->entry.offset += icons->entry.entry_size;
 	/* Check to see if we've run out of entries */
 	if(icons->entry.offset >= icons->size)
-		return NULL;
+		return nullptr;
 	i = icons->entry.offset;
 	memcpy(&(icons->entry.entry_size), &(icons->buffer[i]), sizeof(uint32_t));
 	i += sizeof(uint32_t);
@@ -59,7 +59,7 @@ iconentry *get_nexticon(iconlist *icons, iconentry *last_entry)
 			break;
 		default:
 			/* Invalid entry type */
-			return NULL;
+			return nullptr;
 	}
 	return &(icons->entry);
 }
@@ -67,7 +67,7 @@ iconentry *get_nexticon(iconlist *icons, iconentry *last_entry)
 TQString elf_get_resource(libr_file *handle, char *section_name)
 {
 	size_t buffer_size = 0;
-	char *buffer = NULL;
+	char *buffer = nullptr;
 	TQString result;
 
 	/* Get the resource from the ELF binary */

@@ -100,10 +100,10 @@ void DavJob::slotFinished()
 		el.appendChild( textnode );
 		root.appendChild( el );
 		delete d; // Should be in virtual destructor
-		d = 0;
+		d = nullptr;
 	} else {
 		delete d; // Should be in virtual destructor
-		d = 0;
+		d = nullptr;
 	}
   // kdDebug(7113) << m_response.toString() << endl;
 	TransferJob::slotFinished();

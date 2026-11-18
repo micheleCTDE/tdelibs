@@ -130,7 +130,7 @@ void KNSBookmarkImporter::parseNSBookmarks( bool utf8 )
 
 TQString KNSBookmarkImporter::netscapeBookmarksFile( bool forSaving )
 {
-    static KNSBookmarkImporterImpl *p = 0;
+    static KNSBookmarkImporterImpl *p = nullptr;
     if (!p)
     {
         p = new KNSBookmarkImporterImpl;
@@ -141,7 +141,7 @@ TQString KNSBookmarkImporter::netscapeBookmarksFile( bool forSaving )
 
 TQString KNSBookmarkImporter::mozillaBookmarksFile( bool forSaving )
 {
-    static KNSBookmarkImporterImpl *p = 0;
+    static KNSBookmarkImporterImpl *p = nullptr;
     if (!p)
     {
         p = new KNSBookmarkImporterImpl;

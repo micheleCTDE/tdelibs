@@ -68,7 +68,7 @@ namespace KPAC
         if (uname (&uts) > -1)
         {
             struct hostent *hent = gethostbyname (uts.nodename);
-            if (hent != 0)
+            if (hent)
                 m_hostname = TQString::fromLocal8Bit( hent->h_name );
         }
 

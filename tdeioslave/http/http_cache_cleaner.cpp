@@ -56,7 +56,7 @@ static const char version[] = "1.0.0";
 
 static const TDECmdLineOptions options[] =
 {
-   {"clear-all", I18N_NOOP("Empty the cache"), 0},
+   {"clear-all", I18N_NOOP("Empty the cache"), nullptr},
    TDECmdLineLastOption
 };
 
@@ -85,7 +85,7 @@ FileInfo *readEntry( const TQString &filename)
    TQCString CEF = TQFile::encodeName(filename);
    FILE *fs = fopen( CEF.data(), "r");
    if (!fs)
-      return 0;
+      return nullptr;
 
    char buffer[401];
    bool ok = true;
@@ -108,7 +108,7 @@ FileInfo *readEntry( const TQString &filename)
       ok = false;
    if (ok)
    {
-      creationDate = (time_t) strtoul(buffer, 0, 10);
+      creationDate = (time_t) strtoul(buffer, nullptr, 10);
       age = (int) difftime(currentDate, creationDate);
       if ( m_maxCacheAge && ( age > m_maxCacheAge))
       {
@@ -156,7 +156,7 @@ FileInfo *readEntry( const TQString &filename)
    }
 
    unlink( CEF.data());
-   return 0;
+   return nullptr;
 }
 // Keep the above in sync with the cache code in http.cpp
 // !END OF SYNC!
@@ -213,7 +213,7 @@ extern "C" TDE_EXPORT int kdemain(int argc, char **argv)
       }
    }
 
-   currentDate = time(0);
+   currentDate = time(nullptr);
    m_maxCacheAge = KProtocolManager::maxCacheAge();
    m_maxCacheSize = KProtocolManager::maxCacheSize();
 

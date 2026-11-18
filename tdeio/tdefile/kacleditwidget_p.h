@@ -67,7 +67,7 @@ public:
                      NamedGroup = 32,
                      AllTypes = 63 };
 
-    KACLListView( TQWidget* parent = 0, const char* name = 0 );
+    KACLListView( TQWidget* parent = nullptr, const char* name = nullptr );
     ~KACLListView();
 
     bool hasMaskEntry() const { return m_hasMask; }
@@ -88,8 +88,8 @@ public:
     unsigned short calculateMaskValue( bool defaults ) const;
     void calculateEffectiveRights();
 
-    TQStringList allowedUsers( bool defaults, KACLListViewItem *allowedItem = 0 );
-    TQStringList allowedGroups( bool defaults, KACLListViewItem *allowedItem = 0 );
+    TQStringList allowedUsers( bool defaults, KACLListViewItem *allowedItem = nullptr );
+    TQStringList allowedGroups( bool defaults, KACLListViewItem *allowedItem = nullptr );
 
     const KACL getACL() const { return getACL(); }
     KACL getACL();

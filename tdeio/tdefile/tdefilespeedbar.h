@@ -27,7 +27,7 @@ class TDEIO_EXPORT KFileSpeedBar : public KURLBar
 {
     TQ_OBJECT
 public:
-    KFileSpeedBar( TQWidget *parent = 0, const char *name = 0 );
+    KFileSpeedBar( TQWidget *parent = nullptr, const char *name = nullptr );
     ~KFileSpeedBar();
 
     virtual void save( TDEConfig *config );

@@ -44,7 +44,7 @@ using namespace TDEIO;
 
 template class TQDict<TDEIO::Scheduler::ProtocolInfo>;
 
-Scheduler *Scheduler::instance = 0;
+Scheduler *Scheduler::instance = nullptr;
 
 class TDEIO::SlaveList: public TQPtrList<Slave>
 {
@@ -126,12 +126,12 @@ TDEIO::Scheduler::ProtocolInfoDict::get(const TQString &protocol)
 Scheduler::Scheduler()
           : DCOPObject( "TDEIO::Scheduler" ),
            TQObject(tdeApp, "scheduler"),
-           slaveTimer(0, "Scheduler::slaveTimer"),
-           coSlaveTimer(0, "Scheduler::coSlaveTimer"),
-           cleanupTimer(0, "Scheduler::cleanupTimer")
+           slaveTimer(nullptr, "Scheduler::slaveTimer"),
+           coSlaveTimer(nullptr, "Scheduler::coSlaveTimer"),
+           cleanupTimer(nullptr, "Scheduler::cleanupTimer")
 {
     checkOnHold = true; // !! Always check with TDELauncher for the first request.
-    slaveOnHold = 0;
+    slaveOnHold = nullptr;
     protInfoDict = new ProtocolInfoDict;
     slaveList = new SlaveList;
     idleSlaves = new SlaveList;
@@ -148,14 +148,14 @@ Scheduler::Scheduler()
 Scheduler::~Scheduler()
 {
     protInfoDict->setAutoDelete(true);
-    delete protInfoDict; protInfoDict = 0;
-    delete idleSlaves; idleSlaves = 0;
-    delete coIdleSlaves; coIdleSlaves = 0;
+    delete protInfoDict; protInfoDict = nullptr;
+    delete idleSlaves; idleSlaves = nullptr;
+    delete coIdleSlaves; coIdleSlaves = nullptr;
     slaveList->setAutoDelete(true);
-    delete slaveList; slaveList = 0;
-    delete extraJobData; extraJobData = 0;
-    delete sessionData; sessionData = 0;
-    instance = 0;
+    delete slaveList; slaveList = nullptr;
+    delete extraJobData; extraJobData = nullptr;
+    delete sessionData; sessionData = nullptr;
+    instance = nullptr;
 }
 
 void
@@ -337,8 +337,8 @@ bool Scheduler::startJobScheduled(ProtocolInfo *protInfo)
     debug_info();
     bool newSlave = false;
 
-    SimpleJob *job = 0;
-    Slave *slave = 0;
+    SimpleJob *job = nullptr;
+    Slave *slave = nullptr;
 
     if (protInfo->skipCount > 2)
     {
@@ -352,8 +352,8 @@ bool Scheduler::startJobScheduled(ProtocolInfo *protInfo)
     else
     {
        bool exact=false;
-       SimpleJob *firstJob = 0;
-       Slave *firstSlave = 0;
+       SimpleJob *firstJob = nullptr;
+       Slave *firstSlave = nullptr;
        for(uint i = 0; (i < protInfo->joblist.count()) && (i < 10); i++)
        {
           job = protInfo->joblist.at(i);
@@ -475,17 +475,17 @@ static Slave *searchIdleList(SlaveList *idleSlaves, const KURL &url, const TQStr
        if (protocol == slave->slaveProtocol())
           return slave;
     }
-    return 0;
+    return nullptr;
 }
 
 Slave *Scheduler::findIdleSlave(ProtocolInfo *, SimpleJob *job, bool &exact)
 {
-    Slave *slave = 0;
+    Slave *slave = nullptr;
     JobData *jobData = extraJobData->find(job);
     if (!jobData)
     {
         kdFatal(7006) << "BUG! findIdleSlave(): No extraJobData for job!" << endl;
-        return 0;
+        return nullptr;
     }
     if (jobData->checkOnHold)
     {
@@ -522,7 +522,7 @@ Slave *Scheduler::findIdleSlave(ProtocolInfo *, SimpleJob *job, bool &exact)
              kdDebug(7006) << "HOLD: Discarding held slave (" << urlOnHold.prettyURL() << ")" << endl;
              slaveOnHold->kill();
           }
-          slaveOnHold = 0;
+          slaveOnHold = nullptr;
           urlOnHold = KURL();
        }
        if (slave)
@@ -614,7 +614,7 @@ void Scheduler::slotSlaveDied(TDEIO::Slave *slave)
     protInfo->activeSlaves.removeRef(slave);
     if (slave == slaveOnHold)
     {
-       slaveOnHold = 0;
+       slaveOnHold = nullptr;
        urlOnHold = KURL();
     }
     idleSlaves->removeRef(slave);
@@ -690,7 +690,7 @@ void Scheduler::_removeSlaveOnHold()
     {
         slaveOnHold->kill();
     }
-    slaveOnHold = 0;
+    slaveOnHold = nullptr;
     urlOnHold = KURL();
 }
 
@@ -704,10 +704,10 @@ Scheduler::_getConnectedSlave(const KURL &url, const TDEIO::MetaData &config )
     if (!slave)
     {
        ProtocolInfo *protInfo = protInfoDict->get(protocol);
-       slave = createSlave(protInfo, 0, url);
+       slave = createSlave(protInfo, nullptr, url);
     }
     if (!slave)
-       return 0; // Error
+       return nullptr; // Error
     idleSlaves->removeRef(slave);
 
     setupSlave(slave, url, protocol, proxy, true, &config);

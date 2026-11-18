@@ -19,7 +19,7 @@
 #include "smtp.h"
 
 static TDECmdLineOptions options[] = {
-    { "subject <argument>", I18N_NOOP("Subject line"), 0 },
+    { "subject <argument>", I18N_NOOP("Subject line"), nullptr },
     { "recipient <argument>", I18N_NOOP("Recipient"), "submit@bugs.trinitydesktop.org" },
     TDECmdLineLastOption
 };

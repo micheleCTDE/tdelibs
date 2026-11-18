@@ -191,7 +191,7 @@ public:
      * Full-fledged equivalent of TDEIO::file_copy
      */
     static bool file_copy( const KURL& src, const KURL& dest, int permissions=-1,
-                            bool overwrite=false, bool resume=false, TQWidget* window = 0L );
+                            bool overwrite=false, bool resume=false, TQWidget* window = nullptr );
 
     /**
      * Full-fledged equivalent of TDEIO::file_move.
@@ -199,7 +199,7 @@ public:
      * @since 3.2
      */
     static bool file_move( const KURL& src, const KURL& target, int permissions=-1,
-                           bool overwrite=false, bool resume=false, TQWidget* window = 0L );
+                           bool overwrite=false, bool resume=false, TQWidget* window = nullptr );
 
 
     /**
@@ -231,21 +231,21 @@ public:
     /**
      * Overloaded method, which takes a list of source URLs
      */
-    static bool dircopy( const KURL::List& src, const KURL& target, TQWidget* window = 0L );
+    static bool dircopy( const KURL::List& src, const KURL& target, TQWidget* window = nullptr );
 
     /**
      * Full-fledged equivalent of TDEIO::move.
      * Moves or renames one file or directory.
      * @since 3.2
      */
-    static bool move( const KURL& src, const KURL& target, TQWidget* window = 0L );
+    static bool move( const KURL& src, const KURL& target, TQWidget* window = nullptr );
 
     /**
      * Full-fledged equivalent of TDEIO::move.
      * Moves or renames a list of files or directories.
      * @since 3.2
      */
-    static bool move( const KURL::List& src, const KURL& target, TQWidget* window = 0L );
+    static bool move( const KURL::List& src, const KURL& target, TQWidget* window = nullptr );
 
     /**
      * Returns the output of the localURL TDEIO job.
@@ -439,8 +439,8 @@ public:
      *
      * @since 3.4
      */
-    static bool synchronousRun( Job* job, TQWidget* window, TQByteArray* data=0,
-                                KURL* finalURL=0, TQMap<TQString,TQString>* metaData=0 );
+    static bool synchronousRun( Job* job, TQWidget* window, TQByteArray* data=nullptr,
+                                KURL* finalURL=nullptr, TQMap<TQString,TQString>* metaData=nullptr );
 
     /**
      * @internal
@@ -492,7 +492,7 @@ private:
     /**
      * Private constructor
      */
-    NetAccess() : m_metaData(0), d(0) {}
+    NetAccess() : m_metaData(nullptr), d(nullptr) {}
 
     /**
      * Private destructor
@@ -506,16 +506,16 @@ private:
                           bool overwrite, bool resume, TQWidget* window, bool move);
     bool dircopyInternal(const KURL::List& src, const KURL& target,
                          TQWidget* window, bool move);
-    bool statInternal(const KURL & url, int details, bool source, TQWidget* window = 0);
-    KURL localURLInternal( const KURL & url, TQWidget* window = 0);
+    bool statInternal(const KURL & url, int details, bool source, TQWidget* window = nullptr);
+    KURL localURLInternal( const KURL & url, TQWidget* window = nullptr);
 
-    bool delInternal(const KURL & url, TQWidget* window = 0);
-    bool mkdirInternal(const KURL & url, int permissions, TQWidget* window = 0);
-    TQString fish_executeInternal(const KURL & url, const TQString command, TQWidget* window = 0);
+    bool delInternal(const KURL & url, TQWidget* window = nullptr);
+    bool mkdirInternal(const KURL & url, int permissions, TQWidget* window = nullptr);
+    TQString fish_executeInternal(const KURL & url, const TQString command, TQWidget* window = nullptr);
     bool synchronousRunInternal( Job* job, TQWidget* window, TQByteArray* data,
                                  KURL* finalURL, TQMap<TQString,TQString>* metaData );
 
-    TQString mimetypeInternal(const KURL & url, TQWidget* window = 0);
+    TQString mimetypeInternal(const KURL & url, TQWidget* window = nullptr);
     void enter_loop();
 
     /**

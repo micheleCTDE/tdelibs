@@ -78,7 +78,7 @@ KSMIMECryptoPrivate::KSMIMECryptoPrivate(KOpenSSLProxy *kossl): kossl(kossl) {
 
 
 STACK_OF(X509) *KSMIMECryptoPrivate::certsToX509(TQPtrList<KSSLCertificate> &certs) {
-    STACK_OF(X509) *x509 = reinterpret_cast<STACK_OF(X509)*>(kossl->OPENSSL_sk_new(NULL));
+    STACK_OF(X509) *x509 = reinterpret_cast<STACK_OF(X509)*>(kossl->OPENSSL_sk_new(nullptr));
     KSSLCertificate *cert = certs.first();
     while(cert) {
 	kossl->OPENSSL_sk_push(x509, cert->getCert());
@@ -93,7 +93,7 @@ KSMIMECrypto::rc KSMIMECryptoPrivate::signMessage(BIO *clearText,
 						  KSSLPKCS12 &privKey, TQPtrList<KSSLCertificate> &certs,
 						  bool detached) {
 
-    STACK_OF(X509) *other = NULL;
+    STACK_OF(X509) *other = nullptr;
     KSMIMECrypto::rc rc;
     int flags = detached?PKCS7_DETACHED:0;
 
@@ -120,7 +120,7 @@ KSMIMECrypto::rc KSMIMECryptoPrivate::signMessage(BIO *clearText,
 KSMIMECrypto::rc KSMIMECryptoPrivate::encryptMessage(BIO *clearText,
 						     BIO *cipherText, KSMIMECrypto::algo algorithm,
 						     TQPtrList<KSSLCertificate> &recip) {
-    EVP_CIPHER *cipher = NULL;
+    EVP_CIPHER *cipher = nullptr;
     KSMIMECrypto::rc rc;
     switch(algorithm) {
 	case KSMIMECrypto::KSC_C_DES3_CBC:
@@ -165,7 +165,7 @@ KSMIMECrypto::rc KSMIMECryptoPrivate::checkSignature(BIO *clearText,
 						     BIO *signature, bool detached,
 						     TQPtrList<KSSLCertificate> &recip) {
     
-    PKCS7 *p7 = kossl->d2i_PKCS7_bio(signature, NULL);
+    PKCS7 *p7 = kossl->d2i_PKCS7_bio(signature, nullptr);
     KSMIMECrypto::rc rc = KSMIMECrypto::KSC_R_OTHER;
 
     if (!p7) return sslErrToRc();
@@ -174,15 +174,15 @@ KSMIMECrypto::rc KSMIMECryptoPrivate::checkSignature(BIO *clearText,
     BIO *out;
     if (detached) {
 	in = clearText;
-	out = NULL;
+	out = nullptr;
     } else {
-	in = NULL;
+	in = nullptr;
 	out = clearText;
     }
 
     X509_STORE *dummystore = kossl->X509_STORE_new();
-    if (kossl->PKCS7_verify(p7, NULL, dummystore, in, out, PKCS7_NOVERIFY)) {
-	STACK_OF(X509) *signers = kossl->PKCS7_get0_signers(p7, 0, PKCS7_NOVERIFY);
+    if (kossl->PKCS7_verify(p7, nullptr, dummystore, in, out, PKCS7_NOVERIFY)) {
+	STACK_OF(X509) *signers = kossl->PKCS7_get0_signers(p7, nullptr, PKCS7_NOVERIFY);
 	int num = kossl->OPENSSL_sk_num(signers);
 
 	for(int n=0; n<num; n++) {
@@ -207,7 +207,7 @@ KSMIMECrypto::rc KSMIMECryptoPrivate::decryptMessage(BIO *cipherText,
 						     BIO *clearText,
 						     KSSLPKCS12 &privKey) {
     
-    PKCS7 *p7 = kossl->d2i_PKCS7_bio(cipherText, NULL);
+    PKCS7 *p7 = kossl->d2i_PKCS7_bio(cipherText, nullptr);
     KSMIMECrypto::rc rc;
 
     if (!p7) return sslErrToRc();
@@ -234,7 +234,7 @@ void KSMIMECryptoPrivate::MemBIOToQByteArray(BIO *src, TQByteArray &dest) {
        default config) and rip out the buffer.
     */
     void *ptr = kossl->BIO_get_data(src);
-    reinterpret_cast<BUF_MEM *>(ptr)->data = NULL;
+    reinterpret_cast<BUF_MEM *>(ptr)->data = nullptr;
 }
 
     
@@ -281,9 +281,9 @@ KSMIMECrypto::KSMIMECrypto() {
 #ifdef KSSL_HAVE_SSL
     kossl = KOpenSSLProxy::self();
     priv = new KSMIMECryptoPrivate(kossl);
-    if (!kossl->hasLibCrypto()) kossl = 0L;
+    if (!kossl->hasLibCrypto()) kossl = nullptr;
 #else
-    kossl = 0L;
+    kossl = nullptr;
 #endif
 }
 
@@ -310,7 +310,7 @@ KSMIMECrypto::rc KSMIMECrypto::signMessage(const TQCString &clearText,
 			      const_cast<TQPtrList<KSSLCertificate> &>(certs),
 			      detached);
 
-    if (!rc) priv->MemBIOToQByteArray(out, cipherText);
+    if (rc == 0) priv->MemBIOToQByteArray(out, cipherText);
 
     kossl->BIO_free(out);
     kossl->BIO_free(in);
@@ -379,7 +379,7 @@ KSMIMECrypto::rc KSMIMECrypto::encryptMessage(const TQCString &clearText,
     rc rc = priv->encryptMessage(in,out,algorithm,
 				 const_cast< TQPtrList<KSSLCertificate> &>(recip));
 
-    if (!rc) priv->MemBIOToQByteArray(out, cipherText);
+    if (rc == 0) priv->MemBIOToQByteArray(out, cipherText);
 
     kossl->BIO_free(out);
     kossl->BIO_free(in);

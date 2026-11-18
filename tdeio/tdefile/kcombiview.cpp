@@ -42,9 +42,9 @@
 KCombiView::KCombiView( TQWidget *parent, const char *name)
   : TQSplitter( parent, name),
     KFileView(),
-    right(0),
-    m_lastViewForNextItem(0),
-    m_lastViewForPrevItem(0)
+    right(nullptr),
+    m_lastViewForNextItem(nullptr),
+    m_lastViewForPrevItem(nullptr)
 {
     left = new KFileIconView( this, "left" );
     left->setAcceptDrops(false);

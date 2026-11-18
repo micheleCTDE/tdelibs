@@ -56,7 +56,7 @@ int main(int argc, char **argv)
         startDir = TQString::fromLatin1( argv[2]);
 
     if (argv1 == TQString::fromLatin1("diroperator")) {
-	KDirOperator *op = new KDirOperator(startDir, 0, "operator");
+	KDirOperator *op = new KDirOperator(startDir, nullptr, "operator");
 	op->setViewConfig( TDEGlobal::config(), "TestGroup" );
 	op->setView(KFile::Simple);
 	op->show();
@@ -93,7 +93,7 @@ int main(int argc, char **argv)
 	name1 = KFileDialog::getExistingDirectory();
 
     else if (argv1 == TQString::fromLatin1("heap")) {
-	KFileDialog *dlg = new KFileDialog( startDir, TQString::null, 0L,
+	KFileDialog *dlg = new KFileDialog( startDir, TQString::null, nullptr,
 					    "file dialog", true );
 	dlg->setMode( KFile::File);
     dlg->setOperationMode( KFileDialog::Saving );
@@ -142,7 +142,7 @@ int main(int argc, char **argv)
 	KFileDialog dlg(startDir,
 			TQString::fromLatin1("*|All Files\n"
 					    "*.lo *.o *.la|All libtool Files"),
-			0, 0, true);
+			nullptr, nullptr, true);
 //    dlg.setFilter( "*.tdevelop" );
 	dlg.setMode( (KFile::Mode) (KFile::Files |
                                     KFile::Directory |
@@ -177,7 +177,7 @@ int main(int argc, char **argv)
     }
 
     if (!(name1.isNull()))
-	KMessageBox::information(0, TQString::fromLatin1("You selected the file " ) + name1,
+	KMessageBox::information(nullptr, TQString::fromLatin1("You selected the file " ) + name1,
 				 TQString::fromLatin1("Your Choice"));
     return 0;
 }

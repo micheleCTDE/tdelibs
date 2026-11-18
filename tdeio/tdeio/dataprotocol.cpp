@@ -282,7 +282,7 @@ void DataProtocol::get(const KURL& url) {
     // FIXME: This is all flawed, must be reworked thoroughly
     // non encoded data must be converted to the given charset
     TQTextCodec *codec = TQTextCodec::codecForName(hdr.charset->latin1());
-    if (codec != 0) {
+    if (codec) {
       outData = codec->fromUnicode(url_data);
     } else {
       // if there is no approprate codec, just use local encoding. This

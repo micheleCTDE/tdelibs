@@ -169,7 +169,7 @@ KFileDialog::KFileDialog(const TQString& startDir, const TQString& filter,
                          TQWidget *parent, const char* name, bool modal)
     : KDialogBase( parent, name, modal, TQString::null, 0 )
 {
-    init( startDir, filter, 0 );
+    init( startDir, filter, nullptr );
 }
 
 KFileDialog::KFileDialog(const TQString& startDir, const TQString& filter,
@@ -536,7 +536,7 @@ void KFileDialog::slotOk()
         return;
     }
 
-    TDEIO::StatJob *job = 0L;
+    TDEIO::StatJob *job = nullptr;
     d->statJobs.clear();
     d->filenames = KShell::tildeExpand(locationEdit->currentText());
 
@@ -816,10 +816,10 @@ void KFileDialog::init(const TQString& startDir, const TQString& filter, TQWidge
     initStatic();
     d = new KFileDialogPrivate();
 
-    d->boxLayout = 0;
+    d->boxLayout = nullptr;
     d->keepLocation = false;
     d->operationMode = Opening;
-    d->bookmarkHandler = 0;
+    d->bookmarkHandler = nullptr;
     d->hasDefaultFilter = false;
     d->hasView = false;
     d->mainWidget = new TQWidget( this, "KFileDialog::mainWidget");
@@ -830,9 +830,9 @@ void KFileDialog::init(const TQString& startDir, const TQString& filter, TQWidge
     connect( d->okButton, TQ_SIGNAL( clicked() ), TQ_SLOT( slotOk() ));
     connect( d->cancelButton, TQ_SIGNAL( clicked() ), TQ_SLOT( slotCancel() ));
     d->customWidget = widget;
-    d->autoSelectExtCheckBox = 0; // delayed loading
+    d->autoSelectExtCheckBox = nullptr; // delayed loading
     d->autoSelectExtChecked = false;
-    d->urlBar = 0; // delayed loading
+    d->urlBar = nullptr; // delayed loading
 
     TQtMsgHandler oldHandler = qInstallMsgHandler( silenceQToolBar );
     toolbar = new TDEToolBar( d->mainWidget, "KFileDialog::toolbar", true);
@@ -1109,7 +1109,7 @@ void KFileDialog::initGUI()
     setTabOrder(d->pathCombo, ops);
 
     // If a custom widget was specified...
-    if ( d->customWidget != 0 )
+    if ( d->customWidget )
     {
         // ...add it to the dialog, below the filter list box.
 
@@ -1339,7 +1339,7 @@ TQString KFileDialog::getOpenFileNameWId(const TQString& startDir,
     TQWidget* parent = TQWidget::find( parent_id );
     KFileDialog dlg(startDir, filter, parent, "filedialog", true);
 #ifdef TQ_WS_X11
-    if( parent == NULL && parent_id != 0 )
+    if( !parent && parent_id != 0 )
         XSetTransientForHint( tqt_xdisplay(), dlg.winId(), parent_id );
 #else
     // TODO
@@ -1621,7 +1621,7 @@ TQString KFileDialog::getSaveFileNameWId(const TQString& dir, const TQString& fi
     TQWidget* parent = TQWidget::find( parent_id );
     KFileDialog dlg( specialDir ? dir : TQString::null, filter, parent, "filedialog", true);
 #ifdef TQ_WS_X11
-    if( parent == NULL && parent_id != 0 )
+    if( !parent && parent_id != 0 )
         XSetTransientForHint(tqt_xdisplay(), dlg.winId(), parent_id);
 #else
     // TODO
@@ -1762,7 +1762,7 @@ void KFileDialog::writeConfig( TDEConfig *kc, const TQString& group )
     kc->writeEntry( PathComboCompletionMode, static_cast<int>(d->pathCombo->completionMode()) );
     kc->writeEntry( LocationComboCompletionMode, static_cast<int>(locationEdit->completionMode()) );
     kc->writeEntry( ShowSpeedbar, d->urlBar && !d->urlBar->isHidden() );
-    kc->writeEntry( ShowBookmarks, d->bookmarkHandler != 0 );
+    kc->writeEntry( ShowBookmarks, d->bookmarkHandler != nullptr );
     kc->writeEntry( AutoSelectExtChecked, d->autoSelectExtChecked );
 
     ops->writeConfig( kc, group );
@@ -2281,7 +2281,7 @@ void KFileDialog::toggleBookmarks(bool show)
     else if (d->bookmarkHandler)
     {
         delete d->bookmarkHandler;
-        d->bookmarkHandler = 0;
+        d->bookmarkHandler = nullptr;
         toolbar->removeItem(HOTLIST_BUTTON);
     }
 

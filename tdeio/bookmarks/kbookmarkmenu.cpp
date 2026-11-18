@@ -94,7 +94,7 @@ KBookmarkMenu::KBookmarkMenu( KBookmarkManager* mgr,
   if (m_actionCollection)
   {
     m_actionCollection->setHighlightingEnabled(true);
-    disconnect( m_actionCollection, TQ_SIGNAL( actionHighlighted( TDEAction * ) ), 0, 0 );
+    disconnect( m_actionCollection, TQ_SIGNAL( actionHighlighted( TDEAction * ) ), nullptr, nullptr );
     connect( m_actionCollection, TQ_SIGNAL( actionHighlighted( TDEAction * ) ),
              this, TQ_SLOT( slotActionHighlighted( TDEAction * ) ) );
   }
@@ -192,7 +192,7 @@ void KBookmarkMenu::slotActionHighlighted( TDEAction* action )
 /********************************************************************/
 
 class KBookmarkMenuRMBAssoc : public dPtrTemplate<KBookmarkMenu, RMB> { };
-template<> TQPtrDict<RMB>* dPtrTemplate<KBookmarkMenu, RMB>::d_ptr = 0;
+template<> TQPtrDict<RMB>* dPtrTemplate<KBookmarkMenu, RMB>::d_ptr = nullptr;
 
 static RMB* rmbSelf(KBookmarkMenu *m) { return KBookmarkMenuRMBAssoc::d(m); }
 
@@ -312,8 +312,8 @@ void RMB::slotRMBActionProperties( int val )
 
   TQString folder = bookmark.isGroup() ? TQString::null : bookmark.url().pathOrURL();
   KBookmarkEditDialog dlg( bookmark.fullText(), folder,
-                           m_pManager, KBookmarkEditDialog::ModifyMode, 0,
-                           0, 0, i18n("Bookmark Properties") );
+                           m_pManager, KBookmarkEditDialog::ModifyMode, nullptr,
+                           nullptr, nullptr, i18n("Bookmark Properties") );
   if ( dlg.exec() != KDialogBase::Accepted )
     return;
 
@@ -338,7 +338,7 @@ void RMB::slotRMBActionInsert( int val )
   TQString url = m_pOwner->currentURL();
   if (url.isEmpty())
   {
-    KMessageBox::error( 0L, i18n("Cannot add bookmark with empty URL."));
+    KMessageBox::error( nullptr, i18n("Cannot add bookmark with empty URL."));
     return;
   }
   TQString title = m_pOwner->currentTitle();
@@ -401,9 +401,9 @@ void RMB::slotRMBActionCopyLocation( int val )
 
   if ( !bookmark.isGroup() )
   {
-    tdeApp->clipboard()->setData( KBookmarkDrag::newDrag(bookmark, 0),
+    tdeApp->clipboard()->setData( KBookmarkDrag::newDrag(bookmark, nullptr),
                                 TQClipboard::Selection );
-    tdeApp->clipboard()->setData( KBookmarkDrag::newDrag(bookmark, 0),
+    tdeApp->clipboard()->setData( KBookmarkDrag::newDrag(bookmark, nullptr),
                                 TQClipboard::Clipboard );
   }
 }
@@ -488,7 +488,7 @@ void KBookmarkMenu::addAddBookmarksList()
                                           0,
                                           this,
                                           TQ_SLOT( slotAddBookmarksList() ),
-                                          m_actionCollection, m_bIsRoot ? "add_bookmarks_list" : 0 );
+                                          m_actionCollection, m_bIsRoot ? "add_bookmarks_list" : nullptr );
 
   paAddBookmarksList->setToolTip( i18n( "Add a folder of bookmarks for all open tabs." ) );
 
@@ -508,7 +508,7 @@ void KBookmarkMenu::addAddBookmark()
                                           m_bIsRoot && m_bAddShortcuts ? TDEStdAccel::addBookmark() : TDEShortcut(),
                                           this,
                                           TQ_SLOT( slotAddBookmark() ),
-                                          m_actionCollection, m_bIsRoot ? "add_bookmark" : 0 );
+                                          m_actionCollection, m_bIsRoot ? "add_bookmark" : nullptr );
 
   paAddBookmarks->setToolTip( i18n( "Add a bookmark for the current document" ) );
 
@@ -636,7 +636,7 @@ void KBookmarkMenu::fillBookmarkMenu()
       else
       {
         //kdDebug(7043) << "Creating URL bookmark menu item for " << bm.text() << endl;
-        TDEAction * action = new KBookmarkAction( text, bm.icon(), 0, m_actionCollection, 0 );
+        TDEAction * action = new KBookmarkAction( text, bm.icon(), 0, m_actionCollection, nullptr );
         connect(action, TQ_SIGNAL( activated ( TDEAction::ActivationReason, TQt::ButtonState )),
                 this, TQ_SLOT( slotBookmarkSelected( TDEAction::ActivationReason, TQt::ButtonState ) ));
 
@@ -679,7 +679,7 @@ void KBookmarkMenu::fillBookmarkMenu()
 
     if ( KBookmarkSettings::self()->m_quickactions )
     {
-      TDEActionMenu * actionMenu = new TDEActionMenu( i18n("Quick Actions"), m_actionCollection, 0L );
+      TDEActionMenu * actionMenu = new TDEActionMenu( i18n("Quick Actions"), m_actionCollection, nullptr );
       fillContextMenu( actionMenu->popupMenu(), m_parentAddress, 1 );
       actionMenu->plug( m_parentMenu );
       m_actions.append( actionMenu );
@@ -796,7 +796,7 @@ KBookmarkEditFields::KBookmarkEditFields(TQWidget *main, TQBoxLayout *vbox, Fiel
   }
   else
   {
-    m_url = 0;
+    m_url = nullptr;
   }
 
   main->setMinimumSize( 300, 0 );
@@ -822,7 +822,7 @@ KBookmarkEditDialog::KBookmarkEditDialog(const TQString& title, const TQString& 
   : KDialogBase(parent, name, true, caption,
                 (editType == InsertionMode) ? (User1|Ok|Cancel) : (Ok|Cancel),
                 Ok, false, KGuiItem()),
-    m_folderTree(0), m_mgr(mgr), m_editType(editType), m_address(address)
+    m_folderTree(nullptr), m_mgr(mgr), m_editType(editType), m_address(address)
 {
   setButtonOK( (editType == InsertionMode) ? KGuiItem( i18n( "&Add" ), "bookmark_add") : i18n( "&Update" ) );
   if (editType == InsertionMode) {
@@ -913,8 +913,8 @@ void KBookmarkEditDialog::slotUser1()
 static void fillGroup( TQListView* listview, KBookmarkFolderTreeItem * parentItem, KBookmarkGroup group, bool expandOpenGroups = true, const TQString& address = TQString::null )
 {
   bool noSubGroups = true;
-  KBookmarkFolderTreeItem * lastItem = 0L;
-  KBookmarkFolderTreeItem * item = 0L;
+  KBookmarkFolderTreeItem * lastItem = nullptr;
+  KBookmarkFolderTreeItem * item = nullptr;
   for ( KBookmark bk = group.first() ; !bk.isNull() ; bk = group.next(bk) )
   {
     if ( bk.isGroup() )
@@ -1055,7 +1055,7 @@ void KBookmarkMenuNSImporter::newBookmark( const TQString & text, const TQCStrin
 {
   TQString _text = KStringHandler::csqueeze(text);
   _text.replace( '&', "&&" );
-  TDEAction * action = new KBookmarkAction(_text, "text-html", 0, 0, "", m_actionCollection, 0);
+  TDEAction * action = new KBookmarkAction(_text, "text-html", 0, nullptr, "", m_actionCollection, nullptr);
   connect(action, TQ_SIGNAL( activated ( TDEAction::ActivationReason, TQt::ButtonState )),
           m_menu, TQ_SLOT( slotBookmarkSelected( TDEAction::ActivationReason, TQt::ButtonState ) ));
   action->setProperty( "url", url );
@@ -1068,7 +1068,7 @@ void KBookmarkMenuNSImporter::newFolder( const TQString & text, bool, const TQSt
 {
   TQString _text = KStringHandler::csqueeze(text);
   _text.replace( '&', "&&" );
-  TDEActionMenu * actionMenu = new TDEActionMenu( _text, "folder", m_actionCollection, 0L );
+  TDEActionMenu * actionMenu = new TDEActionMenu( _text, "folder", m_actionCollection, nullptr );
   actionMenu->plug( mstack.top()->m_parentMenu );
   mstack.top()->m_actions.append( actionMenu );
   KBookmarkMenu *subMenu = new KBookmarkMenu( m_pManager, m_menu->m_pOwner, actionMenu->popupMenu(),

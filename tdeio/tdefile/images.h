@@ -232,17 +232,17 @@ static struct EmbedImage {
     bool alpha;
     const char *name;
 } embed_image_vec[] = {
-    { 16, 16, 32, (const unsigned char*)group_grey_data, 0, 0, true, "group-grey" },
-    { 16, 16, 32, (const unsigned char*)group_data, 0, 0, true, "group" },
-    { 16, 16, 32, (const unsigned char*)mask_data, 0, 0, true, "mask" },
-    { 16, 16, 32, (const unsigned char*)others_grey_data, 0, 0, true, "others-grey" },
-    { 16, 16, 32, (const unsigned char*)others_data, 0, 0, true, "others" },
-    { 16, 16, 32, (const unsigned char*)user_green_data, 0, 0, true, "user-green" },
-    { 16, 16, 32, (const unsigned char*)user_grey_data, 0, 0, true, "user-grey" },
-    { 16, 16, 32, (const unsigned char*)user_data, 0, 0, true, "user" },
-    { 16, 16, 32, (const unsigned char*)yes_data, 0, 0, true, "yes" },
-    { 16, 16, 32, (const unsigned char*)yespartial_data, 0, 0, true, "yespartial" },
-    { 0, 0, 0, 0, 0, 0, 0, 0 }
+    { 16, 16, 32, (const unsigned char*)group_grey_data, 0, nullptr, true, "group-grey" },
+    { 16, 16, 32, (const unsigned char*)group_data, 0, nullptr, true, "group" },
+    { 16, 16, 32, (const unsigned char*)mask_data, 0, nullptr, true, "mask" },
+    { 16, 16, 32, (const unsigned char*)others_grey_data, 0, nullptr, true, "others-grey" },
+    { 16, 16, 32, (const unsigned char*)others_data, 0, nullptr, true, "others" },
+    { 16, 16, 32, (const unsigned char*)user_green_data, 0, nullptr, true, "user-green" },
+    { 16, 16, 32, (const unsigned char*)user_grey_data, 0, nullptr, true, "user-grey" },
+    { 16, 16, 32, (const unsigned char*)user_data, 0, nullptr, true, "user" },
+    { 16, 16, 32, (const unsigned char*)yes_data, 0, nullptr, true, "yes" },
+    { 16, 16, 32, (const unsigned char*)yespartial_data, 0, nullptr, true, "yespartial" },
+    { 0, 0, 0, nullptr, 0, nullptr, 0, nullptr }
 };
 
 static const TQImage& qembed_findImage( const TQString& name )

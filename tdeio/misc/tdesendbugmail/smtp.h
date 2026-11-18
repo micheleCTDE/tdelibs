@@ -41,7 +41,7 @@ class SMTP:public TQObject
 {
     TQ_OBJECT
 public:
-    SMTP(char *serverhost = 0, unsigned short int port = 0, int timeout = DEFAULT_SMTP_TIMEOUT);
+    SMTP(char *serverhost = nullptr, unsigned short int port = 0, int timeout = DEFAULT_SMTP_TIMEOUT);
     ~SMTP();
 
     void setServerHost(const TQString& serverhost);

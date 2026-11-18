@@ -67,9 +67,9 @@ public:
 KBzip2Filter::KBzip2Filter()
 {
     d = new KBzip2FilterPrivate;
-    d->zStream.bzalloc = 0;
-    d->zStream.bzfree = 0;
-    d->zStream.opaque = 0;
+    d->zStream.bzalloc = nullptr;
+    d->zStream.bzfree = nullptr;
+    d->zStream.opaque = nullptr;
     m_mode = 0;
 }
 
@@ -81,7 +81,7 @@ KBzip2Filter::~KBzip2Filter()
 
 void KBzip2Filter::init( int mode )
 {
-    d->zStream.next_in = 0;
+    d->zStream.next_in = nullptr;
     d->zStream.avail_in = 0;
     if ( mode == IO_ReadOnly )
     {

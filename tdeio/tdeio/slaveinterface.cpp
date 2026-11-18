@@ -141,7 +141,7 @@ SlaveInterface::SlaveInterface( Connection * connection )
 SlaveInterface::~SlaveInterface()
 {
     // Note: no kdDebug() here (scheduler is deleted very late)
-    m_pConnection = 0; // a bit like the "wasDeleted" of TQObject...
+    m_pConnection = nullptr; // a bit like the "wasDeleted" of TQObject...
 
     delete d;
 }
@@ -181,7 +181,7 @@ void SlaveInterface::calcSpeed()
   }
 
   struct timeval tv;
-  gettimeofday(&tv, 0);
+  gettimeofday(&tv, nullptr);
 
   long diff = ((tv.tv_sec - d->start_time.tv_sec) * 1000000 +
 	       tv.tv_usec - d->start_time.tv_usec) / 1000;
@@ -294,7 +294,7 @@ bool SlaveInterface::dispatch( int _cmd, const TQByteArray &rawdata )
     case INF_TOTAL_SIZE:
 	{
 	    TDEIO::filesize_t size = readFilesize_t(stream);
-	    gettimeofday(&d->start_time, 0);
+	    gettimeofday(&d->start_time, nullptr);
 	    d->last_time = 0;
 	    d->filesize = d->offset;
 	    d->sizes[0] = d->filesize - d->offset;

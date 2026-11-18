@@ -61,7 +61,7 @@ public:
     int findServiceFor( const TQString& serviceType,
                         const TQString& constraint = TQString::null,
                         const TQString& preferences = TQString::null,
-                        TQString *error=0, TQCString* dcopService=0,
+                        TQString *error=nullptr, TQCString* dcopService=nullptr,
                         int flags=0 );
 
     /**
@@ -89,7 +89,7 @@ public:
     virtual int startServiceFor( const TQString& serviceType,
                                  const TQString& constraint = TQString::null,
                                  const TQString& preferences = TQString::null,
-                                 TQString *error=0, TQCString* dcopService=0,
+                                 TQString *error=nullptr, TQCString* dcopService=nullptr,
                                  int flags=0 );
 protected:
     KDCOPServiceStarter();
