@@ -522,8 +522,8 @@ namespace KUnitTest
     class TDEUNITTEST_EXPORT Tester : public TQObject
     {
     public:
-        Tester(const char *name = 0L)
-        : TQObject(0L, name), m_results(new TestResults()), m_exceptionState(false)
+        Tester(const char *name = nullptr)
+        : TQObject(nullptr, name), m_results(new TestResults()), m_exceptionState(false)
         {}
 
         virtual ~Tester() { delete m_results; }
@@ -688,7 +688,7 @@ namespace KUnitTest
         TQ_OBJECT
 
     public:
-        SlotTester(const char *name = 0L);
+        SlotTester(const char *name = nullptr);
 
         void allTests();
 

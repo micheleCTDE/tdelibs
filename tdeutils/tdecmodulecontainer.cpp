@@ -45,12 +45,12 @@ class TDECModuleContainer::TDECModuleContainerPrivate
 	public:
 		TDECModuleContainerPrivate( const TQStringList& mods )
 			: modules( mods )
-			, tabWidget( 0 )
+			, tabWidget( nullptr )
 			, buttons( 0 )
 			, hasRootKCM( false )
-			, btnRootMode( 0 )
-			, btnLayout( 0 )
-			, topLayout( 0 )
+			, btnRootMode( nullptr )
+			, btnLayout( nullptr )
+			, topLayout( nullptr )
 			{}
 
 		TQStringList modules;
@@ -173,7 +173,7 @@ void TDECModuleContainer::tabSwitched( TQWidget * module )
 	}
 
 	/* Not like this. Not like this. */
-	disconnect( d->btnRootMode, 0, 0, 0 );
+	disconnect( d->btnRootMode, nullptr, nullptr, nullptr );
 	/* Welcome to the real world huh baby? */
 
 	if ( mod->moduleInfo().needsRootPrivileges() && !mod->rootMode() ) {

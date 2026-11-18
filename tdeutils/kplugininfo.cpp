@@ -34,7 +34,7 @@ class KPluginInfo::KPluginInfoPrivate
             : hidden( false )
             , enabledbydefault( false )
             , pluginenabled( false )
-            , config( 0 )
+            , config( nullptr )
             , kcmservicesCached( false )
             {}
 
@@ -319,9 +319,9 @@ TQVariant KPluginInfo::operator[]( const TQString & key ) const
 void KPluginInfo::save( TDEConfigGroup * config )
 {
     kdDebug( 703 ) << k_funcinfo << endl;
-    if( 0 == config )
+    if( !config )
     {
-        if( 0 == d->config )
+        if( !d->config )
         {
             kdWarning( 703 ) << "no TDEConfigGroup, cannot save" << endl;
             return;
@@ -336,9 +336,9 @@ void KPluginInfo::save( TDEConfigGroup * config )
 void KPluginInfo::load( TDEConfigGroup * config )
 {
     kdDebug( 703 ) << k_funcinfo << endl;
-    if( 0 == config )
+    if( !config )
     {
-        if( 0 == d->config )
+        if( !d->config )
         {
             kdWarning( 703 ) << "no TDEConfigGroup, cannot load" << endl;
             return;

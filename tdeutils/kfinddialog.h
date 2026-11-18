@@ -107,7 +107,7 @@ public:
      * @param findStrings The find history, see findHistory()
      * @param hasSelection Whether a selection exists
      */
-    KFindDialog( TQWidget *parent = 0, const char *name = 0, long options = 0,
+    KFindDialog( TQWidget *parent = nullptr, const char *name = nullptr, long options = 0,
                  const TQStringList &findStrings = TQStringList(), bool hasSelection = false );
     // KDE4: fix ambiguity with private constructor
     // Maybe remove options (there's setOptions) and findStrings (setFindHistory) and hasSelection (setHasSelection)
@@ -122,7 +122,7 @@ public:
      * @param findStrings The find history, see findHistory()
      * @param hasSelection Whether a selection exists
      */
-    KFindDialog( bool modal, TQWidget *parent = 0, const char *name = 0, long options = 0,
+    KFindDialog( bool modal, TQWidget *parent = nullptr, const char *name = nullptr, long options = 0,
                  const TQStringList &findStrings = TQStringList(), bool hasSelection = false );
     // KDE4: consider simplifying
 

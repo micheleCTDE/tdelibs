@@ -30,7 +30,7 @@ class KReplaceTest : public TQObject
     TQ_OBJECT
 public:
     KReplaceTest( const TQStringList& text, int button )
-        : TQObject( 0L ), m_text( text ), m_replace( 0 ), m_button( button ) {}
+        : TQObject( nullptr ), m_text( text ), m_replace( nullptr ), m_button( button ) {}
 
     void replace( const TQString &pattern, const TQString &replacement, long options );
     void print();

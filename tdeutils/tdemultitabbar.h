@@ -92,7 +92,7 @@ public:
 	 * @param parent The parent widget
 	 * @param name The widget's name
 	 */
-	KMultiTabBar(KMultiTabBarMode bm,TQWidget *parent=0,const char *name=0);
+	KMultiTabBar(KMultiTabBarMode bm,TQWidget *parent=nullptr,const char *name=nullptr);
 	
 	/**
 	 * Destructor.
@@ -108,7 +108,7 @@ public:
 	 * @param popup A popup menu which should be displayed if the button is clicked
 	 * @param not_used_yet will be used for a popup text in the future
 	 */
- 	int appendButton(const TQPixmap &pic,int id=-1,TQPopupMenu* popup=0,const TQString& not_used_yet=TQString::null);
+	int appendButton(const TQPixmap &pic,int id=-1,TQPopupMenu* popup=nullptr,const TQString& not_used_yet=TQString::null);
 	/** 
          * remove a button with the given ID
 	 */

@@ -41,7 +41,7 @@ private:
 };
 
 KReplaceNextDialog::KReplaceNextDialog(TQWidget *parent) :
-    KDialogBase(parent, 0, false,  // non-modal!
+    KDialogBase(parent, nullptr, false,  // non-modal!
         i18n("Replace"),
         User3 | User2 | User1 | Close,
         User3,
@@ -83,7 +83,7 @@ KDialogBase* KReplace::replaceNextDialog( bool create )
 {
     if ( m_dialog || create )
         return dialog();
-    return 0L;
+    return nullptr;
 }
 
 KReplaceNextDialog* KReplace::dialog()
@@ -236,7 +236,7 @@ void KReplace::slotSkip()
         m_index++;
     if ( m_dialogClosed ) {
         delete m_dialog; // hide it again
-        m_dialog = 0L;
+        m_dialog = nullptr;
     } else
         emit findNext();
 }
@@ -246,7 +246,7 @@ void KReplace::slotReplace()
     doReplace();
     if ( m_dialogClosed ) {
         delete m_dialog; // hide it again
-        m_dialog = 0L;
+        m_dialog = nullptr;
     } else
         emit findNext();
 }

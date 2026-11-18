@@ -124,12 +124,12 @@ struct KPluginSelectionWidget::KPluginSelectionWidgetPrivate
     KPluginSelectionWidgetPrivate( KPluginSelector * _kps,
                                    const TQString & _cat,
                                    TDEConfigGroup * _config )
-     : widgetstack( 0 )
+     : widgetstack( nullptr )
         , kps( _kps )
         , config( _config )
-        , tooltip( 0 )
+        , tooltip( nullptr )
         , catname( _cat )
-        , currentplugininfo( 0 )
+        , currentplugininfo( nullptr )
         , visible( true )
         , currentchecked( false )
         , changed( 0 )
@@ -322,7 +322,7 @@ void KPluginSelectionWidget::updateConfigPage( KPluginInfo * plugininfo,
     if( ! d->visible )
         return;
 
-    if( 0 == plugininfo )
+    if( !plugininfo )
     {
         d->kps->configPage( 1 );
         return;
@@ -371,7 +371,7 @@ void KPluginSelectionWidget::tabWidgetChanged( TQWidget * widget )
 void KPluginSelectionWidget::executed( TQListViewItem * item )
 {
     kdDebug( 702 ) << k_funcinfo << endl;
-    if( item == 0 )
+    if( !item )
         return;
 
     // Why not a dynamic_cast? - Martijn
@@ -502,9 +502,9 @@ class KPluginSelector::KPluginSelectorPrivate
 {
     public:
         KPluginSelectorPrivate()
-            : frame( 0 )
-            , tabwidget( 0 )
-            , widgetstack( 0 )
+            : frame( nullptr )
+            , tabwidget( nullptr )
+            , widgetstack( nullptr )
             , hideconfigpage( false )
             {
             }
@@ -708,10 +708,10 @@ void KPluginSelector::defaults()
     // if we get here the visible Widget must be a tabwidget holding more than
     // one KCM
     TQObjectList * kcms = pluginconfig->queryList( "TDECModuleProxy",
-            0, false, false );
+            nullptr, false, false );
     TQObjectListIt it( *kcms );
     TQObject * obj;
-    while( ( obj = it.current() ) != 0 )
+    while(( obj = it.current() ) != nullptr)
     {
         ++it;
         ( ( TDECModule* )obj )->defaults();

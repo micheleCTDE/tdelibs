@@ -87,9 +87,9 @@ void KMultiTabBarInternal::setStyle(enum KMultiTabBar::KMultiTabBarStyle style)
 	if  ( (m_style==KMultiTabBar::KDEV3) ||
 		(m_style==KMultiTabBar::KDEV3ICON ) ) {
 		delete mainLayout;
-		mainLayout=0;
-		resizeEvent(0);
-	} else if (mainLayout==0) {
+		mainLayout=nullptr;
+		resizeEvent(nullptr);
+	} else if (!mainLayout) {
 		if (m_barMode==KMultiTabBar::Vertical)
 		{
 			box=new TQWidget(viewport());
@@ -331,11 +331,11 @@ KMultiTabBarTab* KMultiTabBarInternal::tab(int id) const
 	for (TQPtrListIterator<KMultiTabBarTab> it(m_tabs);it.current();++it){
 		if (it.current()->id()==id) return it.current();
 	}
-        return 0;
+        return nullptr;
 }
 
 bool KMultiTabBarInternal::eventFilter(TQObject *, TQEvent *e) {
-	if (e->type()==TQEvent::Resize) resizeEvent(0);
+	if (e->type()==TQEvent::Resize) resizeEvent(nullptr);
 	return false;
 }
 
@@ -356,7 +356,7 @@ int KMultiTabBarInternal::appendTab(const TQPixmap &pic ,int id,const TQString& 
 		} else tab->setSize(m_expandedTabSize);
 	} else tab->updateState();
 	tab->show();
-	resizeEvent(0);
+	resizeEvent(nullptr);
 	return 0;
 }
 
@@ -367,7 +367,7 @@ void KMultiTabBarInternal::removeTab(int id)
 		if (m_tabs.at(pos)->id()==id)
 		{
 			m_tabs.remove(pos);
-			resizeEvent(0);
+			resizeEvent(nullptr);
 			break;
 		}
 	}
@@ -499,7 +499,7 @@ TQSize KMultiTabBarButton::sizeHint() const
 KMultiTabBarTab::KMultiTabBarTab(const TQPixmap& pic, const TQString& text,
 		int id,TQWidget *parent,KMultiTabBar::KMultiTabBarPosition pos,
 		KMultiTabBar::KMultiTabBarStyle style)
-	:KMultiTabBarButton(text,0,id,parent,pos,style),
+	:KMultiTabBarButton(text,nullptr,id,parent,pos,style),
  	m_showActiveTabText(false)
 {
 	d=new KMultiTabBarTabPrivate();
@@ -597,7 +597,7 @@ void KMultiTabBarTab::updateState()
                 else
                         setFixedWidth(m_expandedSize);
 	}
-	TQApplication::sendPostedEvents(0,TQEvent::Paint | TQEvent::Move | TQEvent::Resize | TQEvent::LayoutHint);
+	TQApplication::sendPostedEvents(nullptr,TQEvent::Paint | TQEvent::Move | TQEvent::Resize | TQEvent::LayoutHint);
 	TQApplication::flush();
 }
 
@@ -909,7 +909,7 @@ KMultiTabBarButton* KMultiTabBar::button(int id) const
 	for (TQPtrListIterator<KMultiTabBarButton> it(m_buttons);it.current();++it){
 		if (it.current()->id()==id) return it.current();
 	}
-        return 0;
+        return nullptr;
 }
 
 KMultiTabBarTab* KMultiTabBar::tab(int id) const

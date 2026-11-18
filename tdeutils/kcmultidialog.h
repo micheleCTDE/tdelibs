@@ -52,7 +52,7 @@ public:
      * @param name The widget name
      * @param modal If you pass true here, the dialog will be modal
      **/
-    KCMultiDialog( TQWidget *parent=0, const char *name=0, bool modal=false );
+    KCMultiDialog( TQWidget *parent=nullptr, const char *name=nullptr, bool modal=false );
 
     /**
      * Construct a personalized KCMultiDialog.
@@ -67,8 +67,8 @@ public:
      *        program interface (example: other dialogs) is accessible while
      *        the dialog is open.
      */
-    KCMultiDialog( int dialogFace, const TQString & caption, TQWidget * parent = 0, 
-            const char * name = 0, bool modal = false );
+    KCMultiDialog( int dialogFace, const TQString & caption, TQWidget * parent = nullptr,
+            const char * name = nullptr, bool modal = false );
 
 
    /**
@@ -101,8 +101,8 @@ public:
      */
     KCMultiDialog( int dialogFace, const KGuiItem &user2,
             const KGuiItem &user3=KGuiItem(), int buttonMask=User2,
-            const TQString &caption=i18n("Configure"), TQWidget *parent=0,
-            const char *name=0, bool modal=false ) TDE_DEPRECATED;
+            const TQString &caption=i18n("Configure"), TQWidget *parent=nullptr,
+            const char *name=nullptr, bool modal=false ) TDE_DEPRECATED;
     // KDE4 remove the user3 argument, and instead initialize it to KStdGuiItem::adminMode.
 
     /**

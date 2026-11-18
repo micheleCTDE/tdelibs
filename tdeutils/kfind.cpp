@@ -43,7 +43,7 @@ public:
 
 // Create the dialog.
 KFindNextDialog::KFindNextDialog(const TQString &pattern, TQWidget *parent) :
-    KDialogBase(parent, 0, false,  // non-modal!
+    KDialogBase(parent, nullptr, false,  // non-modal!
         i18n("Find Next"),
         User1 | Close,
         User1,
@@ -58,11 +58,11 @@ KFindNextDialog::KFindNextDialog(const TQString &pattern, TQWidget *parent) :
 struct KFind::Private
 {
     Private() :
-      findDialog(0),
+      findDialog(nullptr),
       patternChanged(false),
       matchedPattern(""),
       incrementalPath(29, true),
-      emptyMatch(0),
+      emptyMatch(nullptr),
       currentId(0),
       customIds(false)
     {
@@ -73,7 +73,7 @@ struct KFind::Private
     ~Private()
     {
         delete emptyMatch;
-        emptyMatch = 0;
+        emptyMatch = nullptr;
     }
 
     struct Match
@@ -136,14 +136,14 @@ void KFind::init( const TQString& pattern )
 {
     m_matches = 0;
     m_pattern = pattern;
-    m_dialog = 0;
+    m_dialog = nullptr;
     m_dialogClosed = false;
     m_index = INDEX_NOMATCH;
     m_lastResult = NoMatch;
     if (m_options & KFindDialog::RegularExpression)
         m_regExp = new TQRegExp(pattern, m_options & KFindDialog::CaseSensitive);
     else {
-        m_regExp = 0;
+        m_regExp = nullptr;
     }
 }
 
@@ -246,7 +246,7 @@ KFind::Result KFind::find()
             Private::Match *match = m_pattern.isEmpty() ? d->emptyMatch : d->incrementalPath[m_pattern];
             TQString previousPattern = d->matchedPattern;
             d->matchedPattern = m_pattern;
-            if ( match != 0 )
+            if ( match )
             {
                 bool clean = true;
 
@@ -430,7 +430,7 @@ KFind::Result KFind::find()
 void KFind::startNewIncrementalSearch()
 {
     Private::Match *match = d->emptyMatch;
-    if(match == 0)
+    if(!match)
     {
         m_text = TQString::null;
         m_index = 0;
@@ -445,7 +445,7 @@ void KFind::startNewIncrementalSearch()
     m_matchedLength = 0;
     d->incrementalPath.clear();
     delete d->emptyMatch;
-    d->emptyMatch = 0;
+    d->emptyMatch = nullptr;
     d->matchedPattern = m_pattern;
     m_pattern = TQString::null;
 }
@@ -675,13 +675,13 @@ void KFind::setOptions( long options )
     if (m_options & KFindDialog::RegularExpression)
         m_regExp = new TQRegExp(m_pattern, m_options & KFindDialog::CaseSensitive);
     else
-        m_regExp = 0;
+        m_regExp = nullptr;
 }
 
 void KFind::closeFindNextDialog()
 {
     delete m_dialog;
-    m_dialog = 0L;
+    m_dialog = nullptr;
     m_dialogClosed = true;
 }
 

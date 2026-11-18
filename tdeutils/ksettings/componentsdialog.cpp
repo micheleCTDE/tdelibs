@@ -129,7 +129,7 @@ void ComponentsDialog::show()
 void ComponentsDialog::executed( TQListViewItem * item )
 {
     kdDebug( 704 ) << k_funcinfo << endl;
-    if( item == 0 )
+    if( !item )
         return;
     if( item->rtti() != 1 ) // check for QCheckListItem
         return;

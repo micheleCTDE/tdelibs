@@ -61,8 +61,8 @@ class KPluginSelectionWidget : public TQWidget
          */
         KPluginSelectionWidget( const TQValueList<KPluginInfo*> & plugininfos,
                 KPluginSelector * kps, TQWidget * parent, const TQString & catname,
-                const TQString & category, TDEConfigGroup * config = 0,
-                const char * name = 0 );
+                const TQString & category, TDEConfigGroup * config = nullptr,
+                const char * name = nullptr );
 
         virtual ~KPluginSelectionWidget();
 

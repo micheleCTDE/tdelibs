@@ -47,7 +47,7 @@ class KCMultiDialog::KCMultiDialogPrivate
 {
     public:
         KCMultiDialogPrivate()
-            : hasRootKCM( false ), currentModule( 0 )
+            : hasRootKCM( false ), currentModule( nullptr )
         {}
 
         bool hasRootKCM;
@@ -256,7 +256,7 @@ void KCMultiDialog::addModule(const TDECModuleInfo& moduleinfo,
     if( !TDECModuleLoader::testModule( moduleinfo ))
             return;
 
-    TQFrame* page = 0;
+    TQFrame* page = nullptr;
     if (!moduleinfo.service()->noDisplay())
         switch( dialogface )
         {
@@ -304,7 +304,7 @@ void KCMultiDialog::addModule(const TDECModuleInfo& moduleinfo,
     }
     else
     {
-        module = new TDECModuleProxy( moduleinfo, withfallback, page, 0, args );
+        module = new TDECModuleProxy( moduleinfo, withfallback, page, nullptr, args );
         TQStringList parentComponents = moduleinfo.service()->property(
                 "X-TDE-ParentComponents" ).toStringList();
         moduleParentComponents.insert( module,
@@ -343,7 +343,7 @@ void KCMultiDialog::removeAllModules()
         if( page )
         {
             // I hate this
-            kcm->reparent( 0, TQPoint( 0, 0 ), false );
+            kcm->reparent( nullptr, TQPoint( 0, 0 ), false );
             delete page;
         }
         m_orphanModules[ ( *it ).service ] = kcm;
@@ -364,7 +364,7 @@ void KCMultiDialog::slotAboutToShow(TQWidget *page)
 {
     kdDebug(710) << k_funcinfo << endl;
 
-    TQObject * obj = page->child( 0, "TDECModuleProxy" );
+    TQObject * obj = page->child( nullptr, "TDECModuleProxy" );
     if( ! obj )
         return;
 
@@ -378,7 +378,7 @@ void KCMultiDialog::slotAboutToShow(TQWidget *page)
     enableButton( KDialogBase::Default,
             d->currentModule->buttons() & TDECModule::Default );
 
-    disconnect( this, TQ_SIGNAL(user2Clicked()), 0, 0 );
+    disconnect( this, TQ_SIGNAL(user2Clicked()), nullptr, nullptr );
 
     if (d->currentModule->moduleInfo().needsRootPrivileges())
     {

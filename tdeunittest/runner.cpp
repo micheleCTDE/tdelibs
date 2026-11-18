@@ -43,7 +43,7 @@ using namespace std;
 
 namespace KUnitTest
 {
-    Runner *Runner::s_self = 0L;
+    Runner *Runner::s_self = nullptr;
     bool    Runner::s_debugCapturingEnabled = false;
 
     void Runner::registerTester(const char *name, Tester *test)
@@ -103,7 +103,7 @@ namespace KUnitTest
 
     Runner *Runner::self()
     {
-        if ( s_self == 0L ) s_self = new Runner();
+        if ( !s_self ) s_self = new Runner();
 
         return s_self;
     }
@@ -204,7 +204,7 @@ namespace KUnitTest
     void Runner::runTest(const char *name)
     {
         Tester *test = m_registry.find(name);
-        if ( test == 0L ) return;
+        if ( !test ) return;
 
         if ( s_debugCapturingEnabled )
         {

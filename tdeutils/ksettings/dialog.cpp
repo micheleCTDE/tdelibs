@@ -88,7 +88,7 @@ class PageNode
 			, m_dirty( true )
 		{
 			m_value.group = new GroupInfo( group );
-			m_value.group->page = 0;
+			m_value.group->page = nullptr;
 			m_dialog = parent->m_dialog;
 		}
 
@@ -124,7 +124,7 @@ class PageNode
 		PageNode( Dialog * dialog )
 			: m_type( Root )
 			, m_dialog( dialog )
-			, m_parent( 0 )
+			, m_parent( nullptr )
 			, m_visible( true )
 			, m_dirty( true )
 		{}
@@ -216,7 +216,7 @@ class PageNode
 				dlg->addModule( *m_value.kcm, parentNames() );
 				return;
 			}
-			if( Group == m_type && 0 == m_value.group->page )
+			if( Group == m_type && !m_value.group->page )
 			{
 				TQPixmap icon;
 				if( ! m_value.group->icon.isNull() )
@@ -246,7 +246,7 @@ class PageNode
 			if( Group == m_type )
 			{
 				delete m_value.group->page;
-				m_value.group->page = 0;
+				m_value.group->page = nullptr;
 			}
 		}
 
@@ -341,7 +341,7 @@ class Dialog::DialogPrivate
 {
 	public:
 		DialogPrivate( Dialog * parent )
-			: dlg( 0 )
+			: dlg( nullptr )
 			, pagetree( parent )
 		{
 		}
@@ -412,7 +412,7 @@ void Dialog::addPluginInfos( const TQValueList<KPluginInfo*> & plugininfos )
 
 void Dialog::show()
 {
-	if( 0 == d->dlg )
+	if( !d->dlg )
 		createDialogFromServices();
 	Dispatcher::self()->syncConfiguration();
 	return d->dlg->show();
@@ -420,7 +420,7 @@ void Dialog::show()
 
 KCMultiDialog * Dialog::dialog()
 {
-	if( 0 == d->dlg )
+	if( !d->dlg )
 		createDialogFromServices();
 	return d->dlg;
 }

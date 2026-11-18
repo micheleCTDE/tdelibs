@@ -111,7 +111,7 @@ class TDEUTILS_EXPORT Dispatcher : public TQObject
         void unregisterInstance( TQObject * );
 
     private:
-        Dispatcher( TQObject * parent = 0, const char * name = 0 );
+        Dispatcher( TQObject * parent = nullptr, const char * name = nullptr );
         ~Dispatcher();
         static Dispatcher * m_self;
 
