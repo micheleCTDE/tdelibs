@@ -73,7 +73,7 @@ bool TDENewStuffGeneric::install( const TQString &fileName )
     KTar tar(fileName, uncompress);
     tar.open(IO_ReadOnly);
     const KArchiveDirectory *dir = tar.directory();
-    dir->copyTo(destinationPath(0));
+    dir->copyTo(destinationPath(nullptr));
     tar.close();
     TQFile::remove(fileName);
   }

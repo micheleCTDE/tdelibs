@@ -28,8 +28,8 @@
 
 static const TDECmdLineOptions op[] =
 {
-	{"type <type>", I18N_NOOP("Display only media of this type"), 0},
-	{"+[providerlist]", I18N_NOOP("Provider list to use"), 0},
+	{"type <type>", I18N_NOOP("Display only media of this type"), nullptr},
+	{"+[providerlist]", I18N_NOOP("Provider list to use"), nullptr},
 	TDECmdLineLastOption
 };
 

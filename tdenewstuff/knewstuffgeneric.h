@@ -48,7 +48,7 @@ class TDE_EXPORT TDENewStuffGeneric : public TDENewStuff
       @param type a Hotstuff data type such as "korganizer/calendar"
       @param parent the parent window.
     */
-    TDENewStuffGeneric( const TQString &type, TQWidget *parent = 0 );
+    TDENewStuffGeneric( const TQString &type, TQWidget *parent = nullptr );
     ~TDENewStuffGeneric();
 
     /**

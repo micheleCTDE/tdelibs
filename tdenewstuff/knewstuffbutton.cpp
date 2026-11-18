@@ -32,10 +32,10 @@ Button::Button(const TQString& what,
                const TQString& resourceType,
                TQWidget* parent, const char* name)
     : KPushButton(parent, name),
-      d(0),
+      d(nullptr),
       m_providerList(providerList),
       m_type(resourceType),
-      m_downloadDialog(0)
+      m_downloadDialog(nullptr)
 {
     setButtonText(what);
     init();
@@ -43,8 +43,8 @@ Button::Button(const TQString& what,
 
 Button::Button(TQWidget* parent, const char* name)
     : KPushButton(parent, name),
-      d(0),
-      m_downloadDialog(0)
+      d(nullptr),
+      m_downloadDialog(nullptr)
 {
     setButtonText(i18n("Download New Stuff"));
     init();
@@ -77,7 +77,7 @@ void Button::showDialog()
 
     if (!m_downloadDialog)
     {
-        m_downloadDialog = new DownloadDialog(0, this);
+        m_downloadDialog = new DownloadDialog(nullptr, this);
     }
 
     m_downloadDialog->setType(m_type);

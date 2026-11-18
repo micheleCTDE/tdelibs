@@ -45,7 +45,7 @@ using namespace KNS;
 
 UploadDialog::UploadDialog( Engine *engine, TQWidget *parent ) :
   KDialogBase( Plain, i18n("Share Hot New Stuff"), Ok | Cancel, Cancel,
-               parent, 0, false, true ),
+               parent, nullptr, false, true ),
   mEngine( engine )
 {
   mEntryList.setAutoDelete( true );

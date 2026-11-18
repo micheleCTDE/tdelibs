@@ -48,8 +48,8 @@ struct Engine::Private
 
 Engine::Engine( TDENewStuff *newStuff, const TQString &type,
                 TQWidget *parentWidget ) :
-  mParentWidget( parentWidget ), mDownloadDialog( 0 ),
-  mUploadDialog( 0 ), mProviderDialog( 0 ), mUploadProvider( 0 ),
+  mParentWidget( parentWidget ), mDownloadDialog( nullptr ),
+  mUploadDialog( nullptr ), mProviderDialog( nullptr ), mUploadProvider( nullptr ),
   d(new Private), mType( type )
 {
   d->mNewStuff = newStuff;
@@ -60,8 +60,8 @@ Engine::Engine( TDENewStuff *newStuff, const TQString &type,
 Engine::Engine( TDENewStuff *newStuff, const TQString &type,
                 const TQString &providerList, TQWidget *parentWidget ) :
                 mParentWidget( parentWidget ),
-		mDownloadDialog( 0 ), mUploadDialog( 0 ),
-		mProviderDialog( 0 ), mUploadProvider( 0 ),
+		mDownloadDialog( nullptr ), mUploadDialog( nullptr ),
+		mProviderDialog( nullptr ), mUploadProvider( nullptr ),
                 mProviderList( providerList ), d(new Private),
 		mType( type )
 {
