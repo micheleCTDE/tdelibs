@@ -39,7 +39,7 @@ class CharacterDataImpl : public NodeImpl
 public:
     CharacterDataImpl(DocumentImpl *doc, DOMStringImpl* _text);
     CharacterDataImpl(DocumentImpl *doc)
-        : NodeImpl(doc), str(0) {}
+        : NodeImpl(doc), str(nullptr) {}
 
     virtual ~CharacterDataImpl();
 

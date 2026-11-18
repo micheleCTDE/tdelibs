@@ -26,7 +26,7 @@ using namespace KJS;
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMAbstractView::info = { "AbstractView", 0, &DOMAbstractViewTable, 0 };
+const ClassInfo DOMAbstractView::info = { "AbstractView", nullptr, &DOMAbstractViewTable, nullptr };
 /*
 @begin DOMAbstractViewTable 2
   document		DOMAbstractView::Document		DontDelete|ReadOnly

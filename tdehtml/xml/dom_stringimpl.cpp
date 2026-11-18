@@ -311,7 +311,7 @@ tdehtml::Length* DOMStringImpl::toLengthArray(int& len) const
 
     // If we have no commas, we have no array.
     if( len == 1 )
-        return 0L;
+        return nullptr;
 
     tdehtml::Length* r = new tdehtml::Length[len];
 

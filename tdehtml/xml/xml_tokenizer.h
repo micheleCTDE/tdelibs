@@ -162,7 +162,7 @@ private:
 class XMLTokenizer : public Tokenizer, public tdehtml::CachedObjectClient
 {
 public:
-    XMLTokenizer(DOM::DocumentImpl *, TDEHTMLView * = 0);
+    XMLTokenizer(DOM::DocumentImpl *, TDEHTMLView * = nullptr);
     virtual ~XMLTokenizer();
     virtual void begin();
     virtual void write( const TokenizerString &str, bool );

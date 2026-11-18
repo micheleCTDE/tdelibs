@@ -45,7 +45,7 @@ static DOMString escapeHTML( const DOMString& in )
 CharacterDataImpl::CharacterDataImpl(DocumentImpl *doc, DOMStringImpl* _text)
     : NodeImpl(doc)
 {
-    str = _text ? _text : new DOMStringImpl(0, 0);
+    str = _text ? _text : new DOMStringImpl(nullptr, 0);
     str->ref();
 }
 
@@ -210,7 +210,7 @@ void CharacterDataImpl::dispatchModifiedEvent(DOMStringImpl *prevValue)
     DOMStringImpl *newValue = str->copy();
     newValue->ref();
     int exceptioncode = 0;
-    MutationEventImpl* const evt = new MutationEventImpl(EventImpl::DOMCHARACTERDATAMODIFIED_EVENT,true,false,0,prevValue,newValue,DOMString(),0);
+    MutationEventImpl* const evt = new MutationEventImpl(EventImpl::DOMCHARACTERDATAMODIFIED_EVENT,true,false,nullptr,prevValue,newValue,DOMString(),0);
     evt->ref();
     dispatchEvent(evt,exceptioncode);
     evt->deref();
@@ -323,13 +323,13 @@ TextImpl *TextImpl::splitText( const unsigned long offset, int &exceptioncode )
     // kjs bindings)
     if (offset > str->l || (long)offset < 0) {
         exceptioncode = DOMException::INDEX_SIZE_ERR;
-        return 0;
+        return nullptr;
     }
 
     // NO_MODIFICATION_ALLOWED_ERR: Raised if this node is readonly.
     if (isReadOnly()) {
         exceptioncode = DOMException::NO_MODIFICATION_ALLOWED_ERR;
-        return 0;
+        return nullptr;
     }
 
     DOMStringImpl *oldStr = str;
@@ -344,7 +344,7 @@ TextImpl *TextImpl::splitText( const unsigned long offset, int &exceptioncode )
     if (parentNode())
         parentNode()->insertBefore(newText,nextSibling(), exceptioncode );
     if ( exceptioncode )
-        return 0;
+        return nullptr;
 
     if (m_render)
         (static_cast<RenderText*>(m_render))->setText(str);

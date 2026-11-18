@@ -91,7 +91,7 @@ using namespace KJS;
     return List(); // will be picked up by KJS_CHECKEXCEPTION
 
 #ifdef KJS_DEBUG_MEM
-std::list<Node *> * Node::s_nodes = 0L;
+std::list<Node *> * Node::s_nodes = nullptr;
 #endif
 
 // ----------------------------- Node -----------------------------------------
@@ -158,7 +158,7 @@ void Node::finalCheck()
   for ( uint i = 0; it != s_nodes->end() ; ++it, ++i )
     fprintf( stderr, "[nodes] [%d] Still having node %p (%s) (refcount %d)\n", i, (void*)*it, typeid( **it ).name(), (*it)->refcount );
   delete s_nodes;
-  s_nodes = 0L;
+  s_nodes = nullptr;
 }
 #endif
 
@@ -214,7 +214,7 @@ void Node::setExceptionDetailsIfNeeded(ExecState *exec) const
 }
 
 // ----------------------------- StatementNode --------------------------------
-StatementNode::StatementNode() : l0(-1), l1(-1), sourceCode(0), breakPoint(false)
+StatementNode::StatementNode() : l0(-1), l1(-1), sourceCode(nullptr), breakPoint(false)
 {
 }
 
@@ -970,7 +970,7 @@ bool TypeOfNode::deref()
 // ECMA 11.4.3
 Value TypeOfNode::evaluate(ExecState *exec) const
 {
-  const char *s = 0L;
+  const char *s = nullptr;
   Reference ref = expr->evaluateReference(exec);
   KJS_CHECKEXCEPTIONVALUE
   if (ref.isMutable()) {
@@ -1199,15 +1199,15 @@ Node* AddNode::create(Node *t1, Node *t2, char op)
   // fold constants
   if ((t1->type() == NumberType || t1->type() == BooleanType) &&
       (t2->type() == NumberType || t2->type() == BooleanType)) {
-    double d = t2->toNumber(0);
-    Node* n = new NumberNode(t1->toNumber(0) + (op == '+' ? d : -d));
+    double d = t2->toNumber(nullptr);
+    Node* n = new NumberNode(t1->toNumber(nullptr) + (op == '+' ? d : -d));
     delete t1;
     delete t2;
     return n;
   }
 
   if (op == '+' && t2->type() == StringType)
-    return new AppendStringNode(t1, t2->toString(0));
+    return new AppendStringNode(t1, t2->toString(nullptr));
 
   // fall back to generic node
   return new AddNode(t1, t2, op);
@@ -1909,10 +1909,10 @@ BlockNode::BlockNode(SourceElementsNode *s)
 {
   if (s) {
     source = s->elements;
-    s->elements = 0;
+    s->elements = nullptr;
     setLoc(s->firstLine(), s->lastLine(), s->code());
   } else {
-    source = 0;
+    source = nullptr;
   }
 }
 
@@ -2223,7 +2223,7 @@ void ForNode::processVarDecls(ExecState *exec)
 // ----------------------------- ForInNode ------------------------------------
 
 ForInNode::ForInNode(Node *l, Node *e, StatementNode *s)
-  : init(0L), lexpr(l), expr(e), varDecl(0L), statement(s)
+  : init(nullptr), lexpr(l), expr(e), varDecl(nullptr), statement(s)
 {
 }
 
@@ -2535,15 +2535,15 @@ CaseBlockNode::CaseBlockNode(ClauseListNode *l1, CaseClauseNode *d,
   def = d;
   if (l1) {
     list1 = l1->nx;
-    l1->nx = 0;
+    l1->nx = nullptr;
   } else {
-    list1 = 0;
+    list1 = nullptr;
   }
   if (l2) {
     list2 = l2->nx;
-    l2->nx = 0;
+    l2->nx = nullptr;
   } else {
-    list2 = 0;
+    list2 = nullptr;
   }
 }
 
@@ -2980,7 +2980,7 @@ void FuncDeclNode::processFuncDecl(ExecState *exec)
   func.put(exec, prototypePropertyName, proto, Internal|DontDelete);
 
   int plen = 0;
-  for(const ParameterNode *p = param; p != 0L; p = p->nextParam(), plen++)
+  for(const ParameterNode *p = param; p; p = p->nextParam(), plen++)
     fimp->addParameter(p->ident());
 
   func.put(exec, lengthPropertyName, Number(plen), ReadOnly|DontDelete|DontEnum);
@@ -3049,7 +3049,7 @@ Value FuncExprNode::evaluate(ExecState *exec) const
   Value proto = exec->lexicalInterpreter()->builtinObject().construct(exec,empty);
   fimp->put(exec, prototypePropertyName, proto, Internal|DontDelete);
 
-  for(const ParameterNode *p = param; p != 0L; p = p->nextParam())
+  for(const ParameterNode *p = param; p; p = p->nextParam())
     fimp->addParameter(p->ident());
 
   if (named) {

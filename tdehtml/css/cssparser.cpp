@@ -85,7 +85,7 @@ extern int cssyydebug;
 
 extern int cssyyparse( void * parser );
 
-CSSParser *CSSParser::currentParser = 0;
+CSSParser *CSSParser::currentParser = nullptr;
 
 CSSParser::CSSParser( bool strictParsing )
 {
@@ -98,9 +98,9 @@ CSSParser::CSSParser( bool strictParsing )
     numParsedProperties = 0;
     maxParsedProperties = 32;
 
-    data = 0;
-    valueList = 0;
-    rule = 0;
+    data = nullptr;
+    valueList = nullptr;
+    rule = nullptr;
     id = 0;
     important = false;
     nonCSSHint = false;
@@ -177,7 +177,7 @@ void CSSParser::parseSheet( CSSStyleSheetImpl *sheet, const DOMString &string )
 #endif
 
     delete rule;
-    rule = 0;
+    rule = nullptr;
 }
 
 CSSRuleImpl *CSSParser::parseRule( DOM::CSSStyleSheetImpl *sheet, const DOM::DOMString &string )
@@ -197,7 +197,7 @@ CSSRuleImpl *CSSParser::parseRule( DOM::CSSStyleSheetImpl *sheet, const DOM::DOM
     runParser(length);
 
     CSSRuleImpl *result = rule;
-    rule = 0;
+    rule = nullptr;
 
     return result;
 }
@@ -229,7 +229,7 @@ bool CSSParser::parseValue( DOM::CSSStyleDeclarationImpl *declaration, int _id, 
     runParser(length);
 
     delete rule;
-    rule = 0;
+    rule = nullptr;
 
     bool ok = false;
     if ( numParsedProperties ) {
@@ -268,7 +268,7 @@ bool CSSParser::parseDeclaration( DOM::CSSStyleDeclarationImpl *declaration, con
     runParser(length);
 
     delete rule;
-    rule = 0;
+    rule = nullptr;
 
     bool ok = false;
     if ( numParsedProperties ) {
@@ -320,7 +320,7 @@ void CSSParser::clearProperties()
 DOM::DocumentImpl *CSSParser::document() const
 {
     const StyleBaseImpl* root = styleElement;
-    DocumentImpl *doc = 0;
+    DocumentImpl *doc = nullptr;
     while (root->parent())
         root = root->parent();
     if (root->isCSSStyleSheet())
@@ -416,7 +416,7 @@ bool CSSParser::parseValue( int propId, bool important )
     }
 
     bool valid_primitive = false;
-    CSSValueImpl *parsedValue = 0;
+    CSSValueImpl *parsedValue = nullptr;
 
     switch(propId) {
         /* The comment to the left defines all valid value of this properties as defined
@@ -715,7 +715,7 @@ bool CSSParser::parseValue( int propId, bool important )
     case CSS_PROP_BACKGROUND_POSITION_Y:
     case CSS_PROP__TDEHTML_BACKGROUND_SIZE:
     case CSS_PROP_BACKGROUND_REPEAT: {
-        CSSValueImpl *val1 = 0, *val2 = 0;
+        CSSValueImpl *val1 = nullptr, *val2 = nullptr;
         int propId1, propId2;
         if (parseBackgroundProperty(propId, propId1, propId2, val1, val2)) {
             addProperty(propId1, val1, important);
@@ -1146,8 +1146,8 @@ bool CSSParser::parseBackgroundShorthand(bool important)
     ShorthandScope scope(this, CSS_PROP_BACKGROUND);
 
     bool parsedProperty[numProperties] = { false }; // compiler will repeat false as necessary
-    CSSValueImpl* values[numProperties] = { 0 }; // compiler will repeat 0 as necessary
-    CSSValueImpl* positionYValue = 0;
+    CSSValueImpl* values[numProperties] = { nullptr }; // compiler will repeat 0 as necessary
+    CSSValueImpl* positionYValue = nullptr;
     int i;
 
     while (valueList->current()) {
@@ -1175,7 +1175,7 @@ bool CSSParser::parseBackgroundShorthand(bool important)
         bool found = false;
         for (i = 0; !found && i < numProperties; ++i) {
             if (!parsedProperty[i]) {
-                CSSValueImpl *val1 = 0, *val2 = 0;
+                CSSValueImpl *val1 = nullptr, *val2 = nullptr;
                 int propId1, propId2;
 		if (parseBackgroundProperty(properties[i], propId1, propId2, val1, val2)) {
 		    parsedProperty[i] = found = true;
@@ -1331,9 +1331,9 @@ bool CSSParser::parseContent( int propId, bool important )
 
     bool isValid = true;
     Value *val;
-    CSSValueImpl *parsedValue = 0;
+    CSSValueImpl *parsedValue = nullptr;
     while ( (val = valueList->current()) ) {
-        parsedValue = 0;
+        parsedValue = nullptr;
         if ( val->unit == CSSPrimitiveValue::CSS_URI ) {
             // url
             DOMString value = tdehtml::parseURL(domString(val->string));
@@ -1407,7 +1407,7 @@ CSSValueImpl* CSSParser::parseCounterContent(ValueList *args, bool counters)
 {
     if (counters || (args->size() != 1 && args->size() != 3))
         if (!counters || (args->size() != 3 && args->size() != 5))
-            return 0;
+            return nullptr;
 
     CounterImpl *counter = new CounterImpl;
     Value *i = args->current();
@@ -1433,7 +1433,7 @@ CSSValueImpl* CSSParser::parseCounterContent(ValueList *args, bool counters)
     return new CSSPrimitiveValueImpl(counter);
 invalid:
     delete counter;
-    return 0;
+    return nullptr;
 }
 
 CSSValueImpl* CSSParser::parseBackgroundColor()
@@ -1456,7 +1456,7 @@ CSSValueImpl* CSSParser::parseBackgroundImage()
             return new CSSImageValueImpl(DOMString(KURL(styleElement->baseURL(), uri.string()).url()),
                                          styleElement);
     }
-    return 0;
+    return nullptr;
 }
 
 CSSValueImpl* CSSParser::parseBackgroundPositionXY(bool& xFound, bool& yFound)
@@ -1466,14 +1466,14 @@ CSSValueImpl* CSSParser::parseBackgroundPositionXY(bool& xFound, bool& yFound)
         int percent = 0;
         if (id == CSS_VAL_LEFT || id == CSS_VAL_RIGHT) {
             if (xFound)
-                return 0;
+                return nullptr;
             xFound = true;
             if (id == CSS_VAL_RIGHT)
                 percent = 100;
         }
         else if (id == CSS_VAL_TOP || id == CSS_VAL_BOTTOM) {
             if (yFound)
-                return 0;
+                return nullptr;
             yFound = true;
             if (id == CSS_VAL_BOTTOM)
                 percent = 100;
@@ -1487,12 +1487,12 @@ CSSValueImpl* CSSParser::parseBackgroundPositionXY(bool& xFound, bool& yFound)
         return new CSSPrimitiveValueImpl(valueList->current()->fValue,
                                          (CSSPrimitiveValue::UnitTypes)valueList->current()->unit);
 
-    return 0;
+    return nullptr;
 }
 
 void CSSParser::parseBackgroundPosition(CSSValueImpl*& value1, CSSValueImpl*& value2)
 {
-    value1 = value2 = 0;
+    value1 = value2 = nullptr;
     Value* value = valueList->current();
 
     // Parse the first value.  We're just making sure that it is one of the valid keywords or a percentage/length.
@@ -1508,7 +1508,7 @@ void CSSParser::parseBackgroundPosition(CSSValueImpl*& value1, CSSValueImpl*& va
 
     // First check for the comma.  If so, we are finished parsing this value or value pair.
     if (value && value->unit == Value::Operator && value->iValue == ',')
-        value = 0;
+        value = nullptr;
 
     bool value2IsX = false, value2IsY = false;
     if (value) {
@@ -1518,7 +1518,7 @@ void CSSParser::parseBackgroundPosition(CSSValueImpl*& value1, CSSValueImpl*& va
         else {
             if (!inShorthand()) {
                 delete value1;
-                value1 = 0;
+                value1 = nullptr;
                 return;
             }
         }
@@ -1548,7 +1548,7 @@ CSSValueImpl* CSSParser::parseBackgroundSize()
         parsedValue1 = new CSSPrimitiveValueImpl(0, CSSPrimitiveValue::CSS_UNKNOWN);
     else {
         if (!validUnit(value, FLength|FPercent, strict))
-            return 0;
+            return nullptr;
         parsedValue1 = new CSSPrimitiveValueImpl(value->fValue, (CSSPrimitiveValue::UnitTypes)value->unit);
     }
 
@@ -1559,7 +1559,7 @@ CSSValueImpl* CSSParser::parseBackgroundSize()
         else {
             if (!validUnit(value, FLength|FPercent, strict)) {
                 delete parsedValue1;
-                return 0;
+                return nullptr;
             }
             parsedValue2 = new CSSPrimitiveValueImpl(value->fValue, (CSSPrimitiveValue::UnitTypes)value->unit);
         }
@@ -1576,12 +1576,12 @@ bool CSSParser::parseBackgroundProperty(int propId, int& propId1, int& propId2,
     kdDebug(6080) << "parseBackgroundProperty()" << endl;
     kdDebug(6080) << "LOOKING FOR: " << getPropertyName(propId).string() << endl;
 #endif
-    CSSValueListImpl *values = 0, *values2 = 0;
+    CSSValueListImpl *values = nullptr, *values2 = nullptr;
     Value* val;
-    CSSValueImpl *value = 0, *value2 = 0;
+    CSSValueImpl *value = nullptr, *value2 = nullptr;
     bool allowComma = false;
 
-    retValue1 = retValue2 = 0;
+    retValue1 = retValue2 = nullptr;
     propId1 = propId;
     propId2 = propId;
     if (propId == CSS_PROP_BACKGROUND_POSITION) {
@@ -1590,7 +1590,7 @@ bool CSSParser::parseBackgroundProperty(int propId, int& propId1, int& propId2,
     }
 
     while ((val = valueList->current())) {
-        CSSValueImpl *currValue = 0, *currValue2 = 0;
+        CSSValueImpl *currValue = nullptr, *currValue2 = nullptr;
         if (allowComma) {
             if (val->unit != Value::Operator || val->iValue != ',')
                 goto failed;
@@ -1659,13 +1659,13 @@ bool CSSParser::parseBackgroundProperty(int propId, int& propId1, int& propId2,
             if (value && !values) {
                 values = new CSSValueListImpl();
                 values->append(value);
-                value = 0;
+                value = nullptr;
             }
 
             if (value2 && !values2) {
                 values2 = new CSSValueListImpl();
                 values2->append(value2);
-                value2 = 0;
+                value2 = nullptr;
             }
 
             if (values)
@@ -1761,8 +1761,8 @@ bool CSSParser::parseFont( bool important )
 //     kdDebug(6080) << "parsing font property current=" << valueList->currentValue << endl;
     bool valid = true;
     Value *value = valueList->current();
-    CSSValueListImpl* family = 0;
-    CSSPrimitiveValueImpl *style = 0, *variant = 0, *weight = 0, *size = 0, *lineHeight = 0;
+    CSSValueListImpl* family = nullptr;
+    CSSPrimitiveValueImpl *style = nullptr, *variant = nullptr, *weight = nullptr, *size = nullptr, *lineHeight = nullptr;
     // optional font-style, font-variant and font-weight
     while ( value ) {
 //         kdDebug( 6080 ) << "got value " << value->id << " / " << (value->unit == CSSPrimitiveValue::CSS_STRING ||
@@ -1983,7 +1983,7 @@ CSSValueListImpl *CSSParser::parseFontFamily()
 
     if ( !list->length() ) {
         delete list;
-        list = 0;
+        list = nullptr;
     }
     return list;
 }
@@ -2107,55 +2107,55 @@ CSSPrimitiveValueImpl *CSSParser::parseColorFromValue(Value* value)
         TQString str;
         str.sprintf( "%06d", (int)(value->fValue+.5) );
         if ( !::parseColor( value->unit, str, c ) )
-            return 0;
+            return nullptr;
     }
     else if (value->unit == CSSPrimitiveValue::CSS_RGBCOLOR ||
              value->unit == CSSPrimitiveValue::CSS_IDENT ||
              (!strict && value->unit == CSSPrimitiveValue::CSS_DIMENSION)) {
         if ( !::parseColor( value->unit, qString( value->string ), c) )
-            return 0;
+            return nullptr;
     }
     else if ( value->unit == Value::Function &&
-		value->function->args != 0 &&
+		value->function->args != nullptr &&
                 value->function->args->size() == 5 /* rgb + two commas */ &&
                 qString( value->function->name ).lower() == "rgb(" ) {
         int colorValues[3];
         if (!parseColorParameters(value, colorValues, false))
-            return 0;
+            return nullptr;
         colorValues[0] = kMax( 0, kMin( 255, colorValues[0] ) );
         colorValues[1] = kMax( 0, kMin( 255, colorValues[1] ) );
         colorValues[2] = kMax( 0, kMin( 255, colorValues[2] ) );
         c = tqRgb(colorValues[0], colorValues[1], colorValues[2]);
     } else if (value->unit == Value::Function &&
-                value->function->args != 0 &&
+                value->function->args != nullptr &&
                 value->function->args->size() == 7 /* rgba + three commas */ &&
                 domString(value->function->name).lower() == "rgba(") {
         int colorValues[4];
         if (!parseColorParameters(value, colorValues, true))
-            return 0;
+            return nullptr;
         colorValues[0] = kMax( 0, kMin( 255, colorValues[0] ) );
         colorValues[1] = kMax( 0, kMin( 255, colorValues[1] ) );
         colorValues[2] = kMax( 0, kMin( 255, colorValues[2] ) );
         c = tqRgba(colorValues[0], colorValues[1], colorValues[2], colorValues[3]);
     } else if (value->unit == Value::Function &&
-                value->function->args != 0 &&
+                value->function->args != nullptr &&
                 value->function->args->size() == 5 /* hsl + two commas */ &&
                 domString(value->function->name).lower() == "hsl(") {
         double colorValues[3];
         if (!parseHSLParameters(value, colorValues, false))
-            return 0;
+            return nullptr;
         c = tdehtml::tqRgbaFromHsla(colorValues[0], colorValues[1], colorValues[2], 1.0);
     } else if (value->unit == Value::Function &&
-                value->function->args != 0 &&
+                value->function->args != nullptr &&
                 value->function->args->size() == 7 /* hsla + three commas */ &&
                 domString(value->function->name).lower() == "hsla(") {
         double colorValues[4];
         if (!parseHSLParameters(value, colorValues, true))
-            return 0;
+            return nullptr;
         c = tdehtml::tqRgbaFromHsla(colorValues[0], colorValues[1], colorValues[2], colorValues[3]);
     }
     else
-        return 0;
+        return nullptr;
 
     return new CSSPrimitiveValueImpl(c);
 }
@@ -2164,7 +2164,7 @@ CSSPrimitiveValueImpl *CSSParser::parseColorFromValue(Value* value)
 // without the allowBreak bit being set, then it will clean up all of the objects and destroy them.
 struct ShadowParseContext {
     ShadowParseContext()
-    :values(0), x(0), y(0), blur(0), color(0),
+    :values(nullptr), x(nullptr), y(nullptr), blur(nullptr), color(nullptr),
      allowX(true), allowY(false), allowBlur(false), allowColor(true),
      allowBreak(true)
     {}
@@ -2194,7 +2194,7 @@ struct ShadowParseContext {
         }
 
         // Now reset for the next shadow value.
-        x = y = blur = color = 0;
+        x = y = blur = color = nullptr;
         allowX = allowColor = allowBreak = true;
         allowY = allowBlur = false;
     }
@@ -2266,7 +2266,7 @@ bool CSSParser::parseShadow(int propId, bool important)
         }
         else {
             // The only other type of value that's ok is a color value.
-            CSSPrimitiveValueImpl* parsedColor = 0;
+            CSSPrimitiveValueImpl* parsedColor = nullptr;
             bool isColor = (val->id >= CSS_VAL_AQUA && val->id <= CSS_VAL_WINDOWTEXT || val->id == CSS_VAL_MENU ||
                            (val->id >= CSS_VAL_GREY && val->id <= CSS_VAL__TDEHTML_TEXT && !strict));
 	    if (!context.allowColor)
@@ -2505,7 +2505,7 @@ unsigned short *DOM::CSSParser::text(int *length)
 
     // process escapes
     unsigned short *out = start;
-    unsigned short *escape = 0;
+    unsigned short *escape = nullptr;
 
     for ( int i = 0; i < l; i++ ) {
         unsigned short *current = start+i;
@@ -2518,18 +2518,18 @@ unsigned short *DOM::CSSParser::text(int *length)
                  ( *current == '\n' || *current == '\r' || *current == '\f' ) ) {
                 // ### handle \r\n case
                 if ( *current != '\r' )
-                    escape = 0;
+                    escape = nullptr;
                 continue;
             }
             // in all other cases copy the char to output
             // ###
             *out++ = *current;
-            escape = 0;
+            escape = nullptr;
             continue;
         }
         if ( escape == current - 2 && yyTok == STRING &&
              *(current-1) == '\r' && *current == '\n' ) {
-            escape = 0;
+            escape = nullptr;
             continue;
         }
         if ( escape > current - 7 &&
@@ -2552,7 +2552,7 @@ unsigned short *DOM::CSSParser::text(int *length)
             if ( uc > 0xffff )
                 uc = 0xfffd;
             *(out++) = (unsigned short)uc;
-            escape = 0;
+            escape = nullptr;
             if ( *current == ' ' ||
                  *current == '\t' ||
                  *current == '\r' ||

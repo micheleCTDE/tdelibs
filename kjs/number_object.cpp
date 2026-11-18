@@ -37,7 +37,7 @@ using namespace KJS;
 
 // ------------------------------ NumberInstanceImp ----------------------------
 
-const ClassInfo NumberInstanceImp::info = {"Number", 0, 0, 0};
+const ClassInfo NumberInstanceImp::info = {"Number", nullptr, nullptr, nullptr};
 
 NumberInstanceImp::NumberInstanceImp(ObjectImp *proto)
   : ObjectImp(proto)
@@ -93,7 +93,7 @@ static UString integer_part_noexp(double d)
 {
   int decimalPoint;
   int signDummy;
-  char *result = kjs_dtoa(d, 0, 0, &decimalPoint, &signDummy, NULL);
+  char *result = kjs_dtoa(d, 0, 0, &decimalPoint, &signDummy, nullptr);
   int length = strlen(result);
 
   // sign for non-zero, negative numbers
@@ -292,7 +292,7 @@ Value NumberProtoFuncImp::call(ExecState *exec, Object &thisObj, const List &arg
     if (isNaN(x))
       return String("NaN");
 
-    char *result = kjs_dtoa(x, 0, 0, &decimalPoint, &sign, NULL);
+    char *result = kjs_dtoa(x, 0, 0, &decimalPoint, &sign, nullptr);
     int length = strlen(result);
     decimalPoint += decimalAdjust;
 
@@ -426,7 +426,7 @@ Value NumberProtoFuncImp::call(ExecState *exec, Object &thisObj, const List &arg
 
 // ------------------------------ NumberObjectImp ------------------------------
 
-const ClassInfo NumberObjectImp::info = {"Function", &InternalFunctionImp::info, &numberTable, 0};
+const ClassInfo NumberObjectImp::info = {"Function", &InternalFunctionImp::info, &numberTable, nullptr};
 
 /* Source for number_object.lut.h
 @begin numberTable 5

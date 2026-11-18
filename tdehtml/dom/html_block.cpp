@@ -228,7 +228,7 @@ HTMLHeadingElement &HTMLHeadingElement::operator = (const Node &other)
        other.elementId() != ID_H6 )
     {
 	if ( impl ) impl->deref();
-	impl = 0;
+	impl = nullptr;
     } else {
     Node::operator = (other);
     }

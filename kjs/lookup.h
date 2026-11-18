@@ -312,7 +312,7 @@ namespace KJS {
 
 #define IMPLEMENT_CLASSINFO(ClassName,ClassProto) \
   namespace KJS {\
-  const KJS::ClassInfo ClassProto::info = { ClassName, 0, &ClassProto##Table, 0 }; \
+  const KJS::ClassInfo ClassProto::info = { ClassName, nullptr, &ClassProto##Table, nullptr }; \
   }
 
 #define DEFINE_PROTOTYPE(ClassName,ClassProto) \

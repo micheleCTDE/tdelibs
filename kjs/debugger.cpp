@@ -35,7 +35,7 @@ namespace KJS {
   struct AttachedInterpreter
   {
   public:
-    AttachedInterpreter(Interpreter *i) : interp(i), next(0L) {}
+    AttachedInterpreter(Interpreter *i) : interp(i), next(nullptr) {}
     Interpreter *interp;
     AttachedInterpreter *next;
   };
@@ -78,7 +78,7 @@ void Debugger::attach(Interpreter *interp)
 void Debugger::detach(Interpreter *interp)
 {
   if (interp->imp()->debugger() == this)
-    interp->imp()->setDebugger(0L);
+    interp->imp()->setDebugger(nullptr);
 
   if (!rep->interps)
     return;

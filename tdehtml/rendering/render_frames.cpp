@@ -60,8 +60,8 @@ RenderFrameSet::RenderFrameSet( HTMLFrameSetElementImpl *frameSet)
 
   for (int k = 0; k < 2; ++k) {
       m_gridLen[k] = -1;
-      m_gridDelta[k] = 0;
-      m_gridLayout[k] = 0;
+      m_gridDelta[k] = nullptr;
+      m_gridLayout[k] = nullptr;
   }
 
   m_resizing = m_clientresizing= false;
@@ -71,8 +71,8 @@ RenderFrameSet::RenderFrameSet( HTMLFrameSetElementImpl *frameSet)
   m_hSplit = -1;
   m_vSplit = -1;
 
-  m_hSplitVar = 0;
-  m_vSplitVar = 0;
+  m_hSplitVar = nullptr;
+  m_vSplitVar = nullptr;
 }
 
 RenderFrameSet::~RenderFrameSet()
@@ -757,7 +757,7 @@ void RenderPartObject::updateWidget()
       params.append( TQString::fromLatin1("__TDEHTML__PLUGINEMBED=\"YES\"") );
       params.append( TQString::fromLatin1("__TDEHTML__PLUGINBASEURL=\"%1\"").arg(element()->getDocument()->baseURL().url()));
 
-      HTMLEmbedElementImpl *embed = 0;
+      HTMLEmbedElementImpl *embed = nullptr;
       TQString classId;
       TQString serviceType = objbase->serviceType;
       if ( element()->id() == ID_EMBED ) {
@@ -866,7 +866,7 @@ bool RenderPartObject::partLoadingErrorNotify( tdehtml::ChildFrame *childFrame, 
 
         // check for embed child object
         HTMLObjectElementImpl *o = static_cast<HTMLObjectElementImpl *>(element());
-        HTMLEmbedElementImpl *embed = 0;
+        HTMLEmbedElementImpl *embed = nullptr;
         NodeImpl *child = o->firstChild();
         while ( child ) {
             if ( child->id() == ID_EMBED )
@@ -901,7 +901,7 @@ bool RenderPartObject::partLoadingErrorNotify( tdehtml::ChildFrame *childFrame, 
 void RenderPartObject::slotPartLoadingErrorNotify()
 {
     // First we need to find out the servicetype - again - this code is too duplicated !
-    HTMLEmbedElementImpl *embed = 0;
+    HTMLEmbedElementImpl *embed = nullptr;
     TQString serviceType;
     if( element()->id()==ID_OBJECT ) {
 

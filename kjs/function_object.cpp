@@ -37,7 +37,7 @@ using namespace KJS;
 // ------------------------------ FunctionPrototypeImp -------------------------
 
 FunctionPrototypeImp::FunctionPrototypeImp(ExecState *exec)
-  : InternalFunctionImp((FunctionPrototypeImp*)0)
+  : InternalFunctionImp(static_cast<FunctionPrototypeImp *>(nullptr))
 {
   Value protect(this);
   putDirect(toStringPropertyName,

@@ -102,7 +102,7 @@ class TDEHTMLImageBrowserExtension : public KParts::BrowserExtension
 {
     TQ_OBJECT
 public:
-    TDEHTMLImageBrowserExtension( TDEHTMLImage *parent, const char *name = 0 );
+    TDEHTMLImageBrowserExtension( TDEHTMLImage *parent, const char *name = nullptr );
 
     virtual int xOffset();
     virtual int yOffset();

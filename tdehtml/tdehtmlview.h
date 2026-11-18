@@ -103,7 +103,7 @@ public:
     /**
      * Constructs a TDEHTMLView.
      */
-    TDEHTMLView( TDEHTMLPart *part, TQWidget *parent, const char *name=0 );
+    TDEHTMLView( TDEHTMLPart *part, TQWidget *parent, const char *name=nullptr );
     virtual ~TDEHTMLView();
 
     /**
@@ -248,7 +248,7 @@ private slots:
 
 private:
 
-    void scheduleRelayout(tdehtml::RenderObject* clippedObj=0);
+    void scheduleRelayout(tdehtml::RenderObject* clippedObj=nullptr);
     void unscheduleRelayout();
 
     void scheduleRepaint(int x, int y, int w, int h, bool asap=false);
@@ -267,7 +267,7 @@ private:
      * more, if nonzero will be set to true if the documents extends
      * beyond the rc or false if everything below yOff was painted.
      **/
-    void paint(TQPainter *p, const TQRect &rc, int yOff = 0, bool *more = 0);
+    void paint(TQPainter *p, const TQRect &rc, int yOff = 0, bool *more = nullptr);
 
 #if 0
     /**
@@ -296,7 +296,7 @@ private:
 
     bool focusNextPrevNode(bool next);
     bool handleAccessKey(const TQKeyEvent* ev);
-    bool focusNodeWithAccessKey(TQChar c, TDEHTMLView* caller = NULL);
+    bool focusNodeWithAccessKey(TQChar c, TDEHTMLView* caller = nullptr);
     TQMap< DOM::ElementImpl*, TQChar > buildFallbackAccessKeys() const;
     void displayAccessKeys( TDEHTMLView* caller, TDEHTMLView* origview, TQValueVector< TQChar >& taken, bool use_fallbacks );
 
@@ -365,7 +365,7 @@ private:
      * @param hintBox caret box whose coordinates will be used if the
      * caret position could not be determined otherwise.
      */
-    void recalcAndStoreCaretPos(tdehtml::CaretBox *hintBox = 0);
+    void recalcAndStoreCaretPos(tdehtml::CaretBox *hintBox = nullptr);
     /** displays the caret and reinitializes the blink frequency timer.
      *
      * The caret will only be displayed on screen if the view has focus, or
@@ -428,7 +428,7 @@ private:
      * caret position could not be determined otherwise.
      * @return @p true if the caret has been displayed.
      */
-    bool placeCaret(tdehtml::CaretBox *hintBox = 0);
+    bool placeCaret(tdehtml::CaretBox *hintBox = nullptr);
 
     /** extends the selection up to the current caret position.
      *

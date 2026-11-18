@@ -150,7 +150,7 @@ protected:
 class UIEventImpl : public EventImpl
 {
 public:
-    UIEventImpl() : m_view(0), m_detail(0) {}
+    UIEventImpl() : m_view(nullptr), m_detail(0) {}
     UIEventImpl(EventId _id,
 		bool canBubbleArg,
 		bool cancelableArg,
@@ -193,7 +193,7 @@ public:
 		   bool metaKeyArg,
 		   unsigned short buttonArg,
 		   NodeImpl *relatedTargetArg,
-		   TQMouseEvent *qe = 0,
+		   TQMouseEvent *qe = nullptr,
                    bool isDoubleClick = false);
     virtual ~MouseEventImpl();
     long screenX() const { return m_screenX; }
@@ -341,7 +341,7 @@ public:
   //Returns true if the event was synthesized by client use of DOM
   bool isSynthetic() const { return m_synthetic; }
 protected:
-  KeyEventBaseImpl(): m_keyEvent(0), m_keyVal(0), m_virtKeyVal(0), m_modifier(0), m_synthetic(false)
+  KeyEventBaseImpl(): m_keyEvent(nullptr), m_keyVal(0), m_virtKeyVal(0), m_modifier(0), m_synthetic(false)
   {  m_detail = 0; }
 
   KeyEventBaseImpl(EventId id,
@@ -476,12 +476,12 @@ protected:
 
 class RegisteredEventListener {
 public:
-    RegisteredEventListener() : id(EventImpl::EventId(0)), useCapture(false), listener(0) {}
+    RegisteredEventListener() : id(EventImpl::EventId(0)), useCapture(false), listener(nullptr) {}
 
     RegisteredEventListener(EventImpl::EventId _id, EventListener *_listener, bool _useCapture)
         : id(_id), useCapture(_useCapture), listener(_listener) { if (listener) listener->ref(); }
 
-    ~RegisteredEventListener() { if (listener) listener->deref(); listener = 0; }
+    ~RegisteredEventListener() { if (listener) listener->deref(); listener = nullptr; }
 
     bool operator==(const RegisteredEventListener &other) const
     { return id == other.id && listener == other.listener && useCapture == other.useCapture; }

@@ -142,7 +142,7 @@ public:
     RenderLayer *firstChild() const { return m_first; }
     RenderLayer *lastChild() const { return m_last; }
 
-    void addChild(RenderLayer *newChild, RenderLayer* beforeChild = 0);
+    void addChild(RenderLayer *newChild, RenderLayer* beforeChild = nullptr);
     RenderLayer* removeChild(RenderLayer *oldChild);
 
     void removeOnlyThisLayer();

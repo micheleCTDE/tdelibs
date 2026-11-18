@@ -635,7 +635,7 @@ namespace KJS {
      * @param sourceId Optional source id.
      */
     static Object create(ExecState *exec, ErrorType errtype = GeneralError,
-                         const char *message = 0, int lineno = -1,
+                         const char *message = nullptr, int lineno = -1,
                          int sourceId = -1);
 
     /**

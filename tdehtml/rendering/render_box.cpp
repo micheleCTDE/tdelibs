@@ -69,8 +69,8 @@ RenderBox::RenderBox(DOM::NodeImpl* node)
     m_staticX = 0;
     m_staticY = 0;
 
-    m_placeHolderBox = 0;
-    m_layer = 0;
+    m_placeHolderBox = nullptr;
+    m_layer = nullptr;
 }
 
 RenderBlock* RenderBox::createAnonymousBlock()
@@ -188,7 +188,7 @@ void RenderBox::setStyle(RenderStyle *_style)
     }
     else if (m_layer && !isCanvas()) {
         m_layer->removeOnlyThisLayer();
-        m_layer = 0;
+        m_layer = nullptr;
     }
 
     if (m_layer)
@@ -227,7 +227,7 @@ void RenderBox::deleteInlineBoxes(RenderArena* arena)
 {
     if (m_placeHolderBox) {
         m_placeHolderBox->detach( arena ? arena : renderArena() );
-        m_placeHolderBox = 0;
+        m_placeHolderBox = nullptr;
     }
 }
 
@@ -337,7 +337,7 @@ void RenderBox::paintRootBoxDecorations(PaintInfo& paintInfo, int _tx, int _ty)
         // anonymous blocks created by inline <body> tags etc.  We can locate the <body>
         // render object very easily via the DOM.
         HTMLElementImpl* body = document()->body();
-        RenderObject* bodyObject = (body && body->id() == ID_BODY) ? body->renderer() : 0;
+        RenderObject* bodyObject = (body && body->id() == ID_BODY) ? body->renderer() : nullptr;
 
         if (bodyObject) {
             bgLayer = bodyObject->style()->backgroundLayers();

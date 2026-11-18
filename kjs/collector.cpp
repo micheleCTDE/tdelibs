@@ -72,14 +72,14 @@ struct CollectorHeap {
   int numAllocationsSinceLastCollect;
 };
 
-static CollectorHeap heap = {NULL, 0, 0, 0, NULL, 0, 0, 0, 0};
+static CollectorHeap heap = {nullptr, 0, 0, 0, nullptr, 0, 0, 0, 0};
 
 bool Collector::memoryFull = false;
 
 void* Collector::allocate(size_t s)
 {
   if (s == 0)
-    return 0L;
+    return nullptr;
 
   // collect if needed
   if (++heap.numAllocationsSinceLastCollect >= ALLOCATIONS_PER_COLLECTION) {
@@ -104,7 +104,7 @@ void* Collector::allocate(size_t s)
 
   // slab allocator
 
-  CollectorBlock *targetBlock = NULL;
+  CollectorBlock *targetBlock = nullptr;
 
   int i;
   for (i = heap.firstBlockWithPossibleSpace; i < heap.usedBlocks; i++) {
@@ -116,13 +116,13 @@ void* Collector::allocate(size_t s)
 
   heap.firstBlockWithPossibleSpace = i;
 
-  if (targetBlock == NULL) {
+  if (!targetBlock) {
     // didn't find one, need to allocate a new block
 
     if (heap.usedBlocks == heap.numBlocks) {
       static const size_t maxNumBlocks = ULONG_MAX / sizeof(CollectorBlock*) / GROWTH_FACTOR;
       if ((size_t)heap.numBlocks > maxNumBlocks)
-          return 0L;
+          return nullptr;
       heap.numBlocks = MAX(MIN_ARRAY_SIZE, heap.numBlocks * GROWTH_FACTOR);
       heap.blocks = (CollectorBlock **)realloc(heap.blocks, heap.numBlocks * sizeof(CollectorBlock *));
     }
@@ -137,11 +137,11 @@ void* Collector::allocate(size_t s)
   CollectorCell *newCell = targetBlock->freeList;
 
   ValueImp *imp = (ValueImp*)newCell;
-  if (imp->_vd != NULL) {
+  if (imp->_vd) {
     targetBlock->freeList = (CollectorCell*)(imp->_vd);
   } else if (targetBlock->usedCells == (CELLS_PER_BLOCK - 1)) {
     // last cell in this block
-    targetBlock->freeList = NULL;
+    targetBlock->freeList = nullptr;
   } else {
     // all next pointers are initially 0, meaning "next cell"
     targetBlock->freeList = newCell + 1;

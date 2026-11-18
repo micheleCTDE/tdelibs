@@ -32,7 +32,7 @@ using namespace DOM;
 Range::Range()
 {
     // a range can't exist by itself - it must be associated with a document
-    impl = 0;
+    impl = nullptr;
 }
 
 Range::Range(const Document rootContainer)
@@ -43,7 +43,7 @@ Range::Range(const Document rootContainer)
 	impl->ref();
     }
     else
-	impl = 0;
+	impl = nullptr;
 }
 
 Range::Range(const Range &other)
@@ -387,7 +387,7 @@ RangeImpl *Range::handle() const
 
 bool Range::isNull() const
 {
-    return (impl == 0);
+    return (impl == nullptr);
 }
 
 void Range::throwException(int exceptioncode) const

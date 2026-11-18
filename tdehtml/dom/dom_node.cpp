@@ -33,7 +33,7 @@ using namespace DOM;
 
 NamedNodeMap::NamedNodeMap()
 {
-    impl = 0;
+    impl = nullptr;
 }
 
 NamedNodeMap::NamedNodeMap(const NamedNodeMap &other)
@@ -65,9 +65,9 @@ NamedNodeMap::~NamedNodeMap()
 
 Node NamedNodeMap::getNamedItem( const DOMString &name ) const
 {
-    if (!impl) return 0;
-    NodeImpl::Id nid = impl->mapId(0, name.implementation(), true);
-    if (!nid) return 0;
+    if (!impl) return nullptr;
+    NodeImpl::Id nid = impl->mapId(nullptr, name.implementation(), true);
+    if (!nid) return nullptr;
     return impl->getNamedItem(nid, false, name.implementation());
 }
 
@@ -87,7 +87,7 @@ Node NamedNodeMap::removeNamedItem( const DOMString &name )
 {
     if (!impl) throw DOMException(DOMException::NOT_FOUND_ERR);
     int exceptioncode = 0;
-    Node r = impl->removeNamedItem(impl->mapId(0, name.implementation(), false),
+    Node r = impl->removeNamedItem(impl->mapId(nullptr, name.implementation(), false),
                                    false, name.implementation(), exceptioncode);
     if (exceptioncode)
         throw DOMException(exceptioncode);
@@ -96,13 +96,13 @@ Node NamedNodeMap::removeNamedItem( const DOMString &name )
 
 Node NamedNodeMap::item( unsigned long index ) const
 {
-    if (!impl) return 0;
+    if (!impl) return nullptr;
     return impl->item(index);
 }
 
 Node NamedNodeMap::getNamedItemNS( const DOMString &namespaceURI, const DOMString &localName ) const
 {
-    if (!impl) return 0;
+    if (!impl) return nullptr;
     NodeImpl::Id nid = impl->mapId( namespaceURI.implementation(), localName.implementation(), true );
     return impl->getNamedItem(nid, true);
 }
@@ -111,7 +111,7 @@ Node NamedNodeMap::setNamedItemNS( const Node &arg )
 {
     if (!impl) throw DOMException(DOMException::NOT_FOUND_ERR);
     int exceptioncode = 0;
-    Node r = impl->setNamedItem(arg.impl, true, 0, exceptioncode);
+    Node r = impl->setNamedItem(arg.impl, true, nullptr, exceptioncode);
     if (exceptioncode)
         throw DOMException(exceptioncode);
     return r;
@@ -122,7 +122,7 @@ Node NamedNodeMap::removeNamedItemNS( const DOMString &namespaceURI, const DOMSt
     if (!impl) throw DOMException(DOMException::NOT_FOUND_ERR);
     int exceptioncode = 0;
     NodeImpl::Id nid = impl->mapId( namespaceURI.implementation(), localName.implementation(), false );
-    Node r = impl->removeNamedItem(nid, true, 0, exceptioncode);
+    Node r = impl->removeNamedItem(nid, true, nullptr, exceptioncode);
     if (exceptioncode)
         throw DOMException(exceptioncode);
     return r;
@@ -210,7 +210,7 @@ Node Node::parentNode() const
 
 NodeList Node::childNodes() const
 {
-    if (!impl) return 0;
+    if (!impl) return nullptr;
     return impl->childNodes();
 }
 
@@ -240,7 +240,7 @@ Node Node::nextSibling() const
 
 NamedNodeMap Node::attributes() const
 {
-    if (!impl || !impl->isElementNode()) return 0;
+    if (!impl || !impl->isElementNode()) return nullptr;
     return static_cast<ElementImpl*>(impl)->attributes();
 }
 
@@ -316,7 +316,7 @@ bool Node::hasChildNodes(  )
 
 Node Node::cloneNode( bool deep )
 {
-    if (!impl) return 0;
+    if (!impl) return nullptr;
     return impl->cloneNode( deep  );
 }
 
@@ -452,7 +452,7 @@ void Node::setTextContent(const DOMString &content) const
 
 NodeList::NodeList()
 {
-    impl = 0;
+    impl = nullptr;
 }
 
 NodeList::NodeList(const NodeList &other)
@@ -484,7 +484,7 @@ NodeList::~NodeList()
 
 Node NodeList::item( unsigned long index ) const
 {
-    if (!impl) return 0;
+    if (!impl) return nullptr;
     return impl->item(index);
 }
 

@@ -115,7 +115,7 @@ TDEHTMLPageCacheEntry::fetchData(TQObject *recvObj, const char *recvSlot)
 
 static KStaticDeleter<TDEHTMLPageCache> pageCacheDeleter;
 
-TDEHTMLPageCache *TDEHTMLPageCache::_self = 0;
+TDEHTMLPageCache *TDEHTMLPageCache::_self = nullptr;
 
 TDEHTMLPageCache *
 TDEHTMLPageCache::self()
@@ -184,7 +184,7 @@ TDEHTMLPageCache::cancelEntry(long id)
 bool
 TDEHTMLPageCache::isValid(long id)
 {
-  return (d->dict.find(id) != 0);
+  return (d->dict.find(id) != nullptr);
 }
 
 bool

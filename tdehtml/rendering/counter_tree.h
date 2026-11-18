@@ -44,8 +44,8 @@ public:
     CounterReset* parent() const { return m_parent; }
     CounterNode* previousSibling() const { return m_previous; }
     CounterNode* nextSibling() const { return m_next; }
-    virtual CounterNode* firstChild() const { return 0; } ;
-    virtual CounterNode* lastChild() const { return 0; };
+    virtual CounterNode* firstChild() const { return nullptr; } ;
+    virtual CounterNode* lastChild() const { return nullptr; };
     virtual void insertAfter ( CounterNode *newChild, CounterNode *refChild );
     virtual void removeChild ( CounterNode *oldChild );
     // Convenient self-refering version of the above

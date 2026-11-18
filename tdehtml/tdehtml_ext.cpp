@@ -127,7 +127,7 @@ void TDEHTMLPartBrowserExtension::editableWidgetBlurred( TQWidget * /*widget*/ )
 {
     TQWidget *oldWidget = m_editableFormWidget;
 
-    m_editableFormWidget = 0;
+    m_editableFormWidget = nullptr;
     enableAction( "cut", false );
     enableAction( "paste", false );
     m_part->emitSelectionChanged();
@@ -235,12 +235,12 @@ void TDEHTMLPartBrowserExtension::copy()
 	*/
 	//if(!cb->selectionModeEnabled())
 	    htmltext = m_part->selectedTextAsHTML();
-	TQTextDrag *textdrag = new TQTextDrag(text, 0L);
+	TQTextDrag *textdrag = new TQTextDrag(text, nullptr);
 	KMultipleDrag *drag = new KMultipleDrag( m_editableFormWidget );
 	drag->addDragObject( textdrag );
 	if(!htmltext.isEmpty()) {
 	    htmltext.replace( TQChar( 0xa0 ), ' ' );
-	    TQTextDrag *htmltextdrag = new TQTextDrag(htmltext, 0L);
+	    TQTextDrag *htmltextdrag = new TQTextDrag(htmltext, nullptr);
 	    htmltextdrag->setSubtype("html");
 	    drag->addDragObject( htmltextdrag );
 	}
@@ -887,7 +887,7 @@ void TDEHTMLPopupGUIClient::saveURL( const KURL &url, const KURL &destURL,
                 {
                     TQString errMsg=i18n("The Download Manager (%1) could not be found in your $PATH ").arg(downloadManger);
                     TQString errMsgEx= i18n("Try to reinstall it  \n\nThe integration with Konqueror will be disabled!");
-                    KMessageBox::detailedSorry(0,errMsg,errMsgEx);
+                    KMessageBox::detailedSorry(nullptr,errMsg,errMsgEx);
                     cfg.writePathEntry("DownloadManager",TQString::null);
                     cfg.sync ();
                 }

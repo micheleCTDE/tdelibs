@@ -51,7 +51,7 @@ HTMLElement &HTMLElement::operator = (const Node &other)
     NodeImpl* ohandle = other.handle();
     if (!ohandle || !ohandle->isHTMLElement()) {
         if (impl) impl->deref();
-	impl = 0;
+	impl = nullptr;
 	return *this;
     }
     Node::operator = (other);
@@ -179,7 +179,7 @@ void HTMLElement::assignOther( const Node &other, int elementId )
 {
     if (other.elementId() != static_cast<TQ_UINT32>(elementId)) {
 	if ( impl ) impl->deref();
-	impl = 0;
+	impl = nullptr;
     } else {
 	Node::operator = (other);
     }

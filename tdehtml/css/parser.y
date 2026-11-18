@@ -125,11 +125,11 @@ static int cssyylex( YYSTYPE *yylval ) {
 
 %}
 
-%destructor { delete $$; $$ = 0; } expr;
-%destructor { delete $$; $$ = 0; } maybe_media_list media_list;
-%destructor { delete $$; $$ = 0; } selector_list;
-%destructor { delete $$; $$ = 0; } ruleset_list;
-%destructor { delete $$; $$ = 0; } specifier specifier_list simple_selector selector class attrib pseudo;
+%destructor { delete $$; $$ = nullptr; } expr;
+%destructor { delete $$; $$ = nullptr; } maybe_media_list media_list;
+%destructor { delete $$; $$ = nullptr; } selector_list;
+%destructor { delete $$; $$ = nullptr; } ruleset_list;
+%destructor { delete $$; $$ = nullptr; } specifier specifier_list simple_selector selector class attrib pseudo;
 
 %no-lines
 %verbose
@@ -294,7 +294,7 @@ tdehtml_value:
 	    kdDebug( 6080 ) << "     no value found!" << endl;
 #endif
 	delete p->valueList;
-	p->valueList = 0;
+	p->valueList = nullptr;
     }
 ;
 
@@ -341,13 +341,13 @@ import:
 	if ( $5 && p->styleElement && p->styleElement->isCSSStyleSheet() )
 	    $$ = new CSSImportRuleImpl( p->styleElement, domString($3), $5 );
 	else
-	    $$ = 0;
+	    $$ = nullptr;
     }
   | IMPORT_SYM error invalid_block {
-        $$ = 0;
+        $$ = nullptr;
     }
   | IMPORT_SYM error ';' {
-        $$ = 0;
+        $$ = nullptr;
     }
   ;
 
@@ -370,7 +370,7 @@ NAMESPACE_SYM maybe_space maybe_ns_prefix string_or_uri maybe_space ';' {
     ;
 
 maybe_ns_prefix:
-/* empty */ { $$.string = 0; }
+/* empty */ { $$.string = nullptr; }
 | IDENT S { $$ = $1; }
   ;
 
@@ -393,7 +393,7 @@ rule:
   | font_face
   | invalid_rule
   | invalid_at
-  | import error { delete $1; $$ = 0; }
+  | import error { delete $1; $$ = nullptr; }
     ;
 
 string_or_uri:
@@ -421,7 +421,7 @@ media_list:
     }
     | media_list error {
        delete $1;
-       $$ = 0;
+       $$ = nullptr;
     }
     ;
 
@@ -432,7 +432,7 @@ media:
 	     p->styleElement && p->styleElement->isCSSStyleSheet() ) {
 	    $$ = new CSSMediaRuleImpl( static_cast<CSSStyleSheetImpl*>(p->styleElement), $3, $6 );
 	} else {
-	    $$ = 0;
+	    $$ = nullptr;
 	    delete $3;
 	    delete $6;
 	}
@@ -440,7 +440,7 @@ media:
   ;
 
 ruleset_list:
-    /* empty */ { $$ = 0; }
+    /* empty */ { $$ = nullptr; }
   | ruleset_list ruleset maybe_space {
       $$ = $1;
       if ( $2 ) {
@@ -474,19 +474,19 @@ font_face
 
 page:
     PAGE_SYM error invalid_block {
-      $$ = 0;
+      $$ = nullptr;
     }
   | PAGE_SYM error ';' {
-      $$ = 0;
+      $$ = nullptr;
     }
     ;
 
 font_face:
     FONT_FACE_SYM error invalid_block {
-      $$ = 0;
+      $$ = nullptr;
     }
   | FONT_FACE_SYM error ';' {
-      $$ = 0;
+      $$ = nullptr;
     }
 ;
 
@@ -515,7 +515,7 @@ ruleset:
 	    rule->setDeclaration(decl);
 	    $$ = rule;
 	} else {
-	    $$ = 0;
+	    $$ = nullptr;
 	    delete $1;
 	    p->clearProperties();
 	}
@@ -534,7 +534,7 @@ selector_list:
 	    $$->append( $1 );
 	    tdehtml::CSSStyleSelector::precomputeAttributeDependencies(static_cast<CSSParser *>(parser)->document(), $1);
 	} else {
-	    $$ = 0;
+	    $$ = nullptr;
 	}
     }
     | selector_list ',' maybe_space selector %prec UNIMPORTANT_TOK {
@@ -549,12 +549,12 @@ selector_list:
 	} else {
 	    delete $1;
 	    delete $4;
-	    $$ = 0;
+	    $$ = nullptr;
 	}
     }
   | selector_list error {
 	delete $1;
-	$$ = 0;
+	$$ = nullptr;
     }
    ;
 
@@ -566,7 +566,7 @@ selector:
 	if ( !$1 || !$3 ) {
 	    delete $1;
 	    delete $3;
-	    $$ = 0;
+	    $$ = nullptr;
 	} else {
 	    $$ = $3;
 	    CSSSelector *end = $3;
@@ -578,12 +578,12 @@ selector:
     }
     | selector error {
 	delete $1;
-	$$ = 0;
+	$$ = nullptr;
     }
     ;
 
 namespace_selector:
-    /* empty */ '|' { $$.string = 0; $$.length = 0; }
+    /* empty */ '|' { $$.string = nullptr; $$.length = 0; }
     | '*' '|' { static unsigned short star = '*'; $$.string = &star; $$.length = 1; }
     | IDENT '|' { $$ = $1; }
 ;
@@ -669,7 +669,7 @@ specifier_list:
     }
     | specifier_list error {
 	delete $1;
-	$$ = 0;
+	$$ = nullptr;
     }
 ;
 
@@ -883,7 +883,7 @@ declaration:
             delete $4;
         }
 	delete p->valueList;
-	p->valueList = 0;
+	p->valueList = nullptr;
     }
     | error invalid_block {
         $$ = false;
@@ -930,7 +930,7 @@ operator:
 	$$ = ',';
     }
   | /* empty */ {
-        $$ = 0;
+        $$ = nullptr;
   }
   ;
 
@@ -990,7 +990,7 @@ function:
   | FUNCTION maybe_space error {
       Function *f = new Function;
       f->name = $1;
-      f->args = 0;
+      f->args = nullptr;
       $$.id = 0;
       $$.unit = Value::Function;
       $$.function = f;
@@ -1011,13 +1011,13 @@ hexcolor:
 
 invalid_at:
     '@' error invalid_block {
-	$$ = 0;
+	$$ = nullptr;
 #ifdef CSS_DEBUG
 	kdDebug( 6080 ) << "skipped invalid @-rule" << endl;
 #endif
     }
   | '@' error ';' {
-	$$ = 0;
+	$$ = nullptr;
 #ifdef CSS_DEBUG
 	kdDebug( 6080 ) << "skipped invalid @-rule" << endl;
 #endif
@@ -1026,7 +1026,7 @@ invalid_at:
 
 invalid_rule:
     error invalid_block {
-	$$ = 0;
+	$$ = nullptr;
 #ifdef CSS_DEBUG
 	kdDebug( 6080 ) << "skipped invalid rule" << endl;
 #endif
@@ -1036,13 +1036,13 @@ invalid_rule:
   http://www.hixie.ch/tests/evil/mixed/csserrorhandling.html
 
   | error ';' {
-	$$ = 0;
+	$$ = nullptr;
 #ifdef CSS_DEBUG
 	kdDebug( 6080 ) << "skipped invalid rule" << endl;
 #endif
     }
   | error '}' {
-	$$ = 0;
+	$$ = nullptr;
 #ifdef CSS_DEBUG
 	kdDebug( 6080 ) << "skipped invalid rule" << endl;
 #endif

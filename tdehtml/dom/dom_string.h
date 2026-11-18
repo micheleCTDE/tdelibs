@@ -48,7 +48,7 @@ public:
     /**
      * default constructor. Gives an empty DOMString
      */
-    DOMString() : impl(0) {}
+    DOMString() : impl(nullptr) {}
 
     DOMString(const TQChar *str, uint len);
     DOMString(const TQString &);
@@ -105,7 +105,7 @@ public:
 
     DOMString copy() const;
 
-    bool isNull()  const { return (impl == 0); }
+    bool isNull()  const { return (impl == nullptr); }
     bool isEmpty()  const;
 
     /**

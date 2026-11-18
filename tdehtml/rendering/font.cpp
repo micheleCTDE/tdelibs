@@ -472,7 +472,7 @@ void Font::update( TQPaintDeviceMetrics* devMetrics ) const
 
     // small caps
     delete scFont;
-    scFont = 0;
+    scFont = nullptr;
 
     if ( fontDef.smallCaps ) {
 	scFont = new TQFont( f );

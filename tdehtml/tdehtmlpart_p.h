@@ -78,9 +78,9 @@ namespace tdehtml
   public:
       enum Type { Frame, IFrame, Object };
 
-      ChildFrame() : TQObject (0L, "tdehtml_child_frame") {
-          m_jscript = 0L;
-          m_kjs_lib = 0;
+      ChildFrame() : TQObject (nullptr, "tdehtml_child_frame") {
+          m_jscript = nullptr;
+          m_kjs_lib = nullptr;
           m_bCompleted = false; m_bPreloaded = false; m_type = Frame; m_bNotify = false;
           m_bPendingRedirection = false;
       }
@@ -133,14 +133,14 @@ class TDEHTMLWalletQueue : public TQObject
   public:
     TDEHTMLWalletQueue(TQObject *parent) : TQObject(parent) {
 #ifndef TDEHTML_NO_WALLET
-      wallet = 0L;
+      wallet = nullptr;
 #endif // TDEHTML_NO_WALLET
     }
 
     virtual ~TDEHTMLWalletQueue() {
 #ifndef TDEHTML_NO_WALLET
       delete wallet;
-      wallet = 0L;
+      wallet = nullptr;
 #endif // TDEHTML_NO_WALLET
     }
 #ifndef TDEHTML_NO_WALLET
@@ -159,7 +159,7 @@ class TDEHTMLWalletQueue : public TQObject
 #ifndef TDEHTML_NO_WALLET
       if (!success) {
         delete wallet;
-        wallet = 0L;
+        wallet = nullptr;
       }
       emit walletOpened(wallet);
       if (wallet) {
@@ -178,7 +178,7 @@ class TDEHTMLWalletQueue : public TQObject
       }
       callers.clear();
       savers.clear();
-      wallet = 0L; // gave it away
+      wallet = nullptr; // gave it away
 #endif // TDEHTML_NO_WALLET
     }
 };
@@ -190,16 +190,16 @@ class TDEHTMLPartPrivate
 public:
   TDEHTMLPartPrivate(TQObject* parent)
   {
-    m_doc = 0L;
-    m_decoder = 0L;
-    m_wallet = 0L;
+    m_doc = nullptr;
+    m_decoder = nullptr;
+    m_wallet = nullptr;
     m_bWalletOpened = false;
     m_runningScripts = 0;
-    m_job = 0L;
+    m_job = nullptr;
     m_bComplete = true;
     m_bLoadEventEmitted = true;
     m_cachePolicy = TDEIO::CC_Verify;
-    m_manager = 0L;
+    m_manager = nullptr;
     m_settings = new TDEHTMLSettings(*TDEHTMLFactory::defaultHTMLSettings());
     m_bClearing = false;
     m_bCleared = false;
@@ -213,15 +213,15 @@ public:
     m_totalObjectCount = 0;
     m_jobPercent = 0;
     m_haveEncoding = false;
-    m_activeFrame = 0L;
-    m_find = 0;
-    m_findDialog = 0;
+    m_activeFrame = nullptr;
+    m_find = nullptr;
+    m_findDialog = nullptr;
     m_ssl_in_use = false;
-    m_jsedlg = 0;
+    m_jsedlg = nullptr;
     m_formNotification = TDEHTMLPart::NoNotification;
 
 #ifndef TQ_WS_QWS
-    m_javaContext = 0;
+    m_javaContext = nullptr;
 #endif
     m_cacheId = 0;
     m_frameNameId = 1;
@@ -247,7 +247,7 @@ public:
     m_statusMessagesEnabled = true;
 
     m_bFirstData = true;
-    m_submitForm = 0;
+    m_submitForm = nullptr;
     m_delayRedirect = 0;
     m_autoDetectLanguage = tdehtml::Decoder::SemiautomaticDetection;
 
@@ -277,17 +277,17 @@ public:
 
     m_focusNodeNumber = -1;
     m_focusNodeRestored = false;
-    m_opener = 0;
+    m_opener = nullptr;
     m_openedByJS = false;
     m_newJSInterpreterExists = false;
-    m_dcopobject = 0;
+    m_dcopobject = nullptr;
     m_jobspeed = 0;
     m_dcop_counter = ++tdehtml_part_dcop_counter;
-    m_statusBarWalletLabel = 0L;
-    m_statusBarUALabel = 0L;
-    m_statusBarJSErrorLabel = 0L;
+    m_statusBarWalletLabel = nullptr;
+    m_statusBarUALabel = nullptr;
+    m_statusBarJSErrorLabel = nullptr;
     m_userStyleSheetLastModified = 0;
-    m_wq = 0;
+    m_wq = nullptr;
   }
   ~TDEHTMLPartPrivate()
   {
@@ -500,8 +500,8 @@ public:
   {
       // Just basic ref/deref on our node to make sure it doesn't get deleted
       StringPortion( int i, DOM::NodeImpl* n ) : index(i), node(n) { if (node) node->ref(); }
-      StringPortion() : index(0), node(0) {} // for QValueList
-      StringPortion( const StringPortion& other ) : node(0) { operator=(other); }
+      StringPortion() : index(0), node(nullptr) {} // for QValueList
+      StringPortion( const StringPortion& other ) : node(nullptr) { operator=(other); }
       StringPortion& operator=( const StringPortion& other ) {
           index=other.index;
           if (other.node) other.node->ref();

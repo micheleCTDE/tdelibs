@@ -54,7 +54,7 @@ class AttrImpl : public NodeBaseImpl
 
 public:
     AttrImpl(ElementImpl* element, DocumentImpl* docPtr, NodeImpl::Id attrId,
-	     DOMStringImpl *value, DOMStringImpl *prefix = 0);
+	     DOMStringImpl *value, DOMStringImpl *prefix = nullptr);
     ~AttrImpl();
 
 private:
@@ -118,7 +118,7 @@ struct AttributeImpl
     NodeImpl::Id id() const { return m_attrId ? m_attrId : m_data.attr->id(); }
     DOMStringImpl *val() const { return m_attrId ? m_data.value : m_data.attr->val(); }
     DOMString value() const { return val(); }
-    AttrImpl *attr() const { return m_attrId ? 0 : m_data.attr; }
+    AttrImpl *attr() const { return m_attrId ? nullptr : m_data.attr; }
     DOMString namespaceURI() { return m_attrId ? DOMString() : m_data.attr->namespaceURI(); }
     DOMString prefix() { return m_attrId ? DOMString() : m_data.attr->prefix(); }
     DOMString localName() { return m_attrId ? DOMString() : m_data.attr->localName(); }
@@ -147,7 +147,7 @@ public:
     ~ElementImpl();
 
     DOMString getAttribute( NodeImpl::Id id, bool nsAware = 0, const DOMString& qName = DOMString() ) const;
-    DOMStringImpl* getAttributeImpl( NodeImpl::Id id, bool nsAware = 0, DOMStringImpl* qName = 0 ) const;
+    DOMStringImpl* getAttributeImpl( NodeImpl::Id id, bool nsAware = 0, DOMStringImpl* qName = nullptr ) const;
     void setAttribute( NodeImpl::Id id, const DOMString &value, const DOMString &qName,
                        int &exceptioncode );
     void setAttributeNS( const DOMString &namespaceURI, const DOMString &qualifiedName,
@@ -291,7 +291,7 @@ public:
     virtual ~NamedAttrMapImpl();
 
     // DOM methods & attributes for NamedNodeMap
-    virtual NodeImpl *getNamedItem ( NodeImpl::Id id, bool nsAware = false, DOMStringImpl* qName = 0 ) const;
+    virtual NodeImpl *getNamedItem ( NodeImpl::Id id, bool nsAware = false, DOMStringImpl* qName = nullptr ) const;
     virtual Node removeNamedItem ( NodeImpl::Id id, bool nsAware, DOMStringImpl* qName, int &exceptioncode );
     virtual Node setNamedItem ( NodeImpl* arg, bool nsAware, DOMStringImpl* qName, int &exceptioncode );
 
@@ -305,9 +305,9 @@ public:
     // ### replace idAt and getValueAt with attrAt
     NodeImpl::Id idAt(unsigned long index) const;
     DOMStringImpl *valueAt(unsigned long index) const;
-    DOMStringImpl *getValue(NodeImpl::Id id, bool nsAware = false, DOMStringImpl* qName = 0) const;
-    void setValue(NodeImpl::Id id, DOMStringImpl *value, DOMStringImpl* qName = 0,
-                  DOMStringImpl *prefix = 0, bool nsAware = false, bool hasNS = false);
+    DOMStringImpl *getValue(NodeImpl::Id id, bool nsAware = false, DOMStringImpl* qName = nullptr) const;
+    void setValue(NodeImpl::Id id, DOMStringImpl *value, DOMStringImpl* qName = nullptr,
+                  DOMStringImpl *prefix = nullptr, bool nsAware = false, bool hasNS = false);
     Attr removeAttr(AttrImpl *attr);
     NodeImpl::Id mapId(DOMStringImpl* namespaceURI, DOMStringImpl* localName, bool readonly);
     void copyAttributes(NamedAttrMapImpl *other);

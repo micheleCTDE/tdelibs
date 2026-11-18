@@ -42,7 +42,7 @@ using namespace KJS;
 
 // ------------------------------ StringInstanceImp ----------------------------
 
-const ClassInfo StringInstanceImp::info = {"String", 0, 0, 0};
+const ClassInfo StringInstanceImp::info = {"String", nullptr, nullptr, nullptr};
 
 StringInstanceImp::StringInstanceImp(ObjectImp *proto)
   : ObjectImp(proto)
@@ -121,7 +121,7 @@ ReferenceList StringInstanceImp::propList(ExecState *exec, bool recursive)
 }
 
 // ------------------------------ StringPrototypeImp ---------------------------
-const ClassInfo StringPrototypeImp::info = {"String", &StringInstanceImp::info, &stringTable, 0};
+const ClassInfo StringPrototypeImp::info = {"String", &StringInstanceImp::info, &stringTable, nullptr};
 /* Source for string_object.lut.h
 @begin stringTable 28
   toString		StringProtoFuncImp::ToString	DontEnum|Function	0
@@ -281,8 +281,8 @@ Value StringProtoFuncImp::call(ExecState *exec, Object &thisObj, const List &arg
     break;
   case Match:
   case Search: {
-    RegExp *reg, *tmpReg = 0;
-    RegExpImp *imp = 0;
+    RegExp *reg, *tmpReg = nullptr;
+    RegExpImp *imp = nullptr;
     if (a0.isA(ObjectType) && a0.toObject(exec).inherits(&RegExpImp::info))
     {
       imp = static_cast<RegExpImp *>( a0.toObject(exec).imp() );
@@ -476,9 +476,9 @@ Value StringProtoFuncImp::call(ExecState *exec, Object &thisObj, const List &arg
       while (static_cast<uint32_t>(i) != limit && pos < s.size()) {
 	// TODO: back references
         int mpos;
-        int *ovector = 0L;
+        int *ovector = nullptr;
 	UString mstr = reg.match(s, pos, &mpos, &ovector);
-        delete [] ovector; ovector = 0L;
+        delete [] ovector; ovector = nullptr;
 	if (mpos < 0)
 	  break;
 	pos = mpos + (mstr.isEmpty() ? 1 : mstr.size());

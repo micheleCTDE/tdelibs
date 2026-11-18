@@ -44,7 +44,7 @@ class TDEHTMLPartBrowserExtension : public KParts::BrowserExtension
   friend class TDEHTMLPart;
   friend class TDEHTMLView;
 public:
-  TDEHTMLPartBrowserExtension( TDEHTMLPart *parent, const char *name = 0L );
+  TDEHTMLPartBrowserExtension( TDEHTMLPart *parent, const char *name = nullptr );
 
   virtual int xOffset();
   virtual int yOffset();

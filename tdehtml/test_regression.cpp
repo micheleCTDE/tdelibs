@@ -112,7 +112,7 @@ static pid_t xvfb;
 
 // -------------------------------------------------------------------------
 
-PartMonitor *PartMonitor::sm_highestMonitor = NULL;
+PartMonitor *PartMonitor::sm_highestMonitor = nullptr;
 
 PartMonitor::PartMonitor(TDEHTMLPart *_part)
 {
@@ -126,7 +126,7 @@ PartMonitor::PartMonitor(TDEHTMLPart *_part)
 PartMonitor::~PartMonitor()
 {
    if (this == sm_highestMonitor)
-	sm_highestMonitor = 0;
+	sm_highestMonitor = nullptr;
 }
 
 
@@ -505,7 +505,7 @@ int main(int argc, char *argv[])
         if ( !xvfb ) {
             TQCString buffer = fpaths.join(",").latin1();
             execl( xvfbPath8.data(), xvfbPath8.data(), "-once", "-dpi", "100", "-screen", "0",
-                    "1024x768x16", "-ac", "-fp", buffer.data(), ":47", (char*)NULL );
+                    "1024x768x16", "-ac", "-fp", buffer.data(), ":47", static_cast<char *>(nullptr) );
         }
 
         setenv( "DISPLAY", ":47", 1 );
@@ -668,7 +668,7 @@ int main(int argc, char *argv[])
 
 // -------------------------------------------------------------------------
 
-RegressionTest *RegressionTest::curr = 0;
+RegressionTest *RegressionTest::curr = nullptr;
 
 RegressionTest::RegressionTest(TDEHTMLPart *part, const TQString &baseDir, const TQString &outputDir,
 			       bool _genOutput, bool runJS, bool runHTML)
@@ -705,7 +705,7 @@ RegressionTest::RegressionTest(TDEHTMLPart *part, const TQString &baseDir, const
     f.writeBlock( s.latin1(), s.length() );
     f.close();
 
-    m_paintBuffer = 0;
+    m_paintBuffer = nullptr;
 
     curr = this;
 }

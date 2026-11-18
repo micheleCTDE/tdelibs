@@ -31,7 +31,7 @@ using namespace KJS;
 
 // ------------------------------ ErrorInstanceImp ----------------------------
 
-const ClassInfo ErrorInstanceImp::info = {"Error", 0, 0, 0};
+const ClassInfo ErrorInstanceImp::info = {"Error", nullptr, nullptr, nullptr};
 
 ErrorInstanceImp::ErrorInstanceImp(ObjectImp *proto)
   : ObjectImp(proto)
@@ -146,11 +146,11 @@ NativeErrorPrototypeImp::NativeErrorPrototypeImp(ExecState * /*exec*/, ErrorProt
 
 // ------------------------------ NativeErrorImp -------------------------------
 
-const ClassInfo NativeErrorImp::info = {"Function", &InternalFunctionImp::info, 0, 0};
+const ClassInfo NativeErrorImp::info = {"Function", &InternalFunctionImp::info, nullptr, nullptr};
 
 NativeErrorImp::NativeErrorImp(ExecState * /*exec*/, FunctionPrototypeImp *funcProto,
                                const Object &prot)
-  : InternalFunctionImp(funcProto), proto(0)
+  : InternalFunctionImp(funcProto), proto(nullptr)
 {
   Value protect(this);
   proto = static_cast<ObjectImp*>(prot.imp());

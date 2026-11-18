@@ -144,7 +144,7 @@ namespace KJS {
 @end
 */
 
-const ClassInfo Screen::info = { "Screen", 0, &ScreenTable, 0 };
+const ClassInfo Screen::info = { "Screen", nullptr, &ScreenTable, nullptr };
 
 // We set the object prototype so that toString is implemented
 Screen::Screen(ExecState *exec)
@@ -161,7 +161,7 @@ Value Screen::get(ExecState *exec, const Identifier &p) const
 Value Screen::getValueProperty(ExecState *exec, int token) const
 {
 #if defined TQ_WS_X11 && ! defined K_WS_QTONLY
-  TWinModule info(0, TWinModule::INFO_DESKTOP);
+  TWinModule info(nullptr, TWinModule::INFO_DESKTOP);
 #endif
   TQWidget *thisWidget = Window::retrieveActive(exec)->part()->widget();
   TQRect sg = TDEGlobalSettings::desktopGeometry(thisWidget);
@@ -216,7 +216,7 @@ Value Screen::getValueProperty(ExecState *exec, int token) const
 
 ////////////////////// Window Object ////////////////////////
 
-const ClassInfo Window::info = { "Window", &DOMAbstractView::info, &WindowTable, 0 };
+const ClassInfo Window::info = { "Window", &DOMAbstractView::info, &WindowTable, nullptr };
 
 /*
 @begin WindowTable 162
@@ -404,7 +404,7 @@ const ClassInfo Window::info = { "Window", &DOMAbstractView::info, &WindowTable,
 IMPLEMENT_PROTOFUNC_DOM(WindowFunc)
 
 Window::Window(tdehtml::ChildFrame *p)
-  : ObjectImp(/*no proto*/), m_frame(p), screen(0), history(0), external(0), m_frames(0), loc(0), m_evt(0)
+  : ObjectImp(/*no proto*/), m_frame(p), screen(nullptr), history(nullptr), external(nullptr), m_frames(nullptr), loc(nullptr), m_evt(nullptr)
 {
   winq = new WindowQObject(this);
   //kdDebug(6070) << "Window::Window this=" << this << " part=" << m_part << " " << m_part->name() << endl;
@@ -430,7 +430,7 @@ Window *Window::retrieveWindow(KParts::ReadOnlyPart *p)
   }
 #endif
   if ( !obj.isValid() ) // JS disabled
-    return 0;
+    return nullptr;
   return static_cast<KJS::Window*>(obj.imp());
 }
 
@@ -448,7 +448,7 @@ Value Window::retrieve(KParts::ReadOnlyPart *p)
 {
   assert(p);
   TDEHTMLPart * part = ::tqt_cast<TDEHTMLPart *>(p);
-  KJSProxy *proxy = 0L;
+  KJSProxy *proxy = nullptr;
   if (!part) {
     part = ::tqt_cast<TDEHTMLPart *>(p->parent());
     if (part)
@@ -481,7 +481,7 @@ ObjectImp* Window::frames( ExecState* exec ) const
   if (part)
     return m_frames ? m_frames :
       (const_cast<Window*>(this)->m_frames = new FrameArray(exec, part));
-  return 0L;
+  return nullptr;
 }
 
 // reference our special objects during garbage collection
@@ -1245,9 +1245,9 @@ void Window::closeNow()
     } else {
       //kdDebug(6070) << k_funcinfo << " -> closing window" << endl;
       // We want to make sure that window.open won't find this part by name.
-      part->setName( 0 );
+      part->setName( nullptr );
       part->deleteLater();
-      part = 0;
+      part = nullptr;
     }
   }
 }
@@ -1358,7 +1358,7 @@ JSEventListener *Window::getJSEventListener(const Value& val, bool html)
   // This function is so hot that it's worth coding it directly with imps.
   TDEHTMLPart *part = ::tqt_cast<TDEHTMLPart *>(m_frame->m_part);
   if (!part || val.type() != ObjectType)
-    return 0;
+    return nullptr;
 
   // It's ObjectType, so it must be valid.
   Object listenerObject = Object::dynamicCast(val);
@@ -1400,7 +1400,7 @@ JSLazyEventListener *Window::getJSLazyEventListener(const TQString& code, const 
 void Window::clear( ExecState *exec )
 {
   delete winq;
-  winq = 0L;
+  winq = nullptr;
   // Get rid of everything, those user vars could hold references to DOM nodes
   deleteAllProperties( exec );
 
@@ -1459,7 +1459,7 @@ void Window::goURL(ExecState* exec, const TQString& url, bool lockHistory)
 }
 
 KParts::ReadOnlyPart *Window::part() const {
-    return m_frame.isNull() ? 0L : static_cast<KParts::ReadOnlyPart *>(m_frame->m_part);
+    return m_frame.isNull() ? nullptr : static_cast<KParts::ReadOnlyPart *>(m_frame->m_part);
 }
 
 void Window::delayedGoHistory( int steps )
@@ -1588,7 +1588,7 @@ Value Window::openWindow(ExecState *exec, const List& args)
 
   if ( policy != TDEHTMLSettings::KJSWindowOpenAllow ) {
     if ( url.isEmpty() )
-      part->setSuppressedPopupIndicator(true, 0);
+      part->setSuppressedPopupIndicator(true, nullptr);
     else {
       part->setSuppressedPopupIndicator(true, part);
       m_suppressedWindowInfo.append( SuppressedWindowInfo( url, frameName, features ) );
@@ -1700,7 +1700,7 @@ Value Window::executeOpenWindow(ExecState *exec, const KURL& url, const TQString
     uargs.serviceType = "text/html";
 
     // request window (new or existing if framename is set)
-    KParts::ReadOnlyPart *newPart = 0L;
+    KParts::ReadOnlyPart *newPart = nullptr;
     emit p->browserExtension()->createNewWindow(KURL(), uargs,winargs,newPart);
     if (newPart && ::tqt_cast<TDEHTMLPart*>(newPart)) {
       TDEHTMLPart *tdehtmlpart = static_cast<TDEHTMLPart*>(newPart);
@@ -2101,7 +2101,7 @@ ScheduledAction::ScheduledAction(TQString _code, DateTimeMS _nextTime, int _inte
   //kdDebug(6070) << "ScheduledAction::ScheduledAction(!isFunction) " << this << endl;
   //func = 0;
   //args = 0;
-  func = 0;
+  func = nullptr;
   code = _code;
   isFunction = false;
   singleShot = _singleShot;
@@ -2463,7 +2463,7 @@ Value FrameArray::call(ExecState *exec, Object &/*thisObj*/, const List &args)
 
 ////////////////////// Location Object ////////////////////////
 
-const ClassInfo Location::info = { "Location", 0, &LocationTable, 0 };
+const ClassInfo Location::info = { "Location", nullptr, &LocationTable, nullptr };
 /*
 @begin LocationTable 11
   hash		Location::Hash		DontDelete
@@ -2493,7 +2493,7 @@ Location::~Location()
 }
 
 KParts::ReadOnlyPart *Location::part() const {
-  return m_frame ? static_cast<KParts::ReadOnlyPart *>(m_frame->m_part) : 0L;
+  return m_frame ? static_cast<KParts::ReadOnlyPart *>(m_frame->m_part) : nullptr;
 }
 
 Value Location::get(ExecState *exec, const Identifier &p) const
@@ -2695,7 +2695,7 @@ Value LocationFunc::tryCall(ExecState *exec, Object &thisObj, const List &args)
 
 ////////////////////// External Object ////////////////////////
 
-const ClassInfo External::info = { "External", 0, 0, 0 };
+const ClassInfo External::info = { "External", nullptr, nullptr, nullptr };
 /*
 @begin ExternalTable 4
   addFavorite	External::AddFavorite	DontDelete|Function 1
@@ -2774,7 +2774,7 @@ Value ExternalFunc::tryCall(ExecState *exec, Object &thisObj, const List &args)
 
 ////////////////////// History Object ////////////////////////
 
-const ClassInfo History::info = { "History", 0, 0, 0 };
+const ClassInfo History::info = { "History", nullptr, nullptr, nullptr };
 /*
 @begin HistoryTable 4
   length	History::Length		DontDelete|ReadOnly

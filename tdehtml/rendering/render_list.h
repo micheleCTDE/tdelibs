@@ -69,7 +69,7 @@ public:
 protected:
 
     void updateMarkerLocation();
-    void resetListMarker() { m_marker = 0; }
+    void resetListMarker() { m_marker = nullptr; }
 
     RenderListMarker *m_marker;
     CounterNode *m_counter;

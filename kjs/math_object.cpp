@@ -45,7 +45,7 @@ using namespace KJS;
 
 // ------------------------------ MathObjectImp --------------------------------
 
-const ClassInfo MathObjectImp::info = { "Math", 0, &mathTable, 0 };
+const ClassInfo MathObjectImp::info = { "Math", nullptr, &mathTable, nullptr };
 
 /* Source for math_object.lut.h
 @begin mathTable 31
@@ -82,7 +82,7 @@ MathObjectImp::MathObjectImp(ExecState * /*exec*/,
                              ObjectPrototypeImp *objProto)
   : ObjectImp(objProto)
 {
-   unsigned int seed = time(NULL);
+   unsigned int seed = time(nullptr);
    ::srand(seed);
 }
 

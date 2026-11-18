@@ -26,7 +26,7 @@ namespace KJS {
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMRange::info = { "Range", 0, &DOMRangeTable, 0 };
+const ClassInfo DOMRange::info = { "Range", nullptr, &DOMRangeTable, nullptr };
 /*
 @begin DOMRangeTable 7
   startContainer	DOMRange::StartContainer	DontDelete|ReadOnly
@@ -189,7 +189,7 @@ Value getDOMRange(ExecState *exec, DOM::Range r)
 
 // -------------------------------------------------------------------------
 
-const ClassInfo RangeConstructor::info = { "RangeConstructor", 0, &RangeConstructorTable, 0 };
+const ClassInfo RangeConstructor::info = { "RangeConstructor", nullptr, &RangeConstructorTable, nullptr };
 /*
 @begin RangeConstructorTable 5
   START_TO_START	DOM::Range::START_TO_START	DontDelete|ReadOnly

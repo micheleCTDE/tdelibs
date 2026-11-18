@@ -174,7 +174,7 @@ static InterpreterList *interpreterList;
 
 ScriptInterpreter::ScriptInterpreter( const Object &global, tdehtml::ChildFrame* frame )
   : Interpreter( global ), m_frame( frame ), m_domObjects(1021),
-    m_evt( 0L ), m_inlineCode(false), m_timerCallback(false)
+    m_evt( nullptr ), m_inlineCode(false), m_timerCallback(false)
 {
 #ifdef KJS_VERBOSE
   kdDebug(6070) << "ScriptInterpreter::ScriptInterpreter " << this << " for part=" << m_frame << endl;
@@ -193,7 +193,7 @@ ScriptInterpreter::~ScriptInterpreter()
   interpreterList->remove( this );
   if ( interpreterList->isEmpty() ) {
     delete interpreterList;
-    interpreterList = 0;
+    interpreterList = nullptr;
   }
 }
 

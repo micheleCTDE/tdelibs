@@ -36,7 +36,7 @@
 
 K_EXPORT_COMPONENT_FACTORY( tdehtmlimagefactory /*NOT the part name, see Makefile.am*/, TDEHTMLImageFactory )
 
-TDEInstance *TDEHTMLImageFactory::s_instance = 0;
+TDEInstance *TDEHTMLImageFactory::s_instance = nullptr;
 
 TDEHTMLImageFactory::TDEHTMLImageFactory()
 {
@@ -60,7 +60,7 @@ KParts::Part *TDEHTMLImageFactory::createPartObject( TQWidget *parentWidget, con
 
 TDEHTMLImage::TDEHTMLImage( TQWidget *parentWidget, const char *widgetName,
                         TQObject *parent, const char *name, TDEHTMLPart::GUIProfile prof )
-    : KParts::ReadOnlyPart( parent, name ), m_image( 0 )
+    : KParts::ReadOnlyPart( parent, name ), m_image( nullptr )
 {
     TDEHTMLPart* parentPart = ::tqt_cast<TDEHTMLPart *>( parent );
     setInstance( TDEHTMLImageFactory::instance(), prof == TDEHTMLPart::BrowserViewGUI && !parentPart );
@@ -141,7 +141,7 @@ bool TDEHTMLImage::openURL( const KURL &url )
 
     m_url = url;
 
-    emit started( 0 );
+    emit started( nullptr );
 
     KParts::URLArgs args = m_ext->urlArgs();
     m_mimeType = args.serviceType;
@@ -293,7 +293,7 @@ void TDEHTMLImage::disposeImage()
         return;
 
     m_image->deref( this );
-    m_image = 0;
+    m_image = nullptr;
 }
 
 bool TDEHTMLImage::eventFilter(TQObject *, TQEvent *e) {

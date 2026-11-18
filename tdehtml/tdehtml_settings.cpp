@@ -151,9 +151,9 @@ const char* TDEHTMLSettings::adviceToStr(KJavaScriptAdvice _advice)
     switch( _advice ) {
     case KJavaScriptAccept: return I18N_NOOP("Accept");
     case KJavaScriptReject: return I18N_NOOP("Reject");
-    default: return 0;
+    default: return nullptr;
     }
-        return 0;
+        return nullptr;
 }
 
 
@@ -774,7 +774,7 @@ void TDEHTMLSettings::addAdFilter( const TQString &url )
     }
     else
     {
-        KMessageBox::error(0,
+        KMessageBox::error(nullptr,
                            rx.errorString(),
                            i18n("Filter error"));
     }

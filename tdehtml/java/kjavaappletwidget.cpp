@@ -86,7 +86,7 @@ void KJavaAppletWidget::setWindow( WId w )
         kdDebug(6100) << "swallowing our window: " << m_swallowTitle
                       << ", window id = " << w << endl;
         delete d->tmplabel;
-        d->tmplabel = 0;
+        d->tmplabel = nullptr;
 
         // disconnect from KWM events
         disconnect( m_kwm, TQ_SIGNAL( windowAdded( WId ) ),

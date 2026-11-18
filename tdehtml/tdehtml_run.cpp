@@ -30,7 +30,7 @@
 
 TDEHTMLRun::TDEHTMLRun( TDEHTMLPart *part, tdehtml::ChildFrame *child, const KURL &url,
                     const KParts::URLArgs &args, bool hideErrorDialog )
-    : KParts::BrowserRun( url, args, part, part->widget() ? part->widget()->topLevelWidget() : 0,
+    : KParts::BrowserRun( url, args, part, part->widget() ? part->widget()->topLevelWidget() : nullptr,
                           false, false, hideErrorDialog ),
   m_child( child )
 {
@@ -38,7 +38,7 @@ TDEHTMLRun::TDEHTMLRun( TDEHTMLPart *part, tdehtml::ChildFrame *child, const KUR
     setEnableExternalBrowser(false);
 
     // get the wheel to start spinning
-    part->started(0L);
+    part->started(nullptr);
 }
 
 //TDEHTMLPart *TDEHTMLRun::htmlPart() const

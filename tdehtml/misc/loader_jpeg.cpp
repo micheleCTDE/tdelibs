@@ -523,14 +523,14 @@ again:
 
 TQImageFormat* tdehtml::KJPEGFormatType::decoderFor(const unsigned char* buffer, int length)
 {
-    if(length < 3) return 0;
+    if(length < 3) return nullptr;
 
     if(buffer[0] == 0377 &&
        buffer[1] == 0330 &&
        buffer[2] == 0377)
          return new KJPEGFormat;
 
-    return 0;
+    return nullptr;
 }
 
 const char* tdehtml::KJPEGFormatType::formatName() const

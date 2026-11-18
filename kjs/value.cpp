@@ -289,7 +289,7 @@ Undefined::Undefined() : Value(UndefinedImp::staticUndefined)
 Undefined Undefined::dynamicCast(const Value &v)
 {
   if (!v.isValid() || v.type() != UndefinedType)
-    return Undefined(0);
+    return Undefined(nullptr);
 
   return Undefined();
 }
@@ -303,7 +303,7 @@ Null::Null() : Value(NullImp::staticNull)
 Null Null::dynamicCast(const Value &v)
 {
   if (!v.isValid() || v.type() != NullType)
-    return Null(0);
+    return Null(nullptr);
 
   return Null();
 }
@@ -324,7 +324,7 @@ bool Boolean::value() const
 Boolean Boolean::dynamicCast(const Value &v)
 {
   if (!v.isValid() || v.type() != BooleanType)
-    return static_cast<BooleanImp*>(0);
+    return Boolean(static_cast<BooleanImp *>(nullptr));
 
   return static_cast<BooleanImp*>(v.imp());
 }
@@ -348,7 +348,7 @@ UString String::value() const
 String String::dynamicCast(const Value &v)
 {
   if (!v.isValid() || v.type() != StringType)
-    return String(0);
+    return String(nullptr);
 
   return String(static_cast<StringImp*>(v.imp()));
 }
@@ -379,7 +379,7 @@ Number::Number(long unsigned int l)
 Number Number::dynamicCast(const Value &v)
 {
   if (!v.isValid() || v.type() != NumberType)
-    return Number((NumberImp*)0);
+    return Number(nullptr);
 
   return Number(static_cast<NumberImp*>(v.imp()));
 }

@@ -37,9 +37,9 @@ public:
     :m_object(obj), m_x(0), m_width(0), m_y(0), m_height(0), m_baseline(0),
      m_firstLine(false), m_constructed(false)
     {
-        m_next = 0;
-        m_prev = 0;
-        m_parent = 0;
+        m_next = nullptr;
+        m_prev = nullptr;
+        m_parent = nullptr;
     }
 
     virtual ~InlineBox() {}
@@ -146,8 +146,8 @@ public:
     InlineRunBox(RenderObject* obj)
     :InlineBox(obj)
     {
-        m_prevLine = 0;
-        m_nextLine = 0;
+        m_prevLine = nullptr;
+        m_nextLine = nullptr;
     }
 
     InlineRunBox* prevLineBox() { return m_prevLine; }
@@ -169,8 +169,8 @@ public:
     InlineFlowBox(RenderObject* obj)
     :InlineRunBox(obj)
     {
-        m_firstChild = 0;
-        m_lastChild = 0;
+        m_firstChild = nullptr;
+        m_lastChild = nullptr;
         m_includeLeftEdge = m_includeRightEdge = false;
         m_hasTextChildren = false;
         m_hasTextDescendant = false;
@@ -276,7 +276,7 @@ protected:
 class RootInlineBox : public InlineFlowBox
 {
 public:
-    RootInlineBox(RenderObject* obj) : InlineFlowBox(obj), m_ellipsisBox(0)
+    RootInlineBox(RenderObject* obj) : InlineFlowBox(obj), m_ellipsisBox(nullptr)
     {
         m_topOverflow = m_bottomOverflow = 0;
     }
@@ -293,7 +293,7 @@ public:
     virtual void setOverflowPositions(int top, int bottom) { m_topOverflow = top; m_bottomOverflow = bottom; }
 
     bool canAccommodateEllipsis(bool ltr, int blockEdge, int lineBoxEdge, int ellipsisWidth);
-    void placeEllipsis(const DOM::DOMString& ellipsisStr, bool ltr, int blockEdge, int ellipsisWidth, InlineBox* markupBox = 0);
+    void placeEllipsis(const DOM::DOMString& ellipsisStr, bool ltr, int blockEdge, int ellipsisWidth, InlineBox* markupBox = nullptr);
     virtual int placeEllipsisBox(bool ltr, int blockEdge, int ellipsisWidth, bool&);
 
     EllipsisBox* ellipsisBox() const { return m_ellipsisBox; }

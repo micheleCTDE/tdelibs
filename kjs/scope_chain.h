@@ -46,7 +46,7 @@ namespace KJS {
 */
     class KJS_EXPORT ScopeChain {
     public:
-        ScopeChain() : _node(0) { }
+        ScopeChain() : _node(nullptr) { }
         ~ScopeChain() { deref(); }
 
         ScopeChain(const ScopeChain &c) : _node(c._node)
@@ -59,7 +59,7 @@ namespace KJS {
 				    while (n->next) n = n->next;
 				    return n->object; }
 
-        void clear() { deref(); _node = 0; }
+        void clear() { deref(); _node = nullptr; }
         void push(ObjectImp *);
         void pop();
 

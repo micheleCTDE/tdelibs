@@ -313,12 +313,12 @@ static UString uriUnescaped = uriAlpha+DecimalDigit+uriMark;
 
 // ----------------------------- FunctionImp ----------------------------------
 
-const ClassInfo FunctionImp::info = {"Function", &InternalFunctionImp::info, 0, 0};
+const ClassInfo FunctionImp::info = {"Function", &InternalFunctionImp::info, nullptr, nullptr};
 
 namespace KJS {
   class Parameter {
   public:
-    Parameter(const Identifier &n) : name(n), next(0L) { }
+    Parameter(const Identifier &n) : name(n), next(nullptr) { }
     ~Parameter() { delete next; }
     Identifier name;
     Parameter *next;
@@ -328,7 +328,7 @@ namespace KJS {
 FunctionImp::FunctionImp(ExecState *exec, const Identifier &n)
   : InternalFunctionImp(
       static_cast<FunctionPrototypeImp*>(exec->lexicalInterpreter()->builtinFunctionPrototype().imp())
-      ), param(0L), line0(-1), line1(-1), sid(-1)
+      ), param(nullptr), line0(-1), line1(-1), sid(-1)
 {
   //fprintf(stderr,"FunctionImp::FunctionImp this=%p\n");
   ident = n;
@@ -562,7 +562,7 @@ bool FunctionImp::deleteProperty(ExecState *exec, const Identifier &propertyName
 // ------------------------------ DeclaredFunctionImp --------------------------
 
 // ### is "Function" correct here?
-const ClassInfo DeclaredFunctionImp::info = {"Function", &FunctionImp::info, 0, 0};
+const ClassInfo DeclaredFunctionImp::info = {"Function", &FunctionImp::info, nullptr, nullptr};
 
 DeclaredFunctionImp::DeclaredFunctionImp(ExecState *exec, const Identifier &n,
 					 FunctionBodyNode *b, const ScopeChain &sc)
@@ -639,7 +639,7 @@ public:
   Identifier prop;
 };
 
-/*KDE_NOEXPORT*/ const ClassInfo ShadowImp::info = {"Shadow", 0, 0, 0};
+/*KDE_NOEXPORT*/ const ClassInfo ShadowImp::info = {"Shadow", nullptr, nullptr, nullptr};
 
 void ShadowImp::mark()
 {
@@ -652,7 +652,7 @@ void ShadowImp::mark()
 
 // ------------------------------ ArgumentsImp ---------------------------------
 
-const ClassInfo ArgumentsImp::info = {"Arguments", 0, 0, 0};
+const ClassInfo ArgumentsImp::info = {"Arguments", nullptr, nullptr, nullptr};
 
 // ECMA 10.1.8
 ArgumentsImp::ArgumentsImp(ExecState *exec, FunctionImp *func, const List &args,
@@ -714,11 +714,11 @@ void ArgumentsImp::put(ExecState *exec, const Identifier &propertyName,
 
 // ------------------------------ ActivationImp --------------------------------
 
-const ClassInfo ActivationImp::info = {"Activation", 0, 0, 0};
+const ClassInfo ActivationImp::info = {"Activation", nullptr, nullptr, nullptr};
 
 // ECMA 10.1.6
 ActivationImp::ActivationImp(FunctionImp *function, const List &arguments)
-    : _function(function), _arguments(true), _argumentsObject(0)
+    : _function(function), _arguments(true), _argumentsObject(nullptr)
 {
   _arguments = arguments.copy();
   // FIXME: Do we need to support enumerating the arguments property?

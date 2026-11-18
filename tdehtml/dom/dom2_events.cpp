@@ -47,7 +47,7 @@ DOMString EventListener::eventListenerType()
 
 Event::Event()
 {
-    impl = 0;
+    impl = nullptr;
 }
 
 
@@ -165,7 +165,7 @@ EventImpl *Event::handle() const
 
 bool Event::isNull() const
 {
-    return (impl == 0);
+    return (impl == nullptr);
 }
 
 // -----------------------------------------------------------------------------
@@ -221,7 +221,7 @@ UIEvent &UIEvent::operator = (const Event &other)
     e = other;
     if (!e.isNull() && !e.handle()->isUIEvent()) {
 	if ( impl ) impl->deref();
-	impl = 0;
+	impl = nullptr;
     } else
 	Event::operator = (other);
     return *this;
@@ -370,7 +370,7 @@ MouseEvent &MouseEvent::operator = (const Event &other)
     e = other;
     if (!e.isNull() && !e.handle()->isMouseEvent()) {
 	if ( impl ) impl->deref();
-	impl = 0;
+	impl = nullptr;
     } else
 	UIEvent::operator = (other);
     return *this;
@@ -516,7 +516,7 @@ TextEvent &TextEvent::operator = (const Event &other)
     e = other;
     if (!e.isNull() && !(e.handle()->isTextInputEvent() || e.handle()->isKeyboardEvent())) {
 	if ( impl ) impl->deref();
-	impl = 0;
+	impl = nullptr;
     } else
 	UIEvent::operator = (other);
     return *this;
@@ -655,7 +655,7 @@ MutationEvent &MutationEvent::operator = (const Event &other)
     e = other;
     if (!e.isNull() && !e.handle()->isMutationEvent()) {
 	if ( impl ) impl->deref();
-	impl = 0;
+	impl = nullptr;
     } else
 	Event::operator = (other);
     return *this;

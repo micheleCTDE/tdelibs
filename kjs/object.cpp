@@ -45,7 +45,7 @@ using namespace KJS;
 Object Object::dynamicCast(const Value &v)
 {
   if (!v.isValid() || v.type() != ObjectType)
-    return Object(0);
+    return Object(nullptr);
 
   return Object(static_cast<ObjectImp*>(v.imp()));
 }
@@ -81,13 +81,13 @@ Value Object::call(ExecState *exec, Object &thisObj, const List &args)
 // ------------------------------ ObjectImp ------------------------------------
 
 ObjectImp::ObjectImp(const Object &proto)
-  : _proto(static_cast<ObjectImp*>(proto.imp())), _internalValue(0L)
+  : _proto(static_cast<ObjectImp*>(proto.imp())), _internalValue(nullptr)
 {
   //fprintf(stderr,"ObjectImp::ObjectImp %p\n",(void*)this);
 }
 
 ObjectImp::ObjectImp(ObjectImp *proto)
-  : _proto(proto), _internalValue(0L)
+  : _proto(proto), _internalValue(nullptr)
 {
 }
 
@@ -95,7 +95,7 @@ ObjectImp::ObjectImp()
 {
   //fprintf(stderr,"ObjectImp::ObjectImp %p\n",(void*)this);
   _proto = NullImp::staticNull;
-  _internalValue = 0L;
+  _internalValue = nullptr;
 }
 
 ObjectImp::~ObjectImp()
@@ -121,7 +121,7 @@ void ObjectImp::mark()
 
 const ClassInfo *ObjectImp::classInfo() const
 {
-  return 0;
+  return nullptr;
 }
 
 bool ObjectImp::inherits(const ClassInfo *info) const
@@ -361,7 +361,7 @@ const HashEntry* ObjectImp::findPropertyHashEntry( const Identifier& propertyNam
     }
     info = info->parentClass;
   }
-  return 0L;
+  return nullptr;
 }
 
 bool ObjectImp::implementsConstruct() const
@@ -372,7 +372,7 @@ bool ObjectImp::implementsConstruct() const
 Object ObjectImp::construct(ExecState* /*exec*/, const List &/*args*/)
 {
   assert(false);
-  return Object(0);
+  return Object(nullptr);
 }
 
 bool ObjectImp::implementsCall() const
@@ -383,7 +383,7 @@ bool ObjectImp::implementsCall() const
 Value ObjectImp::call(ExecState* /*exec*/, Object &/*thisObj*/, const List &/*args*/)
 {
   assert(false);
-  return Object(0);
+  return Object(nullptr);
 }
 
 bool ObjectImp::implementsHasInstance() const

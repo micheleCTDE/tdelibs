@@ -126,8 +126,8 @@ static const char titleEnd [] = "</title";
 HTMLTokenizer::HTMLTokenizer(DOM::DocumentImpl *_doc, TDEHTMLView *_view)
 {
     view = _view;
-    buffer = 0;
-    scriptCode = 0;
+    buffer = nullptr;
+    scriptCode = nullptr;
     scriptCodeSize = scriptCodeMaxSize = scriptCodeResync = 0;
     charsets = TDEGlobal::charsets();
     parser = new TDEHTMLParser(_view, _doc);
@@ -140,9 +140,9 @@ HTMLTokenizer::HTMLTokenizer(DOM::DocumentImpl *_doc, TDEHTMLView *_view)
 
 HTMLTokenizer::HTMLTokenizer(DOM::DocumentImpl *_doc, DOM::DocumentFragmentImpl *i)
 {
-    view = 0;
-    buffer = 0;
-    scriptCode = 0;
+    view = nullptr;
+    buffer = nullptr;
+    scriptCode = nullptr;
     scriptCodeSize = scriptCodeMaxSize = scriptCodeResync = 0;
     charsets = TDEGlobal::charsets();
     parser = new TDEHTMLParser( i, _doc );
@@ -164,12 +164,12 @@ void HTMLTokenizer::reset()
 
     if ( buffer )
         TDEHTML_DELETE_QCHAR_VEC(buffer);
-    buffer = dest = 0;
+    buffer = dest = nullptr;
     size = 0;
 
     if ( scriptCode )
         TDEHTML_DELETE_QCHAR_VEC(scriptCode);
-    scriptCode = 0;
+    scriptCode = nullptr;
     scriptCodeSize = scriptCodeMaxSize = scriptCodeResync = 0;
 
     if (m_autoCloseTimer) {
@@ -392,7 +392,7 @@ void HTMLTokenizer::scriptHandler()
     bool deferredScript = false;
 
     if ( effectiveScript ) {
-        CachedScript* cs = 0;
+        CachedScript* cs = nullptr;
 
         // forget what we just got, load from src url instead
         if ( !currentScriptSrc.isEmpty() && javascript &&
@@ -1118,7 +1118,7 @@ void HTMLTokenizer::parseTag(TokenizerString &src)
             if(tagID >= ID_CLOSE_TAG)
                 tagID -= ID_CLOSE_TAG;
             else if ( !brokenScript && tagID == ID_SCRIPT ) {
-                DOMStringImpl* a = 0;
+                DOMStringImpl* a = nullptr;
                 bool foundTypeAttribute = false;
                 scriptSrc = scriptSrcCharset = TQString::null;
                 if ( currToken.attrs && /* potentially have a ATTR_SRC ? */
@@ -1132,7 +1132,7 @@ void HTMLTokenizer::parseTag(TokenizerString &src)
                     if ( scriptSrcCharset.isEmpty() && view)
                         scriptSrcCharset = parser->doc()->view()->part()->encoding();
                     /* Check type before language, since language is deprecated */
-                    if ((a = currToken.attrs->getValue(ATTR_TYPE)) != 0 && !DOMString(a).string().isEmpty())
+                    if ((a = currToken.attrs->getValue(ATTR_TYPE)) && !DOMString(a).string().isEmpty())
                         foundTypeAttribute = true;
                     else
                         a = currToken.attrs->getValue(ATTR_LANGUAGE);
@@ -1571,7 +1571,7 @@ void HTMLTokenizer::setAutoClose( bool b ) {
 
 void HTMLTokenizer::end()
 {
-    if ( buffer == 0 ) {
+    if ( !buffer ) {
         emit finishedParsing();
         return;
     }
@@ -1586,9 +1586,9 @@ void HTMLTokenizer::end()
     if(scriptCode)
         TDEHTML_DELETE_QCHAR_VEC(scriptCode);
 
-    scriptCode = 0;
+    scriptCode = nullptr;
     scriptCodeSize = scriptCodeMaxSize = scriptCodeResync = 0;
-    buffer = 0;
+    buffer = nullptr;
     emit finishedParsing();
 }
 
@@ -1625,7 +1625,7 @@ void HTMLTokenizer::finish()
             food.setUnicode(scriptCode+pos+1, scriptCodeSize-pos-1); // deep copy
         }
         TDEHTML_DELETE_QCHAR_VEC(scriptCode);
-        scriptCode = 0;
+        scriptCode = nullptr;
         scriptCodeSize = scriptCodeMaxSize = scriptCodeResync = 0;
         if (script)
             scriptHandler();
@@ -1643,7 +1643,7 @@ void HTMLTokenizer::finish()
 
 void HTMLTokenizer::processToken()
 {
-    KJSProxy *jsProxy = view ? view->part()->jScript() : 0L;
+    KJSProxy *jsProxy = view ? view->part()->jScript() : nullptr;
     if (jsProxy)
         jsProxy->setEventHandlerLineno(tagStartLineno+1);
     if ( dest > buffer )

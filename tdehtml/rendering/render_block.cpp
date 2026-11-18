@@ -90,8 +90,8 @@ RenderBlock::RenderBlock(DOM::NodeImpl* node)
     : RenderFlow(node)
 {
     m_childrenInline = true;
-    m_floatingObjects = 0;
-    m_positionedObjects = 0;
+    m_floatingObjects = nullptr;
+    m_positionedObjects = nullptr;
     m_firstLine = false;
     m_avoidPageBreak = false;
     m_clearStatus = CNONE;
@@ -116,7 +116,7 @@ void RenderBlock::setStyle(RenderStyle* _style)
     // ### we could save this call when the change only affected
     // non inherited properties
     RenderObject *child = firstChild();
-    while (child != 0)
+    while (child)
     {
         if (child->isAnonymousBlock())
         {
@@ -184,7 +184,7 @@ void RenderBlock::updateFirstLetter()
         firstText = firstText->firstChild();
 
     if (firstText && firstText->isText() && !firstText->isBR()) {
-        RenderObject* firstLetterObject = 0;
+        RenderObject* firstLetterObject = nullptr;
         // Find the old first-letter
         if (firstText->parent()->style()->styleType() == RenderStyle::FIRST_LETTER)
             firstLetterObject = firstText->parent();
@@ -193,7 +193,7 @@ void RenderBlock::updateFirstLetter()
         pseudoStyle->setDisplay( pseudoStyle->isFloating() ? BLOCK : INLINE);
         pseudoStyle->setPosition( STATIC ); // CSS2 says first-letter can't be positioned.
 
-        if (firstLetterObject != 0) {
+        if (firstLetterObject) {
             firstLetterObject->setStyle( pseudoStyle );
             RenderStyle* newStyle = new RenderStyle();
             newStyle->inheritFrom( pseudoStyle );
@@ -456,9 +456,9 @@ void RenderBlock::makePageBreakAvoidBlocks()
     TDEHTMLAssert(canvas()->pagedMode());
 
     RenderObject *breakAfter = firstChild();
-    RenderObject *breakBefore = breakAfter ? breakAfter->nextSibling() : 0;
+    RenderObject *breakBefore = breakAfter ? breakAfter->nextSibling() : nullptr;
 
-    RenderBlock* pageRun = 0;
+    RenderBlock* pageRun = nullptr;
 
     // ### Should follow margin-collapsing rules, skipping self-collapsing blocks
     // and exporting page-breaks from first/last child when collapsing with parent margin.
@@ -483,11 +483,11 @@ void RenderBlock::makePageBreakAvoidBlocks()
                 pageRun->appendChildNode(removeChildNode(breakAfter));
                 pageRun->close();
                 insertChildNode(pageRun, breakBefore);
-                pageRun = 0;
+                pageRun = nullptr;
             }
         }
         breakAfter = breakBefore;
-        breakBefore = breakBefore ? breakBefore->nextSibling() : 0;
+        breakBefore = breakBefore ? breakBefore->nextSibling() : nullptr;
     }
 
     // recurse into positioned block children as well.
@@ -860,7 +860,7 @@ RenderObject* RenderBlock::handlePositionedChild(RenderObject* child, const Marg
         adjustPositionedBlock(child, marginInfo);
         return child->nextSibling();
     }
-    return 0;
+    return nullptr;
 }
 
 RenderObject* RenderBlock::handleFloatingChild(RenderObject* child, const MarginInfo& marginInfo, bool& handled)
@@ -871,7 +871,7 @@ RenderObject* RenderBlock::handleFloatingChild(RenderObject* child, const Margin
         adjustFloatingBlock(marginInfo);
         return child->nextSibling();
     }
-    return 0;
+    return nullptr;
 }
 
 static inline bool isAnonymousWhitespace( RenderObject* o ) {
@@ -918,7 +918,7 @@ RenderObject* RenderBlock::handleCompactChild(RenderObject* child, CompactInfo& 
             }
         }
     }
-    return 0;
+    return nullptr;
 }
 
 void RenderBlock::adjustSizeForCompactIfNeeded(RenderObject* child, CompactInfo& compactInfo)
@@ -998,7 +998,7 @@ RenderObject* RenderBlock::handleRunInChild(RenderObject* child, bool& handled)
             return next;
         }
     }
-    return 0;
+    return nullptr;
 }
 
 void RenderBlock::collapseMargins(RenderObject* child, MarginInfo& marginInfo, int yPosEstimate)
@@ -1367,7 +1367,7 @@ void RenderBlock::layoutBlockChildren( bool relayoutChildren )
     PageBreakInfo pageBreakInfo(pageTopAfter(0));
 
     RenderObject* child = firstChild();
-    while( child != 0 )
+    while( child )
     {
         if (legend == child) {
             child = child->nextSibling();
@@ -1750,7 +1750,7 @@ void RenderBlock::removePositionedObject(RenderObject *o)
         }
         if (m_positionedObjects->isEmpty()) {
             delete m_positionedObjects;
-            m_positionedObjects = 0;
+            m_positionedObjects = nullptr;
         }
     }
 }
@@ -1792,7 +1792,7 @@ void RenderBlock::insertFloatingObject(RenderObject *o)
         // We should never get here, as insertFloatingObject() should only ever be called with floating
         // objects.
         TDEHTMLAssert(false);
-        newObj = 0; // keep gcc's uninitialized variable warnings happy
+        newObj = nullptr; // keep gcc's uninitialized variable warnings happy
     }
 
     newObj->node = o;
@@ -2401,7 +2401,7 @@ void RenderBlock::addOverHangingFloats( RenderBlock *flow, int xoff, int offset,
                 }
             }
 
-            FloatingObject* f = 0;
+            FloatingObject* f = nullptr;
             // don't insert it twice!
             if (m_floatingObjects) {
                 TQPtrListIterator<FloatingObject> it(*m_floatingObjects);
@@ -2689,14 +2689,14 @@ void RenderBlock::calcInlineMinMaxWidth()
 
     bool isTcQuirk = isTableCell() && style()->htmlHacks() && style()->width().isVariable();
 
-    RenderObject* trailingSpaceChild = 0;
+    RenderObject* trailingSpaceChild = nullptr;
 
     bool autoWrap, oldAutoWrap;
     autoWrap = oldAutoWrap = style()->autoWrap();
 
     InlineMinMaxIterator childIterator(this, this);
     bool addedTextIndent = false; // Only gets added in once.
-    RenderObject* prevFloat = 0;
+    RenderObject* prevFloat = nullptr;
     while (RenderObject* child = childIterator.next())
     {
         autoWrap = child->style()->autoWrap();
@@ -2824,7 +2824,7 @@ void RenderBlock::calcInlineMinMaxWidth()
                 // a line.
                 if (!child->isFloating()) {
                     stripFrontSpaces = false;
-                   trailingSpaceChild = 0;
+                   trailingSpaceChild = nullptr;
                 }
             }
             else if (child->isText())
@@ -2852,7 +2852,7 @@ void RenderBlock::calcInlineMinMaxWidth()
                 if (stripFrontSpaces)
                     trailingSpaceChild = child;
                 else
-                    trailingSpaceChild = 0;
+                    trailingSpaceChild = nullptr;
 
                 // Add in text-indent.  This is added in only once.
                 int ti = 0;
@@ -2912,7 +2912,7 @@ void RenderBlock::calcInlineMinMaxWidth()
             if(m_maxWidth < inlineMax) m_maxWidth = inlineMax;
             inlineMin = inlineMax = 0;
             stripFrontSpaces = true;
-            trailingSpaceChild = 0;
+            trailingSpaceChild = nullptr;
         }
 
         oldAutoWrap = autoWrap;
@@ -2934,11 +2934,11 @@ void RenderBlock::calcBlockMinMaxWidth()
     bool nowrap = !style()->autoWrap();
 
     RenderObject *child = firstChild();
-    RenderObject* prevFloat = 0;
+    RenderObject* prevFloat = nullptr;
     int floatWidths = 0;
     int floatMaxWidth = 0;
 
-    while(child != 0)
+    while(child)
     {
         // positioned children don't affect the minmaxwidth
         if (child->isPositioned()) {
@@ -3062,7 +3062,7 @@ InlineFlowBox* RenderBlock::getFirstLineBox()
         return m_firstLineBox;
 
     if (isInline())
-        return 0; // We're inline and had no line box, so we have no baseline we can return.
+        return nullptr; // We're inline and had no line box, so we have no baseline we can return.
 
     for (RenderObject* curr = firstChild(); curr; curr = curr->nextSibling()) {
         InlineFlowBox* result = curr->getFirstLineBox();
@@ -3070,7 +3070,7 @@ InlineFlowBox* RenderBlock::getFirstLineBox()
             return result;
     }
 
-    return 0;
+    return nullptr;
 }
 
 bool RenderBlock::inRootBlockContext() const

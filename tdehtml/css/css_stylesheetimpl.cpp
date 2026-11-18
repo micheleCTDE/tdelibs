@@ -47,8 +47,8 @@ StyleSheetImpl::StyleSheetImpl(StyleSheetImpl *parentSheet, DOMString href)
     : StyleListImpl(parentSheet)
 {
     m_disabled = false;
-    m_media = 0;
-    m_parentNode = 0;
+    m_media = nullptr;
+    m_parentNode = nullptr;
     m_strHref = href;
 }
 
@@ -58,7 +58,7 @@ StyleSheetImpl::StyleSheetImpl(DOM::NodeImpl *parentNode, DOMString href)
 {
     m_parentNode = parentNode;
     m_disabled = false;
-    m_media = 0;
+    m_media = nullptr;
     m_strHref = href;
 }
 
@@ -66,25 +66,25 @@ StyleSheetImpl::StyleSheetImpl(StyleBaseImpl *owner, DOMString href)
     : StyleListImpl(owner)
 {
     m_disabled = false;
-    m_media = 0;
-    m_parentNode = 0;
+    m_media = nullptr;
+    m_parentNode = nullptr;
     m_strHref = href;
 }
 
 StyleSheetImpl::~StyleSheetImpl()
 {
     if(m_media) {
-	m_media->setParent( 0 );
+	m_media->setParent( nullptr );
 	m_media->deref();
     }
 }
 
 StyleSheetImpl *StyleSheetImpl::parentStyleSheet() const
 {
-    if( !m_parent ) return 0;
+    if( !m_parent ) return nullptr;
     if( m_parent->isStyleSheet() ) return static_cast<StyleSheetImpl *>(m_parent);
     if( m_parent->isRule() ) return m_parent->stylesheet();
-    return 0;
+    return nullptr;
 }
 
 void StyleSheetImpl::setMedia( MediaListImpl *media )
@@ -111,9 +111,9 @@ CSSStyleSheetImpl::CSSStyleSheetImpl(CSSStyleSheetImpl *parentSheet, DOMString h
     : StyleSheetImpl(parentSheet, href)
 {
     m_lstChildren = new TQPtrList<StyleBaseImpl>;
-    m_doc = parentSheet ? parentSheet->doc() : 0;
+    m_doc = parentSheet ? parentSheet->doc() : nullptr;
     m_implicit = false;
-    m_namespaces = 0;
+    m_namespaces = nullptr;
     m_defaultNamespace = anyNamespace;
 }
 
@@ -123,7 +123,7 @@ CSSStyleSheetImpl::CSSStyleSheetImpl(DOM::NodeImpl *parentNode, DOMString href, 
     m_lstChildren = new TQPtrList<StyleBaseImpl>;
     m_doc = parentNode->getDocument();
     m_implicit = _implicit;
-    m_namespaces = 0;
+    m_namespaces = nullptr;
     m_defaultNamespace = anyNamespace;
 }
 
@@ -133,7 +133,7 @@ CSSStyleSheetImpl::CSSStyleSheetImpl(CSSRuleImpl *ownerRule, DOMString href)
     m_lstChildren = new TQPtrList<StyleBaseImpl>;
     m_doc = static_cast<CSSStyleSheetImpl*>(ownerRule->stylesheet())->doc();
     m_implicit = false;
-    m_namespaces = 0;
+    m_namespaces = nullptr;
     m_defaultNamespace = anyNamespace;
 }
 
@@ -142,14 +142,14 @@ CSSStyleSheetImpl::CSSStyleSheetImpl(DOM::NodeImpl *parentNode, CSSStyleSheetImp
 {
     m_lstChildren = new TQPtrList<StyleBaseImpl>;
     StyleBaseImpl *rule;
-    for ( rule = orig->m_lstChildren->first(); rule != 0; rule = orig->m_lstChildren->next() )
+    for ( rule = orig->m_lstChildren->first(); rule; rule = orig->m_lstChildren->next() )
     {
         m_lstChildren->append(rule);
         rule->setParent(this);
     }
     m_doc = parentNode->getDocument();
     m_implicit = false;
-    m_namespaces = 0;
+    m_namespaces = nullptr;
     m_defaultNamespace = anyNamespace;
 }
 
@@ -159,22 +159,22 @@ CSSStyleSheetImpl::CSSStyleSheetImpl(CSSRuleImpl *ownerRule, CSSStyleSheetImpl *
     // m_lstChildren is deleted in StyleListImpl
     m_lstChildren = new TQPtrList<StyleBaseImpl>;
     StyleBaseImpl *rule;
-    for ( rule = orig->m_lstChildren->first(); rule != 0; rule = orig->m_lstChildren->next() )
+    for ( rule = orig->m_lstChildren->first(); rule; rule = orig->m_lstChildren->next() )
     {
         m_lstChildren->append(rule);
         rule->setParent(this);
     }
     m_doc = static_cast<CSSStyleSheetImpl*>(ownerRule->stylesheet())->doc();
     m_implicit = false;
-    m_namespaces = 0;
+    m_namespaces = nullptr;
     m_defaultNamespace = anyNamespace;
 }
 
 CSSRuleImpl *CSSStyleSheetImpl::ownerRule() const
 {
-    if( !m_parent ) return 0;
+    if( !m_parent ) return nullptr;
     if( m_parent->isRule() ) return static_cast<CSSRuleImpl *>(m_parent);
-    return 0;
+    return nullptr;
 }
 
 unsigned long CSSStyleSheetImpl::insertRule( const DOMString &rule, unsigned long index, int &exceptioncode )
@@ -214,7 +214,7 @@ void CSSStyleSheetImpl::deleteRule( unsigned long index, int &exceptioncode )
         return;
     }
     // TreeShared requires delete not deref when removed from tree
-    b->setParent(0);
+    b->setParent(nullptr);
     if( !b->refCount() ) delete b;
     if (m_doc)
         m_doc->updateStyleSelector(true /*shallow*/);
@@ -229,7 +229,7 @@ void CSSStyleSheetImpl::addNamespace(CSSParser* p, const DOM::DOMString& prefix,
     m_namespaces = new CSSNamespace(prefix, uri, m_namespaces);
 
     if (prefix.isEmpty()) {
-        Q_ASSERT(m_doc != 0);
+        Q_ASSERT(m_doc);
 
         m_defaultNamespace = m_doc->getId(NodeImpl::NamespaceId, uri.implementation(), false, false, &exceptioncode);
     }
@@ -250,10 +250,10 @@ void CSSStyleSheetImpl::determineNamespace(TQ_UINT32& id, const DOM::DOMString& 
         int exceptioncode = 0;
         CSSNamespace* ns = m_namespaces->namespaceForPrefix(prefix);
         if (ns) {
-            Q_ASSERT(m_doc != 0);
+            Q_ASSERT(m_doc);
 
             // Look up the id for this namespace URI.
-            TQ_UINT16 nsid = m_doc->getId(NodeImpl::NamespaceId, 0, 0, ns->uri().implementation(), false, false, &exceptioncode);
+            TQ_UINT16 nsid = m_doc->getId(NodeImpl::NamespaceId, nullptr, nullptr, ns->uri().implementation(), false, false, &exceptioncode);
             id = makeId(nsid, localNamePart(id));
         }
     }
@@ -274,7 +274,7 @@ bool CSSStyleSheetImpl::parseString(const DOMString &string, bool strict)
 bool CSSStyleSheetImpl::isLoading() const
 {
     StyleBaseImpl *rule;
-    for ( rule = m_lstChildren->first(); rule != 0; rule = m_lstChildren->next() )
+    for ( rule = m_lstChildren->first(); rule; rule = m_lstChildren->next() )
     {
         if(rule->isImportRule())
         {
@@ -359,7 +359,7 @@ StyleSheetImpl *StyleSheetListImpl::item ( unsigned long index )
             ++l;
         }
     }
-    return 0;
+    return nullptr;
 }
 
 // --------------------------------------------------------------------------------------------
@@ -386,13 +386,13 @@ bool MediaListImpl::contains( const DOMString &medium ) const
 CSSStyleSheetImpl *MediaListImpl::parentStyleSheet() const
 {
     if( m_parent->isCSSStyleSheet() ) return static_cast<CSSStyleSheetImpl *>(m_parent);
-    return 0;
+    return nullptr;
 }
 
 CSSRuleImpl *MediaListImpl::parentRule() const
 {
     if( m_parent->isRule() ) return static_cast<CSSRuleImpl *>(m_parent);
-    return 0;
+    return nullptr;
 }
 
 void MediaListImpl::deleteMedium( const DOMString &oldMedium )

@@ -116,7 +116,7 @@ public:
 
     // ### remove? (clients should use sheet->doc()->docLoader())
     tdehtml::DocLoader *docLoader() const
-    { return m_doc ? m_doc->docLoader() : 0; }
+    { return m_doc ? m_doc->docLoader() : nullptr; }
 
     DocumentImpl *doc() const { return m_doc; }
     bool implicit() const { return m_implicit; }
@@ -152,7 +152,7 @@ class MediaListImpl : public StyleBaseImpl
 {
 public:
     MediaListImpl()
-	: StyleBaseImpl( 0 ) {}
+	: StyleBaseImpl( nullptr ) {}
     MediaListImpl( CSSStyleSheetImpl *parentSheet )
         : StyleBaseImpl(parentSheet) {}
     MediaListImpl( CSSStyleSheetImpl *parentSheet,

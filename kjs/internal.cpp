@@ -107,7 +107,7 @@ static inline void unlockInterpreter()
 
 // ------------------------------ UndefinedImp ---------------------------------
 
-UndefinedImp *UndefinedImp::staticUndefined = 0;
+UndefinedImp *UndefinedImp::staticUndefined = nullptr;
 
 Value UndefinedImp::toPrimitive(ExecState* /*exec*/, Type) const
 {
@@ -138,7 +138,7 @@ Object UndefinedImp::toObject(ExecState *exec) const
 
 // ------------------------------ NullImp --------------------------------------
 
-NullImp *NullImp::staticNull = 0;
+NullImp *NullImp::staticNull = nullptr;
 
 Value NullImp::toPrimitive(ExecState* /*exec*/, Type) const
 {
@@ -169,8 +169,8 @@ Object NullImp::toObject(ExecState *exec) const
 
 // ------------------------------ BooleanImp -----------------------------------
 
-BooleanImp* BooleanImp::staticTrue = 0;
-BooleanImp* BooleanImp::staticFalse = 0;
+BooleanImp* BooleanImp::staticTrue = nullptr;
+BooleanImp* BooleanImp::staticFalse = nullptr;
 
 Value BooleanImp::toPrimitive(ExecState* /*exec*/, Type) const
 {
@@ -293,19 +293,19 @@ double SimpleNumber::negZero = -0.0;
 
 LabelStack::LabelStack(const LabelStack &other)
 {
-  tos = 0;
+  tos = nullptr;
   *this = other;
 }
 
 LabelStack &LabelStack::operator=(const LabelStack &other)
 {
   clear();
-  tos = 0;
-  StackElem *cur = 0;
+  tos = nullptr;
+  StackElem *cur = nullptr;
   StackElem *se = other.tos;
   while (se) {
     StackElem *newPrev = new StackElem;
-    newPrev->prev = 0;
+    newPrev->prev = nullptr;
     newPrev->id = se->id;
     if (cur)
       cur->prev = newPrev;
@@ -463,9 +463,9 @@ void SourceCode::cleanup()
 
 // ------------------------------ Parser ---------------------------------------
 
-FunctionBodyNode *Parser::progNode = 0;
+FunctionBodyNode *Parser::progNode = nullptr;
 int Parser::sid = 0;
-SourceCode *Parser::source = 0;
+SourceCode *Parser::source = nullptr;
 
 FunctionBodyNode *Parser::parse(const UChar *code, unsigned int length, SourceCode **src,
 				int *errLine, UString *errMsg)
@@ -473,10 +473,10 @@ FunctionBodyNode *Parser::parse(const UChar *code, unsigned int length, SourceCo
   if (errLine)
     *errLine = -1;
   if (errMsg)
-    *errMsg = 0;
+    *errMsg = nullptr;
 
   Lexer::curr()->setCode(code, length);
-  progNode = 0;
+  progNode = nullptr;
   sid++;
 
   source = new SourceCode(sid);
@@ -491,9 +491,9 @@ FunctionBodyNode *Parser::parse(const UChar *code, unsigned int length, SourceCo
     parseError = 1;
   Lexer::curr()->doneParsing();
   FunctionBodyNode *prog = progNode;
-  progNode = 0;
+  progNode = nullptr;
   //sid = -1;
-  source = 0;
+  source = nullptr;
 
   if (parseError) {
     int eline = Lexer::curr()->lineNo();
@@ -508,7 +508,7 @@ FunctionBodyNode *Parser::parse(const UChar *code, unsigned int length, SourceCo
     fprintf( stderr, "[kjs-internal] KJS: JavaScript parse error at line %d.\n", eline);
 #endif
     delete prog;
-    return 0;
+    return nullptr;
   }
 #ifdef KJS_VERBOSE
   fprintf( stderr, "[kjs-internal] %s\n", prog->toCode().ascii() );
@@ -519,7 +519,7 @@ FunctionBodyNode *Parser::parse(const UChar *code, unsigned int length, SourceCo
 
 // ------------------------------ InterpreterImp -------------------------------
 
-InterpreterImp* InterpreterImp::s_hook = 0L;
+InterpreterImp* InterpreterImp::s_hook = nullptr;
 
 void InterpreterImp::globalInit()
 {
@@ -541,29 +541,29 @@ void InterpreterImp::globalClear()
   //fprintf( stderr, "[kjs-internal] InterpreterImp::globalClear()\n" );
   UndefinedImp::staticUndefined->deref();
   UndefinedImp::staticUndefined->setGcAllowed();
-  UndefinedImp::staticUndefined = 0L;
+  UndefinedImp::staticUndefined = nullptr;
   NullImp::staticNull->deref();
   NullImp::staticNull->setGcAllowed();
-  NullImp::staticNull = 0L;
+  NullImp::staticNull = nullptr;
   BooleanImp::staticTrue->deref();
   BooleanImp::staticTrue->setGcAllowed();
-  BooleanImp::staticTrue = 0L;
+  BooleanImp::staticTrue = nullptr;
   BooleanImp::staticFalse->deref();
   BooleanImp::staticFalse->setGcAllowed();
-  BooleanImp::staticFalse = 0L;
+  BooleanImp::staticFalse = nullptr;
   NumberImp::staticNaN->deref();
   NumberImp::staticNaN->setGcAllowed();
-  NumberImp::staticNaN = 0;
+  NumberImp::staticNaN = nullptr;
 }
 
 InterpreterImp::InterpreterImp(Interpreter *interp, const Object &glob)
   : m_interpreter(interp),
     global(glob),
-    dbg(0),
+    dbg(nullptr),
     m_compatMode(Interpreter::NativeMode),
-    _context(0),
+    _context(nullptr),
     recursion(0),
-    sources(0)
+    sources(nullptr)
 {
   // add this interpreter to the global chain
   // as a root set for garbage collection
@@ -580,7 +580,7 @@ InterpreterImp::InterpreterImp(Interpreter *interp, const Object &glob)
   }
   unlockInterpreter();
 
-  globExec = new ExecState(m_interpreter,0);
+  globExec = new ExecState(m_interpreter,nullptr);
 
   // initialize properties of the global object
   initGlobalObject();
@@ -743,9 +743,9 @@ InterpreterImp::~InterpreterImp()
   if (dbg)
     dbg->detach(m_interpreter);
   for (SourceCode *s = sources; s; s = s->next)
-    s->interpreter = 0;
+    s->interpreter = nullptr;
   delete globExec;
-  globExec = 0L;
+  globExec = nullptr;
   clear();
 }
 
@@ -760,7 +760,7 @@ void InterpreterImp::clear()
   if (s_hook == this)
   {
     // This was the last interpreter
-    s_hook = 0L;
+    s_hook = nullptr;
     globalClear();
   }
   unlockInterpreter();
@@ -797,7 +797,7 @@ bool InterpreterImp::checkSyntax(const UString &code, int *errLine, UString *err
   SourceCode *source;
   FunctionBodyNode *progNode = Parser::parse(code.data(),code.size(),&source,errLine,errMsg);
   source->deref();
-  bool ok = (progNode != 0);
+  bool ok = (progNode != nullptr);
   delete progNode;
   return ok;
 }
@@ -806,9 +806,9 @@ bool InterpreterImp::checkSyntax(const UString &code)
 {
   // Parser::parse() returns 0 in a syntax error occurs, so we just check for that
   SourceCode *source;
-  FunctionBodyNode *progNode = Parser::parse(code.data(),code.size(),&source,0,0);
+  FunctionBodyNode *progNode = Parser::parse(code.data(),code.size(),&source,nullptr,nullptr);
   source->deref();
-  bool ok = (progNode != 0);
+  bool ok = (progNode != nullptr);
   delete progNode;
   return ok;
 }
@@ -966,7 +966,7 @@ void InterpreterImp::removeSourceCode(SourceCode *code)
 
 // ------------------------------ InternalFunctionImp --------------------------
 
-const ClassInfo InternalFunctionImp::info = {"Function", 0, 0, 0};
+const ClassInfo InternalFunctionImp::info = {"Function", nullptr, nullptr, nullptr};
 
 InternalFunctionImp::InternalFunctionImp(FunctionPrototypeImp *funcProto)
   : ObjectImp(funcProto)

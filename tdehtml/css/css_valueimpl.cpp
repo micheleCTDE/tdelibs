@@ -66,22 +66,22 @@ static DOMString quoteStringIfNeeded(const DOMString &string)
 CSSStyleDeclarationImpl::CSSStyleDeclarationImpl(CSSRuleImpl *parent)
     : StyleBaseImpl(parent)
 {
-    m_lstValues = 0;
-    m_node = 0;
+    m_lstValues = nullptr;
+    m_node = nullptr;
 }
 
 CSSStyleDeclarationImpl::CSSStyleDeclarationImpl(CSSRuleImpl *parent, TQPtrList<CSSProperty> *lstValues)
     : StyleBaseImpl(parent)
 {
     m_lstValues = lstValues;
-    m_node = 0;
+    m_node = nullptr;
 }
 
 CSSStyleDeclarationImpl&  CSSStyleDeclarationImpl::operator= (const CSSStyleDeclarationImpl& o)
 {
     // don't attach it to the same node, just leave the current m_node value
     delete m_lstValues;
-    m_lstValues = 0;
+    m_lstValues = nullptr;
     if (o.m_lstValues) {
         m_lstValues = new TQPtrList<CSSProperty>;
         m_lstValues->setAutoDelete( true );
@@ -231,14 +231,14 @@ DOMString CSSStyleDeclarationImpl::getShortHandValue( const int* properties, int
 
  CSSValueImpl *CSSStyleDeclarationImpl::getPropertyCSSValue( int propertyID ) const
 {
-    if(!m_lstValues) return 0;
+    if(!m_lstValues) return nullptr;
 
     TQPtrListIterator<CSSProperty> lstValuesIt(*m_lstValues);
     CSSProperty *current;
     for ( lstValuesIt.toLast(); (current = lstValuesIt.current()); --lstValuesIt )
         if (current->m_id == propertyID && !current->nonCSSHint)
             return current->value();
-    return 0;
+    return nullptr;
 }
 
 DOMString CSSStyleDeclarationImpl::removeProperty( int propertyID, bool NonCSSHint )
@@ -366,7 +366,7 @@ DOMString CSSStyleDeclarationImpl::item( unsigned long index ) const
 CSSRuleImpl *CSSStyleDeclarationImpl::parentRule() const
 {
     return (m_parent && m_parent->isRule() ) ?
-	static_cast<CSSRuleImpl *>(m_parent) : 0;
+	static_cast<CSSRuleImpl *>(m_parent) : nullptr;
 }
 
 DOM::DOMString CSSStyleDeclarationImpl::cssText() const
@@ -784,10 +784,10 @@ DOM::DOMString CSSPrimitiveValueImpl::cssText() const
 
 RectImpl::RectImpl()
 {
-    m_top = 0;
-    m_right = 0;
-    m_bottom = 0;
-    m_left = 0;
+    m_top = nullptr;
+    m_right = nullptr;
+    m_bottom = nullptr;
+    m_left = nullptr;
 }
 
 RectImpl::~RectImpl()
@@ -854,7 +854,7 @@ void PairImpl::setSecond(CSSPrimitiveValueImpl* second)
 CSSImageValueImpl::CSSImageValueImpl(const DOMString &url, const StyleBaseImpl* style)
     : CSSPrimitiveValueImpl(url, CSSPrimitiveValue::CSS_URI)
 {
-    tdehtml::DocLoader *docLoader = 0;
+    tdehtml::DocLoader *docLoader = nullptr;
     const StyleBaseImpl *root = style;
     while (root->parent())
 	root = root->parent();
@@ -868,7 +868,7 @@ CSSImageValueImpl::CSSImageValueImpl(const DOMString &url, const StyleBaseImpl* 
 CSSImageValueImpl::CSSImageValueImpl()
     : CSSPrimitiveValueImpl(CSS_VAL_NONE)
 {
-    m_image = 0;
+    m_image = nullptr;
 }
 
 CSSImageValueImpl::~CSSImageValueImpl()
@@ -921,7 +921,7 @@ FontFamilyValueImpl::FontFamilyValueImpl( const TQString &string)
 }
 
 FontValueImpl::FontValueImpl()
-    : style(0), variant(0), weight(0), size(0), lineHeight(0), family(0)
+    : style(nullptr), variant(nullptr), weight(nullptr), size(nullptr), lineHeight(nullptr), family(nullptr)
 {
 }
 

@@ -124,7 +124,7 @@ List::List() : _impBase(allocateListImp()), _needsMarking(false)
     imp->size = 0;
     imp->refCount = 1;
     imp->capacity = 0;
-    imp->overflow = 0;
+    imp->overflow = nullptr;
 
     if (!_needsMarking) {
 	imp->valueRefCount = 1;
@@ -142,7 +142,7 @@ List::List(bool needsMarking) : _impBase(allocateListImp()), _needsMarking(needs
     imp->size = 0;
     imp->refCount = 1;
     imp->capacity = 0;
-    imp->overflow = 0;
+    imp->overflow = nullptr;
 
     if (!_needsMarking) {
 	imp->valueRefCount = 1;

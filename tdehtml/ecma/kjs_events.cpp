@@ -63,7 +63,7 @@ void JSEventListener::handleEvent(DOM::Event &evt)
     return;
 #endif
   TDEHTMLPart *part = ::tqt_cast<TDEHTMLPart *>(static_cast<Window*>(win.imp())->part());
-  KJSProxy *proxy = 0L;
+  KJSProxy *proxy = nullptr;
   if (part)
     proxy = part->jScript();
 
@@ -95,8 +95,8 @@ void JSEventListener::handleEvent(DOM::Event &evt)
     Value retval = listener.call(exec, thisObj, args);
     guard.stop();
 
-    window->setCurrentEvent( 0 );
-    interpreter->setCurrentEvent( 0 );
+    window->setCurrentEvent( nullptr );
+    interpreter->setCurrentEvent( nullptr );
     if ( exec->hadException() )
       exec->clearException();
     else if (html)
@@ -124,7 +124,7 @@ Object JSEventListener::listenerObj() const
 }
 
 JSLazyEventListener::JSLazyEventListener(const TQString &_code, const TQString &_name, const Object &_win, DOM::NodeImpl* _originalNode)
-  : JSEventListener(Object(), 0, _win, true),
+  : JSEventListener(Object(), nullptr, _win, true),
     code(_code), name(_name),
     parsed(false)
 {
@@ -163,7 +163,7 @@ void JSLazyEventListener::parseCode() const
 {
   if (!parsed) {
     TDEHTMLPart *part = ::tqt_cast<TDEHTMLPart *>(static_cast<Window*>(win.imp())->part());
-    KJSProxy *proxy = 0L;
+    KJSProxy *proxy = nullptr;
     if (part)
       proxy = part->jScript();
 
@@ -223,7 +223,7 @@ void JSLazyEventListener::parseCode() const
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMEvent::info = { "Event", 0, &DOMEventTable, 0 };
+const ClassInfo DOMEvent::info = { "Event", nullptr, &DOMEventTable, nullptr };
 /*
 @begin DOMEventTable 7
   type		DOMEvent::Type		DontDelete|ReadOnly
@@ -414,7 +414,7 @@ IMPLEMENT_PSEUDO_CONSTRUCTOR_WITH_PARENT(EventConstructor, "EventConstructor", D
 // -------------------------------------------------------------------------
 
 
-const ClassInfo EventExceptionConstructor::info = { "EventExceptionConstructor", 0, &EventExceptionConstructorTable, 0 };
+const ClassInfo EventExceptionConstructor::info = { "EventExceptionConstructor", nullptr, &EventExceptionConstructorTable, nullptr };
 /*
 @begin EventExceptionConstructorTable 1
   UNSPECIFIED_EVENT_TYPE_ERR    DOM::EventException::UNSPECIFIED_EVENT_TYPE_ERR DontDelete|ReadOnly
@@ -443,7 +443,7 @@ Value getEventExceptionConstructor(ExecState *exec)
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMUIEvent::info = { "UIEvent", &DOMEvent::info, &DOMUIEventTable, 0 };
+const ClassInfo DOMUIEvent::info = { "UIEvent", &DOMEvent::info, &DOMUIEventTable, nullptr };
 /*
 @begin DOMUIEventTable 7
   view		DOMUIEvent::View	DontDelete|ReadOnly
@@ -533,7 +533,7 @@ Value DOMUIEventProtoFunc::tryCall(ExecState *exec, Object &thisObj, const List 
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMMouseEvent::info = { "MouseEvent", &DOMUIEvent::info, &DOMMouseEventTable, 0 };
+const ClassInfo DOMMouseEvent::info = { "MouseEvent", &DOMUIEvent::info, &DOMMouseEventTable, nullptr };
 
 /*
 @begin DOMMouseEventTable 2
@@ -594,7 +594,7 @@ Value DOMMouseEvent::getValueProperty(ExecState *exec, int token) const
   case OffsetY: // MSIE extension
   {
     DOM::Node node = event.target();
-    tdehtml::RenderObject *rend = 0;
+    tdehtml::RenderObject *rend = nullptr;
     if (node.handle()) {
         node.handle()->getDocument()->updateRendering();
         rend = node.handle()->renderer();
@@ -683,7 +683,7 @@ Value DOMMouseEventProtoFunc::tryCall(ExecState *exec, Object &thisObj, const Li
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMKeyEventBase::info = { "KeyEventBase", &DOMUIEvent::info, &DOMKeyEventBaseTable, 0 };
+const ClassInfo DOMKeyEventBase::info = { "KeyEventBase", &DOMUIEvent::info, &DOMKeyEventBaseTable, nullptr };
 
 /*
 @begin DOMKeyEventBaseTable 5
@@ -735,7 +735,7 @@ Value DOMKeyEventBase::getValueProperty(ExecState *, int token) const
 }
 
 // -------------------------------------------------------------------------
-const ClassInfo DOMTextEvent::info = { "TextEvent", &DOMKeyEventBase::info, &DOMTextEventTable, 0 };
+const ClassInfo DOMTextEvent::info = { "TextEvent", &DOMKeyEventBase::info, &DOMTextEventTable, nullptr };
 
 /*
 @begin DOMTextEventTable 1
@@ -794,7 +794,7 @@ Value DOMTextEventProtoFunc::tryCall(ExecState *exec, Object &thisObj, const Lis
   return Undefined();
 }
 // -------------------------------------------------------------------------
-const ClassInfo DOMKeyboardEvent::info = { "KeyboardEvent", &DOMKeyEventBase::info, &DOMKeyboardEventTable, 0 };
+const ClassInfo DOMKeyboardEvent::info = { "KeyboardEvent", &DOMKeyEventBase::info, &DOMKeyboardEventTable, nullptr };
 
 /*
 @begin DOMKeyboardEventTable 2
@@ -860,7 +860,7 @@ Value DOMKeyboardEventProtoFunc::tryCall(ExecState *exec, Object &thisObj, const
 }
 
 // -------------------------------------------------------------------------
-const ClassInfo KeyboardEventConstructor::info = { "KeyboardEventConstructor", 0, &KeyboardEventConstructorTable, 0 };
+const ClassInfo KeyboardEventConstructor::info = { "KeyboardEventConstructor", nullptr, &KeyboardEventConstructorTable, nullptr };
 /*
 @begin KeyboardEventConstructorTable 4
   DOM_KEY_LOCATION_STANDARD  DOM::KeyboardEventImpl::DOM_KEY_LOCATION_STANDARD DontDelete|ReadOnly
@@ -891,7 +891,7 @@ Value getKeyboardEventConstructor(ExecState *exec)
 
 
 // -------------------------------------------------------------------------
-const ClassInfo MutationEventConstructor::info = { "MutationEventConstructor", 0, &MutationEventConstructorTable, 0 };
+const ClassInfo MutationEventConstructor::info = { "MutationEventConstructor", nullptr, &MutationEventConstructorTable, nullptr };
 /*
 @begin MutationEventConstructorTable 3
   MODIFICATION	DOM::MutationEvent::MODIFICATION	DontDelete|ReadOnly
@@ -922,7 +922,7 @@ Value getMutationEventConstructor(ExecState *exec)
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMMutationEvent::info = { "MutationEvent", &DOMEvent::info, &DOMMutationEventTable, 0 };
+const ClassInfo DOMMutationEvent::info = { "MutationEvent", &DOMEvent::info, &DOMMutationEventTable, nullptr };
 /*
 @begin DOMMutationEventTable 5
   relatedNode	DOMMutationEvent::RelatedNode	DontDelete|ReadOnly

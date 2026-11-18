@@ -31,7 +31,7 @@ namespace KJS {
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMNodeIterator::info = { "NodeIterator", 0, &DOMNodeIteratorTable, 0 };
+const ClassInfo DOMNodeIterator::info = { "NodeIterator", nullptr, &DOMNodeIteratorTable, nullptr };
 /*
 @begin DOMNodeIteratorTable 5
   root				DOMNodeIterator::Root			DontDelete|ReadOnly
@@ -104,7 +104,7 @@ Value getDOMNodeIterator(ExecState *exec, DOM::NodeIterator ni)
 
 // -------------------------------------------------------------------------
 
-const ClassInfo NodeFilterConstructor::info = { "NodeFilterConstructor", 0, &NodeFilterConstructorTable, 0 };
+const ClassInfo NodeFilterConstructor::info = { "NodeFilterConstructor", nullptr, &NodeFilterConstructorTable, nullptr };
 /*
 @begin NodeFilterConstructorTable 17
   FILTER_ACCEPT		DOM::NodeFilter::FILTER_ACCEPT	DontDelete|ReadOnly
@@ -149,7 +149,7 @@ Value getNodeFilterConstructor(ExecState *exec)
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMNodeFilter::info = { "NodeFilter", 0, 0, 0 };
+const ClassInfo DOMNodeFilter::info = { "NodeFilter", nullptr, nullptr, nullptr };
 /*
 @begin DOMNodeFilterProtoTable 1
   acceptNode	DOMNodeFilter::AcceptNode	DontDelete|Function 0
@@ -185,7 +185,7 @@ Value getDOMNodeFilter(ExecState *exec, DOM::NodeFilter nf)
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMTreeWalker::info = { "TreeWalker", 0, &DOMTreeWalkerTable, 0 };
+const ClassInfo DOMTreeWalker::info = { "TreeWalker", nullptr, &DOMTreeWalkerTable, nullptr };
 /*
 @begin DOMTreeWalkerTable 5
   root			DOMTreeWalker::Root		DontDelete|ReadOnly

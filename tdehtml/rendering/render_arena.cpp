@@ -86,7 +86,7 @@ void* RenderArena::allocate(size_t size)
     header->size = size;
     return header + 1;
 #else
-    void* result = 0;
+    void* result = nullptr;
 
     // Ensure we have correct alignment for pointers
     size = TDEHTML_ROUNDUP(size, sizeof(void*));

@@ -88,7 +88,7 @@ using namespace tdehtml;
 
 // ------------------------------------------------------------------------
 
-DOMImplementationImpl *DOMImplementationImpl::m_instance = 0;
+DOMImplementationImpl *DOMImplementationImpl::m_instance = nullptr;
 
 DOMImplementationImpl::DOMImplementationImpl()
 {
@@ -125,29 +125,29 @@ DocumentTypeImpl *DOMImplementationImpl::createDocumentType( const DOMString &qu
     // Not mentioned in spec: throw NAMESPACE_ERR if no qualifiedName supplied
     if (qualifiedName.isNull()) {
         exceptioncode = DOMException::NAMESPACE_ERR;
-        return 0;
+        return nullptr;
     }
 
     // INVALID_CHARACTER_ERR: Raised if the specified qualified name contains an illegal character.
     if (!Element::tdehtmlValidQualifiedName(qualifiedName)) {
         exceptioncode = DOMException::INVALID_CHARACTER_ERR;
-        return 0;
+        return nullptr;
     }
 
     // NAMESPACE_ERR: Raised if the qualifiedName is malformed.
     // Added special case for the empty string, which seems to be a common pre-DOM2 misuse
     if (!qualifiedName.isEmpty() && Element::tdehtmlMalformedQualifiedName(qualifiedName)) {
         exceptioncode = DOMException::NAMESPACE_ERR;
-        return 0;
+        return nullptr;
     }
 
-    return new DocumentTypeImpl(this,0,qualifiedName,publicId,systemId);
+    return new DocumentTypeImpl(this,nullptr,qualifiedName,publicId,systemId);
 }
 
 DOMImplementationImpl* DOMImplementationImpl::getInterface(const DOMString& /*feature*/) const
 {
     // ###
-    return 0;
+    return nullptr;
 }
 
 DocumentImpl *DOMImplementationImpl::createDocument( const DOMString &namespaceURI, const DOMString &qualifiedName,
@@ -155,20 +155,20 @@ DocumentImpl *DOMImplementationImpl::createDocument( const DOMString &namespaceU
 {
     exceptioncode = 0;
 
-    if (!checkQualifiedName(qualifiedName, namespaceURI, 0, true/*nameCanBeNull*/,
+    if (!checkQualifiedName(qualifiedName, namespaceURI, nullptr, true/*nameCanBeNull*/,
                             true /*nameCanBeEmpty, see #61650*/, &exceptioncode) )
-        return 0;
+        return nullptr;
 
     DocumentTypeImpl *dtype = static_cast<DocumentTypeImpl*>(doctype.handle());
     // WRONG_DOCUMENT_ERR: Raised if doctype has already been used with a different document or was
     // created from a different implementation.
     if (dtype && (dtype->getDocument() || dtype->implementation() != this)) {
         exceptioncode = DOMException::WRONG_DOCUMENT_ERR;
-        return 0;
+        return nullptr;
     }
 
     // ### this is completely broken.. without a view it will not work (Dirk)
-    DocumentImpl *doc = new DocumentImpl(this, 0);
+    DocumentImpl *doc = new DocumentImpl(this, nullptr);
 
     // now get the interesting parts of the doctype
     // ### create new one if not there (currently always there)
@@ -183,7 +183,7 @@ DocumentImpl *DOMImplementationImpl::createDocument( const DOMString &namespaceU
         if (exceptioncode) {
             delete element;
             delete doc;
-            return 0;
+            return nullptr;
         }
     }
     return doc;
@@ -194,7 +194,7 @@ CSSStyleSheetImpl *DOMImplementationImpl::createCSSStyleSheet(DOMStringImpl* /*t
 {
     // ### TODO : title should be set, and media could have wrong syntax, in which case we should
 	// generate an exception.
-	CSSStyleSheetImpl *parent = 0L;
+	CSSStyleSheetImpl *parent = nullptr;
 	CSSStyleSheetImpl *sheet = new CSSStyleSheetImpl(parent, DOMString());
 	sheet->setMedia(new MediaListImpl(sheet, media));
 	return sheet;
@@ -236,7 +236,7 @@ void ElementMappingCache::add(const TQString& id, ElementImpl* nd)
     if (info)
     {
         info->ref++;
-        info->nd = 0; //Now ambigous
+        info->nd = nullptr; //Now ambigous
     }
     else
     {
@@ -269,7 +269,7 @@ void ElementMappingCache::remove(const TQString& id, ElementImpl* nd)
     else
     {
         if (info->nd == nd)
-            info->nd = 0;
+            info->nd = nullptr;
     }
 }
 
@@ -281,7 +281,7 @@ bool ElementMappingCache::contains(const TQString& id)
 
 ElementMappingCache::ItemInfo* ElementMappingCache::get(const TQString& id)
 {
-    if (id.isEmpty()) return 0;
+    if (id.isEmpty()) return nullptr;
     return m_dict.find(id);
 }
 
@@ -290,14 +290,14 @@ TQPtrList<DocumentImpl> * DocumentImpl::changedDocuments;
 
 // TDEHTMLView might be 0
 DocumentImpl::DocumentImpl(DOMImplementationImpl *_implementation, TDEHTMLView *v)
-    : NodeBaseImpl( 0 ), m_domtree_version(0), m_counterDict(257),
+    : NodeBaseImpl( nullptr ), m_domtree_version(0), m_counterDict(257),
       m_imageLoadEventTimer(0)
 {
     m_document.resetSkippingRef(this); //Make getDocument return us..
     m_selfOnlyRefCount = 0;
 
-    m_paintDeviceMetrics = 0;
-    m_paintDevice = 0;
+    m_paintDeviceMetrics = nullptr;
+    m_paintDevice = nullptr;
     m_decoderMibEnum = 0;
     m_textColor = TQt::black;
 
@@ -311,13 +311,13 @@ DocumentImpl::DocumentImpl(DOMImplementationImpl *_implementation, TDEHTMLView *
         setPaintDevice( m_view );
     }
     else
-        m_docLoader = new DocLoader( 0, this );
+        m_docLoader = new DocLoader( nullptr, this );
 
     visuallyOrdered = false;
     m_bParsing = false;
     m_docChanged = false;
-    m_elemSheet = 0;
-    m_tokenizer = 0;
+    m_elemSheet = nullptr;
+    m_tokenizer = nullptr;
 
     // ### this should be created during parsing a <!DOCTYPE>
     // not during construction. Not sure who added that and why (Dirk)
@@ -341,18 +341,18 @@ DocumentImpl::DocumentImpl(DOMImplementationImpl *_implementation, TDEHTMLView *
     m_namespaceMap->names[emptyNamespace]->ref();
     m_namespaceMap->names[xhtmlNamespace]->ref();
     m_namespaceMap->count+=2;
-    m_focusNode = 0;
-    m_hoverNode = 0;
-    m_activeNode = 0;
+    m_focusNode = nullptr;
+    m_hoverNode = nullptr;
+    m_activeNode = nullptr;
     m_defaultView = new AbstractViewImpl(this);
     m_defaultView->ref();
     m_listenerTypes = 0;
     m_styleSheets = new StyleSheetListImpl;
     m_styleSheets->ref();
-    m_addedStyleSheets = 0;
+    m_addedStyleSheets = nullptr;
     m_inDocument = true;
     m_styleSelectorDirty = false;
-    m_styleSelector = 0;
+    m_styleSelector = nullptr;
     m_counterDict.setAutoDelete(true);
 
     m_inStyleRecalc = false;
@@ -362,8 +362,8 @@ DocumentImpl::DocumentImpl(DOMImplementationImpl *_implementation, TDEHTMLView *
     m_hadLoadError = false;
     m_docLoading = false;
     m_inSyncLoad = false;
-    m_loadingXMLDoc = 0;
-    m_cssTarget = 0;
+    m_loadingXMLDoc = nullptr;
+    m_cssTarget = nullptr;
     m_dynamicDomRestyler = new tdehtml::DynamicDomRestyler();
 }
 
@@ -385,33 +385,33 @@ void DocumentImpl::removedLastRef()
         // these extra pointers or we will create a reference cycle
         if (m_doctype) {
             m_doctype->deref(); 
-            m_doctype = 0;
+            m_doctype = nullptr;
         }
         
         if (m_cssTarget) {
             m_cssTarget->deref();
-            m_cssTarget = 0;
+            m_cssTarget = nullptr;
         }
 
         if (m_focusNode) {
             m_focusNode->deref();
-            m_focusNode = 0;
+            m_focusNode = nullptr;
         }
 
         if (m_hoverNode) {
             m_hoverNode->deref();
-            m_hoverNode = 0;
+            m_hoverNode = nullptr;
         }
         
         if (m_activeNode) {
             m_activeNode->deref();
-            m_activeNode = 0;
+            m_activeNode = nullptr;
         }
 
         removeChildren();
 
         delete m_tokenizer;
-        m_tokenizer = 0;
+        m_tokenizer = nullptr;
     } else {
         delete this;
     }
@@ -432,7 +432,7 @@ DocumentImpl::~DocumentImpl()
     if (changedDocuments && m_docChanged)
         changedDocuments->remove(this);
     delete m_tokenizer;
-    m_document.resetSkippingRef(0);
+    m_document.resetSkippingRef(nullptr);
     delete m_styleSelector;
     delete m_docLoader;
     if (m_elemSheet )  m_elemSheet->deref();
@@ -487,7 +487,7 @@ ElementImpl *DocumentImpl::createElement( const DOMString &name, int* pException
                    false /* allocate */, false /*HTMLDocumentImpl::createElement looked for HTML elements already*/,
                    pExceptioncode);
     if ( pExceptioncode && *pExceptioncode )
-        return 0;
+        return nullptr;
 
     XMLElementImpl* e = new XMLElementImpl( getDocument(), id );
     e->setHTMLCompat( htmlMode() != XHtml ); // Not a real HTML element, but inside an html-compat doc all tags are uppercase.
@@ -499,8 +499,8 @@ AttrImpl *DocumentImpl::createAttribute( const DOMString &tagName, int* pExcepti
     Id id = getId( NodeImpl::AttributeId, tagName.implementation(),
                   false /* allocate */, isHTMLDocument(), pExceptioncode);
     if ( pExceptioncode && *pExceptioncode )
-        return 0;
-    AttrImpl* attr = new AttrImpl( 0, getDocument(), id, DOMString("").implementation());
+        return nullptr;
+    AttrImpl* attr = new AttrImpl( nullptr, getDocument(), id, DOMString("").implementation());
     attr->setHTMLCompat( htmlMode() != XHtml );
     return attr;
 }
@@ -532,12 +532,12 @@ EntityReferenceImpl *DocumentImpl::createEntityReference ( const DOMString &name
 
 NodeImpl *DocumentImpl::importNode(NodeImpl *importedNode, bool deep, int &exceptioncode)
 {
-    NodeImpl *result = 0;
+    NodeImpl *result = nullptr;
 
     // Not mentioned in spec: throw NOT_FOUND_ERR if evt is null
     if (!importedNode) {
         exceptioncode = DOMException::NOT_FOUND_ERR;
-        return 0;
+        return nullptr;
     }
 
     if(importedNode->nodeType() == Node::ELEMENT_NODE)
@@ -619,13 +619,13 @@ NodeImpl *DocumentImpl::importNode(NodeImpl *importedNode, bool deep, int &excep
 
 ElementImpl *DocumentImpl::createElementNS( const DOMString &_namespaceURI, const DOMString &_qualifiedName, int* pExceptioncode )
 {
-    ElementImpl *e = 0;
+    ElementImpl *e = nullptr;
     int colonPos = -2;
     // check NAMESPACE_ERR/INVALID_CHARACTER_ERR
     if (pExceptioncode && !checkQualifiedName(_qualifiedName, _namespaceURI, &colonPos,
                                               false/*nameCanBeNull*/, false/*nameCanBeEmpty*/,
                                               pExceptioncode))
-        return 0;
+        return nullptr;
     DOMString prefix, localName;
     splitPrefixLocalName(_qualifiedName.implementation(), prefix, localName, colonPos);
 
@@ -639,7 +639,7 @@ ElementImpl *DocumentImpl::createElementNS( const DOMString &_namespaceURI, cons
             if ( _exceptioncode ) {
                  if ( pExceptioncode ) *pExceptioncode = _exceptioncode;
                  delete e;
-                 return 0;
+                 return nullptr;
             }
             e->setHTMLCompat( _namespaceURI.isNull() && htmlMode() != XHtml );
         }
@@ -661,12 +661,12 @@ AttrImpl *DocumentImpl::createAttributeNS( const DOMString &_namespaceURI,
     if (pExceptioncode && !checkQualifiedName(_qualifiedName, _namespaceURI, &colonPos,
                                               false/*nameCanBeNull*/, false/*nameCanBeEmpty*/,
                                               pExceptioncode))
-        return 0;
+        return nullptr;
     DOMString prefix, localName;
     splitPrefixLocalName(_qualifiedName.implementation(), prefix, localName, colonPos);
     Id id = getId(NodeImpl::AttributeId, _namespaceURI.implementation(), prefix.implementation(),
                   localName.implementation(), false, true /*lookupHTML*/);
-    AttrImpl* attr = new AttrImpl(0, getDocument(), id, DOMString("").implementation(),
+    AttrImpl* attr = new AttrImpl(nullptr, getDocument(), id, DOMString("").implementation(),
                          prefix.implementation());
     attr->setHTMLCompat( _namespaceURI.isNull() && htmlMode() != XHtml );
     return attr;
@@ -679,7 +679,7 @@ ElementImpl *DocumentImpl::getElementById( const DOMString &elementId ) const
     ElementMappingCache::ItemInfo* info = m_getElementByIdCache.get(stringKey);
 
     if (!info)
-        return 0;
+        return nullptr;
 
     //See if cache has an unambiguous answer.
     if (info->nd)
@@ -725,7 +725,7 @@ ElementImpl *DocumentImpl::getElementById( const DOMString &elementId ) const
 
     //kdDebug() << "WARNING: *DocumentImpl::getElementById not found " << elementId.string() << endl;
 
-    return 0;
+    return nullptr;
 }
 
 void DocumentImpl::setTitle(const DOMString& _title)
@@ -765,7 +765,7 @@ unsigned short DocumentImpl::nodeType() const
 
 DOMStringImpl* DocumentImpl::textContent() const
 {
-    return 0;
+    return nullptr;
 }
 
 void DocumentImpl::setTextContent( const DOMString&, int& )
@@ -776,7 +776,7 @@ ElementImpl *DocumentImpl::createHTMLElement( const DOMString &name )
     uint id = tdehtml::getTagID( name.string().lower().latin1(), name.string().length() );
 //     id = makeId(xhtmlNamespace, id);
 
-    ElementImpl *n = 0;
+    ElementImpl *n = nullptr;
     switch(id)
     {
     case ID_HTML:
@@ -1077,7 +1077,7 @@ NodeIteratorImpl *DocumentImpl::createNodeIterator(NodeImpl *root, unsigned long
 {
     if (!root) {
         exceptioncode = DOMException::NOT_SUPPORTED_ERR;
-        return 0;
+        return nullptr;
     }
 
     return new NodeIteratorImpl(root,whatToShow,filter,entityReferenceExpansion);
@@ -1088,7 +1088,7 @@ TreeWalkerImpl *DocumentImpl::createTreeWalker(NodeImpl *root, unsigned long wha
 {
     if (!root) {
         exceptioncode = DOMException::NOT_SUPPORTED_ERR;
-        return 0;
+        return nullptr;
     }
 
     return new TreeWalkerImpl( root, whatToShow, filter, entityReferenceExpansion );
@@ -1245,7 +1245,7 @@ void DocumentImpl::attach()
     recalcStyle( Force );
 
     RenderObject* render = m_render;
-    m_render = 0;
+    m_render = nullptr;
 
     NodeBaseImpl::attach();
     m_render = render;
@@ -1256,10 +1256,10 @@ void DocumentImpl::detach()
     RenderObject* render = m_render;
 
     // indicate destruction mode,  i.e. attached() but m_render == 0
-    m_render = 0;
+    m_render = nullptr;
 
     delete m_tokenizer;
-    m_tokenizer = 0;
+    m_tokenizer = nullptr;
 
     // Empty out these lists as a performance optimization
     m_imageLoadEventDispatchSoonList.clear();
@@ -1269,7 +1269,7 @@ void DocumentImpl::detach()
     if ( render )
         render->detach();
 
-    m_view = 0;
+    m_view = nullptr;
 
     m_renderArena.reset();
 }
@@ -1315,7 +1315,7 @@ void DocumentImpl::open( bool clearEventListeners )
         close();
 
     delete m_tokenizer;
-    m_tokenizer = 0;
+    m_tokenizer = nullptr;
 
     TDEHTMLView* view = m_view;
     bool was_attached = attached();
@@ -1324,7 +1324,7 @@ void DocumentImpl::open( bool clearEventListeners )
 
     removeChildren();
     delete m_styleSelector;
-    m_styleSelector = 0;
+    m_styleSelector = nullptr;
     m_view = view;
     if ( was_attached )
         attach();
@@ -1342,10 +1342,10 @@ HTMLElementImpl* DocumentImpl::body()
 {
     NodeImpl *de = documentElement();
     if (!de)
-        return 0;
+        return nullptr;
 
     // try to prefer a FRAMESET element over BODY
-    NodeImpl* body = 0;
+    NodeImpl* body = nullptr;
     for (NodeImpl* i = de->firstChild(); i; i = i->nextSibling()) {
         if (i->id() == ID_FRAMESET)
             return static_cast<HTMLElementImpl*>(i);
@@ -1368,7 +1368,7 @@ void DocumentImpl::close(  )
     // scripts from getting processed.
     if (m_tokenizer && !m_tokenizer->isWaitingForScripts() && !m_tokenizer->isExecutingScript()) {
         delete m_tokenizer;
-        m_tokenizer = 0;
+        m_tokenizer = nullptr;
     }
 
     if (m_view)
@@ -1438,7 +1438,7 @@ NodeImpl *DocumentImpl::nextFocusNode(NodeImpl *fromNode)
 	NodeImpl *n;
 
 	int lowestTabIndex = 65535;
-	for (n = this; n != 0; n = n->traverseNextNode()) {
+	for (n = this; n; n = n->traverseNextNode()) {
 	    if (n->isTabFocusable()) {
 		if ((n->tabIndex() > 0) && (n->tabIndex() < lowestTabIndex))
 		    lowestTabIndex = n->tabIndex();
@@ -1449,12 +1449,12 @@ NodeImpl *DocumentImpl::nextFocusNode(NodeImpl *fromNode)
 	    lowestTabIndex = 0;
 
 	// Go to the first node in the document that has the desired tab index
-	for (n = this; n != 0; n = n->traverseNextNode()) {
+	for (n = this; n; n = n->traverseNextNode()) {
 	    if (n->isTabFocusable() && (n->tabIndex() == lowestTabIndex))
 		return n;
 	}
 
-	return 0;
+	return nullptr;
     }
     else {
 	fromTabIndex = fromNode->tabIndex();
@@ -1476,7 +1476,7 @@ NodeImpl *DocumentImpl::nextFocusNode(NodeImpl *fromNode)
 	NodeImpl *n;
 
 	bool reachedFromNode = false;
-	for (n = this; n != 0; n = n->traverseNextNode()) {
+	for (n = this; n; n = n->traverseNextNode()) {
 	    if (n->isTabFocusable() &&
 		((reachedFromNode && (n->tabIndex() >= fromTabIndex)) ||
 		 (!reachedFromNode && (n->tabIndex() > fromTabIndex))) &&
@@ -1501,7 +1501,7 @@ NodeImpl *DocumentImpl::nextFocusNode(NodeImpl *fromNode)
 	}
 
 	// Search forwards from fromNode
-	for (n = fromNode->traverseNextNode(); n != 0; n = n->traverseNextNode()) {
+	for (n = fromNode->traverseNextNode(); n; n = n->traverseNextNode()) {
 	    if (n->isTabFocusable() && (n->tabIndex() == lowestSuitableTabIndex))
 		return n;
 	}
@@ -1513,7 +1513,7 @@ NodeImpl *DocumentImpl::nextFocusNode(NodeImpl *fromNode)
 	}
 
 	assert(false); // should never get here
-	return 0;
+	return nullptr;
     }
 }
 
@@ -1528,7 +1528,7 @@ NodeImpl *DocumentImpl::previousFocusNode(NodeImpl *fromNode)
 	NodeImpl *n;
 
 	int highestTabIndex = 0;
-	for (n = lastNode; n != 0; n = n->traversePreviousNode()) {
+	for (n = lastNode; n; n = n->traversePreviousNode()) {
 	    if (n->isTabFocusable()) {
 		if (n->tabIndex() == 0)
 		    return n;
@@ -1538,12 +1538,12 @@ NodeImpl *DocumentImpl::previousFocusNode(NodeImpl *fromNode)
 	}
 
 	// No node with a tab index of 0; just go to the last node with the highest tab index
-	for (n = lastNode; n != 0; n = n->traversePreviousNode()) {
+	for (n = lastNode; n; n = n->traversePreviousNode()) {
 	    if (n->isTabFocusable() && (n->tabIndex() == highestTabIndex))
 		return n;
 	}
 
-	return 0;
+	return nullptr;
     }
     else {
 	unsigned short fromTabIndex = fromNode->tabIndex();
@@ -1558,21 +1558,21 @@ NodeImpl *DocumentImpl::previousFocusNode(NodeImpl *fromNode)
 
 	    // No previous nodes with a 0 tab index, go to the last node in the document that has the highest tab index
 	    int highestTabIndex = 0;
-	    for (n = this; n != 0; n = n->traverseNextNode()) {
+	    for (n = this; n; n = n->traverseNextNode()) {
 		if (n->isTabFocusable() && (n->tabIndex() > highestTabIndex))
 		    highestTabIndex = n->tabIndex();
 	    }
 
 	    if (highestTabIndex == 0)
-		return 0;
+		return nullptr;
 
-	    for (n = lastNode; n != 0; n = n->traversePreviousNode()) {
+	    for (n = lastNode; n; n = n->traversePreviousNode()) {
 		if (n->isTabFocusable() && (n->tabIndex() == highestTabIndex))
 		    return n;
 	    }
 
 	    assert(false); // should never get here
-	    return 0;
+	    return nullptr;
 	}
 	else {
 	    // Find the lowest tab index out of all the nodes except fromNode, that is less than or equal to fromNode's
@@ -1583,7 +1583,7 @@ NodeImpl *DocumentImpl::previousFocusNode(NodeImpl *fromNode)
 	    NodeImpl *n;
 
 	    bool reachedFromNode = false;
-	    for (n = this; n != 0; n = n->traverseNextNode()) {
+	    for (n = this; n; n = n->traverseNextNode()) {
 		if (n->isTabFocusable() &&
 		    ((!reachedFromNode && (n->tabIndex() <= fromTabIndex)) ||
 		     (reachedFromNode && (n->tabIndex() < fromTabIndex)))  &&
@@ -1602,11 +1602,11 @@ NodeImpl *DocumentImpl::previousFocusNode(NodeImpl *fromNode)
 	    if (highestSuitableTabIndex == 0) {
 		// No previous node with a tab index. Since the order specified by HTML is nodes with tab index > 0
 		// first, this means that there is no previous node.
-		return 0;
+		return nullptr;
 	    }
 
 	    // Search backwards from fromNode
-	    for (n = fromNode->traversePreviousNode(); n != 0; n = n->traversePreviousNode()) {
+	    for (n = fromNode->traversePreviousNode(); n; n = n->traversePreviousNode()) {
 		if (n->isTabFocusable() && (n->tabIndex() == highestSuitableTabIndex))
 		    return n;
 	    }
@@ -1617,7 +1617,7 @@ NodeImpl *DocumentImpl::previousFocusNode(NodeImpl *fromNode)
 	    }
 
 	    assert(false); // should never get here
-	    return 0;
+	    return nullptr;
 	}
     }
 }
@@ -1626,7 +1626,7 @@ ElementImpl* DocumentImpl::findAccessKeyElement(TQChar c)
 {
     c = c.upper();
     for( NodeImpl* n = this;
-         n != NULL;
+         n;
          n = n->traverseNextNode()) {
         if( n->isElementNode()) {
             ElementImpl* en = static_cast< ElementImpl* >( n );
@@ -1636,7 +1636,7 @@ ElementImpl* DocumentImpl::findAccessKeyElement(TQChar c)
                 return en;
         }
     }
-    return NULL;
+    return nullptr;
 }
 
 int DocumentImpl::nodeAbsIndex(NodeImpl *node)
@@ -1807,7 +1807,7 @@ NodeImpl *DocumentImpl::cloneNode ( bool /*deep*/ )
 {
     // Spec says cloning Document nodes is "implementation dependent"
     // so we do not support it...
-    return 0;
+    return nullptr;
 }
 
 
@@ -1844,7 +1844,7 @@ NodeImpl::Id DocumentImpl::getId( NodeImpl::IdType _type, DOMStringImpl* _nsURI,
             return emptyNamespace;
         // defaultNamespace handled by "if (!_name) return 0"
         map = m_namespaceMap;
-        lookup = 0;
+        lookup = nullptr;
         break;
     default:
         return 0;
@@ -1857,7 +1857,7 @@ NodeImpl::Id DocumentImpl::getId( NodeImpl::IdType _type, DOMStringImpl* _nsURI,
     bool cs = true; // case sensitive
     if (_type != NodeImpl::NamespaceId) {
         if (_nsURI)
-            nsid = getId( NodeImpl::NamespaceId, 0, 0, _nsURI, false, false, 0 ) << 16;
+            nsid = getId( NodeImpl::NamespaceId, nullptr, nullptr, _nsURI, false, false, nullptr ) << 16;
 
         // Each document maintains a mapping of tag name -> id for every tag name encountered
         // in the document.
@@ -1922,7 +1922,7 @@ NodeImpl::Id DocumentImpl::getId( NodeImpl::IdType _type, DOMStringImpl* _nsURI,
 
 NodeImpl::Id DocumentImpl::getId( NodeImpl::IdType _type, DOMStringImpl *_nodeName, bool readonly, bool lookupHTML, int *pExceptioncode)
 {
-     return getId(_type, 0, 0, _nodeName, readonly, lookupHTML, pExceptioncode);
+     return getId(_type, nullptr, nullptr, _nodeName, readonly, lookupHTML, pExceptioncode);
 }
 
 DOMString DocumentImpl::getName( NodeImpl::IdType _type, NodeImpl::Id _id ) const
@@ -1949,7 +1949,7 @@ DOMString DocumentImpl::getName( NodeImpl::IdType _type, NodeImpl::Id _id ) cons
         if ( _id == defaultNamespace )
             return DOMString();
         map = m_namespaceMap;
-        lookup = 0;
+        lookup = nullptr;
         break;
     default:
         return DOMString();;
@@ -2023,7 +2023,7 @@ void DocumentImpl::removeStyleSheet(StyleSheetImpl *sheet, int *exceptioncode)
         if (m_addedStyleSheets->styleSheets.count() == 0) {
             bool reset = m_addedStyleSheets->hasOneRef();
             m_addedStyleSheets->deref();
-            if (reset) m_addedStyleSheets = 0;
+            if (reset) m_addedStyleSheets = nullptr;
         }
 
         // remove from main list, too
@@ -2078,7 +2078,7 @@ void DocumentImpl::recalcStyleSelector()
         bool canResetSheet = false;
 
         for (n = this; n; n = n->traverseNextNode()) {
-            StyleSheetImpl *sheet = 0;
+            StyleSheetImpl *sheet = nullptr;
 
             if (n->nodeType() == Node::PROCESSING_INSTRUCTION_NODE)
             {
@@ -2119,7 +2119,7 @@ void DocumentImpl::recalcStyleSelector()
                             title = l->getAttribute(ATTR_TITLE).string();
 
 			if ((autoselect || title != sheetUsed) && l->isDisabled()) {
-                            sheet = 0;
+                            sheet = nullptr;
                         } else if (!title.isEmpty() && !l->isAlternate() && sheetUsed.isEmpty()) {
                             sheetUsed = title;
                             l->setDisabled(false);
@@ -2139,7 +2139,7 @@ void DocumentImpl::recalcStyleSelector()
 
                 if ( !title.isEmpty() ) {
                     if ( title != sheetUsed )
-                        sheet = 0; // don't use it
+                        sheet = nullptr; // don't use it
 
                     title = title.replace('&',  "&&");
 
@@ -2396,13 +2396,13 @@ EventImpl *DocumentImpl::createEvent(const DOMString &eventType, int &exceptionc
         return new EventImpl();
     else {
         exceptioncode = DOMException::NOT_SUPPORTED_ERR;
-        return 0;
+        return nullptr;
     }
 }
 
 CSSStyleDeclarationImpl *DocumentImpl::getOverrideStyle(ElementImpl* /*elt*/, DOMStringImpl* /*pseudoElt*/)
 {
-    return 0; // ###
+    return nullptr; // ###
 }
 
 void DocumentImpl::abort()
@@ -2414,7 +2414,7 @@ void DocumentImpl::abort()
 
     if (m_loadingXMLDoc)
 	m_loadingXMLDoc->deref(this);
-    m_loadingXMLDoc = 0;
+    m_loadingXMLDoc = nullptr;
 }
 
 void DocumentImpl::load(const DOMString &uri)
@@ -2473,9 +2473,9 @@ void DocumentImpl::setStyleSheet(const DOM::DOMString &url, const DOM::DOMString
 	tdeApp->exit_loop();
     }
 
-    assert(m_loadingXMLDoc != 0);
+    assert(m_loadingXMLDoc);
     m_loadingXMLDoc->deref(this);
-    m_loadingXMLDoc = 0;
+    m_loadingXMLDoc = nullptr;
 }
 
 void DocumentImpl::error(int err, const TQString &text)
@@ -2498,9 +2498,9 @@ void DocumentImpl::error(int err, const TQString &text)
     dispatchEvent(evt,exceptioncode,true);
     evt->deref();
 
-    assert(m_loadingXMLDoc != 0);
+    assert(m_loadingXMLDoc);
     m_loadingXMLDoc->deref(this);
-    m_loadingXMLDoc = 0;
+    m_loadingXMLDoc = nullptr;
 }
 
 void DocumentImpl::defaultEventHandler(EventImpl *evt)
@@ -2523,7 +2523,7 @@ void DocumentImpl::defaultEventHandler(EventImpl *evt)
             // currentTarget must be 0 in tdehtml for kjs_events to set "this" correctly.
             // (this is how we identify events dispatched to the window, like window.onmousedown)
             // ## currentTarget is unimplemented in IE, and is "window" in Mozilla (how? not a DOM node)
-            evt->setCurrentTarget(0);
+            evt->setCurrentTarget(nullptr);
             (*it).listener->handleEvent(ev);
 	}
     }
@@ -2556,7 +2556,7 @@ bool DocumentImpl::hasWindowEventListener(int id)
 
 EventListener *DocumentImpl::createHTMLEventListener(const TQString& code, const TQString& name, NodeImpl* node)
 {
-    return part() ? part()->createHTMLEventListener(code, name, node) : 0;
+    return part() ? part()->createHTMLEventListener(code, name, node) : nullptr;
 }
 
 void DocumentImpl::dispatchImageLoadEventSoon(HTMLImageElementImpl *image)
@@ -2621,13 +2621,13 @@ ElementImpl *DocumentImpl::ownerElement() const
 {
     TDEHTMLPart *childPart = part();
     if (!childPart)
-        return 0;
+        return nullptr;
     ChildFrame *childFrame = childPart->d->m_frame;
     if (!childFrame)
-        return 0;
+        return nullptr;
     RenderPart *renderPart = childFrame->m_frame;
     if (!renderPart)
-        return 0;
+        return nullptr;
     return static_cast<ElementImpl *>(renderPart->element());
 }
 
@@ -2667,7 +2667,7 @@ DOMString DocumentImpl::toString() const
 {
     DOMString result;
 
-    for (NodeImpl *child = firstChild(); child != NULL; child = child->nextSibling()) {
+    for (NodeImpl *child = firstChild(); child; child = child->nextSibling()) {
 	result += child->toString();
     }
 
@@ -2678,7 +2678,7 @@ DOMString DocumentImpl::toString() const
 TDEHTMLPart* DOM::DocumentImpl::part() const
 {
     // ### TODO: make this independent from a TDEHTMLView one day.
-    return view() ? view()->part() : 0;
+    return view() ? view()->part() : nullptr;
 }
 
 NodeListImpl::Cache* DOM::DocumentImpl::acquireCachedNodeListInfo(
@@ -2690,7 +2690,7 @@ NodeListImpl::Cache* DOM::DocumentImpl::acquireCachedNodeListInfo(
 
     //Check to see if we have this sort of item cached.
     NodeListImpl::Cache* cached =
-        (type == NodeListImpl::UNCACHEABLE) ? 0 : m_nodeListCache.find(key.hash());
+        (type == NodeListImpl::UNCACHEABLE) ? nullptr : m_nodeListCache.find(key.hash());
 
     if (cached) {
         if (cached->key == key) {
@@ -2763,7 +2763,7 @@ DOMString DocumentFragmentImpl::toString() const
 {
     DOMString result;
 
-    for (NodeImpl *child = firstChild(); child != NULL; child = child->nextSibling()) {
+    for (NodeImpl *child = firstChild(); child; child = child->nextSibling()) {
 	result += child->toString();
     }
 
@@ -2789,8 +2789,8 @@ DocumentTypeImpl::DocumentTypeImpl(DOMImplementationImpl *implementation, Docume
 {
     m_implementation->ref();
 
-    m_entities = 0;
-    m_notations = 0;
+    m_entities = nullptr;
+    m_notations = nullptr;
 
     // if doc is 0, it is not attached to a document and / or
     // therefore does not provide entities or notations. (DOM Level 3)
@@ -2860,12 +2860,12 @@ NodeImpl *DocumentTypeImpl::cloneNode ( bool /*deep*/ )
 {
     // Spec says cloning Document nodes is "implementation dependent"
     // so we do not support it...
-    return 0;
+    return nullptr;
 }
 
 DOMStringImpl* DocumentTypeImpl::textContent() const
 {
-    return 0;
+    return nullptr;
 }
     
 void DocumentTypeImpl::setTextContent( const DOMString&, int& )

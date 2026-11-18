@@ -116,7 +116,7 @@ Object XMLHttpRequestConstructorImp::construct(ExecState *exec, const List &)
   return Object(new XMLHttpRequest(exec, doc));
 }
 
-const ClassInfo XMLHttpRequest::info = { "XMLHttpRequest", 0, &XMLHttpRequestTable, 0 };
+const ClassInfo XMLHttpRequest::info = { "XMLHttpRequest", nullptr, &XMLHttpRequestTable, nullptr };
 
 
 /* Source for XMLHttpRequestTable.
@@ -239,11 +239,11 @@ XMLHttpRequest::XMLHttpRequest(ExecState *exec, const DOM::Document &d)
     doc(static_cast<DOM::DocumentImpl*>(d.handle())),
     async(true),
     contentType(TQString::null),
-    job(0),
+    job(nullptr),
     state(Uninitialized),
-    onReadyStateChangeListener(0),
-    onLoadListener(0),
-    decoder(0),
+    onReadyStateChangeListener(nullptr),
+    onLoadListener(nullptr),
+    decoder(nullptr),
     createdDocument(false),
     aborted(false)
 {
@@ -256,9 +256,9 @@ XMLHttpRequest::~XMLHttpRequest()
   if (onLoadListener)
     onLoadListener->deref();
   delete qObject;
-  qObject = 0;
+  qObject = nullptr;
   delete decoder;
-  decoder = 0;
+  decoder = nullptr;
 }
 
 void XMLHttpRequest::changeState(XMLHttpRequestState newState)
@@ -268,13 +268,13 @@ void XMLHttpRequest::changeState(XMLHttpRequestState newState)
 
     ref();
 
-    if (onReadyStateChangeListener != 0 && doc->view() && doc->view()->part()) {
+    if (onReadyStateChangeListener && doc->view() && doc->view()->part()) {
       DOM::Event ev = doc->view()->part()->document().createEvent("HTMLEvents");
       ev.initEvent("readystatechange", true, true);
       onReadyStateChangeListener->handleEvent(ev);
     }
 
-    if (state == Completed && onLoadListener != 0 && doc->view() && doc->view()->part()) {
+    if (state == Completed && onLoadListener && doc->view() && doc->view()->part()) {
       DOM::Event ev = doc->view()->part()->document().createEvent("HTMLEvents");
       ev.initEvent("load", true, true);
       onLoadListener->handleEvent(ev);
@@ -411,11 +411,11 @@ void XMLHttpRequest::send(const TQString& _body)
     data = KWQServeSynchronousRequest(tdehtml::Cache::loader(), doc->docLoader(), job, finalURL, headers);
 #else
     TQMap<TQString, TQString> metaData;
-    if ( NetAccess::synchronousRun( job, 0, &data, &finalURL, &metaData ) ) {
+    if ( NetAccess::synchronousRun( job, nullptr, &data, &finalURL, &metaData ) ) {
       headers = metaData[ "HTTP-Headers" ];
     }
 #endif
-    job = 0;
+    job = nullptr;
     processSyncLoadResults(data, finalURL, headers);
     return;
   }
@@ -443,10 +443,10 @@ void XMLHttpRequest::abort()
 {
   if (job) {
     job->kill();
-    job = 0;
+    job = nullptr;
   }
   delete decoder;
-  decoder = 0;
+  decoder = nullptr;
   aborted = true;
 }
 
@@ -599,14 +599,14 @@ void XMLHttpRequest::processSyncLoadResults(const TQByteArray &data, const KURL 
 
   slotData(0, bytes, len);
 #else
-  slotData(0, data);
+  slotData(nullptr, data);
 #endif
 
   if (aborted) {
     return;
   }
 
-  slotFinished(0);
+  slotFinished(nullptr);
 }
 
 void XMLHttpRequest::slotFinished(TDEIO::Job *)
@@ -617,11 +617,11 @@ void XMLHttpRequest::slotFinished(TDEIO::Job *)
 
   // make sure to forget about the job before emitting completed,
   // since changeState triggers JS code, which might e.g. call abort.
-  job = 0;
+  job = nullptr;
   changeState(Completed);
 
   delete decoder;
-  decoder = 0;
+  decoder = nullptr;
 }
 
 void XMLHttpRequest::slotRedirection(TDEIO::Job*, const KURL& url)
@@ -657,7 +657,7 @@ void XMLHttpRequest::slotData(TDEIO::Job*, const TQByteArray &_data)
   int len = (int)_data.size();
 #endif
 
-  if ( decoder == NULL ) {
+  if ( !decoder ) {
     int pos = responseHeaders.find("content-type:", 0, false);
 
     if ( pos > -1 ) {

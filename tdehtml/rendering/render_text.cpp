@@ -203,7 +203,7 @@ inline const RenderStyle *retrieveSelectionPseudoStyle(const RenderObject *obj)
 
     obj = obj->parent();
   }/*wend*/
-  return 0;
+  return nullptr;
 }
 
 void InlineTextBox::paintSelection(const Font *f, RenderText *text, TQPainter *p, RenderStyle* style, int tx, int ty, int startPos, int endPos, int deco)
@@ -658,7 +658,7 @@ int InlineTextBoxArray::findFirstMatching(Item d) const
     while ( n1 <= n2 ) {
 	int  res;
 	mid = (n1 + n2)/2;
-	if ( (*this)[mid] == 0 )			// null item greater
+	if (!(*this)[mid])			// null item greater
 	    res = -1;
 	else
 	    res = ((TQGVector*)this)->compareItems( d, (*this)[mid] );
@@ -755,7 +755,7 @@ bool RenderText::isTextFragment() const
 
 DOM::DOMStringImpl* RenderText::originalString() const
 {
-    return element() ? element()->string() : 0;
+    return element() ? element()->string() : nullptr;
 }
 
 InlineTextBox * RenderText::findInlineTextBox( int offset, int &pos, bool checkFirstLetter )
@@ -784,7 +784,7 @@ InlineTextBox * RenderText::findInlineTextBox( int offset, int &pos, bool checkF
 #endif
 
     if ( m_lines.isEmpty() )
-        return 0L;
+        return nullptr;
 
     // The text boxes don't resemble a contiguous coverage of the text, there
     // may be holes. Therefore, we snap to the nearest previous text box if
@@ -822,7 +822,7 @@ bool RenderText::nodeAtPoint(NodeInfo& info, int _x, int _y, int _tx, int _ty, H
 
     bool inside = false;
     if (style()->visibility() != HIDDEN) {
-        InlineTextBox *s = m_lines.count() ? m_lines[0] : 0;
+        InlineTextBox *s = m_lines.count() ? m_lines[0] : nullptr;
         int si = 0;
         while(s) {
             if((_y >=_ty + s->m_y) && (_y < _ty + s->m_y + s->m_height) &&
@@ -831,7 +831,7 @@ bool RenderText::nodeAtPoint(NodeInfo& info, int _x, int _y, int _tx, int _ty, H
                 break;
             }
 
-            s = si < (int) m_lines.count()-1 ? m_lines[++si] : 0;
+            s = si < (int) m_lines.count()-1 ? m_lines[++si] : nullptr;
         }
     }
 
@@ -844,8 +844,8 @@ bool RenderText::nodeAtPoint(NodeInfo& info, int _x, int _y, int _tx, int _ty, H
             info.setInnerNode(element());
 
             // Clear everything else.
-            info.setInnerNonSharedNode(0);
-            info.setURLElement(0);
+            info.setInnerNonSharedNode(nullptr);
+            info.setURLElement(nullptr);
         }
 
         if (!info.innerNode())
@@ -864,7 +864,7 @@ FindSelectionResult RenderText::checkSelectionPoint(int _x, int _y, int _tx, int
 //                     << " _tx=" << _tx << " _ty=" << _ty << endl;
 //kdDebug(6040) << renderName() << "::checkSelectionPoint x=" << xPos() << " y=" << yPos() << " w=" << width() << " h=" << height() << " m_lines.count=" << m_lines.count() << endl;
 
-    NodeImpl *lastNode = 0;
+    NodeImpl *lastNode = nullptr;
     int lastOffset = 0;
     FindSelectionResult lastResult = SelectionPointAfter;
 
@@ -1362,7 +1362,7 @@ const TQFontMetrics &RenderText::metrics(bool firstLine) const
 
 const Font *RenderText::htmlFont(bool firstLine) const
 {
-    const Font *f = 0;
+    const Font *f = nullptr;
     if( firstLine && hasFirstLine() ) {
 	RenderStyle *pseudoStyle  = style()->getPseudoStyle(RenderStyle::FIRST_LINE);
 	if ( pseudoStyle )
@@ -1509,7 +1509,7 @@ void RenderText::dump(TQTextStream &stream, const TQString &ind) const
 RenderTextFragment::RenderTextFragment(DOM::NodeImpl* _node, DOM::DOMStringImpl* _str,
                                        int startOffset, int endOffset)
 :RenderText(_node, _str->substring(startOffset, endOffset)),
-m_start(startOffset), m_end(endOffset), m_generatedContentStr(0)
+m_start(startOffset), m_end(endOffset), m_generatedContentStr(nullptr)
 {}
 
 RenderTextFragment::RenderTextFragment(DOM::NodeImpl* _node, DOM::DOMStringImpl* _str)
@@ -1537,7 +1537,7 @@ bool RenderTextFragment::isTextFragment() const
 
 DOM::DOMStringImpl* RenderTextFragment::originalString() const
 {
-    DOM::DOMStringImpl* result = 0;
+    DOM::DOMStringImpl* result = nullptr;
     if (element())
         result = element()->string();
     else

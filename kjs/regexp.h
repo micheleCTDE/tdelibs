@@ -49,7 +49,7 @@ namespace KJS {
     int flags() const { return flgs; }
     UString pattern() const { return pat; }
     bool isValid() const { return valid; }
-    UString match(const UString &s, int i, int *pos = 0, int **ovector = 0);
+    UString match(const UString &s, int i, int *pos = nullptr, int **ovector = nullptr);
     // test is unused. The JS spec says that RegExp.test should use
     // RegExp.exec, so it has to store $1 etc.
     // bool test(const UString &s, int i = -1);

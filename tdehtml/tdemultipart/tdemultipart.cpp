@@ -97,7 +97,7 @@ KMultiPart::KMultiPart( TQWidget *parentWidget, const char *widgetName,
                         TQObject *parent, const char *name, const TQStringList& )
     : KParts::ReadOnlyPart( parent, name )
 {
-    m_filter = 0L;
+    m_filter = nullptr;
 
     setInstance( KMultiPartFactory::instance() );
 
@@ -108,11 +108,11 @@ KMultiPart::KMultiPart( TQWidget *parentWidget, const char *widgetName,
 
     // We probably need to use m_extension to get the urlArgs in openURL...
 
-    m_part = 0L;
+    m_part = nullptr;
     m_isHTMLPart = false;
-    m_job = 0L;
+    m_job = nullptr;
     m_lineParser = new KLineParser;
-    m_tempFile = 0L;
+    m_tempFile = nullptr;
 
     m_timer = new TQTimer( this );
     connect( m_timer, TQ_SIGNAL( timeout() ), this, TQ_SLOT( slotProgressInfo() ) );
@@ -136,7 +136,7 @@ KMultiPart::~KMultiPart()
         delete m_tempFile;
     }
     delete m_filter;
-    m_filter = 0L;
+    m_filter = nullptr;
 }
 
 
@@ -147,7 +147,7 @@ void KMultiPart::startHeader()
     m_gzip = false;
     // just to be sure for now
     delete m_filter;
-    m_filter = 0L;
+    m_filter = nullptr;
 }
 
 
@@ -165,7 +165,7 @@ bool KMultiPart::openURL( const KURL &url )
 
     m_job = TDEIO::get( url, args.reload, false );
 
-    emit started( 0 /*m_job*/ ); // don't pass the job, it would interfer with our own infoMessage
+    emit started( nullptr /*m_job*/ ); // don't pass the job, it would interfer with our own infoMessage
 
     connect( m_job, TQ_SIGNAL( result( TDEIO::Job * ) ),
              this, TQ_SLOT( slotJobFinished( TDEIO::Job * ) ) );
@@ -314,7 +314,7 @@ void KMultiPart::setPart( const TQString& mimeType )
     delete m_part;
     // Try to find an appropriate viewer component
     m_part = KParts::ComponentFactory::createPartInstanceFromQuery<KParts::ReadOnlyPart>
-             ( m_mimeType, TQString::null, widget(), 0L, this, 0L );
+             ( m_mimeType, TQString::null, widget(), nullptr, this, nullptr );
     if ( !m_part ) {
         // TODO launch external app
         KMessageBox::error( widget(), i18n("No handler found for %1!").arg(m_mimeType) );
@@ -433,7 +433,7 @@ void KMultiPart::startOfData()
     if ( m_tempFile ) {
         m_tempFile->setAutoDelete( true );
         delete m_tempFile;
-        m_tempFile = 0;
+        m_tempFile = nullptr;
     }
     if ( m_isHTMLPart )
     {
@@ -499,7 +499,7 @@ void KMultiPart::endOfData()
             (void) m_part->openURL( url );
         }
         delete m_tempFile;
-        m_tempFile = 0L;
+        m_tempFile = nullptr;
     }
 }
 
@@ -553,7 +553,7 @@ void KMultiPart::slotJobFinished( TDEIO::Job *job )
 
         //TQTimer::singleShot( 0, this, TQ_SLOT( updateWindowCaption() ) );
     }
-    m_job = 0L;
+    m_job = nullptr;
 }
 
 void KMultiPart::slotProgressInfo()

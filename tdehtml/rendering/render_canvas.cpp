@@ -65,12 +65,12 @@ RenderCanvas::RenderCanvas(DOM::NodeImpl* node, TDEHTMLView *view)
     m_pageTop = 0;
     m_pageBottom = 0;
 
-    m_page = 0;
+    m_page = nullptr;
 
     m_maximalOutlineSize = 0;
 
-    m_selectionStart = 0;
-    m_selectionEnd = 0;
+    m_selectionStart = nullptr;
+    m_selectionEnd = nullptr;
     m_selectionStartPos = -1;
     m_selectionEndPos = -1;
 
@@ -675,12 +675,12 @@ void RenderCanvas::clearSelection(bool doRepaint)
     // set selection start & end to 0
     if (m_selectionStart)
         m_selectionStart->setIsSelectionBorder(false);
-    m_selectionStart = 0;
+    m_selectionStart = nullptr;
     m_selectionStartPos = -1;
 
     if (m_selectionEnd)
         m_selectionEnd->setIsSelectionBorder(false);
-    m_selectionEnd = 0;
+    m_selectionEnd = nullptr;
     m_selectionEndPos = -1;
 }
 

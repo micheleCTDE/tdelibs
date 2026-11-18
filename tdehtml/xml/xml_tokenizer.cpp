@@ -42,7 +42,7 @@ using namespace DOM;
 using namespace tdehtml;
 
 XMLIncrementalSource::XMLIncrementalSource()
-    : TQXmlInputSource(), m_pos( 0 ), m_unicode( 0 ),
+    : TQXmlInputSource(), m_pos( 0 ), m_unicode( nullptr ),
       m_finished( false )
 {
 }
@@ -395,8 +395,8 @@ XMLTokenizer::XMLTokenizer(DOM::DocumentImpl *_doc, TDEHTMLView *_view)
 {
     m_doc = _doc;
     m_view = _view;
-    m_scriptsIt = 0;
-    m_cachedScript = 0;
+    m_scriptsIt = nullptr;
+    m_cachedScript = nullptr;
     m_noErrors = true;
     m_reader.setContentHandler( &m_handler );
     m_reader.setLexicalHandler( &m_handler );
@@ -476,10 +476,10 @@ void XMLTokenizer::finish()
         NodeImpl     *h1 = doc->createElementNS(XHTML_NAMESPACE,"h1");
         NodeImpl       *headingText = doc->createTextNode(i18n("XML parsing error"));
         NodeImpl     *errorText = doc->createTextNode(m_handler.errorProtocol());
-        NodeImpl     *hr = 0;
-        NodeImpl     *pre = 0;
-        NodeImpl     *lineText = 0;
-        NodeImpl     *errorLocText = 0;
+        NodeImpl     *hr = nullptr;
+        NodeImpl     *pre = nullptr;
+        NodeImpl     *lineText = nullptr;
+        NodeImpl     *errorLocText = nullptr;
         if ( !line.isNull() ) {
             hr = doc->createElementNS(XHTML_NAMESPACE,"hr");
             pre = doc->createElementNS(XHTML_NAMESPACE,"pre");
@@ -593,7 +593,7 @@ void XMLTokenizer::notifyFinished(CachedObject *finishedObj)
     if (finishedObj == m_cachedScript) {
         DOMString scriptSource = m_cachedScript->script();
         m_cachedScript->deref(this);
-        m_cachedScript = 0;
+        m_cachedScript = nullptr;
         if (m_view)
             m_view->part()->executeScript(DOM::Node(), scriptSource.string());
         executeScripts();
@@ -602,7 +602,7 @@ void XMLTokenizer::notifyFinished(CachedObject *finishedObj)
 
 bool XMLTokenizer::isWaitingForScripts() const
 {
-    return m_cachedScript != 0;
+    return m_cachedScript != nullptr;
 }
 
 #include "xml_tokenizer.moc"

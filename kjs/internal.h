@@ -160,7 +160,7 @@ namespace KJS {
    */
   class LabelStack {
   public:
-    LabelStack(): tos(0L), iterationDepth(0), switchDepth(0) {}
+    LabelStack(): tos(nullptr), iterationDepth(0), switchDepth(0) {}
     ~LabelStack();
 
     LabelStack(const LabelStack &other);
@@ -208,7 +208,7 @@ namespace KJS {
   class SourceCode {
   public:
     SourceCode(int _sid)
-      : sid(_sid), interpreter(0), refcount(0), next(0) {}
+      : sid(_sid), interpreter(nullptr), refcount(0), next(nullptr) {}
 
     void ref() { refcount++; }
     void deref() { if (!--refcount) cleanup(); }
@@ -230,7 +230,7 @@ namespace KJS {
   class Parser {
   public:
     static FunctionBodyNode *parse(const UChar *code, unsigned int length, SourceCode **src,
-				   int *errLine = 0, UString *errMsg = 0);
+				   int *errLine = nullptr, UString *errMsg = nullptr);
 
     static FunctionBodyNode *progNode;
     static SourceCode *source;
@@ -372,7 +372,7 @@ namespace KJS {
   public:
 
     DebuggerImp() {
-      interps = 0;
+      interps = nullptr;
       isAborted = false;
     }
 

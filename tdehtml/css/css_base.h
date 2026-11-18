@@ -65,7 +65,7 @@ namespace DOM {
                 return this;
             if (m_parent)
                 return m_parent->namespaceForPrefix(prefix);
-            return 0;
+            return nullptr;
         }
     };
 
@@ -74,7 +74,7 @@ namespace DOM {
     {
     public:
 	CSSSelector()
-	    : tagHistory(0), simpleSelector(0), attr(0), tag(anyQName), relation( Descendant ),
+	    : tagHistory(nullptr), simpleSelector(nullptr), attr(0), tag(anyQName), relation( Descendant ),
 	      match( None ), nonCSSHint( false ), pseudoId( 0 ), _pseudoType(PseudoNotParsed)
         {}
 
@@ -194,7 +194,7 @@ namespace DOM {
     class StyleBaseImpl : public tdehtml::TreeShared<StyleBaseImpl>
     {
     public:
-	StyleBaseImpl()  { m_parent = 0; hasInlinedDecl = false; strictParsing = true; multiLength = false; }
+	StyleBaseImpl()  { m_parent = nullptr; hasInlinedDecl = false; strictParsing = true; multiLength = false; }
 	StyleBaseImpl(StyleBaseImpl *p) {
 	    m_parent = p; hasInlinedDecl = false;
 	    strictParsing = (m_parent ? m_parent->useStrictParsing() : true);
@@ -251,8 +251,8 @@ namespace DOM {
     class StyleListImpl : public StyleBaseImpl
     {
     public:
-	StyleListImpl() : StyleBaseImpl() { m_lstChildren = 0; }
-	StyleListImpl(StyleBaseImpl *parent) : StyleBaseImpl(parent) { m_lstChildren = 0; }
+	StyleListImpl() : StyleBaseImpl() { m_lstChildren = nullptr; }
+	StyleListImpl(StyleBaseImpl *parent) : StyleBaseImpl(parent) { m_lstChildren = nullptr; }
 	virtual ~StyleListImpl();
 
 	unsigned long length() const { return m_lstChildren->count(); }

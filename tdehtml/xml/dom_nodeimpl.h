@@ -59,7 +59,7 @@ class RegisteredEventListener;
 class EventImpl;
 
 struct RegisteredListenerList {
-    RegisteredListenerList() : listeners(0)
+    RegisteredListenerList() : listeners(nullptr)
     {}
 
     ~RegisteredListenerList();
@@ -197,7 +197,7 @@ public:
     {
         MouseEvent( int _button, MouseEventType _type,
                     const DOMString &_url = DOMString(), const DOMString& _target = DOMString(),
-                    NodeImpl *_innerNode = 0, NodeImpl *_innerNonSharedNode = 0)
+                    NodeImpl *_innerNode = nullptr, NodeImpl *_innerNonSharedNode = nullptr)
             {
                 button = _button; type = _type;
                 url = _url; target = _target;
@@ -309,7 +309,7 @@ public:
      *
      * see traversePreviousNode()
      */
-    NodeImpl *traverseNextNode(NodeImpl *stayWithin = 0) const;
+    NodeImpl *traverseNextNode(NodeImpl *stayWithin = nullptr) const;
 
     /**
      * Does a reverse pre-order traversal to find the node that comes before the current one in document order
@@ -490,7 +490,7 @@ class NodeBaseImpl : public NodeImpl
 {
 public:
     NodeBaseImpl(DocumentImpl *doc)
-        : NodeImpl(doc), _first(0), _last(0) {}
+        : NodeImpl(doc), _first(nullptr), _last(nullptr) {}
     virtual ~NodeBaseImpl();
 
     // DOM methods overridden from  parent classes
@@ -604,7 +604,7 @@ public:
 
     typedef Cache* CacheFactory();
 
-    NodeListImpl(NodeImpl* node, int type, CacheFactory* factory = 0);
+    NodeListImpl(NodeImpl* node, int type, CacheFactory* factory = nullptr);
     virtual ~NodeListImpl();
 
     // DOM methods & attributes for NodeList
@@ -688,7 +688,7 @@ public:
     virtual ~NamedNodeMapImpl();
 
     // DOM methods & attributes for NamedNodeMap
-    virtual NodeImpl *getNamedItem ( NodeImpl::Id id, bool nsAware = false, DOMStringImpl* qName = 0 ) const = 0;
+    virtual NodeImpl *getNamedItem ( NodeImpl::Id id, bool nsAware = false, DOMStringImpl* qName = nullptr ) const = 0;
     virtual Node removeNamedItem ( NodeImpl::Id id, bool nsAware, DOMStringImpl* qName, int &exceptioncode ) = 0;
     virtual Node setNamedItem ( NodeImpl* arg, bool nsAware, DOMStringImpl* qName, int &exceptioncode ) = 0;
 
@@ -712,7 +712,7 @@ public:
 
     // DOM methods & attributes for NamedNodeMap
 
-    virtual NodeImpl *getNamedItem ( NodeImpl::Id id, bool nsAware = false, DOMStringImpl* qName = 0 ) const;
+    virtual NodeImpl *getNamedItem ( NodeImpl::Id id, bool nsAware = false, DOMStringImpl* qName = nullptr ) const;
     virtual Node removeNamedItem ( NodeImpl::Id id, bool nsAware, DOMStringImpl* qName, int &exceptioncode );
     virtual Node setNamedItem ( NodeImpl* arg, bool nsAware, DOMStringImpl* qName, int &exceptioncode );
 

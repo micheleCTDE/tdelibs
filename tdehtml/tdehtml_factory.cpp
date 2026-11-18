@@ -56,13 +56,13 @@ extern "C" TDE_EXPORT void *init_libtdehtml()
     return new TDEHTMLFactory( true );
 }
 
-TDEHTMLFactory *TDEHTMLFactory::s_self = 0;
+TDEHTMLFactory *TDEHTMLFactory::s_self = nullptr;
 unsigned long int TDEHTMLFactory::s_refcnt = 0;
-TDEInstance *TDEHTMLFactory::s_instance = 0;
-TDEAboutData *TDEHTMLFactory::s_about = 0;
-TDEHTMLSettings *TDEHTMLFactory::s_settings = 0;
-TQPtrList<TDEHTMLPart> *TDEHTMLFactory::s_parts = 0;
-TQString *TDEHTMLSettings::avFamilies = 0;
+TDEInstance *TDEHTMLFactory::s_instance = nullptr;
+TDEAboutData *TDEHTMLFactory::s_about = nullptr;
+TDEHTMLSettings *TDEHTMLFactory::s_settings = nullptr;
+TQPtrList<TDEHTMLPart> *TDEHTMLFactory::s_parts = nullptr;
+TQString *TDEHTMLSettings::avFamilies = nullptr;
 
 TDEHTMLFactory::TDEHTMLFactory( bool clone )
 {
@@ -86,11 +86,11 @@ TDEHTMLFactory::~TDEHTMLFactory()
             delete s_parts;
         }
 
-        s_instance = 0;
-        s_about = 0;
-        s_settings = 0;
-        s_parts = 0;
-	TDEHTMLSettings::avFamilies = 0;
+        s_instance = nullptr;
+        s_about = nullptr;
+        s_settings = nullptr;
+        s_parts = nullptr;
+	TDEHTMLSettings::avFamilies = nullptr;
 
         // clean up static data
         tdehtml::CSSStyleSelector::clear();
@@ -137,7 +137,7 @@ void TDEHTMLFactory::deref()
     if ( !--s_refcnt && s_self )
     {
         delete s_self;
-        s_self = 0;
+        s_self = nullptr;
     }
 }
 
@@ -162,7 +162,7 @@ void TDEHTMLFactory::deregisterPart( TDEHTMLPart *part )
         if ( s_parts->isEmpty() )
         {
             delete s_parts;
-            s_parts = 0;
+            s_parts = nullptr;
         }
         deref();
     }
@@ -177,15 +177,15 @@ TDEInstance *TDEHTMLFactory::instance()
     s_about = new TDEAboutData( "tdehtml", I18N_NOOP( "TDEHTML" ), "4.0",
                               I18N_NOOP( "Embeddable HTML component" ),
                               TDEAboutData::License_LGPL );
-    s_about->addAuthor( "Lars Knoll", 0, "knoll@kde.org" );
-    s_about->addAuthor( "Antti Koivisto", 0, "koivisto@kde.org" );
-    s_about->addAuthor( "Waldo Bastian", 0, "bastian@kde.org" );
-    s_about->addAuthor( "Dirk Mueller", 0, "mueller@kde.org" );
-    s_about->addAuthor( "Peter Kelly", 0, "pmk@kde.org" );
-    s_about->addAuthor( "Torben Weis", 0, "weis@kde.org" );
-    s_about->addAuthor( "Martin Jones", 0, "mjones@kde.org" );
-    s_about->addAuthor( "Simon Hausmann", 0, "hausmann@kde.org" );
-    s_about->addAuthor( "Tobias Anton", 0, "anton@stud.fbi.fh-darmstadt.de" );
+    s_about->addAuthor( "Lars Knoll", nullptr, "knoll@kde.org" );
+    s_about->addAuthor( "Antti Koivisto", nullptr, "koivisto@kde.org" );
+    s_about->addAuthor( "Waldo Bastian", nullptr, "bastian@kde.org" );
+    s_about->addAuthor( "Dirk Mueller", nullptr, "mueller@kde.org" );
+    s_about->addAuthor( "Peter Kelly", nullptr, "pmk@kde.org" );
+    s_about->addAuthor( "Torben Weis", nullptr, "weis@kde.org" );
+    s_about->addAuthor( "Martin Jones", nullptr, "mjones@kde.org" );
+    s_about->addAuthor( "Simon Hausmann", nullptr, "hausmann@kde.org" );
+    s_about->addAuthor( "Tobias Anton", nullptr, "anton@stud.fbi.fh-darmstadt.de" );
 
     s_instance = new TDEInstance( s_about );
   }

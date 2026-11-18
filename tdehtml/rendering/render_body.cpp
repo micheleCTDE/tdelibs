@@ -57,7 +57,7 @@ void RenderBody::paintBoxDecorations(PaintInfo& paintInfo, int _tx, int _ty)
 {
     //kdDebug( 6040 ) << renderName() << "::paintDecorations()" << endl;
     TQColor bgColor;
-    const BackgroundLayer *bgLayer = 0;
+    const BackgroundLayer *bgLayer = nullptr;
 
     if( parent()->style()->hasBackground() ) {
         // the root element already has a non-transparent background of its own

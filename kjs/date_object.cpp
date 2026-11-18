@@ -275,7 +275,7 @@ static void fillStructuresUsingDateArgs(ExecState *exec, const List &args, int m
 
 // ------------------------------ DateInstanceImp ------------------------------
 
-const ClassInfo DateInstanceImp::info = {"Date", 0, 0, 0};
+const ClassInfo DateInstanceImp::info = {"Date", nullptr, nullptr, nullptr};
 
 DateInstanceImp::DateInstanceImp(ObjectImp *proto)
   : ObjectImp(proto)
@@ -284,7 +284,7 @@ DateInstanceImp::DateInstanceImp(ObjectImp *proto)
 
 // ------------------------------ DatePrototypeImp -----------------------------
 
-const ClassInfo DatePrototypeImp::info = {"Date", &DateInstanceImp::info, &dateTable, 0};
+const ClassInfo DatePrototypeImp::info = {"Date", &DateInstanceImp::info, &dateTable, nullptr};
 
 /* Source for date_object.lut.h
    We use a negative ID to denote the "UTC" variant.
@@ -386,9 +386,9 @@ Value DateProtoFuncImp::call(ExecState *exec, Object &thisObj, const List &args)
   UString s;
   const int bufsize=100;
   char timebuffer[bufsize];
-  CString oldlocale = setlocale(LC_TIME,NULL);
+  CString oldlocale = setlocale(LC_TIME,nullptr);
   if (!oldlocale.c_str())
-    oldlocale = setlocale(LC_ALL, NULL);
+    oldlocale = setlocale(LC_ALL, nullptr);
   Value v = thisObj.internalValue();
   double milli = v.toNumber(exec);
   // special case: time value is NaN
@@ -631,7 +631,7 @@ Object DateObjectImp::construct(ExecState *exec, const List &args)
     double utc = floor((double)timebuffer.time * 1000.0 + (double)timebuffer.millitm);
 #else
     struct timeval tv;
-    gettimeofday(&tv, 0L);
+    gettimeofday(&tv, nullptr);
     double utc = floor((double)tv.tv_sec * 1000.0 + (double)tv.tv_usec / 1000.0);
 #endif
     value = utc;
@@ -683,7 +683,7 @@ Value DateObjectImp::call(ExecState* /*exec*/, Object &/*thisObj*/, const List &
 #ifdef KJS_VERBOSE
   fprintf(stderr,"DateObjectImp::call - current time\n");
 #endif
-  time_t t = time(0L);
+  time_t t = time(nullptr);
   // FIXME: not threadsafe
   struct tm *tm = localtime(&t);
   return String(formatDate(*tm) + " " + formatTime(*tm));

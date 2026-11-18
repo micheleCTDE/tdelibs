@@ -53,13 +53,13 @@ Decoder::Decoder()
     // latin1
     m_codec = TQTextCodec::codecForMib(4);
     m_decoder = m_codec->makeDecoder();
-    enc = 0;
+    enc = nullptr;
     m_type = DefaultEncoding;
     body = false;
     beginning = true;
     visualRTL = false;
     m_autoDetectLanguage = SemiautomaticDetection;
-    kc = NULL;
+    kc = nullptr;
 }
 
 Decoder::~Decoder()
@@ -99,14 +99,14 @@ void Decoder::setEncoding(const char *_encoding, EncodingType type)
     bool b;
     TQTextCodec *codec = TDEGlobal::charsets()->codecForName(enc, b);
     if (!b)
-        codec = 0;
+        codec = nullptr;
 
     if (type == EncodingFromMetaTag || type  == EncodingFromXMLHeader) {
         //Sometimes the codec specified is absurd, i.e. UTF-16 despite
         //us decoding a meta tag as ASCII. In that case, ignore it.
         if (codec &&
             (codec->mibEnum() == 1000)) //UTF16 or similar.
-                codec = 0;
+                codec = nullptr;
     }
 
     if (codec && codec->mibEnum() == 11)  {
@@ -249,13 +249,13 @@ TQString Decoder::decode(const char *data, int len)
                     (nul_count_even == 5 && nul_count_odd == 0))
                     autoDetectedEncoding = "ISO-10646-UCS-2";
                 else
-                    autoDetectedEncoding = 0;
+                    autoDetectedEncoding = nullptr;
             } else {
-                autoDetectedEncoding = 0;
+                autoDetectedEncoding = nullptr;
             }
 
             // If we found a BOM, use the encoding it implies.
-            if (autoDetectedEncoding != 0) {
+            if (autoDetectedEncoding) {
                 m_type = AutoDetectedEncoding;
                 m_codec = TQTextCodec::codecForName(autoDetectedEncoding);
                 assert(m_codec);
@@ -488,7 +488,7 @@ TQString Decoder::decode(const char *data, int len)
         case Decoder::Thai:
         case Decoder::Unicode:
             // huh. somethings broken in this code ### FIXME
-            enc = 0; //Reset invalid codec we tried, so we get back to latin1 fallback.
+            enc = nullptr; //Reset invalid codec we tried, so we get back to latin1 fallback.
             break;
         }
 

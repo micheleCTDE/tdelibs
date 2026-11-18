@@ -223,7 +223,7 @@ NodeImpl *HTMLCollectionImpl::item ( unsigned long index ) const
     long                          sectionIndex;
     HTMLTableSectionElementImpl*  section;
 
-    NodeImpl* found = 0;
+    NodeImpl* found = nullptr;
     if (table->findRowSection(index, section, sectionIndex)) {
         HTMLCollectionImpl rows(section, TSECTION_ROWS);
         found = rows.item(sectionIndex);
@@ -278,7 +278,7 @@ NodeImpl *HTMLCollectionImpl::nextNamedItem( const DOMString &name ) const
         if (checkForNameMatch(candidate, name))
             return candidate;
     }
-    return 0;
+    return nullptr;
 }
 
 TQValueList<NodeImpl*> HTMLCollectionImpl::namedItems( const DOMString &name ) const
@@ -340,7 +340,7 @@ NodeImpl *HTMLFormCollectionImpl::item( unsigned long index ) const
                 --dist;
         }
     }
-    return 0;
+    return nullptr;
 }
 
 unsigned long HTMLFormCollectionImpl::calcLength(NodeImpl *start) const
@@ -381,7 +381,7 @@ NodeImpl *HTMLFormCollectionImpl::nextNamedItem( const DOMString &name ) const
 
     //If we got this far, we may need to start looking through the images,
     //but only if no input tags were matched
-    if (foundInput) return 0;
+    if (foundInput) return nullptr;
 
     TQPtrList<HTMLImageElementImpl>& il = static_cast<HTMLFormElementImpl*>( m_refNode )->imgElements;
     for ( ; currentNameImgPos < il.count(); ++currentNameImgPos )
@@ -395,7 +395,7 @@ NodeImpl *HTMLFormCollectionImpl::nextNamedItem( const DOMString &name ) const
         }
     }
 
-    return 0;
+    return nullptr;
 }
 
 // -------------------------------------------------------------------------

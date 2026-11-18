@@ -454,7 +454,7 @@ void HTMLElementImpl::removeCSSProperty(int id)
 DOMString HTMLElementImpl::innerHTML() const
 {
     TQString result; //Use TQString to accumulate since DOMString is poor for appends
-    for (NodeImpl *child = firstChild(); child != NULL; child = child->nextSibling()) {
+    for (NodeImpl *child = firstChild(); child; child = child->nextSibling()) {
         DOMString kid = child->toString();
         result += TQConstString(kid.unicode(), kid.length()).string();
     }
@@ -475,7 +475,7 @@ DOMString HTMLElementImpl::innerText() const
         else if(n->nextSibling())
             n = n->nextSibling();
         else {
-            NodeImpl *next = 0;
+            NodeImpl *next = nullptr;
             while(!next) {
                 n = n->parentNode();
                 if(!n || n == (NodeImpl *)this ) goto end;

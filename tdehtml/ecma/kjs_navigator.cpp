@@ -137,11 +137,11 @@ namespace KJS {
 }
 
 
-TQPtrList<PluginBase::PluginInfo> *KJS::PluginBase::plugins = 0;
-TQPtrList<PluginBase::MimeClassInfo> *KJS::PluginBase::mimes = 0;
+TQPtrList<PluginBase::PluginInfo> *KJS::PluginBase::plugins = nullptr;
+TQPtrList<PluginBase::MimeClassInfo> *KJS::PluginBase::mimes = nullptr;
 int KJS::PluginBase::m_refCount = 0;
 
-const ClassInfo Navigator::info = { "Navigator", 0, &NavigatorTable, 0 };
+const ClassInfo Navigator::info = { "Navigator", nullptr, &NavigatorTable, nullptr };
 /*
 @begin NavigatorTable 12
   appCodeName	Navigator::AppCodeName	DontDelete|ReadOnly
@@ -358,15 +358,15 @@ PluginBase::~PluginBase()
     if ( m_refCount==0 ) {
         delete plugins;
         delete mimes;
-        plugins = 0;
-        mimes = 0;
+        plugins = nullptr;
+        mimes = nullptr;
     }
 }
 
 
 /*******************************************************************/
 
-const ClassInfo Plugins::info = { "PluginArray", 0, &PluginsTable, 0 };
+const ClassInfo Plugins::info = { "PluginArray", nullptr, &PluginsTable, nullptr };
 /*
 @begin PluginsTable 4
   length	Plugins_Length  	DontDelete|ReadOnly
@@ -407,7 +407,7 @@ Value Plugins::get(ExecState *exec, const Identifier &propertyName) const
 Value Plugins::pluginByName( ExecState* exec, const TQString& name ) const
 {
   Q_ASSERT(plugins);
-  for ( PluginInfo *pl = plugins->first(); pl!=0; pl = plugins->next() ) {
+  for ( PluginInfo *pl = plugins->first(); pl; pl = plugins->next() ) {
     if ( pl->name == name )
       return Value( new Plugin( exec, pl ) );
   }
@@ -452,7 +452,7 @@ Value PluginsFunc::tryCall(ExecState *exec, Object &thisObj, const List &args)
 
 /*******************************************************************/
 
-const ClassInfo MimeTypes::info = { "MimeTypeArray", 0, &MimeTypesTable, 0 };
+const ClassInfo MimeTypes::info = { "MimeTypeArray", nullptr, &MimeTypesTable, nullptr };
 /*
 @begin MimeTypesTable 3
   length	MimeTypes_Length  	DontDelete|ReadOnly
@@ -493,7 +493,7 @@ Value MimeTypes::mimeTypeByName( ExecState* exec, const TQString& name ) const
 {
   //kdDebug(6070) << "MimeTypes[" << name << "]" << endl;
   Q_ASSERT(mimes);
-  for ( MimeClassInfo *m = mimes->first(); m!=0; m = mimes->next() ) {
+  for ( MimeClassInfo *m = mimes->first(); m; m = mimes->next() ) {
     if ( m->type == name )
       return Value( new MimeType( exec, m ) );
   }
@@ -534,7 +534,7 @@ Value MimeTypesFunc::tryCall(ExecState *exec, Object &thisObj, const List &args)
 }
 
 /************************************************************************/
-const ClassInfo Plugin::info = { "Plugin", 0, &PluginTable, 0 };
+const ClassInfo Plugin::info = { "Plugin", nullptr, &PluginTable, nullptr };
 /*
 @begin PluginTable 7
   name  	Plugin_Name	  	DontDelete|ReadOnly
@@ -576,7 +576,7 @@ Value Plugin::get(ExecState *exec, const Identifier &propertyName) const
 Value Plugin::mimeByName(ExecState* exec, const TQString& name) const
 {
   for ( PluginBase::MimeClassInfo *m = m_info->mimes.first();
-        m != 0; m = m_info->mimes.next() ) {
+        m != nullptr; m = m_info->mimes.next() ) {
     if ( m->type == name )
       return Value(new MimeType(exec, m));
   }
@@ -624,7 +624,7 @@ Value PluginFunc::tryCall(ExecState *exec, Object &thisObj, const List &args)
 
 /*****************************************************************************/
 
-const ClassInfo MimeType::info = { "MimeType", 0, &MimeTypeTable, 0 };
+const ClassInfo MimeType::info = { "MimeType", nullptr, &MimeTypeTable, nullptr };
 /*
 @begin MimeTypeTable 4
   description  	MimeType_Description    	DontDelete|ReadOnly

@@ -375,7 +375,7 @@ NodeImpl::Id HTMLObjectElementImpl::id() const
 
 HTMLFormElementImpl *HTMLObjectElementImpl::form() const
 {
-  return 0;
+  return nullptr;
 }
 
 void HTMLObjectElementImpl::parseAttribute(AttributeImpl *attr)
@@ -419,12 +419,12 @@ void HTMLObjectElementImpl::parseAttribute(AttributeImpl *attr)
 
 DocumentImpl* HTMLObjectElementImpl::contentDocument() const
 {
-    if ( !m_render ) return 0;
-    if ( !m_render->isWidget() ) return 0;
+    if ( !m_render ) return nullptr;
+    if ( !m_render->isWidget() ) return nullptr;
     TQWidget* widget = static_cast<RenderWidget*>( m_render )->widget();
     if( widget && ::tqt_cast<TDEHTMLView*>( widget ) )
         return static_cast<TDEHTMLView*>( widget )->part()->xmlDocImpl();
-    return 0;
+    return nullptr;
 }
 
 void HTMLObjectElementImpl::attach()

@@ -55,7 +55,7 @@ public:
   KJSProxy() { m_handlerLineno = 0; }
   virtual ~KJSProxy() { }
   virtual TQVariant evaluate(TQString filename, int baseLine, const TQString &, const DOM::Node &n,
-			    KJS::Completion *completion = 0) = 0;
+			    KJS::Completion *completion = nullptr) = 0;
   virtual void clear() = 0;
   virtual DOM::EventListener *createHTMLEventHandler(TQString sourceUrl, TQString name, TQString code, DOM::NodeImpl* node) = 0;
   virtual void finishedWithEvent(const DOM::Event &event) = 0;

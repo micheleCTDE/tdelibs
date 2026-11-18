@@ -56,7 +56,7 @@ namespace KJS {
 */
     struct PropertyMapHashTableEntry
     {
-        PropertyMapHashTableEntry() : key(0) { }
+        PropertyMapHashTableEntry() : key(nullptr) { }
         UString::Rep *key;
         ValueImp *value;
         int attributes;

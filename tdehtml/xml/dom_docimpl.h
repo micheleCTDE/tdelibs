@@ -117,8 +117,8 @@ public:
     HTMLDocumentImpl* createHTMLDocument( const DOMString& title);
 
     // Other methods (not part of DOM)
-    DocumentImpl *createDocument( TDEHTMLView *v = 0 );
-    HTMLDocumentImpl *createHTMLDocument( TDEHTMLView *v = 0 );
+    DocumentImpl *createDocument( TDEHTMLView *v = nullptr );
+    HTMLDocumentImpl *createHTMLDocument( TDEHTMLView *v = nullptr );
 
     // Returns the static instance of this class - only one instance of this class should
     // ever be present, and is used as a factory method for creating DocumentImpl objects
@@ -195,8 +195,8 @@ public:
 
     DOMImplementationImpl *implementation() const;
     ElementImpl *documentElement() const;
-    virtual ElementImpl *createElement ( const DOMString &tagName, int* pExceptioncode = 0 );
-    virtual AttrImpl *createAttribute( const DOMString &tagName, int* pExceptioncode = 0 );
+    virtual ElementImpl *createElement ( const DOMString &tagName, int* pExceptioncode = nullptr );
+    virtual AttrImpl *createAttribute( const DOMString &tagName, int* pExceptioncode = nullptr );
     DocumentFragmentImpl *createDocumentFragment ();
     TextImpl *createTextNode ( DOMStringImpl* data ) { return new TextImpl( docPtr(), data); }
     TextImpl *createTextNode ( const TQString& data )
@@ -207,9 +207,9 @@ public:
     EntityReferenceImpl *createEntityReference ( const DOMString &name );
     NodeImpl *importNode( NodeImpl *importedNode, bool deep, int &exceptioncode );
     virtual ElementImpl *createElementNS ( const DOMString &_namespaceURI, const DOMString &_qualifiedName,
-                                           int* pExceptioncode = 0 );
+                                           int* pExceptioncode = nullptr );
     virtual AttrImpl *createAttributeNS( const DOMString &_namespaceURI, const DOMString &_qualifiedName,
-                                           int* pExceptioncode = 0 );
+                                           int* pExceptioncode = nullptr );
     ElementImpl *getElementById ( const DOMString &elementId ) const;
 
     // Actually part of HTMLDocument, but used for giving XML documents a window title as well
@@ -385,9 +385,9 @@ public:
     virtual NodeImpl *cloneNode ( bool deep );
 
     NodeImpl::Id getId( NodeImpl::IdType _type, DOMStringImpl* _nsURI, DOMStringImpl *_localName,
-                        DOMStringImpl *_prefix, bool readonly, bool lookupHTML, int *pExceptioncode = 0);
+                        DOMStringImpl *_prefix, bool readonly, bool lookupHTML, int *pExceptioncode = nullptr);
     NodeImpl::Id getId( NodeImpl::IdType _type, DOMStringImpl *_nodeName, bool readonly, bool lookupHTML,
-                                      int *pExceptioncode = 0);
+                                      int *pExceptioncode = nullptr);
     DOMString getName( NodeImpl::IdType _type, NodeImpl::Id _id ) const;
 
     StyleSheetListImpl* styleSheets() { return m_styleSheets; };
@@ -397,8 +397,8 @@ public:
     void setSelectedStylesheetSet(const DOMString&);
     void setPreferredStylesheetSet(const DOMString& s) { m_preferredStylesheetSet = s; }
 
-    void addStyleSheet(StyleSheetImpl *, int *exceptioncode = 0);
-    void removeStyleSheet(StyleSheetImpl *, int *exceptioncode = 0);
+    void addStyleSheet(StyleSheetImpl *, int *exceptioncode = nullptr);
+    void removeStyleSheet(StyleSheetImpl *, int *exceptioncode = nullptr);
 
     TQStringList availableStyleSheets() const { return m_availableSheets; }
 

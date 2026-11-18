@@ -185,7 +185,7 @@ void tdehtml::ChildFrame::liveConnectEvent(const unsigned long, const TQString &
     if (m_jscript) {
         // we have a jscript => a part in an iframe
         KJS::Completion cmp;
-        m_jscript->evaluate(TQString(), 1, script, 0L, &cmp);
+        m_jscript->evaluate(TQString(), 1, script, nullptr, &cmp);
     } else
         part->executeScript(m_frame->element(), script);
 }
@@ -205,7 +205,7 @@ TDEHTMLFrameList::Iterator TDEHTMLFrameList::find( const TQString &name )
 TDEHTMLPart::TDEHTMLPart( TQWidget *parentWidget, const char *widgetname, TQObject *parent, const char *name, GUIProfile prof )
 : KParts::ReadOnlyPart( parent, name )
 {
-    d = 0;
+    d = nullptr;
     TDEHTMLFactory::registerPart( this );
     setInstance(  TDEHTMLFactory::instance(), prof == BrowserViewGUI && !parentPart() );
     // TODO KDE4 - don't load plugins yet
@@ -216,7 +216,7 @@ TDEHTMLPart::TDEHTMLPart( TQWidget *parentWidget, const char *widgetname, TQObje
 TDEHTMLPart::TDEHTMLPart( TDEHTMLView *view, TQObject *parent, const char *name, GUIProfile prof )
 : KParts::ReadOnlyPart( parent, name )
 {
-    d = 0;
+    d = nullptr;
     TDEHTMLFactory::registerPart( this );
     setInstance(  TDEHTMLFactory::instance(), prof == BrowserViewGUI && !parentPart() );
     // TODO KDE4 - don't load plugins yet
@@ -241,13 +241,13 @@ void TDEHTMLPart::init( TDEHTMLView *view, GUIProfile prof )
   d->m_extension = new TDEHTMLPartBrowserExtension( this, "TDEHTMLBrowserExtension" );
   d->m_hostExtension = new TDEHTMLPartBrowserHostExtension( this );
   d->m_statusBarExtension = new KParts::StatusBarExtension( this );
-  d->m_statusBarIconLabel = 0L;
-  d->m_statusBarPopupLabel = 0L;
+  d->m_statusBarIconLabel = nullptr;
+  d->m_statusBarPopupLabel = nullptr;
   d->m_openableSuppressedPopups = 0;
 
   d->m_bSecurityInQuestion = false;
-  d->m_paLoadImages = 0;
-  d->m_paDebugScript = 0;
+  d->m_paLoadImages = nullptr;
+  d->m_paDebugScript = nullptr;
   d->m_bMousePressed = false;
   d->m_bRightMousePressed = false;
   d->m_bCleared = false;
@@ -273,7 +273,7 @@ void TDEHTMLPart::init( TDEHTMLView *view, GUIProfile prof )
   d->m_paSetEncoding = new TDEActionMenu( i18n( "Set &Encoding" ), "charset", actionCollection(), "setEncoding" );
   d->m_paSetEncoding->setDelayed( false );
 
-  d->m_automaticDetection = new TDEPopupMenu( 0L );
+  d->m_automaticDetection = new TDEPopupMenu( nullptr );
 
   d->m_automaticDetection->insertItem( i18n( "Semi-Automatic" ), 0 );
   d->m_automaticDetection->insertItem( i18n( "Arabic" ), 1 );
@@ -481,11 +481,11 @@ TDEHTMLPart::~TDEHTMLPart()
     delete d->m_statusBarPopupLabel;
   }
 
-  d->m_find = 0; // deleted by its parent, the view.
+  d->m_find = nullptr; // deleted by its parent, the view.
 
   if ( d->m_manager )
   {
-    d->m_manager->setActivePart( 0 );
+    d->m_manager->setActivePart( nullptr );
     // We specify "this" as parent qobject for d->manager, so no need to delete it.
   }
 
@@ -508,17 +508,17 @@ TDEHTMLPart::~TDEHTMLPart()
   {
     d->m_view->hide();
     d->m_view->viewport()->hide();
-    d->m_view->m_part = 0;
+    d->m_view->m_part = nullptr;
   }
 
   // Have to delete this here since we forward declare it in tdehtmlpart_p and
   // at least some compilers won't call the destructor in this case.
   delete d->m_jsedlg;
-  d->m_jsedlg = 0;
+  d->m_jsedlg = nullptr;
 
   if (!parentPart()) // only delete d->m_frame if the top tdehtml_part closes
       delete d->m_frame;
-  delete d; d = 0;
+  delete d; d = nullptr;
   TDEHTMLFactory::deregisterPart( this );
 }
 
@@ -556,7 +556,7 @@ bool TDEHTMLPart::restoreURL( const KURL &url )
 
   TDEHTMLPageCache::self()->fetchData( d->m_cacheId, this, TQ_SLOT(slotRestoreData(const TQByteArray &)));
 
-  emit started( 0L );
+  emit started( nullptr );
 
   return true;
 }
@@ -618,7 +618,7 @@ bool TDEHTMLPart::openURL( const KURL &url )
     } else if (d->m_statusBarUALabel) {
       d->m_statusBarExtension->removeStatusBarItem(d->m_statusBarUALabel);
       delete d->m_statusBarUALabel;
-      d->m_statusBarUALabel = 0L;
+      d->m_statusBarUALabel = nullptr;
     }
   }
 
@@ -645,7 +645,7 @@ bool TDEHTMLPart::openURL( const KURL &url )
     {
         kdDebug( 6050 ) << "TDEHTMLPart::openURL, jumping to anchor. m_url = " << url.url() << endl;
         m_url = url;
-        emit started( 0L );
+        emit started( nullptr );
 
         if ( !gotoAnchor( url.encodedHtmlRef()) )
           gotoAnchor( url.htmlRef() );
@@ -686,7 +686,7 @@ bool TDEHTMLPart::openURL( const KURL &url )
   // copy to m_workingURL after fixing m_url above
   d->m_workingURL = m_url;
 
-  args.metaData().insert("main_frame_request", parentPart() == 0 ? "TRUE" : "FALSE" );
+  args.metaData().insert("main_frame_request", parentPart() ? "FALSE" : "TRUE" );
   args.metaData().insert("ssl_parent_ip", d->m_ssl_parent_ip);
   args.metaData().insert("ssl_parent_cert", d->m_ssl_parent_cert);
   args.metaData().insert("PropagateHttpHeader", "true");
@@ -761,7 +761,7 @@ bool TDEHTMLPart::openURL( const KURL &url )
     connect( job, TQ_SIGNAL( result( TDEIO::Job * ) ),
              this, TQ_SLOT( slotUserSheetStatDone( TDEIO::Job * ) ) );
   }
-  emit started( 0L );
+  emit started( nullptr );
 
   return true;
 }
@@ -772,7 +772,7 @@ bool TDEHTMLPart::closeURL()
   {
     TDEHTMLPageCache::self()->cancelEntry(d->m_cacheId);
     d->m_job->kill();
-    d->m_job = 0;
+    d->m_job = nullptr;
   }
 
   if ( d->m_doc && d->m_doc->isHTMLDocument() ) {
@@ -853,7 +853,7 @@ DOM::HTMLDocument TDEHTMLPart::htmlDocument() const
   if (d->m_doc && d->m_doc->isHTMLDocument())
     return static_cast<HTMLDocumentImpl*>(d->m_doc);
   else
-    return static_cast<HTMLDocumentImpl*>(0);
+    return DOM::HTMLDocument(static_cast<HTMLDocumentImpl *>(nullptr));
 }
 
 DOM::Document TDEHTMLPart::document() const
@@ -875,7 +875,7 @@ TQString TDEHTMLPart::documentSource() const
   } else
   {
     TQString tmpFile;
-    if( TDEIO::NetAccess::download( m_url, tmpFile, NULL ) )
+    if( TDEIO::NetAccess::download( m_url, tmpFile, nullptr ) )
     {
       TQFile f( tmpFile );
       if ( f.open( IO_ReadOnly ) )
@@ -917,7 +917,7 @@ KJS::Interpreter *TDEHTMLPart::jScriptInterpreter()
 {
   KJSProxy *proxy = jScript();
   if (!proxy || proxy->paused())
-    return 0;
+    return nullptr;
 
   return proxy->interpreter();
 }
@@ -996,7 +996,7 @@ static bool createJScript(tdehtml::ChildFrame *frame)
 
 KJSProxy *TDEHTMLPart::jScript()
 {
-  if (!jScriptEnabled()) return 0;
+  if (!jScriptEnabled()) return nullptr;
 
   if ( !d->m_frame ) {
       TDEHTMLPart * p = parentPart();
@@ -1013,11 +1013,11 @@ KJSProxy *TDEHTMLPart::jScript()
               }
       }
       if ( !d->m_frame )
-        return 0;
+        return nullptr;
   }
   if ( !d->m_frame->m_jscript )
     if (!createJScript(d->m_frame))
-      return 0;
+      return nullptr;
   if (d->m_bJScriptDebugEnabled)
     d->m_frame->m_jscript->setDebugEnabled(true);
 
@@ -1064,7 +1064,7 @@ TQVariant TDEHTMLPart::crossFrameExecuteScript(const TQString& target,  const TQ
 
 KJSErrorDlg *TDEHTMLPart::jsErrorExtension() {
   if (!d->m_settings->jsErrorsEnabled()) {
-    return 0L;
+    return nullptr;
   }
 
   if (parentPart()) {
@@ -1098,13 +1098,13 @@ void TDEHTMLPart::removeJSErrorExtension() {
     parentPart()->removeJSErrorExtension();
     return;
   }
-  if (d->m_statusBarJSErrorLabel != 0) {
+  if (d->m_statusBarJSErrorLabel) {
     d->m_statusBarExtension->removeStatusBarItem( d->m_statusBarJSErrorLabel );
     delete d->m_statusBarJSErrorLabel;
-    d->m_statusBarJSErrorLabel = 0;
+    d->m_statusBarJSErrorLabel = nullptr;
   }
   delete d->m_jsedlg;
-  d->m_jsedlg = 0;
+  d->m_jsedlg = nullptr;
 }
 
 void TDEHTMLPart::disableJSErrorExtension() {
@@ -1118,7 +1118,7 @@ void TDEHTMLPart::disableJSErrorExtension() {
 }
 
 void TDEHTMLPart::jsErrorDialogContextMenu() {
-  TDEPopupMenu *m = new TDEPopupMenu(0L);
+  TDEPopupMenu *m = new TDEPopupMenu(nullptr);
   m->insertItem(i18n("&Hide Errors"), this, TQ_SLOT(removeJSErrorExtension()));
   m->insertItem(i18n("&Disable Error Reporting"), this, TQ_SLOT(disableJSErrorExtension()));
   m->popup(TQCursor::pos());
@@ -1262,12 +1262,12 @@ bool TDEHTMLPart::javaEnabled() const
 
 KJavaAppletContext *TDEHTMLPart::javaContext()
 {
-  return 0;
+  return nullptr;
 }
 
 KJavaAppletContext *TDEHTMLPart::createJavaContext()
 {
-  return 0;
+  return nullptr;
 }
 
 void TDEHTMLPart::setPluginsEnabled( bool enable )
@@ -1344,7 +1344,7 @@ void TDEHTMLPart::setAutoloadImages( bool enable )
 
   if ( enable ) {
     delete d->m_paLoadImages;
-    d->m_paLoadImages = 0;
+    d->m_paLoadImages = nullptr;
   }
   else if ( !d->m_paLoadImages )
     d->m_paLoadImages = new TDEAction( i18n( "Display Images on Page" ), "images_display", 0, this, TQ_SLOT( slotLoadImages() ), actionCollection(), "loadImages" );
@@ -1422,10 +1422,10 @@ void TDEHTMLPart::clear()
   if ( d->m_doc ) {
     d->m_doc->deref();
   }
-  d->m_doc = 0;
+  d->m_doc = nullptr;
 
   delete d->m_decoder;
-  d->m_decoder = 0;
+  d->m_decoder = nullptr;
 
   // We don't want to change between parts if we are going to delete all of them anyway
   if (partManager()) {
@@ -1504,14 +1504,14 @@ DOM::HTMLDocumentImpl *TDEHTMLPart::docImpl() const
 {
     if ( d && d->m_doc && d->m_doc->isHTMLDocument() )
         return static_cast<HTMLDocumentImpl*>(d->m_doc);
-    return 0;
+    return nullptr;
 }
 
 DOM::DocumentImpl *TDEHTMLPart::xmlDocImpl() const
 {
     if ( d )
         return d->m_doc;
-    return 0;
+    return nullptr;
 }
 
 void TDEHTMLPart::slotInfoMessage(TDEIO::Job* tdeio_job, const TQString& msg)
@@ -1550,7 +1550,7 @@ void TDEHTMLPart::setPageSecurity( PageSecurity sec )
     if ( d->m_statusBarIconLabel )  {
       d->m_statusBarExtension->removeStatusBarItem( d->m_statusBarIconLabel );
       delete d->m_statusBarIconLabel;
-      d->m_statusBarIconLabel = 0L;
+      d->m_statusBarIconLabel = nullptr;
     }
     break;
   case Encrypted:
@@ -1744,7 +1744,7 @@ void TDEHTMLPart::htmlError( int errorCode, const TQString& text, const KURL& re
   // (so that 'back' works)
   m_url = reqUrl; // same as d->m_workingURL
   d->m_workingURL = KURL();
-  emit started( 0 );
+  emit started( nullptr );
   emit completed();
   return;
   // following disabled until 3.1
@@ -1817,7 +1817,7 @@ void TDEHTMLPart::htmlError( int errorCode, const TQString& text, const KURL& re
 
 void TDEHTMLPart::slotFinished( TDEIO::Job * job )
 {
-  d->m_job = 0L;
+  d->m_job = nullptr;
   d->m_jobspeed = 0L;
 
   if (job->error())
@@ -1846,7 +1846,7 @@ void TDEHTMLPart::slotFinished( TDEIO::Job * job )
   }
   TDEIO::TransferJob *tjob = ::tqt_cast<TDEIO::TransferJob*>(job);
   if (tjob && tjob->isErrorPage()) {
-    tdehtml::RenderPart *renderPart = d->m_frame ? static_cast<tdehtml::RenderPart *>(d->m_frame->m_frame) : 0;
+    tdehtml::RenderPart *renderPart = d->m_frame ? static_cast<tdehtml::RenderPart *>(d->m_frame->m_frame) : nullptr;
     if (renderPart) {
       HTMLObjectElementImpl* elt = static_cast<HTMLObjectElementImpl *>(renderPart->element());
       if (!elt)
@@ -2075,7 +2075,7 @@ void TDEHTMLPart::resetFromScript()
     connect(d->m_doc,TQ_SIGNAL(finishedParsing()),this,TQ_SLOT(slotFinishedParsing()));
     d->m_doc->setParsing(true);
 
-    emit started( 0L );
+    emit started( nullptr );
 }
 
 void TDEHTMLPart::slotFinishedParsing()
@@ -2274,7 +2274,7 @@ void TDEHTMLPart::checkCompleted()
   {
     // DA: Do not start redirection for frames here! That action is
     // deferred until the parent emits a completed signal.
-    if ( parentPart() == 0 ) {
+    if ( !parentPart() ) {
       //kdDebug(6050) << this << " starting redirection timer" << endl;
       d->m_redirectionTimer.start( 1000 * d->m_delayRedirect, true );
     } else {
@@ -2473,7 +2473,7 @@ bool TDEHTMLPart::setEncoding( const TQString &name, bool override )
         // reload document
         closeURL();
         KURL url = m_url;
-        m_url = 0;
+        m_url = nullptr;
         d->m_restored = true;
         openURL(url);
         d->m_restored = false;
@@ -2737,14 +2737,14 @@ void TDEHTMLPart::setCaretVisible(bool show)
 void TDEHTMLPart::findTextBegin()
 {
   d->m_findPos = -1;
-  d->m_findNode = 0;
+  d->m_findNode = nullptr;
   d->m_findPosEnd = -1;
-  d->m_findNodeEnd= 0;
+  d->m_findNodeEnd= nullptr;
   d->m_findPosStart = -1;
-  d->m_findNodeStart = 0;
-  d->m_findNodePrevious = 0;
+  d->m_findNodeStart = nullptr;
+  d->m_findNodePrevious = nullptr;
   delete d->m_find;
-  d->m_find = 0L;
+  d->m_find = nullptr;
 }
 
 bool TDEHTMLPart::initFindNode( bool selection, bool reverse, bool fromCursor )
@@ -2752,7 +2752,7 @@ bool TDEHTMLPart::initFindNode( bool selection, bool reverse, bool fromCursor )
     if ( !d->m_doc )
         return false;
 
-    DOM::NodeImpl* firstNode = 0L;
+    DOM::NodeImpl* firstNode = nullptr;
     if (d->m_doc->isHTMLDocument())
       firstNode = static_cast<HTMLDocumentImpl*>(d->m_doc)->body();
     else
@@ -2791,15 +2791,15 @@ bool TDEHTMLPart::initFindNode( bool selection, bool reverse, bool fromCursor )
         d->m_findNode = firstNode;
         d->m_findPos = reverse ? -1 : 0;
       }
-      d->m_findNodeEnd = reverse ? firstNode : 0;
+      d->m_findNodeEnd = reverse ? firstNode : nullptr;
       d->m_findPosEnd = reverse ? 0 : -1;
-      d->m_findNodeStart = !reverse ? firstNode : 0;
+      d->m_findNodeStart = !reverse ? firstNode : nullptr;
       d->m_findPosStart = !reverse ? 0 : -1;
       d->m_findNodePrevious = d->m_findNodeStart;
       if ( reverse )
       {
         // Need to find out the really last object, to start from it
-        tdehtml::RenderObject* obj = d->m_findNode ? d->m_findNode->renderer() : 0;
+        tdehtml::RenderObject* obj = d->m_findNode ? d->m_findNode->renderer() : nullptr;
         if ( obj )
         {
           // find the last object in the render tree
@@ -2990,7 +2990,7 @@ void TDEHTMLPart::slotFindDialogDestroyed()
   d->m_lastFindState.options = d->m_findDialog->options();
   d->m_lastFindState.history = d->m_findDialog->findHistory();
   d->m_findDialog->deleteLater();
-  d->m_findDialog = 0L;
+  d->m_findDialog = nullptr;
 }
 
 void TDEHTMLPart::findText()
@@ -3014,7 +3014,7 @@ void TDEHTMLPart::findText()
   // Now show the dialog in which the user can choose options.
   d->m_findDialog = new KFindDialog( false /*non-modal*/, widget(), "tdehtmlfind" );
   d->m_findDialog->setHasSelection( hasSelection() );
-  d->m_findDialog->setHasCursor( d->m_findNode != 0 );
+  d->m_findDialog->setHasCursor( d->m_findNode != nullptr );
   if ( d->m_findNode ) // has a cursor -> default to 'FromCursor'
     d->m_lastFindState.options |= KFindDialog::FromCursor;
 
@@ -3118,10 +3118,10 @@ bool TDEHTMLPart::findTextNext( bool reverse )
     tqSwap( d->m_findPosEnd, d->m_findPosStart );
     tqSwap( d->m_findNode, d->m_findNodePrevious );
     // d->m_findNode now point at the end of the last searched line - advance one node
-    tdehtml::RenderObject* obj = d->m_findNode ? d->m_findNode->renderer() : 0;
-    tdehtml::RenderObject* end = d->m_findNodeEnd ? d->m_findNodeEnd->renderer() : 0;
+    tdehtml::RenderObject* obj = d->m_findNode ? d->m_findNode->renderer() : nullptr;
+    tdehtml::RenderObject* end = d->m_findNodeEnd ? d->m_findNodeEnd->renderer() : nullptr;
     if ( obj == end )
-      obj = 0L;
+      obj = nullptr;
     else if ( obj )
     {
       do {
@@ -3131,14 +3131,14 @@ bool TDEHTMLPart::findTextNext( bool reverse )
     if ( obj )
       d->m_findNode = obj->element();
     else
-      d->m_findNode = 0;
+      d->m_findNode = nullptr;
   }
   d->m_lastFindState.last_dir = ( options & KFindDialog::FindBackwards ) ? 1 : 0;
 
   KFind::Result res = KFind::NoMatch;
-  tdehtml::RenderObject* obj = d->m_findNode ? d->m_findNode->renderer() : 0;
-  tdehtml::RenderObject* end = d->m_findNodeEnd ? d->m_findNodeEnd->renderer() : 0;
-  tdehtml::RenderTextArea *tmpTextArea=0L;
+  tdehtml::RenderObject* obj = d->m_findNode ? d->m_findNode->renderer() : nullptr;
+  tdehtml::RenderObject* end = d->m_findNodeEnd ? d->m_findNodeEnd->renderer() : nullptr;
+  tdehtml::RenderTextArea *tmpTextArea=nullptr;
   //kdDebug(6050) << k_funcinfo << "obj=" << obj << " end=" << end << endl;
   while( res == KFind::NoMatch )
   {
@@ -3234,7 +3234,7 @@ bool TDEHTMLPart::findTextNext( bool reverse )
         }
         // Compare obj and end _after_ we processed the 'end' node itself
         if ( obj == end )
-          obj = 0L;
+          obj = nullptr;
         else
         {
           // Move on to next object (note: if we found a \n already, then obj (and lastNode)
@@ -3249,7 +3249,7 @@ bool TDEHTMLPart::findTextNext( bool reverse )
         if ( obj )
           lastNode = obj->element();
         else
-          lastNode = 0;
+          lastNode = nullptr;
       } // end while
       //kdDebug()<<" str : "<<str<<endl;
       if ( !str.isEmpty() )
@@ -3313,8 +3313,8 @@ void TDEHTMLPart::slotHighlight( const TQString& /*text*/, int index, int length
   d->m_startOffset = index - (*prev).index;
 
   tdehtml::RenderObject* obj = node->renderer();
-  tdehtml::RenderTextArea *parent = 0L;
-  tdehtml::RenderLineEdit *parentLine = 0L;
+  tdehtml::RenderTextArea *parent = nullptr;
+  tdehtml::RenderLineEdit *parentLine = nullptr;
   bool renderLineText =false;
 
   TQRect highlightedRect;
@@ -3680,7 +3680,7 @@ void TDEHTMLPart::setSelection( const DOM::Range &r )
                                d->m_selectionEnd.handle(),d->m_endOffset);
 #ifndef TDEHTML_NO_CARET
         bool v = d->m_view->placeCaret();
-        emitCaretPositionChanged(v ? d->caretNode() : 0, d->caretOffset());
+        emitCaretPositionChanged(v ? d->caretNode() : nullptr, d->caretOffset());
 #endif
     }
 }
@@ -3703,7 +3703,7 @@ void TDEHTMLPart::slotClearSelection()
       emitSelectionChanged();
 #ifndef TDEHTML_NO_CARET
     bool v = d->m_view->placeCaret();
-    emitCaretPositionChanged(v ? d->caretNode() : 0, d->caretOffset());
+    emitCaretPositionChanged(v ? d->caretNode() : nullptr, d->caretOffset());
 #endif
 }
 
@@ -3715,7 +3715,7 @@ void TDEHTMLPart::resetHoverText()
      emit onURL( TQString() );
      // revert to default statusbar text
      setStatusBarText(TQString(), BarHoverText);
-     emit d->m_extension->mouseOverInfo(0);
+     emit d->m_extension->mouseOverInfo(nullptr);
   }
 }
 
@@ -3949,7 +3949,7 @@ bool TDEHTMLPart::urlSelectedIntern( const TQString &url, int button, int state,
   args.frameName = target;
 
   args.metaData().insert("main_frame_request",
-                         parentPart() == 0 ? "TRUE":"FALSE");
+                         parentPart() ? "FALSE":"TRUE");
   args.metaData().insert("ssl_parent_ip", d->m_ssl_parent_ip);
   args.metaData().insert("ssl_parent_cert", d->m_ssl_parent_cert);
   args.metaData().insert("PropagateHttpHeader", "true");
@@ -3982,7 +3982,7 @@ bool TDEHTMLPart::urlSelectedIntern( const TQString &url, int button, int state,
   {
     KParts::WindowArgs winArgs;
     winArgs.lowerWindow = true;
-    KParts::ReadOnlyPart *newPart = 0;
+    KParts::ReadOnlyPart *newPart = nullptr;
     emit d->m_extension->createNewWindow( cURL, args, winArgs, newPart );
     return true;
   }
@@ -4035,7 +4035,7 @@ void TDEHTMLPart::slotViewDocumentSource()
 
 void TDEHTMLPart::slotViewPageInfo()
 {
-  TDEHTMLInfoDlg *dlg = new TDEHTMLInfoDlg(NULL, "TDEHTML Page Info Dialog", false, (WFlags)WDestructiveClose);
+  TDEHTMLInfoDlg *dlg = new TDEHTMLInfoDlg(nullptr, "TDEHTML Page Info Dialog", false, (WFlags)WDestructiveClose);
   dlg->_close->setGuiItem(KStdGuiItem::close());
 
   if (d->m_doc)
@@ -4260,7 +4260,7 @@ void TDEHTMLPart::updateActions()
   else
     d->m_paFind->setText( i18n( "&Find..." ) );
 
-  KParts::Part *frame = 0;
+  KParts::Part *frame = nullptr;
 
   if ( frames )
     frame = currentFrame();
@@ -4293,7 +4293,7 @@ void TDEHTMLPart::updateActions()
   d->m_paSaveBackground->setEnabled( !bgURL.isEmpty() );
 
   if ( d->m_paDebugScript )
-    d->m_paDebugScript->setEnabled( d->m_frame ? d->m_frame->m_jscript : 0L );
+    d->m_paDebugScript->setEnabled( d->m_frame ? d->m_frame->m_jscript : nullptr );
 }
 
 KParts::LiveConnectExtension *TDEHTMLPart::liveConnectExtension( const tdehtml::RenderPart *frame) const {
@@ -4301,7 +4301,7 @@ KParts::LiveConnectExtension *TDEHTMLPart::liveConnectExtension( const tdehtml::
     for(ConstFrameIt it = d->m_objects.begin(); it != end; ++it )
         if ((*it)->m_frame == frame)
             return (*it)->m_liveconnect;
-    return 0L;
+    return nullptr;
 }
 
 bool TDEHTMLPart::requestFrame( tdehtml::RenderPart *frame, const TQString &url, const TQString &frameName,
@@ -4403,7 +4403,7 @@ bool TDEHTMLPart::requestObject( tdehtml::ChildFrame *child, const KURL &url, co
   child->m_args.metaData().insert("ssl_parent_ip", d->m_ssl_parent_ip);
   child->m_args.metaData().insert("ssl_parent_cert", d->m_ssl_parent_cert);
   child->m_args.metaData().insert("main_frame_request",
-                                  parentPart() == 0 ? "TRUE":"FALSE");
+                                  parentPart() ? "FALSE":"TRUE");
   child->m_args.metaData().insert("ssl_was_in_use",
                                   d->m_ssl_in_use ? "TRUE":"FALSE");
   child->m_args.metaData().insert("ssl_activate_warnings", "TRUE");
@@ -4495,7 +4495,7 @@ bool TDEHTMLPart::processObjectRequest( tdehtml::ChildFrame *child, const KURL &
       delete (KParts::ReadOnlyPart *)child->m_part;
       if (child->m_liveconnect) {
         disconnect(child->m_liveconnect, TQ_SIGNAL(partEvent(const unsigned long, const TQString &, const KParts::LiveConnectExtension::ArgList &)), child, TQ_SLOT(liveConnectEvent(const unsigned long, const TQString&, const KParts::LiveConnectExtension::ArgList &)));
-        child->m_liveconnect = 0L;
+        child->m_liveconnect = nullptr;
       }
     }
 
@@ -4660,11 +4660,11 @@ KParts::ReadOnlyPart *TDEHTMLPart::createPart( TQWidget *parentWidget, const cha
   if ( offers.isEmpty() ) {
     int pos = mimetype.find( "-plugin" );
     if (pos < 0)
-        return 0L;
+        return nullptr;
     TQString stripped_mime = mimetype.left( pos );
     offers = TDETrader::self()->query( stripped_mime, "KParts/ReadOnlyPart", constr, TQString() );
     if ( offers.isEmpty() )
-        return 0L;
+        return nullptr;
   }
 
   TDETrader::OfferList::ConstIterator it = offers.begin();
@@ -4675,7 +4675,7 @@ KParts::ReadOnlyPart *TDEHTMLPart::createPart( TQWidget *parentWidget, const cha
 
     KLibFactory* const factory = KLibLoader::self()->factory( TQFile::encodeName(service->library()) );
     if ( factory ) {
-      KParts::ReadOnlyPart *res = 0L;
+      KParts::ReadOnlyPart *res = nullptr;
 
       const char *className = "KParts::ReadOnlyPart";
       if ( service->serviceTypes().contains( "Browser/View" ) )
@@ -4697,7 +4697,7 @@ KParts::ReadOnlyPart *TDEHTMLPart::createPart( TQWidget *parentWidget, const cha
                       .arg(service->name()).arg(KLibLoader::self()->lastErrorMessage())) << endl;
     }
   }
-  return 0;
+  return nullptr;
 }
 
 KParts::PartManager *TDEHTMLPart::partManager()
@@ -4722,7 +4722,7 @@ void TDEHTMLPart::submitFormAgain()
     TDEHTMLPart::submitForm( d->m_submitForm->submitAction, d->m_submitForm->submitUrl, d->m_submitForm->submitFormData, d->m_submitForm->target, d->m_submitForm->submitContentType, d->m_submitForm->submitBoundary );
 
   delete d->m_submitForm;
-  d->m_submitForm = 0;
+  d->m_submitForm = nullptr;
 }
 
 void TDEHTMLPart::submitFormProxy( const char *action, const TQString &url, const TQByteArray &formData, const TQString &_target, const TQString& contentType, const TQString& boundary )
@@ -4763,7 +4763,7 @@ void TDEHTMLPart::submitForm( const char *action, const TQString &url, const TQB
   if (!d->m_submitForm) {
     if (u.protocol() != "https" && u.protocol() != "mailto") {
       if (d->m_ssl_in_use) {    // Going from SSL -> nonSSL
-        int rc = KMessageBox::warningContinueCancel(NULL, i18n("Warning:  This is a secure form but it is attempting to send your data back unencrypted."
+        int rc = KMessageBox::warningContinueCancel(nullptr, i18n("Warning:  This is a secure form but it is attempting to send your data back unencrypted."
                                                                "\nA third party may be able to intercept and view this information."
                                                                "\nAre you sure you wish to continue?"),
                                                     i18n("Network Transmission"),KGuiItem(i18n("&Send Unencrypted")));
@@ -4772,7 +4772,7 @@ void TDEHTMLPart::submitForm( const char *action, const TQString &url, const TQB
       } else {                  // Going from nonSSL -> nonSSL
         KSSLSettings kss(true);
         if (kss.warnOnUnencrypted()) {
-          int rc = KMessageBox::warningContinueCancel(NULL,
+          int rc = KMessageBox::warningContinueCancel(nullptr,
                                                       i18n("Warning: Your data is about to be transmitted across the network unencrypted."
                                                            "\nAre you sure you wish to continue?"),
                                                       i18n("Network Transmission"),
@@ -4796,7 +4796,7 @@ void TDEHTMLPart::submitForm( const char *action, const TQString &url, const TQB
     }
 
     if (u.protocol() == "mailto") {
-      int rc = KMessageBox::warningContinueCancel(NULL,
+      int rc = KMessageBox::warningContinueCancel(nullptr,
                                                   i18n("This site is attempting to submit form data via email.\n"
                                                        "Do you want to continue?"),
                                                   i18n("Network Transmission"),
@@ -4834,7 +4834,7 @@ void TDEHTMLPart::submitForm( const char *action, const TQString &url, const TQB
   args.metaData().insert("ssl_parent_ip", d->m_ssl_parent_ip);
   args.metaData().insert("ssl_parent_cert", d->m_ssl_parent_cert);
   args.metaData().insert("main_frame_request",
-                         parentPart() == 0 ? "TRUE":"FALSE");
+                         parentPart() ? "FALSE":"TRUE");
   args.metaData().insert("ssl_was_in_use", d->m_ssl_in_use ? "TRUE":"FALSE");
   args.metaData().insert("ssl_activate_warnings", "TRUE");
 //WABA: When we post a form we should treat it as the main url
@@ -4870,7 +4870,7 @@ void TDEHTMLPart::submitForm( const char *action, const TQString &url, const TQB
       }
 
       if (triedToAttach)
-         KMessageBox::information(NULL, i18n("This site attempted to attach a file from your computer in the form submission. The attachment was removed for your protection."), i18n("TDE"), "WarnTriedAttach");
+         KMessageBox::information(nullptr, i18n("This site attempted to attach a file from your computer in the form submission. The attachment was removed for your protection."), i18n("TDE"), "WarnTriedAttach");
 
       // 2)  Append body=
       TQString bodyEnc;
@@ -5172,7 +5172,7 @@ tdehtml::ChildFrame *TDEHTMLPart::frame( const TQObject *obj )
       if ( (KParts::ReadOnlyPart *)(*oi)->m_part == part )
         return *oi;
 
-    return 0L;
+    return nullptr;
 }
 
 //#define DEBUG_FINDFRAME
@@ -5221,7 +5221,7 @@ TDEHTMLPart::findFrameParent( KParts::ReadOnlyPart *callingPart, const TQString 
   TDEHTMLPart* const callingHtmlPart = dynamic_cast<TDEHTMLPart *>(callingPart);
 
   if (!checkFrameAccess(callingHtmlPart))
-     return 0;
+     return nullptr;
 
   // match encoding used in KonqView::setViewName()
   if (!childFrame && !parentPart() && (TQString::fromLocal8Bit(name()) == f))
@@ -5250,7 +5250,7 @@ TDEHTMLPart::findFrameParent( KParts::ReadOnlyPart *callingPart, const TQString 
          return frameParent;
     }
   }
-  return 0;
+  return nullptr;
 }
 
 
@@ -5264,13 +5264,13 @@ TDEHTMLPart *TDEHTMLPart::findFrame( const TQString &f )
      if ( p && p->inherits( "TDEHTMLPart" ))
         return static_cast<TDEHTMLPart *>(p);
   }
-  return 0;
+  return nullptr;
 }
 
 KParts::ReadOnlyPart *TDEHTMLPart::findFramePart(const TQString &f)
 {
   tdehtml::ChildFrame *childFrame;
-  return findFrameParent(this, f, &childFrame) ? static_cast<KParts::ReadOnlyPart *>(childFrame->m_part) : 0L;
+  return findFrameParent(this, f, &childFrame) ? static_cast<KParts::ReadOnlyPart *>(childFrame->m_part) : nullptr;
 }
 
 KParts::ReadOnlyPart *TDEHTMLPart::currentFrame() const
@@ -5315,7 +5315,7 @@ KJSProxy *TDEHTMLPart::framejScript(KParts::ReadOnlyPart *framePart)
         createJScript(*it);
       return (*it)->m_jscript;
     }
-  return 0L;
+  return nullptr;
 }
 
 TDEHTMLPart *TDEHTMLPart::parentPart()
@@ -5337,7 +5337,7 @@ tdehtml::ChildFrame *TDEHTMLPart::recursiveFrameRequest( TDEHTMLPart *callingHtm
         return childFrame;
 
      childPart->requestObject( childFrame, url, args );
-     return 0;
+     return nullptr;
   }
 
   if ( parentPart() && callParent )
@@ -5348,7 +5348,7 @@ tdehtml::ChildFrame *TDEHTMLPart::recursiveFrameRequest( TDEHTMLPart *callingHtm
        parentPart()->requestObject( res, url, args );
   }
 
-  return 0L;
+  return nullptr;
 }
 
 #ifndef NDEBUG
@@ -6075,7 +6075,7 @@ void TDEHTMLPart::tdehtmlMousePressEvent( tdehtml::MousePressEvent *event )
 	  return;
       if ( !innerNode.isNull()  && innerNode.handle()->renderer()) {
           int offset = 0;
-          DOM::NodeImpl* node = 0;
+          DOM::NodeImpl* node = nullptr;
           tdehtml::RenderObject::SelPointState state;
           innerNode.handle()->renderer()->checkSelectionPoint( event->x(), event->y(),
                                                                event->absX()-innerNode.handle()->renderer()->xPos(),
@@ -6116,7 +6116,7 @@ void TDEHTMLPart::tdehtmlMousePressEvent( tdehtml::MousePressEvent *event )
 #endif
   }
 
-  if ( _mouse->button() == TQt::RightButton && parentPart() != 0 && d->m_bBackRightClick )
+  if ( _mouse->button() == TQt::RightButton && parentPart() && d->m_bBackRightClick )
   {
     d->m_bRightMousePressed = true;
   } else if ( _mouse->button() == TQt::RightButton )
@@ -6136,7 +6136,7 @@ void TDEHTMLPart::tdehtmlMouseDoubleClickEvent( tdehtml::MouseDoubleClickEvent *
     // Find selectionStart again, tdehtmlMouseReleaseEvent lost it
     if ( !innerNode.isNull() && innerNode.handle()->renderer()) {
       int offset = 0;
-      DOM::NodeImpl* node = 0;
+      DOM::NodeImpl* node = nullptr;
       tdehtml::RenderObject::SelPointState state;
       innerNode.handle()->renderer()->checkSelectionPoint( event->x(), event->y(),
                                                            event->absX()-innerNode.handle()->renderer()->xPos(),
@@ -6182,7 +6182,7 @@ void TDEHTMLPart::tdehtmlMouseDoubleClickEvent( tdehtml::MouseDoubleClickEvent *
                          d->m_selectionEnd.handle(),d->m_endOffset);
 #ifndef TDEHTML_NO_CARET
         bool v = d->m_view->placeCaret();
-        emitCaretPositionChanged(v ? d->caretNode() : 0, d->caretOffset());
+        emitCaretPositionChanged(v ? d->caretNode() : nullptr, d->caretOffset());
 #endif
         startAutoScroll();
       }
@@ -6199,7 +6199,7 @@ void TDEHTMLPart::extendSelection( DOM::NodeImpl* node, long offset, DOM::Node& 
     tdehtml::RenderText *renderer = static_cast<tdehtml::RenderText *>(obj);
     tdehtml::InlineTextBox *run = renderer->findInlineTextBox( offset, pos );
     DOMString t = node->nodeValue();
-    DOM::NodeImpl* selNode = 0;
+    DOM::NodeImpl* selNode = nullptr;
     long selOfs = 0;
 
     if (!run)
@@ -6259,7 +6259,7 @@ void TDEHTMLPart::extendSelection( DOM::NodeImpl* node, long offset, DOM::Node& 
         else if ( obj->isBR() )
           str = '\n';
         else if ( !obj->isInline() ) {
-          obj = 0L; // parag limit -> done
+          obj = nullptr; // parag limit -> done
           break;
         }
         len = str.length();
@@ -6299,7 +6299,7 @@ void TDEHTMLPart::extendSelectionTo(int x, int y, int absX, int absY, const DOM:
 {
       int offset;
       //kdDebug(6000) << "TDEHTMLPart::tdehtmlMouseMoveEvent x=" << event->x() << " y=" << event->y() << endl;
-      DOM::NodeImpl* node=0;
+      DOM::NodeImpl* node=nullptr;
       tdehtml::RenderObject::SelPointState state;
       innerNode.handle()->renderer()->checkSelectionPoint( x, y,
                                                            absX-innerNode.handle()->renderer()->xPos(),
@@ -6380,7 +6380,7 @@ void TDEHTMLPart::tdehtmlMouseMoveEvent( tdehtml::MouseMoveEvent *event )
 {
   TQMouseEvent *_mouse = event->qmouseEvent();
 
-  if( d->m_bRightMousePressed && parentPart() != 0 && d->m_bBackRightClick )
+  if( d->m_bRightMousePressed && parentPart() && d->m_bBackRightClick )
   {
     popupMenu( d->m_strSelectedURL );
     d->m_strSelectedURL = d->m_strSelectedURLTarget = TQString();
@@ -6399,8 +6399,8 @@ void TDEHTMLPart::tdehtmlMouseMoveEvent( tdehtml::MouseMoveEvent *event )
       return;
 
     TQPixmap pix;
-    HTMLImageElementImpl *img = 0L;
-    TQDragObject *drag = 0;
+    HTMLImageElementImpl *img = nullptr;
+    TQDragObject *drag = nullptr;
     KURL u;
 
     // tqDebug("****************** Event URL: %s", url.string().latin1());
@@ -6422,13 +6422,13 @@ void TDEHTMLPart::tdehtmlMouseMoveEvent( tdehtml::MouseMoveEvent *event )
 
     u.setPass(TQString());
 
-    KURLDrag* urlDrag = new KURLDrag( u, img ? 0 : d->m_view->viewport() );
+    KURLDrag* urlDrag = new KURLDrag( u, img ? nullptr : d->m_view->viewport() );
     if ( !d->m_referrer.isEmpty() )
       urlDrag->metaData()["referrer"] = d->m_referrer;
 
     if( img && img->complete()) {
       KMultipleDrag *mdrag = new KMultipleDrag( d->m_view->viewport() );
-      mdrag->addDragObject( new TQImageDrag( img->currentImage(), 0L ) );
+      mdrag->addDragObject( new TQImageDrag( img->currentImage(), nullptr ) );
       mdrag->addDragObject( urlDrag );
       drag = mdrag;
     }
@@ -6530,7 +6530,7 @@ void TDEHTMLPart::tdehtmlMouseReleaseEvent( tdehtml::MouseReleaseEvent *event )
   d->m_bMousePressed = false;
 
   TQMouseEvent *_mouse = event->qmouseEvent();
-  if ( _mouse->button() == TQt::RightButton && parentPart() != 0 && d->m_bBackRightClick )
+  if ( _mouse->button() == TQt::RightButton && parentPart() && d->m_bBackRightClick )
   {
     d->m_bRightMousePressed = false;
     KParts::BrowserInterface *tmp_iface = d->m_extension->browserInterface();
@@ -6609,7 +6609,7 @@ void TDEHTMLPart::tdehtmlMouseReleaseEvent( tdehtml::MouseReleaseEvent *event )
     }
 #ifndef TDEHTML_NO_CARET
     bool v = d->m_view->placeCaret();
-    emitCaretPositionChanged(v ? d->caretNode() : 0, d->caretOffset());
+    emitCaretPositionChanged(v ? d->caretNode() : nullptr, d->caretOffset());
 #endif
     // get selected text and paste to the clipboard
 #ifndef TQT_NO_CLIPBOARD
@@ -6624,7 +6624,7 @@ void TDEHTMLPart::tdehtmlMouseReleaseEvent( tdehtml::MouseReleaseEvent *event )
 //kdDebug(6000) << "rel2: startBefEnd " << d->m_startBeforeEnd << " extAtEnd " << d->m_extendAtEnd << " (" << d->m_startOffset << ") - (" << d->m_endOffset << "), caretOfs " << d->caretOffset() << endl;
   }
 #endif
-  d->m_initialNode = 0;		// don't hold nodes longer than necessary
+  d->m_initialNode = nullptr;		// don't hold nodes longer than necessary
   d->m_initialOffset = 0;
 
 }
@@ -6638,7 +6638,7 @@ void TDEHTMLPart::guiActivateEvent( KParts::GUIActivateEvent *event )
   if ( event->activated() )
   {
     emitSelectionChanged();
-    emit d->m_extension->enableAction( "print", d->m_doc != 0 );
+    emit d->m_extension->enableAction( "print", d->m_doc != nullptr );
 
     if ( !d->m_settings->autoLoadImages() && d->m_paLoadImages )
     {
@@ -6829,14 +6829,14 @@ bool TDEHTMLPart::checkLinkSecurity(const KURL &linkURL,const TQString &message,
     int response = KMessageBox::Cancel;
     if (!message.isEmpty())
     {
-	    response = KMessageBox::warningContinueCancel( 0,
+	    response = KMessageBox::warningContinueCancel( nullptr,
 							   message.arg(linkURL.htmlURL()),
 							   i18n( "Security Warning" ),
 							   button);
     }
     else
     {
-	    KMessageBox::error( 0,
+	    KMessageBox::error( nullptr,
 				i18n( "<qt>Access by untrusted page to<BR><B>%1</B><BR> denied.").arg(linkURL.htmlURL()),
 				i18n( "Security Alert" ));
     }
@@ -6853,7 +6853,7 @@ void TDEHTMLPart::slotPartRemoved( KParts::Part *part )
 //    kdDebug(6050) << "TDEHTMLPart::slotPartRemoved " << part << endl;
     if ( part == d->m_activeFrame )
     {
-        d->m_activeFrame = 0L;
+        d->m_activeFrame = nullptr;
         if ( !part->inherits( "TDEHTMLPart" ) )
         {
             if (factory()) {
@@ -6937,7 +6937,7 @@ void TDEHTMLPart::setActiveNode(const DOM::Node &node)
 
 DOM::Node TDEHTMLPart::activeNode() const
 {
-    return DOM::Node(d->m_doc?d->m_doc->focusNode():0);
+    return DOM::Node(d->m_doc?d->m_doc->focusNode():nullptr);
 }
 
 DOM::EventListener *TDEHTMLPart::createHTMLEventListener( TQString code, TQString name, NodeImpl* node )
@@ -6945,7 +6945,7 @@ DOM::EventListener *TDEHTMLPart::createHTMLEventListener( TQString code, TQStrin
   KJSProxy *proxy = jScript();
 
   if (!proxy)
-    return 0;
+    return nullptr;
 
   return proxy->createHTMLEventHandler( m_url.url(), name, code, node );
 }
@@ -7156,7 +7156,7 @@ void TDEHTMLPart::openWallet(DOM::HTMLFormElementImpl *form)
         return;
       }
       d->m_wallet->deleteLater();
-      d->m_wallet = 0L;
+      d->m_wallet = nullptr;
       d->m_bWalletOpened = false;
     }
   }
@@ -7198,7 +7198,7 @@ void TDEHTMLPart::saveToWallet(const TQString& key, const TQMap<TQString,TQStrin
         return;
       }
       d->m_wallet->deleteLater();
-      d->m_wallet = 0L;
+      d->m_wallet = nullptr;
       d->m_bWalletOpened = false;
     }
   }
@@ -7240,7 +7240,7 @@ void TDEHTMLPart::walletOpened(TDEWallet::Wallet *wallet) {
   assert(d->m_wq);
 
   d->m_wq->deleteLater(); // safe?
-  d->m_wq = 0L;
+  d->m_wq = nullptr;
 
   if (!wallet) {
     d->m_bWalletOpened = false;
@@ -7289,13 +7289,13 @@ void TDEHTMLPart::slotWalletClosed()
 #ifndef TDEHTML_NO_WALLET
   if (d->m_wallet) {
     d->m_wallet->deleteLater();
-    d->m_wallet = 0L;
+    d->m_wallet = nullptr;
   }
   d->m_bWalletOpened = false;
   if (d->m_statusBarWalletLabel) {
     d->m_statusBarExtension->removeStatusBarItem(d->m_statusBarWalletLabel);
     delete d->m_statusBarWalletLabel;
-    d->m_statusBarWalletLabel = 0L;
+    d->m_statusBarWalletLabel = nullptr;
   }
 #endif // TDEHTML_NO_WALLET
 }
@@ -7316,7 +7316,7 @@ void TDEHTMLPart::launchWalletManager()
 void TDEHTMLPart::walletMenu()
 {
 #ifndef TDEHTML_NO_WALLET
-  TDEPopupMenu *m = new TDEPopupMenu(0L);
+  TDEPopupMenu *m = new TDEPopupMenu(nullptr);
   m->insertItem(i18n("&Close Wallet"), this, TQ_SLOT(slotWalletClosed()));
   m->popup(TQCursor::pos());
 #endif // TDEHTML_NO_WALLET
@@ -7362,7 +7362,7 @@ void TDEHTMLPart::setDebugScript( bool enable )
     if (!d->m_paDebugScript) {
       d->m_paDebugScript = new TDEAction( i18n( "JavaScript &Debugger" ), 0, this, TQ_SLOT( slotDebugScript() ), actionCollection(), "debugScript" );
     }
-    d->m_paDebugScript->setEnabled( d->m_frame ? d->m_frame->m_jscript : 0L );
+    d->m_paDebugScript->setEnabled( d->m_frame ? d->m_frame->m_jscript : nullptr );
     TQPtrList<TDEAction> lst;
     lst.append( d->m_paDebugScript );
     plugActionList( "debugScriptList", lst );
@@ -7372,7 +7372,7 @@ void TDEHTMLPart::setDebugScript( bool enable )
 
 void TDEHTMLPart::setSuppressedPopupIndicator( bool enable )
 {
-    setSuppressedPopupIndicator( enable, 0 );
+    setSuppressedPopupIndicator( enable, nullptr );
 }
 
 void TDEHTMLPart::setSuppressedPopupIndicator( bool enable, TDEHTMLPart *originPart )
@@ -7407,12 +7407,12 @@ void TDEHTMLPart::setSuppressedPopupIndicator( bool enable, TDEHTMLPart *originP
         TQToolTip::remove( d->m_statusBarPopupLabel );
         d->m_statusBarExtension->removeStatusBarItem( d->m_statusBarPopupLabel );
         delete d->m_statusBarPopupLabel;
-        d->m_statusBarPopupLabel = 0L;
+        d->m_statusBarPopupLabel = nullptr;
     }
 }
 
 void TDEHTMLPart::suppressedPopupMenu() {
-  TDEPopupMenu *m = new TDEPopupMenu(0L);
+  TDEPopupMenu *m = new TDEPopupMenu(nullptr);
   m->setCheckable(true);
   if ( d->m_openableSuppressedPopups )
       m->insertItem(i18n("&Show Blocked Popup Window","Show %n Blocked Popup Windows", d->m_openableSuppressedPopups), this, TQ_SLOT(showSuppressedPopups()));

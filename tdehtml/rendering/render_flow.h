@@ -45,7 +45,7 @@ class RenderFlow : public RenderBox
 public:
     RenderFlow(DOM::NodeImpl* node)
       : RenderBox(node)
-    { m_continuation = 0; m_firstLineBox = 0; m_lastLineBox = 0; }
+    { m_continuation = nullptr; m_firstLineBox = nullptr; m_lastLineBox = nullptr; }
 
     virtual RenderFlow* continuation() const { return m_continuation; }
     void setContinuation(RenderFlow* c) { m_continuation = c; }
@@ -53,12 +53,12 @@ public:
 
     void addChildWithContinuation(RenderObject* newChild, RenderObject* beforeChild);
     virtual void addChildToFlow(RenderObject* newChild, RenderObject* beforeChild) = 0;
-    virtual void addChild(RenderObject *newChild, RenderObject *beforeChild = 0);
+    virtual void addChild(RenderObject *newChild, RenderObject *beforeChild = nullptr);
 
     static RenderFlow* createFlow(DOM::NodeImpl* node, RenderStyle* style, RenderArena* arena);
 
-    virtual void deleteLastLineBox(RenderArena* arena=0);
-    virtual void deleteInlineBoxes(RenderArena* arena=0);
+    virtual void deleteLastLineBox(RenderArena* arena=nullptr);
+    virtual void deleteInlineBoxes(RenderArena* arena=nullptr);
 
 
     InlineFlowBox* firstLineBox() const { return m_firstLineBox; }

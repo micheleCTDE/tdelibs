@@ -76,7 +76,7 @@ using namespace KJS;
 using namespace tdehtml;
 
 SourceDisplay::SourceDisplay(KJSDebugWin *debugWin, TQWidget *parent, const char *name)
-  : TQScrollView(parent,name), m_currentLine(-1), m_sourceFile(0), m_debugWin(debugWin),
+  : TQScrollView(parent,name), m_currentLine(-1), m_sourceFile(nullptr), m_debugWin(debugWin),
     m_font(TDEGlobalSettings::fixedFont())
 {
   verticalScrollBar()->setLineStep(TQFontMetrics(m_font).height());
@@ -88,7 +88,7 @@ SourceDisplay::~SourceDisplay()
 {
   if (m_sourceFile) {
     m_sourceFile->deref();
-    m_sourceFile = 0L;
+    m_sourceFile = nullptr;
   }
 }
 
@@ -244,7 +244,7 @@ void SourceDisplay::drawContents(TQPainter *p, int clipx, int clipy, int clipw, 
 
 //-------------------------------------------------------------------------
 
-KJSDebugWin * KJSDebugWin::kjs_html_debugger = 0;
+KJSDebugWin * KJSDebugWin::kjs_html_debugger = nullptr;
 
 TQString SourceFile::getCode()
 {
@@ -282,13 +282,13 @@ SourceFragment::SourceFragment(int sid, int bl, int el, SourceFile *sf)
 SourceFragment::~SourceFragment()
 {
   sourceFile->deref();
-  sourceFile = 0L;
+  sourceFile = nullptr;
 }
 
 //-------------------------------------------------------------------------
 
 KJSErrorDialog::KJSErrorDialog(TQWidget *parent, const TQString& errorMessage, bool showDebug)
-  : KDialogBase(parent,0,true,i18n("JavaScript Error"),
+  : KDialogBase(parent,nullptr,true,i18n("JavaScript Error"),
 		showDebug ? KDialogBase::Ok|KDialogBase::User1 : KDialogBase::Ok,
 		KDialogBase::Ok,false,KGuiItem("&Debug","gear"))
 {
@@ -298,7 +298,7 @@ KJSErrorDialog::KJSErrorDialog(TQWidget *parent, const TQString& errorMessage, b
   TQLabel *iconLabel = new TQLabel("",page);
   iconLabel->setPixmap(TDEGlobal::iconLoader()->loadIcon("messagebox_critical",
 						       TDEIcon::NoGroup,TDEIcon::SizeMedium,
-						       TDEIcon::DefaultState,0,true));
+						       TDEIcon::DefaultState,nullptr,true));
 
   TQWidget *contents = new TQWidget(page);
   TQLabel *label = new TQLabel(errorMessage,contents);
@@ -349,14 +349,14 @@ void EvalMultiLineEdit::keyPressEvent(TQKeyEvent * e)
 KJSDebugWin::KJSDebugWin(TQWidget *parent, const char *name)
   : TDEMainWindow(parent, name, (WFlags)WType_TopLevel), TDEInstance("kjs_debugger")
 {
-  m_breakpoints = 0;
+  m_breakpoints = nullptr;
   m_breakpointCount = 0;
 
-  m_curSourceFile = 0;
+  m_curSourceFile = nullptr;
   m_mode = Continue;
   m_nextSourceUrl = "";
   m_nextSourceBaseLine = 1;
-  m_execs = 0;
+  m_execs = nullptr;
   m_execsCount = 0;
   m_execsAlloc = 0;
   m_steppingDepth = 0;
@@ -708,7 +708,7 @@ bool KJSDebugWin::sourceParsed(KJS::ExecState *exec, int sourceId,
                                const KJS::UString &source, int errorLine)
 {
   // Work out which source file this fragment is in
-  SourceFile *sourceFile = 0;
+  SourceFile *sourceFile = nullptr;
   if (!m_nextSourceUrl.isEmpty())
     sourceFile = getSourceFile(exec->interpreter(),m_nextSourceUrl);
 
@@ -956,7 +956,7 @@ void KJSDebugWin::clearInterpreter(Interpreter *interpreter)
 
   for (it = m_sourceFragments.begin(); it != m_sourceFragments.end(); ++it)
     if (it.data() && it.data()->sourceFile->interpreter == interpreter)
-      it.data()->sourceFile->interpreter = 0;
+      it.data()->sourceFile->interpreter = nullptr;
 }
 
 SourceFile *KJSDebugWin::getSourceFile(Interpreter *interpreter, TQString url)

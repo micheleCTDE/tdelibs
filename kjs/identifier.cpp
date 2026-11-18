@@ -254,7 +254,7 @@ void Identifier::remove(UString::Rep *r)
     if (!key)
         return;
 
-    _table[i] = 0;
+    _table[i] = nullptr;
     --_keyCount;
 
     if (_keyCount * 6 < _tableSize && _tableSize > _minTableSize) {
@@ -268,7 +268,7 @@ void Identifier::remove(UString::Rep *r)
         key = _table[i];
         if (!key)
             break;
-        _table[i] = 0;
+        _table[i] = nullptr;
         insert(key);
     }
 }

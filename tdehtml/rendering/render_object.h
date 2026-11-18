@@ -145,8 +145,8 @@ public:
     RenderObject *previousSibling() const { return m_previous; }
     RenderObject *nextSibling() const { return m_next; }
 
-    virtual RenderObject *firstChild() const { return 0; }
-    virtual RenderObject *lastChild() const { return 0; }
+    virtual RenderObject *firstChild() const { return nullptr; }
+    virtual RenderObject *lastChild() const { return nullptr; }
 
     RenderObject *nextRenderer() const; 
     RenderObject *previousRenderer() const; 
@@ -155,7 +155,7 @@ public:
     virtual int borderTopExtra() const { return 0; }
     virtual int borderBottomExtra() const { return 0; }
 
-    virtual RenderLayer* layer() const { return 0; }
+    virtual RenderLayer* layer() const { return nullptr; }
     RenderLayer* enclosingLayer() const;
     RenderLayer* enclosingStackingContext() const;
     void addLayers(RenderLayer* parentLayer, RenderObject* newObject);
@@ -180,7 +180,7 @@ public:
     bool scrollsOverflowY() const { return  hasOverflowClip() && (style()->overflowY() == OSCROLL || style()->overflowY() == OAUTO); }
 
     virtual int getBaselineOfFirstLineBox() { return -1; } // Tables and blocks implement this.
-    virtual InlineFlowBox* getFirstLineBox() { return 0; } // Tables and blocks implement this.
+    virtual InlineFlowBox* getFirstLineBox() { return nullptr; } // Tables and blocks implement this.
 
     // Whether or not a positioned element requires normal flow x/y to be computed
     // to determine its position.
@@ -207,7 +207,7 @@ protected:
 public:
     //////////////////////////////////////////
     // RenderObject tree manipulation
-    virtual void addChild(RenderObject *newChild, RenderObject *beforeChild = 0);
+    virtual void addChild(RenderObject *newChild, RenderObject *beforeChild = nullptr);
     void removeChild(RenderObject *oldChild);
 
     // raw tree manipulation
@@ -246,7 +246,7 @@ private:
 
 public:
     RenderArena* renderArena() const;
-    virtual RenderFlow* continuation() const { return 0; }
+    virtual RenderFlow* continuation() const { return nullptr; }
     virtual bool isInlineContinuation() const { return false; }
 
 
@@ -315,7 +315,7 @@ public:
     RenderCanvas* canvas() const;
     // don't even think about making this method virtual!
     DOM::DocumentImpl* document() const;
-    DOM::NodeImpl* element() const { return isAnonymous() ? 0L : m_node; }
+    DOM::NodeImpl* element() const { return isAnonymous() ? nullptr : m_node; }
     DOM::NodeImpl* node() const { return m_node; }
 
    /**
@@ -355,7 +355,7 @@ public:
     void setHasOverflowClip(bool b = true) { m_hasOverflowClip = b; }
     void setIsSelectionBorder(bool b=true) { m_isSelectionBorder = b; }
 
-    void scheduleRelayout(RenderObject *clippedObj = 0);
+    void scheduleRelayout(RenderObject *clippedObj = nullptr);
 
     void updateBackgroundImages(RenderStyle* oldStyle);
 
@@ -364,7 +364,7 @@ public:
     virtual short lineHeight( bool firstLine ) const;
     virtual short verticalPositionHint( bool firstLine ) const;
     virtual short baselinePosition( bool firstLine ) const;
-    short getVerticalPosition( bool firstLine, RenderObject* ref=0 ) const;
+    short getVerticalPosition( bool firstLine, RenderObject* ref=nullptr ) const;
 
     /*
      * Print the object and its children, clipped by (x|y|w|h).
@@ -372,7 +372,7 @@ public:
      */
     struct PaintInfo {
        PaintInfo(TQPainter* _p, const TQRect& _r, PaintAction _phase)
-           : p(_p), r(_r), phase(_phase), outlineObjects(0) {}
+           : p(_p), r(_r), phase(_phase), outlineObjects(nullptr) {}
        ~PaintInfo() { delete outlineObjects; }
        TQPainter* p;
        TQRect     r;
@@ -499,7 +499,7 @@ public:
         friend class DOM::HTMLAreaElementImpl;
     public:
         NodeInfo(bool readonly, bool active)
-            : m_innerNode(0), m_innerNonSharedNode(0), m_innerURLElement(0), m_readonly(readonly), m_active(active)
+            : m_innerNode(nullptr), m_innerNonSharedNode(nullptr), m_innerURLElement(nullptr), m_readonly(readonly), m_active(active)
             { }
 
         DOM::NodeImpl* innerNode() const { return m_innerNode; }
@@ -530,7 +530,7 @@ public:
 	/** true when the last node had the result SelectionAfterInLine */
 	bool m_afterInLine;
 
-	SelPointState() : m_lastNode(0), m_lastOffset(0), m_afterInLine(false)
+	SelPointState() : m_lastNode(nullptr), m_lastOffset(0), m_afterInLine(false)
 	{}
     };
 
@@ -692,7 +692,7 @@ public:
     virtual bool hasOverhangingFloats() const { return false; }
     virtual bool hasFloats() const { return false; }
     virtual bool containsFloat(RenderObject* /*o*/) const { return false; }
-    virtual void markAllDescendantsWithFloatsForLayout(RenderObject* /*floatToRemove*/ = 0) {}
+    virtual void markAllDescendantsWithFloatsForLayout(RenderObject* /*floatToRemove*/ = nullptr) {}
 
     bool flowAroundFloats() const;
     bool usesLineWidth() const;
@@ -751,7 +751,7 @@ public:
     virtual void calcVerticalMargins() {}
     void removeFromObjectLists();
 
-    virtual void deleteInlineBoxes(RenderArena* arena=0) {(void)arena;}
+    virtual void deleteInlineBoxes(RenderArena* arena=nullptr) {(void)arena;}
     virtual void detach( );
 
     void setDoNotDelete(bool b) { m_doNotDelete = b; }

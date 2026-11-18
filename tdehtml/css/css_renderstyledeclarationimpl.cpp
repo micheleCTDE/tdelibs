@@ -160,7 +160,7 @@ static CSSValueImpl *valueForBorderStyle(EBorderStyle style)
         return new CSSPrimitiveValueImpl(CSS_VAL_DOUBLE);
     }
     Q_ASSERT( 0 );
-    return 0;
+    return nullptr;
 }
 
 static CSSValueImpl *valueForTextAlign(ETextAlign align)
@@ -184,7 +184,7 @@ static CSSValueImpl *valueForTextAlign(ETextAlign align)
         return new CSSPrimitiveValueImpl(CSS_VAL__TDEHTML_CENTER);
     }
     Q_ASSERT( 0 );
-    return 0;
+    return nullptr;
 }
 
 DOMString tdehtml::stringForListStyleType(EListStyleType type)
@@ -293,11 +293,11 @@ static CSSValueImpl* valueForShadow(const ShadowData *shadow)
 static CSSValueImpl *getPositionOffsetValue(RenderObject *renderer, int propertyID)
 {
     if (!renderer)
-        return 0;
+        return nullptr;
 
     RenderStyle *style = renderer->style();
     if (!style)
-        return 0;
+        return nullptr;
 
     Length l;
     switch (propertyID) {
@@ -314,7 +314,7 @@ static CSSValueImpl *getPositionOffsetValue(RenderObject *renderer, int property
         l = style->bottom();
         break;
     default:
-        return 0;
+        return nullptr;
     }
 
     if (renderer->isPositioned())
@@ -330,7 +330,7 @@ static CSSValueImpl *getPositionOffsetValue(RenderObject *renderer, int property
  }
 
 RenderStyleDeclarationImpl::RenderStyleDeclarationImpl( DOM::NodeImpl *node )
-    : CSSStyleDeclarationImpl(0), m_node(node)
+    : CSSStyleDeclarationImpl(nullptr), m_node(node)
 {
     //kdDebug() << "Render Style Declaration created" << endl;
 }
@@ -365,7 +365,7 @@ CSSValueImpl *RenderStyleDeclarationImpl::getPropertyCSSValue( int propertyID ) 
 {
     NodeImpl *node = m_node.get();
     if (!node)
-        return 0;
+        return nullptr;
 
     // Make sure our layout is up to date before we allow a query on these attributes.
     DocumentImpl* docimpl = node->getDocument();
@@ -375,10 +375,10 @@ CSSValueImpl *RenderStyleDeclarationImpl::getPropertyCSSValue( int propertyID ) 
 
     RenderObject *renderer = m_node->renderer();
     if (!renderer)
-        return 0;
+        return nullptr;
     RenderStyle *style = renderer->style();
     if (!style)
-        return 0;
+        return nullptr;
 
     switch(propertyID)
     {
@@ -727,7 +727,7 @@ CSSValueImpl *RenderStyleDeclarationImpl::getPropertyCSSValue( int propertyID ) 
             return new CSSPrimitiveValueImpl(CSS_VAL_RIGHT);
         }
         Q_ASSERT(0);
-        return 0;
+        return nullptr;
     case CSS_PROP__TDEHTML_MARQUEE_INCREMENT:
         return valueForLength(style->marqueeIncrement(), renderer->contentWidth());
     case CSS_PROP__TDEHTML_MARQUEE_REPETITION:
@@ -751,7 +751,7 @@ CSSValueImpl *RenderStyleDeclarationImpl::getPropertyCSSValue( int propertyID ) 
             return new CSSPrimitiveValueImpl(CSS_VAL_UNFURL);
         }
         Q_ASSERT(0);
-        return 0;
+        return nullptr;
     case CSS_PROP_MAX_HEIGHT:
         return new CSSPrimitiveValueImpl( renderer->availableHeight(),
                                           CSSPrimitiveValue::CSS_PX );
@@ -809,7 +809,7 @@ CSSValueImpl *RenderStyleDeclarationImpl::getPropertyCSSValue( int propertyID ) 
             return new CSSPrimitiveValueImpl(CSS_VAL_MARQUEE);
         }
         Q_ASSERT(0);
-        return 0;
+        return nullptr;
     }
     case CSS_PROP_PADDING_TOP:
         return valueForLength(style->paddingTop(), renderer->contentHeight());
@@ -1068,7 +1068,7 @@ CSSValueImpl *RenderStyleDeclarationImpl::getPropertyCSSValue( int propertyID ) 
         Q_ASSERT( 0 );
         break;
     }
-    return 0;
+    return nullptr;
 }
 
 DOMString RenderStyleDeclarationImpl::getPropertyValue( int propertyID ) const

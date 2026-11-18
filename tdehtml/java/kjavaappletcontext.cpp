@@ -231,7 +231,7 @@ void KJavaAppletContext::received( const TQString& cmd, const TQStringList& arg 
             /*
             TQString errorDetail(arg[1]);
             errorDetail.replace(TQRegExp(":\\s*"), ":\n");
-            KMessageBox::detailedError(0L, i18n("Java error while loading applet."), errorDetail);
+            KMessageBox::detailedError(nullptr, i18n("Java error while loading applet."), errorDetail);
             */
             if (applet)
                 applet->setFailed();

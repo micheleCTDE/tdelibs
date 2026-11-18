@@ -118,7 +118,7 @@ bool HTMLLinkElement::disabled() const
 void HTMLLinkElement::setDisabled( bool _disabled )
 {
     if(impl)
-        ((ElementImpl *)impl)->setAttribute(ATTR_DISABLED, _disabled ? "" : 0);
+        ((ElementImpl *)impl)->setAttribute(ATTR_DISABLED, _disabled ? "" : nullptr);
 }
 
 DOMString HTMLLinkElement::charset() const
@@ -212,7 +212,7 @@ void HTMLLinkElement::setType( const DOMString &value )
 
 StyleSheet HTMLLinkElement::sheet() const
 {
-    if(!impl) return 0;
+    if(!impl) return nullptr;
     return ((HTMLLinkElementImpl *)impl)->sheet();
 }
 
@@ -374,7 +374,7 @@ void HTMLScriptElement::setDefer( bool _defer )
 {
 
     if(impl)
-        ((ElementImpl *)impl)->setAttribute(ATTR_DEFER,_defer ? "" : 0);
+        ((ElementImpl *)impl)->setAttribute(ATTR_DEFER,_defer ? "" : nullptr);
 }
 
 DOMString HTMLScriptElement::src() const
@@ -440,7 +440,7 @@ void HTMLStyleElement::setDisabled( bool _disabled )
 {
 
     if(impl)
-        ((ElementImpl *)impl)->setAttribute(ATTR_DISABLED,_disabled ? "" : 0);
+        ((ElementImpl *)impl)->setAttribute(ATTR_DISABLED,_disabled ? "" : nullptr);
 }
 
 DOMString HTMLStyleElement::media() const
@@ -467,7 +467,7 @@ void HTMLStyleElement::setType( const DOMString &value )
 
 StyleSheet HTMLStyleElement::sheet() const
 {
-    if(!impl) return 0;
+    if(!impl) return nullptr;
     return ((HTMLStyleElementImpl *)impl)->sheet();
 }
 

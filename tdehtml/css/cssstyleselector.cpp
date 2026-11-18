@@ -95,7 +95,7 @@ else if (isInitial) \
 #define HANDLE_BACKGROUND_INHERIT_AND_INITIAL(prop, Prop) \
 if (isInherit) { \
     BackgroundLayer* currChild = style->accessBackgroundLayers(); \
-    BackgroundLayer* prevChild = 0; \
+    BackgroundLayer* prevChild = nullptr; \
     const BackgroundLayer* currParent = parentStyle->backgroundLayers(); \
     while (currParent && currParent->is##Prop##Set()) { \
         if (!currChild) { \
@@ -129,7 +129,7 @@ HANDLE_BACKGROUND_INHERIT_AND_INITIAL(prop, Prop) \
 if (!value->isPrimitiveValue() && !value->isValueList()) \
     return; \
 BackgroundLayer* currChild = style->accessBackgroundLayers(); \
-BackgroundLayer* prevChild = 0; \
+BackgroundLayer* prevChild = nullptr; \
 if (value->isPrimitiveValue()) { \
     map##Prop(currChild, value); \
     currChild = currChild->next(); \
@@ -213,16 +213,16 @@ CSSStyleSelector::CSSStyleSelector( DocumentImpl* doc, TQString userStyleSheet, 
 {
     TDEHTMLView* view = doc->view();
 
-    init(view ? view->part()->settings() : 0, doc);
+    init(view ? view->part()->settings() : nullptr, doc);
 
     strictParsing = _strictParsing;
     m_medium = view ? view->mediaType() : TQString("all");
 
-    selectors = 0;
-    selectorCache = 0;
-    properties = 0;
-    userStyle = 0;
-    userSheet = 0;
+    selectors = nullptr;
+    selectorCache = nullptr;
+    properties = nullptr;
+    userStyle = nullptr;
+    userSheet = nullptr;
     paintDeviceMetrics = doc->paintDeviceMetrics();
 
     if(paintDeviceMetrics) // this may be null, not everyone uses tdehtmlview (Niko)
@@ -271,7 +271,7 @@ CSSStyleSelector::CSSStyleSelector( DocumentImpl* doc, TQString userStyleSheet, 
 
 CSSStyleSelector::CSSStyleSelector( CSSStyleSheetImpl *sheet )
 {
-    init(0L, 0L);
+    init(nullptr, nullptr);
 
     TDEHTMLView *view = sheet->doc()->view();
     m_medium = view ? view->mediaType() : "screen";
@@ -282,9 +282,9 @@ CSSStyleSelector::CSSStyleSelector( CSSStyleSheetImpl *sheet )
 
 void CSSStyleSelector::init(const TDEHTMLSettings* _settings, DocumentImpl* doc)
 {
-    element = 0;
+    element = nullptr;
     settings = _settings;
-    paintDeviceMetrics = 0;
+    paintDeviceMetrics = nullptr;
     propsToApply = (CSSOrderedProperty **)malloc(128*sizeof(CSSOrderedProperty *));
     pseudoProps = (CSSOrderedProperty **)malloc(128*sizeof(CSSOrderedProperty *));
     propsToApplySize = 128;
@@ -373,20 +373,20 @@ void CSSStyleSelector::clear()
     delete s_defaultPrintStyle;
     delete s_defaultSheet;
     delete styleNotYetAvailable;
-    s_defaultStyle = 0;
-    s_defaultQuirksStyle = 0;
-    s_defaultPrintStyle = 0;
-    s_defaultSheet = 0;
-    styleNotYetAvailable = 0;
+    s_defaultStyle = nullptr;
+    s_defaultQuirksStyle = nullptr;
+    s_defaultPrintStyle = nullptr;
+    s_defaultSheet = nullptr;
+    styleNotYetAvailable = nullptr;
 }
 
 void CSSStyleSelector::reparseConfiguration()
 {
     // nice leak, but best we can do right now. hopefully its only rare.
-    s_defaultStyle = 0;
-    s_defaultQuirksStyle = 0;
-    s_defaultPrintStyle = 0;
-    s_defaultSheet = 0;
+    s_defaultStyle = nullptr;
+    s_defaultQuirksStyle = nullptr;
+    s_defaultPrintStyle = nullptr;
+    s_defaultSheet = nullptr;
 }
 
 #define MAXFONTSIZES 8
@@ -446,7 +446,7 @@ static inline void bubbleSort( CSSOrderedProperty **b, CSSOrderedProperty **e )
 	bool swapped = false;
         CSSOrderedProperty **y = e+1;
 	CSSOrderedProperty **x = e;
-        CSSOrderedProperty **swappedPos = 0;
+        CSSOrderedProperty **swappedPos = nullptr;
 	do {
 	    if ( !((**(--x)) < (**(--y))) ) {
 		swapped = true;
@@ -477,7 +477,7 @@ RenderStyle *CSSStyleSelector::styleForElement(ElementImpl *e)
 
     element = e;
     parentNode = e->parentNode();
-    parentStyle = ( parentNode && parentNode->renderer()) ? parentNode->renderer()->style() : 0;
+    parentStyle = ( parentNode && parentNode->renderer()) ? parentNode->renderer()->style() : nullptr;
     view = element->getDocument()->view();
     part = view->part();
     settings = part->settings();
@@ -630,7 +630,7 @@ RenderStyle *CSSStyleSelector::styleForElement(ElementImpl *e)
     // Now adjust all our pseudo-styles.
     RenderStyle *pseudoStyle = style->pseudoStyle;
     while (pseudoStyle) {
-        adjustRenderStyle(pseudoStyle, 0);
+        adjustRenderStyle(pseudoStyle, nullptr);
         pseudoStyle = pseudoStyle->pseudoStyle;
     }
 
@@ -752,7 +752,7 @@ unsigned int CSSStyleSelector::addInlineDeclarations(DOM::ElementImpl* e,
                                                      DOM::CSSStyleDeclarationImpl *decl,
                                                      unsigned int numProps)
 {
-    CSSStyleDeclarationImpl* addDecls = 0;
+    CSSStyleDeclarationImpl* addDecls = nullptr;
 #ifdef APPLE_CHANGES
     if (e->id() == ID_TD || e->id() == ID_TH)     // For now only TableCellElement implements the
         addDecls = e->getAdditionalStyleDecls();  // virtual function for shared cell rules.
@@ -763,8 +763,8 @@ unsigned int CSSStyleSelector::addInlineDeclarations(DOM::ElementImpl* e,
     if (!decl && !addDecls)
         return numProps;
 
-    TQPtrList<CSSProperty>* values = decl ? decl->values() : 0;
-    TQPtrList<CSSProperty>* addValues = addDecls ? addDecls->values() : 0;
+    TQPtrList<CSSProperty>* values = decl ? decl->values() : nullptr;
+    TQPtrList<CSSProperty>* addValues = addDecls ? addDecls->values() : nullptr;
     if (!values && !addValues)
         return numProps;
 
@@ -1245,7 +1245,7 @@ bool CSSStyleSelector::checkSimpleSelector(DOM::CSSSelector *sel, DOM::ElementIm
 
                 while (t && t->isTextNode() && static_cast<TextImpl*>(t)->length() == 0) t = t->nextSibling();
 
-                if (t == 0)
+                if (!t)
                     return true;
                 else
                     return false;
@@ -1651,9 +1651,9 @@ void CSSStyleSelector::clearLists()
 	}
         delete [] properties;
     }
-    selectors = 0;
-    properties = 0;
-    selectorCache = 0;
+    selectors = nullptr;
+    properties = nullptr;
+    selectorCache = nullptr;
 }
 
 
@@ -1691,7 +1691,7 @@ void CSSStyleSelector::buildLists()
     for ( unsigned int i = 0; i < selectors_size; i++ ) {
         selectorCache[i].state = Unknown;
         selectorCache[i].props_size = 0;
-        selectorCache[i].props = 0;
+        selectorCache[i].props = nullptr;
     }
 
     // presort properties. Should make the sort() calls in styleForElement faster.
@@ -1705,7 +1705,7 @@ void CSSStyleSelector::buildLists()
 	p = propertyList.next();
 	++prop;
     }
-    *prop = 0;
+    *prop = nullptr;
 
     unsigned int* offsets = new unsigned int[selectors_size];
     if(properties[0])
@@ -1927,7 +1927,7 @@ void CSSOrderedPropertyList::append(DOM::CSSStyleDeclarationImpl *decl, uint sel
 // -------------------------------------------------------------------------------------
 // this is mostly boring stuff on how to apply a certain rule to the renderstyle...
 
-static Length convertToLength( CSSPrimitiveValueImpl *primitiveValue, RenderStyle *style, TQPaintDeviceMetrics *paintDeviceMetrics, bool *ok = 0 )
+static Length convertToLength( CSSPrimitiveValueImpl *primitiveValue, RenderStyle *style, TQPaintDeviceMetrics *paintDeviceMetrics, bool *ok = nullptr )
 {
     Length l;
     if ( !primitiveValue ) {
@@ -2004,23 +2004,23 @@ static const uiColors uimap[] = {
         // Text in caption, size box, and scrollbar arrow box.
     { CSS_VAL_CAPTIONTEXT, wmgroup, "activeForeground", TQPalette::Active, TQColorGroup::Text },
 	// Face color for three-dimensional display elements.
-    { CSS_VAL_BUTTONFACE, wmgroup, 0, TQPalette::Inactive, TQColorGroup::Button },
+    { CSS_VAL_BUTTONFACE, wmgroup, nullptr, TQPalette::Inactive, TQColorGroup::Button },
 	// Dark shadow for three-dimensional display elements (for edges facing away from the light source).
-    { CSS_VAL_BUTTONHIGHLIGHT, wmgroup, 0, TQPalette::Inactive, TQColorGroup::Light },
+    { CSS_VAL_BUTTONHIGHLIGHT, wmgroup, nullptr, TQPalette::Inactive, TQColorGroup::Light },
 	// Shadow color for three-dimensional display elements.
-    { CSS_VAL_BUTTONSHADOW, wmgroup, 0, TQPalette::Inactive, TQColorGroup::Shadow },
+    { CSS_VAL_BUTTONSHADOW, wmgroup, nullptr, TQPalette::Inactive, TQColorGroup::Shadow },
 	// Text on push buttons.
     { CSS_VAL_BUTTONTEXT, wmgroup, "buttonForeground", TQPalette::Inactive, TQColorGroup::ButtonText },
 	// Dark shadow for three-dimensional display elements.
-    { CSS_VAL_THREEDDARKSHADOW, wmgroup, 0, TQPalette::Inactive, TQColorGroup::Dark },
+    { CSS_VAL_THREEDDARKSHADOW, wmgroup, nullptr, TQPalette::Inactive, TQColorGroup::Dark },
 	// Face color for three-dimensional display elements.
-    { CSS_VAL_THREEDFACE, wmgroup, 0, TQPalette::Inactive, TQColorGroup::Button },
+    { CSS_VAL_THREEDFACE, wmgroup, nullptr, TQPalette::Inactive, TQColorGroup::Button },
 	// Highlight color for three-dimensional display elements.
-    { CSS_VAL_THREEDHIGHLIGHT, wmgroup, 0, TQPalette::Inactive, TQColorGroup::Light },
+    { CSS_VAL_THREEDHIGHLIGHT, wmgroup, nullptr, TQPalette::Inactive, TQColorGroup::Light },
 	// Light color for three-dimensional display elements (for edges facing the light source).
-    { CSS_VAL_THREEDLIGHTSHADOW, wmgroup, 0, TQPalette::Inactive, TQColorGroup::Midlight },
+    { CSS_VAL_THREEDLIGHTSHADOW, wmgroup, nullptr, TQPalette::Inactive, TQColorGroup::Midlight },
 	// Dark shadow for three-dimensional display elements.
-    { CSS_VAL_THREEDSHADOW, wmgroup, 0, TQPalette::Inactive, TQColorGroup::Shadow },
+    { CSS_VAL_THREEDSHADOW, wmgroup, nullptr, TQPalette::Inactive, TQColorGroup::Shadow },
 
     // Inactive window border.
     { CSS_VAL_INACTIVEBORDER, wmgroup, "background", TQPalette::Disabled, TQColorGroup::Background },
@@ -2028,7 +2028,7 @@ static const uiColors uimap[] = {
     { CSS_VAL_INACTIVECAPTION, wmgroup, "inactiveBackground", TQPalette::Disabled, TQColorGroup::Background },
     // Color of text in an inactive caption.
     { CSS_VAL_INACTIVECAPTIONTEXT, wmgroup, "inactiveForeground", TQPalette::Disabled, TQColorGroup::Text },
-    { CSS_VAL_GRAYTEXT, wmgroup, 0, TQPalette::Disabled, TQColorGroup::Text },
+    { CSS_VAL_GRAYTEXT, wmgroup, nullptr, TQPalette::Disabled, TQColorGroup::Text },
 
 	// Menu background
     { CSS_VAL_MENU, generalgroup, "background", TQPalette::Inactive, TQColorGroup::Background },
@@ -2053,8 +2053,8 @@ static const uiColors uimap[] = {
     { CSS_VAL_WINDOWFRAME, generalgroup, "windowBackground", TQPalette::Inactive, TQColorGroup::Background },
         // WindowText
     { CSS_VAL_WINDOWTEXT, generalgroup, "windowForeground", TQPalette::Inactive, TQColorGroup::Text },
-    { CSS_VAL_TEXT, generalgroup, 0, TQPalette::Inactive, TQColorGroup::Text },
-    { 0, 0, 0, TQPalette::NColorGroups, TQColorGroup::NColorRoles }
+    { CSS_VAL_TEXT, generalgroup, nullptr, TQPalette::Inactive, TQColorGroup::Text },
+    { 0, nullptr, nullptr, TQPalette::NColorGroups, TQColorGroup::NColorRoles }
 };
 
 static TQColor colorForCSSValue( int css_value )
@@ -2125,7 +2125,7 @@ void CSSStyleSelector::applyRule( int id, DOM::CSSValueImpl *value )
 {
 //     kdDebug( 6080 ) << "applying property " << getPropertyName(id) << endl;
 
-    CSSPrimitiveValueImpl *primitiveValue = 0;
+    CSSPrimitiveValueImpl *primitiveValue = nullptr;
     if(value->isPrimitiveValue()) primitiveValue = static_cast<CSSPrimitiveValueImpl *>(value);
 
     Length l;
@@ -3799,16 +3799,16 @@ void CSSStyleSelector::applyRule( int id, DOM::CSSValueImpl *value )
     }
     case CSS_PROP_TEXT_SHADOW: {
         if (isInherit) {
-            style->setTextShadow(parentStyle->textShadow() ? new ShadowData(*parentStyle->textShadow()) : 0);
+            style->setTextShadow(parentStyle->textShadow() ? new ShadowData(*parentStyle->textShadow()) : nullptr);
             return;
         }
         else if (isInitial) {
-            style->setTextShadow(0);
+            style->setTextShadow(nullptr);
             return;
         }
 
         if (primitiveValue) { // none
-            style->setTextShadow(0);
+            style->setTextShadow(nullptr);
             return;
         }
 

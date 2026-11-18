@@ -40,7 +40,7 @@ private:
     DOMStringImpl(const DOMStringImpl&);
     DOMStringImpl& operator=(const DOMStringImpl&);
 protected:
-    DOMStringImpl() { s = 0, l = 0; }
+    DOMStringImpl() { s = nullptr, l = 0; }
 public:
     DOMStringImpl(const TQChar *str, unsigned int len) {
 	bool havestr = str && len;
@@ -82,7 +82,7 @@ public:
     bool containsOnlyWhitespace() const;
 
     // ignores trailing garbage, unlike TQString
-    int toInt(bool* ok = 0) const;
+    int toInt(bool* ok = nullptr) const;
 
     tdehtml::Length* toLengthArray(int& len) const;
     tdehtml::Length* toCoordsArray(int& len) const;

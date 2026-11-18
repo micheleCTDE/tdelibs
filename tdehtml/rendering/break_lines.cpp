@@ -25,13 +25,13 @@ namespace tdehtml {
     struct ThaiCache
     {
         ThaiCache() {
-            string = 0;
+            string = nullptr;
             allocated = 0x400;
             wbrpos = (int *) malloc(allocated*sizeof(int));
             numwbrpos = 0;
             numisbreakable = 0x400;
             isbreakable = (int *) malloc(numisbreakable*sizeof(int));
-	    library = 0;
+	    library = nullptr;
         }
         ~ThaiCache() {
             free(wbrpos);
@@ -45,14 +45,14 @@ namespace tdehtml {
         int numwbrpos,numisbreakable;
         KLibrary *library;
     };
-    static ThaiCache *cache = 0;
+    static ThaiCache *cache = nullptr;
 
     void cleanup_thaibreaks()
     {
         delete cache;
-        cache = 0;
+        cache = nullptr;
 #ifndef HAVE_LIBTHAI
-        th_brk = 0;
+        th_brk = nullptr;
 #endif
     }
 
@@ -63,7 +63,7 @@ namespace tdehtml {
 
 #ifndef HAVE_LIBTHAI
 	
-	KLibrary *lib = 0;
+	KLibrary *lib = nullptr;
 
         /* load libthai dynamically */
 	if (( !th_brk ) && thaiCodec  ) {
@@ -75,7 +75,7 @@ namespace tdehtml {
             } else {
                 // indication that loading failed and we shouldn't try to load again
 		printf("Error, can't load libthai...\n");
-                thaiCodec = 0;
+                thaiCodec = nullptr;
                 if (lib)
                     lib->unload();
             }

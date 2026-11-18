@@ -73,7 +73,7 @@ HTMLDocumentImpl::HTMLDocumentImpl(DOMImplementationImpl *_implementation, TDEHT
   : DocumentImpl(_implementation, v)
 {
 //    kdDebug( 6090 ) << "HTMLDocumentImpl constructor this = " << this << endl;
-    htmlElement = 0;
+    htmlElement = nullptr;
 
     m_doAutoFill = false;
 
@@ -168,10 +168,10 @@ HTMLElementImpl *HTMLDocumentImpl::body()
 {
     NodeImpl *de = documentElement();
     if (!de)
-        return 0;
+        return nullptr;
 
     // try to prefer a FRAMESET element over BODY
-    NodeImpl* body = 0;
+    NodeImpl* body = nullptr;
     for (NodeImpl* i = de->firstChild(); i; i = i->nextSibling()) {
         if (i->id() == ID_FRAMESET)
             return static_cast<HTMLElementImpl*>(i);
@@ -242,7 +242,7 @@ HTMLMapElementImpl* HTMLDocumentImpl::getMap(const DOMString& _url)
     if (it != mapMap.end())
         return *it;
     else
-        return 0;
+        return nullptr;
 }
 
 void HTMLDocumentImpl::close()

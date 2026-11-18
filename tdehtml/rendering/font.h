@@ -65,9 +65,9 @@ class Font
     friend class CSSStyleSelector;
 
 public:
-    Font() : fontDef(), f(), fm( f ), scFont( 0 ), letterSpacing( 0 ), wordSpacing( 0 ) {}
+    Font() : fontDef(), f(), fm( f ), scFont( nullptr ), letterSpacing( 0 ), wordSpacing( 0 ) {}
     Font( const FontDef &fd )
-        :  fontDef( fd ), f(), fm( f ), scFont( 0 ), letterSpacing( 0 ), wordSpacing( 0 )
+        :  fontDef( fd ), f(), fm( f ), scFont( nullptr ), letterSpacing( 0 ), wordSpacing( 0 )
         {}
     Font(const Font& o)
         : fontDef(o.fontDef), f(o.f), fm(o.fm), scFont(o.scFont), letterSpacing(o.letterSpacing), wordSpacing(o.wordSpacing) { if (o.scFont) scFont = new TQFont(*o.scFont); }

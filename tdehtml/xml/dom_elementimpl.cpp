@@ -190,7 +190,7 @@ void AttrImpl::setNodeValue( const DOMString &v, int &exceptioncode )
 
 NodeImpl *AttrImpl::cloneNode ( bool /*deep*/)
 {
-     AttrImpl* attr = new AttrImpl(0, docPtr(), m_attrId, m_value, m_prefix);
+     AttrImpl* attr = new AttrImpl(nullptr, docPtr(), m_attrId, m_value, m_prefix);
      attr->setHTMLCompat(m_htmlCompat);
      return attr;
 }
@@ -229,7 +229,7 @@ DOMString AttrImpl::toString() const
     if ( firstChild() ) {
 	result += "=\"";
 
-	for (NodeImpl *child = firstChild(); child != NULL; child = child->nextSibling()) {
+	for (NodeImpl *child = firstChild(); child; child = child->nextSibling()) {
 	    result += child->toString();
 	}
 
@@ -256,7 +256,7 @@ DOMStringImpl* AttrImpl::textContent() const
     if (m_value)
         return new DOMStringImpl(m_value->s, m_value->l);
     else
-        return 0;
+        return nullptr;
 }
 
 void AttrImpl::setTextContent( const DOMString &text, int& exceptioncode )
@@ -296,7 +296,7 @@ AttrImpl *AttributeImpl::createAttr(ElementImpl *element, DocumentImpl *docPtr)
 {
     if (m_attrId) {
 	AttrImpl *attr = new AttrImpl(element,docPtr,m_attrId,m_data.value);
-        if (!attr) return 0;
+        if (!attr) return nullptr;
         attr->setHTMLCompat( docPtr->htmlMode() != DocumentImpl::XHtml );
 	m_data.value->deref();
 	m_data.attr = attr;
@@ -313,7 +313,7 @@ void AttributeImpl::free()
 	m_data.value->deref();
     }
     else {
-	m_data.attr->setElement(0);
+	m_data.attr->setElement(nullptr);
 	m_data.attr->deref();
     }
 }
@@ -323,9 +323,9 @@ void AttributeImpl::free()
 ElementImpl::ElementImpl(DocumentImpl *doc)
     : NodeBaseImpl(doc)
 {
-    namedAttrMap = 0;
-    m_styleDecls = 0;
-    m_prefix = 0;
+    namedAttrMap = nullptr;
+    m_styleDecls = nullptr;
+    m_prefix = nullptr;
 }
 
 ElementImpl::~ElementImpl()
@@ -336,8 +336,8 @@ ElementImpl::~ElementImpl()
     }
 
     if (m_styleDecls) {
-        m_styleDecls->setNode(0);
-        m_styleDecls->setParent(0);
+        m_styleDecls->setNode(nullptr);
+        m_styleDecls->setParent(nullptr);
         m_styleDecls->deref();
     }
 
@@ -353,7 +353,7 @@ unsigned short ElementImpl::nodeType() const
 DOMStringImpl* ElementImpl::getAttributeImpl( NodeImpl::Id id, bool nsAware, DOMStringImpl* qName) const
 {
     if (!namedAttrMap)
-	return 0;
+	return nullptr;
 
     DOMStringImpl *value = namedAttrMap->getValue(id, nsAware, qName);
     if (value)
@@ -361,11 +361,11 @@ DOMStringImpl* ElementImpl::getAttributeImpl( NodeImpl::Id id, bool nsAware, DOM
 
     // then search in default attr in case it is not yet set
     NamedAttrMapImpl* dm = defaultMap();
-    value = dm ? dm->getValue(id, nsAware, qName) : 0;
+    value = dm ? dm->getValue(id, nsAware, qName) : nullptr;
     if (value)
 	return value;
 
-    return 0;
+    return nullptr;
 }
 
 DOMString ElementImpl::getAttribute( NodeImpl::Id id, bool nsAware, const DOMString& qName) const
@@ -380,7 +380,7 @@ void ElementImpl::setAttribute(NodeImpl::Id id, const DOMString &value, const DO
         exceptioncode = DOMException::NO_MODIFICATION_ALLOWED_ERR;
         return;
     }
-    attributes()->setValue(id, value.implementation(), (qName.isEmpty() ? 0: qName.implementation()));
+    attributes()->setValue(id, value.implementation(), (qName.isEmpty() ? nullptr: qName.implementation()));
 }
 
 void ElementImpl::setAttributeNS( const DOMString &namespaceURI, const DOMString &qualifiedName,
@@ -400,7 +400,7 @@ void ElementImpl::setAttributeNS( const DOMString &namespaceURI, const DOMString
     splitPrefixLocalName(qualifiedName.implementation(), prefix, localName, colonPos);
     NodeImpl::Id id = getDocument()->getId(AttributeId, namespaceURI.implementation(),
                             prefix.implementation(), localName.implementation(), false, true /*lookupHTML*/);
-    attributes()->setValue(id, value.implementation(), 0, prefix.implementation(),
+    attributes()->setValue(id, value.implementation(), nullptr, prefix.implementation(),
                            true /*nsAware*/, !namespaceURI.isNull() /*hasNS*/);
 }
 
@@ -414,8 +414,8 @@ void ElementImpl::setAttributeMap( NamedAttrMapImpl* list )
 {
     // If setting the whole map changes the id attribute, we need to
     // call updateId.
-    DOMStringImpl *oldId = namedAttrMap ? namedAttrMap->getValue(ATTR_ID) : 0;
-    DOMStringImpl *newId = list ? list->getValue(ATTR_ID) : 0;
+    DOMStringImpl *oldId = namedAttrMap ? namedAttrMap->getValue(ATTR_ID) : nullptr;
+    DOMStringImpl *newId = list ? list->getValue(ATTR_ID) : nullptr;
 
     if (oldId || newId) {
        updateId(oldId, newId);
@@ -430,7 +430,7 @@ void ElementImpl::setAttributeMap( NamedAttrMapImpl* list )
 
     if (namedAttrMap) {
         namedAttrMap->ref();
-        assert(namedAttrMap->m_element == 0);
+        assert(!namedAttrMap->m_element);
         namedAttrMap->setElement(this);
         unsigned long len = namedAttrMap->length();
         for (unsigned long i = 0; i < len; i++) {
@@ -447,7 +447,7 @@ NodeImpl *ElementImpl::cloneNode(bool deep)
         clone = getDocument()->createElementNS( namespaceURI(), nodeName() );
     else
         clone = getDocument()->createElement( nodeName() );
-    if (!clone) return 0;
+    if (!clone) return nullptr;
     finishCloneNode( clone, deep );
     return clone;
 }
@@ -507,7 +507,7 @@ void ElementImpl::createAttributeMap() const
 
 NamedAttrMapImpl* ElementImpl::defaultMap() const
 {
-    return 0;
+    return nullptr;
 }
 
 RenderStyle *ElementImpl::styleForRenderer(RenderObject * /*parentRenderer*/)
@@ -599,7 +599,7 @@ void ElementImpl::attributeChanged(NodeImpl::Id id)
 void ElementImpl::recalcStyle( StyleChange change )
 {
     // ### should go away and be done in renderobject
-    RenderStyle* _style = m_render ? m_render->style() : 0;
+    RenderStyle* _style = m_render ? m_render->style() : nullptr;
     bool hasParentRenderer = parent() ? parent()->attached() : false;
 
 #if 0
@@ -707,7 +707,7 @@ void ElementImpl::scrollIntoView(bool /*alignToTop*/)
 
 void ElementImpl::createDecl( )
 {
-    m_styleDecls = new CSSStyleDeclarationImpl(0);
+    m_styleDecls = new CSSStyleDeclarationImpl(nullptr);
     m_styleDecls->ref();
     m_styleDecls->setParent(getDocument()->elementSheet());
     m_styleDecls->setNode(this);
@@ -764,7 +764,7 @@ void ElementImpl::insertedIntoDocument()
 
     if (hasID()) {
         DOMString id = getAttribute(ATTR_ID);
-        updateId(0, id.implementation());
+        updateId(nullptr, id.implementation());
     }
 }
 
@@ -772,7 +772,7 @@ void ElementImpl::removedFromDocument()
 {
     if (hasID()) {
         DOMString id = getAttribute(ATTR_ID);
-        updateId(id.implementation(), 0);
+        updateId(id.implementation(), nullptr);
     }
 
     NodeBaseImpl::removedFromDocument();
@@ -829,7 +829,7 @@ DOMString ElementImpl::selectionToString(NodeImpl *selectionStart, NodeImpl *sel
     if (hasChildNodes()) {
 	result += ">";
 
-	for (NodeImpl *child = firstChild(); child != NULL; child = child->nextSibling()) {
+	for (NodeImpl *child = firstChild(); child; child = child->nextSibling()) {
 	    result += child->selectionToString(selectionStart, selectionEnd, startOffset, endOffset, found); // this might set found to true
 	    if(child == selectionEnd)
 	        found = true;
@@ -853,7 +853,7 @@ DOMString ElementImpl::toString() const
     if (hasChildNodes()) {
 	result += ">";
 
-	for (NodeImpl *child = firstChild(); child != NULL; child = child->nextSibling()) {
+	for (NodeImpl *child = firstChild(); child; child = child->nextSibling()) {
 	    DOMString kid = child->toString();
 	    result += TQConstString(kid.unicode(), kid.length()).string();
 	}
@@ -956,7 +956,7 @@ NodeImpl *XMLElementImpl::cloneNode ( bool deep )
 
 NamedAttrMapImpl::NamedAttrMapImpl(ElementImpl *element)
   : m_element(element),
-    m_attrs(0),
+    m_attrs(nullptr),
     m_attrCount(0)
 {
 }
@@ -971,7 +971,7 @@ NamedAttrMapImpl::~NamedAttrMapImpl()
 NodeImpl *NamedAttrMapImpl::getNamedItem ( NodeImpl::Id id, bool nsAware, DOMStringImpl* qName ) const
 {
     if (!m_element)
-	return 0;
+	return nullptr;
     unsigned int mask = nsAware ? ~0L : NodeImpl_IdLocalMask;
     id = (id & mask);
 
@@ -985,20 +985,20 @@ NodeImpl *NamedAttrMapImpl::getNamedItem ( NodeImpl::Id id, bool nsAware, DOMStr
         }
     }
 
-    return 0;
+    return nullptr;
 }
 
 Node NamedAttrMapImpl::removeNamedItem ( NodeImpl::Id id, bool nsAware, DOMStringImpl* qName, int &exceptioncode )
 {
     if (!m_element) {
         exceptioncode = DOMException::NOT_FOUND_ERR;
-        return 0;
+        return nullptr;
     }
 
     // NO_MODIFICATION_ALLOWED_ERR: Raised when the node is readonly
     if (isReadOnly()) {
         exceptioncode = DOMException::NO_MODIFICATION_ALLOWED_ERR;
-        return 0;
+        return nullptr;
     }
     unsigned int mask = nsAware ? ~0L : NodeImpl_IdLocalMask;
     id = (id & mask);
@@ -1011,13 +1011,13 @@ Node NamedAttrMapImpl::removeNamedItem ( NodeImpl::Id id, bool nsAware, DOMStrin
                 continue;
 	    id = m_attrs[i].id();
 	    if (id == ATTR_ID)
-	       m_element->updateId(m_attrs[i].val(), 0);
+	       m_element->updateId(m_attrs[i].val(), nullptr);
 	    Node removed(m_attrs[i].createAttr(m_element,m_element->docPtr()));
 	    m_attrs[i].free();
 	    memmove(m_attrs+i,m_attrs+i+1,(m_attrCount-i-1)*sizeof(AttributeImpl));
 	    m_attrCount--;
 	    m_attrs = (AttributeImpl*)realloc(m_attrs,m_attrCount*sizeof(AttributeImpl));
-	    m_element->parseAttribute(id,0);
+	    m_element->parseAttribute(id,nullptr);
 	    m_element->attributeChanged(id);
 	    return removed;
 	}
@@ -1026,32 +1026,32 @@ Node NamedAttrMapImpl::removeNamedItem ( NodeImpl::Id id, bool nsAware, DOMStrin
     // NOT_FOUND_ERR: Raised if there is no node with the specified namespaceURI
     // and localName in this map.
     exceptioncode = DOMException::NOT_FOUND_ERR;
-    return 0;
+    return nullptr;
 }
 
 Node NamedAttrMapImpl::setNamedItem ( NodeImpl* arg, bool nsAware, DOMStringImpl* qName, int &exceptioncode )
 {
     if (!m_element) {
         exceptioncode = DOMException::NOT_FOUND_ERR;
-        return 0;
+        return nullptr;
     }
 
     // NO_MODIFICATION_ALLOWED_ERR: Raised if this map is readonly.
     if (isReadOnly()) {
         exceptioncode = DOMException::NO_MODIFICATION_ALLOWED_ERR;
-        return 0;
+        return nullptr;
     }
 
     // WRONG_DOCUMENT_ERR: Raised if arg was created from a different document than the one that created this map.
     if (arg->getDocument() != m_element->getDocument()) {
         exceptioncode = DOMException::WRONG_DOCUMENT_ERR;
-        return 0;
+        return nullptr;
     }
 
     // HIERARCHY_REQUEST_ERR: Raised if an attempt is made to add a node doesn't belong in this NamedNodeMap
     if (!arg->isAttributeNode()) {
         exceptioncode = DOMException::HIERARCHY_REQUEST_ERR;
-        return 0;
+        return nullptr;
     }
     AttrImpl *attr = static_cast<AttrImpl*>(arg);
 
@@ -1059,7 +1059,7 @@ Node NamedAttrMapImpl::setNamedItem ( NodeImpl* arg, bool nsAware, DOMStringImpl
     // The DOM user must explicitly clone Attr nodes to re-use them in other elements.
     if (attr->ownerElement() && attr->ownerElement() != m_element) {
         exceptioncode = DOMException::INUSE_ATTRIBUTE_ERR;
-        return 0;
+        return nullptr;
     }
 
     if (attr->ownerElement() == m_element) {
@@ -1101,21 +1101,21 @@ Node NamedAttrMapImpl::setNamedItem ( NodeImpl* arg, bool nsAware, DOMStringImpl
     m_attrs[m_attrCount-1].m_data.attr->ref();
     attr->setElement(m_element);
     if (id == ATTR_ID)
-        m_element->updateId(0, attr->val());
+        m_element->updateId(nullptr, attr->val());
     m_element->parseAttribute(&m_attrs[m_attrCount-1]);
     m_element->attributeChanged(m_attrs[m_attrCount-1].id());
     // ### dispatch mutation events
 
-    return 0;
+    return nullptr;
 }
 
 NodeImpl *NamedAttrMapImpl::item ( unsigned long index ) const
 {
     if (!m_element)
-	return 0;
+	return nullptr;
 
     if (index >= m_attrCount)
-	return 0;
+	return nullptr;
     else
 	return m_attrs[index].createAttr(m_element,m_element->docPtr());
 }
@@ -1152,7 +1152,7 @@ DOMStringImpl *NamedAttrMapImpl::getValue(NodeImpl::Id id, bool nsAware, DOMStri
                 continue;
             return m_attrs[i].val();
         }
-    return 0;
+    return nullptr;
 }
 
 void NamedAttrMapImpl::setValue(NodeImpl::Id id, DOMStringImpl *value, DOMStringImpl* qName,
@@ -1209,7 +1209,7 @@ void NamedAttrMapImpl::setValue(NodeImpl::Id id, DOMStringImpl *value, DOMString
     }
     if (m_element) {
 	if (id == ATTR_ID)
-	    m_element->updateId(0, value);
+	    m_element->updateId(nullptr, value);
 	m_element->parseAttribute(&m_attrs[m_attrCount-1]);
 	m_element->attributeChanged(m_attrs[m_attrCount-1].id());
     }
@@ -1222,20 +1222,20 @@ Attr NamedAttrMapImpl::removeAttr(AttrImpl *attr)
 	if (m_attrs[i].attr() == attr) {
 	    NodeImpl::Id id = m_attrs[i].id();
 	    if (id == ATTR_ID)
-	        m_element->updateId(attr->val(), 0);
+	        m_element->updateId(attr->val(), nullptr);
 	    Node removed(m_attrs[i].createAttr(m_element,m_element->docPtr()));
 	    m_attrs[i].free();
 	    memmove(m_attrs+i,m_attrs+i+1,(m_attrCount-i-1)*sizeof(AttributeImpl));
 	    m_attrCount--;
 	    m_attrs = (AttributeImpl*)realloc(m_attrs,m_attrCount*sizeof(AttributeImpl));
-	    m_element->parseAttribute(id,0);
+	    m_element->parseAttribute(id,nullptr);
 	    m_element->attributeChanged(id);
 	    // ### dispatch mutation events
 	    return removed;
 	}
     }
 
-    return 0;
+    return nullptr;
 }
 
 NodeImpl::Id NamedAttrMapImpl::mapId(DOMStringImpl* namespaceURI,
@@ -1244,7 +1244,7 @@ NodeImpl::Id NamedAttrMapImpl::mapId(DOMStringImpl* namespaceURI,
     if (!m_element)
 	return 0;
 
-    return m_element->getDocument()->getId(NodeImpl::AttributeId, namespaceURI, 0, localName, readonly,
+    return m_element->getDocument()->getId(NodeImpl::AttributeId, namespaceURI, nullptr, localName, readonly,
                                            true /*lookupHTML*/);
 }
 
@@ -1254,7 +1254,7 @@ void NamedAttrMapImpl::copyAttributes(NamedAttrMapImpl *other)
     unsigned long i;
     for (i = 0; i < m_attrCount; i++) {
         if (m_attrs[i].id() == ATTR_ID)
-            m_element->updateId(m_attrs[i].val(), 0);
+            m_element->updateId(m_attrs[i].val(), nullptr);
 	m_attrs[i].free();
     }
     m_attrCount = other->m_attrCount;
@@ -1271,7 +1271,7 @@ void NamedAttrMapImpl::copyAttributes(NamedAttrMapImpl *other)
 	    m_attrs[i].m_data.attr->setElement(m_element);
 	}
 	if (m_attrs[i].id() == ATTR_ID)
-	   m_element->updateId(0, m_attrs[i].val());
+	   m_element->updateId(nullptr, m_attrs[i].val());
 	m_element->parseAttribute(&m_attrs[i]);
 	m_element->attributeChanged(m_attrs[i].id());
     }
@@ -1292,10 +1292,10 @@ void NamedAttrMapImpl::detachFromElement()
     // This makes the map invalid; nothing can really be done with it now since it's not
     // associated with an element. But we have to keep it around in memory in case there
     // are still references to it.
-    m_element = 0;
+    m_element = nullptr;
     for (unsigned long i = 0; i < m_attrCount; i++)
 	m_attrs[i].free();
     free(m_attrs);
-    m_attrs = 0;
+    m_attrs = nullptr;
     m_attrCount = 0;
 }

@@ -101,7 +101,7 @@ class KMultiPartBrowserExtension : public KParts::BrowserExtension
 {
     //TQ_OBJECT
 public:
-    KMultiPartBrowserExtension( KMultiPart *parent, const char *name = 0 );
+    KMultiPartBrowserExtension( KMultiPart *parent, const char *name = nullptr );
 
     virtual int xOffset();
     virtual int yOffset();
