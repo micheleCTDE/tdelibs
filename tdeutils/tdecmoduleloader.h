@@ -61,7 +61,7 @@ class TDEUTILS_EXPORT TDECModuleLoader
      * method
      */
     static TDECModule *loadModule(const TDECModuleInfo &module, bool withFallback=true, 
-        TQWidget * parent = 0, const char * name = 0,
+        TQWidget * parent = nullptr, const char * name = nullptr,
         const TQStringList & args = TQStringList() ) TDE_DEPRECATED;
 
     /**
@@ -75,8 +75,8 @@ class TDEUTILS_EXPORT TDECModuleLoader
      * @deprecated use the function which explicitly states the error reporting
      * method
      */
-    static TDECModule *loadModule(const TQString &module, TQWidget *parent = 0,
-        const char *name = 0, const TQStringList & args = TQStringList()) TDE_DEPRECATED;
+    static TDECModule *loadModule(const TQString &module, TQWidget *parent = nullptr,
+        const char *name = nullptr, const TQStringList & args = TQStringList()) TDE_DEPRECATED;
 
     /**
      * Determines the way errors are reported
@@ -115,8 +115,8 @@ class TDEUTILS_EXPORT TDECModuleLoader
      * @since 3.4
      */
     static TDECModule *loadModule(const TDECModuleInfo &module, ErrorReporting
-        report, bool withFallback=true, TQWidget * parent = 0,
-        const char * name = 0, const TQStringList & args = TQStringList() );
+        report, bool withFallback=true, TQWidget * parent = nullptr,
+        const char * name = nullptr, const TQStringList & args = TQStringList() );
 
     /**
      * Loads a @ref TDECModule. If loading fails a zero pointer is returned.
@@ -131,7 +131,7 @@ class TDEUTILS_EXPORT TDECModuleLoader
      * @since 3.4
      */
     static TDECModule *loadModule(const TQString &module, ErrorReporting
-        report, TQWidget *parent = 0, const char *name = 0,
+        report, TQWidget *parent = nullptr, const char *name = nullptr,
         const TQStringList & args = TQStringList());
 
     /**
@@ -210,8 +210,8 @@ class TDEUTILS_EXPORT TDECModuleLoader
      * @internal
      */
     static TDECModule* load(const TDECModuleInfo &mod, const TQString &libname, 
-        KLibLoader *loader, ErrorReporting report, TQWidget * parent = 0,
-        const char * name = 0, const TQStringList & args = TQStringList() );
+        KLibLoader *loader, ErrorReporting report, TQWidget * parent = nullptr,
+        const char * name = nullptr, const TQStringList & args = TQStringList() );
 
 };
 #endif // MODLOADER_H

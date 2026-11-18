@@ -47,7 +47,7 @@ class TDEUTILS_EXPORT ComponentsDialog : public KDialogBase
           @param parent parent widget
           @param name   name
         */
-        ComponentsDialog( TQWidget * parent = 0, const char * name = 0 );
+        ComponentsDialog( TQWidget * parent = nullptr, const char * name = nullptr );
         ~ComponentsDialog();
 
         /**

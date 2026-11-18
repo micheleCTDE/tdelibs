@@ -40,7 +40,7 @@
 class KFindDialog::KFindDialogPrivate
 {
 public:
-    KFindDialogPrivate() : m_regexpDialog(0),
+    KFindDialogPrivate() : m_regexpDialog(nullptr),
         m_regexpDialogQueryDone(false),
         m_enabled(WholeWordsOnly | FromCursor | SelectedText | CaseSensitive | FindBackwards | RegularExpression), m_initialShowDone(false) {}
     TQDialog* m_regexpDialog;
@@ -53,8 +53,8 @@ public:
 
 KFindDialog::KFindDialog(TQWidget *parent, const char *name, long options, const TQStringList &findStrings, bool hasSelection) :
     KDialogBase(parent, name, true, i18n("Find Text"), Ok | Cancel, Ok),
-    m_findExtension (0),
-    m_replaceExtension (0)
+    m_findExtension (nullptr),
+    m_replaceExtension (nullptr)
 {
     d = new KFindDialogPrivate;
     init(false, findStrings, hasSelection);
@@ -64,8 +64,8 @@ KFindDialog::KFindDialog(TQWidget *parent, const char *name, long options, const
 
 KFindDialog::KFindDialog(bool modal, TQWidget *parent, const char *name, long options, const TQStringList &findStrings, bool hasSelection) :
     KDialogBase(parent, name, modal, i18n("Find Text"), Ok | Cancel, Ok),
-    m_findExtension (0),
-    m_replaceExtension (0)
+    m_findExtension (nullptr),
+    m_replaceExtension (nullptr)
 {
     d = new KFindDialogPrivate;
     init(false, findStrings, hasSelection);
@@ -75,8 +75,8 @@ KFindDialog::KFindDialog(bool modal, TQWidget *parent, const char *name, long op
 
 KFindDialog::KFindDialog(TQWidget *parent, const char *name, bool /*forReplace*/) :
     KDialogBase(parent, name, true, i18n("Replace Text"), Ok | Cancel, Ok),
-    m_findExtension (0),
-    m_replaceExtension (0)
+    m_findExtension (nullptr),
+    m_replaceExtension (nullptr)
 {
     d = new KFindDialogPrivate;
     setButtonCancel( KStdGuiItem::close() );
@@ -189,8 +189,8 @@ void KFindDialog::init(bool forReplace, const TQStringList &findStrings, bool ha
     topLayout->addWidget(m_optionGrp);
 
     // We delay creation of these until needed.
-    m_patterns = 0L;
-    m_placeholders = 0L;
+    m_patterns = nullptr;
+    m_placeholders = nullptr;
 
     // signals and slots connections
     connect(m_selectedText, TQ_SIGNAL(toggled(bool)), this, TQ_SLOT(slotSelectedTextToggled(bool)));

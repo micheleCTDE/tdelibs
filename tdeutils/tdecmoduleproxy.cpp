@@ -59,17 +59,17 @@ class TDECModuleProxy::TDECModuleProxyPrivate
 {
 	public:
 		TDECModuleProxyPrivate( const TDECModuleInfo & info )
-			: args( 0 )
-			, kcm( 0 )
+			: args( nullptr )
+			, kcm( nullptr )
 			//, view( 0 )
-			, embedWidget( 0 )
-			, rootProcess ( 0 )
-			, embedFrame ( 0 )
-			, dcopObject( 0 )
-			, dcopClient( 0 )
-			, topLayout( 0 )
-			, rootCommunicator( 0 )
-			, rootInfo( 0 )
+			, embedWidget( nullptr )
+			, rootProcess ( nullptr )
+			, embedFrame ( nullptr )
+			, dcopObject( nullptr )
+			, dcopClient( nullptr )
+			, topLayout( nullptr )
+			, rootCommunicator( nullptr )
+			, rootInfo( nullptr )
 			, modInfo( info )
 			, withFallback( false )
 			, changed( false )
@@ -153,7 +153,7 @@ TDECModule * TDECModuleProxy::realModule() const
 
 	/* /We/ have no kcm, but tdecmshell running with root prevs does.. */
 	if( d->rootMode )
-		return 0;
+		return nullptr;
 
 	TQApplication::setOverrideCursor( TQt::WaitCursor );
 	
@@ -275,7 +275,7 @@ void TDECModuleProxy::applicationRemoved( const TQCString& app )
 		/* Violence: Get rid of KCMError & CO, so that 
 		 * realModule() attempts to reload the module */
 		delete d->kcm;
-		d->kcm = 0;
+		d->kcm = nullptr;
 		d->dcopClient->setNotifications( false );
 		realModule();
 		d->kcm->show();
@@ -388,9 +388,9 @@ void TDECModuleProxy::runAsRoot()
 
 	/* Clean up in case of failure */
 	delete d->embedWidget;
-	d->embedWidget = 0;
+	d->embedWidget = nullptr;
 	delete d->embedFrame;
-	d->embedFrame = 0;
+	d->embedFrame = nullptr;
 
 	TQApplication::restoreOverrideCursor();
 }
@@ -403,16 +403,16 @@ void TDECModuleProxy::rootExited()
 		XDestroyWindow(tqt_xdisplay(), d->embedWidget->embeddedWinId());
 
 	delete d->embedWidget;
-	d->embedWidget = 0;
+	d->embedWidget = nullptr;
 
 	delete d->rootProcess;
-	d->rootProcess = 0;
+	d->rootProcess = nullptr;
 
 	delete d->embedFrame;
-	d->embedFrame=0;
+	d->embedFrame=nullptr;
 
 	delete d->rootCommunicator;
-	d->rootCommunicator = 0;
+	d->rootCommunicator = nullptr;
 
 	/* Such that the "ordinary" module loads again */
 	d->rootMode = false;
@@ -441,16 +441,16 @@ void TDECModuleProxy::deleteClient()
 
 
 	delete d->kcm;
-	d->kcm = 0;
+	d->kcm = nullptr;
 
 	delete d->dcopObject;
-	d->dcopObject = 0;
+	d->dcopObject = nullptr;
 
 	if( d->dcopClient && !d->dcopClient->detach() )
 		kdDebug(711) << "Unregistering from DCOP failed." << endl;
 
 	delete d->dcopClient;
-	d->dcopClient = 0;
+	d->dcopClient = nullptr;
 
 	tdeApp->syncX();
 
@@ -468,7 +468,7 @@ void TDECModuleProxy::moduleChanged( bool c )
 
 void TDECModuleProxy::moduleDestroyed()
 {
-	d->kcm = 0;
+	d->kcm = nullptr;
 }
 
 TDECModuleProxy::TDECModuleProxy( const KService::Ptr & service, bool withFallback, 
@@ -589,12 +589,12 @@ TQString TDECModuleProxy::quickHelp() const
 const TDEAboutData * TDECModuleProxy::aboutData() const
 {
 	if( !d->rootMode ) {
-		return realModule() ? realModule()->aboutData() : 0;
+		return realModule() ? realModule()->aboutData() : nullptr;
 	}
 	else {
 	/* This needs fixing, perhaps cache a TDEAboutData copy
 	 * while in root mode? */
-		return 0;
+		return nullptr;
 	}
 }
 
@@ -640,7 +640,7 @@ bool TDECModuleProxy::useRootOnlyMsg() const
 
 TDEInstance * TDECModuleProxy::instance() const
 {
-	return realModule() ? realModule()->instance() : 0;
+	return realModule() ? realModule()->instance() : nullptr;
 }
 
 bool TDECModuleProxy::changed() const

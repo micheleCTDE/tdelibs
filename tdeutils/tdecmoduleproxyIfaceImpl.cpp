@@ -32,7 +32,7 @@
 
 TDECModuleProxyIfaceImpl::TDECModuleProxyIfaceImpl( const TQCString& name, 
 		TDECModuleProxy* const client )
-	: DCOPObject( name ), TQObject( 0, name ),
+	: DCOPObject( name ), TQObject( nullptr, name ),
 		p( const_cast<TDECModuleProxy *>( client ))
 { 
 	connect( p, TQ_SIGNAL( changed(bool)), 
@@ -96,7 +96,7 @@ void TDECModuleProxyIfaceImpl::quickHelpRelay()
 /***************************************************************/
 TDECModuleProxyRootCommunicatorImpl::TDECModuleProxyRootCommunicatorImpl
 		( const TQCString& name, TDECModuleProxy* const client )
-	: DCOPObject( name ), TQObject( 0, name ), 
+	: DCOPObject( name ), TQObject( nullptr, name ),
 		p( const_cast<TDECModuleProxy *>( client ))
 { 
 	/*

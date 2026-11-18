@@ -35,12 +35,12 @@ namespace KSettings
 
 static KStaticDeleter<Dispatcher> ksd_kpd;
 
-Dispatcher * Dispatcher::m_self = 0;
+Dispatcher * Dispatcher::m_self = nullptr;
 
 Dispatcher * Dispatcher::self()
 {
     kdDebug( 701 ) << k_funcinfo << endl;
-    if( m_self == 0 )
+    if( !m_self )
         ksd_kpd.setObject( m_self, new Dispatcher() );
     return m_self;
 }
@@ -60,7 +60,7 @@ Dispatcher::~Dispatcher()
 
 void Dispatcher::registerInstance( TDEInstance * instance, TQObject * recv, const char * slot )
 {
-    assert( instance != 0 );
+    assert(instance);
     // keep the TDEInstance around and call
     // instance->config()->reparseConfiguration when the app should reparse
     TQCString instanceName = instance->instanceName();
@@ -94,7 +94,7 @@ TDEConfig * Dispatcher::configForInstanceName( const TQCString & instanceName )
     }
     //if( fallback )
         //return new TDESimpleConfig( instanceName );
-    return 0;
+    return nullptr;
 }
 
 TQStrList Dispatcher::instanceNames() const

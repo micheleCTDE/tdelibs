@@ -78,13 +78,13 @@ class TDEUTILS_EXPORT PluginPage : public TDECModule
          * Standart TDECModule constructor. Automatically creates the the
          * KPluginSelector widget.
          */
-        PluginPage( TQWidget * parent = 0, const char * name = 0, const TQStringList & args = TQStringList() );
+        PluginPage( TQWidget * parent = nullptr, const char * name = nullptr, const TQStringList & args = TQStringList() );
 
         /**
          * Standart TDECModule constructor. Automatically creates the the
          * KPluginSelector widget.
          */
-        PluginPage( TDEInstance * instance, TQWidget * parent = 0, const TQStringList & args = TQStringList() );
+        PluginPage( TDEInstance * instance, TQWidget * parent = nullptr, const TQStringList & args = TQStringList() );
 
         ~PluginPage();
 

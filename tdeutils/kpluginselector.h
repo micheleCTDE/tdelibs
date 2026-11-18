@@ -66,7 +66,7 @@ class TDEUTILS_EXPORT KPluginSelector : public TQWidget
         /**
          * Create a new KPluginSelector.
          */
-        KPluginSelector( TQWidget * parent, const char * name = 0 );
+        KPluginSelector( TQWidget * parent, const char * name = nullptr );
         ~KPluginSelector();
 
         /**
@@ -101,7 +101,7 @@ class TDEUTILS_EXPORT KPluginSelector : public TQWidget
         void addPlugins( const TQString & instanceName,
                 const TQString & catname = TQString::null,
                 const TQString & category = TQString::null,
-                TDEConfig * config = 0 );
+                TDEConfig * config = nullptr );
 
         /**
          * Add a list of KParts plugins. Convenience method for the one above.
@@ -110,7 +110,7 @@ class TDEUTILS_EXPORT KPluginSelector : public TQWidget
         void addPlugins( const TDEInstance * instance,
                 const TQString & catname = TQString::null,
                 const TQString & category = TQString::null,
-                TDEConfig * config = 0 );
+                TDEConfig * config = nullptr );
 
         /**
          * Add a list of non-KParts plugins
@@ -140,7 +140,7 @@ class TDEUTILS_EXPORT KPluginSelector : public TQWidget
         void addPlugins( const TQValueList<KPluginInfo*> & plugininfos,
                 const TQString & catname = TQString::null,
                 const TQString & category = TQString::null,
-                TDEConfig * config = 0 );
+                TDEConfig * config = nullptr );
 
         /**
          * Set whether the area for showing the KCMs of the plugins should be

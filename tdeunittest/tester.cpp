@@ -74,7 +74,7 @@ namespace KUnitTest
     
     TestResults *SlotTester::results(const char *sl) 
     {
-        if ( m_resultsList.find(sl) == 0L ) m_resultsList.insert(sl, new TestResults());
+        if ( !m_resultsList.find(sl) ) m_resultsList.insert(sl, new TestResults());
     
         return m_resultsList[sl]; 
     }

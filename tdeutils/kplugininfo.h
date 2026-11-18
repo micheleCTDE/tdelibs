@@ -77,7 +77,7 @@ class TDEUTILS_EXPORT KPluginInfo
          * (e.g. "service", "apps"... TDEStandardDirs). Otherwise,
          * resource isn't used.
          */
-        KPluginInfo( const TQString & filename, const char* resource = 0 );
+        KPluginInfo( const TQString & filename, const char* resource = nullptr );
 
         /**
          * Read plugin info from a KService object.
@@ -120,7 +120,7 @@ class TDEUTILS_EXPORT KPluginInfo
          * KService objects. If you get a trader offer of the plugins you want
          * to use you can just pass them to this function.
          */
-        static KPluginInfo::List fromServices( const KService::List & services, TDEConfig * config = 0, const TQString & group = TQString::null );
+        static KPluginInfo::List fromServices( const KService::List & services, TDEConfig * config = nullptr, const TQString & group = TQString::null );
 
         /**
          * @return A list of KPluginInfo objects constructed from a list of
@@ -128,14 +128,14 @@ class TDEUTILS_EXPORT KPluginInfo
          * TDEStandardDirs::findAllResources() you pass the list of files to this
          * function.
          */
-        static KPluginInfo::List fromFiles( const TQStringList & files, TDEConfig * config = 0, const TQString & group = TQString::null );
+        static KPluginInfo::List fromFiles( const TQStringList & files, TDEConfig * config = nullptr, const TQString & group = TQString::null );
 
         /**
          * @return A list of KPluginInfo objects for the KParts plugins of an
          * instance. You only need the name of the instance not a pointer to the
          * TDEInstance object.
          */
-        static KPluginInfo::List fromKPartsInstanceName( const TQString &, TDEConfig * config = 0, const TQString & group = TQString::null );
+        static KPluginInfo::List fromKPartsInstanceName( const TQString &, TDEConfig * config = nullptr, const TQString & group = TQString::null );
 
         /**
          * @return Whether the plugin should be hidden.
@@ -292,7 +292,7 @@ class TDEUTILS_EXPORT KPluginInfo
          * @param config    The TDEConfigGroup holding the information whether
          *                  plugin is enabled.
          */
-        virtual void save( TDEConfigGroup * config = 0 );
+        virtual void save( TDEConfigGroup * config = nullptr );
 
         /**
          * Load the state of the plugin - enabled or not. This function is provided
@@ -300,7 +300,7 @@ class TDEUTILS_EXPORT KPluginInfo
          * @param config    The TDEConfigGroup holding the information whether
          *                  plugin is enabled.
          */
-        virtual void load( TDEConfigGroup * config = 0 );
+        virtual void load( TDEConfigGroup * config = nullptr );
 
         /**
          * Restore defaults (enabled or not).

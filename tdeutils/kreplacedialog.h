@@ -84,7 +84,7 @@ public:
      *        replace with
      * @param hasSelection Whether a selection exists
      */
-    KReplaceDialog( TQWidget *parent = 0, const char *name = 0, long options = 0,
+    KReplaceDialog( TQWidget *parent = nullptr, const char *name = nullptr, long options = 0,
 		    const TQStringList &findStrings = TQStringList(),
 		    const TQStringList &replaceStrings = TQStringList(),
 		    bool hasSelection = true );

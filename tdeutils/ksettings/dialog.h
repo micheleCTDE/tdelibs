@@ -102,7 +102,7 @@ class TDEUTILS_EXPORT Dialog : public TQObject
          *                     widget.
          * @param name         name
          */
-        Dialog( TQWidget * parent = 0, const char * name = 0 );
+        Dialog( TQWidget * parent = nullptr, const char * name = nullptr );
 
         /**
          * Construct a new Preferences Dialog for the application. It uses all
@@ -115,8 +115,8 @@ class TDEUTILS_EXPORT Dialog : public TQObject
          *                     widget.
          * @param name         name
          */
-        Dialog( ContentInListView content = Static, TQWidget * parent = 0,
-                const char * name = 0 );
+        Dialog( ContentInListView content = Static, TQWidget * parent = nullptr,
+                const char * name = nullptr );
 
         /**
          * Construct a new Preferences Dialog with the pages for the selected
@@ -131,8 +131,8 @@ class TDEUTILS_EXPORT Dialog : public TQObject
          *                     widget.
          * @param name         name
          */
-        Dialog( const TQStringList & components, TQWidget * parent = 0,
-                const char * name = 0 );
+        Dialog( const TQStringList & components, TQWidget * parent = nullptr,
+                const char * name = nullptr );
 
         /**
          * Construct a new Preferences Dialog with the pages for the selected
@@ -150,7 +150,7 @@ class TDEUTILS_EXPORT Dialog : public TQObject
          * @param name         name
          */
         Dialog( const TQStringList & components, ContentInListView
-                content, TQWidget * parent = 0, const char * name = 0 );
+                content, TQWidget * parent = nullptr, const char * name = nullptr );
 
         ~Dialog();
 

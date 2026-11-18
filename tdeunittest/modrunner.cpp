@@ -41,7 +41,7 @@ static TDECmdLineOptions options[] =
 {
     {"query [regexp]", I18N_NOOP("Only run modules whose filenames match the regexp."), "^tdeunittest_.*\\.la$"},
     {"folder [folder]", I18N_NOOP("Only run tests modules which are found in the folder. Use the query option to select modules."), "."},
-    { "enable-dbgcap", I18N_NOOP("Disables debug capturing. You typically use this option when you use the GUI."), 0},
+    { "enable-dbgcap", I18N_NOOP("Disables debug capturing. You typically use this option when you use the GUI."), nullptr},
     TDECmdLineLastOption
 };
 
@@ -51,7 +51,7 @@ int main( int argc, char **argv )
     TDEInstance instance("modrunner");
 
     TDEAboutData about("KUnitTest Module Runner", I18N_NOOP("KUnitTest ModRunner"), version, description,
-                     TDEAboutData::License_BSD, "(C) 2005 Jeroen Wijnhout", 0, 0,
+                     TDEAboutData::License_BSD, "(C) 2005 Jeroen Wijnhout", nullptr, nullptr,
                      "Jeroen.Wijnhout@kdemail.net");
 
     TDECmdLineArgs::init(argc, argv, &about);

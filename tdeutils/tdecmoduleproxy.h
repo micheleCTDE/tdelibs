@@ -88,7 +88,7 @@ public:
 	 * Use the default.
 	 */
 	TDECModuleProxy( const TDECModuleInfo & info, bool withFallback = true,
-			TQWidget * parent = 0, const char * name = 0,
+			TQWidget * parent = nullptr, const char * name = nullptr,
 			const TQStringList & args = TQStringList() );
 
 	/**
@@ -107,7 +107,7 @@ public:
 	 * Use the default.
 	 */
 	TDECModuleProxy( const TQString& serviceName, bool withFallback = true,
-			TQWidget * parent = 0, const char * name = 0,
+			TQWidget * parent = nullptr, const char * name = nullptr,
 			const TQStringList & args = TQStringList() );
 
 	/**
@@ -124,7 +124,7 @@ public:
 	 * Use the default.
 	 */
 	TDECModuleProxy( const KService::Ptr& service, bool withFallback = true,
-			TQWidget  * parent = 0, const char * name = 0,
+			TQWidget  * parent = nullptr, const char * name = nullptr,
 			const TQStringList & args = TQStringList() );
 
 	/**

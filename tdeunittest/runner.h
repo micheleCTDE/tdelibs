@@ -209,7 +209,7 @@ namespace KUnitTest
          */
         TesterAutoregister(const char *name, Tester *test) 
         { 
-            if ( test->name() == 0L ) test->setName(name);
+            if ( !test->name() ) test->setName(name);
             Runner::registerTester(name, test); 
         }
     };

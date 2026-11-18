@@ -110,7 +110,7 @@ TDECModule* TDECModuleLoader::load(const TDECModuleInfo &mod, const TQString &li
   }
   return reportError( report, i18n("The specified library %1 could not be found.")
       .arg( mod.library() ), TQString::null, parent );
-  return 0;
+  return nullptr;
 }
 
 TDECModule* TDECModuleLoader::loadModule(const TDECModuleInfo &mod, bool withfallback, TQWidget * parent, const char * name, const TQStringList & args )
@@ -186,7 +186,7 @@ TDECModule* TDECModuleLoader::loadModule(const TDECModuleInfo &mod, ErrorReporti
         .arg( mod.moduleName() ), i18n("<qt><p>The diagnostics is:<br>The desktop file %1 does not specify a library.</qt>").arg(mod.fileName()), parent );
   }
 
-  return 0;
+  return nullptr;
 }
 
 TDECModule* TDECModuleLoader::loadModule(const TQString &module, TQWidget *parent,
@@ -295,5 +295,5 @@ TDECModule* TDECModuleLoader::reportError( ErrorReporting report, const TQString
     KMessageBox::detailedError( parent, text, details );
   if( report & Inline )
     return new KCMError( text, details, parent );
-  return 0;
+  return nullptr;
 }
