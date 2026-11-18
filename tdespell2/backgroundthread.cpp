@@ -31,9 +31,9 @@
 using namespace KSpell2;
 
 BackgroundThread::BackgroundThread()
-    : TQThread(), m_broker( 0 ), m_dict( 0 )
+    : TQThread(), m_broker( nullptr ), m_dict( nullptr )
 {
-    m_recv   = 0;
+    m_recv   = nullptr;
     m_filter = Filter::defaultFilter();
     m_done   = false;
 }

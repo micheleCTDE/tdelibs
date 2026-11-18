@@ -44,7 +44,7 @@ ConfigDialog::ConfigDialog( Broker *broker, TQWidget *parent )
 
 ConfigDialog::~ConfigDialog()
 {
-    delete d; d = 0;
+    delete d; d = nullptr;
 }
 
 void ConfigDialog::init( Broker *broker )

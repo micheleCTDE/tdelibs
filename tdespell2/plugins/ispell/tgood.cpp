@@ -252,7 +252,7 @@ void ISpellChecker::chk_aff (ichar_t *word, ichar_t *ucword,
 	if (*cp >= (SET_SIZE + MAXSTRINGCHARS))
 		return;
     ind = &m_pflagindex[*cp++];
-    while (ind->numents == 0  &&  ind->pu.fp != NULL)
+    while (ind->numents == 0  &&  ind->pu.fp)
 	{
 		if (*cp == 0)
 			return;
@@ -272,7 +272,7 @@ void ISpellChecker::chk_aff (ichar_t *word, ichar_t *ucword,
       allhits);
     if (m_numhits  &&  !allhits  &&  /* !cflag  &&*/  !ignoreflagbits)
 		return;
-    chk_suf (word, ucword, len, sfxopts, static_cast<struct flagent *>(NULL),
+    chk_suf (word, ucword, len, sfxopts, nullptr,
       ignoreflagbits, allhits);
 }
 
@@ -346,7 +346,7 @@ void ISpellChecker::pfx_list_chk (ichar_t *word, ichar_t *ucword, int len, int o
 
 				if (ignoreflagbits)
 				{
-					if ((dent = ispell_lookup (tword, 1)) != NULL)
+					if ((dent = ispell_lookup (tword, 1)) != nullptr)
 					{
 						cp = tword2;
 						if (flent->affl)
@@ -365,14 +365,14 @@ void ISpellChecker::pfx_list_chk (ichar_t *word, ichar_t *ucword, int len, int o
 						}
 					}
 				}
-				else if ((dent = ispell_lookup (tword, 1)) != NULL
+				else if ((dent = ispell_lookup (tword, 1)) != nullptr
 				  &&  TSTMASKBIT (dent->mask, flent->flagbit))
 				{
 					if (m_numhits < MAX_HITS)
 					{
 						m_hits[m_numhits].dictent = dent;
 						m_hits[m_numhits].prefix = flent;
-						m_hits[m_numhits].suffix = NULL;
+						m_hits[m_numhits].suffix = nullptr;
 						m_numhits++;
 					}
 					if (!allhits)
@@ -423,7 +423,7 @@ ISpellChecker::chk_suf (ichar_t *word, ichar_t *ucword,
 	if (*cp >= (SET_SIZE + MAXSTRINGCHARS))
 		return;
     ind = &m_sflagindex[*cp];
-    while (ind->numents == 0  &&  ind->pu.fp != NULL)
+    while (ind->numents == 0  &&  ind->pu.fp)
 	{
 		if (cp == ucword)
 			return;
@@ -520,7 +520,7 @@ void ISpellChecker::suf_list_chk (ichar_t *word, ichar_t *ucword,
 				 */
 				if (ignoreflagbits)
 				{
-					if ((dent = ispell_lookup (tword, 1)) != NULL)
+					if ((dent = ispell_lookup (tword, 1)) != nullptr)
 					{
 						cp = tword2;
 						if ((optflags & FF_CROSSPRODUCT)
@@ -554,7 +554,7 @@ void ISpellChecker::suf_list_chk (ichar_t *word, ichar_t *ucword,
 						}
 					}
 				}
-				else if ((dent = ispell_lookup (tword, 1)) != NULL
+				else if ((dent = ispell_lookup (tword, 1)) != nullptr
 				  &&  TSTMASKBIT (dent->mask, flent->flagbit)
 				  &&  ((optflags & FF_CROSSPRODUCT) == 0
 					|| TSTMASKBIT (dent->mask, pfxent->flagbit)))

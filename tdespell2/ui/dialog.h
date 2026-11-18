@@ -32,7 +32,7 @@ namespace KSpell2
         TQ_OBJECT
     public:
         Dialog( BackgroundChecker *checker,
-                TQWidget *parent, const char *name=0 );
+                TQWidget *parent, const char *name=nullptr );
         ~Dialog();
 
         TQString originalBuffer() const;

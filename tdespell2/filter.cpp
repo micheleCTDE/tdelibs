@@ -33,7 +33,7 @@ namespace KSpell2
 
 static Word endWord;
 static KStaticDeleter<Filter> sd;
-static Filter* defFilter = 0;
+static Filter* defFilter = nullptr;
 
 class Filter::Private
 {
@@ -60,12 +60,12 @@ Filter::Filter()
     : m_currentPosition( 0 )
 {
     d = new Private;
-    d->settings = 0;
+    d->settings = nullptr;
 }
 
 Filter::~Filter()
 {
-    delete d; d = 0;
+    delete d; d = nullptr;
 }
 
 void Filter::setSettings( Settings *conf )

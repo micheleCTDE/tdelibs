@@ -317,19 +317,19 @@ int ISpellChecker::addvheader ( struct dent *dp)
     ** dp into a special dummy entry.
     */
     tdent = static_cast<struct dent *>(malloc(sizeof (struct dent)));
-    if (tdent == NULL)
+    if (!tdent)
 	{
 		fprintf (stderr, MAKEDENT_C_NO_WORD_SPACE, dp->word);
 		return -1;
 	}
     *tdent = *dp;
     if (captype (tdent->flagfield) != FOLLOWCASE)
-		tdent->word = NULL;
+		tdent->word = nullptr;
     else
 	{
 		/* Followcase words need a copy of the capitalization */
 		tdent->word = static_cast<char *>(malloc (static_cast<unsigned int>(strlen(tdent->word)) + 1));
-		if (tdent->word == NULL)
+		if (!tdent->word)
 	    {
 			fprintf (stderr, MAKEDENT_C_NO_WORD_SPACE, dp->word);
 			free (reinterpret_cast<char *>(tdent));
@@ -876,7 +876,7 @@ ISpellChecker::findfiletype (const char *name, int searchnames, int *deformatter
 	    {
 			if (strcmp (name, m_chartypes[i].name) == 0)
 			{
-				if (deformatter != NULL)
+				if (deformatter)
 					*deformatter =
 					  (strcmp (m_chartypes[i].deformatter, "tex") == 0);
 				return i;
@@ -890,7 +890,7 @@ ISpellChecker::findfiletype (const char *name, int searchnames, int *deformatter
 			cplen = strlen (cp);
 			if (len >= cplen  &&  strcmp (&name[len - cplen], cp) == 0)
 			{
-				if (deformatter != NULL)
+				if (deformatter)
 					*deformatter =
 					  (strcmp (m_chartypes[i].deformatter, "tex") == 0);
 				return i;

@@ -402,11 +402,11 @@ int ISpellChecker::good (ichar_t *w, int ignoreflagbits, int dummy, int pfxopts,
 
     m_numhits = 0;
 
-    if ((dp = ispell_lookup (nword, 1)) != NULL)
+    if ((dp = ispell_lookup (nword, 1)) != nullptr)
 	{
 		m_hits[0].dictent = dp;
-		m_hits[0].prefix = NULL;
-		m_hits[0].suffix = NULL;
+		m_hits[0].prefix = nullptr;
+		m_hits[0].suffix = nullptr;
 #ifndef NO_CAPITALIZATION_SUPPORT
 		if (allhits  ||  cap_ok (w, &m_hits[0], n))
 			m_numhits = 1;

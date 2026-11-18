@@ -34,12 +34,12 @@ BackgroundEngine::BackgroundEngine( TQObject *parent )
     : TQObject( parent )
 {
     m_filter = Filter::defaultFilter();
-    m_dict = 0;
+    m_dict = nullptr;
 }
 
 BackgroundEngine::~BackgroundEngine()
 {
-    delete m_dict; m_dict = 0;
+    delete m_dict; m_dict = nullptr;
 }
 
 void BackgroundEngine::setBroker( const Broker::Ptr& broker )
@@ -64,7 +64,7 @@ void BackgroundEngine::changeLanguage( const TQString& lang )
 {
     delete m_dict;
     if ( lang.isEmpty() ) {
-        m_dict = 0;
+        m_dict = nullptr;
     } else {
         m_dict = m_broker->dictionary( lang );
     }

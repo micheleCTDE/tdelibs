@@ -53,7 +53,7 @@ TQStringList ASpellClient::languages() const
     AspellDictInfoEnumeration *el = aspell_dict_info_list_elements( l );
 
     TQStringList langs;
-    const AspellDictInfo *di = 0;
+    const AspellDictInfo *di = nullptr;
     while ( ( di = aspell_dict_info_enumeration_next( el ) ) ) {
         langs.append( di->name );
     }

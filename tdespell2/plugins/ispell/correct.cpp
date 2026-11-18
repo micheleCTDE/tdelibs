@@ -787,9 +787,9 @@ ISpellChecker::save_root_cap (ichar_t *word, ichar_t *pattern,
     return;
 #else /* NO_CAPITALIZATION_SUPPORT */
 #define flagsareok(dent)    \
-    ((pfxent == NULL \
+    ((!pfxent \
 	||  TSTMASKBIT (dent->mask, pfxent->flagbit)) \
-      &&  (sufent == NULL \
+      &&  (!sufent \
 	||  TSTMASKBIT (dent->mask, sufent->flagbit)))
 
     dent = firstdent;
