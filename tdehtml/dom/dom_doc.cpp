@@ -38,7 +38,7 @@ namespace DOM {
 
 DOMImplementation::DOMImplementation()
 {
-    impl = 0;
+    impl = nullptr;
 }
 
 DOMImplementation::DOMImplementation(const DOMImplementation &other)
@@ -108,7 +108,7 @@ HTMLDocument DOMImplementation::createHTMLDocument( const DOMString& title )
 {
     if (!impl) throw DOMException(DOMException::NOT_FOUND_ERR);
 
-    HTMLDocumentImpl* r = impl->createHTMLDocument( 0 /* ### create a view otherwise it doesn't work */);
+    HTMLDocumentImpl* r = impl->createHTMLDocument( nullptr /* ### create a view otherwise it doesn't work */);
 
     r->open();
 
@@ -146,7 +146,7 @@ DOMImplementationImpl *DOMImplementation::handle() const
 
 bool DOMImplementation::isNull() const
 {
-    return (impl == 0);
+    return (impl == nullptr);
 }
 
 // ----------------------------------------------------------------------------
@@ -168,7 +168,7 @@ Document::Document(bool create)
 	impl->ref();
     }
     else
-	impl = 0;
+	impl = nullptr;
 //    kdDebug(6090) << "Document::Document(bool)" << endl;
 }
 
@@ -188,7 +188,7 @@ Document &Document::operator = (const Node &other)
     if ( impl != ohandle ) {
         if (!ohandle || ohandle->nodeType() != DOCUMENT_NODE) {
 	    if ( impl ) impl->deref();
-            impl = 0;
+            impl = nullptr;
 	} else {
             Node::operator =(other);
 	}
@@ -210,19 +210,19 @@ Document::~Document()
 DocumentType Document::doctype() const
 {
     if (impl) return ((DocumentImpl *)impl)->doctype();
-    return 0;
+    return nullptr;
 }
 
 DOMImplementation Document::implementation() const
 {
     if (impl) return ((DocumentImpl *)impl)->implementation();
-    return 0;
+    return nullptr;
 }
 
 Element Document::documentElement() const
 {
     if (impl) return ((DocumentImpl *)impl)->documentElement();
-    return 0;
+    return nullptr;
 }
 
 Element Document::createElement( const DOMString &tagName )
@@ -252,32 +252,32 @@ Element Document::createElementNS( const DOMString &namespaceURI, const DOMStrin
 DocumentFragment Document::createDocumentFragment(  )
 {
     if (impl) return ((DocumentImpl *)impl)->createDocumentFragment();
-    return 0;
+    return nullptr;
 }
 
 Text Document::createTextNode( const DOMString &data )
 {
     if (impl) return ((DocumentImpl *)impl)->createTextNode( data.implementation() );
-    return 0;
+    return nullptr;
 }
 
 Comment Document::createComment( const DOMString &data )
 {
     if (impl) return ((DocumentImpl *)impl)->createComment( data.implementation() );
-    return 0;
+    return nullptr;
 }
 
 CDATASection Document::createCDATASection( const DOMString &data )
 {
     // ### DOM1 spec says raise exception if html documents - what about XHTML documents?
     if (impl) return ((DocumentImpl *)impl)->createCDATASection( data.implementation() );
-    return 0;
+    return nullptr;
 }
 
 ProcessingInstruction Document::createProcessingInstruction( const DOMString &target, const DOMString &data )
 {
     if (impl) return ((DocumentImpl *)impl)->createProcessingInstruction( target, data.implementation() );
-    return 0;
+    return nullptr;
 }
 
 Attr Document::createAttribute( const DOMString &name )
@@ -305,18 +305,18 @@ Attr Document::createAttributeNS( const DOMString &namespaceURI, const DOMString
 EntityReference Document::createEntityReference( const DOMString &name )
 {
     if (impl) return ((DocumentImpl *)impl)->createEntityReference( name );
-    return 0;
+    return nullptr;
 }
 
 Element Document::getElementById( const DOMString &elementId ) const
 {
     if(impl) return ((DocumentImpl *)impl)->getElementById( elementId );
-    return 0;
+    return nullptr;
 }
 
 NodeList Document::getElementsByTagName( const DOMString &tagName )
 {
-    if (!impl) return 0;
+    if (!impl) return nullptr;
     NodeImpl::Id id;
     if ( tagName == "*" )
         id = 0;
@@ -327,7 +327,7 @@ NodeList Document::getElementsByTagName( const DOMString &tagName )
 
 NodeList Document::getElementsByTagNameNS( const DOMString &namespaceURI, const DOMString &localName )
 {
-    if (!impl) return 0;
+    if (!impl) return nullptr;
     return new TagNodeListImpl( impl, namespaceURI, localName );
 }
 
@@ -352,7 +352,7 @@ bool Document::isHTMLDocument() const
 Range Document::createRange()
 {
     if (impl) return ((DocumentImpl *)impl)->createRange();
-    return 0;
+    return nullptr;
 }
 
 NodeIterator Document::createNodeIterator(Node root, unsigned long whatToShow,
@@ -440,7 +440,7 @@ void Document::setSelectedStylesheetSet(const DOMString& s)
 
 TDEHTMLView *Document::view() const
 {
-    if (!impl) return 0;
+    if (!impl) return nullptr;
 
     return static_cast<DocumentImpl*>(impl)->view();
 }
@@ -571,7 +571,7 @@ DocumentFragment &DocumentFragment::operator = (const Node &other)
     if ( impl != ohandle ) {
         if (!ohandle || ohandle->nodeType() != DOCUMENT_FRAGMENT_NODE) {
             if ( impl ) impl->deref();
-            impl = 0;
+            impl = nullptr;
         } else {
             Node::operator =(other);
         }
@@ -615,7 +615,7 @@ DocumentType &DocumentType::operator = (const Node &other)
     if ( impl != ohandle ) {
         if (!ohandle || ohandle->nodeType() != DOCUMENT_TYPE_NODE) {
 	    if ( impl ) impl->deref();
-            impl = 0;
+            impl = nullptr;
 	} else {
             Node::operator =(other);
 	}
@@ -644,7 +644,7 @@ DOMString DocumentType::name() const
 NamedNodeMap DocumentType::entities() const
 {
     if (!impl)
-	return 0; // ### enable throw DOMException(DOMException::NOT_FOUND_ERR);
+	return nullptr; // ### enable throw DOMException(DOMException::NOT_FOUND_ERR);
 
     return static_cast<DocumentTypeImpl*>(impl)->entities();
 }
@@ -652,7 +652,7 @@ NamedNodeMap DocumentType::entities() const
 NamedNodeMap DocumentType::notations() const
 {
     if (!impl)
-	return 0; // ### enable throw DOMException(DOMException::NOT_FOUND_ERR);
+	return nullptr; // ### enable throw DOMException(DOMException::NOT_FOUND_ERR);
 
     return static_cast<DocumentTypeImpl*>(impl)->notations();
 }

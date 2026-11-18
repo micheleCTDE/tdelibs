@@ -80,7 +80,7 @@ public:
     int attributes;
 };
 
-SavedProperties::SavedProperties() : _count(0), _properties(0) { }
+SavedProperties::SavedProperties() : _count(0), _properties(nullptr) { }
 
 SavedProperties::~SavedProperties()
 {
@@ -89,7 +89,7 @@ SavedProperties::~SavedProperties()
 
 // Algorithm concepts from Algorithms in C++, Sedgewick.
 
-PropertyMap::PropertyMap() : _table(0)
+PropertyMap::PropertyMap() : _table(nullptr)
 {
 }
 
@@ -123,7 +123,7 @@ void PropertyMap::clear()
         UString::Rep *key = _singleEntry.key;
         if (key) {
             key->deref();
-            _singleEntry.key = 0;
+            _singleEntry.key = nullptr;
         }
 #endif
         return;
@@ -133,7 +133,7 @@ void PropertyMap::clear()
         UString::Rep *key = _table->entries[i].key;
         if (key) {
             key->deref();
-            _table->entries[i].key = 0;
+            _table->entries[i].key = nullptr;
         }
     }
     _table->keyCount = 0;
@@ -158,7 +158,7 @@ ValueImp *PropertyMap::get(const Identifier &name, int &attributes) const
             return _singleEntry.value;
         }
 #endif
-        return 0;
+        return nullptr;
     }
 
     int i = hash(rep);
@@ -173,7 +173,7 @@ ValueImp *PropertyMap::get(const Identifier &name, int &attributes) const
         }
         i = (i + 1) & _table->sizeMask;
     }
-    return 0;
+    return nullptr;
 }
 
 ValueImp *PropertyMap::get(const Identifier &name) const
@@ -188,7 +188,7 @@ ValueImp *PropertyMap::get(const Identifier &name) const
         if (rep == key)
             return _singleEntry.value;
 #endif
-        return 0;
+        return nullptr;
     }
 
     int i = hash(rep);
@@ -201,7 +201,7 @@ ValueImp *PropertyMap::get(const Identifier &name) const
             return _table->entries[i].value;
         i = (i + 1) & _table->sizeMask;
     }
-    return 0;
+    return nullptr;
 }
 
 #if DEBUG_PROPERTIES
@@ -225,7 +225,7 @@ static void printAttributes(int attributes)
 void PropertyMap::put(const Identifier &name, ValueImp *value, int attributes)
 {
     assert(!name.isNull());
-    assert(value != 0);
+    assert(value);
 
 #if DO_CONSISTENCY_CHECK // speed, why call a stub if we dont need to??
     checkConsistency();
@@ -342,7 +342,7 @@ void PropertyMap::expand()
     if (key) {
         insert(key, _singleEntry.value, _singleEntry.attributes);
         _table->keyCount++;
-        _singleEntry.key = 0;
+        _singleEntry.key = nullptr;
 
         // store sort order
         // first get the id of newly inserted key, check for trashed hash, then store it
@@ -410,7 +410,7 @@ void PropertyMap::remove(const Identifier &name)
         key = _singleEntry.key;
         if (rep == key) {
             key->deref();
-            _singleEntry.key = 0;
+            _singleEntry.key = nullptr;
             checkConsistency();
         }
 #endif
@@ -434,7 +434,7 @@ void PropertyMap::remove(const Identifier &name)
 
     // Remove the one key.
     key->deref();
-    _table->entries[i].key = 0;
+    _table->entries[i].key = nullptr;
     assert(_table->keyCount >= 1);
     --_table->keyCount;
 
@@ -445,7 +445,7 @@ void PropertyMap::remove(const Identifier &name)
         if (!key)
             break;
 
-        _table->entries[i].key = 0;
+        _table->entries[i].key = nullptr;
 
         insert(key, _table->entries[i].value, _table->entries[i].attributes);
 
@@ -508,7 +508,7 @@ void PropertyMap::addEnumerablesToReferenceList(ReferenceList &list, const Objec
     UString::Rep **allKeys = new UString::Rep*[indexSize];
 
     for (int i = 0; i < indexSize; i++)
-        allKeys[i] = NULL;
+        allKeys[i] = nullptr;
 
     // push  valid hashes to the array allKeys, using insert order as index.
     // we need to pass array hashes instead of pointers to keys, because we got
@@ -528,10 +528,10 @@ void PropertyMap::addEnumerablesToReferenceList(ReferenceList &list, const Objec
     }
     // Put the keys of the sorted entries into the reference list.
     for (int i = 0; i < indexSize; ++i) {
-        if (allKeys[i] != NULL){
+        if (allKeys[i]){
             list.append(Reference(base, Identifier(allKeys[i])));
         }
-        allKeys[i] = NULL; // dont deallocate key by accident, when we delete allKeys
+        allKeys[i] = nullptr; // dont deallocate key by accident, when we delete allKeys
     }
 
     // Deallocate the buffer.
@@ -588,7 +588,7 @@ void PropertyMap::save(SavedProperties &p) const
     p._count = count;
 
     if (count == 0) {
-        p._properties = 0;
+        p._properties = nullptr;
         return;
     }
 

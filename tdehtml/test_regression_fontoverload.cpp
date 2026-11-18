@@ -222,7 +222,7 @@ TQFontDatabase::findFont( TQFont::Script script, const QFontPrivate *fp,
     else
         xlfd = helv_pickxlfd( request.pixelSize, request.italic, request.weight > 50 );
 
-    QFontEngine *fe = 0;
+    QFontEngine *fe = nullptr;
 
     XFontStruct *xfs;
     xfs = XLoadQueryFont(TQPaintDevice::x11AppDisplay(), xlfd.latin1() );

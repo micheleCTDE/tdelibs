@@ -66,7 +66,7 @@ using namespace DOM;
 using namespace tdehtml;
 
 #ifdef APPLE_CHANGES
-TQScrollBar* RenderLayer::gScrollBar = 0;
+TQScrollBar* RenderLayer::gScrollBar = nullptr;
 #endif
 
 #ifndef NDEBUG
@@ -81,29 +81,29 @@ RenderScrollMediator::slotValueChanged()
 
 RenderLayer::RenderLayer(RenderObject* object)
 : m_object( object ),
-m_parent( 0 ),
-m_previous( 0 ),
-m_next( 0 ),
-m_first( 0 ),
-m_last( 0 ),
+m_parent( nullptr ),
+m_previous( nullptr ),
+m_next( nullptr ),
+m_first( nullptr ),
+m_last( nullptr ),
 m_x( 0 ),
 m_y( 0 ),
 m_scrollX( 0 ),
 m_scrollY( 0 ),
 m_scrollWidth( 0 ),
 m_scrollHeight( 0 ),
-m_hBar( 0 ),
-m_vBar( 0 ),
-m_scrollMediator( 0 ),
-m_posZOrderList( 0 ),
-m_negZOrderList( 0 ),
-m_overflowList(0),
+m_hBar( nullptr ),
+m_vBar( nullptr ),
+m_scrollMediator( nullptr ),
+m_posZOrderList( nullptr ),
+m_negZOrderList( nullptr ),
+m_overflowList(nullptr),
 m_zOrderListsDirty( true ),
 m_overflowListDirty(true),
 m_isOverflowOnly( shouldBeOverflowOnly() ),
 m_markedForRepaint( false ),
 m_hasOverlaidWidgets( false ),
-m_marquee( 0 )
+m_marquee( nullptr )
 {
 }
 
@@ -413,9 +413,9 @@ RenderLayer* RenderLayer::removeChild(RenderLayer* oldChild)
             stackingContext->dirtyZOrderLists();
     }
 
-    oldChild->setPreviousSibling(0);
-    oldChild->setNextSibling(0);
-    oldChild->setParent(0);
+    oldChild->setPreviousSibling(nullptr);
+    oldChild->setNextSibling(nullptr);
+    oldChild->setParent(nullptr);
 
     return oldChild;
 }
@@ -620,7 +620,7 @@ RenderLayer::showScrollbar(TQt::Orientation o, bool show)
     }
     else if (!show && sb) {
         delete sb;
-        sb = 0;
+        sb = nullptr;
     }
 
     if (o == TQt::Horizontal)
@@ -973,7 +973,7 @@ bool RenderLayer::nodeAtPoint(RenderObject::NodeInfo& info, int x, int y)
 {
 #ifdef APPLE_CHANGES
     // Clear our our scrollbar variable
-    RenderLayer::gScrollBar = 0;
+    RenderLayer::gScrollBar = nullptr;
 #endif
 
     int stx = m_x;
@@ -1019,7 +1019,7 @@ RenderLayer* RenderLayer::nodeAtPointForLayer(RenderLayer* rootLayer, RenderObje
 
     // This variable tracks which layer the mouse ends up being inside.  The minute we find an insideLayer,
     // we are done and can return it.
-    RenderLayer* insideLayer = 0;
+    RenderLayer* insideLayer = nullptr;
 
     // Begin by walking our list of positive layers from highest z-index down to the lowest
     // z-index.
@@ -1073,7 +1073,7 @@ RenderLayer* RenderLayer::nodeAtPointForLayer(RenderLayer* rootLayer, RenderObje
         return this;
 
     // No luck.
-    return 0;
+    return nullptr;
 }
 
 void RenderLayer::calculateClipRects(const RenderLayer* rootLayer, TQRect& overflowClipRect,
@@ -1184,14 +1184,14 @@ static RenderObject* hoverAncestor(RenderObject* obj)
 static RenderObject* commonAncestor(RenderObject* obj1, RenderObject* obj2)
 {
     if (!obj1 || !obj2)
-        return 0;
+        return nullptr;
 
     for (RenderObject* currObj1 = obj1; currObj1; currObj1 = hoverAncestor(currObj1))
         for (RenderObject* currObj2 = obj2; currObj2; currObj2 = hoverAncestor(currObj2))
             if (currObj1 == currObj2)
                 return currObj1;
 
-    return 0;
+    return nullptr;
 }
 
 
@@ -1202,7 +1202,7 @@ void RenderLayer::updateHoverActiveState(RenderObject::NodeInfo& info)
         return;
 
     DOM::NodeImpl *e = m_object->element();
-    DOM::DocumentImpl *doc = e ? e->getDocument() : 0;
+    DOM::DocumentImpl *doc = e ? e->getDocument() : nullptr;
     if (!doc) return;
 
     // Check to see if the hovered node has changed.  If not, then we don't need to
@@ -1218,11 +1218,11 @@ void RenderLayer::updateHoverActiveState(RenderObject::NodeInfo& info)
     if (info.active())
         doc->setActiveNode(newHoverNode);
     else
-        doc->setActiveNode(0);
+        doc->setActiveNode(nullptr);
 
     // We have two different objects.  Fetch their renderers.
-    RenderObject* oldHoverObj = oldHoverNode ? oldHoverNode->renderer() : 0;
-    RenderObject* newHoverObj = newHoverNode ? newHoverNode->renderer() : 0;
+    RenderObject* oldHoverObj = oldHoverNode ? oldHoverNode->renderer() : nullptr;
+    RenderObject* newHoverObj = newHoverNode ? newHoverNode->renderer() : nullptr;
 
     // Locate the common ancestor render object for the two renderers.
     RenderObject* ancestor = commonAncestor(oldHoverObj, newHoverObj);
@@ -1528,7 +1528,7 @@ void RenderLayer::styleChanged()
     }
     else if (m_marquee) {
         delete m_marquee;
-        m_marquee = 0;
+        m_marquee = nullptr;
     }
 }
 

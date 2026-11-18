@@ -231,7 +231,7 @@ HTMLObjectElement::~HTMLObjectElement()
 
 HTMLFormElement HTMLObjectElement::form() const
 {
-    if(!impl) return 0;
+    if(!impl) return nullptr;
     return ((HTMLObjectElementImpl *)impl)->form();
 }
 

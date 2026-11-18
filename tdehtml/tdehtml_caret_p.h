@@ -155,14 +155,14 @@ public:
   /** initializes the caret box from the given inline box */
   CaretBox(InlineBox *ibox, bool outside, bool outsideEnd) : _box(ibox),
   	_w((short)ibox->width()), _h(ibox->height()), _x(ibox->xPos()),
-        _y(ibox->yPos()), cb(0), _outside(outside), outside_end(outsideEnd)
+        _y(ibox->yPos()), cb(nullptr), _outside(outside), outside_end(outsideEnd)
   {
     RenderObject *r = ibox->object();
     if (r) cb = r->containingBlock();
   }
   /** initializes the caret box from scratch */
   CaretBox(int x, int y, int w, int h, RenderBox *cb, bool outside, bool outsideEnd) :
-         _box(0), _w((short)w), _h(h), _x(x), _y(y), cb(cb), _outside(outside),
+         _box(nullptr), _w((short)w), _h(h), _x(x), _y(y), cb(cb), _outside(outside),
          outside_end(outsideEnd)
   {}
 
@@ -304,7 +304,7 @@ protected:
   // base flow box which caret boxes have been constructed for
   InlineFlowBox *basefb;
 
-  CaretBoxLine() : caret_boxes(8), basefb(0) {}
+  CaretBoxLine() : caret_boxes(8), basefb(nullptr) {}
   CaretBoxLine(InlineFlowBox *basefb) : caret_boxes(8), basefb(basefb) {}
 public:
 #if DEBUG_CARETMODE > 3
@@ -384,7 +384,7 @@ public:
   static CaretBoxLine *constructCaretBoxLine(MassDeleter<CaretBoxLine> *deleter,
   	InlineFlowBox *baseFlowBox, InlineBox *seekBox, bool seekOutside,
         bool seekOutsideEnd, CaretBoxIterator &iter,
-	RenderObject *seekObject = 0) /*TDE_NO_EXPORT*/;
+	RenderObject *seekObject = nullptr) /*TDE_NO_EXPORT*/;
 
   /** constructs a new caret box line for the given render block.
    * @param deleter deleter which handles alloc+dealloc of the object
@@ -763,7 +763,7 @@ public:
    * beginning with the given caret box iterator, if specified
    */
   EditableCaretBoxIterator(LineIterator &lit, bool fromEnd = false,
-  		CaretBoxIterator *it = 0)
+		CaretBoxIterator *it = nullptr)
   		: CaretBoxIterator(it ? *it : (fromEnd ? (*lit)->end() : (*lit)->preBegin())),
                 m_part(lit.lines->m_part), adjacent(false),
                 advpol(lit.lines->advancePolicy())
@@ -893,7 +893,7 @@ public:
    *	row.
    */
   TableRowIterator(RenderTable *table, bool fromEnd = false,
-  		RenderTableSection::RowStruct *row = 0);
+		RenderTableSection::RowStruct *row = nullptr);
 
   /** Constructs a new iterator.
    * @param section table section to begin with
@@ -913,7 +913,7 @@ public:
    */
   RenderTableSection::RowStruct *operator *()
   {
-    if (!*sec) return 0;
+    if (!*sec) return nullptr;
     return &(*sec)->grid[index];
   }
 

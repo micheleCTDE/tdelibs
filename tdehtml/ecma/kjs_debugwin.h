@@ -124,7 +124,7 @@ namespace KJS {
   class SourceDisplay : public TQScrollView {
     TQ_OBJECT
   public:
-    SourceDisplay(KJSDebugWin *debugWin, TQWidget *parent, const char *name = 0);
+    SourceDisplay(KJSDebugWin *debugWin, TQWidget *parent, const char *name = nullptr);
     ~SourceDisplay();
 
     void setSource(SourceFile *sourceFile);
@@ -162,7 +162,7 @@ namespace KJS {
     TQ_OBJECT
     friend class SourceDisplay;
   public:
-    KJSDebugWin(TQWidget *parent=0, const char *name=0);
+    KJSDebugWin(TQWidget *parent=nullptr, const char *name=nullptr);
     virtual ~KJSDebugWin();
 
     static KJSDebugWin *createInstance();

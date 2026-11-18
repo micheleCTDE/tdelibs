@@ -95,7 +95,7 @@ void RenderReplaced::position(InlineBox* box, int /*from*/, int /*len*/, bool /*
 RenderWidget::RenderWidget(DOM::NodeImpl* node)
         : RenderReplaced(node)
 {
-    m_widget = 0;
+    m_widget = nullptr;
     // a widget doesn't support being anonymous
     assert(!isAnonymous());
     m_view  = node->getDocument()->view();
@@ -193,7 +193,7 @@ bool RenderWidget::event( TQEvent *e )
 
 void RenderWidget::flushWidgetResizes() //static
 {
-    TQApplication::sendPostedEvents( 0, TQWidgetResizeEvent::Type );
+    TQApplication::sendPostedEvents( nullptr, TQWidgetResizeEvent::Type );
 }
 
 void RenderWidget::setQWidget(TQWidget *widget)
@@ -205,7 +205,7 @@ void RenderWidget::setQWidget(TQWidget *widget)
             disconnect( m_widget, TQ_SIGNAL( destroyed()), this, TQ_SLOT( slotWidgetDestructed()));
             m_widget->hide();
             m_widget->deleteLater(); //Might happen due to event on the widget, so be careful
-            m_widget = 0;
+            m_widget = nullptr;
         }
         m_widget = widget;
         if (m_widget) {
@@ -347,7 +347,7 @@ void RenderWidget::slotWidgetDestructed()
 {
     if (m_view)
        m_view->setWidgetVisible(this, false);
-    m_widget = 0;
+    m_widget = nullptr;
 }
 
 void RenderWidget::setStyle(RenderStyle *_style)
@@ -477,7 +477,7 @@ protected:
     TQPixmap *getBuf( TQSize s ) {
         assert( !m_grabbed );
         if (s.isEmpty())
-            return 0;
+            return nullptr;
 
         m_grabbed = true;
         bool cur_overflow = false;
@@ -517,7 +517,7 @@ private:
     int m_resetHeight;
 };
 
-PaintBuffer *PaintBuffer::m_inst = 0;
+PaintBuffer *PaintBuffer::m_inst = nullptr;
 
 static void copyWidget(const TQRect& r, TQPainter *p, TQWidget *widget, int tx, int ty)
 {
@@ -575,7 +575,7 @@ static void copyWidget(const TQRect& r, TQPainter *p, TQWidget *widget, int tx, 
     TQPainter::redirect(widget, pm);
     TQPaintEvent e( r, false );
     TQApplication::sendEvent( widget, &e );
-    TQPainter::redirect(widget, 0);
+    TQPainter::redirect(widget, nullptr);
 
     // transfer result
     if ( external )

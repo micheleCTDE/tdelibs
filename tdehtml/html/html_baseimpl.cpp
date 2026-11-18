@@ -52,7 +52,7 @@ HTMLBodyElementImpl::HTMLBodyElementImpl(DocumentImpl *doc)
     : HTMLElementImpl(doc),
     m_bgSet( false ), m_fgSet( false )
 {
-    m_styleSheet = 0;
+    m_styleSheet = nullptr;
 }
 
 HTMLBodyElementImpl::~HTMLBodyElementImpl()
@@ -140,39 +140,39 @@ void HTMLBodyElementImpl::parseAttribute(AttributeImpl *attr)
     }
     case ATTR_ONLOAD:
         getDocument()->setHTMLWindowEventListener(EventImpl::LOAD_EVENT,
-	    getDocument()->createHTMLEventListener(attr->value().string(), "onload", NULL));
+	    getDocument()->createHTMLEventListener(attr->value().string(), "onload", nullptr));
         break;
     case ATTR_ONUNLOAD:
         getDocument()->setHTMLWindowEventListener(EventImpl::UNLOAD_EVENT,
-	    getDocument()->createHTMLEventListener(attr->value().string(), "onunload", NULL));
+	    getDocument()->createHTMLEventListener(attr->value().string(), "onunload", nullptr));
         break;
     case ATTR_ONBLUR:
         getDocument()->setHTMLWindowEventListener(EventImpl::BLUR_EVENT,
-	    getDocument()->createHTMLEventListener(attr->value().string(), "onblur", NULL));
+	    getDocument()->createHTMLEventListener(attr->value().string(), "onblur", nullptr));
         break;
     case ATTR_ONFOCUS:
         getDocument()->setHTMLWindowEventListener(EventImpl::FOCUS_EVENT,
-	    getDocument()->createHTMLEventListener(attr->value().string(), "onfocus", NULL));
+	    getDocument()->createHTMLEventListener(attr->value().string(), "onfocus", nullptr));
         break;
     case ATTR_ONRESIZE:
         getDocument()->setHTMLWindowEventListener(EventImpl::RESIZE_EVENT,
-	    getDocument()->createHTMLEventListener(attr->value().string(), "onresize", NULL));
+	    getDocument()->createHTMLEventListener(attr->value().string(), "onresize", nullptr));
         break;
     case ATTR_ONKEYUP:
         getDocument()->setHTMLWindowEventListener(EventImpl::KEYUP_EVENT,
-	    getDocument()->createHTMLEventListener(attr->value().string(), "onkeyup", NULL));
+	    getDocument()->createHTMLEventListener(attr->value().string(), "onkeyup", nullptr));
         break;
     case ATTR_ONKEYDOWN:
         getDocument()->setHTMLWindowEventListener(EventImpl::KEYDOWN_EVENT,
-	    getDocument()->createHTMLEventListener(attr->value().string(), "onkeydown", NULL));
+	    getDocument()->createHTMLEventListener(attr->value().string(), "onkeydown", nullptr));
         break;
     case ATTR_ONKEYPRESS:
         getDocument()->setHTMLWindowEventListener(EventImpl::KEYPRESS_EVENT,
-	    getDocument()->createHTMLEventListener(attr->value().string(), "onkeypress", NULL));
+	    getDocument()->createHTMLEventListener(attr->value().string(), "onkeypress", nullptr));
         break;
     case ATTR_ONSCROLL:
         getDocument()->setHTMLWindowEventListener(EventImpl::SCROLL_EVENT,
-            getDocument()->createHTMLEventListener(attr->value().string(), "onscroll", NULL));
+            getDocument()->createHTMLEventListener(attr->value().string(), "onscroll", nullptr));
         break;
     case ATTR_NOSAVE:
 	break;
@@ -268,7 +268,7 @@ void HTMLFrameElementImpl::parseAttribute(AttributeImpl *attr)
     case ATTR_FRAMEBORDER:
     {
         frameBorder = attr->value().toInt();
-        frameBorderSet = ( attr->val() != 0 );
+        frameBorderSet = ( attr->val() != nullptr );
         // FIXME: when attached, has no effect
     }
     break;
@@ -393,7 +393,7 @@ void HTMLFrameElementImpl::setLocation( const DOMString& str )
 
 bool HTMLFrameElementImpl::isFocusable() const
 {
-    return m_render!=0;
+    return m_render!=nullptr;
 }
 
 void HTMLFrameElementImpl::setFocus(bool received)
@@ -410,26 +410,26 @@ void HTMLFrameElementImpl::setFocus(bool received)
 
 DocumentImpl* HTMLFrameElementImpl::contentDocument() const
 {
-    if ( !m_render ) return 0;
+    if ( !m_render ) return nullptr;
 
     RenderPart* render = static_cast<RenderPart*>( m_render );
 
     if(render->widget() && ::tqt_cast<TDEHTMLView*>( render->widget()) )
         return static_cast<TDEHTMLView*>( render->widget() )->part()->xmlDocImpl();
 
-    return 0;
+    return nullptr;
 }
 
 TDEHTMLPart*   HTMLFrameElementImpl::contentPart() const
 {
-    if ( !m_render ) return 0;
+    if ( !m_render ) return nullptr;
 
     RenderPart* render = static_cast<RenderPart*>( m_render );
 
     if(render->widget() && ::tqt_cast<TDEHTMLView*>( render->widget()) )
         return static_cast<TDEHTMLView*>( render->widget() )->part();
 
-    return 0;
+    return nullptr;
 }
 
 // -------------------------------------------------------------------------
@@ -441,7 +441,7 @@ HTMLFrameSetElementImpl::HTMLFrameSetElementImpl(DocumentImpl *doc)
     m_totalRows = 1;
     m_totalCols = 1;
 
-    m_rows = m_cols = 0;
+    m_rows = m_cols = nullptr;
 
     frameborder = true;
     frameBorderSet = false;
@@ -450,7 +450,7 @@ HTMLFrameSetElementImpl::HTMLFrameSetElementImpl(DocumentImpl *doc)
 
     m_resizing = false;
 
-    m_onLoad = m_onUnLoad = 0;
+    m_onLoad = m_onUnLoad = nullptr;
 }
 
 HTMLFrameSetElementImpl::~HTMLFrameSetElementImpl()
@@ -459,10 +459,10 @@ HTMLFrameSetElementImpl::~HTMLFrameSetElementImpl()
     //which needs to be recomputed, but this is better than crashing...
     if (getDocument()) {
         if (m_onLoad && getDocument()->getHTMLEventListener(EventImpl::LOAD_EVENT) == m_onLoad)
-            getDocument()->setHTMLEventListener(EventImpl::LOAD_EVENT, 0);
+            getDocument()->setHTMLEventListener(EventImpl::LOAD_EVENT, nullptr);
 
         if (m_onUnLoad && getDocument()->getHTMLEventListener(EventImpl::UNLOAD_EVENT) == m_onUnLoad)
-            getDocument()->setHTMLEventListener(EventImpl::UNLOAD_EVENT, 0);
+            getDocument()->setHTMLEventListener(EventImpl::UNLOAD_EVENT, nullptr);
     }
 
     delete [] m_rows;

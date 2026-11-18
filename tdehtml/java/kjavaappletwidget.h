@@ -77,7 +77,7 @@ class KJavaAppletWidget : public QXEmbed
 {
     TQ_OBJECT
 public:
-    KJavaAppletWidget( TQWidget* parent=0, const char* name=0 );
+    KJavaAppletWidget( TQWidget* parent=nullptr, const char* name=nullptr );
 
    ~KJavaAppletWidget();
 

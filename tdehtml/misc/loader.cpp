@@ -88,7 +88,7 @@ struct LRUList {
     CachedObject* m_head;
     CachedObject* m_tail;
 
-    LRUList() : m_head(0), m_tail(0) {}
+    LRUList() : m_head(nullptr), m_tail(nullptr) {}
 };
 
 static LRUList m_LRULists[MAX_LRU_LISTS];
@@ -111,7 +111,7 @@ void CachedObject::finish()
 bool CachedObject::isExpired() const
 {
     if (!m_expireDate) return false;
-    time_t now = time(0);
+    time_t now = time(nullptr);
     return (difftime(now, m_expireDate) >= 0);
 }
 
@@ -254,7 +254,7 @@ void CachedCSSStyleSheet::data( TQBuffer &buffer, bool eof )
     setSize(buffer.buffer().size());
 
 //     TQString charset = checkCharset( buffer.buffer() );
-    TQTextCodec* c = 0;
+    TQTextCodec* c = nullptr;
     if (!m_charset.isEmpty()) {
         c = TDEGlobal::charsets()->codecForName(m_charset);
         if(c->mibEnum() == 11)  c = TQTextCodec::codecForName("iso8859-8-i");
@@ -311,7 +311,7 @@ TQString CachedCSSStyleSheet::checkCharset(const TQByteArray& buffer ) const
     {
         // the string until "; is the charset name
         char *p = strchr(d+10, '"');
-        if (p == 0) return m_charset;
+        if (!p) return m_charset;
         TQString charset = TQString::fromAscii(d+10, p-(d+10));
 	return charset;
     }
@@ -471,18 +471,18 @@ CachedImage::CachedImage(DocLoader* dl, const DOMString &url, TDEIO::CacheContro
 {
     static const TQString &acceptHeader = TDEGlobal::staticQString( buildAcceptHeader() );
 
-    m = 0;
-    p = 0;
-    pixPart = 0;
-    bg = 0;
-    scaled = 0;
+    m = nullptr;
+    p = nullptr;
+    pixPart = nullptr;
+    bg = nullptr;
+    scaled = nullptr;
     bgColor = tqRgba( 0, 0, 0, 0xFF );
     typeChecked = false;
     isFullyTransparent = false;
     monochrome = false;
-    formatType = 0;
+    formatType = nullptr;
     m_status = Unknown;
-    imgSource = 0;
+    imgSource = nullptr;
     setAccept( acceptHeader );
     m_showAnimations = dl->showAnimations();
 
@@ -537,7 +537,7 @@ const TQPixmap &CachedImage::tiled_pixmap(const TQColor& newc, int xWidth, int x
     if ( ( (bgColor != bgTransparent) && (bgColor != newc.rgb()) ) ||
          ( bgSize != TQSize(xWidth, xHeight)) )
     {
-        delete bg; bg = 0;
+        delete bg; bg = nullptr;
     }
 
     if (bg)
@@ -731,7 +731,7 @@ void CachedImage::movieStatus(int status)
         // we have to delete our tiled bg variant here
         // because the frame has changed (in order to keep it in sync)
         delete bg;
-        bg = 0;
+        bg = nullptr;
     }
 
     if((status == TQMovie::EndOfMovie && (!m || m->frameNumber() <= 1)) ||
@@ -790,7 +790,7 @@ void CachedImage::setShowAnimations( TDEHTMLSettings::KAnimationAdvice showAnima
         m->disconnectStatus( this, TQ_SLOT( movieStatus( int ) ));
         m->disconnectResize( this, TQ_SLOT( movieResize( const TQSize& ) ) );
         TQTimer::singleShot(0, this, TQ_SLOT( deleteMovie()));
-        imgSource = 0;
+        imgSource = nullptr;
     }
 }
 
@@ -807,25 +807,25 @@ void CachedImage::resumeAnimations()
 
 void CachedImage::deleteMovie()
 {
-    delete m; m = 0;
+    delete m; m = nullptr;
 }
 
 void CachedImage::clear()
 {
-    delete m;   m = 0;
-    delete p;   p = 0;
-    delete bg;  bg = 0;
-    delete scaled;  scaled = 0;
+    delete m;   m = nullptr;
+    delete p;   p = nullptr;
+    delete bg;  bg = nullptr;
+    delete scaled;  scaled = nullptr;
     bgColor = tqRgba( 0, 0, 0, 0xff );
     bgSize = TQSize(-1,-1);
-    delete pixPart; pixPart = 0;
+    delete pixPart; pixPart = nullptr;
 
-    formatType = 0;
+    formatType = nullptr;
     typeChecked = false;
     setSize(0);
 
     // No need to delete imageSource - TQMovie does it for us
-    imgSource = 0;
+    imgSource = nullptr;
 }
 
 void CachedImage::data ( TQBuffer &_buffer, bool eof )
@@ -840,7 +840,7 @@ void CachedImage::data ( TQBuffer &_buffer, bool eof )
         {
             formatType = TQImageDecoder::formatName( (const uchar*)_buffer.buffer().data(), _buffer.size());
             if ( formatType && strcmp( formatType, "PNG" ) == 0 )
-                formatType = 0; // Some png files contain multiple images, we want to show only the first one
+                formatType = nullptr; // Some png files contain multiple images, we want to show only the first one
         }
 
         typeChecked = true;
@@ -875,7 +875,7 @@ void CachedImage::data ( TQBuffer &_buffer, bool eof )
             {
             	TQBuffer buffer(_buffer.buffer());
             	buffer.open(IO_ReadOnly);
-                TQImageIO io( &buffer, 0 );
+                TQImageIO io( &buffer, nullptr );
                 io.setGamma(2.2); // hardcoded "reasonable value"
                 bool result = io.read();
                 if (result) p->convertFromImage(io.image(), 0);
@@ -936,7 +936,7 @@ Request::Request(DocLoader* dl, CachedObject *_object, bool _incremental)
 
 Request::~Request()
 {
-    object->setRequest(0);
+    object->setRequest(nullptr);
 }
 
 // ------------------------------------------------------------------------------------------
@@ -945,7 +945,7 @@ DocLoader::DocLoader(TDEHTMLPart* part, DocumentImpl* doc)
 {
     m_cachePolicy = TDEIO::CC_Verify;
     m_expireDate = 0;
-    m_creationDate = time(0);
+    m_creationDate = time(nullptr);
     m_bautoloadImages = true;
     m_showAnimations = TDEHTMLSettings::KAnimationEnabled;
     m_part = part;
@@ -965,7 +965,7 @@ void DocLoader::setCacheCreationDate(time_t _creationDate)
     if (_creationDate)
        m_creationDate = _creationDate;
     else
-       m_creationDate = time(0); // Now
+       m_creationDate = time(nullptr); // Now
 }
 
 void DocLoader::setExpireDate(time_t _expireDate, bool relative)
@@ -1023,13 +1023,13 @@ bool DocLoader::needReload(CachedObject *existing, const TQString& fullURL)
     if ( !fullURL.isValid() || \
          ( m_part && m_part->onlyLocalReferences() && fullURL.protocol() != "file" && fullURL.protocol() != "data") || \
          doRedirectCheck && ( kapp && m_doc && !kapp->authorizeURLAction("redirect", m_doc->URL(), fullURL))) \
-         return 0L;
+         return nullptr;
 
 CachedImage *DocLoader::requestImage( const DOM::DOMString &url)
 {
     DOCLOADER_SECCHECK(true);
 
-    CachedImage* i = Cache::requestObject<CachedImage, CachedObject::Image>( this, fullURL, 0);
+    CachedImage* i = Cache::requestObject<CachedImage, CachedObject::Image>( this, fullURL, nullptr);
 
     if (i && i->status() == CachedObject::Unknown && autoloadImages())
         Cache::loader()->load(this, i, true);
@@ -1054,9 +1054,9 @@ CachedScript *DocLoader::requestScript( const DOM::DOMString &url, const TQStrin
     DOCLOADER_SECCHECK(true);
     if ( ! TDEHTMLFactory::defaultHTMLSettings()->isJavaScriptEnabled(fullURL.host()) ||
            TDEHTMLFactory::defaultHTMLSettings()->isAdFiltered(fullURL.url()))
-	return 0L;
+	return nullptr;
 
-    CachedScript* s = Cache::requestObject<CachedScript, CachedObject::Script>( this, fullURL, 0 );
+    CachedScript* s = Cache::requestObject<CachedScript, CachedObject::Script>( this, fullURL, nullptr );
     if ( s && !charset.isEmpty() )
         s->setCharset( charset );
     return s;
@@ -1326,23 +1326,23 @@ TDEIO::Job *Loader::jobForRequest( const DOM::DOMString &url ) const
             return static_cast<TDEIO::Job *>( it.currentKey() );
     }
 
-    return 0;
+    return nullptr;
 }
 
 // ----------------------------------------------------------------------------
 
 
-TQDict<CachedObject> *Cache::cache = 0;
-TQPtrList<DocLoader>* Cache::docloader = 0;
-TQPtrList<CachedObject> *Cache::freeList = 0;
-Loader *Cache::m_loader = 0;
+TQDict<CachedObject> *Cache::cache = nullptr;
+TQPtrList<DocLoader>* Cache::docloader = nullptr;
+TQPtrList<CachedObject> *Cache::freeList = nullptr;
+Loader *Cache::m_loader = nullptr;
 
 int Cache::maxSize = DEFCACHESIZE;
 int Cache::totalSizeOfLRU;
 
-TQPixmap *Cache::nullPixmap = 0;
-TQPixmap *Cache::brokenPixmap = 0;
-TQPixmap *Cache::blockedPixmap = 0;
+TQPixmap *Cache::nullPixmap = nullptr;
+TQPixmap *Cache::brokenPixmap = nullptr;
+TQPixmap *Cache::blockedPixmap = nullptr;
 
 void Cache::init()
 {
@@ -1412,13 +1412,13 @@ void Cache::clear()
     assert(!crash);
 #endif
 
-    delete cache; cache = 0;
-    delete nullPixmap; nullPixmap = 0;
-    delete brokenPixmap; brokenPixmap = 0;
-    delete blockedPixmap; blockedPixmap = 0;
-    delete m_loader;  m_loader = 0;
-    delete docloader; docloader = 0;
-    delete freeList; freeList = 0;
+    delete cache; cache = nullptr;
+    delete nullPixmap; nullPixmap = nullptr;
+    delete brokenPixmap; brokenPixmap = nullptr;
+    delete blockedPixmap; blockedPixmap = nullptr;
+    delete m_loader;  m_loader = nullptr;
+    delete docloader; docloader = nullptr;
+    delete freeList; freeList = nullptr;
 }
 
 template<typename CachedObjectType, enum CachedObject::Type CachedType>
@@ -1431,12 +1431,12 @@ CachedObjectType* Cache::requestObject( DocLoader* dl, const KURL& kurl, const c
 
     if ( o && o->type() != CachedType ) {
         removeCacheEntry( o );
-        o = 0;
+        o = nullptr;
     }
 
     if ( o && dl->needReload( o, url ) ) {
-        o = 0;
-        assert( cache->find( url ) == 0 );
+        o = nullptr;
+        assert(!cache->find( url ));
     }
 
     if(!o)
@@ -1533,7 +1533,7 @@ void Cache::statistics()
         {
             CachedImage *im = static_cast<CachedImage *>(o);
             images++;
-            if(im->m != 0)
+            if(im->m)
             {
                 movie++;
                 msize += im->size();
@@ -1623,12 +1623,12 @@ void Cache::removeFromLRUList(CachedObject *object)
     LRUList* list = getLRUListFor(object);
     CachedObject *&head = getLRUListFor(object)->m_head;
 
-    if (next == 0 && prev == 0 && head != object) {
+    if (!next && !prev && head != object) {
         return;
     }
 
-    object->m_next = 0;
-    object->m_prev = 0;
+    object->m_next = nullptr;
+    object->m_prev = nullptr;
 
     if (next)
         next->m_prev = prev;
@@ -1661,7 +1661,7 @@ void Cache::insertInLRUList(CachedObject *object)
         head->m_prev = object;
     head = object;
 
-    if (object->m_next == 0)
+    if (!object->m_next)
         list->m_tail = object;
 
     totalSizeOfLRU += object->size();

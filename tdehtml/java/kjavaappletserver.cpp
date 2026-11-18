@@ -113,7 +113,7 @@ class KJavaAppletServerPrivate
 {
 friend class KJavaAppletServer;
 private:
-   KJavaAppletServerPrivate() : kssl( 0L ) {}
+   KJavaAppletServerPrivate() : kssl( nullptr ) {}
    ~KJavaAppletServerPrivate() {
        delete kssl;
    }
@@ -129,7 +129,7 @@ private:
    //TQValueList<TQByteArray> java_requests;
 };
 
-static KJavaAppletServer* self = 0;
+static KJavaAppletServer* self = nullptr;
 
 KJavaAppletServer::KJavaAppletServer()
 {
@@ -174,7 +174,7 @@ TQString KJavaAppletServer::appletLabel()
 
 KJavaAppletServer* KJavaAppletServer::allocateJavaServer()
 {
-   if( self == 0 )
+   if( !self )
    {
       self = new KJavaAppletServer();
       self->d->counter = 0;
@@ -208,7 +208,7 @@ void KJavaAppletServer::checkShutdown()
     if( self->d->counter == 0 )
     {
         delete self;
-        self = 0;
+        self = nullptr;
     }
 }
 
@@ -792,7 +792,7 @@ TQCString PermissionDialog::exec( const TQString & cert, const TQString & perm )
     TQSpacerItem* const spacer2 = new TQSpacerItem( 20, 40, TQSizePolicy::Minimum, TQSizePolicy::Expanding );
     dialogLayout->addItem( spacer2 );
 
-    TQHBoxLayout* const buttonLayout = new TQHBoxLayout( 0, 0, 6, "buttonLayout");
+    TQHBoxLayout* const buttonLayout = new TQHBoxLayout( nullptr, 0, 6, "buttonLayout");
 
     TQPushButton* const no = new TQPushButton( i18n("&No"), dialog, "no" );
     no->setDefault( true );

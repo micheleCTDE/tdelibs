@@ -48,7 +48,7 @@
 
 K_EXPORT_COMPONENT_FACTORY (kjavaappletviewer, KJavaAppletViewerFactory)
 
-TDEInstance *KJavaAppletViewerFactory::s_instance = 0;
+TDEInstance *KJavaAppletViewerFactory::s_instance = nullptr;
 
 KJavaAppletViewerFactory::KJavaAppletViewerFactory () {
     s_instance = new TDEInstance ("kjava");
@@ -67,7 +67,7 @@ KParts::Part *KJavaAppletViewerFactory::createPartObject
 //-----------------------------------------------------------------------------
 
 class KJavaServerMaintainer;
-static KJavaServerMaintainer * serverMaintainer = 0;
+static KJavaServerMaintainer * serverMaintainer = nullptr;
 
 class KJavaServerMaintainer {
 public:
@@ -215,7 +215,7 @@ KJavaAppletViewer::KJavaAppletViewer (TQWidget * wparent, const char *,
    m_browserextension (new KJavaAppletViewerBrowserExtension (this)),
    m_liveconnect (new KJavaAppletViewerLiveConnectExtension (this)),
    m_statusbar (new KParts::StatusBarExtension (this)),
-   m_statusbar_icon (0L),
+   m_statusbar_icon (nullptr),
    m_closed (true)
 {
     if (!serverMaintainer) {
@@ -368,7 +368,7 @@ bool KJavaAppletViewer::eventFilter (TQObject *o, TQEvent *e) {
 }
 
 KJavaAppletViewer::~KJavaAppletViewer () {
-    m_view = 0L;
+    m_view = nullptr;
     serverMaintainer->releaseContext (parent(), baseurl);
     if (m_statusbar_icon) {
         m_statusbar->removeStatusBarItem (m_statusbar_icon);
@@ -406,7 +406,7 @@ bool KJavaAppletViewer::openURL (const KURL & url) {
     else
         TQTimer::singleShot (10, this, TQ_SLOT (delayedCreateTimeOut ()));
     if (!applet->failed ())
-        emit started (0L);
+        emit started (nullptr);
     return url.isValid ();
 }
 

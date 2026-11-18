@@ -196,14 +196,14 @@ public:
 	return ( ( m_type < CSSPrimitiveValue::CSS_STRING ||
 		   m_type > CSSPrimitiveValue::CSS_ATTR ||
 		   m_type == CSSPrimitiveValue::CSS_IDENT ) ? // fix IDENT
-		 0 : m_value.string );
+		 nullptr : m_value.string );
     }
     CounterImpl *getCounterValue () const {
-        return ( m_type != CSSPrimitiveValue::CSS_COUNTER ? 0 : m_value.counter );
+        return ( m_type != CSSPrimitiveValue::CSS_COUNTER ? nullptr : m_value.counter );
     }
 
     RectImpl *getRectValue () const {
-	return ( m_type != CSSPrimitiveValue::CSS_RECT ? 0 : m_value.rect );
+	return ( m_type != CSSPrimitiveValue::CSS_RECT ? nullptr : m_value.rect );
     }
 
     TQRgb getRGBColorValue () const {
@@ -211,7 +211,7 @@ public:
     }
 
     PairImpl* getPairValue() const {
-        return (m_type != CSSPrimitiveValue::CSS_PAIR ? 0 : m_value.pair);
+        return (m_type != CSSPrimitiveValue::CSS_PAIR ? nullptr : m_value.pair);
     }
 
     virtual bool isPrimitiveValue() const { return true; }
@@ -291,7 +291,7 @@ protected:
 // it (eliminating some extra -webkit- internal properties).
 class PairImpl : public tdehtml::Shared<PairImpl> {
 public:
-    PairImpl() : m_first(0), m_second(0) { }
+    PairImpl() : m_first(nullptr), m_second(nullptr) { }
     PairImpl(CSSPrimitiveValueImpl* first, CSSPrimitiveValueImpl* second)
         : m_first(first), m_second(second) { if (first) first->ref(); if (second) second->ref(); }
     virtual ~PairImpl();
@@ -417,7 +417,7 @@ public:
 	m_id = -1;
 	m_important = false;
 	nonCSSHint = false;
-        m_value = 0;
+        m_value = nullptr;
     }
     CSSProperty(const CSSProperty& o)
     {

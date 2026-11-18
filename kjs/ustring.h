@@ -164,7 +164,7 @@ namespace KJS {
    */
   class KJS_EXPORT CString {
   public:
-    CString() : data(0L), length(0) { }
+    CString() : data(nullptr), length(0) { }
     CString(const char *c);
     CString(const char *c, int len);
     CString(const CString &);
@@ -384,10 +384,10 @@ namespace KJS {
      * @param tolerateEmptyString if false, toULong will return false for *ok for an empty string.
      */
     unsigned long toULong(bool *ok, bool tolerateEmptyString) const;
-    unsigned long toULong(bool *ok = 0) const;
+    unsigned long toULong(bool *ok = nullptr) const;
 
-    unsigned int toUInt32(bool *ok = 0) const;
-    unsigned int toStrictUInt32(bool *ok = 0) const;
+    unsigned int toUInt32(bool *ok = nullptr) const;
+    unsigned int toStrictUInt32(bool *ok = nullptr) const;
 
     /**
      * Attempts an conversion to an array index. The "ok" boolean will be set
@@ -395,7 +395,7 @@ namespace KJS {
      * ECMA 15.2 about what an array index is. It must exactly match the string
      * form of an unsigned integer, and be less than 2^32 - 1.
      */
-    unsigned toArrayIndex(bool *ok = 0) const;
+    unsigned toArrayIndex(bool *ok = nullptr) const;
 
     /**
      * Returns this string converted to lower case characters

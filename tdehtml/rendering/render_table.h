@@ -84,7 +84,7 @@ public:
     void setCellPadding( uint p ) { padding = p; }
 
     // overrides
-    virtual void addChild(RenderObject *child, RenderObject *beforeChild = 0);
+    virtual void addChild(RenderObject *child, RenderObject *beforeChild = nullptr);
     virtual void paint( PaintInfo&, int tx, int ty);
     virtual void paintBoxDecorations(PaintInfo&, int _tx, int _ty);
     virtual void layout();
@@ -204,7 +204,7 @@ public:
     virtual const char *renderName() const { return "RenderTableSection"; }
 
     // overrides
-    virtual void addChild(RenderObject *child, RenderObject *beforeChild = 0);
+    virtual void addChild(RenderObject *child, RenderObject *beforeChild = nullptr);
     virtual bool isTableSection() const { return true; }
 
     virtual short lineHeight(bool) const { return 0; }
@@ -303,7 +303,7 @@ public:
     virtual void setStyle( RenderStyle* );
     virtual const char *renderName() const { return "RenderTableRow"; }
     virtual bool isTableRow() const { return true; }
-    virtual void addChild(RenderObject *child, RenderObject *beforeChild = 0);
+    virtual void addChild(RenderObject *child, RenderObject *beforeChild = nullptr);
 
     virtual short offsetWidth() const;
     virtual int offsetHeight() const;

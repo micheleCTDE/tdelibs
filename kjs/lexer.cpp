@@ -43,7 +43,7 @@
 // we can't specify the namespace in yacc's C output, so do it here
 using namespace KJS;
 
-static Lexer *currLexer = 0;
+static Lexer *currLexer = nullptr;
 
 #ifndef KDE_USE_FINAL
 #include "grammar.h"
@@ -63,13 +63,13 @@ Lexer::Lexer()
   : yylineno(1),
     size8(128), size16(128), restrKeyword(false),
     convertNextIdentifier(false), stackToken(-1), lastToken(-1), pos(0),
-    code(0), length(0),
+    code(nullptr), length(0),
 #ifndef KJS_PURE_ECMA
     bol(true),
 #endif
     current(0), next1(0), next2(0), next3(0),
-    strings(0), numStrings(0), stringsCapacity(0),
-    identifiers(0), numIdentifiers(0), identifiersCapacity(0)
+    strings(nullptr), numStrings(0), stringsCapacity(0),
+    identifiers(nullptr), numIdentifiers(0), identifiersCapacity(0)
 {
   // allocate space for read buffers
   buffer8 = new char[size8];
@@ -96,7 +96,7 @@ Lexer *Lexer::curr()
 void Lexer::globalClear()
 {
   delete currLexer;
-  currLexer = 0L;
+  currLexer = nullptr;
 }
 #endif
 
@@ -472,7 +472,7 @@ int Lexer::lex()
 
   long double dval = 0;
   if (state == Number) {
-    dval = kjs_strtod(buffer8, 0L);
+    dval = kjs_strtod(buffer8, nullptr);
   } else if (state == Hex) { // scan hex numbers
     dval = 0;
     if (buffer8[0] == '0' && (buffer8[1] == 'x' || buffer8[1] == 'X')) {
@@ -888,7 +888,7 @@ void Lexer::doneParsing()
     delete identifiers[i];
   }
   free(identifiers);
-  identifiers = 0;
+  identifiers = nullptr;
   numIdentifiers = 0;
   identifiersCapacity = 0;
 
@@ -896,7 +896,7 @@ void Lexer::doneParsing()
     delete strings[i];
   }
   free(strings);
-  strings = 0;
+  strings = nullptr;
   numStrings = 0;
   stringsCapacity = 0;
 }

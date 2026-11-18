@@ -89,7 +89,7 @@ IMPLEMENT_CONSTANT_TABLE(DOMNodeConstants,"DOMNodeConstants")
 IMPLEMENT_PROTOFUNC_DOM(DOMNodeProtoFunc)
 KJS_IMPLEMENT_PROTOTYPE("DOMNode", DOMNodeProto, DOMNodeProtoFunc)
 
-const ClassInfo DOMNode::info = { "Node", 0, &DOMNodeTable, 0 };
+const ClassInfo DOMNode::info = { "Node", nullptr, &DOMNodeTable, nullptr };
 
 DOMNode::DOMNode(ExecState *exec, const DOM::Node& n)
   : DOMObject(DOMNodeProto::self(exec)), node(n)
@@ -186,7 +186,7 @@ static tdehtml::RenderObject* handleBodyRootQuirk(const DOM::Node& node, tdehtml
 {
   //This emulates the quirks of various height/width properties on the viewport and root. Note that it 
   //is (mostly) IE-compatible in quirks, and mozilla-compatible in strict.
-  if (!rend) return 0;
+  if (!rend) return nullptr;
 
   bool quirksMode = rend->style() && rend->style()->htmlHacks();
   
@@ -343,8 +343,8 @@ Value DOMNode::getValueProperty(ExecState *exec, int token) const
       return rend ? static_cast<Value>(  Number( rend->offsetHeight() ) ) : Number(0);
     case OffsetParent:
     {
-      tdehtml::RenderObject* par = rend ? rend->offsetParent() : 0;
-      return getDOMNode( exec, par ? par->element() : 0 );
+      tdehtml::RenderObject* par = rend ? rend->offsetParent() : nullptr;
+      return getDOMNode( exec, par ? par->element() : nullptr );
     }
     case ClientWidth:
       return rend ? static_cast<Value>( Number( rend->clientWidth() ) ) : Number(0);
@@ -473,7 +473,7 @@ void DOMNode::putValueProperty(ExecState *exec, int token, const Value& value, i
     if (docimpl)
       docimpl->updateLayout();
 
-    tdehtml::RenderObject *rend = node.handle() ? node.handle()->renderer() : 0L;
+    tdehtml::RenderObject *rend = node.handle() ? node.handle()->renderer() : nullptr;
 
     //In quirks mode, may need to forward.
     rend = handleBodyRootQuirk(node, rend, token);
@@ -649,7 +649,7 @@ IMPLEMENT_PROTOFUNC_DOM(DOMNodeListProtoFunc)
 KJS_IMPLEMENT_PROTOTYPE("DOMNodeList", DOMNodeListProto, DOMNodeListProtoFunc)
 
 
-const ClassInfo DOMNodeList::info = { "NodeList", 0, 0, 0 };
+const ClassInfo DOMNodeList::info = { "NodeList", nullptr, nullptr, nullptr };
 
 DOMNodeList::DOMNodeList(ExecState *exec, const DOM::NodeList& l)
  : DOMObject(DOMNodeListProto::self(exec)), list(l) { }
@@ -808,7 +808,7 @@ Value DOMNodeListProtoFunc::tryCall(ExecState *exec, Object &thisObj, const List
 // -------------------------------------------------------------------------
 
 //### FIXME: link to the node prototype.
-const ClassInfo DOMAttr::info = { "Attr", &DOMNode::info, &DOMAttrTable, 0 };
+const ClassInfo DOMAttr::info = { "Attr", &DOMNode::info, &DOMAttrTable, nullptr };
 
 /* Source for DOMAttrTable.
 @begin DOMAttrTable 5
@@ -894,7 +894,7 @@ IMPLEMENT_PROTOFUNC_DOM(DOMDocumentProtoFunc)
 KJS_IMPLEMENT_PROTOTYPE("DOMDocument", DOMDocumentProto, DOMDocumentProtoFunc)
 IMPLEMENT_PSEUDO_CONSTRUCTOR(DocumentPseudoCtor, "Document", DOMDocumentProto)
 
-const ClassInfo DOMDocument::info = { "Document", &DOMNode::info, &DOMDocumentTable, 0 };
+const ClassInfo DOMDocument::info = { "Document", &DOMNode::info, &DOMDocumentTable, nullptr };
 
 /* Source for DOMDocumentTable.
 @begin DOMDocumentTable 4
@@ -1144,7 +1144,7 @@ KJS_IMPLEMENT_PROTOTYPE("DOMElement", DOMElementProto, DOMElementProtoFunc)
 
 IMPLEMENT_PSEUDO_CONSTRUCTOR(ElementPseudoCtor, "Element", DOMElementProto)
 
-const ClassInfo DOMElement::info = { "Element", &DOMNode::info, &DOMElementTable, 0 };
+const ClassInfo DOMElement::info = { "Element", &DOMNode::info, &DOMElementTable, nullptr };
 /* Source for DOMElementTable.
 @begin DOMElementTable 3
   tagName	DOMElement::TagName                         DontDelete|ReadOnly
@@ -1256,7 +1256,7 @@ KJS_DEFINE_PROTOTYPE(DOMDOMImplementationProto)
 IMPLEMENT_PROTOFUNC_DOM(DOMDOMImplementationProtoFunc)
 KJS_IMPLEMENT_PROTOTYPE("DOMImplementation", DOMDOMImplementationProto, DOMDOMImplementationProtoFunc)
 
-const ClassInfo DOMDOMImplementation::info = { "DOMImplementation", 0, 0, 0 };
+const ClassInfo DOMDOMImplementation::info = { "DOMImplementation", nullptr, nullptr, nullptr };
 
 DOMDOMImplementation::DOMDOMImplementation(ExecState *exec, const DOM::DOMImplementation& i)
   : DOMObject(DOMDOMImplementationProto::self(exec)), implementation(i) { }
@@ -1300,7 +1300,7 @@ Value DOMDOMImplementationProtoFunc::tryCall(ExecState *exec, Object &thisObj, c
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMDocumentType::info = { "DocumentType", &DOMNode::info, &DOMDocumentTypeTable, 0 };
+const ClassInfo DOMDocumentType::info = { "DocumentType", &DOMNode::info, &DOMDocumentTypeTable, nullptr };
 
 /* Source for DOMDocumentTypeTable.
 @begin DOMDocumentTypeTable 6
@@ -1367,7 +1367,7 @@ KJS_DEFINE_PROTOTYPE(DOMNamedNodeMapProto)
 IMPLEMENT_PROTOFUNC_DOM(DOMNamedNodeMapProtoFunc)
 KJS_IMPLEMENT_PROTOTYPE("NamedNodeMap", DOMNamedNodeMapProto, DOMNamedNodeMapProtoFunc)
 
-const ClassInfo DOMNamedNodeMap::info = { "NamedNodeMap", 0, &DOMNamedNodeMapTable, 0 };
+const ClassInfo DOMNamedNodeMap::info = { "NamedNodeMap", nullptr, &DOMNamedNodeMapTable, nullptr };
 
 DOMNamedNodeMap::DOMNamedNodeMap(ExecState *exec, const DOM::NamedNodeMap& m)
   : DOMObject(DOMNamedNodeMapProto::self(exec)), map(m) { }
@@ -1427,7 +1427,7 @@ Value DOMNamedNodeMapProtoFunc::tryCall(ExecState *exec, Object &thisObj, const 
 
 // -------------------------------------------------------------------------
 //### FIXME: proto
-const ClassInfo DOMProcessingInstruction::info = { "ProcessingInstruction", &DOMNode::info, &DOMProcessingInstructionTable, 0 };
+const ClassInfo DOMProcessingInstruction::info = { "ProcessingInstruction", &DOMNode::info, &DOMProcessingInstructionTable, nullptr };
 
 /* Source for DOMProcessingInstructionTable.
 @begin DOMProcessingInstructionTable 3
@@ -1467,7 +1467,7 @@ void DOMProcessingInstruction::tryPut(ExecState *exec, const Identifier &propert
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMNotation::info = { "Notation", &DOMNode::info, &DOMNotationTable, 0 };
+const ClassInfo DOMNotation::info = { "Notation", &DOMNode::info, &DOMNotationTable, nullptr };
 
 /* Source for DOMNotationTable.
 @begin DOMNotationTable 2
@@ -1495,7 +1495,7 @@ Value DOMNotation::getValueProperty(ExecState *, int token) const
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMEntity::info = { "Entity", &DOMNode::info, 0, 0 };
+const ClassInfo DOMEntity::info = { "Entity", &DOMNode::info, nullptr, nullptr };
 
 /* Source for DOMEntityTable.
 @begin DOMEntityTable 2
@@ -1532,7 +1532,7 @@ bool checkNodeSecurity(ExecState *exec, const DOM::Node& n)
   if (n.isNull())
     return true;
   TDEHTMLView *view = n.handle()->getDocument()->view();
-  Window* win = view && view->part() ? Window::retrieveWindow(view->part()) : 0L;
+  Window* win = view && view->part() ? Window::retrieveWindow(view->part()) : nullptr;
   if ( !win || !win->isSafeScript(exec) )
     return false;
   return true;
@@ -1540,7 +1540,7 @@ bool checkNodeSecurity(ExecState *exec, const DOM::Node& n)
 
 Value getDOMNode(ExecState *exec, const DOM::Node& n)
 {
-  DOMObject *ret = 0;
+  DOMObject *ret = nullptr;
   if (n.isNull())
     return Null();
   ScriptInterpreter* interp = static_cast<ScriptInterpreter *>(exec->interpreter());
@@ -1615,7 +1615,7 @@ Value getDOMDOMImplementation(ExecState *exec, const DOM::DOMImplementation& i)
 IMPLEMENT_PSEUDO_CONSTRUCTOR_WITH_PARENT(NodeConstructor, "NodeConstructor", DOMNodeProto, DOMNodeConstants)
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMExceptionConstructor::info = { "DOMExceptionConstructor", 0, 0, 0 };
+const ClassInfo DOMExceptionConstructor::info = { "DOMExceptionConstructor", nullptr, nullptr, nullptr };
 
 /* Source for DOMExceptionConstructorTable.
 @begin DOMExceptionConstructorTable 15
@@ -1702,7 +1702,7 @@ Object getDOMExceptionConstructor(ExecState *exec)
   length		KJS::DOMNamedNodesCollection::Length		DontDelete|ReadOnly
 @end
 */
-const ClassInfo KJS::DOMNamedNodesCollection::info = { "DOMNamedNodesCollection", 0, &DOMNamedNodesCollectionTable, 0 };
+const ClassInfo KJS::DOMNamedNodesCollection::info = { "DOMNamedNodesCollection", nullptr, &DOMNamedNodesCollectionTable, nullptr };
 
 // Such a collection is usually very short-lived, it only exists
 // for constructs like document.forms.<name>[1],
@@ -1732,7 +1732,7 @@ Value DOMNamedNodesCollection::tryGet(ExecState *exec, const Identifier &propert
 // -------------------------------------------------------------------------
 
 const ClassInfo DOMCharacterData::info = { "CharacterImp",
-					  &DOMNode::info, &DOMCharacterDataTable, 0 };
+					  &DOMNode::info, &DOMCharacterDataTable, nullptr };
 /*
 @begin DOMCharacterDataTable 2
   data		DOMCharacterData::Data		DontDelete
@@ -1817,7 +1817,7 @@ Value DOMCharacterDataProtoFunc::tryCall(ExecState *exec, Object &thisObj, const
 // -------------------------------------------------------------------------
 
 const ClassInfo DOMText::info = { "Text",
-				 &DOMCharacterData::info, 0, 0 };
+				 &DOMCharacterData::info, nullptr, nullptr };
 /*
 @begin DOMTextProtoTable 1
   splitText	DOMText::SplitText	DontDelete|Function 1

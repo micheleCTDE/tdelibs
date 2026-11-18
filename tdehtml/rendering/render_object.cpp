@@ -95,7 +95,7 @@ void RenderObject::operator delete(void* ptr, size_t sz)
 
 RenderObject *RenderObject::createObject(DOM::NodeImpl* node,  RenderStyle* style)
 {
-    RenderObject *o = 0;
+    RenderObject *o = nullptr;
     tdehtml::RenderArena* arena = node->getDocument()->renderArena();
     switch(style->display())
     {
@@ -147,11 +147,11 @@ RenderObject *RenderObject::createObject(DOM::NodeImpl* node,  RenderStyle* styl
 
 RenderObject::RenderObject(DOM::NodeImpl* node)
     : CachedObjectClient(),
-      m_style( 0 ),
+      m_style( nullptr ),
       m_node( node ),
-      m_parent( 0 ),
-      m_previous( 0 ),
-      m_next( 0 ),
+      m_parent( nullptr ),
+      m_previous( nullptr ),
+      m_next( nullptr ),
       m_verticalPosition( PositionUndefined ),
       m_needsLayout( false ),
       m_normalChildNeedsLayout( false ),
@@ -262,7 +262,7 @@ void RenderObject::addChild(RenderObject* , RenderObject *)
 RenderObject* RenderObject::removeChildNode(RenderObject* )
 {
     TDEHTMLAssert(0);
-    return 0;
+    return nullptr;
 }
 
 void RenderObject::removeChild(RenderObject *o )
@@ -294,7 +294,7 @@ RenderObject *RenderObject::nextRenderer() const
         if (r)
             return r->nextSibling();
     }
-    return 0;
+    return nullptr;
 }
 
 RenderObject *RenderObject::previousRenderer() const
@@ -309,7 +309,7 @@ RenderObject *RenderObject::previousRenderer() const
         return parent();
     }
     else {
-        return 0;
+        return nullptr;
     }
 }
 
@@ -322,7 +322,7 @@ static void addLayers(RenderObject* obj, RenderLayer* parentLayer, RenderObject*
             // this the first time we find a child layer, and then we update the
             // pointer values for newObject and beforeChild used by everyone else.
             beforeChild = newObject->parent()->findNextLayer(parentLayer, newObject);
-            newObject = 0;
+            newObject = nullptr;
         }
         parentLayer->addChild(obj->layer(), beforeChild);
         return;
@@ -338,7 +338,7 @@ void RenderObject::addLayers(RenderLayer* parentLayer, RenderObject* newObject)
         return;
 
     RenderObject* object = newObject;
-    RenderLayer* beforeChild = 0;
+    RenderLayer* beforeChild = nullptr;
     ::addLayers(this, parentLayer, object, beforeChild);
 }
 
@@ -377,7 +377,7 @@ RenderLayer* RenderObject::findNextLayer(RenderLayer* parentLayer, RenderObject*
 {
     // Error check the parent layer passed in.  If it's null, we can't find anything.
     if (!parentLayer)
-        return 0;
+        return nullptr;
 
     // Step 1: If our layer is a child of the desired parent, then return our layer.
     RenderLayer* ourLayer = layer();
@@ -389,7 +389,7 @@ RenderLayer* RenderObject::findNextLayer(RenderLayer* parentLayer, RenderObject*
     if (!ourLayer || ourLayer == parentLayer) {
         for (RenderObject* curr = startPoint ? startPoint->nextSibling() : firstChild();
              curr; curr = curr->nextSibling()) {
-            RenderLayer* nextLayer = curr->findNextLayer(parentLayer, 0, false);
+            RenderLayer* nextLayer = curr->findNextLayer(parentLayer, nullptr, false);
             if (nextLayer)
                 return nextLayer;
         }
@@ -398,14 +398,14 @@ RenderLayer* RenderObject::findNextLayer(RenderLayer* parentLayer, RenderObject*
     // Step 3: If our layer is the desired parent layer, then we're finished.  We didn't
     // find anything.
     if (parentLayer == ourLayer)
-        return 0;
+        return nullptr;
 
     // Step 4: If |checkParent| is set, climb up to our parent and check its siblings that
     // follow us to see if we can locate a layer.
     if (checkParent && parent())
         return parent()->findNextLayer(parentLayer, this, true);
 
-    return 0;
+    return nullptr;
 }
 
 RenderLayer* RenderObject::enclosingLayer() const
@@ -417,7 +417,7 @@ RenderLayer* RenderObject::enclosingLayer() const
             return layer;
         curr = curr->parent();
     }
-    return 0;
+    return nullptr;
 }
 
 RenderLayer* RenderObject::enclosingStackingContext() const
@@ -482,7 +482,7 @@ int RenderObject::offsetTop() const
 RenderObject* RenderObject::offsetParent() const
 {
     if (isBody())
-        return 0;
+        return nullptr;
 
     // can't really use containing blocks here (#113280)
     bool skipTables = isPositioned() || isRelPositioned();
@@ -632,7 +632,7 @@ RenderBlock *RenderObject::containingBlock() const
             p->printTree();
 #endif
         }
-        return 0L;
+        return nullptr;
     }
 
     return static_cast<RenderBlock*>( o );
@@ -1190,7 +1190,7 @@ void RenderObject::printTree(int indent) const
     kdDebug() << ind << information() << endl;
 
     RenderObject *child = firstChild();
-    while( child != 0 )
+    while( child )
     {
         child->printTree(indent+2);
         child = child->nextSibling();
@@ -1333,7 +1333,7 @@ void RenderObject::setStyle(RenderStyle *style)
 
     setShouldPaintBackgroundOrBorder(m_style->hasBorder() || m_style->hasBackground());
 
-    m_hasFirstLine = (style->getPseudoStyle(RenderStyle::FIRST_LINE) != 0);
+    m_hasFirstLine = (style->getPseudoStyle(RenderStyle::FIRST_LINE) != nullptr);
     if (m_parent) {
         if (d == RenderStyle::Position && !attemptDirectLayerTranslation())
             d = RenderStyle::Layout;
@@ -1349,7 +1349,7 @@ void RenderObject::setStyle(RenderStyle *style)
             if (layer()) {
                 if (canvas() && canvas()->needsWidgetMasks()) {
                     // update our widget masks
-                    RenderLayer *p, *d = 0;
+                    RenderLayer *p, *d = nullptr;
                     for (p=layer()->parent();p;p=p->parent())
                         if (p->hasOverlaidWidgets()) d=p;
                     if (d) // deepest
@@ -1453,7 +1453,7 @@ void RenderObject::setOverhangingContents(bool p)
         RenderObject *n;
         bool c=false;
 
-        for( n = firstChild(); n != 0; n = n->nextSibling() )
+        for( n = firstChild(); n; n = n->nextSibling() )
         {
             if (n->isPositioned() || n->overhangingContents())
                 c=true;
@@ -1474,8 +1474,8 @@ void RenderObject::setOverhangingContents(bool p)
 void RenderObject::updateBackgroundImages(RenderStyle* oldStyle)
 {
     // FIXME: This will be slow when a large number of images is used.  Fix by using a dict.
-    const BackgroundLayer* oldLayers = oldStyle ? oldStyle->backgroundLayers() : 0;
-    const BackgroundLayer* newLayers = m_style ? m_style->backgroundLayers() : 0;
+    const BackgroundLayer* oldLayers = oldStyle ? oldStyle->backgroundLayers() : nullptr;
+    const BackgroundLayer* newLayers = m_style ? m_style->backgroundLayers() : nullptr;
     for (const BackgroundLayer* currOld = oldLayers; currOld; currOld = currOld->next()) {
         if (currOld->backgroundImage() && (!newLayers || !newLayers->containsImage(currOld->backgroundImage())))
             currOld->backgroundImage()->deref(this);
@@ -1574,7 +1574,7 @@ RenderObject *RenderObject::container() const
     // the layout of the positioned object.  This does mean that calcAbsoluteHorizontal and
     // calcAbsoluteVertical have to use container().
     EPosition pos = m_style->position();
-    RenderObject *o = 0;
+    RenderObject *o = nullptr;
     if( pos == FIXED ) {
         // container() can be called on an object that is not in the
         // tree yet.  We don't call canvas() since it will assert if it
@@ -1651,7 +1651,7 @@ void RenderObject::detach()
 
     // make sure our DOM-node don't think we exist
     if ( node() && node()->renderer() == this)
-        node()->setRenderer(0);
+        node()->setRenderer(nullptr);
 
     // by default no refcounting
     arenaDelete(renderArena(), this);
@@ -1697,7 +1697,7 @@ FindSelectionResult RenderObject::checkSelectionPoint( int _x, int _y, int _tx, 
         }
     }
     //kdDebug(6030) << "nodeAtPoint Failed. Fallback - hmm, SelectionPointAfter" << endl;
-    node = 0;
+    node = nullptr;
     offset = 0;
     return SelectionPointAfter;
 #endif
@@ -1987,7 +1987,7 @@ void RenderObject::removeLeftoverAnonymousBoxes()
 InlineBox* RenderObject::createInlineBox(bool /*makePlaceHolderBox*/, bool /*isRootLineBox*/)
 {
     TDEHTMLAssert(false);
-    return 0;
+    return nullptr;
 }
 
 void RenderObject::getTextDecorationColors(int decorations, TQColor& underline, TQColor& overline,
@@ -2087,9 +2087,9 @@ CounterNode* RenderObject::getCounter(const TQString& counter, bool view, bool c
 {
 //     kdDebug( 6040 ) << renderName() << " getCounter(" << counter << ")" << endl;
 
-    if (!style()) return 0;
+    if (!style()) return nullptr;
 
-    if (isText() && !isCounter()) return 0;
+    if (isText() && !isCounter()) return nullptr;
 
     CounterNode *i = lookupCounter(counter);
     if (i) return i;
@@ -2163,7 +2163,7 @@ CounterNode* RenderObject::getCounter(const TQString& counter, bool view, bool c
     insertCounter(counter, i);
 
     if (!isRoot()) {
-        CounterNode *last=0, *current=0;
+        CounterNode *last=nullptr, *current=nullptr;
         RenderObject *n = previousSibling();
         while(n) {
             if (n->hasCounter(counter)) {
@@ -2201,7 +2201,7 @@ CounterNode* RenderObject::getCounter(const TQString& counter, bool view, bool c
                 if (last != sibling)
                     sibling->insertAfter(i, last);
                 else
-                    sibling->insertAfter(i, 0);
+                    sibling->insertAfter(i, nullptr);
             }
             else if (last->parent())
                 last->parent()->insertAfter(i, last);
@@ -2210,7 +2210,7 @@ CounterNode* RenderObject::getCounter(const TQString& counter, bool view, bool c
             // Nothing found among siblings, let our parent search
             last = parent()->getCounter(counter, false);
             if (last->isReset())
-                last->insertAfter(i, 0);
+                last->insertAfter(i, nullptr);
             else if (last->parent())
                 last->parent()->insertAfter(i, last);
         }
@@ -2225,7 +2225,7 @@ CounterNode* RenderObject::lookupCounter(const TQString& counter) const
     if (counters)
         return counters->find(counter);
     else
-        return 0;
+        return nullptr;
 }
 
 void RenderObject::detachCounters()

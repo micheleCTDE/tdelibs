@@ -95,10 +95,10 @@ HTMLFormElementImpl::~HTMLFormElementImpl()
     }
     TQPtrListIterator<HTMLGenericFormElementImpl> it(formElements);
     for (; it.current(); ++it)
-        it.current()->m_form = 0;
+        it.current()->m_form = nullptr;
     TQPtrListIterator<HTMLImageElementImpl> it2(imgElements);
     for (; it2.current(); ++it2)
-        it2.current()->m_form = 0;
+        it2.current()->m_form = nullptr;
 }
 
 NodeImpl::Id HTMLFormElementImpl::id() const
@@ -222,7 +222,7 @@ TQByteArray HTMLFormElementImpl::formData(bool& ok)
     const unsigned int strLength = str.length();
     for(unsigned int i=0; i < strLength; ++i) if(str[i].latin1() == ',') str[i] = space;
     const TQStringList charsets = TQStringList::split(' ', str);
-    TQTextCodec* codec = 0;
+    TQTextCodec* codec = nullptr;
     TDEHTMLView *view = getDocument()->view();
     {
         TQStringList::ConstIterator it = charsets.begin();
@@ -349,7 +349,7 @@ TQByteArray HTMLFormElementImpl::formData(bool& ok)
     }
 
     if (fileNotUploads.count()) {
-        const int result = KMessageBox::warningContinueCancelList( 0,
+        const int result = KMessageBox::warningContinueCancelList( nullptr,
                                                              i18n("The following files will not be uploaded"
                                                                   " because they could not be found.\n"
                                                                   "Do you want to continue?"),
@@ -364,7 +364,7 @@ TQByteArray HTMLFormElementImpl::formData(bool& ok)
     }
 
     if (fileUploads.count()) {
-        const int result = KMessageBox::warningContinueCancelList( 0,
+        const int result = KMessageBox::warningContinueCancelList( nullptr,
                                                              i18n("You're about to transfer the following files from "
                                                                   "your local computer to the Internet.\n"
                                                                   "Do you really want to continue?"),
@@ -609,7 +609,7 @@ void HTMLFormElementImpl::submit(  )
                 KDialogBase* const dialog = new KDialogBase(i18n("Save Login Information"),
                                                           KDialogBase::Yes | KDialogBase::No | KDialogBase::Cancel,
                                                           KDialogBase::Yes, KDialogBase::Cancel,
-                                                          0, "questionYesNoCancel", true, true,
+                                                          nullptr, "questionYesNoCancel", true, true,
                                                           i18n("Store"), KGuiItem(i18n("Ne&ver for This Site")), i18n("Do Not Store"));
 
                 bool checkboxResult = false;
@@ -782,7 +782,7 @@ HTMLGenericFormElementImpl::HTMLGenericFormElementImpl(DocumentImpl *doc, HTMLFo
     : HTMLElementImpl(doc)
 {
     m_disabled = m_readOnly = false;
-    m_name = 0;
+    m_name = nullptr;
 
     if (f)
 	m_form = f;
@@ -812,7 +812,7 @@ void HTMLGenericFormElementImpl::removedFromDocument()
     if (m_form)
         m_form->removeFormElement(this);
 
-    m_form = 0;
+    m_form = nullptr;
 }
 
 HTMLGenericFormElementImpl::~HTMLGenericFormElementImpl()
@@ -827,12 +827,12 @@ void HTMLGenericFormElementImpl::parseAttribute(AttributeImpl *attr)
     switch(attr->id())
     {
     case ATTR_DISABLED:
-        setDisabled( attr->val() != 0 );
+        setDisabled( attr->val() != nullptr );
         break;
     case ATTR_READONLY:
     {
         const bool m_oldreadOnly = m_readOnly;
-        m_readOnly = attr->val() != 0;
+        m_readOnly = attr->val() != nullptr;
         if (m_oldreadOnly != m_readOnly) setChanged();
         break;
     }
@@ -891,7 +891,7 @@ HTMLFormElementImpl *HTMLGenericFormElementImpl::getForm() const
     kdDebug( 6030 ) << "couldn't find form!" << endl;
     kdDebug( 6030 ) << kdBacktrace() << endl;
 #endif
-    return 0;
+    return nullptr;
 }
 
 DOMString HTMLGenericFormElementImpl::name() const
@@ -1080,7 +1080,7 @@ DOMString HTMLButtonElementImpl::type() const
 void HTMLButtonElementImpl::blur()
 {
     if(getDocument()->focusNode() == this)
-        getDocument()->setFocusNode(0);
+        getDocument()->setFocusNode(nullptr);
 }
 
 void HTMLButtonElementImpl::focus()
@@ -1456,7 +1456,7 @@ void HTMLInputElementImpl::attach()
                     nvalue += value[i];
             m_value = nvalue;
         }
-        m_defaultChecked = (getAttribute(ATTR_CHECKED) != 0);
+        m_defaultChecked = (getAttribute(ATTR_CHECKED) != nullptr);
         if ( m_type == IMAGE )
             addHTMLAlignment( getAttribute( ATTR_ALIGN ) );
         m_inited = true;
@@ -1740,7 +1740,7 @@ void HTMLInputElementImpl::setValue(DOMString val)
 void HTMLInputElementImpl::blur()
 {
     if(getDocument()->focusNode() == this)
-	getDocument()->setFocusNode(0);
+	getDocument()->setFocusNode(nullptr);
 }
 
 void HTMLInputElementImpl::focus()
@@ -1890,7 +1890,7 @@ void HTMLLabelElementImpl::attach()
 NodeImpl* HTMLLabelElementImpl::getFormElement()
 {
 	    const DOMString formElementId = getAttribute(ATTR_FOR);
-	    NodeImpl *newNode=0L;
+	    NodeImpl *newNode=nullptr;
     	    if (!formElementId.isEmpty())
 	        newNode=getDocument()->getElementById(formElementId);
     	    if (!newNode){
@@ -2054,7 +2054,7 @@ void HTMLSelectElementImpl::add( const HTMLElement &element, const HTMLElement &
     //Fast path for appending an item. Can't be done if it is selected and
     //we're single-select, since we may need to drop an implicitly-selected item
     bool fastAppendLast = false;
-    if (before.handle() == 0 && (m_multiple || !option->selected()) && !m_recalcListItems)
+    if (!before.handle() && (m_multiple || !option->selected()) && !m_recalcListItems)
         fastAppendLast = true;
 
     insertBefore(option, before.handle(), exceptioncode );
@@ -2099,7 +2099,7 @@ void HTMLSelectElementImpl::remove( long index )
 void HTMLSelectElementImpl::blur()
 {
     if(getDocument()->focusNode() == this)
-	getDocument()->setFocusNode(0);
+	getDocument()->setFocusNode(nullptr);
 }
 
 void HTMLSelectElementImpl::focus()
@@ -2258,7 +2258,7 @@ void HTMLSelectElementImpl::parseAttribute(AttributeImpl *attr)
         m_minwidth = kMax( attr->val()->toInt(), 0 );
         break;
     case ATTR_MULTIPLE:
-        m_multiple = (attr->val() != 0);
+        m_multiple = (attr->val() != nullptr);
         break;
     case ATTR_ACCESSKEY:
         break;
@@ -2370,7 +2370,7 @@ void HTMLSelectElementImpl::recalcListItems() const
 {
     NodeImpl* current = firstChild();
     m_listItems.resize(0);
-    HTMLOptionElementImpl* foundSelected = 0;
+    HTMLOptionElementImpl* foundSelected = nullptr;
     m_length = 0;
     while(current) {
         if (current->id() == ID_OPTGROUP && current->firstChild()) {
@@ -2585,7 +2585,7 @@ void HTMLOptionElementImpl::parseAttribute(AttributeImpl *attr)
     switch(attr->id())
     {
     case ATTR_SELECTED:
-        m_selected = (attr->val() != 0);
+        m_selected = (attr->val() != nullptr);
         break;
     case ATTR_VALUE:
         m_value = attr->value();
@@ -2862,7 +2862,7 @@ void HTMLTextAreaElementImpl::setDefaultValue(DOMString _defaultValue)
 void HTMLTextAreaElementImpl::blur()
 {
     if(getDocument()->focusNode() == this)
-	getDocument()->setFocusNode(0);
+	getDocument()->setFocusNode(nullptr);
 }
 
 void HTMLTextAreaElementImpl::focus()

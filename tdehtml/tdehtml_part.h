@@ -245,10 +245,10 @@ public:
    * @p parentWidget is used as parent for both objects, the part and
    * the view.
    */
-  TDEHTMLPart( TQWidget *parentWidget = 0, const char *widgetname = 0,
-             TQObject *parent = 0, const char *name = 0, GUIProfile prof = DefaultGUI );
+  TDEHTMLPart( TQWidget *parentWidget = nullptr, const char *widgetname = nullptr,
+             TQObject *parent = nullptr, const char *name = nullptr, GUIProfile prof = DefaultGUI );
 
-  TDEHTMLPart( TDEHTMLView *view, TQObject *parent = 0, const char *name = 0, GUIProfile prof = DefaultGUI );
+  TDEHTMLPart( TDEHTMLView *view, TQObject *parent = nullptr, const char *name = nullptr, GUIProfile prof = DefaultGUI );
 
   /**
    * Destructor.
@@ -606,7 +606,7 @@ public:
   /**
    * Paints the HTML page to a TQPainter. See TDEHTMLView::paint for details
    */
-  void paint( TQPainter *, const TQRect &, int = 0, bool * = 0 );
+  void paint( TQPainter *, const TQRect &, int = 0, bool * = nullptr );
 
   /**
    * Sets the encoding the page uses.
@@ -721,8 +721,8 @@ public:
    * @param findDialog Optionally, you can supply your own dialog.
    * @since 3.3
    */
-  void findText( const TQString &str, long options, TQWidget *parent = 0,
-                 KFindDialog *findDialog = 0 );
+  void findText( const TQString &str, long options, TQWidget *parent = nullptr,
+                 KFindDialog *findDialog = nullptr );
 
   /**
    * Initiates a text search.
@@ -915,7 +915,7 @@ public:
    * frame info in @p *childFrame
    * @since 3.3
    */
-  TDEHTMLPart *findFrameParent( KParts::ReadOnlyPart *callingPart, const TQString &f, tdehtml::ChildFrame **childFrame=0 );
+  TDEHTMLPart *findFrameParent( KParts::ReadOnlyPart *callingPart, const TQString &f, tdehtml::ChildFrame **childFrame=nullptr );
 
   /**
    * Return the current frame (the one that has focus)

@@ -56,9 +56,9 @@ using namespace tdehtml;
 
 NodeImpl::NodeImpl(DocumentImpl *doc)
     : m_document(doc),
-      m_previous(0),
-      m_next(0),
-      m_render(0),
+      m_previous(nullptr),
+      m_next(nullptr),
+      m_render(nullptr),
       m_tabIndex( 0 ),
       m_hasId( false ),
       m_attached(false),
@@ -84,9 +84,9 @@ NodeImpl::~NodeImpl()
     if (m_render)
         detach();
     if (m_previous)
-        m_previous->setNextSibling(0);
+        m_previous->setNextSibling(nullptr);
     if (m_next)
-        m_next->setPreviousSibling(0);
+        m_next->setPreviousSibling(nullptr);
 }
 
 DOMString NodeImpl::nodeValue() const
@@ -119,18 +119,18 @@ NodeListImpl *NodeImpl::childNodes()
 
 NodeImpl *NodeImpl::firstChild() const
 {
-  return 0;
+  return nullptr;
 }
 
 NodeImpl *NodeImpl::lastChild() const
 {
-  return 0;
+  return nullptr;
 }
 
 NodeImpl *NodeImpl::insertBefore( NodeImpl *, NodeImpl *, int &exceptioncode )
 {
     exceptioncode = DOMException::HIERARCHY_REQUEST_ERR;
-    return 0;
+    return nullptr;
 }
 
 void NodeImpl::replaceChild( NodeImpl *, NodeImpl *, int &exceptioncode )
@@ -146,7 +146,7 @@ void NodeImpl::removeChild( NodeImpl *, int &exceptioncode )
 NodeImpl *NodeImpl::appendChild( NodeImpl *, int &exceptioncode )
 {
   exceptioncode = DOMException::HIERARCHY_REQUEST_ERR;
-  return 0;
+  return nullptr;
 }
 
 bool NodeImpl::hasChildNodes(  ) const
@@ -219,7 +219,7 @@ void NodeImpl::setLastChild(NodeImpl *)
 
 NodeImpl *NodeImpl::addChild(NodeImpl *)
 {
-  return 0;
+  return nullptr;
 }
 
 void NodeImpl::getCaret(int offset, bool override, int &_x, int &_y, int &width, int &height)
@@ -370,7 +370,7 @@ void NodeImpl::dispatchGenericEvent( EventImpl *evt, int &/*exceptioncode */)
 
     // dispatch to the actual target node
     it.toLast();
-    NodeImpl* propagationSentinel = 0;
+    NodeImpl* propagationSentinel = nullptr;
     if (!evt->propagationStopped()) {
         evt->setEventPhase(Event::AT_TARGET);
         evt->setCurrentTarget(it.current());
@@ -391,7 +391,7 @@ void NodeImpl::dispatchGenericEvent( EventImpl *evt, int &/*exceptioncode */)
         }
 
         // now we call all default event handlers (this is not part of DOM - it is internal to tdehtml)
-        evt->setCurrentTarget(0);
+        evt->setCurrentTarget(nullptr);
         evt->setEventPhase(0); // I guess this is correct, the spec does not seem to say
         for (it.toLast(); it.current() && it.current() != propagationSentinel &&
                  !evt->defaultPrevented() && !evt->defaultHandled(); --it)
@@ -430,7 +430,7 @@ void NodeImpl::dispatchWindowEvent(int _id, bool canBubbleArg, bool cancelableAr
 {
     int exceptioncode = 0;
     EventImpl* const evt = new EventImpl(static_cast<EventImpl::EventId>(_id),canBubbleArg,cancelableArg);
-    evt->setTarget( 0 );
+    evt->setTarget( nullptr );
     evt->ref();
     DocumentImpl *doc = getDocument();
     doc->ref();
@@ -527,7 +527,7 @@ void NodeImpl::dispatchMouseEvent(TQMouseEvent *_mouse, int overrideId, int over
 
     EventImpl* const evt = new MouseEventImpl(evtId,true,cancelable,getDocument()->defaultView(),
                    detail,screenX,screenY,clientX,clientY,pageX,pageY,ctrlKey,altKey,shiftKey,metaKey,
-                   button,0);
+                   button,nullptr);
     evt->ref();
     dispatchEvent(evt,exceptioncode,true);
     evt->deref();
@@ -559,7 +559,7 @@ void NodeImpl::dispatchSubtreeModifiedEvent()
         return;
     int exceptioncode = 0;
     MutationEventImpl* const evt = new MutationEventImpl(EventImpl::DOMSUBTREEMODIFIED_EVENT,true,
-                                                         false,0,DOMString(),DOMString(),DOMString(),0);
+                                                         false,nullptr,DOMString(),DOMString(),DOMString(),0);
     evt->ref();
     dispatchEvent(evt,exceptioncode,true);
     evt->deref();
@@ -629,7 +629,7 @@ unsigned long NodeImpl::childNodeCount()
 
 NodeImpl *NodeImpl::childNode(unsigned long /*index*/)
 {
-    return 0;
+    return nullptr;
 }
 
 NodeImpl *NodeImpl::traverseNextNode(NodeImpl *stayWithin) const
@@ -645,7 +645,7 @@ NodeImpl *NodeImpl::traverseNextNode(NodeImpl *stayWithin) const
 	if (n)
 	    return n->nextSibling();
     }
-    return 0;
+    return nullptr;
 }
 
 NodeImpl *NodeImpl::traversePreviousNode() const
@@ -660,7 +660,7 @@ NodeImpl *NodeImpl::traversePreviousNode() const
         return parentNode();
     }
     else {
-        return 0;
+        return nullptr;
     }
 }
 
@@ -808,8 +808,8 @@ NodeImpl::StyleChange NodeImpl::diff( tdehtml::RenderStyle *s1, tdehtml::RenderS
 
 bool NodeImpl::pseudoDiff( tdehtml::RenderStyle *s1, tdehtml::RenderStyle *s2, unsigned int pid)
 {
-    tdehtml::RenderStyle *ps1 = s1 ? s1->getPseudoStyle((tdehtml::RenderStyle::PseudoId)pid) : 0;
-    tdehtml::RenderStyle *ps2 = s2 ? s2->getPseudoStyle((tdehtml::RenderStyle::PseudoId)pid) : 0;
+    tdehtml::RenderStyle *ps1 = s1 ? s1->getPseudoStyle((tdehtml::RenderStyle::PseudoId)pid) : nullptr;
+    tdehtml::RenderStyle *ps2 = s2 ? s2->getPseudoStyle((tdehtml::RenderStyle::PseudoId)pid) : nullptr;
 
     if (ps1 == ps2)
         return false;
@@ -850,7 +850,7 @@ void NodeImpl::detach()
     if ( m_render )
         m_render->detach();
 
-    m_render = 0;
+    m_render = nullptr;
     getDocument()->incDOMTreeVersion();
     m_attached = false;
 }
@@ -904,7 +904,7 @@ RenderObject * NodeImpl::previousRenderer()
         if (n->renderer())
             return n->renderer();
     }
-    return 0;
+    return nullptr;
 }
 
 RenderObject * NodeImpl::nextRenderer()
@@ -913,7 +913,7 @@ RenderObject * NodeImpl::nextRenderer()
         if (n->renderer())
             return n->renderer();
     }
-    return 0;
+    return nullptr;
 }
 
 void NodeImpl::createRendererIfNeeded()
@@ -954,7 +954,7 @@ bool NodeImpl::rendererIsNeeded(RenderStyle *style)
 RenderObject *NodeImpl::createRenderer(RenderArena* /*arena*/, RenderStyle* /*style*/)
 {
     assert(false);
-    return 0;
+    return nullptr;
 }
 
 bool NodeImpl::contentEditable() const
@@ -980,7 +980,7 @@ long NodeImpl::maxOffset() const
 DOMStringImpl* NodeImpl::textContent() const
 {
   TQString out;
-  for (NodeImpl *child = firstChild(); child != 0; child = child->nextSibling()) {
+  for (NodeImpl *child = firstChild(); child; child = child->nextSibling()) {
     short type = child->nodeType();
     if (type != Node::COMMENT_NODE && type != Node::PROCESSING_INSTRUCTION_NODE) {
       DOMStringImpl* kidText = child->textContent();
@@ -1001,11 +1001,11 @@ NodeBaseImpl::~NodeBaseImpl()
     NodeImpl *n;
     NodeImpl *next;
 
-    for( n = _first; n != 0; n = next ) {
+    for( n = _first; n; n = next ) {
         next = n->nextSibling();
-        n->setPreviousSibling(0);
-        n->setNextSibling(0);
-        n->setParent(0);
+        n->setPreviousSibling(nullptr);
+        n->setNextSibling(nullptr);
+        n->setParent(nullptr);
 	if ( !n->refCount() )
             delete n;
     }
@@ -1033,12 +1033,12 @@ NodeImpl *NodeBaseImpl::insertBefore ( NodeImpl *newChild, NodeImpl *refChild, i
     // Make sure adding the new child is ok
     checkAddChild(newChild, exceptioncode);
     if (exceptioncode)
-        return 0;
+        return nullptr;
 
     // NOT_FOUND_ERR: Raised if refChild is not a child of this node
     if (refChild->parentNode() != this) {
         exceptioncode = DOMException::NOT_FOUND_ERR;
-        return 0;
+        return nullptr;
     }
 
     bool isFragment = newChild->nodeType() == Node::DOCUMENT_FRAGMENT_NODE;
@@ -1057,7 +1057,7 @@ NodeImpl *NodeBaseImpl::insertBefore ( NodeImpl *newChild, NodeImpl *refChild, i
 	return newChild;
 
     while (child) {
-        nextChild = isFragment ? child->nextSibling() : 0;
+        nextChild = isFragment ? child->nextSibling() : nullptr;
 
         // If child is already present in the tree, first remove it
         NodeImpl *newParent = child->parentNode();
@@ -1068,7 +1068,7 @@ NodeImpl *NodeBaseImpl::insertBefore ( NodeImpl *newChild, NodeImpl *refChild, i
         if(newParent)
             newParent->removeChild( child, exceptioncode );
         if ( exceptioncode )
-            return 0;
+            return nullptr;
 
         // Add child in the correct position
         if (prev)
@@ -1132,7 +1132,7 @@ void NodeBaseImpl::replaceChild ( NodeImpl *newChild, NodeImpl *oldChild, int &e
 
     // Add the new child(ren)
     while (child) {
-        nextChild = isFragment ? child->nextSibling() : 0;
+        nextChild = isFragment ? child->nextSibling() : nullptr;
 
         // If child is already present in the tree, first remove it
         NodeImpl *newParent = child->parentNode();
@@ -1211,9 +1211,9 @@ void NodeBaseImpl::removeChild ( NodeImpl *oldChild, int &exceptioncode )
     if(_first == oldChild) _first = next;
     if(_last == oldChild) _last = prev;
 
-    oldChild->setPreviousSibling(0);
-    oldChild->setNextSibling(0);
-    oldChild->setParent(0);
+    oldChild->setPreviousSibling(nullptr);
+    oldChild->setNextSibling(nullptr);
+    oldChild->setParent(nullptr);
 
     structureChanged();
 
@@ -1233,14 +1233,14 @@ void NodeBaseImpl::removeChildren()
 {
     bool inDoc = inDocument();
     NodeImpl *n, *next;
-    for( n = _first, _first = 0; n; n = next )
+    for( n = _first, _first = nullptr; n; n = next )
     {
         next = n->nextSibling();
         if (n->attached())
 	    n->detach();
-        n->setPreviousSibling(0);
-        n->setNextSibling(0);
-        n->setParent(0);
+        n->setPreviousSibling(nullptr);
+        n->setNextSibling(nullptr);
+        n->setParent(nullptr);
 
         if ( inDoc )
             for ( NodeImpl* c = n; c; c = c->traverseNextNode( n ) )
@@ -1249,7 +1249,7 @@ void NodeBaseImpl::removeChildren()
         if( !n->refCount() )
             delete n;
     }
-    _last = 0;
+    _last = nullptr;
 }
 
 
@@ -1260,7 +1260,7 @@ NodeImpl *NodeBaseImpl::appendChild ( NodeImpl *newChild, int &exceptioncode )
     // Make sure adding the new child is ok
     checkAddChild(newChild, exceptioncode);
     if (exceptioncode)
-        return 0;
+        return nullptr;
 
     if ( newChild == _last ) // nothing to do
 	return newChild;
@@ -1277,7 +1277,7 @@ NodeImpl *NodeBaseImpl::appendChild ( NodeImpl *newChild, int &exceptioncode )
     NodeImpl *child = isFragment ? newChild->firstChild() : newChild;
 
     while (child) {
-        nextChild = isFragment ? child->nextSibling() : 0;
+        nextChild = isFragment ? child->nextSibling() : nullptr;
 
         // If child is already present in the tree, first remove it
         NodeImpl *oldParent = child->parentNode();
@@ -1285,7 +1285,7 @@ NodeImpl *NodeBaseImpl::appendChild ( NodeImpl *newChild, int &exceptioncode )
         if(oldParent) {
             oldParent->removeChild( child, exceptioncode );
             if (exceptioncode)
-                return 0;
+                return nullptr;
         }
 
         // Append child to the end of the list
@@ -1322,7 +1322,7 @@ NodeImpl *NodeBaseImpl::appendChild ( NodeImpl *newChild, int &exceptioncode )
 
 bool NodeBaseImpl::hasChildNodes (  ) const
 {
-    return _first != 0;
+    return _first != nullptr;
 }
 
 // not part of the DOM
@@ -1368,7 +1368,7 @@ NodeImpl *NodeBaseImpl::addChild(NodeImpl *newChild)
     if(getDocument()->isHTMLDocument() && !childAllowed(newChild))
     {
         //kdDebug( 6020 ) << "AddChild failed! id=" << id() << ", child->id=" << newChild->id() << endl;
-        return 0;
+        return nullptr;
     }
 
     // just add it...
@@ -1397,7 +1397,7 @@ NodeImpl *NodeBaseImpl::addChild(NodeImpl *newChild)
 void NodeBaseImpl::attach()
 {
     NodeImpl *child = _first;
-    while(child != 0)
+    while(child)
     {
         child->attach();
         child = child->nextSibling();
@@ -1408,7 +1408,7 @@ void NodeBaseImpl::attach()
 void NodeBaseImpl::detach()
 {
     NodeImpl *child = _first;
-    while(child != 0)
+    while(child)
     {
         NodeImpl* prev = child;
         child = child->nextSibling();
@@ -1447,7 +1447,7 @@ bool NodeBaseImpl::getUpperLeftCorner(int &xPos, int &yPos) const
         else if(o->nextSibling())
             o = o->nextSibling();
         else {
-            RenderObject *next = 0;
+            RenderObject *next = nullptr;
             while(!next) {
                 o = o->parent();
                 if(!o) return false;
@@ -1491,7 +1491,7 @@ bool NodeBaseImpl::getLowerRightCorner(int &xPos, int &yPos) const
         else if(o->previousSibling())
             o = o->previousSibling();
         else {
-            RenderObject *prev = 0;
+            RenderObject *prev = nullptr;
             while(!prev) {
                 o = o->parent();
                 if(!o) return false;
@@ -1588,7 +1588,7 @@ void NodeBaseImpl::dispatchChildInsertedEvents( NodeImpl *child, int &exceptionc
             c->insertedIntoDocument();
 
             if (hasInsertedListeners) {
-                MutationEventImpl* const evt = new MutationEventImpl(EventImpl::DOMNODEINSERTEDINTODOCUMENT_EVENT,false,false,0,DOMString(),DOMString(),DOMString(),0);
+                MutationEventImpl* const evt = new MutationEventImpl(EventImpl::DOMNODEINSERTEDINTODOCUMENT_EVENT,false,false,nullptr,DOMString(),DOMString(),DOMString(),0);
                 evt->ref();
                 c->dispatchEvent(evt,exceptioncode,true);
                 evt->deref();
@@ -1621,7 +1621,7 @@ void NodeBaseImpl::dispatchChildRemovalEvents( NodeImpl *child, int &exceptionco
     if (p->nodeType() == Node::DOCUMENT_NODE) {
         for (NodeImpl *c = child; c; c = c->traverseNextNode(child)) {
             if (hasRemovalListeners) {
-                MutationEventImpl* const evt = new MutationEventImpl(EventImpl::DOMNODEREMOVEDFROMDOCUMENT_EVENT,false,false,0,DOMString(),DOMString(),DOMString(),0);
+                MutationEventImpl* const evt = new MutationEventImpl(EventImpl::DOMNODEREMOVEDFROMDOCUMENT_EVENT,false,false,nullptr,DOMString(),DOMString(),DOMString(),0);
                 evt->ref();
                 c->dispatchEvent(evt,exceptioncode,true);
                 evt->deref();
@@ -1696,7 +1696,7 @@ unsigned long NodeListImpl::length() const
 unsigned long NodeListImpl::calcLength(NodeImpl *start) const
 {
     unsigned long len = 0;
-    for(NodeImpl *n = start->firstChild(); n != 0; n = n->nextSibling()) {
+    for(NodeImpl *n = start->firstChild(); n; n = n->nextSibling()) {
         bool recurse = true;
         if (nodeMatches(n, recurse))
                 len++;
@@ -1737,23 +1737,23 @@ static NodeImpl* helperNext(NodeImpl* node, NodeImpl* absStart)
     if (node != absStart)
         return node->nextSibling();
     else
-        return 0;
+        return nullptr;
 }
 
 NodeImpl *NodeListImpl::recursiveItem ( NodeImpl* absStart, NodeImpl *start, unsigned long &offset ) const
 {
-    for(NodeImpl *n = start; n != 0; n = helperNext(n, absStart)) {
+    for(NodeImpl *n = start; n; n = helperNext(n, absStart)) {
         bool recurse = true;
         if (nodeMatches(n, recurse))
             if (!offset--)
                 return n;
 
-        NodeImpl *depthSearch = recurse ? recursiveItem(n, n->firstChild(), offset) : 0;
+        NodeImpl *depthSearch = recurse ? recursiveItem(n, n->firstChild(), offset) : nullptr;
         if (depthSearch)
             return depthSearch;
     }
 
-    return 0; // no matching node in this subtree
+    return nullptr; // no matching node in this subtree
 }
 
 
@@ -1790,7 +1790,7 @@ NodeImpl *NodeListImpl::recursiveItemBack ( NodeImpl* absStart, NodeImpl *start,
     }
     while (n && n != absStart);
 
-    return 0;
+    return nullptr;
 }
 
 
@@ -1800,7 +1800,7 @@ NodeListImpl::Cache::~Cache()
 void NodeListImpl::Cache::clear(DocumentImpl* doc)
 {
    hasLength = false;
-   current.node = 0;
+   current.node = nullptr;
    version   = doc->domTreeVersion();
 }
 
@@ -1901,7 +1901,7 @@ NodeImpl *GenericRONamedNodeMapImpl::getNamedItem ( NodeImpl::Id id, bool /*nsAw
     for (; it.current(); ++it)
         if (it.current()->id() == id)
             return it.current();
-    return 0;
+    return nullptr;
 }
 
 Node GenericRONamedNodeMapImpl::setNamedItem ( NodeImpl* /*arg*/, bool /*nsAware*/, DOMStringImpl* /*qName*/, int &exceptioncode )
@@ -1909,7 +1909,7 @@ Node GenericRONamedNodeMapImpl::setNamedItem ( NodeImpl* /*arg*/, bool /*nsAware
     // can't modify this list through standard DOM functions
     // NO_MODIFICATION_ALLOWED_ERR: Raised if this map is readonly
     exceptioncode = DOMException::NO_MODIFICATION_ALLOWED_ERR;
-    return 0;
+    return nullptr;
 }
 
 Node GenericRONamedNodeMapImpl::removeNamedItem ( NodeImpl::Id /*id*/, bool /*nsAware*/, DOMStringImpl* /*qName*/, int &exceptioncode )
@@ -1917,13 +1917,13 @@ Node GenericRONamedNodeMapImpl::removeNamedItem ( NodeImpl::Id /*id*/, bool /*ns
     // can't modify this list through standard DOM functions
     // NO_MODIFICATION_ALLOWED_ERR: Raised if this map is readonly
     exceptioncode = DOMException::NO_MODIFICATION_ALLOWED_ERR;
-    return 0;
+    return nullptr;
 }
 
 NodeImpl *GenericRONamedNodeMapImpl::item ( unsigned long index ) const
 {
     if (index >= m_contents->count())
-        return 0;
+        return nullptr;
 
     return m_contents->at(index);
 }
@@ -1936,7 +1936,7 @@ unsigned long GenericRONamedNodeMapImpl::length(  ) const
 void GenericRONamedNodeMapImpl::addNode(NodeImpl *n)
 {
     // The spec says that in the case of duplicates we only keep the first one
-    if (getNamedItem(n->id(), false, 0))
+    if (getNamedItem(n->id(), false, nullptr))
         return;
 
     n->ref();
@@ -1950,7 +1950,7 @@ NodeImpl::Id GenericRONamedNodeMapImpl::mapId(DOMStringImpl* namespaceURI,
 	return 0;
 
     return m_doc->getId(NodeImpl::ElementId,
-                        namespaceURI, 0, localName, readonly,
+                        namespaceURI, nullptr, localName, readonly,
                         false /*don't lookupHTML*/);
 }
 
@@ -2027,14 +2027,14 @@ void RegisteredListenerList::setHTMLEventListener(int id, EventListener *listene
 EventListener *RegisteredListenerList::getHTMLEventListener(int id)
 {
     if (!listeners)
-        return 0;
+        return nullptr;
 
     TQValueList<RegisteredEventListener>::iterator it;
     for (it = listeners->begin(); it != listeners->end(); ++it)
         if ((*it).id == id && isHTMLEventListener((*it).listener)) {
             return (*it).listener;
         }
-    return 0;
+    return nullptr;
 }
 
 bool RegisteredListenerList::hasEventListener(int id)
@@ -2053,7 +2053,7 @@ bool RegisteredListenerList::hasEventListener(int id)
 void RegisteredListenerList::clear()
 {
     delete listeners;
-    listeners = 0;
+    listeners = nullptr;
 }
 
 bool RegisteredListenerList::stillContainsListener(const RegisteredEventListener& listener)
@@ -2064,5 +2064,5 @@ bool RegisteredListenerList::stillContainsListener(const RegisteredEventListener
 }
 
 RegisteredListenerList::~RegisteredListenerList() {
-    delete listeners; listeners = 0;
+    delete listeners; listeners = nullptr;
 }

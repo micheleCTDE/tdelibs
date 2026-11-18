@@ -288,8 +288,8 @@ namespace KJS {
             return s_name; \
         }\
       }; \
-      Identifier* ClassProto::s_name = 0; \
-      const ClassInfo ClassProto::info = { ClassName, 0, 0, 0 };
+      Identifier* ClassProto::s_name = nullptr; \
+      const ClassInfo ClassProto::info = { ClassName, nullptr, nullptr, nullptr };
       
 #define KJS_EMPTY_PROTOTYPE_WITH_PROTOTYPE(ClassName, ClassProto, ClassProtoProto) \
   KJS_EMPTY_PROTOTYPE_IMP(ClassName, ClassProto, ClassProtoProto::self(exec))
@@ -297,8 +297,8 @@ namespace KJS {
 //### this doesn't implement hasProperty, but stuff in lookup.h didn't 
 //either (just did the forward)
 #define KJS_IMPLEMENT_PROTOTYPE(ClassName, ClassProto, ClassFunc) \
-    const ClassInfo ClassProto::info = { ClassName, 0, &ClassProto##Table, 0 }; \
-    Identifier* ClassProto::s_name = 0; \
+    const ClassInfo ClassProto::info = { ClassName, nullptr, &ClassProto##Table, nullptr }; \
+    Identifier* ClassProto::s_name = nullptr; \
     Object ClassProto::self(ExecState *exec) \
     { \
       return cacheGlobalObject<ClassProto>(exec, *name()); \
@@ -345,7 +345,7 @@ namespace KJS {
   };
 
 #define IMPLEMENT_PSEUDO_CONSTRUCTOR_IMP(Class,ClassName,ProtoClass,ParentProto) \
-    const ClassInfo Class::info = { ClassName, 0, 0, 0 }; \
+    const ClassInfo Class::info = { ClassName, nullptr, nullptr, nullptr }; \
     Class::Class(ExecState* exec): DOMObject(ParentProto) {\
         Object proto = ProtoClass::self(exec); \
         putDirect(prototypePropertyName, proto.imp(), DontDelete|ReadOnly); \
@@ -388,12 +388,12 @@ namespace KJS {
     Object Class::self(ExecState *exec) { \
         return cacheGlobalObject<Class>(exec, *name()); \
     } \
-    Identifier* Class::s_name = 0; \
+    Identifier* Class::s_name = nullptr; \
     Identifier* Class::name() { \
         if (!s_name) s_name = new Identifier("[[" ClassName ".constant_table]]"); \
         return s_name; \
     } \
-    const ClassInfo Class::info = { ClassName, 0, &Class##Table, 0 };
+    const ClassInfo Class::info = { ClassName, nullptr, &Class##Table, nullptr };
 
    
 // Hide some of the stuff in lookup.h..

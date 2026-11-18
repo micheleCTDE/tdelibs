@@ -59,7 +59,7 @@ using namespace tdehtml;
 RenderImage::RenderImage(NodeImpl *_element)
     : RenderReplaced(_element)
 {
-    m_oldImage = m_cachedImage = 0;
+    m_oldImage = m_cachedImage = nullptr;
 
     m_selectionState = SelectionNone;
     berrorPic = false;
@@ -268,7 +268,7 @@ void RenderImage::paint(PaintInfo& paintInfo, int _tx, int _ty)
                 qDrawShadePanel( paintInfo.p, _tx + leftBorder + leftPad, _ty + topBorder + topPad, cWidth, cHeight,
                                  TDEApplication::palette().inactive(), true, 1 );
             }
-            TQPixmap const* pix = i ? &i->pixmap() : 0;
+            TQPixmap const* pix = i ? &i->pixmap() : nullptr;
             if(berrorPic && pix && (cWidth >= pix->width()+4) && (cHeight >= pix->height()+4) )
             {
                 TQRect r(pix->rect());
@@ -415,7 +415,7 @@ void RenderImage::notifyFinished(CachedObject *finishedObj)
 {
     if ( ( m_cachedImage == finishedObj || m_oldImage == finishedObj ) && m_oldImage ) {
         m_oldImage->deref( this );
-        m_oldImage = 0;
+        m_oldImage = nullptr;
         repaint();
     }
 
@@ -432,7 +432,7 @@ bool RenderImage::nodeAtPoint(NodeInfo& info, int _x, int _y, int _tx, int _ty, 
         if (isRelPositioned())
             relativePositionOffset(tx, ty);
 
-        HTMLImageElementImpl* i = element()->id() == ID_IMG ? static_cast<HTMLImageElementImpl*>(element()) : 0;
+        HTMLImageElementImpl* i = element()->id() == ID_IMG ? static_cast<HTMLImageElementImpl*>(element()) : nullptr;
         HTMLMapElementImpl* map;
         if (i && i->getDocument()->isHTMLDocument() &&
             (map = static_cast<HTMLDocumentImpl*>(i->getDocument())->getMap(i->imageMap()))) {

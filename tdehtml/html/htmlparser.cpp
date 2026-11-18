@@ -135,8 +135,8 @@ TDEHTMLParser::TDEHTMLParser( TDEHTMLView *_parent, DocumentImpl *doc)
     HTMLWidget    = _parent;
     document      = doc;
 
-    blockStack = 0;
-    current = 0;
+    blockStack = nullptr;
+    current = nullptr;
 
     // ID_CLOSE_TAG == Num of tags
     forbiddenTag = new ushort[ID_CLOSE_TAG+1];
@@ -146,13 +146,13 @@ TDEHTMLParser::TDEHTMLParser( TDEHTMLView *_parent, DocumentImpl *doc)
 
 TDEHTMLParser::TDEHTMLParser( DOM::DocumentFragmentImpl *i, DocumentImpl *doc )
 {
-    HTMLWidget = 0;
+    HTMLWidget = nullptr;
     document = doc;
 
     forbiddenTag = new ushort[ID_CLOSE_TAG+1];
 
-    blockStack = 0;
-    current = 0;
+    blockStack = nullptr;
+    current = nullptr;
 
     reset();
 
@@ -193,10 +193,10 @@ void TDEHTMLParser::reset()
     inStrayTableContent = 0;
     m_inline = false;
 
-    form = 0;
-    map = 0;
+    form = nullptr;
+    map = nullptr;
     end = false;
-    isindex = 0;
+    isindex = nullptr;
 
     discard_until = 0;
 }
@@ -291,14 +291,14 @@ void TDEHTMLParser::parseToken(Token *t)
 #ifdef PARSER_DEBUG
             kdDebug( 6035 ) << "  --> resetting map!" << endl;
 #endif
-            map = 0;
+            map = nullptr;
         }
         if (form == n)
         {
 #ifdef PARSER_DEBUG
             kdDebug( 6035 ) << "   --> resetting form!" << endl;
 #endif
-            form = 0;
+            form = nullptr;
         }
         delete n;
     }
@@ -796,7 +796,7 @@ bool TDEHTMLParser::insertNode(NodeImpl *n, bool flat)
         default:
             if(current->isDocumentNode())
             {
-                if(current->firstChild() == 0) {
+                if(!current->firstChild()) {
                     e = new HTMLHtmlElementImpl(document);
                     insertNode(e);
                     handled = true;
@@ -823,7 +823,7 @@ bool TDEHTMLParser::insertNode(NodeImpl *n, bool flat)
 
 NodeImpl *TDEHTMLParser::getElement(Token* t)
 {
-    NodeImpl *n = 0;
+    NodeImpl *n = nullptr;
 
     switch(t->tid)
     {
@@ -916,7 +916,7 @@ NodeImpl *TDEHTMLParser::getElement(Token* t)
              !strcasecmp( t->attrs->getValue( ATTR_TYPE ), "image" ) )
         {
             if (TDEHTMLFactory::defaultHTMLSettings()->isAdFiltered( doc()->completeURL( tdehtml::parseURL(t->attrs->getValue(ATTR_SRC)).string() ) ))
-                return 0;
+                return nullptr;
         }
         n = new HTMLInputElementImpl(document, form);
         break;
@@ -924,7 +924,7 @@ NodeImpl *TDEHTMLParser::getElement(Token* t)
         n = handleIsindex(t);
         if( !inBody ) {
             isindex = n;
-            n = 0;
+            n = nullptr;
         } else
             t->flat = true;
         break;
@@ -1043,7 +1043,7 @@ NodeImpl *TDEHTMLParser::getElement(Token* t)
         {
             TQString url = doc()->completeURL( tdehtml::parseURL(t->attrs->getValue(ATTR_SRC)).string() );
             if (TDEHTMLFactory::defaultHTMLSettings()->isAdFiltered(url))
-                return 0;
+                return nullptr;
         }
         n = new HTMLImageElementImpl(document, form);
         break;
@@ -1179,7 +1179,7 @@ NodeImpl *TDEHTMLParser::getElement(Token* t)
         return n;
     case ID_NOLAYER:
 //        discard_until = ID_NOLAYER + ID_CLOSE_TAG;
-        return 0;
+        return nullptr;
         break;
     case ID_MARQUEE:
         n = new HTMLMarqueeElementImpl(document);
@@ -1211,11 +1211,11 @@ void TDEHTMLParser::processCloseTag(Token *t)
         // them prematurely
         return;
     case ID_FORM+ID_CLOSE_TAG:
-        form = 0;
+        form = nullptr;
         // this one is to get the right style on the body element
         break;
     case ID_MAP+ID_CLOSE_TAG:
-        map = 0;
+        map = nullptr;
         break;
     case ID_SELECT+ID_CLOSE_TAG:
         inSelect = false;
@@ -1232,7 +1232,7 @@ void TDEHTMLParser::processCloseTag(Token *t)
 #ifdef PARSER_DEBUG
     kdDebug( 6035 ) << "added the following children to " << current->nodeName().string() << endl;
     NodeImpl *child = current->firstChild();
-    while(child != 0)
+    while(child)
     {
         kdDebug( 6035 ) << "    " << child->nodeName().string() << endl;
         child = child->nextSibling();
@@ -1310,10 +1310,10 @@ void TDEHTMLParser::handleResidualStyleCloseTagAcrossBlocks(HTMLStackElem* elem)
     // ### For now, if there is more than one, we will only make sure we close the residual style.
     int exceptionCode = 0;
     HTMLStackElem* curr = blockStack;
-    HTMLStackElem* maxElem = 0;
-    HTMLStackElem* endElem = 0;
-    HTMLStackElem* prev = 0;
-    HTMLStackElem* prevMaxElem = 0;
+    HTMLStackElem* maxElem = nullptr;
+    HTMLStackElem* endElem = nullptr;
+    HTMLStackElem* prev = nullptr;
+    HTMLStackElem* prevMaxElem = nullptr;
     bool advancedResidual = false; // ### if set we only close the residual style
     while (curr && curr != elem) {
         if (curr->level > elem->level) {
@@ -1369,8 +1369,8 @@ void TDEHTMLParser::handleResidualStyleCloseTagAcrossBlocks(HTMLStackElem* elem)
         // in the block stack.
         // This will also affect how we ultimately reparent the block, since we want it to end up
         // under the reopened residual tags (e.g., the <i> in the above example.)
-        NodeImpl* prevNode = 0;
-        NodeImpl* currNode = 0;
+        NodeImpl* prevNode = nullptr;
+        NodeImpl* currNode = nullptr;
         currElem = maxElem;
         while (currElem->node != residualElem) {
             if (isResidualStyleTag(currElem->node->id())) {
@@ -1446,7 +1446,7 @@ void TDEHTMLParser::handleResidualStyleCloseTagAcrossBlocks(HTMLStackElem* elem)
     // the node associated with the previous stack element so that when it gets popped,
     // it doesn't make the residual element the next current node.
     HTMLStackElem* currElem = maxElem;
-    HTMLStackElem* prevElem = 0;
+    HTMLStackElem* prevElem = nullptr;
     while (currElem != elem) {
         prevElem = currElem;
         currElem = currElem->next;
@@ -1458,7 +1458,7 @@ void TDEHTMLParser::handleResidualStyleCloseTagAcrossBlocks(HTMLStackElem* elem)
     // Step 7: Reopen intermediate inlines, e.g., <b><p><i>Foo</b>Goo</p>.
     // In the above example, Goo should stay italic.
     curr = blockStack;
-    HTMLStackElem* residualStyleStack = 0;
+    HTMLStackElem* residualStyleStack = nullptr;
     while (curr && curr != endElem) {
         // We will actually schedule this tag for reopening
         // after we complete the close of this entire block.
@@ -1483,7 +1483,7 @@ void TDEHTMLParser::handleResidualStyleCloseTagAcrossBlocks(HTMLStackElem* elem)
         curr = blockStack;
     }
 
-    reopenResidualStyleTags(residualStyleStack, 0); // FIXME: Deal with stray table content some day
+    reopenResidualStyleTags(residualStyleStack, nullptr); // FIXME: Deal with stray table content some day
                                                     // if it becomes necessary to do so.
 }
 
@@ -1508,12 +1508,12 @@ void TDEHTMLParser::reopenResidualStyleTags(HTMLStackElem* elem, DOM::NodeImpl* 
 
         // Set our strayTableContent boolean if needed, so that the reopened tag also knows
         // that it is inside a malformed table.
-        blockStack->strayTableContent = malformedTableParent != 0;
+        blockStack->strayTableContent = malformedTableParent != nullptr;
         if (blockStack->strayTableContent)
             inStrayTableContent++;
 
         // Clear our malformed table parent variable.
-        malformedTableParent = 0;
+        malformedTableParent = nullptr;
 
         // Update |current| manually to point to the new node.
         setCurrent(newNode);
@@ -1567,8 +1567,8 @@ void TDEHTMLParser::popBlock( int _id )
     }
 
     bool isAffectedByStyle = isAffectedByResidualStyle(Elem->id);
-    HTMLStackElem* residualStyleStack = 0;
-    NodeImpl* malformedTableParent = 0;
+    HTMLStackElem* residualStyleStack = nullptr;
+    NodeImpl* malformedTableParent = nullptr;
 
     Elem = blockStack;
 
@@ -1578,7 +1578,7 @@ void TDEHTMLParser::popBlock( int _id )
         {
             int strayTable = inStrayTableContent;
             popOneBlock();
-            Elem = 0;
+            Elem = nullptr;
 
             // This element was the root of some malformed content just inside an implicit or
             // explicit <tbody> or <tr>.
@@ -1588,7 +1588,7 @@ void TDEHTMLParser::popBlock( int _id )
                 NodeImpl* curr = current;
                 while (curr && curr->id() != ID_TABLE)
                     curr = curr->parentNode();
-                malformedTableParent = curr ? curr->parentNode() : 0;
+                malformedTableParent = curr ? curr->parentNode() : nullptr;
             }
         }
         else
@@ -1671,7 +1671,7 @@ void TDEHTMLParser::freeBlock()
 {
     while (blockStack)
         popOneBlock();
-    blockStack = 0;
+    blockStack = nullptr;
 }
 
 void TDEHTMLParser::createHead()
@@ -1688,7 +1688,7 @@ void TDEHTMLParser::createHead()
         kdDebug( 6035 ) << "creation of head failed!!!!" << endl;
 #endif
         delete head.get();
-        head = 0;
+        head = nullptr;
     }
 }
 
@@ -1703,7 +1703,7 @@ NodeImpl *TDEHTMLParser::handleIsindex( Token *t )
         n = new HTMLDivElementImpl( document, ID_DIV );
     NodeImpl *child = new HTMLHRElementImpl( document );
     n->addChild( child );
-    DOMStringImpl* a = t->attrs ? t->attrs->getValue(ATTR_PROMPT) : 0;
+    DOMStringImpl* a = t->attrs ? t->attrs->getValue(ATTR_PROMPT) : nullptr;
     DOMString text = i18n("This is a searchable index. Enter search keywords: ");
     if (a)
         text = a;
@@ -1726,6 +1726,6 @@ void TDEHTMLParser::startBody()
 
     if( isindex ) {
         insertNode( isindex, true /* don't decend into this node */ );
-        isindex = 0;
+        isindex = nullptr;
     }
 }

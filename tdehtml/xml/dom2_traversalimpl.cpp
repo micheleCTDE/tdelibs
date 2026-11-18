@@ -74,12 +74,12 @@ NodeImpl *NodeIteratorImpl::nextNode( int &exceptioncode )
 {
     if (m_detached) {
 	exceptioncode = DOMException::INVALID_STATE_ERR;
-	return 0;
+	return nullptr;
     }
 
     if (!m_referenceNode) {
 	m_inFront = true;
-	return 0;
+	return nullptr;
     }
 
     if (!m_inFront) {
@@ -96,7 +96,7 @@ NodeImpl *NodeIteratorImpl::nextNode( int &exceptioncode )
       _tempCurrent = getNextNode(_tempCurrent);
     }
 
-    return 0;
+    return nullptr;
 }
 
 NodeImpl *NodeIteratorImpl::getNextNode(NodeImpl *n)
@@ -108,13 +108,13 @@ NodeImpl *NodeIteratorImpl::getNextNode(NodeImpl *n)
    */
 
   if( !n )
-    return 0;
+    return nullptr;
 
   if( n->hasChildNodes() )
     return n->firstChild();
 
   if( m_root == n)
-     return 0;
+     return nullptr;
 
   if( n->nextSibling() )
     return n->nextSibling();
@@ -123,7 +123,7 @@ NodeImpl *NodeIteratorImpl::getNextNode(NodeImpl *n)
   while( parent )
     {
       if( m_root == parent )
-           return 0;
+           return nullptr;
 
       n = parent->nextSibling();
       if( n )
@@ -131,19 +131,19 @@ NodeImpl *NodeIteratorImpl::getNextNode(NodeImpl *n)
 
       parent = parent->parentNode();
     }
-  return 0;
+  return nullptr;
 }
 
 NodeImpl *NodeIteratorImpl::previousNode( int &exceptioncode )
 {
     if (m_detached) {
 	exceptioncode = DOMException::INVALID_STATE_ERR;
-	return 0;
+	return nullptr;
     }
 
     if (!m_referenceNode) {
 	m_inFront = false;
-	return 0;
+	return nullptr;
     }
 
     if (m_inFront) {
@@ -160,7 +160,7 @@ NodeImpl *NodeIteratorImpl::previousNode( int &exceptioncode )
 	_tempCurrent = getPreviousNode(_tempCurrent);
     }
 
-    return 0;
+    return nullptr;
 }
 
 NodeImpl *NodeIteratorImpl::getPreviousNode(NodeImpl *n)
@@ -172,7 +172,7 @@ NodeImpl *NodeIteratorImpl::getPreviousNode(NodeImpl *n)
   NodeImpl *_tempCurrent;
 
   if( !n || m_root == n )
-    return 0;
+    return nullptr;
 
   _tempCurrent = n->previousSibling();
   if( _tempCurrent )
@@ -262,7 +262,7 @@ short NodeIteratorImpl::isAccepted(NodeImpl *n)
 
 NodeFilterImpl::NodeFilterImpl()
 {
-    m_customNodeFilter = 0;
+    m_customNodeFilter = nullptr;
 }
 
 NodeFilterImpl::~NodeFilterImpl()
@@ -428,7 +428,7 @@ NodeImpl *TreeWalkerImpl::previousNode(  )
             return m_currentNode;
         }
         else                  // parent failed.. no previous node
-            return 0;
+            return nullptr;
     }
 
     NodeImpl *child = getLastChild( n );
@@ -442,7 +442,7 @@ NodeImpl *TreeWalkerImpl::previousNode(  )
         m_currentNode = n;
         return m_currentNode;
     }
-    return 0;            // should never get here!
+    return nullptr;            // should never get here!
 }
 
 NodeImpl *TreeWalkerImpl::nextNode(  )
@@ -478,7 +478,7 @@ NodeImpl *TreeWalkerImpl::nextNode(  )
         else
             parent = getParentNode( parent );
     }
-    return 0;
+    return nullptr;
 }
 
 short TreeWalkerImpl::isAccepted(NodeImpl *n)
@@ -499,12 +499,12 @@ NodeImpl *TreeWalkerImpl::getParentNode(NodeImpl *n)
     short _result = NodeFilter::FILTER_ACCEPT;
 
     if( n == m_rootNode /*|| !n*/ )
-      return 0;
+      return nullptr;
 
     NodeImpl *_tempCurrent = n->parentNode();
 
     if( !_tempCurrent )
-        return 0;
+        return nullptr;
 
     _result = isAccepted( _tempCurrent );
     if ( _result == NodeFilter::FILTER_ACCEPT )
@@ -518,7 +518,7 @@ NodeImpl *TreeWalkerImpl::getFirstChild(NodeImpl *n)
     short _result;
 
     if( !n || !n->firstChild() )
-        return 0;
+        return nullptr;
     n = n->firstChild();
 
     _result = isAccepted( n );
@@ -539,7 +539,7 @@ NodeImpl *TreeWalkerImpl::getFirstChild(NodeImpl *n)
         return getNextSibling( n );
         break;
     }
-    return 0;      // should never get here!
+    return nullptr;      // should never get here!
 }
 
 NodeImpl *TreeWalkerImpl::getLastChild(NodeImpl *n)
@@ -547,7 +547,7 @@ NodeImpl *TreeWalkerImpl::getLastChild(NodeImpl *n)
     short _result;
 
     if( !n || !n->lastChild() )
-        return 0;
+        return nullptr;
     n = n->lastChild();
     _result = isAccepted( n );
 
@@ -568,7 +568,7 @@ NodeImpl *TreeWalkerImpl::getLastChild(NodeImpl *n)
         return getPreviousSibling( n );
         break;
     }
-    return 0;
+    return nullptr;
 }
 
 NodeImpl *TreeWalkerImpl::getPreviousSibling(NodeImpl *n)
@@ -577,7 +577,7 @@ NodeImpl *TreeWalkerImpl::getPreviousSibling(NodeImpl *n)
     NodeImpl *_tempCurrent;
 
     if( !n )
-        return 0;
+        return nullptr;
     //first the cases if we have a previousSibling
     _tempCurrent = n->previousSibling();
     if( _tempCurrent )
@@ -608,24 +608,24 @@ NodeImpl *TreeWalkerImpl::getPreviousSibling(NodeImpl *n)
     {
         _tempCurrent = n->parentNode();
         if( !_tempCurrent || _tempCurrent == m_rootNode)
-            return 0;
+            return nullptr;
         _result = isAccepted( _tempCurrent );
         if ( _result == NodeFilter::FILTER_SKIP )
             return getPreviousSibling( _tempCurrent );
 
-        return 0;
+        return nullptr;
 
     }
-    return 0;  // should never get here!
+    return nullptr;  // should never get here!
 }
 
 NodeImpl *TreeWalkerImpl::getNextSibling(NodeImpl *n)
 {
-    NodeImpl *_tempCurrent = 0;
+    NodeImpl *_tempCurrent = nullptr;
     short _result;
 
     if( !n )
-        return 0;
+        return nullptr;
 
     _tempCurrent = n->nextSibling();
     if( _tempCurrent )
@@ -655,13 +655,13 @@ NodeImpl *TreeWalkerImpl::getNextSibling(NodeImpl *n)
     {
         _tempCurrent = n->parentNode();
         if( !_tempCurrent || _tempCurrent == m_rootNode)
-            return 0;
+            return nullptr;
         _result = isAccepted( _tempCurrent );
         if( _result == NodeFilter::FILTER_SKIP )
             return getNextSibling( _tempCurrent );
 
-        return 0;
+        return nullptr;
     }
-    return 0;
+    return nullptr;
 }
 

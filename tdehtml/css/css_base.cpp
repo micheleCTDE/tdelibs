@@ -110,9 +110,9 @@ StyleListImpl::~StyleListImpl()
 
     if(!m_lstChildren) return;
 
-    for( n = m_lstChildren->first(); n != 0; n = m_lstChildren->next() )
+    for( n = m_lstChildren->first(); n; n = m_lstChildren->next() )
     {
-        n->setParent(0);
+        n->setParent(nullptr);
         if( !n->refCount() ) delete n;
     }
     delete m_lstChildren;
@@ -325,7 +325,7 @@ DOMString CSSSelector::selectorText() const
     else if (tag != anyLocalName)
         str = getTagName( cs->tag );
 
-    const CSSSelector* op = 0;
+    const CSSSelector* op = nullptr;
     while (true) {
         if ( cs->attr == ATTR_ID && cs->match == CSSSelector::Id )
         {
@@ -393,7 +393,7 @@ DOMString CSSSelector::selectorText() const
         }
         if (op && !cs->tagHistory) {
             cs=op;
-            op=0;
+            op=nullptr;
             str += ")";
         }
 

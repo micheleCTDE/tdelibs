@@ -146,7 +146,7 @@ namespace KJS {
   protected:
     LabelStack ls;
   private:
-    Reference evaluateReference(ExecState* /*exec*/) const { return Reference(0,Identifier::null()); }
+    Reference evaluateReference(ExecState* /*exec*/) const { return Reference(nullptr,Identifier::null()); }
     int l0, l1;
     SourceCode *sourceCode;
     bool breakPoint;
@@ -260,11 +260,11 @@ namespace KJS {
 
   class ArrayNode : public Node {
   public:
-    ArrayNode(int e) : element(0L), elision(e), opt(true) { }
+    ArrayNode(int e) : element(nullptr), elision(e), opt(true) { }
     ArrayNode(ElementNode *ele)
-      : element(ele->list), elision(0), opt(false) { ele->list = 0; }
+      : element(ele->list), elision(0), opt(false) { ele->list = nullptr; }
     ArrayNode(int eli, ElementNode *ele)
-      : element(ele->list), elision(eli), opt(true) { ele->list = 0; }
+      : element(ele->list), elision(eli), opt(true) { ele->list = nullptr; }
     virtual void ref();
     virtual bool deref();
     virtual Value evaluate(ExecState *exec) const;
@@ -307,9 +307,9 @@ namespace KJS {
   class ObjectLiteralNode : public Node {
   public:
     // empty literal
-    ObjectLiteralNode() : list(0) { }
+    ObjectLiteralNode() : list(nullptr) { }
     // l points to last list element, get and detach pointer to first one
-    ObjectLiteralNode(PropertyValueNode *l) : list(l->list) { l->list = 0; }
+    ObjectLiteralNode(PropertyValueNode *l) : list(l->list) { l->list = nullptr; }
     virtual void ref();
     virtual bool deref();
     virtual Value evaluate(ExecState *exec) const;
@@ -361,8 +361,8 @@ namespace KJS {
 
   class ArgumentsNode : public Node {
   public:
-    ArgumentsNode() : list(0) {}
-    ArgumentsNode(ArgumentListNode *l) : list(l->list) { l->list = 0; }
+    ArgumentsNode() : list(nullptr) {}
+    ArgumentsNode(ArgumentListNode *l) : list(l->list) { l->list = nullptr; }
     virtual void ref();
     virtual bool deref();
     virtual Value evaluate(ExecState *exec) const;
@@ -374,7 +374,7 @@ namespace KJS {
 
   class NewExprNode : public Node {
   public:
-    NewExprNode(Node *e) : expr(e), args(0L) {}
+    NewExprNode(Node *e) : expr(e), args(nullptr) {}
     NewExprNode(Node *e, ArgumentsNode *a) : expr(e), args(a) {}
     virtual void ref();
     virtual bool deref();
@@ -709,7 +709,7 @@ namespace KJS {
 
   class VarStatementNode : public StatementNode {
   public:
-    VarStatementNode(VarDeclListNode *l) : list(l->list) { l->list = 0; }
+    VarStatementNode(VarDeclListNode *l) : list(l->list) { l->list = nullptr; }
     virtual void ref();
     virtual bool deref();
     virtual Completion execute(ExecState *exec);
@@ -794,7 +794,7 @@ namespace KJS {
     ForNode(Node *e1, Node *e2, Node *e3, StatementNode *s) :
       expr1(e1), expr2(e2), expr3(e3), statement(s) {}
     ForNode(VarDeclListNode *e1, Node *e2, Node *e3, StatementNode *s) :
-      expr1(e1->list), expr2(e2), expr3(e3), statement(s) { e1->list = 0; }
+      expr1(e1->list), expr2(e2), expr3(e3), statement(s) { e1->list = nullptr; }
     virtual void ref();
     virtual bool deref();
     virtual Completion execute(ExecState *exec);
@@ -868,9 +868,9 @@ namespace KJS {
 
   class CaseClauseNode : public Node {
   public:
-    CaseClauseNode(Node *e) : expr(e), list(0) { }
+    CaseClauseNode(Node *e) : expr(e), list(nullptr) { }
     CaseClauseNode(Node *e, StatListNode *l)
-      : expr(e), list(l->list) { l->list = 0; }
+      : expr(e), list(l->list) { l->list = nullptr; }
     virtual void ref();
     virtual bool deref();
     virtual Value evaluate(ExecState *exec) const;
@@ -982,9 +982,9 @@ namespace KJS {
   class TryNode : public StatementNode {
   public:
     TryNode(StatementNode *b, CatchNode *c)
-      : block(b), _catch(c), _final(0) {}
+      : block(b), _catch(c), _final(nullptr) {}
     TryNode(StatementNode *b, FinallyNode *f)
-      : block(b), _catch(0), _final(f) {}
+      : block(b), _catch(nullptr), _final(f) {}
     TryNode(StatementNode *b, CatchNode *c, FinallyNode *f)
       : block(b), _catch(c), _final(f) {}
     virtual void ref();
@@ -1027,9 +1027,9 @@ namespace KJS {
   class FuncDeclNode : public StatementNode {
   public:
     FuncDeclNode(const Identifier &i, FunctionBodyNode *b)
-      : ident(i), param(0), body(b) { }
+      : ident(i), param(nullptr), body(b) { }
     FuncDeclNode(const Identifier &i, ParameterNode *p, FunctionBodyNode *b)
-      : ident(i), param(p->next), body(b) { p->next = 0; }
+      : ident(i), param(p->next), body(b) { p->next = nullptr; }
     virtual void ref();
     virtual bool deref();
     Completion execute(ExecState* /*exec*/)
@@ -1045,9 +1045,9 @@ namespace KJS {
   class FuncExprNode : public Node {
   public:
     FuncExprNode(const Identifier &i, FunctionBodyNode *b)
-      : ident(i), param(0), body(b) { }
+      : ident(i), param(nullptr), body(b) { }
     FuncExprNode(const Identifier &i, ParameterNode *p, FunctionBodyNode *b)
-      : ident(i), param(p->next), body(b) { p->next = 0; }
+      : ident(i), param(p->next), body(b) { p->next = nullptr; }
     virtual void ref();
     virtual bool deref();
     virtual Value evaluate(ExecState *exec) const;

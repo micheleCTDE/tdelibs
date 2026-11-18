@@ -85,7 +85,7 @@ bool MarkdownPart::openURL(const KURL& u)
       }
     }
 
-    emit started(0L);
+    emit started(nullptr);
     return true;
 }
 

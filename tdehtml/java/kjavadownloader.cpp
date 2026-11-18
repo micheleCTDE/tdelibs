@@ -149,7 +149,7 @@ void KJavaDownloader::slotResult( TDEIO::Job* )
     {
         server->sendURLData( d->loaderID, FINISHED, d->file );
     }
-    d->job = 0L; // signal TDEIO::Job::result deletes itself
+    d->job = nullptr; // signal TDEIO::Job::result deletes itself
     server->removeDataJob( d->loaderID ); // will delete this
     KJavaAppletServer::freeJavaServer();
 }
@@ -161,7 +161,7 @@ void KJavaDownloader::jobCommand( int cmd )
         case KJAS_STOP: {
             kdDebug(6100) << "jobCommand(" << d->loaderID << ") stop" << endl;
             d->job->kill();
-            d->job = 0L; // TDEIO::Job::kill deletes itself
+            d->job = nullptr; // TDEIO::Job::kill deletes itself
             KJavaAppletServer* server = KJavaAppletServer::allocateJavaServer();
             server->removeDataJob( d->loaderID ); // will delete this
             KJavaAppletServer::freeJavaServer();
@@ -204,7 +204,7 @@ KJavaUploader::KJavaUploader( int ID, const TQString& url )
 
     d->loaderID = ID;
     d->url = new KURL( url );
-    d->job = 0L;
+    d->job = nullptr;
     d->finished = false;
 }
 
@@ -235,7 +235,7 @@ void KJavaUploader::slotDataRequest( TDEIO::Job*, TQByteArray& qb )
     qb.resize( d->file.size() );
     KJavaAppletServer* server = KJavaAppletServer::allocateJavaServer();
     if (d->file.size() == 0) {
-        d->job = 0L; // eof, job deletes itself
+        d->job = nullptr; // eof, job deletes itself
         server->removeDataJob( d->loaderID ); // will delete this
     } else {
         memcpy( qb.data(), d->file.data(), d->file.size() );
@@ -276,7 +276,7 @@ void KJavaUploader::slotResult( TDEIO::Job* )
     }
     else // shouldn't come here
         kdError(6100) << "slotResult(" << d->loaderID << ") job:" << d->job << endl;
-    d->job = 0L; // signal TDEIO::Job::result deletes itself
+    d->job = nullptr; // signal TDEIO::Job::result deletes itself
     server->removeDataJob( d->loaderID ); // will delete this
     KJavaAppletServer::freeJavaServer();
 }

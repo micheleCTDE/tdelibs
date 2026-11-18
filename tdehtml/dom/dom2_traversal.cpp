@@ -29,7 +29,7 @@ using namespace DOM;
 
 NodeIterator::NodeIterator()
 {
-    impl = 0;
+    impl = nullptr;
 }
 
 NodeIterator::NodeIterator(const NodeIterator &other)
@@ -62,7 +62,7 @@ NodeIterator::~NodeIterator()
 Node NodeIterator::root()
 {
     if (impl) return impl->root();
-    return 0;
+    return nullptr;
 }
 
 unsigned long NodeIterator::whatToShow()
@@ -74,7 +74,7 @@ unsigned long NodeIterator::whatToShow()
 NodeFilter NodeIterator::filter()
 {
     if (impl) return impl->filter();
-    return 0;
+    return nullptr;
 }
 
 bool NodeIterator::expandEntityReferences()
@@ -125,14 +125,14 @@ NodeIteratorImpl *NodeIterator::handle() const
 
 bool NodeIterator::isNull() const
 {
-    return (impl == 0);
+    return (impl == nullptr);
 }
 
 // -----------------------------------------------------------
 
 NodeFilter::NodeFilter()
 {
-    impl = 0;
+    impl = nullptr;
 }
 
 NodeFilter::NodeFilter(const NodeFilter &other)
@@ -176,7 +176,7 @@ void NodeFilter::setCustomNodeFilter(CustomNodeFilter *custom)
 CustomNodeFilter *NodeFilter::customNodeFilter()
 {
     if (impl) return impl->customNodeFilter();
-    return 0;
+    return nullptr;
 }
 
 NodeFilterImpl *NodeFilter::handle() const
@@ -186,7 +186,7 @@ NodeFilterImpl *NodeFilter::handle() const
 
 bool NodeFilter::isNull() const
 {
-    return (impl == 0);
+    return (impl == nullptr);
 }
 
 NodeFilter NodeFilter::createCustom(CustomNodeFilter *custom)
@@ -199,7 +199,7 @@ NodeFilter NodeFilter::createCustom(CustomNodeFilter *custom)
 // --------------------------------------------------------------
 CustomNodeFilter::CustomNodeFilter()
 {
-    impl = 0;
+    impl = nullptr;
 }
 
 CustomNodeFilter::~CustomNodeFilter()
@@ -225,7 +225,7 @@ DOMString CustomNodeFilter::customNodeFilterType()
 
 TreeWalker::TreeWalker()
 {
-    impl = 0;
+    impl = nullptr;
 }
 
 TreeWalker::TreeWalker(const TreeWalker &other)
@@ -259,7 +259,7 @@ TreeWalker::~TreeWalker()
 Node TreeWalker::root()
 {
     if (impl) return impl->getRoot();
-    return 0;
+    return nullptr;
 }
 
 unsigned long TreeWalker::whatToShow()
@@ -271,7 +271,7 @@ unsigned long TreeWalker::whatToShow()
 NodeFilter TreeWalker::filter()
 {
     if (impl) return impl->getFilter();
-    return 0;
+    return nullptr;
 }
 
 bool TreeWalker::expandEntityReferences()
@@ -283,7 +283,7 @@ bool TreeWalker::expandEntityReferences()
 Node TreeWalker::currentNode()
 {
     if (impl) return impl->getCurrentNode();
-    return 0;
+    return nullptr;
 }
 
 void TreeWalker::setCurrentNode(const Node& _currentNode)
@@ -294,43 +294,43 @@ void TreeWalker::setCurrentNode(const Node& _currentNode)
 Node TreeWalker::parentNode()
 {
     if (impl) return impl->parentNode();
-    return 0;
+    return nullptr;
 }
 
 Node TreeWalker::firstChild()
 {
     if (impl) return impl->firstChild();
-    return 0;
+    return nullptr;
 }
 
 Node TreeWalker::lastChild()
 {
     if (impl) return impl->lastChild();
-    return 0;
+    return nullptr;
 }
 
 Node TreeWalker::previousSibling()
 {
     if (impl) return impl->previousSibling();
-    return 0;
+    return nullptr;
 }
 
 Node TreeWalker::nextSibling()
 {
     if (impl) return impl->nextSibling();
-    return 0;
+    return nullptr;
 }
 
 Node TreeWalker::previousNode()
 {
     if (impl) return impl->previousNode();
-    return 0;
+    return nullptr;
 }
 
 Node TreeWalker::nextNode()
 {
     if (impl) return impl->nextNode();
-    return 0;
+    return nullptr;
 }
 
 TreeWalkerImpl *TreeWalker::handle() const
@@ -340,7 +340,7 @@ TreeWalkerImpl *TreeWalker::handle() const
 
 bool TreeWalker::isNull() const
 {
-    return (impl == 0);
+    return (impl == nullptr);
 }
 
 // -----------------------------------------------------------------------

@@ -112,7 +112,7 @@ CString &CString::operator=(const CString &str)
     memcpy(data, str.data, length + 1);
   }
   else
-    data = 0;
+    data = nullptr;
 
   return *this;
 }
@@ -124,11 +124,11 @@ bool KJS::operator==(const KJS::CString& c1, const KJS::CString& c2)
 }
 
 UChar UChar::null((char)0);
-UString::Rep UString::Rep::null = { 0, 0, 0, 1, 1 };
-UString::Rep UString::Rep::empty = { 0, 0, 0, 1, 1 };
+UString::Rep UString::Rep::null = { nullptr, 0, 0, 1, 1 };
+UString::Rep UString::Rep::empty = { nullptr, 0, 0, 1, 1 };
 UString UString::null;
 static const int normalStatBufferSize = 4096;
-static char *statBuffer = 0;
+static char *statBuffer = nullptr;
 static int statBufferSize = 0;
 
 UChar UChar::toLower() const
@@ -392,7 +392,7 @@ UString UString::from(double d)
   int decimalPoint;
   int sign;
 
-  char *result = kjs_dtoa(d, 0, 0, &decimalPoint, &sign, NULL);
+  char *result = kjs_dtoa(d, 0, 0, &decimalPoint, &sign, nullptr);
   int length = strlen(result);
 
   int i = 0;
@@ -514,7 +514,7 @@ char *UString::ascii() const
 void UString::globalClear()
 {
   delete [] statBuffer;
-  statBuffer = 0;
+  statBuffer = nullptr;
   statBufferSize = 0;
 }
 #endif
@@ -924,7 +924,7 @@ bool KJS::operator==(const UString& s1, const UString& s2)
 
 bool KJS::operator==(const UString& s1, const char *s2)
 {
-  if (s2 == 0) {
+  if (!s2) {
     return s1.isEmpty();
   }
 

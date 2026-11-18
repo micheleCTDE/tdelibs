@@ -44,7 +44,7 @@ const HashEntry* Lookup::findEntry( const struct HashTable *table,
 #ifndef NDEBUG
   if (table->type != 2) {
     fprintf(stderr, "KJS: Unknown hash table version.\n");
-    return 0;
+    return nullptr;
   }
 #endif
 
@@ -53,7 +53,7 @@ const HashEntry* Lookup::findEntry( const struct HashTable *table,
 
   // empty bucket ?
   if (!e->soffset)
-    return 0;
+    return nullptr;
 
   while(1) {
     // compare strings
@@ -65,7 +65,7 @@ const HashEntry* Lookup::findEntry( const struct HashTable *table,
     e = &table->entries[e->next];
   }
 
-  return 0;
+  return nullptr;
 }
 
 const HashEntry* Lookup::findEntry( const struct HashTable *table,

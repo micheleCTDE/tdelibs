@@ -34,7 +34,7 @@ using namespace KJS;
 
 // ------------------------------ BooleanInstanceImp ---------------------------
 
-const ClassInfo BooleanInstanceImp::info = {"Boolean", 0, 0, 0};
+const ClassInfo BooleanInstanceImp::info = {"Boolean", nullptr, nullptr, nullptr};
 
 BooleanInstanceImp::BooleanInstanceImp(ObjectImp *proto)
   : ObjectImp(proto)

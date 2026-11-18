@@ -47,7 +47,7 @@ Attr &Attr::operator = (const Node &other)
     if ( impl != ohandle ) {
         if (!ohandle || !ohandle->isAttributeNode()) {
             if (impl) impl->deref();
-            impl = 0;
+            impl = nullptr;
         } else {
             Node::operator =(other);
         }
@@ -79,7 +79,7 @@ bool Attr::specified() const
 
 Element Attr::ownerElement() const
 {
-  if (!impl) return 0;
+  if (!impl) return nullptr;
   return static_cast<AttrImpl*>(impl)->ownerElement();
 }
 
@@ -120,7 +120,7 @@ Element &Element::operator = (const Node &other)
     if ( impl != ohandle ) {
         if (!ohandle || !ohandle->isElementNode()) {
             if (impl) impl->deref();
-            impl = 0;
+            impl = nullptr;
 	} else {
             Node::operator =(other);
 	}
@@ -190,10 +190,10 @@ Attr Element::getAttributeNode( const DOMString &name )
     if (!impl) throw DOMException(DOMException::NOT_FOUND_ERR);
     if (!name.implementation()) throw DOMException(DOMException::NOT_FOUND_ERR);
     NodeImpl::Id id = impl->getDocument()->getId(NodeImpl::AttributeId, name.implementation(), true, true);
-    if (!id) return 0;
+    if (!id) return nullptr;
 
     ElementImpl* e = static_cast<ElementImpl*>(impl);
-    if (!e->attributes()) return 0;
+    if (!e->attributes()) return nullptr;
 
     return static_cast<AttrImpl*>(e->attributes()->getNamedItem(id, false, name.implementation()));
 }
@@ -230,7 +230,7 @@ Attr Element::removeAttributeNode( const Attr &oldAttr )
 
 NodeList Element::getElementsByTagName( const DOMString &tagName )
 {
-    if (!impl) return 0;
+    if (!impl) return nullptr;
     NodeImpl::Id id;
     if ( tagName == "*" )
         id = 0;
@@ -242,7 +242,7 @@ NodeList Element::getElementsByTagName( const DOMString &tagName )
 NodeList Element::getElementsByTagNameNS( const DOMString &namespaceURI,
                                           const DOMString &localName )
 {
-    if (!impl) return 0;
+    if (!impl) return nullptr;
     return new TagNodeListImpl( impl, namespaceURI, localName );
 }
 
@@ -251,7 +251,7 @@ DOMString Element::getAttributeNS( const DOMString &namespaceURI,
 {
     if (!impl) throw DOMException(DOMException::NOT_FOUND_ERR);
     if (!localName.implementation()) throw DOMException(DOMException::NOT_FOUND_ERR);
-    NodeImpl::Id id = impl->getDocument()->getId(NodeImpl::AttributeId, namespaceURI.implementation(), 0/*prefix*/, localName.implementation(), true, true);
+    NodeImpl::Id id = impl->getDocument()->getId(NodeImpl::AttributeId, namespaceURI.implementation(), nullptr/*prefix*/, localName.implementation(), true, true);
     ElementImpl* e = static_cast<ElementImpl*>(impl);
     return e->getAttribute(id, true);
 }
@@ -275,8 +275,8 @@ void Element::removeAttributeNS( const DOMString &namespaceURI,
 
     int exceptioncode = 0;
     NamedNodeMapImpl *attributes = static_cast<ElementImpl*>(impl)->attributes(false);
-    NodeImpl::Id id = impl->getDocument()->getId(NodeImpl::AttributeId, namespaceURI.implementation(), 0/*prefix*/, localName.implementation(), false, true);
-    attributes->removeNamedItem(id, true, 0, exceptioncode);
+    NodeImpl::Id id = impl->getDocument()->getId(NodeImpl::AttributeId, namespaceURI.implementation(), nullptr/*prefix*/, localName.implementation(), false, true);
+    attributes->removeNamedItem(id, true, nullptr, exceptioncode);
     if ( exceptioncode )
         throw DOMException( exceptioncode );
 }
@@ -287,9 +287,9 @@ Attr Element::getAttributeNodeNS( const DOMString &namespaceURI,
     if (!impl) throw DOMException(DOMException::NOT_FOUND_ERR);
     if (!localName.implementation()) throw DOMException(DOMException::NOT_FOUND_ERR);
     NodeImpl::Id id = impl->getDocument()->getId(NodeImpl::AttributeId, namespaceURI.implementation(),
-						0/*prefix*/, localName.implementation(), true, true);
+						nullptr/*prefix*/, localName.implementation(), true, true);
     ElementImpl* e = static_cast<ElementImpl*>(impl);
-    if (!e->attributes()) return 0;
+    if (!e->attributes()) return nullptr;
 
     return static_cast<AttrImpl*>(e->attributes()->getNamedItem(id, true));
 }
@@ -301,7 +301,7 @@ Attr Element::setAttributeNodeNS( const Attr &newAttr )
     // WRONG_DOCUMENT_ERR and INUSE_ATTRIBUTE_ERR are already tested & thrown by setNamedItem
 
     int exceptioncode = 0;
-    Attr r = static_cast<ElementImpl*>(impl)->attributes(false)->setNamedItem(newAttr.handle(), true, 0, exceptioncode);
+    Attr r = static_cast<ElementImpl*>(impl)->attributes(false)->setNamedItem(newAttr.handle(), true, nullptr, exceptioncode);
     if ( exceptioncode )
         throw DOMException( exceptioncode );
     static_cast<AttrImpl *>(newAttr.handle())->setOwnerElement( static_cast<ElementImpl*>(impl) );
@@ -316,7 +316,7 @@ bool Element::hasAttribute( const DOMString& name )
     if (!id) return false;
 
     if (!static_cast<ElementImpl*>(impl)->attributes(true /*readonly*/)) return false;
-    return static_cast<ElementImpl*>(impl)->attributes(true)->getValue(id, false, name.implementation()) != 0;
+    return static_cast<ElementImpl*>(impl)->attributes(true)->getValue(id, false, name.implementation()) != nullptr;
 }
 
 bool Element::hasAttributeNS( const DOMString &namespaceURI,
@@ -325,8 +325,8 @@ bool Element::hasAttributeNS( const DOMString &namespaceURI,
     if (!impl || !static_cast<ElementImpl*>(impl)->attributes()) return false; // ### throw ?
     if (!static_cast<ElementImpl*>(impl)->attributes(true /*readonly*/)) return false;
     NodeImpl::Id id = impl->getDocument()->getId(NodeImpl::AttributeId,namespaceURI.implementation(),
-						 0/*prefix*/, localName.implementation(), true, true);
-    return static_cast<ElementImpl*>(impl)->attributes(true)->getValue(id, true) != 0;
+						 nullptr/*prefix*/, localName.implementation(), true, true);
+    return static_cast<ElementImpl*>(impl)->attributes(true)->getValue(id, true) != nullptr;
 }
 
 bool Element::isHTMLElement() const
@@ -337,19 +337,19 @@ bool Element::isHTMLElement() const
 
 Element Element::form() const
 {
-    if (!impl || !impl->isGenericFormElement()) return 0;
+    if (!impl || !impl->isGenericFormElement()) return nullptr;
     return static_cast<HTMLGenericFormElementImpl*>(impl)->form();
     ElementImpl* f = static_cast<HTMLGenericFormElementImpl*>( impl )->form();
 
     if( f && f->implicitNode() )
-        return 0;
+        return nullptr;
     return f;
 }
 
 CSSStyleDeclaration Element::style()
 {
     if (impl) return ((ElementImpl *)impl)->styleRules();
-    return 0;
+    return nullptr;
 }
 
 bool Element::contentEditable() const {

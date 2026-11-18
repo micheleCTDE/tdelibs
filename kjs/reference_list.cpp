@@ -27,7 +27,7 @@ namespace KJS {
     friend class ReferenceListIterator;
 
   protected:
-    ReferenceListNode(const Reference &ref) : reference(ref), next(NULL) {}
+    ReferenceListNode(const Reference &ref) : reference(ref), next(nullptr) {}
 
   private:
     Reference reference;
@@ -50,8 +50,8 @@ using namespace KJS;
 // ReferenceList
 
 ReferenceList::ReferenceList() :
-  head(NULL),
-  tail(NULL)
+  head(nullptr),
+  tail(nullptr)
 {
 }
 
@@ -59,7 +59,7 @@ ReferenceList::ReferenceList(const ReferenceList &list)
 {
   head = list.head;
   tail = list.tail;
-  if (head != NULL) {
+  if (head) {
     head->refcount++;
   }
 }
@@ -86,7 +86,7 @@ void ReferenceList::swap(ReferenceList &list)
 
 void ReferenceList::append(const Reference& ref)
 {
-  if (tail == NULL) {
+  if (!tail) {
     tail = head = new ReferenceListHeadNode(ref);
   } else {
     tail->next = new ReferenceListNode(ref);
@@ -102,10 +102,10 @@ int ReferenceList::length()
 
 ReferenceList::~ReferenceList()
 {
-  if (head != NULL && --(head->refcount) == 0) {
+  if (head && --(head->refcount) == 0) {
     ReferenceListNode *next;
 
-    for (ReferenceListNode *p = head; p != NULL; p = next) {
+    for (ReferenceListNode *p = head; p; p = next) {
       next = p->next;
       if (p == head) {
 	delete (ReferenceListHeadNode *)p;
@@ -123,7 +123,7 @@ ReferenceListIterator ReferenceList::begin() const
 
 ReferenceListIterator ReferenceList::end() const
 {
-  return ReferenceListIterator(NULL);
+  return ReferenceListIterator(nullptr);
 }
 
 

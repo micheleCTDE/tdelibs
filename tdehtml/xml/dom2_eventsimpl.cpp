@@ -38,16 +38,16 @@ using namespace tdehtml;
 
 EventImpl::EventImpl()
 {
-    m_type = 0;
+    m_type = nullptr;
     m_canBubble = false;
     m_cancelable = false;
 
     m_propagationStopped = false;
     m_defaultPrevented = false;
     m_id = UNKNOWN_EVENT;
-    m_currentTarget = 0;
+    m_currentTarget = nullptr;
     m_eventPhase = 0;
-    m_target = 0;
+    m_target = nullptr;
     m_createTime = TQDateTime::currentDateTime();
     m_defaultHandled = false;
 }
@@ -64,9 +64,9 @@ EventImpl::EventImpl(EventId _id, bool canBubbleArg, bool cancelableArg)
     m_propagationStopped = false;
     m_defaultPrevented = false;
     m_id = _id;
-    m_currentTarget = 0;
+    m_currentTarget = nullptr;
     m_eventPhase = 0;
-    m_target = 0;
+    m_target = nullptr;
     m_createTime = TQDateTime::currentDateTime();
     m_defaultHandled = false;
 }
@@ -351,8 +351,8 @@ MouseEventImpl::MouseEventImpl()
     m_shiftKey = false;
     m_metaKey = false;
     m_button = 0;
-    m_relatedTarget = 0;
-    m_qevent = 0;
+    m_relatedTarget = nullptr;
+    m_qevent = nullptr;
     m_isDoubleClick = false;
 }
 
@@ -407,7 +407,7 @@ void MouseEventImpl::computeLayerPos()
     m_layerX = m_pageX;
     m_layerY = m_pageY;
 
-    DocumentImpl* doc = view() ? view()->document() : 0;
+    DocumentImpl* doc = view() ? view()->document() : nullptr;
     if (doc) {
         tdehtml::RenderObject::NodeInfo renderInfo(true, false);
         doc->renderer()->layer()->nodeAtPoint(renderInfo, m_pageX, m_pageY);
@@ -471,7 +471,7 @@ void MouseEventImpl::initMouseEvent(const DOMString &typeArg,
 
     // ### make this on-demand. its soo sloooow
     computeLayerPos();
-    m_qevent = 0;
+    m_qevent = nullptr;
 }
 
 bool MouseEventImpl::isMouseEvent() const
@@ -614,7 +614,7 @@ void KeyEventBaseImpl::initKeyBaseEvent(const DOMString &typeArg,
 {
     m_synthetic = true;
     delete m_keyEvent;
-    m_keyEvent = 0;
+    m_keyEvent = nullptr;
     initUIEvent(typeArg, canBubbleArg, cancelableArg, viewArg, 1);
     m_virtKeyVal = virtKeyValArg;
     m_keyVal     = keyValArg;
@@ -716,7 +716,7 @@ static const IDTranslator<TQCString, unsigned, const char*>::Info keyIdentifiers
     {"F22", KeyEventBaseImpl::DOM_VK_F22},
     {"F23", KeyEventBaseImpl::DOM_VK_F23},
     {"F24", KeyEventBaseImpl::DOM_VK_F24},
-    {0, 0}
+    {nullptr, 0}
 };
 
 MAKE_TRANSLATOR(keyIdentifiersToVirtKeys, TQCString, unsigned, const char*, keyIdentifiersToVirtKeysTable)
@@ -727,7 +727,7 @@ static const IDTranslator<TQCString, unsigned, const char*>::Info keyModifiersTo
     {"Control",     TQt::ControlButton},
     {"Shift",       TQt::ShiftButton},
     {"Meta",        TQt::MetaButton},
-    {0,             0}
+    {nullptr,             0}
 };
 
 MAKE_TRANSLATOR(keyModifiersToCode, TQCString, unsigned, const char*, keyModifiersToCodeTable)
@@ -883,10 +883,10 @@ int TextEventImpl::charCode() const
 // -----------------------------------------------------------------------------
 MutationEventImpl::MutationEventImpl()
 {
-    m_relatedNode = 0;
-    m_prevValue = 0;
-    m_newValue = 0;
-    m_attrName = 0;
+    m_relatedNode = nullptr;
+    m_prevValue = nullptr;
+    m_newValue = nullptr;
+    m_attrName = nullptr;
     m_attrChange = 0;
 }
 

@@ -47,7 +47,7 @@ public:
 
     virtual bool childrenInline() const { return m_childrenInline; }
     virtual void setChildrenInline(bool b) { m_childrenInline = b; }
-    void makeChildrenNonInline(RenderObject* insertionPoint = 0);
+    void makeChildrenNonInline(RenderObject* insertionPoint = nullptr);
 
     void makePageBreakAvoidBlocks();
 
@@ -108,7 +108,7 @@ public:
     void removePositionedObject(RenderObject *o);
 
     // Called to lay out the legend for a fieldset.
-    virtual RenderObject* layoutLegend(bool /*relayoutChildren*/) { return 0; };
+    virtual RenderObject* layoutLegend(bool /*relayoutChildren*/) { return nullptr; };
 
     // the implementation of the following functions is in bidi.cpp
     void bidiReorderLine(const BidiIterator &start, const BidiIterator &end, BidiState &bidi );
@@ -134,12 +134,12 @@ public:
     void positionNewFloats();
     void clearFloats();
     int getClearDelta(RenderObject *child);
-    virtual void markAllDescendantsWithFloatsForLayout(RenderObject* floatToRemove = 0);
+    virtual void markAllDescendantsWithFloatsForLayout(RenderObject* floatToRemove = nullptr);
 
     // FIXME: containsFloats() should not return true if the floating objects list
     // is empty. However, layoutInlineChildren() relies on the current behavior.
     // http://bugzilla.opendarwin.org/show_bug.cgi?id=7395#c3
-    virtual bool hasFloats() const { return m_floatingObjects!=0; }
+    virtual bool hasFloats() const { return m_floatingObjects!=nullptr; }
     virtual bool containsFloat(RenderObject* o) const;
 
     virtual bool hasOverhangingFloats() const { return floatBottom() > m_height; }
@@ -150,7 +150,7 @@ public:
     inline int leftBottom();
     inline int rightBottom();
 
-    virtual unsigned short lineWidth(int y, bool *canClearLine = 0) const;
+    virtual unsigned short lineWidth(int y, bool *canClearLine = nullptr) const;
     virtual int lowestPosition(bool includeOverflowInterior=true, bool includeSelf=true) const;
     virtual int rightmostPosition(bool includeOverflowInterior=true, bool includeSelf=true) const;
     virtual int leftmostPosition(bool includeOverflowInterior=true, bool includeSelf=true) const;
@@ -161,12 +161,12 @@ public:
     int highestAbsolutePosition() const;
 
     int rightOffset() const;
-    int rightRelOffset(int y, int fixedOffset, bool applyTextIndent=true, int *heightRemaining = 0, bool *canClearLine = 0) const;
-    int rightOffset(int y, bool *canClearLine = 0) const { return rightRelOffset(y, rightOffset(), true, 0, canClearLine); }
+    int rightRelOffset(int y, int fixedOffset, bool applyTextIndent=true, int *heightRemaining = nullptr, bool *canClearLine = nullptr) const;
+    int rightOffset(int y, bool *canClearLine = nullptr) const { return rightRelOffset(y, rightOffset(), true, nullptr, canClearLine); }
 
     int leftOffset() const;
-    int leftRelOffset(int y, int fixedOffset, bool applyTextIndent=true, int *heightRemaining = 0, bool *canClearLine = 0) const;
-    int leftOffset(int y, bool *canClearLine = 0) const { return leftRelOffset(y, leftOffset(), true, 0, canClearLine); }
+    int leftRelOffset(int y, int fixedOffset, bool applyTextIndent=true, int *heightRemaining = nullptr, bool *canClearLine = nullptr) const;
+    int leftOffset(int y, bool *canClearLine = nullptr) const { return leftRelOffset(y, leftOffset(), true, nullptr, canClearLine); }
 
     virtual bool nodeAtPoint(NodeInfo& info, int x, int y, int _tx, int _ty, HitTestAction hitTestAction = HitTestAll, bool inside=false);
 
@@ -202,7 +202,7 @@ protected:
         };
 
         FloatingObject(Type _type) {
-            node = 0;
+            node = nullptr;
             startY = 0;
             endY = 0;
             type = _type;
@@ -238,7 +238,7 @@ protected:
         bool treatAsBlock() const { return m_treatAsBlock; }
         bool matches(RenderObject* child) const { return m_compact && m_block == child; }
 
-        void clear() { set(0, 0);  }
+        void clear() { set(nullptr, nullptr);  }
         void set(RenderObject* c, RenderObject* b) { m_compact = c; m_block = b; }
 
         CompactInfo() { clear(); }

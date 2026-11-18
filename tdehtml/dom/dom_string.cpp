@@ -35,7 +35,7 @@ DOMString::DOMString(const TQChar *str, uint len)
 DOMString::DOMString(const TQString &str)
 {
     if (str.isNull()) {
-	impl = 0;
+	impl = nullptr;
 	return;
     }
 
@@ -46,7 +46,7 @@ DOMString::DOMString(const TQString &str)
 DOMString::DOMString(const char *str)
 {
     if (!str) {
-	impl = 0;
+	impl = nullptr;
 	return;
     }
 
@@ -195,7 +195,7 @@ bool DOMString::percentage(int &_percentage) const
 
 TQChar *DOMString::unicode() const
 {
-    if(!impl) return 0;
+    if(!impl) return nullptr;
     return impl->unicode();
 }
 

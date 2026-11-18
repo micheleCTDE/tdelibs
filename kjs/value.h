@@ -166,7 +166,7 @@ namespace KJS {
    */
   class KJS_EXPORT Value {
   public:
-    Value() : rep(0) { }
+    Value() : rep(nullptr) { }
     explicit Value(ValueImp *v);
     Value(const Value &v);
     ~Value();
@@ -178,12 +178,12 @@ namespace KJS {
      * any other operation than this check. Current use: as a
      * distinct return value signalling failing dynamicCast() calls.
      */
-    bool isValid() const { return rep != 0; }
+    bool isValid() const { return rep != nullptr; }
     /**
      * @deprecated
      * Use !isValid() instead.
      */
-    bool isNull() const { return rep == 0; }
+    bool isNull() const { return rep == nullptr; }
     ValueImp *imp() const { return rep; }
 
     /**

@@ -60,7 +60,7 @@ public:
   KJSProxyImpl(tdehtml::ChildFrame *frame);
   virtual ~KJSProxyImpl();
   virtual TQVariant evaluate(TQString filename, int baseLine, const TQString &, const DOM::Node &n,
-			    Completion *completion = 0);
+			    Completion *completion = nullptr);
   virtual void clear();
   virtual DOM::EventListener *createHTMLEventHandler(TQString sourceUrl, TQString name, TQString code, DOM::NodeImpl *node);
   virtual void finishedWithEvent(const DOM::Event &event);
@@ -90,7 +90,7 @@ int KJSProxyImpl::s_count = 0;
 
 KJSProxyImpl::KJSProxyImpl(tdehtml::ChildFrame *frame)
 {
-  m_script = 0;
+  m_script = nullptr;
   m_frame = frame;
   m_debugEnabled = false;
 #ifndef NDEBUG
@@ -395,13 +395,13 @@ void KJSCPUGuard::start(unsigned int ms, unsigned int i_ms)
 
 void KJSCPUGuard::stop()
 {
-  setitimer(ITIMER_VIRTUAL, &oldtv, 0L);
+  setitimer(ITIMER_VIRTUAL, &oldtv, nullptr);
   signal(SIGVTALRM, oldAlarmHandler);
 }
 
 bool KJSCPUGuard::confirmTerminate() {
   kdDebug(6070) << "alarmhandler" << endl;
-  return KMessageBox::warningYesNo(0L, i18n("A script on this page is causing TDEHTML to freeze. If it continues to run, other applications may become less responsive.\nDo you want to abort the script?"), i18n("JavaScript"), i18n("&Abort"), KStdGuiItem::cont(), "kjscupguard_alarmhandler") == KMessageBox::Yes;
+  return KMessageBox::warningYesNo(nullptr, i18n("A script on this page is causing TDEHTML to freeze. If it continues to run, other applications may become less responsive.\nDo you want to abort the script?"), i18n("JavaScript"), i18n("&Abort"), KStdGuiItem::cont(), "kjscupguard_alarmhandler") == KMessageBox::Yes;
 }
 
 void KJSCPUGuard::alarmHandler(int) {

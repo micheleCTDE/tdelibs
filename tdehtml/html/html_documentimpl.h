@@ -45,7 +45,7 @@ class HTMLDocumentImpl : public DOM::DocumentImpl
 {
     TQ_OBJECT
 public:
-    HTMLDocumentImpl(DOMImplementationImpl *_implementation, TDEHTMLView *v = 0);
+    HTMLDocumentImpl(DOMImplementationImpl *_implementation, TDEHTMLView *v = nullptr);
     ~HTMLDocumentImpl();
 
     virtual bool isHTMLDocument() const { return true; }

@@ -81,7 +81,7 @@ public:
 
     DataRef()
     {
-	data=0;
+	data=nullptr;
     }
     DataRef( const DataRef<DATA> &d )
     {
@@ -261,7 +261,7 @@ enum EBorderPrecedence { BOFF, BTABLE, BCOLGROUP, BCOL, BROWGROUP, BROW, BCELL }
 
 struct CollapsedBorderValue
 {
-    CollapsedBorderValue() :border(0), precedence(BOFF) {}
+    CollapsedBorderValue() :border(nullptr), precedence(BOFF) {}
     CollapsedBorderValue(const BorderValue* b, EBorderPrecedence p) :border(b), precedence(p) {}
 
     int width() const { return border && border->nonZero() ? border->width : 0; }
@@ -570,17 +570,17 @@ enum ContentType {
 };
 
 struct ContentData {
-    ContentData() : _contentType( CONTENT_NONE ), _nextContent(0) {}
+    ContentData() : _contentType( CONTENT_NONE ), _nextContent(nullptr) {}
     ContentData(const ContentData& o);
     ~ContentData();
     void clearContent();
 
     DOM::DOMStringImpl* contentText()
-    { if (_contentType == CONTENT_TEXT) return _content.text; return 0; }
+    { if (_contentType == CONTENT_TEXT) return _content.text; return nullptr; }
     CachedObject* contentObject()
-    { if (_contentType == CONTENT_OBJECT) return _content.object; return 0; }
+    { if (_contentType == CONTENT_OBJECT) return _content.object; return nullptr; }
     DOM::CounterImpl* contentCounter()
-    { if (_contentType == CONTENT_COUNTER) return _content.counter; return 0; }
+    { if (_contentType == CONTENT_COUNTER) return _content.counter; return nullptr; }
     EQuoteContent contentQuote()
     { if (_contentType == CONTENT_QUOTE) return _content.quote; return NO_QUOTE; }
 
@@ -645,7 +645,7 @@ public:
 // This struct holds information about shadows for the text-shadow and box-shadow properties.
 struct ShadowData {
     ShadowData(int _x, int _y, int _blur, const TQColor& _color)
-    :x(_x), y(_y), blur(_blur), color(_color), next(0) {}
+    :x(_x), y(_y), blur(_blur), color(_color), next(nullptr) {}
     ShadowData(const ShadowData& o);
 
     ~ShadowData() { delete next; }
@@ -1371,7 +1371,7 @@ public:
         const_cast<StyleVisualData *>(visual.get())->palette = TQApplication::palette();
     }
 
-    bool useNormalContent() const { return generated->content == 0; }
+    bool useNormalContent() const { return generated->content == nullptr; }
     ContentData* contentData() const { return generated->content; }
     bool contentDataEquivalent(const RenderStyle* otherStyle) const
     {
@@ -1440,7 +1440,7 @@ public:
     static EPosition initialPosition() { return STATIC; }
     static ETableLayout initialTableLayout() { return TAUTO; }
     static EUnicodeBidi initialUnicodeBidi() { return UBNormal; }
-    static DOM::QuotesValueImpl* initialQuotes() { return 0; }
+    static DOM::QuotesValueImpl* initialQuotes() { return nullptr; }
     static EBoxSizing initialBoxSizing() { return CONTENT_BOX; }
     static ETextTransform initialTextTransform() { return TTNONE; }
     static EVisibility initialVisibility() { return VISIBLE; }
@@ -1451,8 +1451,8 @@ public:
     static short initialBorderVerticalSpacing() { return 0; }
     static ECursor initialCursor() { return CURSOR_AUTO; }
     static TQColor initialColor() { return TQt::black; }
-    static CachedImage* initialBackgroundImage() { return 0; }
-    static CachedImage* initialListStyleImage() { return 0; }
+    static CachedImage* initialBackgroundImage() { return nullptr; }
+    static CachedImage* initialListStyleImage() { return nullptr; }
     static unsigned short initialBorderWidth() { return 3; }
     static int initialLetterWordSpacing() { return 0; }
     static Length initialSize() { return Length(); }

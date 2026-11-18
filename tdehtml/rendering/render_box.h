@@ -53,7 +53,7 @@ public:
     virtual void close();
 
     virtual InlineBox* createInlineBox(bool makePlaceHolderBox, bool isRootLineBox);
-    virtual void deleteInlineBoxes(RenderArena* arena=0);
+    virtual void deleteInlineBoxes(RenderArena* arena=nullptr);
 
     virtual void detach();
 

@@ -47,7 +47,7 @@ RenderApplet::RenderApplet(HTMLElementImpl *applet, const TQMap<TQString, TQStri
     // init RenderObject attributes
     setInline(true);
 
-    KJavaAppletContext *context = 0;
+    KJavaAppletContext *context = nullptr;
     TDEHTMLView *_view = applet->getDocument()->view();
     if ( _view ) {
         TDEHTMLPart *part = _view->part();

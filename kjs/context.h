@@ -37,7 +37,7 @@ namespace KJS  {
   public:
     // TODO: remove glob parameter. deducable from exec.
     ContextImp(Object &glob, InterpreterImp *interpreter, Object &thisV, int _sourceId, CodeType type = GlobalCode,
-               ContextImp *callingContext = 0L, FunctionImp *func = 0L, const List *args = 0);
+               ContextImp *callingContext = nullptr, FunctionImp *func = nullptr, const List *args = nullptr);
     virtual ~ContextImp();
 
     const ScopeChain &scopeChain() const { return scope; }

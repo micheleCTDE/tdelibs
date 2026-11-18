@@ -83,7 +83,7 @@ KJS_IMPLEMENT_PROTOTYPE("DOMCSSStyleDeclaration", DOMCSSStyleDeclarationProto, D
 
 IMPLEMENT_PSEUDO_CONSTRUCTOR(CSSStyleDeclarationPseudoCtor, "DOMCSSStyleDeclaration",DOMCSSStyleDeclarationProto)
 
-const ClassInfo DOMCSSStyleDeclaration::info = { "CSSStyleDeclaration", 0, &DOMCSSStyleDeclarationTable, 0 };
+const ClassInfo DOMCSSStyleDeclaration::info = { "CSSStyleDeclaration", nullptr, &DOMCSSStyleDeclarationTable, nullptr };
 
 DOMCSSStyleDeclaration::DOMCSSStyleDeclaration(ExecState *exec, const DOM::CSSStyleDeclaration& s)
   : DOMObject(DOMCSSStyleDeclarationProto::self(exec)), styleDecl(s)
@@ -232,7 +232,7 @@ Value getDOMCSSStyleDeclaration(ExecState *exec, const DOM::CSSStyleDeclaration&
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMStyleSheet::info = { "StyleSheet", 0, &DOMStyleSheetTable, 0 };
+const ClassInfo DOMStyleSheet::info = { "StyleSheet", nullptr, &DOMStyleSheetTable, nullptr };
 /*
 @begin DOMStyleSheetTable 7
   type		DOMStyleSheet::Type		DontDelete|ReadOnly
@@ -313,7 +313,7 @@ Value getDOMStyleSheet(ExecState *exec, const DOM::StyleSheet& ss)
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMStyleSheetList::info = { "StyleSheetList", 0, &DOMStyleSheetListTable, 0 };
+const ClassInfo DOMStyleSheetList::info = { "StyleSheetList", nullptr, &DOMStyleSheetListTable, nullptr };
 
 /*
 @begin DOMStyleSheetListTable 2
@@ -434,7 +434,7 @@ Value DOMStyleSheetListFunc::tryCall(ExecState *exec, Object &thisObj, const Lis
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMMediaList::info = { "MediaList", 0, &DOMMediaListTable, 0 };
+const ClassInfo DOMMediaList::info = { "MediaList", nullptr, &DOMMediaListTable, nullptr };
 
 /*
 @begin DOMMediaListTable 2
@@ -507,7 +507,7 @@ Value KJS::DOMMediaListProtoFunc::tryCall(ExecState *exec, Object &thisObj, cons
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMCSSStyleSheet::info = { "CSSStyleSheet", 0, &DOMCSSStyleSheetTable, 0 };
+const ClassInfo DOMCSSStyleSheet::info = { "CSSStyleSheet", nullptr, &DOMCSSStyleSheetTable, nullptr };
 
 /*
 @begin DOMCSSStyleSheetTable 2
@@ -579,7 +579,7 @@ Value DOMCSSStyleSheetProtoFunc::tryCall(ExecState *exec, Object &thisObj, const
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMCSSRuleList::info = { "CSSRuleList", 0, &DOMCSSRuleListTable, 0 };
+const ClassInfo DOMCSSRuleList::info = { "CSSRuleList", nullptr, &DOMCSSRuleListTable, nullptr };
 /*
 @begin DOMCSSRuleListTable 3
   length		DOMCSSRuleList::Length		DontDelete|ReadOnly
@@ -645,13 +645,13 @@ DOMCSSRule::~DOMCSSRule()
   ScriptInterpreter::forgetDOMObject(cssRule.handle());
 }
 
-const ClassInfo DOMCSSRule::info = { "CSSRule", 0, &DOMCSSRuleTable, 0 };
-const ClassInfo DOMCSSRule::style_info = { "CSSStyleRule", &DOMCSSRule::info, &DOMCSSStyleRuleTable, 0 };
-const ClassInfo DOMCSSRule::media_info = { "CSSMediaRule", &DOMCSSRule::info, &DOMCSSMediaRuleTable, 0 };
-const ClassInfo DOMCSSRule::fontface_info = { "CSSFontFaceRule", &DOMCSSRule::info, &DOMCSSFontFaceRuleTable, 0 };
-const ClassInfo DOMCSSRule::page_info = { "CSSPageRule", &DOMCSSRule::info, &DOMCSSPageRuleTable, 0 };
-const ClassInfo DOMCSSRule::import_info = { "CSSImportRule", &DOMCSSRule::info, &DOMCSSImportRuleTable, 0 };
-const ClassInfo DOMCSSRule::charset_info = { "CSSCharsetRule", &DOMCSSRule::info, &DOMCSSCharsetRuleTable, 0 };
+const ClassInfo DOMCSSRule::info = { "CSSRule", nullptr, &DOMCSSRuleTable, nullptr };
+const ClassInfo DOMCSSRule::style_info = { "CSSStyleRule", &DOMCSSRule::info, &DOMCSSStyleRuleTable, nullptr };
+const ClassInfo DOMCSSRule::media_info = { "CSSMediaRule", &DOMCSSRule::info, &DOMCSSMediaRuleTable, nullptr };
+const ClassInfo DOMCSSRule::fontface_info = { "CSSFontFaceRule", &DOMCSSRule::info, &DOMCSSFontFaceRuleTable, nullptr };
+const ClassInfo DOMCSSRule::page_info = { "CSSPageRule", &DOMCSSRule::info, &DOMCSSPageRuleTable, nullptr };
+const ClassInfo DOMCSSRule::import_info = { "CSSImportRule", &DOMCSSRule::info, &DOMCSSImportRuleTable, nullptr };
+const ClassInfo DOMCSSRule::charset_info = { "CSSCharsetRule", &DOMCSSRule::info, &DOMCSSCharsetRuleTable, nullptr };
 
 const ClassInfo* DOMCSSRule::classInfo() const
 {
@@ -853,7 +853,7 @@ DOM::CSSRule toCSSRule(const Value& val)
 
 // -------------------------------------------------------------------------
 
-const ClassInfo CSSRuleConstructor::info = { "CSSRuleConstructor", 0, &CSSRuleConstructorTable, 0 };
+const ClassInfo CSSRuleConstructor::info = { "CSSRuleConstructor", nullptr, &CSSRuleConstructorTable, nullptr };
 /*
 @begin CSSRuleConstructorTable 7
   UNKNOWN_RULE	CSSRuleConstructor::UNKNOWN_RULE	DontDelete|ReadOnly
@@ -904,7 +904,7 @@ Value getCSSRuleConstructor(ExecState *exec)
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMCSSValue::info = { "CSSValue", 0, &DOMCSSValueTable, 0 };
+const ClassInfo DOMCSSValue::info = { "CSSValue", nullptr, &DOMCSSValueTable, nullptr };
 
 /*
 @begin DOMCSSValueTable 2
@@ -962,7 +962,7 @@ Value getDOMCSSValue(ExecState *exec, const DOM::CSSValue& v)
 
 // -------------------------------------------------------------------------
 
-const ClassInfo CSSValueConstructor::info = { "CSSValueConstructor", 0, &CSSValueConstructorTable, 0 };
+const ClassInfo CSSValueConstructor::info = { "CSSValueConstructor", nullptr, &CSSValueConstructorTable, nullptr };
 /*
 @begin CSSValueConstructorTable 5
   CSS_INHERIT		CSSValueConstructor::CSS_INHERIT		DontDelete|ReadOnly
@@ -1004,7 +1004,7 @@ Value getCSSValueConstructor(ExecState *exec)
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMCSSPrimitiveValue::info = { "CSSPrimitiveValue", 0, &DOMCSSPrimitiveValueTable, 0 };
+const ClassInfo DOMCSSPrimitiveValue::info = { "CSSPrimitiveValue", nullptr, &DOMCSSPrimitiveValueTable, nullptr };
 /*
 @begin DOMCSSPrimitiveValueTable 1
   primitiveType		DOMCSSPrimitiveValue::PrimitiveType	DontDelete|ReadOnly
@@ -1061,7 +1061,7 @@ Value DOMCSSPrimitiveValueProtoFunc::tryCall(ExecState *exec, Object &thisObj, c
 
 // -------------------------------------------------------------------------
 
-const ClassInfo CSSPrimitiveValueConstructor::info = { "CSSPrimitiveValueConstructor", 0, &CSSPrimitiveValueConstructorTable, 0 };
+const ClassInfo CSSPrimitiveValueConstructor::info = { "CSSPrimitiveValueConstructor", nullptr, &CSSPrimitiveValueConstructorTable, nullptr };
 
 /*
 @begin CSSPrimitiveValueConstructorTable 27
@@ -1112,7 +1112,7 @@ Value getCSSPrimitiveValueConstructor(ExecState *exec)
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMCSSValueList::info = { "CSSValueList", 0, &DOMCSSValueListTable, 0 };
+const ClassInfo DOMCSSValueList::info = { "CSSValueList", nullptr, &DOMCSSValueListTable, nullptr };
 
 /*
 @begin DOMCSSValueListTable 3
@@ -1157,7 +1157,7 @@ Value DOMCSSValueListFunc::tryCall(ExecState *exec, Object &thisObj, const List 
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMRGBColor::info = { "RGBColor", 0, &DOMRGBColorTable, 0 };
+const ClassInfo DOMRGBColor::info = { "RGBColor", nullptr, &DOMRGBColorTable, nullptr };
 
 /*
 @begin DOMRGBColorTable 3
@@ -1206,7 +1206,7 @@ Value getDOMRGBColor(ExecState *exec, const DOM::RGBColor& c)
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMRect::info = { "Rect", 0, &DOMRectTable, 0 };
+const ClassInfo DOMRect::info = { "Rect", nullptr, &DOMRectTable, nullptr };
 /*
 @begin DOMRectTable 4
   top	DOMRect::Top	DontDelete|ReadOnly
@@ -1255,7 +1255,7 @@ Value getDOMRect(ExecState *exec, const DOM::Rect& r)
 
 // -------------------------------------------------------------------------
 
-const ClassInfo DOMCounter::info = { "Counter", 0, &DOMCounterTable, 0 };
+const ClassInfo DOMCounter::info = { "Counter", nullptr, &DOMCounterTable, nullptr };
 /*
 @begin DOMCounterTable 3
   identifier	DOMCounter::identifier	DontDelete|ReadOnly

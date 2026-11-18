@@ -28,7 +28,7 @@ class DOMTreeView : public TDEListView
 {
     TQ_OBJECT
     public: 
-	DOMTreeView(TQWidget *parent, TDEHTMLPart *part, const char * name = 0);
+	DOMTreeView(TQWidget *parent, TDEHTMLPart *part, const char * name = nullptr);
 	~DOMTreeView();
 
 	void recursive(const DOM::Node &pNode, const DOM::Node &node);

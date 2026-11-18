@@ -86,7 +86,7 @@ static RenderObject* traverseRenderObjects(RenderObject *obj,
         state |= AdvancedToSibling;
       } else {
         r = obj->parent();
-        if (r == base) r = 0;
+        if (r == base) r = nullptr;
         trav = InsideAscending;
         state |= LeftObject;
       }
@@ -195,7 +195,7 @@ static RenderObject *advanceObject(RenderObject *r,
   bool ignoreOutsideDesc = toBegin && origtrav == OutsideAscending;
 
   // render object and traversal state at which look ahead has been started
-  RenderObject *la = 0;
+  RenderObject *la = nullptr;
   ObjectTraversalState latrav = trav;
   ObjectTraversalState lasttrav = origtrav;
 
@@ -339,7 +339,7 @@ static NodeImpl *nextLeafNode(NodeImpl *r, NodeImpl *baseElem)
   }/*end if*/
 
   n = r->parentNode();
-  if (n == baseElem) n = 0;
+  if (n == baseElem) n = nullptr;
   while (n) {
     r = n;
     n = r->nextSibling();
@@ -350,9 +350,9 @@ static NodeImpl *nextLeafNode(NodeImpl *r, NodeImpl *baseElem)
       return const_cast<NodeImpl *>(r);
     }/*end if*/
     n = r->parentNode();
-    if (n == baseElem) n = 0;
+    if (n == baseElem) n = nullptr;
   }/*wend*/
-  return 0;
+  return nullptr;
 }
 
 #if 0		// currently not used
@@ -380,7 +380,7 @@ static NodeImpl *prevLeafNode(NodeImpl *r, NodeImpl *baseElem)
   }/*end if*/
 
   n = r->parentNode();
-  if (n == baseElem) n = 0;
+  if (n == baseElem) n = nullptr;
   while (n) {
     r = n;
     n = r->previousSibling();
@@ -391,7 +391,7 @@ static NodeImpl *prevLeafNode(NodeImpl *r, NodeImpl *baseElem)
       return const_cast<NodeImpl *>(r);
     }/*end if*/
     n = r->parentNode();
-    if (n == baseElem) n = 0;
+    if (n == baseElem) n = nullptr;
   }/*wend*/
   return 0;
 }
@@ -464,7 +464,7 @@ void /*TDE_NO_EXPORT*/ mapDOMPosToRenderPos(NodeImpl *node, long offset,
     }
 
   } else {
-    r = 0;
+    r = nullptr;
     kdWarning() << k_funcinfo << "Mapping from nodes of type " << node->nodeType()
         << " not supported!" << endl;
   }
@@ -585,14 +585,14 @@ static RenderObject* findRenderer(NodeImpl *&node, long offset,
 			RenderObject *base, long &r_ofs,
                         bool &outside, bool &outsideEnd)
 {
-  if (!node) return 0;
+  if (!node) return nullptr;
   RenderObject *r;
   mapDOMPosToRenderPos(node, offset, r, r_ofs, outside, outsideEnd);
 #if DEBUG_CARETMODE > 2
    kdDebug(6200) << "findRenderer: node " << node << " " << (node ? node->nodeName().string() : TQString::null) << " offset " << offset << " r " << r << "[" << (r ? r->renderName() : TQString::null) << "] r_ofs " << r_ofs << " outside " << outside << " outsideEnd " << outsideEnd << endl;
 #endif
   if (r) return r;
-  NodeImpl *baseElem = base ? base->element() : 0;
+  NodeImpl *baseElem = base ? base->element() : nullptr;
   while (!r) {
     node = nextLeafNode(node, baseElem);
     if (!node) break;
@@ -625,12 +625,12 @@ static ElementImpl *determineBaseElement(NodeImpl *caretNode)
   // and 0 for xml documents.
 
   DocumentImpl *doc = caretNode->getDocument();
-  if (!doc) return 0;	// should not happen, but who knows.
+  if (!doc) return nullptr;	// should not happen, but who knows.
 
   if (doc->isHTMLDocument())
     return static_cast<HTMLDocumentImpl *>(doc)->body();
 
-  return 0;
+  return nullptr;
 }
 
 // == class CaretBox implementation
@@ -928,7 +928,7 @@ void CaretBoxLine::dump(TQTextStream &ts, const TQString &ind) const
  *	is returned instead.
  * @return the root line box or the base flow box.
  */
-inline InlineFlowBox *seekBaseFlowBox(InlineBox *b, RenderObject *base = 0)
+inline InlineFlowBox *seekBaseFlowBox(InlineBox *b, RenderObject *base = nullptr)
 {
   // Seek root line box or base inline flow box, if \c base is interfering.
   while (b->parent() && b->object() != base) {
@@ -967,7 +967,7 @@ static CaretBoxLine* findCaretBoxLine(DOM::NodeImpl *node, long offset,
 {
   bool outside, outsideEnd;
   RenderObject *r = findRenderer(node, offset, base, r_ofs, outside, outsideEnd);
-  if (!r) { return 0; }
+  if (!r) { return nullptr; }
 #if DEBUG_CARETMODE > 0
   kdDebug(6200) << "=================== findCaretBoxLine" << endl;
   kdDebug(6200) << "node " << node << " offset: " << offset << " r " << r->renderName() << "[" << r << "].node " << r->element()->nodeName().string() << "[" << r->element() << "]" << " r_ofs " << r_ofs << " outside " << outside << " outsideEnd " << outsideEnd << endl;
@@ -1016,7 +1016,7 @@ static CaretBoxLine* findCaretBoxLine(DOM::NodeImpl *node, long offset,
   bool isrepl = isBlockRenderReplaced(r);
   if (r->isRenderBlock() || r->isRenderInline() || isrepl) {
     RenderFlow *flow = static_cast<RenderFlow *>(r);
-    InlineFlowBox *firstLineBox = isrepl ? 0 : flow->firstLineBox();
+    InlineFlowBox *firstLineBox = isrepl ? nullptr : flow->firstLineBox();
 
     // On render blocks, if we are outside, or have a totally empty render
     // block, we simply construct a special caret box line.
@@ -1075,7 +1075,7 @@ static CaretBoxLine* findCaretBoxLine(DOM::NodeImpl *node, long offset,
     // construct a caret line box and stop when the element is contained within
     InlineFlowBox *baseFlowBox = seekBaseFlowBox(flowBox, base);
     CaretBoxLine *cbl = CaretBoxLine::constructCaretBoxLine(cblDeleter,
-        baseFlowBox, 0, outside, outsideEnd, caretBoxIt, r);
+        baseFlowBox, nullptr, outside, outsideEnd, caretBoxIt, r);
 #if DEBUG_CARETMODE > 5
     kdDebug(6200) << cbl->information() << endl;
 #endif
@@ -1091,7 +1091,7 @@ static CaretBoxLine* findCaretBoxLine(DOM::NodeImpl *node, long offset,
   // Danger: this is O(n^2). It's only called to recover from
   // errors, that means, theoretically, never. (Practically, far too often :-( )
   Q_ASSERT(!flowBox);
-  CaretBoxLine *cbl = findCaretBoxLine(nextLeafNode(node, base ? base->element() : 0), 0, cblDeleter, base, r_ofs, caretBoxIt);
+  CaretBoxLine *cbl = findCaretBoxLine(nextLeafNode(node, base ? base->element() : nullptr), 0, cblDeleter, base, r_ofs, caretBoxIt);
 #if DEBUG_CARETMODE > 0
   kdDebug(6200) << "=================== end findCaretBoxLine" << endl;
 #endif
@@ -1107,7 +1107,7 @@ static CaretBoxLine* findCaretBoxLine(DOM::NodeImpl *node, long offset,
 static inline RenderTable *findTableUpTo(RenderObject *r, RenderFlow *cb)
 {
   while (r && r != cb && !r->isTable()) r = r->parent();
-  return r && r->isTable() ? static_cast<RenderTable *>(r) : 0;
+  return r && r->isTable() ? static_cast<RenderTable *>(r) : nullptr;
 }
 
 /** checks whether @p r is a descendant of @p cb, or r == cb
@@ -1137,8 +1137,8 @@ static bool containsEditableElement(TDEHTMLPart *part, RenderBlock *cb,
   else
     while (r->firstChild()) r = r->firstChild();
 
-  RenderTable *tempTable = 0;
-  table = 0;
+  RenderTable *tempTable = nullptr;
+  table = nullptr;
   bool withinCb;
 //  int state;		// not used
   ObjectTraversalState trav = InsideDescending;
@@ -1208,8 +1208,8 @@ static bool containsEditableChildElement(TDEHTMLPart *part, RenderBlock *cb,
 // kdDebug(6201) << "child r: " << r << endl;
   if (!r) return false;
 
-  RenderTable *tempTable = 0;
-  table = 0;
+  RenderTable *tempTable = nullptr;
+  table = nullptr;
   bool withinCb = false;
   do {
 
@@ -1245,9 +1245,9 @@ static bool containsEditableChildElement(TDEHTMLPart *part, RenderBlock *cb,
 LinearDocument::LinearDocument(TDEHTMLPart *part, NodeImpl *node, long offset,
   		CaretAdvancePolicy advancePolicy, ElementImpl *baseElem)
 	: node(node), offset(offset), m_part(part),
-	advPol(advancePolicy), base(0)
+	advPol(advancePolicy), base(nullptr)
 {
-  if (node == 0) return;
+  if (!node) return;
 
   if (baseElem) {
     RenderObject *b = baseElem->renderer();
@@ -1276,8 +1276,8 @@ LinearDocument::Iterator LinearDocument::current()
 
 LinearDocument::Iterator LinearDocument::begin()
 {
-  NodeImpl *n = base ? base->element() : 0;
-  if (!base) n = node ? node->getDocument() : 0;
+  NodeImpl *n = base ? base->element() : nullptr;
+  if (!base) n = node ? node->getDocument() : nullptr;
   if (!n) return end();
 
   n = n->firstChild();
@@ -1290,8 +1290,8 @@ LinearDocument::Iterator LinearDocument::begin()
 
 LinearDocument::Iterator LinearDocument::preEnd()
 {
-  NodeImpl *n = base ? base->element() : 0;
-  if (!base) n = node ? node->getDocument() : 0;
+  NodeImpl *n = base ? base->element() : nullptr;
+  if (!base) n = node ? node->getDocument() : nullptr;
   if (!n) return preBegin();
 
   n = n->lastChild();
@@ -1304,12 +1304,12 @@ LinearDocument::Iterator LinearDocument::preEnd()
 
 void LinearDocument::initPreBeginIterator()
 {
-  _preBegin = LineIterator(this, 0, 0);
+  _preBegin = LineIterator(this, nullptr, 0);
 }
 
 void LinearDocument::initEndIterator()
 {
-  _end = LineIterator(this, 0, 1);
+  _end = LineIterator(this, nullptr, 1);
 }
 
 // == class LineIterator implementation
@@ -1321,7 +1321,7 @@ LineIterator::LineIterator(LinearDocument *l, DOM::NodeImpl *node, long offset)
 		: lines(l)
 {
 //  kdDebug(6200) << "LineIterator: node " << node << " offset " << offset << endl;
-  if (!node) { cbl = 0; return; }
+  if (!node) { cbl = nullptr; return; }
   cbl = findCaretBoxLine(node, offset, &lines->cblDeleter,
   		l->baseObject(), currentOffset, currentBox);
   // can happen on partially loaded documents
@@ -1339,7 +1339,7 @@ LineIterator::LineIterator(LinearDocument *l, DOM::NodeImpl *node, long offset)
 #if DEBUG_CARETMODE > 0
     kdDebug(6200) << "LineIterator: findCaretBoxLine failed" << endl;
 #endif
-    cbl = 0;
+    cbl = nullptr;
   }/*end if*/
 }
 
@@ -1361,7 +1361,7 @@ void LineIterator::nextBlock()
 #endif
     r = advanceSuitableObject(r, trav, false, base, state);
     if (!r) {
-      cbl = 0;
+      cbl = nullptr;
       return;
     }/*end if*/
 
@@ -1430,7 +1430,7 @@ void LineIterator::prevBlock()
 #endif
     r = advanceSuitableObject(r, trav, true, base, state);
     if (!r) {
-      cbl = 0;
+      cbl = nullptr;
       return;
     }/*end if*/
 
@@ -1808,7 +1808,7 @@ kdDebug(6200) << "_r " << _r << ":" << _r->element()->nodeName().string() << end
 kdDebug(6200) << "_offset " << _offset << endl;
 #endif
 	} else {
-          b = 0;
+          b = nullptr;
 	  _end = true;
 	}/*end if*/
         goto readchar;
@@ -1873,8 +1873,8 @@ EditableCharacterIterator &EditableCharacterIterator::operator --()
   //kdDebug(6200) << "--: _offset=" << _offset << endl;
 
   CaretBox *box = *ebit;
-  CaretBox *_peekPrev = 0;
-  CaretBox *_peekNext = 0;
+  CaretBox *_peekPrev = nullptr;
+  CaretBox *_peekNext = nullptr;
   InlineBox *b = box->inlineBox();
   long minofs = box->minOffset();
 #if DEBUG_CARETMODE > 0
@@ -1895,7 +1895,7 @@ kdDebug(6200) << "_offset == minofs: " << _offset << " == " << minofs << endl;
     bool do_prev = false;
     {
       EditableCaretBoxIterator copy;
-      _peekPrev = 0;
+      _peekPrev = nullptr;
       do {
         copy = ebit;
         --ebit;
@@ -1985,7 +1985,7 @@ kdDebug(6200) << "_r " << _r << ":" << _r->element()->nodeName().string() << end
 #if DEBUG_CARETMODE > 3
 kdDebug(6200) << "_offset " << _offset << endl;
 #endif
-    _peekPrev = 0;
+    _peekPrev = nullptr;
   } else {
 #if DEBUG_CARETMODE > 0
 kdDebug(6200) << "_offset: " << _offset << " _peekNext: " << _peekNext << endl;
@@ -2073,7 +2073,7 @@ static RenderTableCell *findNearestTableCellInRow(TDEHTMLPart *part, int x,
 static inline RenderTableCell *findNearestTableCell(TDEHTMLPart *part, int x,
 		TableRowIterator &it, bool fromEnd)
 {
-  RenderTableCell *result = 0;
+  RenderTableCell *result = nullptr;
 
   while (*it) {
     result = findNearestTableCellInRow(part, x, *it, fromEnd);
@@ -2151,7 +2151,7 @@ static RenderTableCell *findNearestTableCellInRow(TDEHTMLPart *part, int x,
       return cell;
     }/*end if*/
   }/*next i*/
-  return 0;
+  return nullptr;
 }
 
 /** returns the nearest common ancestor of two objects that is a table cell,
@@ -2163,8 +2163,8 @@ static RenderTableCell *findNearestTableCellInRow(TDEHTMLPart *part, int x,
 static RenderObject *commonAncestorTableSectionOrCell(RenderObject *r1,
 		RenderObject *r2)
 {
-  if (!r1 || !r2) return 0;
-  RenderTableSection *sec = 0;
+  if (!r1 || !r2) return nullptr;
+  RenderTableSection *sec = nullptr;
   int start_depth=0, end_depth=0;
   // First we find the depths of the two objects in the tree (start_depth, end_depth)
   RenderObject *n = r1;
@@ -2245,7 +2245,7 @@ static int findRowInSection(RenderTableSection *section, RenderTableCell *cell,
  */
 static inline RenderTable *findFirstDescendantTable(RenderObject *leaf, RenderBlock *block)
 {
-  RenderTable *result = 0;
+  RenderTable *result = nullptr;
   while (leaf && leaf != block) {
     if (leaf->isTable()) result = static_cast<RenderTable *>(leaf);
     leaf = leaf->parent();
@@ -2381,7 +2381,7 @@ void ErgonomicEditableLineIterator::determineTopologicalElement(
       int state;		// not used
       ObjectTraversalState trav = OutsideAscending;
       r = advanceSuitableObject(r, trav, toBegin, lines->baseObject(), state);
-      if (!r) { cbl = 0;  return; }
+      if (!r) { cbl = nullptr;  return; }
 //      if (toBegin) prevBlock(); else nextBlock();
       newBlock = static_cast<RenderBlock *>(!r || r->isRenderBlock() ? r : r->containingBlock());
     }/*end if*/
@@ -2463,7 +2463,7 @@ static CaretBox *nearestCaretBox(LineIterator &it, CaretViewContext *cv,
 
   // this horizontal position is to be approximated
   x = cv->origX - absx;
-  CaretBox *caretBox = 0; // Inline box containing the caret
+  CaretBox *caretBox = nullptr; // Inline box containing the caret
 //  NodeImpl *lastnode = 0;  // node of previously checked render object.
   int xPos;		   // x-coordinate of current inline box
   int oldXPos = -1;	   // x-coordinate of last inline box

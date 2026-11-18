@@ -109,7 +109,7 @@ void RenderFlow::addChildWithContinuation(RenderObject* newChild, RenderObject* 
         if (childInline == bcpInline)
             return beforeChildParent->addChildToFlow(newChild, beforeChild);
         else if (flowInline == childInline)
-            return flow->addChildToFlow(newChild, 0); // Just treat like an append.
+            return flow->addChildToFlow(newChild, nullptr); // Just treat like an append.
         else
             return beforeChildParent->addChildToFlow(newChild, beforeChild);
     }
@@ -135,14 +135,14 @@ void RenderFlow::deleteInlineBoxes(RenderArena* arena)
     if (m_firstLineBox) {
         if (!arena)
             arena = renderArena();
-        InlineRunBox *curr=m_firstLineBox, *next=0;
+        InlineRunBox *curr=m_firstLineBox, *next=nullptr;
         while (curr) {
             next = curr->nextLineBox();
             curr->detach(arena);
             curr = next;
         }
-        m_firstLineBox = 0;
-        m_lastLineBox = 0;
+        m_firstLineBox = nullptr;
+        m_lastLineBox = nullptr;
     }
 }
 
@@ -153,7 +153,7 @@ void RenderFlow::deleteLastLineBox(RenderArena* arena)
             arena = renderArena();
         InlineRunBox *curr=m_lastLineBox, *prev = m_lastLineBox;
         if (m_firstLineBox == m_lastLineBox)
-            m_firstLineBox = m_lastLineBox = 0;
+            m_firstLineBox = m_lastLineBox = nullptr;
         else {
             prev = curr->prevLineBox();
             while (!prev->isInlineFlowBox()) {
@@ -161,7 +161,7 @@ void RenderFlow::deleteLastLineBox(RenderArena* arena)
                 prev->detach(arena);
             }
             m_lastLineBox = static_cast<InlineFlowBox*>(prev);
-            prev->setNextLineBox(0);
+            prev->setNextLineBox(nullptr);
         }
         if (curr->parent()) {
             curr->parent()->removeFromLine(curr);
@@ -176,7 +176,7 @@ InlineBox* RenderFlow::createInlineBox(bool makePlaceHolderBox, bool isRootLineB
          (isReplaced() || makePlaceHolderBox) )       // Inline tables and inline blocks
          return RenderBox::createInlineBox(false, false);    // (or positioned element placeholders).
 
-    InlineFlowBox* flowBox = 0;
+    InlineFlowBox* flowBox = nullptr;
     if (isInlineFlow())
         flowBox = new (renderArena()) InlineFlowBox(this);
     else
@@ -294,7 +294,7 @@ void RenderFlow::repaint(Priority prior)
              }
         }
 
-        RootInlineBox *lastRoot = lastLineBox() && !needsLayout() ? lastLineBox()->root() : 0;
+        RootInlineBox *lastRoot = lastLineBox() && !needsLayout() ? lastLineBox()->root() : nullptr;
         containingBlock()->repaintRectangle(-ow+left, -ow+top,
                                             width()+ow*2,
 					    (lastRoot ? lastRoot->bottomOverflow() - top : height())+ow*2, prior);

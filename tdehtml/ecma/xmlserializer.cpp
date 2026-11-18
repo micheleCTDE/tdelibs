@@ -56,7 +56,7 @@ Object XMLSerializerConstructorImp::construct(ExecState *exec, const List &)
   return Object(new XMLSerializer(exec));
 }
 
-const ClassInfo XMLSerializer::info = { "XMLSerializer", 0, 0, 0 };
+const ClassInfo XMLSerializer::info = { "XMLSerializer", nullptr, nullptr, nullptr };
 
 XMLSerializer::XMLSerializer(ExecState *exec)
   : DOMObject(XMLSerializerProto::self(exec))

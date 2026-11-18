@@ -80,7 +80,7 @@ static inline unsigned int stupidHash(void* ptr)
 
 class PtrListEntry {
 public:
-    PtrListEntry(unsigned int log_size) : count(0), log_size(log_size), search(log_size), next(0) {
+    PtrListEntry(unsigned int log_size) : count(0), log_size(log_size), search(log_size), next(nullptr) {
 //         entry = new T* [size];
         assert(log_size < MAX_PTRLIST_SIZE);
         entry = (void**)calloc ((1<<log_size), sizeof(void*));
@@ -93,12 +93,12 @@ public:
         unsigned int t_size = size();
         if (count == t_size) return false;
         unsigned int hash = stupidHash(e);
-        void** firstFree = 0;
+        void** firstFree = nullptr;
         // Only let elements be placed 'search' spots from their hash
         for(unsigned int j=0; j<search; j++) {
             unsigned int i = (hash + j) & (t_size-1); // modulo size
             // We need check to all hashes in 'search' to garuantee uniqueness
-            if (entry[i] == 0) {
+            if (!entry[i]) {
                 if (!firstFree)
                     firstFree = entry + i;
             } else
@@ -140,7 +140,7 @@ public:
         for(unsigned int j=0; j<search; j++) {
             unsigned int i = (hash + j) & (size-1); // modulo size
             if (entry[i] == e) {
-                entry[i] = 0;
+                entry[i] = nullptr;
                 count--;
                 return true;
             }
@@ -184,7 +184,7 @@ public:
 template<class T>
 class MultiMapPtrList {
 public:
-    MultiMapPtrList(unsigned int init_size= 16) : m_first(0), m_current(0), m_pos(0) {
+    MultiMapPtrList(unsigned int init_size= 16) : m_first(nullptr), m_current(nullptr), m_pos(0) {
         assert(init_size > 0);
         unsigned int s = init_size - 1;
         unsigned int log_size = 0;
@@ -194,7 +194,7 @@ public:
         }
         m_first = new PtrListEntry(log_size);
     }
-    MultiMapPtrList(const MultiMapPtrList& ptrList) : m_first(0), m_current(0), m_pos(0) {
+    MultiMapPtrList(const MultiMapPtrList& ptrList) : m_first(nullptr), m_current(nullptr), m_pos(0) {
         unsigned int t_count = ptrList.count();
         unsigned int log_size = 0;
         while (t_count > 0) {
@@ -210,7 +210,7 @@ public:
             unsigned int t_size = t_current->size();
             for(unsigned int i=0; i < t_size; i++) {
                 void* e = t_current->at(i);
-                if (e != 0) {
+                if (e) {
                     bool t = m_first->insert(e);
                     if (!t) {
                         // Make a new, but keep the size
@@ -233,7 +233,7 @@ public:
         }
     }
     void append(T* e) {
-        PtrListEntry *t_last = 0, *t_current = m_first;
+        PtrListEntry *t_last = nullptr, *t_current = m_first;
         int count = 0;
         while (t_current) {
             if (t_current->insert(e)) return;
@@ -258,7 +258,7 @@ public:
         }*/
     }
     void remove(T* e) {
-        PtrListEntry *t_next, *t_last = 0, *t_current = m_first;
+        PtrListEntry *t_next, *t_last = nullptr, *t_current = m_first;
         // Remove has to check every PtrEntry.
         while (t_current) {
             t_next = t_current->next;
@@ -315,12 +315,12 @@ public:
     }
     T* current() {
         if (!m_current)
-            return (T*)0;
+            return nullptr;
         else
             return (T*)m_current->at(m_pos);
     }
     T* next() {
-        if (!m_current) return (T*)0;
+        if (!m_current) return nullptr;
         m_pos++;
         if (m_pos >= m_current->size()) {
             m_current = m_current->next;

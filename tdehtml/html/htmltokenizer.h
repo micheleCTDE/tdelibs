@@ -63,8 +63,8 @@ namespace tdehtml {
     public:
         Token() {
             tid = 0;
-            attrs = 0;
-            text = 0;
+            attrs = nullptr;
+            text = nullptr;
             flat = false;
             //tqDebug("new token, creating %08lx", attrs);
         }
@@ -74,7 +74,7 @@ namespace tdehtml {
         }
         void addAttribute(DocumentImpl* doc, TQChar* buffer, const TQString& attrName, const DOMString& v)
         {
-            DOMStringImpl *value = 0;
+            DOMStringImpl *value = nullptr;
             NodeImpl::Id tid = 0;
             if(buffer->unicode()) {
 		tid = buffer->unicode();
@@ -87,7 +87,7 @@ namespace tdehtml {
 
             if (value && tid) {
                 if(!attrs) {
-                    attrs = new DOM::NamedAttrMapImpl(0);
+                    attrs = new DOM::NamedAttrMapImpl(nullptr);
                     attrs->ref();
                 }
                 if (!attrs->getValue(tid))
@@ -98,12 +98,12 @@ namespace tdehtml {
         {
             if(attrs) {
                 attrs->deref();
-                attrs = 0;
+                attrs = nullptr;
             }
             tid = 0;
             if(text) {
                 text->deref();
-                text = 0;
+                text = nullptr;
             }
             flat = false;
         }
@@ -122,7 +122,7 @@ class HTMLTokenizer : public Tokenizer, public CachedObjectClient
 {
     friend class TDEHTMLParser;
 public:
-    HTMLTokenizer(DOM::DocumentImpl *, TDEHTMLView * = 0);
+    HTMLTokenizer(DOM::DocumentImpl *, TDEHTMLView * = nullptr);
     HTMLTokenizer(DOM::DocumentImpl *, DOM::DocumentFragmentImpl *frag);
     virtual ~HTMLTokenizer();
 

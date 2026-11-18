@@ -47,7 +47,7 @@ public:
         return true;
     }
 
-    virtual void addChild(RenderObject *newChild, RenderObject *beforeChild = 0);
+    virtual void addChild(RenderObject *newChild, RenderObject *beforeChild = nullptr);
 
     virtual RenderObject* removeChildNode(RenderObject* child);
     virtual void appendChildNode(RenderObject* child);

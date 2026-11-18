@@ -175,7 +175,7 @@ void InlineFlowBox::removeFromLine(InlineBox *child)
         child->prevOnLine()->m_next = child->nextOnLine();
     }
 
-    child->setParent(0);
+    child->setParent(nullptr);
 }
 
 bool InlineBox::canAccommodateEllipsisBox(bool ltr, int blockEdge, int ellipsisWidth)
@@ -919,7 +919,7 @@ void RootInlineBox::detachEllipsisBox(RenderArena* arena)
 {
     if (m_ellipsisBox) {
         m_ellipsisBox->detach(arena);
-        m_ellipsisBox = 0;
+        m_ellipsisBox = nullptr;
     }
 }
 

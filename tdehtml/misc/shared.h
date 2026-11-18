@@ -49,7 +49,7 @@ protected:
 template<class type> class TreeShared
 {
 public:
-    TreeShared() { _ref = 0; m_parent = 0; /*counter++;*/ }
+    TreeShared() { _ref = 0; m_parent = nullptr; /*counter++;*/ }
     TreeShared( type *parent ) { _ref=0; m_parent = parent; /*counter++;*/ }
     ~TreeShared() { /*counter--;*/ }
 
@@ -85,22 +85,22 @@ template <class T> bool operator==(const T *a, const SharedPtr<T> &b);
 template <class T> class SharedPtr
 {
 public:
-    SharedPtr() : m_ptr(0) {}
+    SharedPtr() : m_ptr(nullptr) {}
     explicit SharedPtr(T *ptr) : m_ptr(ptr) { if (m_ptr) m_ptr->ref(); }
     SharedPtr(const SharedPtr &o) : m_ptr(o.m_ptr) { if (m_ptr) m_ptr->ref(); }
     ~SharedPtr() { if (m_ptr) m_ptr->deref(); }
 
-    bool isNull() const { return m_ptr == 0; }
-    bool notNull() const { return m_ptr != 0; }
+    bool isNull() const { return m_ptr == nullptr; }
+    bool notNull() const { return m_ptr != nullptr; }
 
-    void reset() { if (m_ptr) m_ptr->deref(); m_ptr = 0; }
+    void reset() { if (m_ptr) m_ptr->deref(); m_ptr = nullptr; }
     void reset(T *o) { if (o) o->ref(); if (m_ptr) m_ptr->deref(); m_ptr = o; }
 
     T * get() const { return m_ptr; }
     T &operator*() const { return *m_ptr; }
     T *operator->() const { return m_ptr; }
 
-    bool operator!() const { return m_ptr == 0; }
+    bool operator!() const { return m_ptr == nullptr; }
 
     template <class C> friend bool operator==(const SharedPtr<C> &a, const SharedPtr<C> &b);
     template <class C> friend bool operator==(const SharedPtr<C> &a, const C *b);

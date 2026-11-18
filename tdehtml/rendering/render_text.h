@@ -146,7 +146,7 @@ public:
 private:
     // this is just for TQPtrVector::bsearch. Don't use it otherwise
     InlineTextBox(int _x, int _y)
-        :InlineBox(0)
+        :InlineBox(nullptr)
     {
         m_x = _x;
         m_y = _y;
@@ -184,7 +184,7 @@ public:
 
     virtual void paint( PaintInfo& i, int tx, int ty );
 
-    virtual void deleteInlineBoxes(RenderArena* arena=0);
+    virtual void deleteInlineBoxes(RenderArena* arena=nullptr);
 
     DOM::DOMString data() const { return str; }
     DOM::DOMStringImpl *string() const { return str; }
@@ -201,7 +201,7 @@ public:
 						     SelPointState & );
 
     unsigned int length() const { if (str) return str->l; else return 0; }
-    TQChar *text() const { if (str) return str->s; else return 0; }
+    TQChar *text() const { if (str) return str->s; else return nullptr; }
     unsigned int stringLength() const { return str->l; } // non virtual implementation of length()
     virtual void position(InlineBox* box, int from, int len, bool reverse);
 

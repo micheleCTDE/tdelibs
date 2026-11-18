@@ -42,13 +42,13 @@ using namespace DOM;
 CSSStyleSheetImpl *CSSRuleImpl::parentStyleSheet() const
 {
     return ( m_parent && m_parent->isCSSStyleSheet() )  ?
-	static_cast<CSSStyleSheetImpl *>(m_parent) : 0;
+	static_cast<CSSStyleSheetImpl *>(m_parent) : nullptr;
 }
 
 CSSRuleImpl *CSSRuleImpl::parentRule() const
 {
     return ( m_parent && m_parent->isRule() )  ?
-	static_cast<CSSRuleImpl *>(m_parent) : 0;
+	static_cast<CSSRuleImpl *>(m_parent) : nullptr;
 }
 
 DOM::DOMString CSSRuleImpl::cssText() const
@@ -68,7 +68,7 @@ CSSFontFaceRuleImpl::CSSFontFaceRuleImpl(StyleBaseImpl *parent)
     : CSSRuleImpl(parent)
 {
     m_type = CSSRule::FONT_FACE_RULE;
-    m_style = 0;
+    m_style = nullptr;
 }
 
 CSSFontFaceRuleImpl::~CSSFontFaceRuleImpl()
@@ -92,9 +92,9 @@ CSSImportRuleImpl::CSSImportRuleImpl( StyleBaseImpl *parent,
     m_lstMedia->ref();
 
     m_strHref = href;
-    m_styleSheet = 0;
+    m_styleSheet = nullptr;
 
-    m_cachedSheet = 0;
+    m_cachedSheet = nullptr;
 
     init();
 }
@@ -109,9 +109,9 @@ CSSImportRuleImpl::CSSImportRuleImpl( StyleBaseImpl *parent,
     m_lstMedia->ref();
 
     m_strHref = href;
-    m_styleSheet = 0;
+    m_styleSheet = nullptr;
 
-    m_cachedSheet = 0;
+    m_cachedSheet = nullptr;
 
     init();
 }
@@ -119,11 +119,11 @@ CSSImportRuleImpl::CSSImportRuleImpl( StyleBaseImpl *parent,
 CSSImportRuleImpl::~CSSImportRuleImpl()
 {
     if( m_lstMedia ) {
- 	m_lstMedia->setParent( 0 );
+	m_lstMedia->setParent( nullptr );
 	m_lstMedia->deref();
     }
     if(m_styleSheet) {
-        m_styleSheet->setParent(0);
+        m_styleSheet->setParent(nullptr);
         m_styleSheet->deref();
     }
 
@@ -133,7 +133,7 @@ CSSImportRuleImpl::~CSSImportRuleImpl()
 void CSSImportRuleImpl::setStyleSheet(const DOM::DOMString &url, const DOM::DOMString &sheet, const DOM::DOMString &charset)
 {
     if ( m_styleSheet ) {
-        m_styleSheet->setParent(0);
+        m_styleSheet->setParent(nullptr);
         m_styleSheet->deref();
     }
     m_styleSheet = new CSSStyleSheetImpl(this, url);
@@ -151,10 +151,10 @@ void CSSImportRuleImpl::setStyleSheet(const DOM::DOMString &url, const DOM::DOMS
 void CSSImportRuleImpl::error(int /*err*/, const TQString &/*text*/)
 {
     if ( m_styleSheet ) {
-        m_styleSheet->setParent(0);
+        m_styleSheet->setParent(nullptr);
         m_styleSheet->deref();
     }
-    m_styleSheet = 0;
+    m_styleSheet = nullptr;
 
     m_loading = false;
     m_done = true;
@@ -171,7 +171,7 @@ void CSSImportRuleImpl::init()
 {
     m_loading = 0;
     m_done = false;
-    tdehtml::DocLoader *docLoader = 0;
+    tdehtml::DocLoader *docLoader = nullptr;
     StyleBaseImpl *root = this;
     StyleBaseImpl *parent;
     while ( ( parent = root->parent()) )
@@ -232,7 +232,7 @@ CSSMediaRuleImpl::CSSMediaRuleImpl(StyleBaseImpl *parent)
     :   CSSRuleImpl( parent )
 {
     m_type = CSSRule::MEDIA_RULE;
-    m_lstMedia = 0;
+    m_lstMedia = nullptr;
     m_lstCSSRules = new CSSRuleListImpl();
     m_lstCSSRules->ref();
 }
@@ -250,11 +250,11 @@ CSSMediaRuleImpl::CSSMediaRuleImpl( StyleBaseImpl *parent, const DOM::DOMString 
 CSSMediaRuleImpl::~CSSMediaRuleImpl()
 {
     if( m_lstMedia ) {
-	m_lstMedia->setParent( 0 );
+	m_lstMedia->setParent( nullptr );
         m_lstMedia->deref();
     }
     for ( unsigned int i = 0; i < m_lstCSSRules->length(); ++i )
-        m_lstCSSRules->item(  i )->setParent(  0 );
+        m_lstCSSRules->item(  i )->setParent(  nullptr );
     m_lstCSSRules->deref();
 }
 
@@ -285,7 +285,7 @@ CSSPageRuleImpl::CSSPageRuleImpl(StyleBaseImpl *parent)
     : CSSRuleImpl(parent)
 {
     m_type = CSSRule::PAGE_RULE;
-    m_style = 0;
+    m_style = nullptr;
 }
 
 CSSPageRuleImpl::~CSSPageRuleImpl()
@@ -310,14 +310,14 @@ CSSStyleRuleImpl::CSSStyleRuleImpl(StyleBaseImpl *parent)
     : CSSRuleImpl(parent)
 {
     m_type = CSSRule::STYLE_RULE;
-    m_style = 0;
-    m_selector = 0;
+    m_style = nullptr;
+    m_selector = nullptr;
 }
 
 CSSStyleRuleImpl::~CSSStyleRuleImpl()
 {
     if(m_style) {
-	m_style->setParent( 0 );
+	m_style->setParent( nullptr );
 	m_style->deref();
     }
     delete m_selector;

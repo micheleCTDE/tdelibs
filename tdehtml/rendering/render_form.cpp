@@ -308,7 +308,7 @@ RenderResetButton::RenderResetButton(HTMLInputElementImpl *element)
 // -------------------------------------------------------------------------------
 
 LineEditWidget::LineEditWidget(DOM::HTMLInputElementImpl* input, TDEHTMLView* view, TQWidget* parent)
-    : KLineEdit(parent, "__tdehtml"), m_input(input), m_view(view), m_spell(0)
+    : KLineEdit(parent, "__tdehtml"), m_input(input), m_view(view), m_spell(nullptr)
 {
     setMouseTracking(true);
     TDEActionCollection *ac = new TDEActionCollection(this);
@@ -318,7 +318,7 @@ LineEditWidget::LineEditWidget(DOM::HTMLInputElementImpl* input, TDEHTMLView* vi
 LineEditWidget::~LineEditWidget()
 {
     delete m_spell;
-    m_spell = 0L;
+    m_spell = nullptr;
 }
 
 void LineEditWidget::slotCheckSpelling()
@@ -328,7 +328,7 @@ void LineEditWidget::slotCheckSpelling()
     }
 
     delete m_spell;
-    m_spell = new KSpell( this, i18n( "Spell Checking" ), this, TQ_SLOT( slotSpellCheckReady( KSpell *) ), 0, true, true);
+    m_spell = new KSpell( this, i18n( "Spell Checking" ), this, TQ_SLOT( slotSpellCheckReady( KSpell *) ), nullptr, true, true);
 
     connect( m_spell, TQ_SIGNAL( death() ),this, TQ_SLOT( spellCheckerFinished() ) );
     connect( m_spell, TQ_SIGNAL( misspelling( const TQString &, const TQStringList &, unsigned int ) ),this, TQ_SLOT( spellCheckerMisspelling( const TQString &, const TQStringList &, unsigned int ) ) );
@@ -377,7 +377,7 @@ TQPopupMenu *LineEditWidget::createPopupMenu()
     TQPopupMenu *popup = KLineEdit::createPopupMenu();
 
     if ( !popup ) {
-        return 0L;
+        return nullptr;
     }
 
     connect( popup, TQ_SIGNAL( activated( int ) ),
@@ -668,7 +668,7 @@ RenderObject* RenderFieldset::findLegend()
           legend->element()->id() == ID_LEGEND)
         return legend;
     }
-    return 0;
+    return nullptr;
 }
 
 void RenderFieldset::paintBoxDecorations(PaintInfo& pI, int _tx, int _ty)
@@ -1277,7 +1277,7 @@ void RenderSelect::updateSelection()
 // -------------------------------------------------------------------------
 
 TextAreaWidget::TextAreaWidget(int wrap, TQWidget* parent)
-    : KTextEdit(parent, "__tdehtml"), m_findDlg(0), m_find(0), m_repDlg(0), m_replace(0)
+    : KTextEdit(parent, "__tdehtml"), m_findDlg(nullptr), m_find(nullptr), m_repDlg(nullptr), m_replace(nullptr)
 {
     if(wrap != DOM::HTMLTextAreaElementImpl::ta_NoWrap) {
         setWordWrap(TQTextEdit::WidgetWidth);
@@ -1304,13 +1304,13 @@ TextAreaWidget::TextAreaWidget(int wrap, TQWidget* parent)
 TextAreaWidget::~TextAreaWidget()
 {
     delete m_replace;
-    m_replace = 0L;
+    m_replace = nullptr;
     delete m_find;
-    m_find = 0L;
+    m_find = nullptr;
     delete m_repDlg;
-    m_repDlg = 0L;
+    m_repDlg = nullptr;
     delete m_findDlg;
-    m_findDlg = 0L;
+    m_findDlg = nullptr;
 }
 
 
@@ -1319,7 +1319,7 @@ TQPopupMenu *TextAreaWidget::createPopupMenu(const TQPoint& pos)
     TQPopupMenu *popup = KTextEdit::createPopupMenu(pos);
 
     if ( !popup ) {
-        return 0L;
+        return nullptr;
     }
 
     if (!isReadOnly()) {
@@ -1329,7 +1329,7 @@ TQPopupMenu *TextAreaWidget::createPopupMenu(const TQPoint& pos)
         m_findAction->setEnabled( !text().isEmpty() );
 
         m_findNextAction->plug(popup);
-        m_findNextAction->setEnabled( m_find != 0 );
+        m_findNextAction->setEnabled( m_find != nullptr );
 
         m_replaceAction->plug(popup);
         m_replaceAction->setEnabled( !text().isEmpty() );
@@ -1456,7 +1456,7 @@ void TextAreaWidget::slotReplaceNext()
     if (res == KFind::NoMatch) { // at end
         m_replace->displayFinalDialog();
         delete m_replace;
-        m_replace = 0;
+        m_replace = nullptr;
         ensureCursorVisible();
         //or           if ( m_replace->shouldRestart() ) { reinit (w/o FromCursor) and call slotReplaceNext(); }
     } else {
@@ -1545,7 +1545,7 @@ void TextAreaWidget::slotFindNext()
     if (res == KFind::NoMatch) { // at end
         m_find->displayFinalDialog();
         delete m_find;
-        m_find = 0;
+        m_find = nullptr;
         //or           if ( m_find->shouldRestart() ) { reinit (w/o FromCursor) and call slotFindNext(); }
     } else {
         //m_find->closeFindNextDialog();

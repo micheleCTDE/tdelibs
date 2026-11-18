@@ -404,7 +404,7 @@ Statement:
 ;
 
 Block:
-    '{' '}'                        { $$ = new BlockNode(0); DBG($$, @2, @2); }
+    '{' '}'                        { $$ = new BlockNode(nullptr); DBG($$, @2, @2); }
   | '{' SourceElements '}'          { $$ = new BlockNode($2); DBG($$, @3, @3); }
 ;
 
@@ -432,7 +432,7 @@ VariableDeclarationList:
 ;
 
 VariableDeclaration:
-    IDENT                          { $$ = new VarDeclNode(*$1, 0, VarDeclNode::Variable); }
+    IDENT                          { $$ = new VarDeclNode(*$1, nullptr, VarDeclNode::Variable); }
   | IDENT Initializer              { $$ = new VarDeclNode(*$1, $2, VarDeclNode::Variable); }
 ;
 
@@ -455,7 +455,7 @@ ConstDeclarationList:
 ;
 
 ConstDeclaration:
-    IDENT                          { $$ = new VarDeclNode(*$1, 0, VarDeclNode::Constant); }
+    IDENT                          { $$ = new VarDeclNode(*$1, nullptr, VarDeclNode::Constant); }
   | IDENT Initializer              { $$ = new VarDeclNode(*$1, $2, VarDeclNode::Constant); }
 ;
 
@@ -478,7 +478,7 @@ ExprStatement:
 ;
 
 IfStatement: /* shift/reduce conflict due to dangling else */
-    IF '(' Expr ')' Statement      { $$ = new IfNode($3,$5,0);DBG($$,@1,@4); }
+    IF '(' Expr ')' Statement      { $$ = new IfNode($3,$5,nullptr);DBG($$,@1,@4); }
   | IF '(' Expr ')' Statement ELSE Statement
                                    { $$ = new IfNode($3,$5,$7);DBG($$,@1,@4); }
 ;
@@ -496,7 +496,7 @@ IterationStatement:
             Statement              { $$ = new ForInNode($3, $5, $7);
 	                             DBG($$,@1,@6); }
   | FOR '(' VAR IDENT IN Expr ')'
-            Statement              { $$ = new ForInNode(*$4,0,$6,$8);
+            Statement              { $$ = new ForInNode(*$4,nullptr,$6,$8);
 	                             DBG($$,@1,@7); }
   | FOR '(' VAR IDENT Initializer IN Expr ')'
             Statement              { $$ = new ForInNode(*$4,$5,$7,$9);
@@ -504,7 +504,7 @@ IterationStatement:
 ;
 
 ExprOpt:
-    /* nothing */                  { $$ = 0; }
+    /* nothing */                  { $$ = nullptr; }
   | Expr
 ;
 
@@ -536,9 +536,9 @@ BreakStatement:
 ;
 
 ReturnStatement:
-    RETURN ';'                     { $$ = new ReturnNode(0); DBG($$,@1,@2); }
+    RETURN ';'                     { $$ = new ReturnNode(nullptr); DBG($$,@1,@2); }
   | RETURN error                   { if (automatic()) {
-                                       $$ = new ReturnNode(0); DBG($$,@1,@1);
+                                       $$ = new ReturnNode(nullptr); DBG($$,@1,@1);
                                      } else
 				       YYABORT; }
   | RETURN Expr ';'                { $$ = new ReturnNode($2); DBG($$,@1,@3); }
@@ -560,13 +560,13 @@ SwitchStatement:
 ;
 
 CaseBlock:
-    '{' CaseClausesOpt '}'         { $$ = new CaseBlockNode($2, 0, 0); }
+    '{' CaseClausesOpt '}'         { $$ = new CaseBlockNode($2, nullptr, nullptr); }
   | '{' CaseClausesOpt DefaultClause CaseClausesOpt '}'
                                    { $$ = new CaseBlockNode($2, $3, $4); }
 ;
 
 CaseClausesOpt:
-    /* nothing */                  { $$ = 0; }
+    /* nothing */                  { $$ = nullptr; }
   | CaseClauses
 ;
 
@@ -581,8 +581,8 @@ CaseClause:
 ;
 
 DefaultClause:
-    DEFAULT ':'                    { $$ = new CaseClauseNode(0); }
-  | DEFAULT ':' StatementList      { $$ = new CaseClauseNode(0, $3); }
+    DEFAULT ':'                    { $$ = new CaseClauseNode(nullptr); }
+  | DEFAULT ':' StatementList      { $$ = new CaseClauseNode(nullptr, $3); }
 ;
 
 LabelledStatement:
@@ -652,14 +652,14 @@ FormalParameterList:
 ;
 
 FunctionBody:
-    '{' '}'  /* TODO: spec ??? */  { $$ = new FunctionBodyNode(0);
+    '{' '}'  /* TODO: spec ??? */  { $$ = new FunctionBodyNode(nullptr);
 	                             DBG($$, @1, @2);}
   | '{' SourceElements '}'         { $$ = new FunctionBodyNode($2);
 	                             DBG($$, @1, @3);}
 ;
 
 Program:
-    /* nothing, empty script */      { $$ = new FunctionBodyNode(0);
+    /* nothing, empty script */      { $$ = new FunctionBodyNode(nullptr);
                                      $$->setLoc(0, 0, Parser::source);
                                      Parser::progNode = $$; }
     | SourceElements                 { $$ = new FunctionBodyNode($1);

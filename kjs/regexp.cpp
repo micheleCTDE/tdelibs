@@ -35,7 +35,7 @@ RegExp::UTF8SupportState RegExp::utf8Support = RegExp::Unknown;
 #endif
 
 RegExp::RegExp(const UString &p, int f)
-  : pat(p), flgs(f), m_notEmpty(false), valid(true), buffer(0), originalPos(0)
+  : pat(p), flgs(f), m_notEmpty(false), valid(true), buffer(nullptr), originalPos(nullptr)
 {
 #ifdef HAVE_PCRE2POSIX
   // Determine whether libpcre has unicode support if need be..
@@ -145,7 +145,7 @@ RegExp::RegExp(const UString &p, int f)
   prepareMatch(intern);
 
   pcregex = pcre2_compile(buffer, PCRE2_ZERO_TERMINATED, pcre2flags,
-       &errorCode, &errorOffset, NULL);
+       &errorCode, &errorOffset, nullptr);
   doneMatch(); // Cleanup buffers
   if (!pcregex) {
 #ifndef NDEBUG
@@ -165,7 +165,7 @@ RegExp::RegExp(const UString &p, int f)
     nrSubPatterns = 0; // fallback. We always need the first pair of offsets.
   }
 
-  match_data = pcre2_match_data_create_from_pattern(pcregex, NULL);
+  match_data = pcre2_match_data_create_from_pattern(pcregex, nullptr);
 #else
 
   int regflags = 0;
@@ -264,7 +264,7 @@ void RegExp::prepareUtf8(const UString& s)
 
 void RegExp::prepareASCII (const UString& s)
 {
-  originalPos = 0;
+  originalPos = nullptr;
 
   // Best-effort attempt to get something done
   // when we don't have utf 8 available -- use 
@@ -294,8 +294,8 @@ void RegExp::prepareMatch(const UString &s)
 
 void RegExp::doneMatch() 
 {
-  delete[] originalPos; originalPos = 0;
-  delete[] buffer;      buffer      = 0;
+  delete[] originalPos; originalPos = nullptr;
+  delete[] buffer;      buffer      = nullptr;
 }
 
 UString RegExp::match(const UString &s, int i, int *pos, int **ovector)
@@ -308,7 +308,7 @@ UString RegExp::match(const UString &s, int i, int *pos, int **ovector)
   if (i < 0)
     i = 0;
   if (ovector)
-    *ovector = 0L;
+    *ovector = nullptr;
   int dummyPos;
   if (!pos)
     pos = &dummyPos;
@@ -347,7 +347,7 @@ UString RegExp::match(const UString &s, int i, int *pos, int **ovector)
   {
     baseFlags |= PCRE2_NOTEMPTY | PCRE2_ANCHORED;
   }
-  int numMatches = pcre2_match(pcregex, buffer, PCRE2_ZERO_TERMINATED, startPos, baseFlags, match_data, NULL);
+  int numMatches = pcre2_match(pcregex, buffer, PCRE2_ZERO_TERMINATED, startPos, baseFlags, match_data, nullptr);
   if (numMatches <= 0)
   {
     // Failed to match.
@@ -360,7 +360,7 @@ UString RegExp::match(const UString &s, int i, int *pos, int **ovector)
 #endif
       m_notEmpty = 0;
       baseFlags = (utf8Support == Supported ? PCRE2_NO_UTF_CHECK : 0);
-      numMatches = pcre2_match(pcregex, buffer, PCRE2_ZERO_TERMINATED, nextPos, baseFlags, match_data, NULL);
+      numMatches = pcre2_match(pcregex, buffer, PCRE2_ZERO_TERMINATED, nextPos, baseFlags, match_data, nullptr);
       if (numMatches <= 0)
         return UString::null;
     }

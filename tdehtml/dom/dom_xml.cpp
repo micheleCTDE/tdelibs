@@ -42,7 +42,7 @@ CDATASection &CDATASection::operator = (const Node &other)
     if ( impl != ohandle ) {
         if (!ohandle || ohandle->nodeType() != CDATA_SECTION_NODE) {
 	    if ( impl ) impl->deref();
-            impl = 0;
+            impl = nullptr;
 	} else {
             Node::operator =(other);
 	}
@@ -79,7 +79,7 @@ Entity &Entity::operator = (const Node &other)
     if ( impl != ohandle ) {
         if (!ohandle || ohandle->nodeType() != ENTITY_NODE) {
 	    if ( impl ) impl->deref();
-            impl = 0;
+            impl = nullptr;
 	} else {
             Node::operator =(other);
 	}
@@ -141,7 +141,7 @@ EntityReference &EntityReference::operator = (const Node &other)
     if ( impl != ohandle ) {
         if (!ohandle || ohandle->nodeType() != ENTITY_REFERENCE_NODE) {
 	    if ( impl ) impl->deref();
-            impl = 0;
+            impl = nullptr;
 	} else {
             Node::operator =(other);
 	}
@@ -179,7 +179,7 @@ Notation &Notation::operator = (const Node &other)
     if ( impl != ohandle ) {
         if (!ohandle || ohandle->nodeType() != NOTATION_NODE) {
 	    if ( impl ) impl->deref();
-            impl = 0;
+            impl = nullptr;
 	} else {
             Node::operator =(other);
 	}
@@ -235,7 +235,7 @@ ProcessingInstruction &ProcessingInstruction::operator = (const Node &other)
     if ( impl != ohandle ) {
         if (!ohandle || ohandle->nodeType() != PROCESSING_INSTRUCTION_NODE) {
 	    if ( impl ) impl->deref();
-            impl = 0;
+            impl = nullptr;
 	} else {
             Node::operator =(other);
 	}
@@ -287,7 +287,7 @@ ProcessingInstruction::ProcessingInstruction(ProcessingInstructionImpl *i) : Nod
 StyleSheet ProcessingInstruction::sheet() const
 {
     if (impl) return ((ProcessingInstructionImpl*)impl)->sheet();
-    return 0;
+    return nullptr;
 }
 
 

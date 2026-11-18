@@ -42,14 +42,14 @@ using namespace KJS;
 
 const unsigned sparseArrayCutoff = 10000;
 
-const ClassInfo ArrayInstanceImp::info = {"Array", 0, 0, 0};
+const ClassInfo ArrayInstanceImp::info = {"Array", nullptr, nullptr, nullptr};
 
 ArrayInstanceImp::ArrayInstanceImp(ObjectImp *proto, unsigned initialLength)
   : ObjectImp(proto)
   , length(initialLength)
   , storageLength(initialLength < sparseArrayCutoff ? initialLength : 0)
   , capacity(storageLength)
-  , storage(capacity ? (ValueImp **)calloc(capacity, sizeof(ValueImp *)) : 0)
+  , storage(capacity ? (ValueImp **)calloc(capacity, sizeof(ValueImp *)) : nullptr)
 {
 }
 
@@ -58,7 +58,7 @@ ArrayInstanceImp::ArrayInstanceImp(ObjectImp *proto, const List &list)
   , length(list.size())
   , storageLength(length)
   , capacity(storageLength)
-  , storage(capacity ? (ValueImp **)malloc(sizeof(ValueImp *) * capacity) : 0)
+  , storage(capacity ? (ValueImp **)malloc(sizeof(ValueImp *) * capacity) : nullptr)
 {
   ListIterator it = list.begin();
   unsigned l = length;
@@ -194,7 +194,7 @@ bool ArrayInstanceImp::deleteProperty(ExecState *exec, const Identifier &propert
     if (index >= length)
       return true;
     if (index < storageLength) {
-      storage[index] = 0;
+      storage[index] = nullptr;
       return true;
     }
   }
@@ -209,7 +209,7 @@ bool ArrayInstanceImp::deletePropertyByIndex(ExecState *exec, unsigned index)
   if (index >= length)
     return true;
   if (index < storageLength) {
-    storage[index] = 0;
+    storage[index] = nullptr;
     return true;
   }
 
@@ -312,7 +312,7 @@ void ArrayInstanceImp::sort(ExecState *exec)
 
     execForCompareByStringForQSort = exec;
     qsort(storage, lengthNotIncludingUndefined, sizeof(ValueImp *), compareByStringForQSort);
-    execForCompareByStringForQSort = 0;
+    execForCompareByStringForQSort = nullptr;
 }
 
 namespace KJS {
@@ -365,7 +365,7 @@ void ArrayInstanceImp::sort(ExecState *exec, Object &compareFunction)
     CompareWithCompareFunctionArguments args(exec, compareFunction.imp());
     compareWithCompareFunctionArguments = &args;
     qsort(storage, lengthNotIncludingUndefined, sizeof(ValueImp *), compareWithCompareFunctionForQSort);
-    compareWithCompareFunctionArguments = 0;
+    compareWithCompareFunctionArguments = nullptr;
 }
 
 unsigned ArrayInstanceImp::pushUndefinedObjectsToEnd(ExecState *exec)
@@ -407,7 +407,7 @@ unsigned ArrayInstanceImp::pushUndefinedObjectsToEnd(ExecState *exec)
 
 // ------------------------------ ArrayPrototypeImp ----------------------------
 
-const ClassInfo ArrayPrototypeImp::info = {"Array", &ArrayInstanceImp::info, &arrayTable, 0};
+const ClassInfo ArrayPrototypeImp::info = {"Array", &ArrayInstanceImp::info, &arrayTable, nullptr};
 
 /* Source for array_object.lut.h
 @begin arrayTable 17

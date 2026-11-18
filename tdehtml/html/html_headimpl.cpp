@@ -175,7 +175,7 @@ void HTMLLinkElementImpl::process()
     TQString type = getAttribute(ATTR_TYPE).string().lower();
     TQString rel = getAttribute(ATTR_REL).string().lower();
 
-    TDEHTMLPart* part = getDocument()->view() ? getDocument()->view()->part() : 0;
+    TDEHTMLPart* part = getDocument()->view() ? getDocument()->view()->part() : nullptr;
 
     // IE extension: location of small icon for locationbar / bookmarks
     // Uses both "shortcut icon" and "icon"
@@ -215,7 +215,7 @@ void HTMLLinkElementImpl::process()
     else if (m_sheet) {
 	// we no longer contain a stylesheet, e.g. perhaps rel or type was changed
 	m_sheet->deref();
-	m_sheet = 0;
+	m_sheet = nullptr;
         m_isCSSSheet = false;
 	getDocument()->updateStyleSelector();
     }
@@ -324,7 +324,7 @@ void HTMLMetaElementImpl::process()
 // -------------------------------------------------------------------------
 
 HTMLScriptElementImpl::HTMLScriptElementImpl(DocumentImpl *doc)
-    : HTMLElementImpl(doc), m_cachedScript(0), m_createdByParser(false), m_evaluated(false)
+    : HTMLElementImpl(doc), m_cachedScript(nullptr), m_createdByParser(false), m_evaluated(false)
 {
 }
 
@@ -385,7 +385,7 @@ void HTMLScriptElementImpl::removedFromDocument()
 
     if (m_cachedScript) {
         m_cachedScript->deref(this);
-        m_cachedScript = 0;
+        m_cachedScript = nullptr;
     }
 }
 
@@ -398,7 +398,7 @@ void HTMLScriptElementImpl::notifyFinished(CachedObject* o)
     TQString   URL    = cs->url().string();
     DOMString script = cs->script();
     cs->deref(this);
-    m_cachedScript = 0;
+    m_cachedScript = nullptr;
 
     evaluateScript(URL, script);
 }
@@ -413,7 +413,7 @@ void HTMLScriptElementImpl::evaluateScript(const TQString &URL, const DOMString 
         KJSProxy *proxy = KJSProxy::proxy(part);
         if (proxy) {
             m_evaluated = true;
-            proxy->evaluate(URL, 0, script.string(), 0);
+            proxy->evaluate(URL, 0, script.string(), nullptr);
             DocumentImpl::updateDocumentsRendering();
         }
     }
@@ -487,7 +487,7 @@ bool HTMLScriptElementImpl::defer() const
 
 void HTMLScriptElementImpl::setDefer(bool defer)
 {
-    setAttribute(ATTR_DEFER, defer ? "" : 0);
+    setAttribute(ATTR_DEFER, defer ? "" : nullptr);
 }
 
 DOMString HTMLScriptElementImpl::src() const
@@ -558,7 +558,7 @@ void HTMLStyleElementImpl::childrenChanged()
 
     DOMString text = "";
 
-    for (NodeImpl *c = firstChild(); c != 0; c = c->nextSibling()) {
+    for (NodeImpl *c = firstChild(); c; c = c->nextSibling()) {
 	if ((c->nodeType() == Node::TEXT_NODE) ||
 	    (c->nodeType() == Node::CDATA_SECTION_NODE) ||
 	    (c->nodeType() == Node::COMMENT_NODE))
@@ -567,7 +567,7 @@ void HTMLStyleElementImpl::childrenChanged()
 
     if (m_sheet) {
         m_sheet->deref();
-        m_sheet = 0;
+        m_sheet = nullptr;
     }
 
     m_loading = false;
@@ -612,7 +612,7 @@ void HTMLTitleElementImpl::childrenChanged()
     HTMLElementImpl::childrenChanged();
 
     m_title = "";
-    for (NodeImpl *c = firstChild(); c != 0; c = c->nextSibling()) {
+    for (NodeImpl *c = firstChild(); c; c = c->nextSibling()) {
 	if ((c->nodeType() == Node::TEXT_NODE) || (c->nodeType() == Node::CDATA_SECTION_NODE))
 	    m_title += c->nodeValue();
     }

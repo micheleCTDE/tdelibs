@@ -33,7 +33,7 @@ tdehtml::MouseEvent::MouseEvent( const char *name, TQMouseEvent *qmouseEvent, in
 : KParts::Event( name ), m_qmouseEvent( qmouseEvent ), m_x( x ), m_y( y ),
   m_url( url ), m_target(target), m_innerNode( innerNode )
 {
-  d = 0;
+  d = nullptr;
   if (innerNode.handle() && innerNode.handle()->renderer())
       innerNode.handle()->renderer()->absolutePosition(m_nodeAbsX, m_nodeAbsY);
 }
@@ -46,7 +46,7 @@ tdehtml::MouseEvent::~MouseEvent()
 long tdehtml::MouseEvent::offset() const
 {
     int offset = 0;
-    DOM::NodeImpl* tempNode = 0;
+    DOM::NodeImpl* tempNode = nullptr;
     int absX, absY;
     absX = absY = 0;
     if (innerNode().handle()->renderer()) {

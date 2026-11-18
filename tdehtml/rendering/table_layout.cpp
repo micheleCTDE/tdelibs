@@ -380,14 +380,14 @@ void AutoTableLayout::recalcColumn( int effCol )
     RenderObject *child = table->firstChild();
     // first we iterate over all rows.
 
-    RenderTableCell *fixedContributor = 0;
-    RenderTableCell *maxContributor = 0;
+    RenderTableCell *fixedContributor = nullptr;
+    RenderTableCell *maxContributor = nullptr;
 
     while ( child ) {
 	if ( child->isTableSection() ) {
 	    RenderTableSection *section = static_cast<RenderTableSection *>(child);
 	    int numRows = section->numRows();
-	    RenderTableCell *last = 0;
+	    RenderTableCell *last = nullptr;
 	    for ( int i = 0; i < numRows; i++ ) {
 		RenderTableCell *cell = section->cellAt( i,  effCol );
 		if ( cell == (RenderTableCell *)-1 )
@@ -458,7 +458,7 @@ void AutoTableLayout::recalcColumn( int effCol )
 	if ( table->style()->htmlHacks()
 	     && (l.maxWidth > l.width.value()) && (fixedContributor != maxContributor)) {
 	    l.width = Length();
-	    fixedContributor = 0;
+	    fixedContributor = nullptr;
 	}
     }
 
@@ -480,7 +480,7 @@ void AutoTableLayout::fullRecalc()
     int nEffCols = table->numEffCols();
     layoutStruct.resize( nEffCols );
     layoutStruct.fill( Layout() );
-    spanCells.fill( 0 );
+    spanCells.fill( nullptr );
 
     RenderObject *child = table->firstChild();
     Length grpWidth;
@@ -543,7 +543,7 @@ static bool shouldScaleColumns(RenderTable* table)
                 cb->style()->width().isVariable() && !cb->isPositioned())
                 cb = cb->containingBlock();
 
-            table = 0;
+            table = nullptr;
             if (cb && cb->isTableCell() &&
                 (cb->style()->width().isVariable() || cb->style()->width().isPercent())) {
                 if (tw.isPercent())
@@ -558,7 +558,7 @@ static bool shouldScaleColumns(RenderTable* table)
             }
         }
         else
-            table = 0;
+            table = nullptr;
     }
     return scale;
 }
@@ -851,10 +851,10 @@ void AutoTableLayout::insertSpanCell( RenderTableCell *cell )
 
 //     tqDebug("inserting span cell %p with span %d", cell, cell->colSpan() );
     int size = spanCells.size();
-    if ( !size || spanCells[size-1] != 0 ) {
+    if ( !size || spanCells[size-1] ) {
 	spanCells.resize( size + 10 );
 	for ( int i = 0; i < 10; i++ )
-	    spanCells[size+i] = 0;
+	    spanCells[size+i] = nullptr;
 	size += 10;
     }
 

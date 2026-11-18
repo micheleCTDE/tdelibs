@@ -28,7 +28,7 @@ class TDEHTMLPrintSettings : public KPrintDialogPage
 {
 	TQ_OBJECT
 public:
-	TDEHTMLPrintSettings(TQWidget *parent = 0, const char *name = 0);
+	TDEHTMLPrintSettings(TQWidget *parent = nullptr, const char *name = nullptr);
 	~TDEHTMLPrintSettings();
 
 	void getOptions(TQMap<TQString,TQString>& opts, bool incldef = false);

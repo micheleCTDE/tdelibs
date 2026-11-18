@@ -34,7 +34,7 @@ namespace tdehtml {
 
     class BidiContext {
     public:
-	BidiContext(unsigned char level, TQChar::Direction embedding, BidiContext *parent = 0, bool override = false);
+	BidiContext(unsigned char level, TQChar::Direction embedding, BidiContext *parent = nullptr, bool override = false);
 	~BidiContext();
 
 	void ref() const;
@@ -54,7 +54,7 @@ namespace tdehtml {
 
     struct BidiRun {
 	BidiRun(int _start, int _stop, RenderObject *_obj, BidiContext *context, TQChar::Direction dir)
-	    :  start( _start ), stop( _stop ), obj( _obj ), box(0), nextRun(0)
+	    :  start( _start ), stop( _stop ), obj( _obj ), box(nullptr), nextRun(nullptr)
 	{
 	    if(dir == TQChar::DirON) dir = context->dir;
 
@@ -123,10 +123,10 @@ public:
 
     inline RenderObject* InlineMinMaxIterator::next()
     {
-        RenderObject* result = 0;
+        RenderObject* result = nullptr;
         bool oldEndOfInline = endOfInline;
         endOfInline = false;
-        while (current != 0 || (current == parent))
+        while (current || (current == parent))
         {
             //kDebug( 6040 ) << "current = " << current;
             if (!oldEndOfInline &&
@@ -159,7 +159,7 @@ public:
                 break;
 
             current = result;
-            result = 0;
+            result = nullptr;
         }
 
         // Update our position.

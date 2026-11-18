@@ -150,36 +150,36 @@ public:
     };
 
     TDEHTMLViewPrivate()
-        : underMouse( 0 ), underMouseNonShared( 0 ), visibleWidgets( 107 )
+        : underMouse( nullptr ), underMouseNonShared( nullptr ), visibleWidgets( 107 )
 #ifndef NO_SMOOTH_SCROLL_HACK
           , dx(0), dy(0), ddx(0), ddy(0), rdx(0), rdy(0), scrolling(false)
 #endif
     {
 #ifndef TDEHTML_NO_CARET
-	m_caretViewContext = 0;
-	m_editorContext = 0;
+	m_caretViewContext = nullptr;
+	m_editorContext = nullptr;
 #endif // TDEHTML_NO_CARET
-        postponed_autorepeat = NULL;
+        postponed_autorepeat = nullptr;
         reset();
         vmode = TQScrollView::Auto;
  	hmode = TQScrollView::Auto;
-        tp=0;
-        paintBuffer=0;
-        vertPaintBuffer=0;
-        formCompletions=0;
+        tp=nullptr;
+        paintBuffer=nullptr;
+        vertPaintBuffer=nullptr;
+        formCompletions=nullptr;
         prevScrollbarVisible = true;
-	tooltip = 0;
+	tooltip = nullptr;
         possibleTripleClick = false;
         emitCompletedAfterRepaint = CSNone;
-	cursor_icon_widget = NULL;
-        m_mouseScrollTimer = 0;
-        m_mouseScrollIndicator = 0;
+	cursor_icon_widget = nullptr;
+        m_mouseScrollTimer = nullptr;
+        m_mouseScrollIndicator = nullptr;
     }
     ~TDEHTMLViewPrivate()
     {
         delete formCompletions;
-        delete tp; tp = 0;
-        delete paintBuffer; paintBuffer =0;
+        delete tp; tp = nullptr;
+        delete paintBuffer; paintBuffer =nullptr;
         delete vertPaintBuffer;
         delete postponed_autorepeat;
         if (underMouse)
@@ -199,10 +199,10 @@ public:
     {
         if (underMouse)
 	    underMouse->deref();
-	underMouse = 0;
+	underMouse = nullptr;
         if (underMouseNonShared)
 	    underMouseNonShared->deref();
-	underMouseNonShared = 0;
+	underMouseNonShared = nullptr;
         linkPressed = false;
         useSlowRepaints = false;
 	tabMovePending = false;
@@ -236,7 +236,7 @@ public:
 	isDoubleClick = false;
 	scrollingSelf = false;
         delete postponed_autorepeat;
-        postponed_autorepeat = NULL;
+        postponed_autorepeat = nullptr;
 	layoutTimerId = 0;
         repaintTimerId = 0;
         scrollTimerId = 0;
@@ -536,7 +536,7 @@ TDEHTMLView::~TDEHTMLView()
         if (doc)
             doc->detach();
     }
-    delete d; d = 0;
+    delete d; d = nullptr;
 }
 
 void TDEHTMLView::init()
@@ -695,7 +695,7 @@ void TDEHTMLView::drawContents( TQPainter *p, int ex, int ey, int ew, int eh )
             if ( !rw->isFrame() && ((g.top() > pt.y()+eh) || (g.bottom() <= pt.y()) ||
                                     (g.right() <= pt.x()) || (g.left() > pt.x()+ew) ))
                 continue;
-            RenderLayer* rl = rw->needsMask() ? rw->enclosingStackingContext() : 0;
+            RenderLayer* rl = rw->needsMask() ? rw->enclosingStackingContext() : nullptr;
             TQRegion mask = rl ? rl->getMask() : TQRegion();
             if (!mask.isNull()) {
                 TQPoint o(0,0);
@@ -808,8 +808,8 @@ void TDEHTMLView::layout()
         d->layoutSchedulingEnabled=false;
 
         // the reference object for the overflow property on canvas
-        RenderObject * ref = 0;
-        RenderObject* root = document->documentElement() ? document->documentElement()->renderer() : 0;
+        RenderObject * ref = nullptr;
+        RenderObject* root = document->documentElement() ? document->documentElement()->renderer() : nullptr;
 
         if (document->isHTMLDocument()) {
              NodeImpl *body = static_cast<HTMLDocumentImpl*>(document)->body();
@@ -985,7 +985,7 @@ void TDEHTMLView::viewportMousePressEvent( TQMouseEvent *_mouse )
             p.drawPixmap( 32, 16, icon );
             p.drawEllipse( 23, 23, 2, 2 );
 
-            d->m_mouseScrollIndicator = new TQWidget( this, 0 );
+            d->m_mouseScrollIndicator = new TQWidget( this, nullptr );
             d->m_mouseScrollIndicator->setFixedSize( 48, 48 );
             d->m_mouseScrollIndicator->setPaletteBackgroundPixmap( pixmap );
         }
@@ -1032,7 +1032,7 @@ void TDEHTMLView::viewportMousePressEvent( TQMouseEvent *_mouse )
     }
     else if ( d->m_mouseScrollTimer ) {
         delete d->m_mouseScrollTimer;
-        d->m_mouseScrollTimer = 0;
+        d->m_mouseScrollTimer = nullptr;
 
         if ( d->m_mouseScrollIndicator )
             d->m_mouseScrollIndicator->hide();
@@ -1045,7 +1045,7 @@ void TDEHTMLView::viewportMousePressEvent( TQMouseEvent *_mouse )
     bool swallowEvent = dispatchMouseEvent(EventImpl::MOUSEDOWN_EVENT,mev.innerNode.handle(),mev.innerNonSharedNode.handle(),true,
                                            d->clickCount,_mouse,true,DOM::NodeImpl::MousePress);
 
-    tdehtml::RenderObject* r = mev.innerNode.handle() ? mev.innerNode.handle()->renderer() : 0;
+    tdehtml::RenderObject* r = mev.innerNode.handle() ? mev.innerNode.handle()->renderer() : nullptr;
     if (r && r->isWidget())
 	_mouse->ignore();
 
@@ -1085,7 +1085,7 @@ void TDEHTMLView::viewportMouseDoubleClickEvent( TQMouseEvent *_mouse )
     bool swallowEvent = dispatchMouseEvent(EventImpl::MOUSEDOWN_EVENT,mev.innerNode.handle(),mev.innerNonSharedNode.handle(),true,
                                            d->clickCount,_mouse,true,DOM::NodeImpl::MouseDblClick);
 
-    tdehtml::RenderObject* r = mev.innerNode.handle() ? mev.innerNode.handle()->renderer() : 0;
+    tdehtml::RenderObject* r = mev.innerNode.handle() ? mev.innerNode.handle()->renderer() : nullptr;
     if (r && r->isWidget())
 	_mouse->ignore();
 
@@ -1191,8 +1191,8 @@ void TDEHTMLView::viewportMouseMoveEvent( TQMouseEvent * _mouse )
         forwardPeripheralEvent(static_cast<tdehtml::RenderWidget*>(fn->renderer()), _mouse, xm, ym);
     }
 
-    tdehtml::RenderObject* r = mev.innerNode.handle() ? mev.innerNode.handle()->renderer() : 0;
-    tdehtml::RenderStyle* style = (r && r->style()) ? r->style() : 0;
+    tdehtml::RenderObject* r = mev.innerNode.handle() ? mev.innerNode.handle()->renderer() : nullptr;
+    tdehtml::RenderStyle* style = (r && r->style()) ? r->style() : nullptr;
     TQCursor c;
     bool mailtoCursor = false;
     bool newWindowCursor = false;
@@ -1269,18 +1269,18 @@ void TDEHTMLView::viewportMouseMoveEvent( TQMouseEvent * _mouse )
 
     if ( ( mailtoCursor || newWindowCursor ) && isVisible() && hasFocus() ) {
 #ifdef TQ_WS_X11
-        TQPixmap icon_pixmap = TDEGlobal::iconLoader()->loadIcon( mailtoCursor ? "mail_generic" : "window-new", TDEIcon::Small, 0, TDEIcon::DefaultState, 0, true );
+        TQPixmap icon_pixmap = TDEGlobal::iconLoader()->loadIcon( mailtoCursor ? "mail_generic" : "window-new", TDEIcon::Small, 0, TDEIcon::DefaultState, nullptr, true );
 
         if (d->cursor_icon_widget) {
             const TQPixmap *pm = d->cursor_icon_widget->backgroundPixmap();
             if (!pm || pm->serialNumber()!=icon_pixmap.serialNumber()) {
                 delete d->cursor_icon_widget;
-                d->cursor_icon_widget = 0;
+                d->cursor_icon_widget = nullptr;
             }
         }
 
         if( !d->cursor_icon_widget ) {
-            d->cursor_icon_widget = new TQWidget( NULL, NULL, WX11BypassWM );
+            d->cursor_icon_widget = new TQWidget( nullptr, nullptr, WX11BypassWM );
             XSetWindowAttributes attr;
             attr.save_under = True;
             XChangeWindowAttributes( tqt_xdisplay(), d->cursor_icon_widget->winId(), CWSaveUnder, &attr );
@@ -1345,7 +1345,7 @@ void TDEHTMLView::viewportMouseReleaseEvent( TQMouseEvent * _mouse )
             forwardPeripheralEvent(static_cast<tdehtml::RenderWidget*>(fn->renderer()), _mouse, xm, ym);
         }
 
-        tdehtml::RenderObject* r = mev.innerNode.handle() ? mev.innerNode.handle()->renderer() : 0;
+        tdehtml::RenderObject* r = mev.innerNode.handle() ? mev.innerNode.handle()->renderer() : nullptr;
         if (r && r->isWidget())
             _mouse->ignore();
     }
@@ -1402,7 +1402,7 @@ bool TDEHTMLView::dispatchKeyEvent( TQKeyEvent *_ke )
             if( !ret && d->postponed_autorepeat )
                 keyPressEvent( d->postponed_autorepeat );
             delete d->postponed_autorepeat;
-            d->postponed_autorepeat = NULL;
+            d->postponed_autorepeat = nullptr;
             return ret;
         }
     }
@@ -1412,7 +1412,7 @@ bool TDEHTMLView::dispatchKeyEvent( TQKeyEvent *_ke )
         // a keypress after them (e.g. due to TQAccel)
         if ( d->postponed_autorepeat ) {
             delete d->postponed_autorepeat;
-            d->postponed_autorepeat = 0;
+            d->postponed_autorepeat = nullptr;
         }
 
         if( !_ke->isAutoRepeat()) {
@@ -2108,7 +2108,7 @@ bool TDEHTMLView::focusNextPrevNode(bool next)
     // emit events in that case..
     if (oldFocusNode && oldFocusNode->renderer() &&
         !oldFocusNode->renderer()->parent()) {
-        doc->setFocusNode(0);
+        doc->setFocusNode(nullptr);
         return true;
     }
 
@@ -2126,9 +2126,9 @@ bool TDEHTMLView::focusNextPrevNode(bool next)
 
 	if (!toFocus && oldFocusNode)
 	    if (next)
-		toFocus = doc->nextFocusNode(NULL);
+		toFocus = doc->nextFocusNode(nullptr);
 	    else
-		toFocus = doc->previousFocusNode(NULL);
+		toFocus = doc->previousFocusNode(nullptr);
 
 	while (toFocus && toFocus != oldFocusNode)
 	{
@@ -2160,9 +2160,9 @@ bool TDEHTMLView::focusNextPrevNode(bool next)
 
 	    if (!toFocus && oldFocusNode)
 		if (next)
-		    toFocus = doc->nextFocusNode(NULL);
+		    toFocus = doc->nextFocusNode(nullptr);
 		else
-		    toFocus = doc->previousFocusNode(NULL);
+		    toFocus = doc->previousFocusNode(nullptr);
 	}
 
 	d->scrollBarMoved = false;
@@ -2177,7 +2177,7 @@ bool TDEHTMLView::focusNextPrevNode(bool next)
 	return true;
     }
 
-    NodeImpl *newFocusNode = NULL;
+    NodeImpl *newFocusNode = nullptr;
 
     if (d->tabMovePending && next != d->lastTabbingDirection)
     {
@@ -2256,8 +2256,8 @@ bool TDEHTMLView::focusNextPrevNode(bool next)
 void TDEHTMLView::displayAccessKeys()
 {
     TQValueVector< TQChar > taken;
-    displayAccessKeys( NULL, this, taken, false );
-    displayAccessKeys( NULL, this, taken, true );
+    displayAccessKeys( nullptr, this, taken, false );
+    displayAccessKeys( nullptr, this, taken, true );
 }
 
 void TDEHTMLView::displayAccessKeys( TDEHTMLView* caller, TDEHTMLView* origview, TQValueVector< TQChar >& taken, bool use_fallbacks )
@@ -2265,7 +2265,7 @@ void TDEHTMLView::displayAccessKeys( TDEHTMLView* caller, TDEHTMLView* origview,
     TQMap< ElementImpl*, TQChar > fallbacks;
     if( use_fallbacks )
         fallbacks = buildFallbackAccessKeys();
-    for( NodeImpl* n = m_part->xmlDocImpl(); n != NULL; n = n->traverseNextNode()) {
+    for( NodeImpl* n = m_part->xmlDocImpl(); n; n = n->traverseNextNode()) {
         if( n->isElementNode()) {
             ElementImpl* en = static_cast< ElementImpl* >( n );
             DOMString s = en->getAttribute( ATTR_ACCESSKEY );
@@ -2282,7 +2282,7 @@ void TDEHTMLView::displayAccessKeys( TDEHTMLView* caller, TDEHTMLView* origview,
             }
             if( !accesskey.isNull()) {
 	        TQRect rec=en->getRect();
-	        TQLabel *lab=new TQLabel(accesskey,viewport(),0,(WFlags)WDestructiveClose);
+	        TQLabel *lab=new TQLabel(accesskey,viewport(),nullptr,(WFlags)WDestructiveClose);
 	        connect( origview, TQ_SIGNAL(hideAccessKeys()), lab, TQ_SLOT(close()) );
 	        connect( this, TQ_SIGNAL(repaintAccessKeys()), lab, TQ_SLOT(repaint()));
 	        lab->setPalette(TQToolTip::palette());
@@ -2302,7 +2302,7 @@ void TDEHTMLView::displayAccessKeys( TDEHTMLView* caller, TDEHTMLView* origview,
         return;
     TQPtrList<KParts::ReadOnlyPart> frames = m_part->frames();
     for( TQPtrListIterator<KParts::ReadOnlyPart> it( frames );
-         it != NULL;
+         it;
          ++it ) {
         if( !(*it)->inherits( "TDEHTMLPart" ))
             continue;
@@ -2356,7 +2356,7 @@ bool TDEHTMLView::focusNodeWithAccessKey( TQChar c, TDEHTMLView* caller )
     if( !node ) {
         TQPtrList<KParts::ReadOnlyPart> frames = m_part->frames();
         for( TQPtrListIterator<KParts::ReadOnlyPart> it( frames );
-             it != NULL;
+             it;
              ++it ) {
             if( !(*it)->inherits( "TDEHTMLPart" ))
                 continue;
@@ -2370,7 +2370,7 @@ bool TDEHTMLView::focusNodeWithAccessKey( TQChar c, TDEHTMLView* caller )
             && m_part->parentPart()->view() != caller
             && m_part->parentPart()->view()->focusNodeWithAccessKey( c, this ))
             return true;
-        if( caller == NULL ) { // the active frame (where the accesskey was pressed)
+        if( !caller ) { // the active frame (where the accesskey was pressed)
             TQMap< ElementImpl*, TQChar > fallbacks = buildFallbackAccessKeys();
             for( TQMap< ElementImpl*, TQChar >::ConstIterator it = fallbacks.begin();
                  it != fallbacks.end();
@@ -2380,7 +2380,7 @@ bool TDEHTMLView::focusNodeWithAccessKey( TQChar c, TDEHTMLView* caller )
                     break;
                 }
         }
-        if( node == NULL )
+        if( !node )
             return false;
     }
 
@@ -2412,10 +2412,10 @@ bool TDEHTMLView::focusNodeWithAccessKey( TQChar c, TDEHTMLView* caller )
         TQFocusEvent::setReason( TQFocusEvent::Shortcut );
         m_part->xmlDocImpl()->setFocusNode(node);
         TQFocusEvent::resetReason();
-        if( node != NULL && node->hasOneRef()) // deleted, only held by guard
+        if( node && node->hasOneRef()) // deleted, only held by guard
             return true;
         emit m_part->nodeActivated(Node(node));
-        if( node != NULL && node->hasOneRef())
+        if( node && node->hasOneRef())
             return true;
     }
 
@@ -2445,7 +2445,7 @@ static TQString getElementText( NodeImpl* start, bool after )
 {
     TQString ret;             // nextSibling(), to go after e.g. </select>
     for( NodeImpl* n = after ? start->nextSibling() : start->traversePreviousNode();
-         n != NULL;
+         n;
          n = after ? n->traverseNextNode() : n->traversePreviousNode()) {
         if( n->isTextNode()) {
             if( after )
@@ -2496,7 +2496,7 @@ static TQMap< NodeImpl*, TQString > buildLabels( NodeImpl* start )
 {
     TQMap< NodeImpl*, TQString > ret;
     for( NodeImpl* n = start;
-         n != NULL;
+         n;
          n = n->traverseNextNode()) {
         if( n->id() == ID_LABEL ) {
             HTMLLabelElementImpl* label = static_cast< HTMLLabelElementImpl* >( n );
@@ -2523,13 +2523,13 @@ TQMap< ElementImpl*, TQChar > TDEHTMLView::buildFallbackAccessKeys() const
     TQValueList< AccessKeyData > data;
     TQMap< NodeImpl*, TQString > labels = buildLabels( m_part->xmlDocImpl());
     for( NodeImpl* n = m_part->xmlDocImpl();
-         n != NULL;
+         n;
          n = n->traverseNextNode()) {
         if( n->isElementNode()) {
             ElementImpl* element = static_cast< ElementImpl* >( n );
             if( element->getAttribute( ATTR_ACCESSKEY ).length() == 1 )
                 continue; // has accesskey set, ignore
-            if( element->renderer() == NULL )
+            if( !element->renderer() )
                 continue; // not visible
             TQString text;
             TQString url;
@@ -2648,7 +2648,7 @@ TQMap< ElementImpl*, TQChar > TDEHTMLView::buildFallbackAccessKeys() const
     for( char c = '0'; c <= '9'; ++c )
         keys << c;
     for( NodeImpl* n = m_part->xmlDocImpl();
-         n != NULL;
+         n;
          n = n->traverseNextNode()) {
         if( n->isElementNode()) {
             ElementImpl* en = static_cast< ElementImpl* >( n );
@@ -2949,7 +2949,7 @@ void TDEHTMLView::print(bool quick)
         root->setPagedMode(false);
         root->setStaticMode(false);
         d->paged = false;
-        tdehtml::setPrintPainter( 0 );
+        tdehtml::setPrintPainter( nullptr );
         setMediaType( oldMediaType );
         m_part->xmlDocImpl()->setPaintDevice( this );
         m_part->xmlDocImpl()->styleSelector()->computeFontSizes(m_part->xmlDocImpl()->paintDeviceMetrics(), m_part->zoomFactor());
@@ -3181,7 +3181,7 @@ bool TDEHTMLView::dispatchMouseEvent(int eventId, DOM::NodeImpl *targetNode,
 
         // ### this code sucks. we should save the oldUnder instead of calculating
         // it again. calculating is expensive! (Dirk)
-        NodeImpl *oldUnder = 0;
+        NodeImpl *oldUnder = nullptr;
 	if (d->prevMouseX >= 0 && d->prevMouseY >= 0) {
 	    NodeImpl::MouseEvent mev( _mouse->stateAfter(), static_cast<NodeImpl::MouseEventType>(mouseEventType));
 	    m_part->xmlDocImpl()->prepareMouseEvent( true, d->prevMouseX, d->prevMouseY, &mev );
@@ -3233,7 +3233,7 @@ bool TDEHTMLView::dispatchMouseEvent(int eventId, DOM::NodeImpl *targetNode,
 						true,cancelable,m_part->xmlDocImpl()->defaultView(),
 						detail,screenX,screenY,clientX,clientY,pageX, pageY,
 						ctrlKey,altKey,shiftKey,metaKey,
-						button,0, _mouse, dblclick );
+						button,nullptr, _mouse, dblclick );
         me->ref();
         targetNode->dispatchEvent(me,exceptioncode,true);
 	bool defaultHandled = me->defaultHandled();
@@ -3251,7 +3251,7 @@ bool TDEHTMLView::dispatchMouseEvent(int eventId, DOM::NodeImpl *targetNode,
             if (nodeImpl && nodeImpl->isMouseFocusable())
                 m_part->xmlDocImpl()->setFocusNode(nodeImpl);
             else if (!nodeImpl || !nodeImpl->focused())
-                m_part->xmlDocImpl()->setFocusNode(0);
+                m_part->xmlDocImpl()->setFocusNode(nullptr);
         }
     }
 
@@ -3341,7 +3341,7 @@ void TDEHTMLView::focusInEvent( TQFocusEvent *e )
 #ifndef TDEHTML_NO_TYPE_AHEAD_FIND
     m_part->enableFindAheadActions( true );
 #endif
-    DOM::NodeImpl* fn = m_part->xmlDocImpl() ? m_part->xmlDocImpl()->focusNode() : 0;
+    DOM::NodeImpl* fn = m_part->xmlDocImpl() ? m_part->xmlDocImpl()->focusNode() : nullptr;
     if (fn && fn->renderer() && fn->renderer()->isWidget() &&
         (e->reason() != TQFocusEvent::Mouse) &&
         static_cast<tdehtml::RenderWidget*>(fn->renderer())->widget())
@@ -3724,7 +3724,7 @@ void TDEHTMLView::ensureNodeHasFocus(NodeImpl *node)
   if (node->focused()) return;
 
   // Find first ancestor whose "user-input" is "enabled"
-  NodeImpl *firstAncestor = 0;
+  NodeImpl *firstAncestor = nullptr;
   while (node) {
     if (node->renderer()
        && node->renderer()->style()->userInput() != UI_ENABLED)
@@ -3733,7 +3733,7 @@ void TDEHTMLView::ensureNodeHasFocus(NodeImpl *node)
     node = node->parentNode();
   }/*wend*/
 
-  if (!node) firstAncestor = 0;
+  if (!node) firstAncestor = nullptr;
 
   DocumentImpl *doc = m_part->xmlDocImpl();
   // ensure that embedded widgets don't lose their focus
@@ -4112,7 +4112,7 @@ bool TDEHTMLView::moveCaretTo(NodeImpl *node, long offset, bool clearSel)
 {
   if (!node) return false;
   ElementImpl *baseElem = determineBaseElement(node);
-  RenderFlow *base = static_cast<RenderFlow *>(baseElem ? baseElem->renderer() : 0);
+  RenderFlow *base = static_cast<RenderFlow *>(baseElem ? baseElem->renderer() : nullptr);
   if (!node) return false;
 
   // need to find out the node's inline box. If there is none, this function
@@ -4142,7 +4142,7 @@ bool TDEHTMLView::moveCaretTo(NodeImpl *node, long offset, bool clearSel)
 #endif
     } else {	// box has no associated element -> do not use
       // this case should actually never happen.
-      box = 0;
+      box = nullptr;
       kdError(6200) << "Box contains no node! Crash imminent" << endl;
     }/*end if*/
   }
@@ -4177,7 +4177,7 @@ bool TDEHTMLView::moveCaretTo(NodeImpl *node, long offset, bool clearSel)
   // also, then two caretPositionChanged signals with a null Node are
   // emitted in series.
   if (posChanged) {
-    m_part->emitCaretPositionChanged(visible_caret ? node : 0, offset);
+    m_part->emitCaretPositionChanged(visible_caret ? node : nullptr, offset);
   }/*end if*/
 
   return selChanged;
@@ -4395,7 +4395,7 @@ void TDEHTMLView::moveCaretBy(bool next, CaretMovement cmv, int count)
     }/*end if*/
 //kdDebug(6200) << "movecaret" << endl;
   }/*wend*/
-  CaretBox *hintBox = 0;	// make gcc uninit warning disappear
+  CaretBox *hintBox = nullptr;	// make gcc uninit warning disappear
   if (!it.isEnd()) {
     NodeImpl *node = caretNodeRef.handle();
     hintBox = it.caretBox();

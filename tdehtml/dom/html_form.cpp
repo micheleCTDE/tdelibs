@@ -85,7 +85,7 @@ bool HTMLButtonElement::disabled() const
 
 void HTMLButtonElement::setDisabled( bool _disabled )
 {
-    if (impl) static_cast<ElementImpl*>(impl)->setAttribute(ATTR_DISABLED, _disabled ? "" : 0);
+    if (impl) static_cast<ElementImpl*>(impl)->setAttribute(ATTR_DISABLED, _disabled ? "" : nullptr);
 }
 
 DOMString HTMLButtonElement::name() const
@@ -348,7 +348,7 @@ bool HTMLInputElement::defaultChecked() const
 void HTMLInputElement::setDefaultChecked( bool _defaultChecked )
 {
     if(impl)
-	((ElementImpl *)impl)->setAttribute(ATTR_CHECKED, _defaultChecked ? "" : 0);
+	((ElementImpl *)impl)->setAttribute(ATTR_CHECKED, _defaultChecked ? "" : nullptr);
 }
 
 HTMLFormElement HTMLInputElement::form() const
@@ -434,7 +434,7 @@ void HTMLInputElement::setDisabled( bool _disabled )
 {
     if(impl)
     {
-	((ElementImpl *)impl)->setAttribute(ATTR_DISABLED, _disabled ? "" : 0);
+	((ElementImpl *)impl)->setAttribute(ATTR_DISABLED, _disabled ? "" : nullptr);
     }
 }
 
@@ -472,7 +472,7 @@ bool HTMLInputElement::readOnly() const
 void HTMLInputElement::setReadOnly( bool _readOnly )
 {
     if(impl)
-	static_cast<ElementImpl*>(impl)->setAttribute(ATTR_READONLY, _readOnly ? "" : 0);
+	static_cast<ElementImpl*>(impl)->setAttribute(ATTR_READONLY, _readOnly ? "" : nullptr);
 }
 
 /* The next two are provided for backwards compatibility. */
@@ -762,7 +762,7 @@ bool HTMLOptGroupElement::disabled() const
 void HTMLOptGroupElement::setDisabled( bool _disabled )
 {
     if(impl)
-	static_cast<ElementImpl*>(impl)->setAttribute(ATTR_DISABLED, _disabled ? "" : 0);
+	static_cast<ElementImpl*>(impl)->setAttribute(ATTR_DISABLED, _disabled ? "" : nullptr);
 }
 
 DOMString HTMLOptGroupElement::label() const
@@ -861,7 +861,7 @@ bool HTMLSelectElement::disabled() const
 
 void HTMLSelectElement::setDisabled( bool _disabled )
 {
-    if(impl) static_cast<ElementImpl*>(impl)->setAttribute(ATTR_DISABLED, _disabled ? "" : 0);
+    if(impl) static_cast<ElementImpl*>(impl)->setAttribute(ATTR_DISABLED, _disabled ? "" : nullptr);
 }
 
 
@@ -873,7 +873,7 @@ bool HTMLSelectElement::multiple() const
 
 void HTMLSelectElement::setMultiple( bool _multiple )
 {
-    if(impl) static_cast<ElementImpl*>(impl)->setAttribute(ATTR_MULTIPLE, _multiple ? "" : 0);
+    if(impl) static_cast<ElementImpl*>(impl)->setAttribute(ATTR_MULTIPLE, _multiple ? "" : nullptr);
 }
 
 DOMString HTMLSelectElement::name() const
@@ -1022,7 +1022,7 @@ bool HTMLTextAreaElement::disabled() const
 
 void HTMLTextAreaElement::setDisabled( bool _disabled )
 {
-    if(impl) static_cast<ElementImpl*>(impl)->setAttribute(ATTR_DISABLED, _disabled ? "" : 0);
+    if(impl) static_cast<ElementImpl*>(impl)->setAttribute(ATTR_DISABLED, _disabled ? "" : nullptr);
 }
 
 DOMString HTMLTextAreaElement::name() const
@@ -1044,7 +1044,7 @@ bool HTMLTextAreaElement::readOnly() const
 
 void HTMLTextAreaElement::setReadOnly( bool _readOnly )
 {
-    if(impl) static_cast<ElementImpl*>(impl)->setAttribute(ATTR_READONLY, _readOnly ? "" : 0);
+    if(impl) static_cast<ElementImpl*>(impl)->setAttribute(ATTR_READONLY, _readOnly ? "" : nullptr);
 }
 
 long HTMLTextAreaElement::rows() const
@@ -1191,7 +1191,7 @@ bool HTMLOptionElement::defaultSelected() const
 
 void HTMLOptionElement::setDefaultSelected( bool _defaultSelected )
 {
-    if(impl) static_cast<ElementImpl*>(impl)->setAttribute(ATTR_SELECTED, _defaultSelected ? "" : 0);
+    if(impl) static_cast<ElementImpl*>(impl)->setAttribute(ATTR_SELECTED, _defaultSelected ? "" : nullptr);
 }
 
 DOMString HTMLOptionElement::text() const
@@ -1219,7 +1219,7 @@ bool HTMLOptionElement::disabled() const
 
 void HTMLOptionElement::setDisabled( bool _disabled )
 {
-    if(impl) static_cast<ElementImpl*>(impl)->setAttribute(ATTR_DISABLED, _disabled ? "" : 0);
+    if(impl) static_cast<ElementImpl*>(impl)->setAttribute(ATTR_DISABLED, _disabled ? "" : nullptr);
 }
 
 DOMString HTMLOptionElement::label() const

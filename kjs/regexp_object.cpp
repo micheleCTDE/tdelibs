@@ -38,7 +38,7 @@ using namespace KJS;
 
 // ECMA 15.9.4
 
-const ClassInfo RegExpPrototypeImp::info = {"RegExp", 0, 0, 0};
+const ClassInfo RegExpPrototypeImp::info = {"RegExp", nullptr, nullptr, nullptr};
 
 RegExpPrototypeImp::RegExpPrototypeImp(ExecState *exec,
                                        ObjectPrototypeImp *objProto,
@@ -120,7 +120,7 @@ Value RegExpProtoFuncImp::call(ExecState *exec, Object &thisObj, const List &arg
     int **ovector = regExpObj->registerRegexp( re, s.value() );
 
     re->prepareMatch(s.value());
-    str = re->match(s.value(), i, 0L, ovector);
+    str = re->match(s.value(), i, nullptr, ovector);
     re->doneMatch();
     regExpObj->setSubPatterns(re->subPatterns());
 
@@ -171,10 +171,10 @@ Value RegExpProtoFuncImp::call(ExecState *exec, Object &thisObj, const List &arg
 
 // ------------------------------ RegExpImp ------------------------------------
 
-const ClassInfo RegExpImp::info = {"RegExp", 0, 0, 0};
+const ClassInfo RegExpImp::info = {"RegExp", nullptr, nullptr, nullptr};
 
 RegExpImp::RegExpImp(RegExpPrototypeImp *regexpProto)
-  : ObjectImp(regexpProto), reg(0L)
+  : ObjectImp(regexpProto), reg(nullptr)
 {
 }
 
@@ -206,7 +206,7 @@ RegExpObjectImp::RegExpObjectImp(ExecState * /*exec*/,
                                  FunctionPrototypeImp *funcProto,
                                  RegExpPrototypeImp *regProto)
 
-  : InternalFunctionImp(funcProto), lastOvector(0L), lastNrSubPatterns(0)
+  : InternalFunctionImp(funcProto), lastOvector(nullptr), lastNrSubPatterns(0)
 {
   Value protect(this);
   // ECMA 15.10.5.1 RegExp.prototype
@@ -225,7 +225,7 @@ int **RegExpObjectImp::registerRegexp( const RegExp* re, const UString& s )
 {
   lastString = s;
   delete [] lastOvector;
-  lastOvector = 0;
+  lastOvector = nullptr;
   lastNrSubPatterns = re->subPatterns();
   return &lastOvector;
 }
@@ -300,7 +300,7 @@ RegExp* RegExpObjectImp::makeEngine(ExecState *exec, const UString &p, const Val
         Object err = Error::create(exec, SyntaxError,
                     "Invalid regular expression flags");
         exec->setException(err);
-        return 0;
+        return nullptr;
       }
     }
   }
@@ -323,7 +323,7 @@ RegExp* RegExpObjectImp::makeEngine(ExecState *exec, const UString &p, const Val
                                "Invalid regular expression");
     exec->setException(err);
     delete re;
-    return 0;
+    return nullptr;
   }
   return re;
 }
