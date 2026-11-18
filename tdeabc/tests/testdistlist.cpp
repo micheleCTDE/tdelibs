@@ -15,7 +15,7 @@ using namespace TDEABC;
 
 static const TDECmdLineOptions options[] =
 {
-  {"list <listname>", I18N_NOOP("Show distribution list with name <listname>"), 0},
+  {"list <listname>", I18N_NOOP("Show distribution list with name <listname>"), nullptr},
   TDECmdLineLastOption
 };
 
@@ -46,7 +46,7 @@ int main(int argc,char **argv)
   }
 
   DistributionListEditor *editor =
-      new DistributionListEditor( StdAddressBook::self(), 0 );
+      new DistributionListEditor( StdAddressBook::self(), nullptr );
 
   editor->show();
   app.setMainWidget(editor);

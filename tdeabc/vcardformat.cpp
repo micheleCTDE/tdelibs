@@ -39,7 +39,7 @@ bool VCardFormat::load( AddressBook *addressBook, const TQString &fileName )
   TQFile f( fileName );
   if ( !f.open( IO_ReadOnly ) ) return false;
   
-  bool result = mImpl->loadAll( addressBook, 0, &f );
+  bool result = mImpl->loadAll( addressBook, nullptr, &f );
   
   f.close();
   
@@ -51,7 +51,7 @@ bool VCardFormat::save( AddressBook *addressBook, const TQString &fileName )
   TQFile f( fileName );
   if ( !f.open( IO_WriteOnly ) ) return false;
   
-  mImpl->saveAll( addressBook, 0, &f );
+  mImpl->saveAll( addressBook, nullptr, &f );
   
   f.close();
   

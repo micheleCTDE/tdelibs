@@ -206,7 +206,7 @@ class KABC_EXPORT VCard21ParserImpl
 public:
   VCard21ParserImpl();
   virtual ~VCard21ParserImpl();
-  static VCard21ParserImpl *parseVCard(const TQString& vc, int *err = NULL);
+  static VCard21ParserImpl *parseVCard(const TQString& vc, int *err = nullptr);
   TQString getValue(const TQString& name, const TQString& qualifier);
   TQString getValue(const TQString& name);
   TQStringList getValues(const TQString& name, const TQString& qualifier);

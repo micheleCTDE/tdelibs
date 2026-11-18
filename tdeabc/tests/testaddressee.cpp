@@ -15,8 +15,8 @@ using namespace TDEABC;
 
 static const TDECmdLineOptions options[] =
 {
-  { "save", "", 0 },
-  { "number", "", 0 },
+  { "save", "", nullptr },
+  { "number", "", nullptr },
   TDECmdLineLastOption
 };
 

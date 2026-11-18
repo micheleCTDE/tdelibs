@@ -907,7 +907,7 @@ VCardLine VCardTool::createAgent( VCard::Version version, const Agent &agent )
   VCardLine line( "AGENT" );
 
   if ( agent.isIntern() ) {
-    if ( agent.addressee() != 0 ) {
+    if ( agent.addressee() ) {
       Addressee::List list;
       list.append( *agent.addressee() );
 

@@ -47,7 +47,7 @@ using namespace TDEABC;
 LdapConfigWidget::LdapConfigWidget( TQWidget* parent,
   const char* name, WFlags fl ) : TQWidget( parent, name, fl )
 {
-  mProg = 0;
+  mProg = nullptr;
   mFlags = 0;
   mainLayout = new TQGridLayout( this, 12, 4, 0,
       KDialog::spacingHint() );
@@ -57,7 +57,7 @@ LdapConfigWidget::LdapConfigWidget( int flags, TQWidget* parent,
   const char* name, WFlags fl ) : TQWidget( parent, name, fl )
 {
   mFlags = flags;
-  mProg = 0;
+  mProg = nullptr;
   mainLayout = new TQGridLayout( this, 12, 4, 0,
       KDialog::spacingHint() );
   initWidget();
@@ -71,11 +71,11 @@ void LdapConfigWidget::initWidget()
 {
   TQLabel *label;
 
-  mUser = mPassword = mHost = mDn = mBindDN = mRealm = mFilter = 0;
-  mPort = mVer = mTimeLimit = mSizeLimit = 0;
-  mAnonymous = mSimple = mSASL = mSecNO = mSecTLS = mSecSSL = 0;
-  mEditButton =  mQueryMech = 0;
-  mMech = 0;
+  mUser = mPassword = mHost = mDn = mBindDN = mRealm = mFilter = nullptr;
+  mPort = mVer = mTimeLimit = mSizeLimit = nullptr;
+  mAnonymous = mSimple = mSASL = mSecNO = mSecTLS = mSecSSL = nullptr;
+  mEditButton =  mQueryMech = nullptr;
+  mMech = nullptr;
   int row = 0;
   int col;
   
@@ -298,8 +298,8 @@ void LdapConfigWidget::sendQuery()
   connect( job, TQ_SIGNAL( result( TDEIO::Job* ) ),
     this, TQ_SLOT( loadResult( TDEIO::Job* ) ) );
 
-  if ( mProg == NULL )
-    mProg = new KProgressDialog( this, 0, i18n("LDAP Query"), _url.prettyURL(), true );
+  if ( !mProg )
+    mProg = new KProgressDialog( this, nullptr, i18n("LDAP Query"), _url.prettyURL(), true );
   else
     mProg->setLabel( _url.prettyURL() );
   mProg->progressBar()->setValue( 0 );
@@ -499,7 +499,7 @@ TQString LdapConfigWidget::filter() const
 
 void LdapConfigWidget::setMech( const TQString &mech )
 {
-  if ( mMech == 0 ) return;
+  if ( !mMech ) return;
   if ( !mech.isEmpty() ) {
     int i = 0;
     while ( i < mMech->count() ) {
@@ -613,7 +613,7 @@ void LdapConfigWidget::setFlags( int flags )
   TQWidget *widget;
 
   obj = ch2.first();
-  while ( obj != 0 ) {
+  while ( obj ) {
     widget = dynamic_cast<TQWidget*> (obj);
     if ( widget && widget->parent() == this ) {
       mainLayout->remove( widget );

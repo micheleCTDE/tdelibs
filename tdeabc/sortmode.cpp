@@ -25,13 +25,13 @@
 using namespace TDEABC;
 
 NameSortMode::NameSortMode()
- : mNameType( FormattedName ), mAscendingOrder( true ), d( 0 )
+ : mNameType( FormattedName ), mAscendingOrder( true ), d( nullptr )
 {
   mNameType = FormattedName;
 }
 
 NameSortMode::NameSortMode( NameType type, bool ascending )
-  : mNameType( type ), mAscendingOrder( ascending ), d( 0 )
+  : mNameType( type ), mAscendingOrder( ascending ), d( nullptr )
 {
 }
 
@@ -61,7 +61,7 @@ bool NameSortMode::lesser( const TDEABC::Addressee &first, const TDEABC::Address
 }
 
 FieldSortMode::FieldSortMode( TDEABC::Field *field, bool ascending )
-  : mField( field ), mAscendingOrder( ascending ), d( 0 )
+  : mField( field ), mAscendingOrder( ascending ), d( nullptr )
 {
 }
 

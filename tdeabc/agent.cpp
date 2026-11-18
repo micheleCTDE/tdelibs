@@ -25,12 +25,12 @@
 using namespace TDEABC;
 
 Agent::Agent()
-  : mAddressee( 0 ), mIntern( false )
+  : mAddressee( nullptr ), mIntern( false )
 {
 }
 
 Agent::Agent( const TQString &url )
-  : mAddressee( 0 ),mUrl( url ), mIntern( false )
+  : mAddressee( nullptr ),mUrl( url ), mIntern( false )
 {
 }
 
@@ -42,7 +42,7 @@ Agent::Agent( Addressee *addressee )
 Agent::~Agent()
 {
   delete mAddressee;
-  mAddressee = 0;
+  mAddressee = nullptr;
 }
 
 bool Agent::operator==( const Agent &a ) const
@@ -124,7 +124,7 @@ TQString Agent::asString() const
 
 TQDataStream &TDEABC::operator<<( TQDataStream &s, const Agent &agent )
 {
-  TQ_UINT32 hasAddressee = ( agent.mAddressee != 0 );
+  TQ_UINT32 hasAddressee = ( agent.mAddressee != nullptr );
 
   s << agent.mIntern << agent.mUrl << hasAddressee;
   if ( hasAddressee )

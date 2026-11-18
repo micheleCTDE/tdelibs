@@ -34,7 +34,7 @@ class TDERESOURCES_EXPORT ConfigWidget : public TQWidget
 {
     TQ_OBJECT
   public:
-    ConfigWidget( TQWidget *parent = 0, const char *name = 0 );
+    ConfigWidget( TQWidget *parent = nullptr, const char *name = nullptr );
 
     /**
       Sets the widget to 'edit' mode. Reimplement this method if you are

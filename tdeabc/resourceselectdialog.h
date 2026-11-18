@@ -41,11 +41,11 @@ class KABC_EXPORT_DEPRECATED ResourceSelectDialog : KDialog
   TQ_OBJECT
 
   public:
-    ResourceSelectDialog( AddressBook *ab, TQWidget *parent = 0,
-                          const char *name = 0);
+    ResourceSelectDialog( AddressBook *ab, TQWidget *parent = nullptr,
+                          const char *name = nullptr);
     Resource *resource();
 
-    static Resource *getResource( AddressBook *ab, TQWidget *parent = 0 );
+    static Resource *getResource( AddressBook *ab, TQWidget *parent = nullptr );
 
   private:
     TDEListBox *mResourceId;

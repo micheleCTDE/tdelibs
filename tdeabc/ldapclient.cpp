@@ -77,7 +77,7 @@ void LdapObject::assign( const LdapObject& that )
 }
 
 LdapClient::LdapClient( TQObject* parent, const char* name )
-  : TQObject( parent, name ), mJob( 0 ), mActive( false )
+  : TQObject( parent, name ), mJob( nullptr ), mActive( false )
 {
   d = new LdapClientPrivate;
 }
@@ -85,7 +85,7 @@ LdapClient::LdapClient( TQObject* parent, const char* name )
 LdapClient::~LdapClient()
 {
   cancelQuery();
-  delete d; d = 0;
+  delete d; d = nullptr;
 }
 
 void LdapClient::setHost( const TQString& host )
@@ -150,7 +150,7 @@ void LdapClient::cancelQuery()
 {
   if ( mJob ) {
     mJob->kill();
-    mJob = 0;
+    mJob = nullptr;
   }
 
   mActive = false;
@@ -189,8 +189,8 @@ void LdapClient::slotDone()
 void LdapClient::startParseLDIF()
 {
   mCurrentObject.clear();
-  mLastAttrName  = 0;
-  mLastAttrValue = 0;
+  mLastAttrName  = nullptr;
+  mLastAttrValue = nullptr;
   mIsBase64 = false;
   d->ldif.startParsing();
 }

@@ -50,8 +50,8 @@ class ResourceNet::ResourceNetPrivate
 };
 
 ResourceNet::ResourceNet( const TDEConfig *config )
-  : Resource( config ), mFormat( 0 ),
-    mTempFile( 0 ),
+  : Resource( config ), mFormat( nullptr ),
+    mTempFile( nullptr ),
     d( new ResourceNetPrivate )
 {
   if ( config ) {
@@ -62,8 +62,8 @@ ResourceNet::ResourceNet( const TDEConfig *config )
 }
 
 ResourceNet::ResourceNet( const KURL &url, const TQString &format )
-  : Resource( 0 ), mFormat( 0 ),
-    mTempFile( 0 ),
+  : Resource( nullptr ), mFormat( nullptr ),
+    mTempFile( nullptr ),
     d( new ResourceNetPrivate )
 {
   init( url, format );
@@ -71,9 +71,9 @@ ResourceNet::ResourceNet( const KURL &url, const TQString &format )
 
 void ResourceNet::init( const KURL &url, const TQString &format )
 {
-  d->mLoadJob = 0;
+  d->mLoadJob = nullptr;
   d->mIsLoading = false;
-  d->mSaveJob = 0;
+  d->mSaveJob = nullptr;
   d->mIsSaving = false;
 
   mFormatName = format;
@@ -96,10 +96,10 @@ ResourceNet::~ResourceNet()
     d->mSaveJob->kill();
 
   delete d;
-  d = 0;
+  d = nullptr;
 
   delete mFormat;
-  mFormat = 0;
+  mFormat = nullptr;
 
   deleteLocalTempFile();
 }
@@ -137,7 +137,7 @@ bool ResourceNet::load()
 {
   TQString tempFile;
 
-  if ( !TDEIO::NetAccess::download( mUrl, tempFile, 0 ) ) {
+  if ( !TDEIO::NetAccess::download( mUrl, tempFile, nullptr ) ) {
     addressBook()->error( i18n( "Unable to download file '%1'." ).arg( mUrl.prettyURL() ) );
     return false;
   }
@@ -204,7 +204,7 @@ void ResourceNet::abortAsyncLoading()
 
   if ( d->mLoadJob ) {
     d->mLoadJob->kill(); // result not emitted
-    d->mLoadJob = 0;
+    d->mLoadJob = nullptr;
   }
 
   deleteLocalTempFile();
@@ -217,7 +217,7 @@ void ResourceNet::abortAsyncSaving()
 
   if ( d->mSaveJob ) {
     d->mSaveJob->kill(); // result not emitted
-    d->mSaveJob = 0;
+    d->mSaveJob = nullptr;
   }
 
   deleteLocalTempFile();
@@ -247,7 +247,7 @@ bool ResourceNet::save( Ticket* )
     return false;
   }
 
-  ok = TDEIO::NetAccess::upload( tempFile.name(), mUrl, 0 );
+  ok = TDEIO::NetAccess::upload( tempFile.name(), mUrl, nullptr );
   if ( !ok )
     addressBook()->error( i18n( "Unable to upload to '%1'." ).arg( mUrl.prettyURL() ) );
 
@@ -311,7 +311,7 @@ void ResourceNet::deleteStaleTempFile()
 void ResourceNet::deleteLocalTempFile()
 {
   delete mTempFile;
-  mTempFile = 0;
+  mTempFile = nullptr;
 }
 
 void ResourceNet::saveToFile( TQFile *file )

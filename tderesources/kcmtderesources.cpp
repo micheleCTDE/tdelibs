@@ -43,10 +43,10 @@ KCMTDEResources::KCMTDEResources( TQWidget *parent, const char *name, const TQSt
   TDEAboutData *about =
    new TDEAboutData( I18N_NOOP( "kcmtderesources" ),
                    I18N_NOOP( "TDE Resources configuration module" ),
-                   0, 0, TDEAboutData::License_GPL,
+                   nullptr, nullptr, TDEAboutData::License_GPL,
                    I18N_NOOP( "(c) 2003 Tobias Koenig" ) );
 
-  about->addAuthor( "Tobias Koenig", 0, "tokoe@kde.org" );
+  about->addAuthor( "Tobias Koenig", nullptr, "tokoe@kde.org" );
   setAboutData(about);
 }
 

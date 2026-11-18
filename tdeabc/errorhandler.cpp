@@ -39,7 +39,7 @@ void ConsoleErrorHandler::error( const TQString &msg )
 
 void GUIErrorHandler::error( const TQString &msg )
 {
-  KMessageBox::error( 0, msg, i18n( "Error in libtdeabc" ) );
+  KMessageBox::error( nullptr, msg, i18n( "Error in libtdeabc" ) );
 }
 
 

@@ -16,7 +16,7 @@ int main( int argc,char **argv )
 
   TDEApplication app;
 
-  AddressLineEdit *lineEdit = new AddressLineEdit( 0 );
+  AddressLineEdit *lineEdit = new AddressLineEdit( nullptr );
 
   lineEdit->show();
   app.setMainWidget( lineEdit );

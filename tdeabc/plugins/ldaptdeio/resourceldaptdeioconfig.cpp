@@ -260,7 +260,7 @@ AttributesDialog::AttributesDialog( const TQMap<TQString, TQString> &attributes,
   TQMap<TQString, TQString>::ConstIterator it;
   int i, j = 0;
   for ( i = 2, it = attributes.begin(); it != attributes.end(); ++it, ++i ) {
-    if ( mNameDict[ it.key() ] == 0 ) {
+    if ( !mNameDict[ it.key() ] ) {
       i--;  
       continue;
     }

@@ -122,7 +122,7 @@ ResourceLDAPTDEIO::~ResourceLDAPTDEIO()
 
 void ResourceLDAPTDEIO::enter_loop()
 {
-  TQWidget dummy(0,0,(WFlags)(WType_Dialog | WShowModal));
+  TQWidget dummy(nullptr,nullptr,(WFlags)(WType_Dialog | WShowModal));
   dummy.setFocusPolicy( TQWidget::NoFocus );
   tqt_enter_modal(&dummy);
   tqApp->enter_loop();
@@ -454,7 +454,7 @@ Ticket *ResourceLDAPTDEIO::requestSaveTicket()
 {
   if ( !addressBook() ) {
     kdDebug(7125) << "no addressbook" << endl;
-    return 0;
+    return nullptr;
   }
 
   return createTicket( this );
@@ -476,7 +476,7 @@ void ResourceLDAPTDEIO::doClose()
 
 void ResourceLDAPTDEIO::createCache()
 {
-  d->mTmp = NULL;
+  d->mTmp = nullptr;
   if ( d->mCachePolicy == Cache_NoConnection && d->mAutoCache ) {
     d->mTmp = new KTempFile( d->mCacheDst, "tmp" );
     d->mTmp->setAutoDelete( true );
@@ -491,13 +491,13 @@ void ResourceLDAPTDEIO::activateCache()
   }
   if ( d->mTmp ) {
     delete d->mTmp;
-    d->mTmp = 0;
+    d->mTmp = nullptr;
   }
 }
 
 TDEIO::Job *ResourceLDAPTDEIO::loadFromCache()
 {
-  TDEIO::Job *job = NULL;
+  TDEIO::Job *job = nullptr;
   if ( d->mCachePolicy == Cache_Always || 
      ( d->mCachePolicy == Cache_NoConnection && 
       d->mError == TDEIO::ERR_COULD_NOT_CONNECT ) ) {
@@ -577,7 +577,7 @@ bool ResourceLDAPTDEIO::asyncLoad()
     connect( job, TQ_SIGNAL( result( TDEIO::Job* ) ),
       this, TQ_SLOT( result( TDEIO::Job* ) ) );
   } else {
-    result( NULL );
+    result( nullptr );
   }
   return true;
 }
@@ -815,7 +815,7 @@ void ResourceLDAPTDEIO::removeAddressee( const Addressee& addr )
     url.setPath( "/" + dn );
     url.setExtension( "x-dir", "base" );
     url.setScope( LDAPUrl::Base );
-    if ( TDEIO::NetAccess::del( url, NULL ) ) mAddrMap.erase( addr.uid() );
+    if ( TDEIO::NetAccess::del( url, nullptr ) ) mAddrMap.erase( addr.uid() );
   } else {
     //maybe it's not saved yet
     mAddrMap.erase( addr.uid() );

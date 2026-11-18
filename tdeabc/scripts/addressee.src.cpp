@@ -42,7 +42,7 @@ template <class L>
 static bool listEquals( const TQValueList<L>&, const TQValueList<L>& );
 static bool emailsEquals( const TQStringList&, const TQStringList& );
 
-TDEABC::SortMode *Addressee::mSortMode = 0;
+TDEABC::SortMode *Addressee::mSortMode = nullptr;
 
 struct Addressee::AddresseeData : public TDEShared
 {
@@ -63,7 +63,7 @@ struct Addressee::AddresseeData : public TDEShared
   bool changed  :1;
 };
 
-Addressee::AddresseeData* Addressee::shared_null = 0;
+Addressee::AddresseeData* Addressee::shared_null = nullptr;
 
 Addressee::AddresseeData* Addressee::makeSharedNull()
 {
@@ -71,7 +71,7 @@ Addressee::AddresseeData* Addressee::makeSharedNull()
   shared_null->_TDEShared_ref(); //just in case (we should add KSD)
   shared_null->empty = true;
   shared_null->changed = false;
-  shared_null->resource = 0;
+  shared_null->resource = nullptr;
   return shared_null;
 }
 
@@ -104,7 +104,7 @@ void Addressee::detach()
     mData = new AddresseeData;
     mData->empty = true;
     mData->changed = false;
-    mData->resource = 0;
+    mData->resource = nullptr;
     mData->uid = TDEApplication::randomString( 10 );
     return;
   } else if ( mData.count() == 1 ) return;

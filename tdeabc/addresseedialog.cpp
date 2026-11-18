@@ -193,7 +193,7 @@ void AddresseeDialog::removeSelected()
 
 Addressee AddresseeDialog::addressee()
 {
-  AddresseeItem *aItem = 0;
+  AddresseeItem *aItem = nullptr;
 
   if ( mMultiple )
     aItem = dynamic_cast<AddresseeItem *>( mSelectedList->firstChild() );
@@ -207,7 +207,7 @@ Addressee AddresseeDialog::addressee()
 Addressee::List AddresseeDialog::addressees()
 {
   Addressee::List al;
-  AddresseeItem *aItem = 0;
+  AddresseeItem *aItem = nullptr;
 
   if ( mMultiple ) {
     TQListViewItem *item = mSelectedList->firstChild();

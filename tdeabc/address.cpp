@@ -31,7 +31,7 @@
 
 using namespace TDEABC;
 
-TQMap<TQString, TQString> *Address::mISOMap = 0;
+TQMap<TQString, TQString> *Address::mISOMap = nullptr;
 static KStaticDeleter< TQMap<TQString, TQString> > isoMapDeleter;
 
 Address::Address() :

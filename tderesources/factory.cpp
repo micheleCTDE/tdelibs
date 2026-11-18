@@ -34,14 +34,14 @@
 
 using namespace KRES;
 
-TQDict<Factory> *Factory::mSelves = 0;
+TQDict<Factory> *Factory::mSelves = nullptr;
 static KStaticDeleter< TQDict<Factory> > staticDeleter;
 
 Factory *Factory::self( const TQString& resourceFamily )
 {
   kdDebug(5650) << "Factory::self()" << endl;
 
-  Factory *factory = 0;
+  Factory *factory = nullptr;
   if ( !mSelves )
     staticDeleter.setObject( mSelves, new TQDict<Factory> );
 
@@ -80,14 +80,14 @@ TQStringList Factory::typeNames() const
 ConfigWidget *Factory::configWidget( const TQString& type, TQWidget *parent )
 {
   if ( type.isEmpty() || !mTypeMap.contains( type ) )
-    return 0;
+    return nullptr;
 
   KService::Ptr ptr = mTypeMap[ type ];
   KLibFactory *factory = KLibLoader::self()->factory( ptr->library().latin1() );
   if ( !factory ) {
     kdDebug(5650) << "KRES::Factory::configWidget(): Factory creation failed "
                   << KLibLoader::self()->lastErrorMessage() << endl;
-    return 0;
+    return nullptr;
   }
 
   PluginFactoryBase *pluginFactory = static_cast<PluginFactoryBase *>( factory );
@@ -95,13 +95,13 @@ ConfigWidget *Factory::configWidget( const TQString& type, TQWidget *parent )
   if ( !pluginFactory ) {
     kdDebug(5650) << "KRES::Factory::configWidget(): no plugin factory."
                   << endl;
-    return 0;
+    return nullptr;
   }
 
   ConfigWidget *wdg = pluginFactory->configWidget( parent );
   if ( !wdg ) {
     kdDebug(5650) << "'" << ptr->library() << "' doesn't provide a ConfigWidget" << endl;
-    return 0;
+    return nullptr;
   }
 
   return wdg;
@@ -131,7 +131,7 @@ Resource *Factory::resource( const TQString& type, const TDEConfig *config )
 
   if ( type.isEmpty() || !mTypeMap.contains( type ) ) {
     kdDebug(5650) << "Factory::resource() no such type " << type << endl;
-    return 0;
+    return nullptr;
   }
 
   KService::Ptr ptr = mTypeMap[ type ];
@@ -139,21 +139,21 @@ Resource *Factory::resource( const TQString& type, const TDEConfig *config )
   if ( !factory ) {
     kdDebug(5650) << "KRES::Factory::resource(): Factory creation failed "
                   << KLibLoader::self()->lastErrorMessage() << endl;
-    return 0;
+    return nullptr;
   }
 
   PluginFactoryBase *pluginFactory = static_cast<PluginFactoryBase *>( factory );
 
   if ( !pluginFactory ) {
     kdDebug(5650) << "KRES::Factory::resource(): no plugin factory." << endl;
-    return 0;
+    return nullptr;
   }
 
   Resource *resource = pluginFactory->resource( config );
   if ( !resource ) {
     kdDebug(5650) << "'" << ptr->library() << "' is not a " + mResourceFamily +
                      " plugin." << endl;
-    return 0;
+    return nullptr;
   }
 
   resource->setType( type );

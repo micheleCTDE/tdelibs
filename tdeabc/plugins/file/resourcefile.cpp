@@ -47,7 +47,7 @@
 using namespace TDEABC;
 
 ResourceFile::ResourceFile( const TDEConfig *config )
-  : Resource( config ), mFormat( 0 ),
+  : Resource( config ), mFormat( nullptr ),
     mAsynchronous( false )
 {
   TQString fileName, formatName;
@@ -65,7 +65,7 @@ ResourceFile::ResourceFile( const TDEConfig *config )
 
 ResourceFile::ResourceFile( const TQString &fileName,
                             const TQString &formatName )
-  : Resource( 0 ), mFormat( 0 ),
+  : Resource( nullptr ), mFormat( nullptr ),
     mAsynchronous( false )
 {
   init( fileName, formatName );
@@ -89,13 +89,13 @@ void ResourceFile::init( const TQString &fileName, const TQString &formatName )
 
   setFileName( fileName );
 
-  mLock = 0;
+  mLock = nullptr;
 }
 
 ResourceFile::~ResourceFile()
 {
   delete mFormat;
-  mFormat = 0;
+  mFormat = nullptr;
 }
 
 void ResourceFile::writeConfig( TDEConfig *config )
@@ -114,7 +114,7 @@ Ticket *ResourceFile::requestSaveTicket()
 {
   kdDebug(5700) << "ResourceFile::requestSaveTicket()" << endl;
 
-  if ( !addressBook() ) return 0;
+  if ( !addressBook() ) return nullptr;
 
   delete mLock;
   mLock = new Lock( mFileName );
@@ -125,7 +125,7 @@ Ticket *ResourceFile::requestSaveTicket()
     addressBook()->error( mLock->error() );
     kdDebug(5700) << "ResourceFile::requestSaveTicket(): Unable to lock file '"
                   << mFileName << "': " << mLock->error() << endl;
-    return 0;
+    return nullptr;
   }
 
   return createTicket( this );
@@ -136,7 +136,7 @@ void ResourceFile::releaseSaveTicket( Ticket *ticket )
   delete ticket;
 
   delete mLock;
-  mLock = 0;
+  mLock = nullptr;
 
   addressBook()->emitAddressBookUnlocked();
 }

@@ -100,7 +100,7 @@ struct DBWrapper::Data {
 };
 DBWrapper::DBWrapper() {
     data = new Data;
-    (void)db_create(&data->db, NULL, 0 );
+    (void)db_create(&data->db, nullptr, 0 );
     data->only = false;
 }
 DBWrapper::~DBWrapper() {
@@ -109,7 +109,7 @@ DBWrapper::~DBWrapper() {
 }
 bool DBWrapper::open( const TQString& file, bool on) {
     data->only = on;
-    return  !data->db->open(data->db, TQFile::encodeName( file ), NULL, DB_HASH, 0, 0666 );
+    return  !data->db->open(data->db, TQFile::encodeName( file ), nullptr, DB_HASH, 0, 0666 );
 }
 bool DBWrapper::save() {
     return true;
@@ -119,7 +119,7 @@ DBIterator DBWrapper::begin() {
     DBC* cursor;
     DBT key, val;
     int ret;
-    ret = data->db->cursor(data->db, NULL, &cursor, 0 );
+    ret = data->db->cursor(data->db, nullptr, &cursor, 0 );
     if (ret ) {
         it.data->atEnd = true;
         return it;
@@ -154,7 +154,7 @@ bool DBWrapper::find( const TQString& _key,  TQString& _val ) {
     key.data = db_key.data();
     key.size = db_key.size();
 
-    int ret  = data->db->get(data->db, NULL, &key,  &val, 0 );
+    int ret  = data->db->get(data->db, nullptr, &key,  &val, 0 );
     if (!ret) {
         _val = TQString::fromUtf8( (char*)val.data, val.size );
         tqWarning("key: %s val: %sXXX", (char*)key.data, (char*)val.data );
@@ -174,7 +174,7 @@ bool DBWrapper::add( const TQString& _key, const TQString& _val ) {
     val.data = db_val.data();
     val.size = db_val.size();
 
-    return !data->db->put(data->db, NULL, &key, &val, 0 );
+    return !data->db->put(data->db, nullptr, &key, &val, 0 );
 }
 bool DBWrapper::remove( const TQString& _key ) {
     TQCString db_key = _key.local8Bit();
@@ -183,5 +183,5 @@ bool DBWrapper::remove( const TQString& _key ) {
     key.data = db_key.data();
     key.size = db_key.size();
 
-    return !data->db->del(data->db, NULL, &key, 0 );
+    return !data->db->del(data->db, nullptr, &key, 0 );
 }

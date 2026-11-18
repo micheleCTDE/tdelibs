@@ -29,25 +29,25 @@ class VCardLine::VCardLinePrivate
 };
 
 VCardLine::VCardLine()
-  : d( 0 )
+  : d( nullptr )
 {
 }
 
 VCardLine::VCardLine( const TQString &identifier )
-  : d( 0 )
+  : d( nullptr )
 {
   mIdentifier = identifier;
 }
 
 VCardLine::VCardLine( const TQString &identifier, const TQVariant &value )
-  : d( 0 )
+  : d( nullptr )
 {
   mIdentifier = identifier;
   mValue = value;
 }
 
 VCardLine::VCardLine( const VCardLine& line )
-  : d( 0 )
+  : d( nullptr )
 {
   mParamMap = line.mParamMap;
   mValue = line.mValue;
@@ -57,7 +57,7 @@ VCardLine::VCardLine( const VCardLine& line )
 VCardLine::~VCardLine()
 {
   delete d;
-  d = 0;
+  d = nullptr;
 }
 
 VCardLine& VCardLine::operator=( const VCardLine& line )

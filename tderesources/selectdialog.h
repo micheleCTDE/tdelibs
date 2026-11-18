@@ -62,8 +62,8 @@ class TDERESOURCES_EXPORT SelectDialog : KDialog
      * @param parent The parent widget
      * @param name   The name of the dialog
      */
-    SelectDialog( TQPtrList<Resource> list, TQWidget *parent = 0,
-        const char *name = 0);
+    SelectDialog( TQPtrList<Resource> list, TQWidget *parent = nullptr,
+        const char *name = nullptr);
 
     /**
      * Returns selected resource.
@@ -74,7 +74,7 @@ class TDERESOURCES_EXPORT SelectDialog : KDialog
      * Opens a dialog showing the available resources and returns the resource the
      * user has selected. Returns 0, if the dialog was canceled.
      */
-    static Resource *getResource( TQPtrList<Resource> list, TQWidget *parent = 0 );
+    static Resource *getResource( TQPtrList<Resource> list, TQWidget *parent = nullptr );
 
   private:
     TDEListBox *mResourceId;

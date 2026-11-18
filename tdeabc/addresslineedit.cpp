@@ -55,13 +55,13 @@
 
 using namespace TDEABC;
 
-TDECompletion * AddressLineEdit::s_completion = 0L;
+TDECompletion * AddressLineEdit::s_completion = nullptr;
 bool AddressLineEdit::s_addressesDirty = false;
-TQTimer* AddressLineEdit::s_LDAPTimer = 0L;
-LdapSearch* AddressLineEdit::s_LDAPSearch = 0L;
-TQString* AddressLineEdit::s_LDAPText = 0L;
-AddressLineEdit* AddressLineEdit::s_LDAPLineEdit = 0L;
-TDEConfig *AddressLineEdit::s_config = 0L;
+TQTimer* AddressLineEdit::s_LDAPTimer = nullptr;
+LdapSearch* AddressLineEdit::s_LDAPSearch = nullptr;
+TQString* AddressLineEdit::s_LDAPText = nullptr;
+AddressLineEdit* AddressLineEdit::s_LDAPLineEdit = nullptr;
+TDEConfig *AddressLineEdit::s_config = nullptr;
 
 static KStaticDeleter<TDECompletion> completionDeleter;
 static KStaticDeleter<TQTimer> ldapTimerDeleter;
@@ -177,7 +177,7 @@ void AddressLineEdit::keyPressEvent(TQKeyEvent *e)
 
     if( e->isAccepted())
     {
-        if( m_useCompletion && s_LDAPTimer != NULL )
+        if( m_useCompletion && s_LDAPTimer )
         {
             if( *s_LDAPText != text())
                 stopLDAPLookup();
@@ -457,7 +457,7 @@ void AddressLineEdit::slotStartLDAPLookup()
 void AddressLineEdit::stopLDAPLookup()
 {
     s_LDAPSearch->cancelSearch();
-    s_LDAPLineEdit = NULL;
+    s_LDAPLineEdit = nullptr;
 }
 
 void AddressLineEdit::startLoadingLDAPEntries()

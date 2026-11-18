@@ -38,7 +38,7 @@ class TDERESOURCES_EXPORT ConfigDialog : public KDialogBase
   public:
     // Resource=0: create new resource
     ConfigDialog( TQWidget *parent, const TQString& resourceFamily,
-	          Resource* resource, const char *name = 0);
+	          Resource* resource, const char *name = nullptr);
 
     void setInEditMode( bool value );
 

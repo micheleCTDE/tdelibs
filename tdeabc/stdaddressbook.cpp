@@ -35,7 +35,7 @@
 
 using namespace TDEABC;
 
-StdAddressBook *StdAddressBook::mSelf = 0;
+StdAddressBook *StdAddressBook::mSelf = nullptr;
 bool StdAddressBook::mAutomaticSave = true;
 
 static KStaticDeleter<StdAddressBook> addressBookDeleter;

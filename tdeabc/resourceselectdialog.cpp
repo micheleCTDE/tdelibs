@@ -80,7 +80,7 @@ Resource *ResourceSelectDialog::resource()
   if ( mResourceId->currentItem() != -1 )
     return mResourceMap[ mResourceId->currentItem() ];
   else
-    return 0;
+    return nullptr;
 }
 
 Resource *ResourceSelectDialog::getResource( AddressBook *ab, TQWidget *parent )
@@ -88,12 +88,12 @@ Resource *ResourceSelectDialog::getResource( AddressBook *ab, TQWidget *parent )
   TQPtrList<Resource> resources = ab->resources();
   if ( resources.count() == 1 ) return resources.first();
 
-  Resource *found = 0;
+  Resource *found = nullptr;
   Resource *r = resources.first();
   while( r ) {
     if ( !r->readOnly() ) {
       if ( found ) {
-        found = 0;
+        found = nullptr;
         break;
       } else {
         found = r;
@@ -105,7 +105,7 @@ Resource *ResourceSelectDialog::getResource( AddressBook *ab, TQWidget *parent )
 
   ResourceSelectDialog dlg( ab, parent );
   if ( dlg.exec() == KDialog::Accepted ) return dlg.resource();
-  else return 0;
+  else return nullptr;
 }
 
 #include "resourceselectdialog.moc"

@@ -39,9 +39,9 @@ using namespace TDEABC;
 
 static const TDECmdLineOptions options[] =
 {
-  { "disable-autostart", I18N_NOOP( "Disable automatic startup on login" ), 0 },
-  { "quiet", "", 0 },
-  { "o", 0, 0 },
+  { "disable-autostart", I18N_NOOP( "Disable automatic startup on login" ), nullptr },
+  { "quiet", "", nullptr },
+  { "o", nullptr, nullptr },
   { "override", I18N_NOOP( "Override existing entries" ), "1" },
   TDECmdLineLastOption
 };
@@ -284,7 +284,7 @@ void importKab( TDEABC::AddressBook *ab, bool override, bool quiet )
   fileName += "addressbook.kab";
   if ( !TQFile::exists( fileName ) ) {
     if ( !quiet ) {
-      KMessageBox::error( 0, "<qt>" + i18n( "Address book file <b>%1</b> not found! Make sure the old address book is located there and you have read permission for this file." )
+      KMessageBox::error( nullptr, "<qt>" + i18n( "Address book file <b>%1</b> not found! Make sure the old address book is located there and you have read permission for this file." )
                           .arg( fileName ) + "</qt>" );
     }
     kdDebug(5700) << "No KDE 2 addressbook found." << endl;
@@ -294,7 +294,7 @@ void importKab( TDEABC::AddressBook *ab, bool override, bool quiet )
   kdDebug(5700) << "Converting old-style kab addressbook to "
                "new-style tdeabc addressbook." << endl;
 
-  KabAPI kab( 0 );
+  KabAPI kab( nullptr );
   if ( kab.init() != ::AddressBook::NoError ) {
     kdDebug(5700) << "Error initing kab" << endl;
     exit( 1 );
@@ -433,7 +433,7 @@ void importKab( TDEABC::AddressBook *ab, bool override, bool quiet )
 int main( int argc, char **argv )
 {
   TDEAboutData aboutData( "tdeab2tdeabc", I18N_NOOP( "Kab to Kabc Converter" ), "0.1" );
-  aboutData.addAuthor( "Cornelius Schumacher", 0, "schumacher@kde.org" );
+  aboutData.addAuthor( "Cornelius Schumacher", nullptr, "schumacher@kde.org" );
 
   TDECmdLineArgs::init( argc, argv, &aboutData );
   TDECmdLineArgs::addCmdLineOptions( options );

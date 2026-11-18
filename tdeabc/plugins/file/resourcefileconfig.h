@@ -33,7 +33,7 @@ class KABC_EXPORT ResourceFileConfig : public KRES::ConfigWidget
   TQ_OBJECT
 
 public:
-  ResourceFileConfig( TQWidget* parent = 0, const char* name = 0 );
+  ResourceFileConfig( TQWidget* parent = nullptr, const char* name = nullptr );
 
   void setEditMode( bool value );
 

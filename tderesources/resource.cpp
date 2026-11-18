@@ -45,7 +45,7 @@ class Resource::ResourcePrivate
 };
 
 Resource::Resource( const TDEConfig* config )
-  : TQObject( 0, "" ), d( new ResourcePrivate )
+  : TQObject( nullptr, "" ), d( new ResourcePrivate )
 {
   d->mOpenCount = 0;
   d->mIsOpen = false;
@@ -68,7 +68,7 @@ Resource::Resource( const TDEConfig* config )
 Resource::~Resource()
 {
   delete d;
-  d = 0;
+  d = nullptr;
 }
 
 void Resource::writeConfig( TDEConfig* config )

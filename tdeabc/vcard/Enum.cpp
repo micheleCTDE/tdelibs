@@ -447,7 +447,7 @@ VCARD::decodeBase64(const char * s, unsigned long srcl, unsigned long & len)
 			switch (e++) {
 				case 3: e = 0;								break;
 				case 2: if (*src == '=')					break;
-				default: delete [] ret; ret = 0; return 0;	break;
+				default: delete [] ret; ret = nullptr; return nullptr;	break;
 			}
 			continue;
 		}

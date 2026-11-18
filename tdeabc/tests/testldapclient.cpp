@@ -30,7 +30,7 @@
 int main(int argc, char *argv[])
 {
   TDEApplication::disableAutoDcopRegistration();
-  TDECmdLineArgs::init(argc,argv,"testldapclient", 0, 0, 0, 0);
+  TDECmdLineArgs::init(argc,argv,"testldapclient", nullptr, nullptr, nullptr, 0);
   TDEApplication app (/*stylesEnabled=*/ false, /*GUIEnabled=*/ false);
 
   TestLDAPClient test;
@@ -69,7 +69,7 @@ bool TestLDAPClient::check(const TQString& txt, TQString a, TQString b)
 
 void TestLDAPClient::cleanup()
 {
-  mClient = 0;
+  mClient = nullptr;
 }
 
 void TestLDAPClient::testIntevation()
@@ -105,7 +105,7 @@ void TestLDAPClient::testIntevation()
            this, TQ_SLOT( slotLDAPError( const TQString& ) ) );
   mClient->startQuery( filter );
   tdeApp->eventLoop()->enterLoop();
-  delete mClient; mClient = 0;
+  delete mClient; mClient = nullptr;
 }
 
 // from kaddressbook... ugly though...

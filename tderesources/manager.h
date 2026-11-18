@@ -128,7 +128,7 @@ class Manager : private ManagerNotifier
     {
         friend class Manager;
       public:
-        ActiveIterator() : mList( 0 ) {};
+        ActiveIterator() : mList( nullptr ) {};
         ActiveIterator( const ActiveIterator &it )
         {
           mIt = it.mIt;
@@ -227,7 +227,7 @@ class Manager : private ManagerNotifier
       Recreate Resource objects from configuration file. If cfg is 0, read
       standard configuration file determined by family name.
     */
-    void readConfig( TDEConfig *cfg = 0 )
+    void readConfig( TDEConfig *cfg = nullptr )
     {
       mImpl->readConfig( cfg );
     }
@@ -236,7 +236,7 @@ class Manager : private ManagerNotifier
       Write configuration of Resource objects to configuration file. If cfg is
       0, write to standard configuration file determined by family name.
     */
-    void writeConfig( TDEConfig *cfg = 0 )
+    void writeConfig( TDEConfig *cfg = nullptr )
     {
       mImpl->writeConfig( cfg );
     }
@@ -312,7 +312,7 @@ class Manager : private ManagerNotifier
     */
     T *createResource( const TQString& type )
     {
-      return dynamic_cast<T *>( mFactory->resource( type, 0 ) );
+      return dynamic_cast<T *>( mFactory->resource( type, nullptr ) );
     }
 
     /**

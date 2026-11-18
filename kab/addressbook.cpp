@@ -157,7 +157,7 @@ bool AddressBook::Entry::Address::nameOfField(const char* key, TQString& value)
 {
   KeyNameMap::iterator pos;
   // -----
-  if(fields==0)
+  if(!fields)
     { // this is executed exactly one time per application instance,
       // as fields is static 
       int counter=0;
@@ -252,7 +252,7 @@ bool AddressBook::Entry::nameOfField(const char* key, TQString& value)
 {
   KeyNameMap::iterator pos;
   // -----
-  if(fields==0)
+  if(!fields)
     { // this is executed exactly one time per application instance,
       // as fields is static 
       int counter=0;
@@ -413,7 +413,7 @@ AddressBook::AddressBook(TQWidget* parent, const char* name, bool loadit)
   bool createBackup=true;
   KeyValueMap *keys;
   // ----- do memory checks (do not rely on exception handling):
-  if(config==0 || data==0 || entries==0)
+  if(!config || !data || !entries)
     {
       KMessageBox::error(this,
 	 i18n("Cannot initialize local variables."),
@@ -853,7 +853,7 @@ AddressBook::save(const TQString& filename, bool force)
   // ###########################################################################
   if(filename.isEmpty())
     {
-      if(data->save(0, force))
+      if(data->save(nullptr, force))
 	{
 	  emit(setStatus(i18n("File saved.")));
 	  return NoError;
@@ -863,7 +863,7 @@ AddressBook::save(const TQString& filename, bool force)
     } else {
       if(data->setFileName(filename, false, false))
 	{
-	  if(data->save(0, true))
+	  if(data->save(nullptr, true))
 	    {
 	      emit(newFile(filename));
 	      return NoError;
@@ -1035,7 +1035,7 @@ AddressBook::entrySection()
   // -----
   if(!data->get(ENTRY_SECTION, section))
     {
-      return 0;
+      return nullptr;
     } else {
       return section;
     }
@@ -1054,14 +1054,14 @@ AddressBook::add(const Entry& entry, KabKey& key, bool update)
   ErrorCode locked;
   ErrorCode rc;
   // -----
-  if(theEntries==0)
+  if(!theEntries)
     {
       kdDebug(KAB_KDEBUG_AREA) << "AddressBook::add: no entries section." 
 			       << endl;
       return NoFile;
     }
   newEntry=new Section;
-  if(newEntry==0)
+  if(!newEntry)
     {
       KMessageBox::error(this,
 	 i18n("Cannot initialize local variables."),
@@ -1137,7 +1137,7 @@ AddressBook::change(const KabKey& key, const Entry& entry)
   ErrorCode locked;
   ErrorCode rc;
   // -----
-  if(theEntries==0)
+  if(!theEntries)
     {
       return NoFile;
     }
@@ -1178,7 +1178,7 @@ AddressBook::remove(const KabKey& key)
   ErrorCode locked;
   ErrorCode rc;
   // -----
-  if(theEntries==0)
+  if(!theEntries)
     {
       return NoFile;
     }
@@ -1254,7 +1254,7 @@ AddressBook::nextAvailEntryKey()
   TQCString dummy;
   bool good=true;
   // -----
-  if(section!=0)
+  if(section)
     {
       for(pos=section->sectionsBegin(); pos!=section->sectionsEnd(); ++pos)
 	{
@@ -1295,7 +1295,7 @@ AddressBook::updateMirrorMap()
   Section::StringSectionMap::iterator pos;
   // -----
   entries->erase(entries->begin(), entries->end());
-  if(section==0)
+  if(!section)
     {
 	kdDebug(GUARD, KAB_KDEBUG_AREA) <<  "AddressBook::updateMirrorMap: done, "
 	  "no file loaded." << endl;
@@ -1490,8 +1490,8 @@ AddressBook::makeSectionFromEntry(const Entry& entry, Section& section)
 {
   // ###########################################################################
   list<Entry::Address>::const_iterator addPos;
-  Section *addresses=0;
-  Section *address=0;
+  Section *addresses=nullptr;
+  Section *address=nullptr;
   TQCString key; // used for creating address subsection keys
   int count=0; // counts the addresses
   KeyValueMap *keys;
@@ -1757,16 +1757,16 @@ void AddressBook::externalChange()
 Section* AddressBook::configurationSection()
 {
   Section *section;
-  if(data!=0)
+  if(data)
     {
       if(data->get(LOCAL_CONFIG_SECTION, section))
 	{
 	  return section;
 	} else {
-	  return 0;
+	  return nullptr;
 	}
     } else {
-      return 0;
+      return nullptr;
     }
 }
 
@@ -1967,7 +1967,7 @@ Section* AddressBook::categoriesSection()
 	  kdDebug(KAB_KDEBUG_AREA) 
 	    << "AddressBook::categoriesSection: error creating categories section."
 	    << endl;
-	  return 0;
+	  return nullptr;
 	}
       data->get(KAB_CATEGORY_KEY, section);
       // add the predefined categories:
@@ -1986,7 +1986,7 @@ Section* AddressBook::categoriesSection()
   save();
   if(data->get(KAB_CATEGORY_KEY, section))
       return section;
-  return 0; // might not happen
+  return nullptr; // might not happen
 }
 
 AddressBook::ErrorCode AddressBook::categories(CategoriesMap& cat)

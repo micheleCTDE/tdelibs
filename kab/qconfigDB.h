@@ -567,7 +567,7 @@ public:
   /**
    * The Qt standard constructor.
    */
-  QConfigDB(TQWidget* parent=0, const char* name=0);
+  QConfigDB(TQWidget* parent=nullptr, const char* name=nullptr);
   /**
    * The virtual destructor.
    */
@@ -616,7 +616,7 @@ public:
    * to read and write mode and back after saving. 
    * @see ::setFileName
    */
-  bool save(const char* header=0, bool force=false); 
+  bool save(const char* header=nullptr, bool force=false);
   /**
    * Set the current file name to \a name. 
    * Every QConfigDB object requires a file name to be set using

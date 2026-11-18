@@ -73,7 +73,7 @@ int main(int argc, char * argv[])
 				(DateValue *)
 				v.contentLine(EntityRevision)->value();
 			
-			assert(d != 0);
+			assert(d);
 			
 			cerr << "Revision date: " << endl;
 			cerr << "Day   : " << d->day()		<< endl;
@@ -101,7 +101,7 @@ int main(int argc, char * argv[])
 			URIValue * urlVal =
 				(URIValue *)v.contentLine(EntityURL)->value();
 
-			assert(urlVal != 0);
+			assert(urlVal);
 			
 			cerr << "URL scheme == " <<
 				urlVal->scheme() << endl;

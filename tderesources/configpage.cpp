@@ -46,15 +46,15 @@
 namespace KRES {
 
 ResourcePageInfo::ResourcePageInfo() : TDEShared() {
-  mManager = 0L;
-  mConfig = 0L;
+  mManager = nullptr;
+  mConfig = nullptr;
 }
 
 ResourcePageInfo::~ResourcePageInfo() {
   //delete mManager;
-  mManager = 0L;
+  mManager = nullptr;
   //delete mConfig;
-  mConfig = 0L;
+  mConfig = nullptr;
 }
 
 
@@ -97,8 +97,8 @@ class ConfigViewItem : public TQCheckListItem
 
 ConfigPage::ConfigPage( TQWidget *parent, const char *name )
   : TQWidget( parent, name ),
-    mCurrentManager( 0 ),
-    mCurrentConfig( 0 )
+    mCurrentManager( nullptr ),
+    mCurrentConfig( nullptr )
 {
   setCaption( i18n( "Resource Configuration" ) );
 
@@ -143,7 +143,7 @@ ConfigPage::ConfigPage( TQWidget *parent, const char *name )
   connect( mListView, TQ_SIGNAL( clicked( TQListViewItem * ) ),
            TQ_SLOT( slotItemClicked( TQListViewItem * ) ) );
 
-  mLastItem = 0;
+  mLastItem = nullptr;
 
   mConfig = new TDEConfig( "kcmtderesourcesrc" );
   mConfig->setGroup( "General" );
@@ -160,7 +160,7 @@ ConfigPage::~ConfigPage()
 
   mConfig->writeEntry( "CurrentFamily", mFamilyCombo->currentItem() );
   delete mConfig;
-  mConfig = 0;
+  mConfig = nullptr;
 }
 
 void ConfigPage::load()
@@ -204,7 +204,7 @@ void ConfigPage::load()
       loadManager( *cfit );
   }
 
-  mCurrentManager = 0;
+  mCurrentManager = nullptr;
 
   mFamilyCombo->clear();
   mFamilyCombo->insertStringList( familyDisplayNames );
@@ -326,7 +326,7 @@ void ConfigPage::slotAdd()
     if ( !resource->readOnly() ) {
       bool onlyReadOnly = true;
       TQListViewItem *it = mListView->firstChild();
-      while ( it != 0 ) {
+      while ( it ) {
         ConfigViewItem *confIt = static_cast<ConfigViewItem*>( it );
         if ( !confIt->readOnly() && confIt != item )
           onlyReadOnly = false;
@@ -341,7 +341,7 @@ void ConfigPage::slotAdd()
     emit changed( true );
   } else {
     delete resource;
-    resource = 0;
+    resource = nullptr;
   }
 }
 
@@ -364,7 +364,7 @@ void ConfigPage::slotRemove()
   mCurrentManager->remove( confItem->resource() );
 
   if ( item == mLastItem )
-    mLastItem = 0;
+    mLastItem = nullptr;
 
   mListView->takeItem( item );
   delete item;
@@ -420,7 +420,7 @@ void ConfigPage::slotStandard()
   }
 
   TQListViewItem *it = mListView->firstChild();
-  while ( it != 0 ) {
+  while ( it ) {
     ConfigViewItem *configItem = static_cast<ConfigViewItem*>( it );
     if ( configItem->standard() )
       configItem->setStandard( false );
@@ -435,7 +435,7 @@ void ConfigPage::slotStandard()
 
 void ConfigPage::slotSelectionChanged()
 {
-  bool state = ( mListView->currentItem() != 0 );
+  bool state = ( mListView->currentItem() != nullptr );
 
   mRemoveButton->setEnabled( state );
   mEditButton->setEnabled( state );
@@ -486,7 +486,7 @@ ConfigViewItem *ConfigPage::findItem( Resource *resource )
     ConfigViewItem *item = static_cast<ConfigViewItem *>( i );
     if ( item->resource() == resource ) return item;
   }
-  return 0;
+  return nullptr;
 }
 
 void ConfigPage::slotItemClicked( TQListViewItem *item )
