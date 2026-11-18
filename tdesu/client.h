@@ -195,7 +195,7 @@ private:
     int sockfd;
     TQCString sock;
 
-    int command(const TQCString &cmd, TQCString *result=0L);
+    int command(const TQCString &cmd, TQCString *result=nullptr);
     TQCString escape(const TQCString &str);
 
     class TDEsuClientPrivate;

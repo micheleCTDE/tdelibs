@@ -46,7 +46,7 @@ public:
 };
 
 #ifndef SUN_LEN
-#define SUN_LEN(ptr) ((socklen_t) (((struct sockaddr_un *) 0)->sun_path) \
+#define SUN_LEN(ptr) ((socklen_t) (static_cast<struct sockaddr_un *>(nullptr)->sun_path) \
 	             + strlen ((ptr)->sun_path))
 #endif
 
