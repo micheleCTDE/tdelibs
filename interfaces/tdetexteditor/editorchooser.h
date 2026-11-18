@@ -19,7 +19,7 @@ class KTEXTEDITOR_EXPORT EditorChooser: public TQWidget
   TQ_OBJECT
 
   public:
-    EditorChooser(TQWidget *parent=0,const char *name=0);
+    EditorChooser(TQWidget *parent=nullptr,const char *name=nullptr);
     virtual ~EditorChooser();
     
    /* void writeSysDefault();*/
@@ -27,8 +27,8 @@ class KTEXTEDITOR_EXPORT EditorChooser: public TQWidget
     void readAppSetting(const TQString& postfix=TQString::null);
     void writeAppSetting(const TQString& postfix=TQString::null);
 
-    static KTextEditor::Document *createDocument(TQObject* parent=0,const char *name=0,const TQString& postfix=TQString::null, bool fallBackToKatePart=true);
-    static KTextEditor::Editor *createEditor(TQWidget *parentWidget,TQObject *parent,const char* widgetName=0,const char* name=0,const TQString& postfix=TQString::null,bool fallBackToKatePart=true);
+    static KTextEditor::Document *createDocument(TQObject* parent=nullptr,const char *name=nullptr,const TQString& postfix=TQString::null, bool fallBackToKatePart=true);
+    static KTextEditor::Editor *createEditor(TQWidget *parentWidget,TQObject *parent,const char* widgetName=nullptr,const char* name=nullptr,const TQString& postfix=TQString::null,bool fallBackToKatePart=true);
   private:
     class PrivateEditorChooser *d;
 };
@@ -38,7 +38,7 @@ class EditorChooserBackEnd: public ComponentChooserPlugin {
 
 TQ_OBJECT
 public:
-	EditorChooserBackEnd(TQObject *parent=0, const char *name=0);
+	EditorChooserBackEnd(TQObject *parent=nullptr, const char *name=nullptr);
 	virtual ~EditorChooserBackEnd();
 
 	virtual TQWidget *widget(TQWidget *);

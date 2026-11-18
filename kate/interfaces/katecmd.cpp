@@ -24,7 +24,7 @@
 //BEGIN KateCmd
 #define CMD_HIST_LENGTH 256
 
-KateCmd *KateCmd::s_self = 0;
+KateCmd *KateCmd::s_self = nullptr;
 
 KateCmd::KateCmd ()
 {

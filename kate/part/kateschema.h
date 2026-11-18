@@ -95,7 +95,7 @@ class KateViewSchemaAction : public TDEActionMenu
   TQ_OBJECT
 
   public:
-    KateViewSchemaAction(const TQString& text, TQObject* parent = 0, const char* name = 0)
+    KateViewSchemaAction(const TQString& text, TQObject* parent = nullptr, const char* name = nullptr)
        : TDEActionMenu(text, parent, name) { init(); };
 
     ~KateViewSchemaAction(){;};
@@ -132,7 +132,7 @@ class KateStyleListView : public TQListView
   friend class KateStyleListItem;
 
   public:
-    KateStyleListView( TQWidget *parent=0, bool showUseDefaults=false);
+    KateStyleListView( TQWidget *parent=nullptr, bool showUseDefaults=false);
     ~KateStyleListView() {};
     /* Display a popupmenu for item i at the specified global position, eventually with a title,
        promoting the context name of that item */
@@ -165,7 +165,7 @@ class KateSchemaConfigColorTab : public TQWidget
   TQ_OBJECT
 
   public:
-    KateSchemaConfigColorTab( TQWidget *parent = 0, const char *name = 0 );
+    KateSchemaConfigColorTab( TQWidget *parent = nullptr, const char *name = nullptr );
     ~KateSchemaConfigColorTab();
 
   private:
@@ -212,7 +212,7 @@ class KateSchemaConfigFontTab : public TQWidget
   TQ_OBJECT
 
   public:
-    KateSchemaConfigFontTab( TQWidget *parent = 0, const char *name = 0 );
+    KateSchemaConfigFontTab( TQWidget *parent = nullptr, const char *name = nullptr );
     ~KateSchemaConfigFontTab();
 
   public:
@@ -239,7 +239,7 @@ class KateSchemaConfigFontColorTab : public TQWidget
   TQ_OBJECT
 
   public:
-    KateSchemaConfigFontColorTab( TQWidget *parent = 0, const char *name = 0 );
+    KateSchemaConfigFontColorTab( TQWidget *parent = nullptr, const char *name = nullptr );
     ~KateSchemaConfigFontColorTab();
 
   public:
@@ -259,7 +259,7 @@ class KateSchemaConfigHighlightTab : public TQWidget
   TQ_OBJECT
 
   public:
-    KateSchemaConfigHighlightTab( TQWidget *parent = 0, const char *name = 0, KateSchemaConfigFontColorTab *page = 0, uint hl = 0 );
+    KateSchemaConfigHighlightTab( TQWidget *parent = nullptr, const char *name = nullptr, KateSchemaConfigFontColorTab *page = nullptr, uint hl = 0 );
     ~KateSchemaConfigHighlightTab();
 
   public:
@@ -287,7 +287,7 @@ class KateSchemaConfigPage : public KateConfigPage
   TQ_OBJECT
 
   public:
-    KateSchemaConfigPage ( TQWidget *parent, class KateDocument *doc=0 );
+    KateSchemaConfigPage ( TQWidget *parent, class KateDocument *doc=nullptr );
     ~KateSchemaConfigPage ();
 
   public slots:

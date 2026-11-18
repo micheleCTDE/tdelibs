@@ -261,15 +261,15 @@ void KateRenderer::paintTextLine(TQPainter& paint, const KateLineRange* range, i
 
   bool showCursor = drawCaret() && cursor && range->includesCursor(*cursor);
 
-  KateSuperRangeList& superRanges = m_doc->arbitraryHL()->rangesIncluding(range->line, 0);
+  KateSuperRangeList& superRanges = m_doc->arbitraryHL()->rangesIncluding(range->line, nullptr);
 
   int minIndent = 0;
 
   // A bit too verbose for my tastes
   // Re-write a bracketmark class? put into its own function? add more helper constructors to the range stuff?
   // Also, need a light-weight arbitraryhighlightrange class for static stuff
-  KateArbitraryHighlightRange* bracketStartRange (0L);
-  KateArbitraryHighlightRange* bracketEndRange (0L);
+  KateArbitraryHighlightRange* bracketStartRange (nullptr);
+  KateArbitraryHighlightRange* bracketEndRange (nullptr);
   if (bracketmark && bracketmark->isValid()) {
     if (range->includesCursor(bracketmark->start())) {
       KateTextCursor startend = bracketmark->start();
@@ -385,8 +385,8 @@ void KateRenderer::paintTextLine(TQPainter& paint, const KateLineRange* range, i
 
     KateAttribute customHL;
 
-    const TQColor *curColor = 0;
-    const TQColor *oldColor = 0;
+    const TQColor *curColor = nullptr;
+    const TQColor *oldColor = nullptr;
 
     KateAttribute* oldAt = &attr[0];
 

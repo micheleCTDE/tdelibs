@@ -36,7 +36,7 @@
 KateSpell::KateSpell( KateView* view )
   : TQObject( view )
   , m_view (view)
-  , m_tdespell (0)
+  , m_tdespell (nullptr)
 {
 }
 
@@ -201,17 +201,17 @@ void KateSpell::spellCleanDone()
   KSpell::spellStatus status = m_tdespell->status();
 
   if( status == KSpell::Error ) {
-    KMessageBox::sorry( 0,
+    KMessageBox::sorry( nullptr,
       i18n("The spelling program could not be started. "
            "Please make sure you have set the correct spelling program "
            "and that it is properly configured and in your PATH."));
   } else if( status == KSpell::Crashed ) {
-    KMessageBox::sorry( 0,
+    KMessageBox::sorry( nullptr,
       i18n("The spelling program seems to have crashed."));
   }
 
   delete m_tdespell;
-  m_tdespell = 0;
+  m_tdespell = nullptr;
 
   kdDebug (13020) << "SPELLING END" << endl;
 }

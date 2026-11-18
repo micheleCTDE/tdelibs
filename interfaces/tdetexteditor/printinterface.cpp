@@ -28,7 +28,7 @@ namespace KTextEditor
 class PrivatePrintInterface
 {
   public:
-    PrivatePrintInterface() {interface=0;}
+    PrivatePrintInterface() {interface=nullptr;}
     ~PrivatePrintInterface() {}
     PrintDCOPInterface *interface;
 };
@@ -68,7 +68,7 @@ void PrintInterface::setPrintInterfaceDCOPSuffix (const TQCString &suffix)
 PrintInterface *KTextEditor::printInterface (Document *doc)
 {           
   if (!doc)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::PrintInterface*>(doc);
 }

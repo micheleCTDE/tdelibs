@@ -249,7 +249,7 @@ class KateHighlighting
     KateHlItemDataList internalIDList;
 
     TQValueVector<KateHlContext*> m_contexts;
-    inline KateHlContext *contextNum (uint n) { if (n < m_contexts.size()) return m_contexts[n]; return 0; }
+    inline KateHlContext *contextNum (uint n) { if (n < m_contexts.size()) return m_contexts[n]; return nullptr; }
 
     TQMap< TQPair<KateHlContext *, TQString>, short> dynamicCtxs;
 
@@ -411,7 +411,7 @@ class KateViewHighlightAction: public Kate::ActionMenu
   TQ_OBJECT
 
   public:
-    KateViewHighlightAction(const TQString& text, TQObject* parent = 0, const char* name = 0)
+    KateViewHighlightAction(const TQString& text, TQObject* parent = nullptr, const char* name = nullptr)
        : Kate::ActionMenu(text, parent, name) { init(); };
 
     ~KateViewHighlightAction(){;};

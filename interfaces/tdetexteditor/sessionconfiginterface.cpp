@@ -66,7 +66,7 @@ void SessionConfigInterface::setSessionConfigInterfaceDCOPSuffix (const TQCStrin
 SessionConfigInterface *KTextEditor::sessionConfigInterface (Document *doc)
 {                       
   if (!doc)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::SessionConfigInterface*>(doc);
 }      
@@ -74,7 +74,7 @@ SessionConfigInterface *KTextEditor::sessionConfigInterface (Document *doc)
 SessionConfigInterface *KTextEditor::sessionConfigInterface (View *view)
 {                       
   if (!view)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::SessionConfigInterface*>(view);
 }
@@ -82,7 +82,7 @@ SessionConfigInterface *KTextEditor::sessionConfigInterface (View *view)
 SessionConfigInterface *KTextEditor::sessionConfigInterface (Plugin *plugin)
 {                       
   if (!plugin)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::SessionConfigInterface*>(plugin);
 }

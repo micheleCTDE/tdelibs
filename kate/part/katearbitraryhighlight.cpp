@@ -156,5 +156,5 @@ KateView* KateArbitraryHighlight::viewForRange(KateSuperRange* range)
         return it.key();
 
   // This must belong to a document-global highlight
-  return 0L;
+  return nullptr;
 }

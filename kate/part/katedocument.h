@@ -91,7 +91,7 @@ class KateDocument : public Kate::Document,
 
   public:
     KateDocument (bool bSingleViewMode=false, bool bBrowserView=false, bool bReadOnly=false,
-        TQWidget *parentWidget = 0, const char *widgetName = 0, TQObject * = 0, const char * = 0);
+        TQWidget *parentWidget = nullptr, const char *widgetName = nullptr, TQObject * = nullptr, const char * = nullptr);
     ~KateDocument ();
 
     bool closeURL();
@@ -160,7 +160,7 @@ class KateDocument : public Kate::Document,
   //
   public slots:
     uint configPages () const;
-    KTextEditor::ConfigPage *configPage (uint number = 0, TQWidget *parent = 0, const char *name=0 );
+    KTextEditor::ConfigPage *configPage (uint number = 0, TQWidget *parent = nullptr, const char *name=nullptr );
     TQString configPageName (uint number = 0) const;
     TQString configPageFullName (uint number = 0) const;
     TQPixmap configPagePixmap (uint number = 0, int size = TDEIcon::SizeSmall) const;
@@ -258,7 +258,7 @@ class KateDocument : public Kate::Document,
      * @param newLineAdded return value is true, if new line was added (may be 0)
      * @return true on success
      */
-    bool editWrapLine ( uint line, uint col, bool newLine = true, bool *newLineAdded = 0 );
+    bool editWrapLine ( uint line, uint col, bool newLine = true, bool *newLineAdded = nullptr );
     /**
      * Unwrap @p line. If @p removeLine is true, we force to join the lines. If
      * @p removeLine is true, @p length is ignored (eg not needed).
@@ -580,18 +580,18 @@ class KateDocument : public Kate::Document,
   // Kate::Document stuff, this is all deprecated!!!!!!!!!!
   //
   public:
-    Kate::ConfigPage *colorConfigPage (TQWidget *) { return 0; }
-    Kate::ConfigPage *fontConfigPage (TQWidget *) { return 0; }
-    Kate::ConfigPage *indentConfigPage (TQWidget *) { return 0; }
-    Kate::ConfigPage *selectConfigPage (TQWidget *) { return 0; }
-    Kate::ConfigPage *editConfigPage (TQWidget *) { return 0; }
-    Kate::ConfigPage *keysConfigPage (TQWidget *) { return 0; }
-    Kate::ConfigPage *hlConfigPage (TQWidget *) { return 0; }
-    Kate::ConfigPage *viewDefaultsConfigPage (TQWidget *) { return 0; }
-    Kate::ConfigPage *saveConfigPage( TQWidget * ) { return 0; }
+    Kate::ConfigPage *colorConfigPage (TQWidget *) { return nullptr; }
+    Kate::ConfigPage *fontConfigPage (TQWidget *) { return nullptr; }
+    Kate::ConfigPage *indentConfigPage (TQWidget *) { return nullptr; }
+    Kate::ConfigPage *selectConfigPage (TQWidget *) { return nullptr; }
+    Kate::ConfigPage *editConfigPage (TQWidget *) { return nullptr; }
+    Kate::ConfigPage *keysConfigPage (TQWidget *) { return nullptr; }
+    Kate::ConfigPage *hlConfigPage (TQWidget *) { return nullptr; }
+    Kate::ConfigPage *viewDefaultsConfigPage (TQWidget *) { return nullptr; }
+    Kate::ConfigPage *saveConfigPage( TQWidget * ) { return nullptr; }
 
-    Kate::ActionMenu *hlActionMenu (const TQString& /* text */, TQObject* /* parent */ = 0, const char* /* name */ = 0) { return 0; }
-    Kate::ActionMenu *exportActionMenu (const TQString& /* text */, TQObject* /* parent */ = 0, const char* /* name */ = 0) { return 0; }
+    Kate::ActionMenu *hlActionMenu (const TQString& /* text */, TQObject* /* parent */ = nullptr, const char* /* name */ = nullptr) { return nullptr; }
+    Kate::ActionMenu *exportActionMenu (const TQString& /* text */, TQObject* /* parent */ = nullptr, const char* /* name */ = nullptr) { return nullptr; }
 
   public:
     /**
@@ -784,7 +784,7 @@ class KateDocument : public Kate::Document,
      *
      * @since 3.3
      */
-    void slotModifiedOnDisk( Kate::View *v=0 );
+    void slotModifiedOnDisk( Kate::View *v=nullptr );
 
     /**
      * Reloads the current document from disc if possible
@@ -1014,7 +1014,7 @@ class KateDocument : public Kate::Document,
       bool invokeTabInterceptor(KKey);
 
   protected:
-      virtual bool insertTemplateTextImplementation ( uint line, uint column, const TQString &templateString, const TQMap<TQString,TQString> &initialValues, TQWidget *parentWindow=0 );
+      virtual bool insertTemplateTextImplementation ( uint line, uint column, const TQString &templateString, const TQMap<TQString,TQString> &initialValues, TQWidget *parentWindow=nullptr );
       KateKeyInterceptorFunctor *m_tabInterceptor;
 
   protected slots:

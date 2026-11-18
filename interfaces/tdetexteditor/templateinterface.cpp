@@ -53,7 +53,7 @@ void TemplateInterface::setTemplateInterfaceDCOPSuffix ( const TQCString &suffix
 {}
 
 #define INITKABC do { \
-  if (addrBook==0) { \
+  if (!addrBook) { \
     addrBook=TDEABC::StdAddressBook::self(); \
     userAddress=addrBook->whoAmI(); \
     if (userAddress.isEmpty()) { \
@@ -72,7 +72,7 @@ void TemplateInterface::setTemplateInterfaceDCOPSuffix ( const TQCString &suffix
 
 bool TemplateInterface::expandMacros( TQMap<TQString, TQString> &map, TQWidget *parentWindow )
 {
-  TDEABC::StdAddressBook *addrBook = 0;
+  TDEABC::StdAddressBook *addrBook = nullptr;
   TDEABC::Addressee userAddress;
   TQDateTime datetime = TQDateTime::currentDateTime();
   TQDate date = datetime.date();
@@ -190,7 +190,7 @@ bool TemplateInterface::insertTemplateText ( uint line, uint column, const TQStr
 TemplateInterface *KTextEditor::templateInterface ( KTextEditor::Document *doc )
 {
   if ( !doc )
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::TemplateInterface*>( doc );
 }

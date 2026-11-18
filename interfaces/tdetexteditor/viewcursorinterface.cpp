@@ -28,7 +28,7 @@ namespace KTextEditor
 class PrivateViewCursorInterface
 {
   public:
-    PrivateViewCursorInterface() {interface=0;}
+    PrivateViewCursorInterface() {interface=nullptr;}
     ~PrivateViewCursorInterface() {}
     ViewCursorDCOPInterface *interface;
 };
@@ -68,7 +68,7 @@ void ViewCursorInterface::setViewCursorInterfaceDCOPSuffix (const TQCString &suf
 ViewCursorInterface *KTextEditor::viewCursorInterface (View *view)
 {                   
   if (!view)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::ViewCursorInterface*>(view);
 }

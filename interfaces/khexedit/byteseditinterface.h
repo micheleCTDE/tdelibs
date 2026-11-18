@@ -218,7 +218,7 @@ inline BytesEditInterface *bytesEditInterface( T *t )
   * @see BytesEditInterface, ValueColumnInterface, CharColumnInterface, ZoomInterface, ClipboardInterface
   * @since 3.2
   */
-inline TQWidget *createBytesEditWidget( TQWidget *Parent = 0, const char *Name = 0 )
+inline TQWidget *createBytesEditWidget( TQWidget *Parent = nullptr, const char *Name = nullptr )
 {
   return KParts::ComponentFactory::createInstanceFromQuery<TQWidget>
       ( TQString::fromLatin1("KHexEdit/KBytesEdit"), TQString::null, Parent, Name );

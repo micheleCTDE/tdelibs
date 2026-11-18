@@ -63,7 +63,7 @@ void DynWordWrapInterface::setDynWordWrapInterfaceDCOPSuffix (const TQCString &/
 DynWordWrapInterface *KTextEditor::dynWordWrapInterface (View *view)
 {           
   if (!view)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::DynWordWrapInterface*>(view);
 }

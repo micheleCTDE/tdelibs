@@ -64,7 +64,7 @@ class KATEPARTINTERFACES_EXPORT ConfigPage : public KTextEditor::ConfigPage
   TQ_OBJECT
 
   public:
-    ConfigPage ( TQWidget *parent=0, const char *name=0 ) : KTextEditor::ConfigPage (parent, name) { ; };
+    ConfigPage ( TQWidget *parent=nullptr, const char *name=nullptr ) : KTextEditor::ConfigPage (parent, name) { ; };
     virtual ~ConfigPage () { ; };
 
   public slots:
@@ -82,7 +82,7 @@ class KATEPARTINTERFACES_EXPORT ActionMenu : public TDEActionMenu
   TQ_OBJECT
 
   public:
-    ActionMenu ( const TQString& text, TQObject* parent = 0, const char* name = 0 )
+    ActionMenu ( const TQString& text, TQObject* parent = nullptr, const char* name = nullptr )
       : TDEActionMenu(text, parent, name) { ; };
     virtual ~ActionMenu () { ; };
 
@@ -154,7 +154,7 @@ class CommandExtension
      *
      * @param cmdname The command name associated with this request.
      */
-    virtual TDECompletion *completionObject( const TQString & cmdname, Kate::View * /*view*/ ) { Q_UNUSED(cmdname); return 0L; }
+    virtual TDECompletion *completionObject( const TQString & cmdname, Kate::View * /*view*/ ) { Q_UNUSED(cmdname); return nullptr; }
 
     /**
      * @return whether this command wants to process text interactively given the @p cmdname.
@@ -214,7 +214,7 @@ class KATEPARTINTERFACES_EXPORT Document : public KTextEditor::Document, public 
     /**
      * Returns the document name.
      */
-    virtual TQString docName () { return 0L; };
+    virtual TQString docName () { return nullptr; };
 
     /**
      * Sets the document name.
@@ -224,8 +224,8 @@ class KATEPARTINTERFACES_EXPORT Document : public KTextEditor::Document, public 
      */
     virtual void setDocName (TQString ) { ; };
 
-    virtual ActionMenu *hlActionMenu (const TQString& , TQObject* =0, const char* = 0) = 0;
-    virtual ActionMenu *exportActionMenu (const TQString& , TQObject* =0, const char* = 0) = 0;
+    virtual ActionMenu *hlActionMenu (const TQString& , TQObject* =nullptr, const char* = nullptr) = 0;
+    virtual ActionMenu *exportActionMenu (const TQString& , TQObject* =nullptr, const char* = nullptr) = 0;
 
   public slots:
     // clear buffer/filename - update the views
@@ -273,7 +273,7 @@ class KATEPARTINTERFACES_EXPORT Document : public KTextEditor::Document, public 
     /** @deprecated */
     virtual ConfigPage *keysConfigPage (TQWidget *) = 0;
     /** @deprecated */
-    virtual ConfigPage *kSpellConfigPage (TQWidget *) { return 0L; }
+    virtual ConfigPage *kSpellConfigPage (TQWidget *) { return nullptr; }
     /** @deprecated */
     virtual ConfigPage *hlConfigPage (TQWidget *) = 0;
 
@@ -380,7 +380,7 @@ class KATEPARTINTERFACES_EXPORT DocumentExt
      * The @p v argument is used to avoid asking again, when the
      * editor regains focus after the dialog is hidden.
      */
-    virtual void slotModifiedOnDisk( View *v=0 ) = 0;
+    virtual void slotModifiedOnDisk( View *v=nullptr ) = 0;
 };
 
 /**
@@ -400,7 +400,7 @@ KATEPARTINTERFACES_EXPORT DocumentExt *documentExt (KTextEditor::Document *doc);
 /**
  * Creates a new Kate::Document object
  */
-KATEPARTINTERFACES_EXPORT Document *createDocument ( TQObject *parent = 0, const char *name = 0 );
+KATEPARTINTERFACES_EXPORT Document *createDocument ( TQObject *parent = nullptr, const char *name = nullptr );
 
 }
 

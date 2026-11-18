@@ -87,7 +87,7 @@ KateView::KateView( KateDocument *doc, TQWidget *parent, const char * name )
     , m_search( new KateSearch( this ) )
     , m_spell( new KateSpell( this ) )
     , m_bookmarks( new KateBookmarks( this ) )
-    , m_cmdLine (0)
+    , m_cmdLine (nullptr)
     , m_cmdLineOn (false)
     , m_active( false )
     , m_hasWrap( false )
@@ -177,10 +177,10 @@ KateView::~KateView()
   //delete m_codeCompletion;
 
   delete m_renderer;
-  m_renderer = 0;
+  m_renderer = nullptr;
 
   delete m_config;
-  m_config = 0;
+  m_config = nullptr;
   KateFactory::self()->deregisterView (this);
 }
 
@@ -210,7 +210,7 @@ void KateView::setupActions()
   TDEActionCollection *ac = this->actionCollection ();
   TDEAction *a;
 
-  m_toggleWriteLock = 0;
+  m_toggleWriteLock = nullptr;
 
   m_cut = a=KStdAction::cut(this, TQ_SLOT(cut()), ac);
   a->setWhatsThis(i18n("Cut the selected text and move it to the clipboard"));
@@ -264,7 +264,7 @@ void KateView::setupActions()
     a->setWhatsThis(i18n("This command removes comments from the current line or a selected block of text.<BR><BR>"
     "The characters for single/multiple line comments are defined within the language's highlighting."));
     a = m_toggleWriteLock = new TDEToggleAction(
-                i18n("&Read Only Mode"), 0, 0,
+                i18n("&Read Only Mode"), nullptr, 0,
                 this, TQ_SLOT( toggleWriteLock() ),
                 ac, "tools_toggle_write_lock" );
     a->setWhatsThis( i18n("Lock/unlock the document for writing") );
@@ -296,8 +296,8 @@ void KateView::setupActions()
   {
     m_cut->setEnabled (false);
     m_paste->setEnabled (false);
-    m_editUndo = 0;
-    m_editRedo = 0;
+    m_editUndo = nullptr;
+    m_editRedo = nullptr;
   }
 
   a=KStdAction::print( m_doc, TQ_SLOT(print()), ac );
@@ -329,7 +329,7 @@ void KateView::setupActions()
   new KateViewIndentationAction (m_doc, i18n("&Indentation"),ac,"tools_indentation");
 
   // html export
-  a = new TDEAction(i18n("E&xport as HTML..."), 0, 0, this, TQ_SLOT(exportAsHTML()), ac, "file_export_html");
+  a = new TDEAction(i18n("E&xport as HTML..."), nullptr, 0, this, TQ_SLOT(exportAsHTML()), ac, "file_export_html");
   a->setWhatsThis(i18n("This command allows you to export the current document"
                       " with all highlighting information into a HTML document."));
 
@@ -765,7 +765,7 @@ void KateView::slotReadWriteChanged ()
       << "tools_apply_wordwrap" << "edit_undo" << "edit_redo" << "tools_spelling_from_cursor"
       << "tools_spelling_selection";
 
-  TDEAction *a = 0;
+  TDEAction *a = nullptr;
   for (uint z = 0; z < l.size(); z++)
     if ((a = actionCollection()->action( l[z].ascii() )))
       a->setEnabled (m_doc->isReadWrite());
@@ -1261,7 +1261,7 @@ void KateView::updateFoldingConfig ()
   l << "folding_toplevel" << "folding_expandtoplevel"
     << "folding_collapselocal" << "folding_expandlocal";
 
-  TDEAction *a = 0;
+  TDEAction *a = nullptr;
   for (uint z = 0; z < l.size(); z++)
     if ((a = actionCollection()->action( l[z].ascii() )))
       a->setEnabled (m_doc->highlight() && m_doc->highlight()->allowsFolding());
@@ -1736,7 +1736,7 @@ void KateView::lineAsHTML (KateTextLine::Ptr line, uint startCol, uint length, T
   // do not insert equally styled characters one by one
   TQString textcache;
 
-  KateAttribute *charAttributes = 0;
+  KateAttribute *charAttributes = nullptr;
 
   for (uint curPos=startCol;curPos<(length+startCol);curPos++)
   {
@@ -1796,7 +1796,7 @@ void KateView::lineAsHTML (KateTextLine::Ptr line, uint startCol, uint length, T
 
 void KateView::exportAsHTML ()
 {
-  KURL url = KFileDialog::getSaveURL(m_doc->docName(),"text/html",0,i18n("Export File as HTML"));
+  KURL url = KFileDialog::getSaveURL(m_doc->docName(),"text/html",nullptr,i18n("Export File as HTML"));
 
   if ( url.isEmpty() )
     return;
@@ -1844,7 +1844,7 @@ void KateView::exportAsHTML ()
   if ( url.isLocalFile() )
       return;
 
-  TDEIO::NetAccess::upload( filename, url, 0 );
+  TDEIO::NetAccess::upload( filename, url, nullptr );
 }
 //END
 

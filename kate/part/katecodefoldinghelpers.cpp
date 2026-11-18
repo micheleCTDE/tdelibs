@@ -30,7 +30,7 @@
 bool KateCodeFoldingTree::trueVal = true;
 
 KateCodeFoldingNode::KateCodeFoldingNode() :
-    parentNode(0),
+    parentNode(nullptr),
     startLineRel(0),
     endLineRel(0),
     startCol(0),
@@ -130,7 +130,7 @@ KateCodeFoldingNode *KateCodeFoldingNode::takeChild (uint index)
   uint s = m_children.size ();
 
   if (index >= s)
-    return 0;
+    return nullptr;
 
   KateCodeFoldingNode *n = m_children[index];
 

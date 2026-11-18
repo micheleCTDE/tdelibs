@@ -33,7 +33,7 @@ public:
 	TQString script() const;
 	void setScript( const TQString &scriptFile );
 	void setScript( const TQString &scriptLibFile, const TQString &method );
-	void run(TQObject *context = 0, const TQVariant &arg = 0);
+	void run(TQObject *context = nullptr, const TQVariant &arg = 0);
 	void kill();
 private slots:
 	void Exit(TDEProcess *proc);

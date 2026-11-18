@@ -97,15 +97,15 @@ KateDocument::KateDocument ( bool bSingleViewMode, bool bBrowserView,
   m_plugins (KateFactory::self()->plugins().count()),
   m_undoDontMerge(false),
   m_undoIgnoreCancel(false),
-  lastUndoGroupWhenSaved( 0 ),
-  lastRedoGroupWhenSaved( 0 ),
+  lastUndoGroupWhenSaved( nullptr ),
+  lastRedoGroupWhenSaved( nullptr ),
   docWasSavedWhenUndoWasEmpty( true ),
   docWasSavedWhenRedoWasEmpty( true ),
   m_modOnHd (false),
   m_modOnHdReason (0),
-  m_job (0),
-  m_tempFile (0),
-  m_tabInterceptor(0)
+  m_job (nullptr),
+  m_tempFile (nullptr),
+  m_tabInterceptor(nullptr)
 {
   m_undoComplexMerge=false;
   m_isInUndo = false;
@@ -131,7 +131,7 @@ KateDocument::KateDocument ( bool bSingleViewMode, bool bBrowserView,
   setWordWrapInterfaceDCOPSuffix (documentDCOPSuffix());
 
   // init local plugin array
-  m_plugins.fill (0);
+  m_plugins.fill (nullptr);
 
   // register doc at factory
   KateFactory::self()->registerDocument (this);
@@ -147,7 +147,7 @@ KateDocument::KateDocument ( bool bSingleViewMode, bool bBrowserView,
   m_config = new KateDocumentConfig (this);
 
   // init some more vars !
-  m_activeView = 0L;
+  m_activeView = nullptr;
 
   hlSetByUser = false;
   m_fileType = -1;
@@ -156,7 +156,7 @@ KateDocument::KateDocument ( bool bSingleViewMode, bool bBrowserView,
 
   editSessionNumber = 0;
   editIsRunning = false;
-  m_editCurrentUndo = 0L;
+  m_editCurrentUndo = nullptr;
   editWithUndo = false;
 
   m_docNameNumber = 0;
@@ -299,7 +299,7 @@ void KateDocument::unloadPlugin (uint pluginIndex)
   disablePluginGUI (m_plugins[pluginIndex]);
 
   delete m_plugins[pluginIndex];
-  m_plugins[pluginIndex] = 0L;
+  m_plugins[pluginIndex] = nullptr;
 }
 
 void KateDocument::enablePluginGUI (KTextEditor::Plugin *plugin, KateView *view)
@@ -417,10 +417,10 @@ KTextEditor::ConfigPage *KateDocument::configPage (uint number, TQWidget *parent
       return new KatePartPluginConfigPage (parent);
 
     default:
-      return 0;
+      return nullptr;
   }
 
-  return 0;
+  return nullptr;
 }
 
 TQString KateDocument::configPageName (uint number) const
@@ -664,7 +664,7 @@ bool KateDocument::clear()
   if (!isReadWrite())
     return false;
 
-  for (KateView * view = m_views.first(); view != 0L; view = m_views.next() ) {
+  for (KateView * view = m_views.first(); view != nullptr; view = m_views.next() ) {
     view->clear();
     view->tagAll();
     view->update();
@@ -704,7 +704,7 @@ bool KateDocument::insertText( uint line, uint col, const TQString &s, bool bloc
   uint tw = config()->tabWidth();
   uint insertPosExpanded = insertPos;
   KateTextLine::Ptr l = m_buffer->line( line );
-  if (l != 0)
+  if (l)
     insertPosExpanded = l->cursorX( insertPos, tw );
 
   for (uint pos = 0; pos < len; pos++)
@@ -969,7 +969,7 @@ void KateDocument::undoEnd()
     m_undoDontMerge = false;
     m_undoIgnoreCancel = true;
 
-    m_editCurrentUndo = 0L;
+    m_editCurrentUndo = nullptr;
 
     // (Re)Start the single-shot timer to cancel the undo merge
     // the user has 5 seconds to input more data, or undo merging gets canceled for the current undo item.
@@ -993,7 +993,7 @@ void KateDocument::undoCancel()
 
   // As you can see by the above assert, neither of these should really be required
   delete m_editCurrentUndo;
-  m_editCurrentUndo = 0L;
+  m_editCurrentUndo = nullptr;
 }
 
 void KateDocument::undoSafePoint() {
@@ -1410,7 +1410,7 @@ bool KateDocument::editInsertLine ( uint line, const TQString &s )
   removeTrailingSpace( line ); // old line
 
   KateTextLine::Ptr tl = new KateTextLine();
-  tl->insertText (0, s.length(), s.unicode(), 0);
+  tl->insertText (0, s.length(), s.unicode(), nullptr);
   m_buffer->insertLine(line, tl);
   m_buffer->changeLine(line);
 
@@ -1459,7 +1459,7 @@ bool KateDocument::editRemoveLine ( uint line )
   m_buffer->removeLine(line);
 
   TQPtrList<KTextEditor::Mark> list;
-  KTextEditor::Mark* rmark = 0;
+  KTextEditor::Mark* rmark = nullptr;
   for( TQIntDictIterator<KTextEditor::Mark> it( m_marks ); it.current(); ++it )
   {
     if ( (it.current()->line > line) )
@@ -1574,8 +1574,8 @@ void KateDocument::updateModified()
   unsigned char currentPattern = 0;
   const unsigned char patterns[] = {5,16,24,26,88,90,93,133,144,149,165};
   const unsigned char patternCount = sizeof(patterns);
-  KateUndoGroup* undoLast = 0;
-  KateUndoGroup* redoLast = 0;
+  KateUndoGroup* undoLast = nullptr;
+  KateUndoGroup* redoLast = nullptr;
 
   if (undoItems.isEmpty())
   {
@@ -1624,7 +1624,7 @@ void KateDocument::clearUndo()
   undoItems.clear ();
   undoItems.setAutoDelete (false);
 
-  lastUndoGroupWhenSaved = 0;
+  lastUndoGroupWhenSaved = nullptr;
   docWasSavedWhenUndoWasEmpty = false;
 
   emit undoChanged ();
@@ -1636,7 +1636,7 @@ void KateDocument::clearRedo()
   redoItems.clear ();
   redoItems.setAutoDelete (false);
 
-  lastRedoGroupWhenSaved = 0;
+  lastRedoGroupWhenSaved = nullptr;
   docWasSavedWhenRedoWasEmpty = false;
 
   emit undoChanged ();
@@ -2281,7 +2281,7 @@ bool KateDocument::openURL( const KURL &url )
 
     m_file = m_url.path();
 
-    emit started( 0 );
+    emit started( nullptr );
 
     if (openFile())
     {
@@ -2342,8 +2342,8 @@ void KateDocument::slotFinishedKate ( TDEIO::Job * job )
     return;
 
   delete m_tempFile;
-  m_tempFile = 0;
-  m_job = 0;
+  m_tempFile = nullptr;
+  m_job = nullptr;
 
   if (job->error())
     emit canceled( job->errorString() );
@@ -2361,16 +2361,16 @@ void KateDocument::abortLoadKate()
   {
     kdDebug(13020) << "Aborting job " << m_job << endl;
     m_job->kill();
-    m_job = 0;
+    m_job = nullptr;
   }
 
   delete m_tempFile;
-  m_tempFile = 0;
+  m_tempFile = nullptr;
 }
 
 bool KateDocument::openFile()
 {
-  return openFile (0);
+  return openFile (nullptr);
 }
 
 bool KateDocument::openFile(TDEIO::Job * job)
@@ -2449,7 +2449,7 @@ bool KateDocument::openFile(TDEIO::Job * job)
   //
   // update views
   //
-  for (KateView * view = m_views.first(); view != 0L; view = m_views.next() )
+  for (KateView * view = m_views.first(); view != nullptr; view = m_views.next() )
   {
     view->updateView(true);
   }
@@ -2571,13 +2571,13 @@ bool KateDocument::saveFile()
 
       if (!isModified())
       {
-        if (KMessageBox::warningContinueCancel(0,
+        if (KMessageBox::warningContinueCancel(nullptr,
                str + i18n("Do you really want to save this unmodified file? You could overwrite changed data in the file on disk."),i18n("Trying to Save Unmodified File"),i18n("Save Nevertheless")) != KMessageBox::Continue)
           return false;
       }
       else
       {
-        if (KMessageBox::warningContinueCancel(0,
+        if (KMessageBox::warningContinueCancel(nullptr,
                str + i18n("Do you really want to save this file? Both your open file and the file on disk were changed. There could be some data lost."),i18n("Possible Data Loss"),i18n("Save Nevertheless")) != KMessageBox::Continue)
           return false;
       }
@@ -2588,7 +2588,7 @@ bool KateDocument::saveFile()
   // can we encode it if we want to save it ?
   //
   if (!m_buffer->canEncode ()
-       && (KMessageBox::warningContinueCancel(0,
+       && (KMessageBox::warningContinueCancel(nullptr,
            i18n("The selected encoding cannot encode every unicode character in this document. Do you really want to save it? There could be some data lost."),i18n("Possible Data Loss"),i18n("Save Nevertheless")) != KMessageBox::Continue))
   {
     return false;
@@ -2800,7 +2800,7 @@ bool KateDocument::closeURL()
   m_buffer->setHighlight(0);
 
   // update all our views
-  for (KateView * view = m_views.first(); view != 0L; view = m_views.next() )
+  for (KateView * view = m_views.first(); view != nullptr; view = m_views.next() )
   {
     // Explicitly call the internal version because we don't want this to look like
     // an external request (and thus have the view not TQWidget::scroll()ed.
@@ -2825,7 +2825,7 @@ void KateDocument::setReadWrite( bool rw )
   {
     KParts::ReadWritePart::setReadWrite (rw);
 
-    for( KateView* view = m_views.first(); view != 0L; view = m_views.next() )
+    for( KateView* view = m_views.first(); view != nullptr; view = m_views.next() )
     {
       view->slotUpdate();
       view->slotReadWriteChanged ();
@@ -2838,7 +2838,7 @@ void KateDocument::setModified(bool m) {
   if (isModified() != m) {
     KParts::ReadWritePart::setModified (m);
 
-    for( KateView* view = m_views.first(); view != 0L; view = m_views.next() )
+    for( KateView* view = m_views.first(); view != nullptr; view = m_views.next() )
     {
       view->slotUpdate();
     }
@@ -2891,7 +2891,7 @@ void KateDocument::addView(KTextEditor::View *view) {
   m_textEditViews.append( view );
 
   // apply the view & renderer vars from the file type
-  const KateFileType *t = 0;
+  const KateFileType *t = nullptr;
   if ((m_fileType > -1) && (t = KateFactory::self()->fileTypeManager()->fileType(m_fileType)))
     readVariableLine (t->varLine, true);
 
@@ -2906,7 +2906,7 @@ void KateDocument::removeView(KTextEditor::View *view) {
     return;
 
   if (m_activeView == view)
-    m_activeView = 0L;
+    m_activeView = nullptr;
 
   m_views.removeRef( (KateView *) view );
   m_textEditViews.removeRef( view  );
@@ -4424,7 +4424,7 @@ void KateDocument::reloadFile()
     if (m_modOnHd && s_fileChangedDialogsActivated)
     {
       int i = KMessageBox::warningYesNoCancel
-                (0, reasonedMOHString() + "\n\n" + i18n("What do you want to do?"),
+                (nullptr, reasonedMOHString() + "\n\n" + i18n("What do you want to do?"),
                 i18n("File Was Changed on Disk"), i18n("&Reload File"), i18n("&Ignore Changes"));
 
       if ( i != KMessageBox::Yes)
@@ -4582,7 +4582,7 @@ void KateDocument::updateConfig ()
   emit undoChanged ();
   tagAll();
 
-  for (KateView * view = m_views.first(); view != 0L; view = m_views.next() )
+  for (KateView * view = m_views.first(); view != nullptr; view = m_views.next() )
   {
     view->updateDocumentConfig ();
   }
@@ -4627,7 +4627,7 @@ void KateDocument::readVariables(bool onlyViewAndRenderer)
 
   // views!
   KateView *v;
-  for (v = m_views.first(); v != 0L; v= m_views.next() )
+  for (v = m_views.first(); v != nullptr; v= m_views.next() )
   {
     v->config()->configStart();
     v->renderer()->config()->configStart();
@@ -4648,7 +4648,7 @@ void KateDocument::readVariables(bool onlyViewAndRenderer)
   if (!onlyViewAndRenderer)
     m_config->configEnd();
 
-  for (v = m_views.first(); v != 0L; v= m_views.next() )
+  for (v = m_views.first(); v != nullptr; v= m_views.next() )
   {
     v->config()->configEnd();
     v->renderer()->config()->configEnd();
@@ -4833,7 +4833,7 @@ void KateDocument::setViewVariable( TQString var, TQString val )
   bool state;
   int n;
   TQColor c;
-  for (v = m_views.first(); v != 0L; v= m_views.next() )
+  for (v = m_views.first(); v != nullptr; v= m_views.next() )
   {
     if ( var == "dynamic-word-wrap" && checkBoolValue( val, &state ) )
       v->config()->setDynWordWrap( state );
@@ -5043,7 +5043,7 @@ void KateDocument::updateFileType (int newType, bool user)
 {
   if (user || !m_fileTypeSetByUser)
   {
-    const KateFileType *t = 0;
+    const KateFileType *t = nullptr;
     if ((newType == -1) || (t = KateFactory::self()->fileTypeManager()->fileType (newType)))
     {
       m_fileType = newType;
@@ -5053,7 +5053,7 @@ void KateDocument::updateFileType (int newType, bool user)
         m_config->configStart();
         // views!
         KateView *v;
-        for (v = m_views.first(); v != 0L; v= m_views.next() )
+        for (v = m_views.first(); v != nullptr; v= m_views.next() )
         {
           v->config()->configStart();
           v->renderer()->config()->configStart();
@@ -5062,7 +5062,7 @@ void KateDocument::updateFileType (int newType, bool user)
         readVariableLine( t->varLine );
 
         m_config->configEnd();
-        for (v = m_views.first(); v != 0L; v= m_views.next() )
+        for (v = m_views.first(); v != nullptr; v= m_views.next() )
         {
           v->config()->configEnd();
           v->renderer()->config()->configEnd();
@@ -5095,7 +5095,7 @@ void KateDocument::slotQueryClose_save(bool *handled, bool* abortClosing) {
       if (m_url.isEmpty())
       {
         KEncodingFileDialog::Result res=KEncodingFileDialog::getSaveURLAndEncoding(config()->encoding(),
-                TQString::null,TQString::null,0,i18n("Save File"));
+                TQString::null,TQString::null,nullptr,i18n("Save File"));
 
         if( res.URLs.isEmpty() || !checkOverwrite( res.URLs.first() ) ) {
                 *abortClosing=true;
@@ -5122,7 +5122,7 @@ bool KateDocument::checkOverwrite( KURL u )
   if( !info.exists() )
     return true;
 
-  return KMessageBox::Cancel != KMessageBox::warningContinueCancel( 0,
+  return KMessageBox::Cancel != KMessageBox::warningContinueCancel( nullptr,
     i18n( "A file named \"%1\" already exists. "
           "Are you sure you want to overwrite it?" ).arg( info.fileName() ),
     i18n( "Overwrite File?" ),
@@ -5158,7 +5158,7 @@ bool KateDocument::setTabInterceptor(KateKeyInterceptorFunctor *interceptor) {
 
 bool KateDocument::removeTabInterceptor(KateKeyInterceptorFunctor *interceptor) {
   if (m_tabInterceptor!=interceptor) return false;
-  m_tabInterceptor=0;
+  m_tabInterceptor=nullptr;
   return true;
 }
 //END KTextEditor::TemplateInterface

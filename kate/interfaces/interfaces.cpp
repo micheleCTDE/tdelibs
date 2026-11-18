@@ -36,7 +36,7 @@ Document::Document (TQObject* parent, const char* name)
 {
 }
 
-Document::Document () : KTextEditor::Document (0L, "Kate::Document")
+Document::Document () : KTextEditor::Document (nullptr, "Kate::Document")
 {
 }
 
@@ -98,7 +98,7 @@ DocumentExt::~DocumentExt ()
 Document *document (KTextEditor::Document *doc)
 {
   if (!doc)
-    return 0;
+    return nullptr;
 
   return ::tqt_cast<Kate::Document*>(doc);
 }
@@ -106,7 +106,7 @@ Document *document (KTextEditor::Document *doc)
 DocumentExt *documentExt (KTextEditor::Document *doc)
 {
   if (!doc)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<Kate::DocumentExt*>(doc);
 }
@@ -119,7 +119,7 @@ Document *createDocument ( TQObject *parent, const char *name )
 View *view (KTextEditor::View *view)
 {
   if (!view)
-    return 0;
+    return nullptr;
 
   return ::tqt_cast<Kate::View*>(view);
 }

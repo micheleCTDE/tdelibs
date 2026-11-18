@@ -63,7 +63,7 @@ void MarkInterface::setMarkInterfaceDCOPSuffix (const TQCString &/*suffix*/)
 MarkInterface *KTextEditor::markInterface (Document *doc)
 {                                 
   if (!doc)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::MarkInterface*>(doc);
 }

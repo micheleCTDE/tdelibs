@@ -299,7 +299,7 @@ class KateViewInternal : public TQWidget
 
     // get the values for a specific range.
     // specify lastLine to get the next line of a range.
-    KateLineRange range(int realLine, const KateLineRange* previous = 0L);
+    KateLineRange range(int realLine, const KateLineRange* previous = nullptr);
 
     KateLineRange currentRange();
     KateLineRange previousRange();

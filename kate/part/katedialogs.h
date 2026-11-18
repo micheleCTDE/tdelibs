@@ -82,7 +82,7 @@ class KateConfigPage : public Kate::ConfigPage
   TQ_OBJECT
 
   public:
-    KateConfigPage ( TQWidget *parent=0, const char *name=0 );
+    KateConfigPage ( TQWidget *parent=nullptr, const char *name=nullptr );
     virtual ~KateConfigPage ();
 
   public:
@@ -270,7 +270,7 @@ class KatePartPluginListView : public TDEListView
   friend class KatePartPluginListItem;
 
   public:
-    KatePartPluginListView (TQWidget *parent = 0, const char *name = 0);
+    KatePartPluginListView (TQWidget *parent = nullptr, const char *name = nullptr);
 
   signals:
     void stateChange(KatePartPluginListItem *, bool);

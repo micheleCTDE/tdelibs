@@ -70,7 +70,7 @@ KFileAudioPreview::KFileAudioPreview( TQWidget *parent, const char *name )
 
     (void) new TQWidget( box ); // spacer
 
-    d = new KFileAudioPreviewPrivate( 0L ); // not box -- being reparented anyway
+    d = new KFileAudioPreviewPrivate( nullptr ); // not box -- being reparented anyway
     if ( d->player ) // only if there actually is a component...
     {
         setSupportedMimeTypes( formats );

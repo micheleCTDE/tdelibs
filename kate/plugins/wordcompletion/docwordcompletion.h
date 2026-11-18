@@ -47,8 +47,8 @@ class DocWordCompletionPlugin
   TQ_OBJECT
 
   public:
-    DocWordCompletionPlugin( TQObject *parent = 0,
-                            const char* name = 0,
+    DocWordCompletionPlugin( TQObject *parent = nullptr,
+                            const char* name = nullptr,
                             const TQStringList &args = TQStringList() );
     virtual ~DocWordCompletionPlugin() {};
 
@@ -84,8 +84,8 @@ class DocWordCompletionPluginView
   TQ_OBJECT
 
   public:
-    DocWordCompletionPluginView( uint treshold=3, bool autopopup=true, KTextEditor::View *view=0,
-                               const char *name=0 );
+    DocWordCompletionPluginView( uint treshold=3, bool autopopup=true, KTextEditor::View *view=nullptr,
+                               const char *name=nullptr );
     ~DocWordCompletionPluginView() {};
 
     void settreshold( uint treshold );

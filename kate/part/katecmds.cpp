@@ -293,7 +293,7 @@ TDECompletion *KateCommands::CoreCommands::completionObject( const TQString &cmd
     co->setIgnoreCase( true );
     return co;
   }
-  return 0L;
+  return nullptr;
 }
 //END CoreCommands
 

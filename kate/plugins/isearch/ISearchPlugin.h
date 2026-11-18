@@ -37,7 +37,7 @@ class ISearchPlugin : public KTextEditor::Plugin, public KTextEditor::PluginView
 	TQ_OBJECT
 	
 public:
-	ISearchPlugin( TQObject *parent = 0, const char* name = 0, const TQStringList &args = TQStringList() );
+	ISearchPlugin( TQObject *parent = nullptr, const char* name = nullptr, const TQStringList &args = TQStringList() );
 	virtual ~ISearchPlugin();
 	
 	void addView (KTextEditor::View *view);

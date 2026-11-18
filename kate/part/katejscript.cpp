@@ -238,8 +238,8 @@ class KateJSIndenter : public KJS::ObjectImp
 KateJScript::KateJScript ()
  : m_global (new KJS::Object (new KateJSGlobal ()))
  , m_interpreter (new KJS::Interpreter (*m_global))
- , m_document (new KJS::Object(wrapDocument(m_interpreter->globalExec(), 0)))
- , m_view (new KJS::Object (wrapView(m_interpreter->globalExec(), 0)))
+ , m_document (new KJS::Object(wrapDocument(m_interpreter->globalExec(), nullptr)))
+ , m_view (new KJS::Object (wrapView(m_interpreter->globalExec(), nullptr)))
 {
   // put some stuff into env., this should stay for all executions, as we keep external
   // references to the inserted KJS::Objects, this should avoid any garbage collection
@@ -358,7 +358,7 @@ DEFINE_PROTOTYPE("KateJSDocument",KateJSDocumentProto)
 IMPLEMENT_PROTOFUNC(KateJSDocumentProtoFunc)
 IMPLEMENT_PROTOTYPE(KateJSDocumentProto,KateJSDocumentProtoFunc)
 
-const KJS::ClassInfo KateJSDocument::info = { "KateJSDocument", 0, 0, 0 };
+const KJS::ClassInfo KateJSDocument::info = { "KateJSDocument", nullptr, nullptr, nullptr };
 
 KJS::Value KJS::KateJSDocumentProtoFunc::call(KJS::ExecState *exec, KJS::Object &thisObj, const KJS::List &args)
 {
@@ -521,7 +521,7 @@ DEFINE_PROTOTYPE("KateJSView",KateJSViewProto)
 IMPLEMENT_PROTOFUNC(KateJSViewProtoFunc)
 IMPLEMENT_PROTOTYPE(KateJSViewProto,KateJSViewProtoFunc)
 
-const KJS::ClassInfo KateJSView::info = { "KateJSView", 0, &KateJSViewTable, 0 };
+const KJS::ClassInfo KateJSView::info = { "KateJSView", nullptr, &KateJSViewTable, nullptr };
 
 KJS::Value KJS::KateJSViewProtoFunc::call(KJS::ExecState *exec, KJS::Object &thisObj, const KJS::List &args)
 {
@@ -832,7 +832,7 @@ DEFINE_PROTOTYPE("KateJSIndenter",KateJSIndenterProto)
 IMPLEMENT_PROTOFUNC(KateJSIndenterProtoFunc)
 IMPLEMENT_PROTOTYPE(KateJSIndenterProto,KateJSIndenterProtoFunc)
 
-const KJS::ClassInfo KateJSIndenter::info = { "KateJSIndenter", 0, &KateJSIndenterTable, 0 };
+const KJS::ClassInfo KateJSIndenter::info = { "KateJSIndenter", nullptr, &KateJSIndenterTable, nullptr };
 
 KJS::Value KJS::KateJSIndenterProtoFunc::call(KJS::ExecState *exec, KJS::Object &thisObj, const KJS::List &args)
 {
@@ -847,7 +847,7 @@ KJS::Value KJS::KateJSIndenterProtoFunc::call(KJS::ExecState *exec, KJS::Object 
 KateIndentJScriptImpl::KateIndentJScriptImpl(const TQString& internalName,
         const TQString  &filePath, const TQString &niceName,
         const TQString &copyright, double version):
-          KateIndentScriptImplAbstract(internalName,filePath,niceName,copyright,version),m_interpreter(0),m_indenter(0)
+          KateIndentScriptImplAbstract(internalName,filePath,niceName,copyright,version),m_interpreter(nullptr),m_indenter(nullptr)
 {
 }
 
@@ -868,12 +868,12 @@ void KateIndentJScriptImpl::decRef()
 
 void KateIndentJScriptImpl::deleteInterpreter()
 {
-    m_docWrapper=0;
-    m_viewWrapper=0;
+    m_docWrapper=nullptr;
+    m_viewWrapper=nullptr;
     delete m_indenter;
-    m_indenter=0;
+    m_indenter=nullptr;
     delete m_interpreter;
-    m_interpreter=0;
+    m_interpreter=nullptr;
 }
 
 bool KateIndentJScriptImpl::setupInterpreter(TQString &errorMsg)
@@ -882,8 +882,8 @@ bool KateIndentJScriptImpl::setupInterpreter(TQString &errorMsg)
   {
     kdDebug(13050)<<"Setting up interpreter"<<endl;
     m_interpreter=new KJS::Interpreter(KJS::Object(new KateJSGlobal()));
-    m_docWrapper=new KateJSDocument(m_interpreter->globalExec(),0);
-    m_viewWrapper=new KateJSView(m_interpreter->globalExec(),0);
+    m_docWrapper=new KateJSDocument(m_interpreter->globalExec(),nullptr);
+    m_viewWrapper=new KateJSView(m_interpreter->globalExec(),nullptr);
     m_indenter=new KJS::Object(new KateJSIndenter(m_interpreter->globalExec()));
     m_interpreter->globalObject().put(m_interpreter->globalExec(),"document",KJS::Object(m_docWrapper),KJS::DontDelete | KJS::ReadOnly);
     m_interpreter->globalObject().put(m_interpreter->globalExec(),"view",KJS::Object(m_viewWrapper),KJS::DontDelete | KJS::ReadOnly);
@@ -1141,7 +1141,7 @@ void KateIndentJScriptManager::parseScriptHeader(const TQString &filePath,
         TQString key=sl[1];
         TQString value=sl[2];
         if (key=="NAME") (*niceName)=value.stripWhiteSpace();
-        else if (key=="VERSION") (*version)=value.stripWhiteSpace().toDouble(0);
+        else if (key=="VERSION") (*version)=value.stripWhiteSpace().toDouble(nullptr);
         else if (key=="COPYRIGHT")
         {
           tmpblockdata="";

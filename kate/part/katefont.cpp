@@ -31,7 +31,7 @@
 
 KateFontMetrics::KateFontMetrics(const TQFont& f) : TQFontMetrics(f)
 {
-  for (int i=0; i<256; i++) warray[i]=0;
+  for (int i=0; i<256; i++) warray[i]=nullptr;
 }
 
 KateFontMetrics::~KateFontMetrics()

@@ -69,7 +69,7 @@ void KDataToolPlugin::removeView(KTextEditor::View *view)
 
 
 KDataToolPluginView::KDataToolPluginView( KTextEditor::View *view )
-	:m_menu(0),m_notAvailable(0)
+	:m_menu(nullptr),m_notAvailable(nullptr)
 {
 
 	view->insertChildClient (this);
@@ -103,7 +103,7 @@ void KDataToolPluginView::aboutToShow()
 	if (m_notAvailable) {
 		m_menu->remove(m_notAvailable);
 		delete m_notAvailable;
-		m_notAvailable=0;
+		m_notAvailable=nullptr;
 	}
 	if ( selectionInterface(m_view->document())->hasSelection() )
 	{
@@ -180,7 +180,7 @@ void KDataToolPluginView::aboutToShow()
 
 void KDataToolPluginView::slotNotAvailable()
 {
-	KMessageBox::sorry(0, i18n("Data tools are only available when text is selected, "
+	KMessageBox::sorry(nullptr, i18n("Data tools are only available when text is selected, "
 		"or when the right mouse button is clicked over a word. If no data tools are offered "
 		"even when text is selected, you need to install them. Some data tools are part "
 		"of the KOffice package."));

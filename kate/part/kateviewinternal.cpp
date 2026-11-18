@@ -59,7 +59,7 @@ KateViewInternal::KateViewInternal(KateView *view, KateDocument *doc)
   , m_doc (doc)
   , cursor (doc, true, 0, 0, this)
   , possibleTripleClick (false)
-  , m_dummy (0)
+  , m_dummy (nullptr)
   , m_startPos(doc, true, 0,0)
   , m_madeVisible(false)
   , m_shiftKeyPressed (false)
@@ -1433,7 +1433,7 @@ KateLineRange KateViewInternal::range(const KateTextCursor& realCursor)
   bool first = true;
 
   do {
-    thisRange = range(realCursor.line(), first ? 0L : &thisRange);
+    thisRange = range(realCursor.line(), first ? nullptr : &thisRange);
     first = false;
   } while (thisRange.wrap && !(realCursor.col() >= thisRange.startCol && realCursor.col() < thisRange.endCol) && thisRange.startCol != thisRange.endCol);
 
@@ -1448,7 +1448,7 @@ KateLineRange KateViewInternal::range(uint realLine, int viewLine)
   bool first = true;
 
   do {
-    thisRange = range(realLine, first ? 0L : &thisRange);
+    thisRange = range(realLine, first ? nullptr : &thisRange);
     first = false;
   } while (thisRange.wrap && viewLine != thisRange.viewLine && thisRange.startCol != thisRange.endCol);
 
@@ -1473,7 +1473,7 @@ uint KateViewInternal::viewLine(const KateTextCursor& realCursor)
   bool first = true;
 
   do {
-    thisRange = range(realCursor.line(), first ? 0L : &thisRange);
+    thisRange = range(realCursor.line(), first ? nullptr : &thisRange);
     first = false;
   } while (thisRange.wrap && !(realCursor.col() >= thisRange.startCol && realCursor.col() < thisRange.endCol) && thisRange.startCol != thisRange.endCol);
 
@@ -1539,7 +1539,7 @@ uint KateViewInternal::lastViewLine(uint realLine)
   bool first = true;
 
   do {
-    thisRange = range(realLine, first ? 0L : &thisRange);
+    thisRange = range(realLine, first ? nullptr : &thisRange);
     first = false;
   } while (thisRange.wrap && thisRange.startCol != thisRange.endCol);
 
@@ -1625,7 +1625,7 @@ KateTextCursor KateViewInternal::viewLineOffset(const KateTextCursor& virtualCur
     int realLine = m_doc->getRealLine(virtualLine);
 
     do {
-      thisRange = range(realLine, first ? 0L : &thisRange);
+      thisRange = range(realLine, first ? nullptr : &thisRange);
       first = false;
 
       if (offset == currentOffset) {

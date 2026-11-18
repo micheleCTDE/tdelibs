@@ -25,7 +25,7 @@
 
 struct KMediaPlayer::View::Data
 {
-	Data() : videoWidget(0L) {}
+	Data() : videoWidget(nullptr) {}
 
 	TQWidget *videoWidget;
 };

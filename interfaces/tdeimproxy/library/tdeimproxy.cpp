@@ -39,7 +39,7 @@
 
 static KStaticDeleter<KIMProxy> _staticDeleter;
 
-KIMProxy * KIMProxy::s_instance = 0L;
+KIMProxy * KIMProxy::s_instance = nullptr;
 
 struct AppPresenceCurrent
 {
@@ -172,7 +172,7 @@ KIMProxy * KIMProxy::instance( DCOPClient * client )
 		return s_instance;
 	}
 	else
-		return 0L;
+		return nullptr;
 }
 
 KIMProxy::KIMProxy( DCOPClient* dc ) : DCOPObject( "KIMProxyIface" ), TQObject(), d( new Private )
@@ -638,7 +638,7 @@ KIMIface_stub * KIMProxy::stubForProtocol( const TQString &protocol)
 		if ( it.current()->protocols().grep( protocol ).count() > 0 )
 			return it.current();
 	}	
-	return 0L;
+	return nullptr;
 }
 
 TQString KIMProxy::preferredApp()

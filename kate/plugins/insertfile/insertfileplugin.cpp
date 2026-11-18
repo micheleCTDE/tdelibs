@@ -75,7 +75,7 @@ InsertFilePluginView::InsertFilePluginView( KTextEditor::View *view, const char 
 {
   view->insertChildClient( this );
   setInstance( KGenericFactory<InsertFilePlugin>::instance() );
-  _job = 0;
+  _job = nullptr;
   (void) new TDEAction( i18n("Insert File..."), 0, this, TQ_SLOT(slotInsertFile()), actionCollection(), "tools_insert_file" );
   setXMLFile( "tdetexteditor_insertfileui.rc" );
 }
@@ -111,7 +111,7 @@ void InsertFilePluginView::slotInsertFile()
 void InsertFilePluginView::slotFinished( TDEIO::Job *job )
 {
   assert( job == _job );
-  _job = 0;
+  _job = nullptr;
   if ( job->error() )
     KMessageBox::error( (TQWidget*)parent(), i18n("Failed to load file:\n\n") + job->errorString(), i18n("Insert File Error") );
   else
@@ -176,9 +176,9 @@ void InsertFilePluginView::insertFile()
   // clean up
   _file = KURL ();
   _tmpfile.truncate( 0 );
-  v = 0;
-  ei = 0;
-  ci = 0;
+  v = nullptr;
+  ei = nullptr;
+  ci = nullptr;
 }
 
 //END InsertFilePluginView

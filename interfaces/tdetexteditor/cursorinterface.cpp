@@ -63,7 +63,7 @@ void CursorInterface::setCursorInterfaceDCOPSuffix (const TQCString &/*suffix*/)
 CursorInterface *KTextEditor::cursorInterface (Document *doc)
 {               
   if (!doc)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::CursorInterface*>(doc);
 }

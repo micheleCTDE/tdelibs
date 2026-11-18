@@ -27,7 +27,7 @@ namespace KTextEditor
 class PrivateDocumentInfoInterface
 {
   public:
-    PrivateDocumentInfoInterface() {interface = 0;}
+    PrivateDocumentInfoInterface() {interface = nullptr;}
     ~PrivateDocumentInfoInterface() {}
     DocumentInfoDCOPInterface *interface;
 };

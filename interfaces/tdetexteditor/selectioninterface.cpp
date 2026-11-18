@@ -12,7 +12,7 @@ namespace KTextEditor
 	public:
 		PrivateSelectionInterface()
 		{
-		interface = 0;
+		interface = nullptr;
 		}
 		~PrivateSelectionInterface(){}
 	// Data Members
@@ -50,7 +50,7 @@ void SelectionInterface::setSelectionInterfaceDCOPSuffix (const TQCString &suffi
 SelectionInterface *KTextEditor::selectionInterface (Document *doc)
 {
   if (!doc)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::SelectionInterface*>(doc);
 }
@@ -58,7 +58,7 @@ SelectionInterface *KTextEditor::selectionInterface (Document *doc)
 SelectionInterface *KTextEditor::selectionInterface (View *view)
 {
   if (!view)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::SelectionInterface*>(view);
 }

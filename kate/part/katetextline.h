@@ -304,7 +304,7 @@ class KateTextLine : public TDEShared
      * @param insText text to insert
      * @param insAttribs attributes for the insert text
      */
-    void insertText (uint pos, uint insLen, const TQChar *insText, uchar *insAttribs = 0);
+    void insertText (uint pos, uint insLen, const TQChar *insText, uchar *insAttribs = nullptr);
 
     /**
      * remove text at given position

@@ -43,7 +43,7 @@ void CodeCompletionInterface::setCodeCompletionInterfaceDCOPSuffix (const TQCStr
 CodeCompletionInterface *KTextEditor::codeCompletionInterface (View *view)
 {                
   if (!view)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::CodeCompletionInterface*>(view);
 }

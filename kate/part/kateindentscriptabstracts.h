@@ -59,7 +59,7 @@ class KateIndentScript {
   public:
     KateIndentScript(KateIndentScriptImplAbstract *scr):m_scr(scr) { if (scr) scr->incRef(); }
     ~KateIndentScript() {if (m_scr) m_scr->decRef();}
-    KateIndentScript():m_scr(0) {}
+    KateIndentScript():m_scr(nullptr) {}
     KateIndentScript(const KateIndentScript &p):m_scr(p.m_scr){if (m_scr) m_scr->incRef();}
     KateIndentScript &operator=(const KateIndentScript &p) {
       if (m_scr==p.m_scr) return *this;
@@ -82,7 +82,7 @@ class KateIndentScript {
       if (m_scr) return m_scr->processNewline(view,begin,needcontinue,errorMsg); else return true;
     }
 
-    bool isNull () const {return (m_scr==0);}
+    bool isNull () const {return (m_scr==nullptr);}
   private:
     KateIndentScriptImplAbstract *m_scr;
 };

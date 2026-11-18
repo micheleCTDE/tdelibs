@@ -40,7 +40,7 @@ class KTEXTEDITOR_EXPORT Plugin : public TQObject
   TQ_OBJECT
 
   public:
-    Plugin ( Document *document = 0, const char *name = 0 );
+    Plugin ( Document *document = nullptr, const char *name = nullptr );
     virtual ~Plugin ();
     
     unsigned int pluginNumber () const;
@@ -53,7 +53,7 @@ class KTEXTEDITOR_EXPORT Plugin : public TQObject
     unsigned int myPluginNumber;
 };
    
-KTEXTEDITOR_EXPORT Plugin *createPlugin ( const char* libname, Document *document = 0, const char *name = 0 );
+KTEXTEDITOR_EXPORT Plugin *createPlugin ( const char* libname, Document *document = nullptr, const char *name = nullptr );
 
 /**
  * View plugin class.

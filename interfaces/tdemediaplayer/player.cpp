@@ -32,7 +32,7 @@ KMediaPlayer::Player::Player(TQWidget *, const char *, TQObject *parent, const c
 	: KParts::ReadOnlyPart(parent, name)
 	, currentLooping(false)
 	, currentState(Empty)
-	, d(0)
+	, d(nullptr)
 {
 }
 
@@ -40,7 +40,7 @@ KMediaPlayer::Player::Player(TQObject *parent, const char *name)
 	: KParts::ReadOnlyPart(parent, name)
 	, currentLooping(false)
 	, currentState(Empty)
-	, d(0)
+	, d(nullptr)
 {
 }
 

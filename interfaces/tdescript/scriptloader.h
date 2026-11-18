@@ -33,7 +33,7 @@ class ScriptLoader : virtual public TQObject
 		/** 
 		* Default Constructor
 		*/
-		ScriptLoader(TDEMainWindow *parent=0);
+		ScriptLoader(TDEMainWindow *parent=nullptr);
 		~ScriptLoader();
 		/** Return the a TDESelectAction with all of the scripts
 		 * @returns TDESelectAction containing access to all of the scripts

@@ -176,8 +176,8 @@ public:
     CheckResult checkOutput(const TQString& againstFilename);
     enum FailureType { NoFailure = 0, AllFailure = 1, ResultFailure = 4, NewFailure = 65536 };
     bool runTests(TQString relPath = TQString::null, bool mustExist = false, int known_failure = NoFailure);
-    bool reportResult( bool passed, const TQString & description = TQString::null, bool *newfailure = 0 );
-    bool reportResult(CheckResult result, const TQString & description = TQString::null, bool *newfailure = 0 );
+    bool reportResult( bool passed, const TQString & description = TQString::null, bool *newfailure = nullptr );
+    bool reportResult(CheckResult result, const TQString & description = TQString::null, bool *newfailure = nullptr );
     void rereadConfig();
     static void createMissingDirs(const TQString &path);
 

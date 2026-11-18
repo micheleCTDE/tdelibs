@@ -102,7 +102,7 @@ class ScriptInfo;
 		/**
 		*	Run the selected script
 		*/
-		void runScript( const TQString &scriptName, TQObject *context = 0, const TQVariant &arg = 0 );
+		void runScript( const TQString &scriptName, TQObject *context = nullptr, const TQVariant &arg = 0 );
 	signals:
 		/**
 		*	Send out a signal of the error message from the current running

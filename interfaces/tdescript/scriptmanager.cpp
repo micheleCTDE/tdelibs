@@ -103,7 +103,7 @@ void KScriptManager::runScript( const TQString &scriptName, TQObject *context, c
                         }
                         else
                         {
-                          KMessageBox::sorry(0, i18n("Unable to get KScript Runner for type \"%1\".").arg(newScript->scriptType), i18n("KScript Error"));
+                          KMessageBox::sorry(nullptr, i18n("Unable to get KScript Runner for type \"%1\".").arg(newScript->scriptType), i18n("KScript Error"));
                           return;
                         }
 		}
@@ -126,7 +126,7 @@ void KScriptManager::runScript( const TQString &scriptName, TQObject *context, c
 		}
 	}
 	else
-	  KMessageBox::sorry(0, i18n("Unable find script \"%1\".").arg(scriptName), i18n("KScript Error"));
+	  KMessageBox::sorry(nullptr, i18n("Unable find script \"%1\".").arg(scriptName), i18n("KScript Error"));
 }
 #include "scriptmanager.moc"
 #include "scriptinterface.moc"

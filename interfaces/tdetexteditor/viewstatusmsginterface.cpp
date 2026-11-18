@@ -30,7 +30,7 @@ namespace KTextEditor
 class PrivateViewStatusMsgInterface
 {
   public:
-    PrivateViewStatusMsgInterface() {interface=0;}
+    PrivateViewStatusMsgInterface() {interface=nullptr;}
     ~PrivateViewStatusMsgInterface() {}
     ViewStatusMsgDCOPInterface  *interface;
 };
@@ -70,7 +70,7 @@ void ViewStatusMsgInterface::setViewStatusMsgInterfaceDCOPSuffix (const TQCStrin
 ViewStatusMsgInterface *KTextEditor::viewStatusMsgInterface (View *view)
 {           
   if (!view)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::ViewStatusMsgInterface*>(view);
 }

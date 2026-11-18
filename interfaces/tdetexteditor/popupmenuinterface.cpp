@@ -63,7 +63,7 @@ void PopupMenuInterface::setPopupMenuInterfaceDCOPSuffix (const TQCString &/*suf
 PopupMenuInterface *KTextEditor::popupMenuInterface (View *view)
 {        
   if (!view)
-    return 0;
+    return nullptr;
 
   return dynamic_cast<KTextEditor::PopupMenuInterface*>(view);
 }

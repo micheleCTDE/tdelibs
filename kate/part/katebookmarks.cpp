@@ -64,7 +64,7 @@ KateBookmarks::KateBookmarks( KateView* view, Sorting sort )
 {
   connect (view->getDoc(), TQ_SIGNAL(marksChanged()), this, TQ_SLOT(marksChanged()));
   _tries=0;
-  m_bookmarksMenu = 0L;
+  m_bookmarksMenu = nullptr;
 }
 
 KateBookmarks::~KateBookmarks()
@@ -152,8 +152,8 @@ void KateBookmarks::insertBookmarks( TQPopupMenu& menu )
   const TQRegExp re("&(?!&)");
   int idx( -1 );
   int old_menu_count = menu.count();
-  KTextEditor::Mark *next = 0;
-  KTextEditor::Mark *prev = 0;
+  KTextEditor::Mark *next = nullptr;
+  KTextEditor::Mark *prev = nullptr;
 
   TQPtrList<KTextEditor::Mark> m = m_view->getDoc()->marks();
   TQMemArray<uint> sortArray( m.count() );

@@ -1253,7 +1253,7 @@ void KatePartPluginConfigPage::slotConfigure()
 //BEGIN KateHlConfigPage
 KateHlConfigPage::KateHlConfigPage (TQWidget *parent, KateDocument *doc)
  : KateConfigPage (parent, "")
- , hlData (0)
+ , hlData (nullptr)
  , m_doc (doc)
 {
   TQVBoxLayout *layout = new TQVBoxLayout(this, 0, KDialog::spacingHint() );
@@ -1383,7 +1383,7 @@ void KateHlConfigPage::hlChanged(int z)
 
   if (!hl)
   {
-    hlData = 0;
+    hlData = nullptr;
     return;
   }
 
@@ -1483,7 +1483,7 @@ void KateHlDownloadDialog::listDataReceived(TDEIO::Job *, const TQByteArray &dat
       doc.setContent(listData);
       TQDomElement DocElem=doc.documentElement();
       TQDomNode n=DocElem.firstChild();
-      KateHighlighting *hl = 0;
+      KateHighlighting *hl = nullptr;
 
       if (n.isNull()) kdDebug(13000)<<"There is no usable childnode"<<endl;
       while (!n.isNull())
@@ -1505,7 +1505,7 @@ void KateHlDownloadDialog::listDataReceived(TDEIO::Job *, const TQByteArray &dat
             installedVersion="    "+hl->version();
             break;
           }
-          else hl = 0;
+          else hl = nullptr;
         }
 
         // autoselect entry if new or updated.
@@ -1544,7 +1544,7 @@ void KateHlDownloadDialog::slotUser1()
 
 //BEGIN KateGotoLineDialog
 KateGotoLineDialog::KateGotoLineDialog(TQWidget *parent, int line, int max)
-  : KDialogBase(parent, 0L, true, i18n("Go to Line"), Ok | Cancel, Ok) {
+  : KDialogBase(parent, nullptr, true, i18n("Go to Line"), Ok | Cancel, Ok) {
 
   TQWidget *page = new TQWidget(this);
   setMainWidget(page);
@@ -1575,7 +1575,7 @@ KateModOnHdPrompt::KateModOnHdPrompt( KateDocument *doc,
   : KDialogBase( parent, "", true, "", Ok|Apply|Cancel|User1 ),
     m_doc( doc ),
     m_modtype ( modtype ),
-    m_tmpfile( 0 )
+    m_tmpfile( nullptr )
 {
   TQString title, btnOK, whatisok;
   if ( modtype == 3 ) // deleted
@@ -1695,13 +1695,13 @@ void KateModOnHdPrompt::slotPDone( TDEProcess *p )
                              "diff(1) is installed and in your PATH."),
                         i18n("Error Creating Diff") );
     delete m_tmpfile;
-    m_tmpfile = 0;
+    m_tmpfile = nullptr;
     return;
   }
 
   KRun::runURL( m_tmpfile->name(), "text/x-diff", true );
   delete m_tmpfile;
-  m_tmpfile = 0;
+  m_tmpfile = nullptr;
 }
 
 void KateModOnHdPrompt::slotApply()

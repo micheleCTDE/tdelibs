@@ -36,7 +36,7 @@ class KTEXTEDITOR_EXPORT Document : public KTextEditor::Editor
   
 
   public:
-    Document ( TQObject *parent = 0, const char *name = 0 );
+    Document ( TQObject *parent = nullptr, const char *name = nullptr );
     virtual ~Document ();
 
     /**
@@ -54,7 +54,7 @@ class KTEXTEDITOR_EXPORT Document : public KTextEditor::Editor
     * views as you like. When the user modifies data in one view then all other
     * views will be updated as well.
     */
-    virtual class View *createView ( TQWidget *parent, const char *name = 0 ) = 0;
+    virtual class View *createView ( TQWidget *parent, const char *name = nullptr ) = 0;
 
     /*
     * Returns a list of all views of this document.
@@ -78,7 +78,7 @@ class KTEXTEDITOR_EXPORT Document : public KTextEditor::Editor
     long myDocumentListPosition;
 };
 
-KTEXTEDITOR_EXPORT Document *createDocument ( const char* libname, TQObject *parent = 0, const char *name = 0 );
+KTEXTEDITOR_EXPORT Document *createDocument ( const char* libname, TQObject *parent = nullptr, const char *name = nullptr );
 
 }
 
