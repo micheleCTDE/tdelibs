@@ -31,7 +31,7 @@ NoteArray::NoteArray(void)
 {
   totalAllocated=50;
   data=new noteCmd[totalAllocated];
-  lastAdded=0L;
+  lastAdded=nullptr;
 }
 
 NoteArray::~NoteArray()
@@ -79,7 +79,7 @@ NoteArray::noteCmd NoteArray::at(int pos)
 
 void NoteArray::add(ulong ms,int chn,int cmd,int note)
 {
-  if (lastAdded==NULL)
+  if (!lastAdded)
   {
     lastAdded=data;
     last=0;
@@ -98,7 +98,7 @@ void NoteArray::add(ulong ms,int chn,int cmd,int note)
 
 void NoteArray::next(void)
 {
-  if (it==lastAdded) {it=NULL;return;};
+  if (it==lastAdded) {it=nullptr;return;};
   it++;
 }
 
@@ -109,13 +109,13 @@ void NoteArray::moveIteratorTo(ulong ms,int *pgm)
   ncmd=get();
   int pgm2[16];
   for (int j=0;j<16;j++) pgm2[j]=0;
-  while ((ncmd!=NULL)&&(ncmd->ms<ms))
+  while (ncmd && ncmd->ms < ms)
   {
     if (ncmd->cmd==2) pgm2[ncmd->chn]=ncmd->note;
     next();
     ncmd=get();
   }
-  if (pgm!=NULL)
+  if (pgm)
   {
     for (int i=0;i<16;i++) pgm[i]=pgm2[i];
   }

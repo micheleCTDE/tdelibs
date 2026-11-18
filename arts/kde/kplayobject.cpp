@@ -117,7 +117,7 @@ bool KPlayObject::stream()
 
 struct KDE::PlayObject::PrivateData
 {
-	PrivateData() : creator( 0 ), 
+	PrivateData() : creator( nullptr ),
 			isProxy( false ),
 			internalState( Arts::posIdle ) {}
 	~PrivateData() {
@@ -233,7 +233,7 @@ void KDE::PlayObject::halt()
 		object().halt();
 	else if ( d->creator ) {
 		delete d->creator;
-		d->creator = 0;
+		d->creator = nullptr;
 		kdDebug( 400 ) << "KDE::PlayObject::halt(): creator destroyed" << endl;
 	}
 	d->internalState = Arts::posIdle;

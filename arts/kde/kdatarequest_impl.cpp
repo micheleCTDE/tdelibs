@@ -29,7 +29,7 @@ using namespace Arts;
 KDataRequest_impl::KDataRequest_impl()
 {
 	m_lastBlockSize = 0;
-	m_outBlock = 0;
+	m_outBlock = nullptr;
 }
 
 KDataRequest_impl::~KDataRequest_impl()

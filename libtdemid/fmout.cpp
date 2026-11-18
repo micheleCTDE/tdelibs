@@ -150,7 +150,7 @@ void FMOut::loadFMPatches(void)
     size=52;
   }
   fh=fopen(patchesfile,"rb");
-  if (fh==NULL) return;
+  if (!fh) return;
 
   for (i=0;i<128;i++)
   {
@@ -179,7 +179,7 @@ void FMOut::loadFMPatches(void)
   }
 
   fh=fopen(drumsfile,"rb");
-  if (fh==NULL) return;
+  if (!fh) return;
 
   for (i=128;i<175;i++)
   {
@@ -325,7 +325,7 @@ void FMOut::sysex(uchar *, ulong )
 
 void FMOut::setFMPatchesDirectory(const char *dir)
 {
-  if ((dir==NULL)||(dir[0]==0)) return;
+  if (!dir || !dir[0]) return;
   if (deleteFMPatchesDirectory)
   	free((char *)FMPatchesDirectory);
 

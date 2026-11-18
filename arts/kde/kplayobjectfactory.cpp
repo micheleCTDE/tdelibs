@@ -69,7 +69,7 @@ KPlayObject *KPlayObjectFactory::createPlayObject(const KURL& _url, const TQStri
 	// I hate it
 	// It sucks
 	// tdeio_media please die
-	KURL url = TDEIO::NetAccess::mostLocalURL(_url, 0);
+	KURL url = TDEIO::NetAccess::mostLocalURL(_url, nullptr);
 
 	if(!m_server.isNull())
 	{
@@ -98,8 +98,8 @@ KDE::PlayObjectFactory::PlayObjectFactory(Arts::SoundServerV2 server)
 {
 	d = new PrivateData;
 	d->server = server;
-	d->amanPlay = 0;
-	d->helper = 0;
+	d->amanPlay = nullptr;
+	d->helper = nullptr;
 	d->allowStreaming = true;
 	d->isStream = false;
 }
@@ -108,8 +108,8 @@ KDE::PlayObjectFactory::PlayObjectFactory(KArtsServer* server)
 {
 	d = new PrivateData;
 	d->server = server->server();
-	d->amanPlay = 0;
-	d->helper = 0;
+	d->amanPlay = nullptr;
+	d->helper = nullptr;
 	d->allowStreaming = true;
 	d->isStream = false;
 }
@@ -140,7 +140,7 @@ KDE::PlayObject *KDE::PlayObjectFactory::createPlayObject(const KURL& _url, cons
 	// I hate it
 	// It sucks
 	// tdeio_media please die
-	KURL url = TDEIO::NetAccess::mostLocalURL(_url, 0);
+	KURL url = TDEIO::NetAccess::mostLocalURL(_url, nullptr);
 	
 	// return a NULL playobject if the server is NULL
 	if ( d->server.isNull() || url.isEmpty() )
@@ -170,7 +170,7 @@ KDE::PlayObject *KDE::PlayObjectFactory::createPlayObject(const KURL& _url, cons
 	if( d->playObj->isNull() )
 	{
 		delete d->playObj;
-		d->playObj = 0;
+		d->playObj = nullptr;
 		return new KDE::PlayObject(); // return a NULL playobject
 	}
 

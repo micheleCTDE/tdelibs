@@ -49,8 +49,8 @@ MidiOut::MidiOut(int d)
   devicetype=KMID_EXTERNAL_MIDI;
   device= d;
   volumepercentage=100;
-  map=new MidiMapper(NULL);
-  if (map==NULL) { printfdebug("ERROR : midiOut : Map is NULL\n"); return; };
+  map=new MidiMapper(nullptr);
+  if (!map) { printfdebug("ERROR : midiOut : Map is NULL\n"); return; };
   _ok=1;
 }
 
@@ -274,7 +274,7 @@ void MidiOut::seqbuf_clean(void)
 
 const char *MidiOut::midiMapFilename(void)
 {
-  return (map!=NULL) ? map->filename() : "";
+  return map ? map->filename() : "";
 }
 
 const char * MidiOut::deviceName(void) const

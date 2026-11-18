@@ -108,7 +108,7 @@ DeviceManager::DeviceManager(int def)
 #if 1
   if (def==-1)
   {
-    TDEInstance *tmp_instance=0L;
+    TDEInstance *tmp_instance=nullptr;
     if (!TDEGlobal::_instance) tmp_instance=new TDEInstance("nonKDEapp");
     TDEConfig *config = new TDEConfig("kcmmidirc", true);
 
@@ -122,7 +122,7 @@ DeviceManager::DeviceManager(int def)
       mapper_tmp = new MidiMapper( mapurl.mid(mapurl.find(":")+1 ).local8Bit() );
     }
     else
-      mapper_tmp = 0L;
+      mapper_tmp = nullptr;
 
     delete config;
     delete tmp_instance;
@@ -131,13 +131,13 @@ DeviceManager::DeviceManager(int def)
 #endif
   {
     default_dev = def;
-    mapper_tmp = 0L;
+    mapper_tmp = nullptr;
   }
 
   initialized=0;
   _ok=1;
   alsa=false;
-  device = 0L;
+  device = nullptr;
   m_rate=0;
   convertrate=10;
   seqfd=-1;
@@ -145,8 +145,8 @@ DeviceManager::DeviceManager(int def)
   n_midi=0;
   n_synths=0;
   n_total=0;
-  midiinfo=0L;
-  synthinfo=0L;
+  midiinfo=nullptr;
+  synthinfo=nullptr;
   for (int i=0;i<16;i++) chn2dev[i]=default_dev;
 }
 
@@ -158,7 +158,7 @@ DeviceManager::~DeviceManager(void)
     for (int i=0;i<n_total;i++)
       delete device[i];
     delete[] device;
-    device=0L;
+    device=nullptr;
   }
 #ifdef HAVE_OSS_SUPPORT
   delete[] midiinfo;
@@ -294,9 +294,9 @@ int DeviceManager::initManager(void)
     n_synths=0;
     n_midi=0;
     n_total=0;
-    device=0L;
-    midiinfo=0L;
-    synthinfo=0L;
+    device=nullptr;
+    midiinfo=nullptr;
+    synthinfo=nullptr;
 
 #endif
 
@@ -307,7 +307,7 @@ int DeviceManager::initManager(void)
 #ifdef HAVE_ALSA_SUPPORT
     int  client, port;
 #ifdef HAVE_LIBASOUND2
-    snd_seq_t *handle=0;
+    snd_seq_t *handle=nullptr;
     snd_seq_client_info_t *clienti;
     snd_seq_client_info_malloc(&clienti);
     snd_seq_port_info_t *porti;
@@ -343,7 +343,7 @@ int DeviceManager::initManager(void)
     snd_seq_port_info_free(porti);
     snd_seq_system_info_free(info);
 #else
-    snd_seq_t *handle=0;
+    snd_seq_t *handle=nullptr;
     snd_seq_client_info_t clienti;
     snd_seq_port_info_t porti;
 
@@ -388,7 +388,7 @@ int DeviceManager::initManager(void)
 #endif
   }
 
-  if (mapper_tmp!=0L) setMidiMap(mapper_tmp);
+  if (mapper_tmp) setMidiMap(mapper_tmp);
 
   initialized=1;
 
@@ -481,7 +481,7 @@ void DeviceManager::closeDev(void)
 
 void DeviceManager::initDev(void)
 {
-  if (device!=0L)
+  if (device)
   {
 //    DEBUGPRINTF("Initializing devices :");
     for (int i=0;i<n_total;i++)
@@ -716,7 +716,7 @@ void DeviceManager::seqbuf_clean(void)
 const char *DeviceManager::name(int i)
 {
 #ifdef HAVE_OSS_SUPPORT
-  if (checkInit()<0) {_ok = 0; return NULL;}
+  if (checkInit()<0) {_ok = 0; return nullptr;}
 
   if (alsa)
   {
@@ -734,7 +734,7 @@ const char *DeviceManager::name(int i)
 const char *DeviceManager::type(int i)
 {
 #ifdef HAVE_OSS_SUPPORT
-  if (checkInit()<0) {_ok = 0; return NULL;}
+  if (checkInit()<0) {_ok = 0; return nullptr;}
 
   if (alsa)
   {
@@ -775,18 +775,18 @@ void DeviceManager::setDefaultDevice(int i)
 
 const char *DeviceManager::midiMapFilename(void)
 {
-  if (device==0L) return "";
+  if (!device) return "";
   if (default_dev>=n_total) return "";
-  return (device[default_dev]!=NULL) ?
+  return device[default_dev] ?
     device[default_dev]->midiMapFilename() : "";
 }
 
 void DeviceManager::setMidiMap(MidiMapper *map)
 {
-  if (map==NULL) return;
+  if (!map) return;
   mapper_tmp=map;
   if (default_dev>=n_total) {default_dev=0;return;};
-  if ((device==0L)||(device[default_dev]==NULL))
+  if (!device || !device[default_dev])
     return;
   device[default_dev]->setMidiMapper(map);
 }
@@ -794,7 +794,7 @@ void DeviceManager::setMidiMap(MidiMapper *map)
 int DeviceManager::setPatchesToUse(int *patchesused)
 {
   if (checkInit()<0) return -1;
-  if ((device==0L)||(device[default_dev]==NULL))
+  if (!device || !device[default_dev])
     return 0;
 
   if ((device[default_dev]->deviceType())==KMID_GUS)
@@ -807,7 +807,7 @@ int DeviceManager::setPatchesToUse(int *patchesused)
 
 void DeviceManager::setVolumePercentage(int v)
 {
-  if (device!=0L)
+  if (device)
   {
     for (int i=0;i<n_total;i++)
     {

@@ -46,12 +46,12 @@
 MidiPlayer::MidiPlayer(DeviceManager *midi_,PlayerController *pctl)
 {
   midi=midi_;
-  info=NULL;
-  tracks=NULL;
+  info=nullptr;
+  tracks=nullptr;
   songLoaded=0;
   ctl=pctl;
-  spev=NULL;
-  na=NULL;
+  spev=nullptr;
+  na=nullptr;
   parsesong=true;
   generatebeats=false;
 }
@@ -64,7 +64,7 @@ MidiPlayer::~MidiPlayer()
 
 void MidiPlayer::removeSong(void)
 {
-  if ((songLoaded)&&(tracks!=NULL))
+  if (songLoaded && tracks)
   {
 #ifdef PLAYERDEBUG
     printf("Removing song from memory\n");
@@ -72,15 +72,15 @@ void MidiPlayer::removeSong(void)
     int i=0;
     while (i<info->ntracks)
     {
-      if (tracks[i]!=NULL) delete tracks[i];
+      if (tracks[i]) delete tracks[i];
       i++;
     }
     delete tracks;
-    tracks=NULL;
-    if (info!=NULL)
+    tracks=nullptr;
+    if (info)
     {
       delete info;
-      info=NULL;
+      info=nullptr;
     }
   }
   songLoaded=0;
@@ -96,7 +96,7 @@ int MidiPlayer::loadSong(const char *filename)
   int ok;
   tracks=readMidiFile(filename,info,ok);
   if (ok<0) return ok;
-  if (tracks==NULL) return -4;
+  if (!tracks) return -4;
 
   parseInfoData(info,tracks,ctl->ratioTempo);
 
@@ -129,7 +129,7 @@ void MidiPlayer::generateBeats(void)
   printf("player::Generating Beats...\n");
 #endif
 
-  if (spev==NULL) return;
+  if (!spev) return;
   SpecialEvent *ev=spev;
   SpecialEvent *nextev=ev->next;
   ulong tempo=(ulong)(500000 * ctl->ratioTempo);
@@ -145,7 +145,7 @@ void MidiPlayer::generateBeats(void)
   double lastbeatms=0;
   double measurems=0;
 
-  while (nextev!=NULL)
+  while (nextev)
   {
     switch (ev->type)
     {
@@ -204,7 +204,7 @@ void MidiPlayer::generateBeats(void)
 
   /* ev==NULL doesn't indicate the end of the song, so continue generating beats */
 
-  if (ev!=NULL)
+  if (ev)
   {
     if (ev->type==0)
     {
@@ -212,7 +212,7 @@ void MidiPlayer::generateBeats(void)
       /* Looking if ev->next is NULL is not needed because
 	 we are sure that a ev->type == 0 exists, we just have
 	 to assure that the first spev is not the only one */
-      if (ev->next!=NULL)
+      if (ev->next)
 	while (ev->next->type!=0) ev=ev->next;
     }
     while (nextbeatms<info->millisecsTotal)
@@ -230,7 +230,7 @@ void MidiPlayer::generateBeats(void)
 
   ev=spev;
   i=1;
-  while (ev!=NULL)
+  while (ev)
   {
     ev->id=i++;
     ev=ev->next;
@@ -246,14 +246,14 @@ void MidiPlayer::generateBeats(void)
 void MidiPlayer::removeSpecialEvents(void)
 {
   SpecialEvent * ev=spev;
-  while (spev!=NULL)
+  while (spev)
   {
     ev=spev->next;
     delete spev;
     spev=ev;
   }
   delete na;
-  na=0;
+  na=nullptr;
 }
 
 void MidiPlayer::parseSpecialEvents(void)
@@ -263,13 +263,13 @@ void MidiPlayer::parseSpecialEvents(void)
 #endif
   removeSpecialEvents();
   spev=new SpecialEvent;
-  if (spev==NULL) return;
+  if (!spev) return;
   SpecialEvent *pspev=spev;
   pspev->type=0;
   pspev->ticks=0;
   if (na) delete na;
   na=new NoteArray();
-  if (!na) { delete spev; spev=0L; return; };
+  if (!na) { delete spev; spev=nullptr; return; };
   int trk;
   int minTrk;
   double minTime=0;
@@ -352,7 +352,7 @@ void MidiPlayer::parseSpecialEvents(void)
               case (1) :
               case (5) :
                 {
-                  if (pspev!=NULL)
+                  if (pspev)
                   {
                     pspev->absmilliseconds=(ulong)minTime;
                     pspev->type=ev->d1;
@@ -377,7 +377,7 @@ void MidiPlayer::parseSpecialEvents(void)
 #endif
                       pspev->next=new SpecialEvent;
 #ifdef PLAYERDEBUG
-                      if (pspev->next==NULL) printf("pspev->next=NULL\n");
+                      if (!pspev->next) printf("pspev->next=NULL\n");
 #endif
                       pspev=pspev->next;
 #ifdef REMOVEDUPSTRINGS
@@ -388,7 +388,7 @@ void MidiPlayer::parseSpecialEvents(void)
                 break;
               case (ME_SET_TEMPO) :
                 {
-                  if (pspev!=NULL)
+                  if (pspev)
                   {
                     pspev->absmilliseconds=(ulong)minTime;
                     pspev->type=3;
@@ -407,7 +407,7 @@ void MidiPlayer::parseSpecialEvents(void)
                 break;
               case (ME_TIME_SIGNATURE) :
                 {
-                  if (pspev!=NULL)
+                  if (pspev)
                   {
                     pspev->absmilliseconds=(ulong)minTime;
                     pspev->type=6;
@@ -429,7 +429,7 @@ void MidiPlayer::parseSpecialEvents(void)
   delete ev;
   pspev->type=0;
   pspev->absmilliseconds=(ulong)prevms;
-  pspev->next=NULL;
+  pspev->next=nullptr;
   if (firsttempo==0) firsttempo=tempo;
   ctl->tempo=firsttempo;
  
@@ -613,7 +613,7 @@ void MidiPlayer::play(bool calloutput,void output(void))
     }
 
   timeval begintv;
-  gettimeofday(&begintv, NULL);
+  gettimeofday(&begintv, nullptr);
   ctl->beginmillisec=begintv.tv_sec*1000+begintv.tv_usec/1000;
   ctl->OK=1;
   ctl->playing=playing=1;
@@ -769,7 +769,7 @@ void MidiPlayer::play(bool calloutput,void output(void))
       }
 
     }
-  ctl->ev=NULL;
+  ctl->ev=nullptr;
   delete ev;
 #ifdef PLAYERDEBUG
   printf("Syncronizing ...\n");
@@ -916,7 +916,7 @@ void MidiPlayer::debugSpecialEvents(void)
 {
   SpecialEvent *pspev=spev;
   printf("**************************************\n");
-  while ((pspev!=NULL)&&(pspev->type!=0))
+  while (pspev && pspev->type)
   {
     printf("t:%d ticks:%d diff:%ld abs:%ld s:%s tempo:%ld\n",pspev->type,pspev->ticks,pspev->diffmilliseconds,pspev->absmilliseconds,pspev->text,pspev->tempo);
     pspev=pspev->next;

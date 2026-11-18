@@ -45,7 +45,7 @@ MidiTrack::MidiTrack(FILE *file,int tpcn,int Id)
   tPCN=tpcn;
   currentpos=0;
   size=0;
-  data=0L;
+  data=nullptr;
   tempo=1000000;
   if (feof(file)) 
   {
@@ -57,7 +57,7 @@ MidiTrack::MidiTrack(FILE *file,int tpcn,int Id)
   printf("Track %d : Size %ld\n",id,size);
 #endif
   data=new uchar[size];
-  if (data==NULL)
+  if (!data)
   {
     perror("track: Not enough memory ?");
     exit(-1);
@@ -511,7 +511,7 @@ void MidiTrack::clear(void)
 
 void MidiTrack::init(void)
 {
-  if (data==0L) { clear(); return; };
+  if (!data) { clear(); return; };
   endoftrack=0;
   ptrdata=data;
   current_ticks=0;

@@ -34,11 +34,11 @@
 MidiMapper::MidiMapper(const char *name)
 {
   _ok=1;
-  keymaps=NULL;
-  _filename=NULL;
+  keymaps=nullptr;
+  _filename=nullptr;
   mapPitchBender=0;
   mapExpressionToVolumeEvents=0;
-  if ((name==NULL)||(name[0]==0))
+  if (!name || !name[0])
   {
     deallocateMaps();    
     int i;
@@ -62,10 +62,10 @@ MidiMapper::~MidiMapper()
 void MidiMapper::deallocateMaps(void)
 {
   int i;
-  for (i=0;i<16;i++) channelKeymap[i]=NULL;
-  for (i=0;i<128;i++) patchKeymap[i]=NULL;
+  for (i=0;i<16;i++) channelKeymap[i]=nullptr;
+  for (i=0;i<128;i++) patchKeymap[i]=nullptr;
   Keymap *km;
-  while (keymaps!=NULL)
+  while (keymaps)
   {
     km=keymaps->next;
     delete keymaps;
@@ -144,10 +144,10 @@ void MidiMapper::loadFile(const char *name)
 {
   _ok=1;
   FILE *fh = fopen(name,"rt");
-  if ( fh == NULL ) { _ok = -1; return; };
+  if ( !fh ) { _ok = -1; return; };
   char s[101];
   s[0] = 0;
-  if ( _filename != NULL ) free(_filename);
+  if ( _filename ) free(_filename);
   _filename = strdup(name);
 #ifdef MIDIMAPPERDEBUG
   printf("Loading mapper ...\n");
@@ -204,22 +204,22 @@ MidiMapper::Keymap *MidiMapper::createKeymap(char *name,uchar use_same_note,ucha
 void MidiMapper::addKeymap(Keymap *newkm)
 {
   Keymap *km=keymaps;
-  if (keymaps==NULL)
+  if (!keymaps)
   {
     keymaps=newkm;
-    newkm->next=NULL;
+    newkm->next=nullptr;
     return;
   }
-  while (km->next!=NULL) km=km->next;
+  while (km->next) km=km->next;
   km->next=newkm;
-  newkm->next=NULL;
+  newkm->next=nullptr;
   return;
 }
 
 MidiMapper::Keymap *MidiMapper::keymap(char *n)
 {
   Keymap *km=keymaps;
-  while ((km!=NULL)&&(strcmp(km->name,n)!=0)) km=km->next;
+  while (km && strcmp(km->name,n) != 0) km=km->next;
   return km;
 }
 
@@ -278,7 +278,7 @@ void MidiMapper::readPatchmap(FILE *fh)
     removeSpaces(v);
     w=countWords(v);
     j=0;
-    patchKeymap[i]=NULL;
+    patchKeymap[i]=nullptr;
     patchmap[i]=i;
     while (j<w)
     {
@@ -366,7 +366,7 @@ void MidiMapper::readChannelmap(FILE *fh)
     removeSpaces(v);
     w=countWords(v);
     j=0;
-    channelKeymap[i]=NULL;
+    channelKeymap[i]=nullptr;
     channelPatchForced[i]=-1;
     channelmap[i]=i;
     while (j<w)
@@ -423,8 +423,8 @@ const char *MidiMapper::filename(void)
 uchar MidiMapper::key(uchar chn,uchar pgm, uchar note)
 {
   uchar notemapped=note;
-  if (patchKeymap[pgm]!=NULL) notemapped=patchKeymap[pgm]->key[note];
-  if (channelKeymap[chn]!=NULL) notemapped=channelKeymap[chn]->key[note];
+  if (patchKeymap[pgm]) notemapped=patchKeymap[pgm]->key[note];
+  if (channelKeymap[chn]) notemapped=channelKeymap[chn]->key[note];
   return notemapped;
 }
 

@@ -141,7 +141,7 @@ void KAudioPlayStream::stop()
 
 		Arts::disconnect( d->_artssender, d->_bs2a );
 		d->_artssender = Arts::ByteSoundProducerV2::null();
-		d->_sender = 0;
+		d->_sender = nullptr;
 
 		emit running( d->_attached );
 	}

@@ -34,7 +34,7 @@
 class KFullscreenVideoWidget : public KVideoWidget
 {
 public:
-    KFullscreenVideoWidget( KVideoWidget *parent = 0, const char *name = 0 );
+    KFullscreenVideoWidget( KVideoWidget *parent = nullptr, const char *name = nullptr );
 
 protected:
     virtual void windowActivationChange( bool );
@@ -45,7 +45,7 @@ private:
 };
 
 KFullscreenVideoWidget::KFullscreenVideoWidget( KVideoWidget *parent, const char *name )
-    : KVideoWidget( 0, name )
+    : KVideoWidget( nullptr, name )
 {
     this->videoWidget = parent;
     setEraseColor( black );
@@ -95,7 +95,7 @@ void KVideoWidget::init(void)
     setSizePolicy( TQSizePolicy( TQSizePolicy::Expanding, TQSizePolicy::Expanding ) );
     setFocusPolicy( TQWidget::ClickFocus );
 
-    fullscreenWidget = 0;
+    fullscreenWidget = nullptr;
     poVideo	     = Arts::VideoPlayObject::null();
     videoWidth	     = 0;
     videoHeight	     = 0;
@@ -206,14 +206,14 @@ TQImage KVideoWidget::snapshot( Arts::VideoPlayObject vpo )
 
     xImage = XGetImage( tqt_xdisplay(), pixmap, 0, 0, width, height, 1, XYPixmap );
 
-    if (xImage == 0)
+    if (!xImage)
     {
 	XFreePixmap( tqt_xdisplay(), pixmap );
 	return TQImage();
     }
 
     // Convert 32bit RGBA image data into Qt image
-    TQImage qImage = TQImage( (uchar *)xImage->data, width/32, height, 32, (TQRgb *)0, 0, TQImage::IgnoreEndian ).copy();
+    TQImage qImage = TQImage( (uchar *)xImage->data, width/32, height, 32, nullptr, 0, TQImage::IgnoreEndian ).copy();
 
     // Free X11 resources and return Qt image
     XDestroyImage( xImage );
@@ -371,7 +371,7 @@ bool KVideoWidget::x11Event( XEvent *event )
 
 void KVideoWidget::fullscreenActivated()
 {
-    if (isFullscreen() == (fullscreenWidget != 0))
+    if (isFullscreen() == (fullscreenWidget != nullptr))
 	return;
 
     if (isFullscreen())
@@ -412,7 +412,7 @@ void KVideoWidget::fullscreenActivated()
 	}
 
 	delete fullscreenWidget;
-	fullscreenWidget = 0;
+	fullscreenWidget = nullptr;
     }
 }
 

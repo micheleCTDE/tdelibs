@@ -42,17 +42,17 @@ struct kMidData kMid;
 int KMidSimpleAPI::kMidInit(void)
 {
   kMid.midi = new DeviceManager();
-  if ( kMid.midi == 0L ) return 1;
+  if ( !kMid.midi ) return 1;
   kMid.midi->initManager();
   if (!kMid.midi->ok()) return 1;
 
   kMid.pctlsmID=shmget(getpid(),sizeof(PlayerController),0600 | IPC_CREAT);
   if (kMid.pctlsmID==-1) return 1;
-  kMid.pctl=(PlayerController *)shmat(kMid.pctlsmID,NULL,0);
-  if (kMid.pctl==NULL) return 1;
+  kMid.pctl=(PlayerController *)shmat(kMid.pctlsmID,nullptr,0);
+  if (!kMid.pctl) return 1;
 
   kMid.player=new MidiPlayer(kMid.midi,kMid.pctl);  
-  if ( kMid.player == 0L ) 
+  if ( !kMid.player )
   {
     delete kMid.midi;
     return 1;
@@ -127,7 +127,7 @@ int KMidSimpleAPI::kMidStop(void)
   if (kMid.pid!=0)
   {
     kill(kMid.pid,SIGTERM);
-    waitpid(kMid.pid, NULL, 0);
+    waitpid(kMid.pid, nullptr, 0);
     kMid.pid=0;
   } else return 2;
 
@@ -138,12 +138,12 @@ int KMidSimpleAPI::kMidStop(void)
 void KMidSimpleAPI::kMidDestruct(void)
 {
   delete kMid.midi;
-  kMid.midi=0L;
+  kMid.midi=nullptr;
   delete kMid.player;
-  kMid.player=0L;
+  kMid.player=nullptr;
   delete kMid.map;
   shmdt((char *)kMid.pctl);
-  shmctl(kMid.pctlsmID, IPC_RMID, 0L);  
+  shmctl(kMid.pctlsmID, IPC_RMID, nullptr);
 }
 
 int KMidSimpleAPI::kMidIsPlaying(void)

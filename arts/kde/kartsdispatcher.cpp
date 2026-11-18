@@ -27,14 +27,14 @@
 #include "kartsdispatcher.moc"
 
 int KArtsDispatcher::m_refCount = 0;
-Arts::Dispatcher *KArtsDispatcher::artsDispatcher = 0;
-Arts::QIOManager *KArtsDispatcher::artsQIOManager = 0;
+Arts::Dispatcher *KArtsDispatcher::artsDispatcher = nullptr;
+Arts::QIOManager *KArtsDispatcher::artsQIOManager = nullptr;
 
 KArtsDispatcher::KArtsDispatcher(TQObject *parent, const char *name)
 	: TQObject(parent, name)
 {
 	m_refCount++;
-	if(artsDispatcher == 0)
+	if(!artsDispatcher)
 	{
 		if (!Arts::Dispatcher::the()) // only if no Arts::Dispatcher is created yet
 		{
@@ -52,9 +52,9 @@ KArtsDispatcher::~KArtsDispatcher()
 	if(m_refCount == 0)
 	{
 		delete KArtsDispatcher::artsDispatcher;
-		artsDispatcher = 0;
+		artsDispatcher = nullptr;
 
 		delete KArtsDispatcher::artsQIOManager;
-		artsQIOManager = 0;
+		artsQIOManager = nullptr;
 	}
 }

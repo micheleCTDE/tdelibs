@@ -41,22 +41,22 @@ Gnome, etc. and used instead.
 // command line options
 static TDECmdLineOptions options[] = 
   {
-	  { "e", 0,0 },
-	  { "error", I18N_NOOP("Display error message (default)"), 0 },
-	  { "w", 0, 0},
-	  { "warning", I18N_NOOP("Display warning message"), 0 },
-	  { "i", 0, 0 },
-	  { "info", I18N_NOOP("Display informational message"), 0 },
-	  { "+message", I18N_NOOP("Message string to be displayed"), 0 },
+	  { "e", nullptr,nullptr },
+	  { "error", I18N_NOOP("Display error message (default)"), nullptr },
+	  { "w", nullptr, nullptr},
+	  { "warning", I18N_NOOP("Display warning message"), nullptr },
+	  { "i", nullptr, nullptr },
+	  { "info", I18N_NOOP("Display informational message"), nullptr },
+	  { "+message", I18N_NOOP("Message string to be displayed"), nullptr },
 	  TDECmdLineLastOption // End of options.
   };
 
 TDEAboutData aboutData("artsmessage", I18N_NOOP("artsmessage"), "0.1",
 					 I18N_NOOP("Utility to display aRts error messages"),
-					 TDEAboutData::License_GPL, "(c) 2001, Jeff Tranter", 0, 0, "tranter@kde.org");
+					 TDEAboutData::License_GPL, "(c) 2001, Jeff Tranter", nullptr, nullptr, "tranter@kde.org");
 
 int main(int argc, char **argv) {
-	aboutData.addAuthor("Jeff Tranter", 0, "tranter@kde.org");
+	aboutData.addAuthor("Jeff Tranter", nullptr, "tranter@kde.org");
 	TDEGlobal::locale()->setMainCatalogue("tdelibs");
 	TDECmdLineArgs::init(argc, argv, &aboutData);
 	TDECmdLineArgs::addCmdLineOptions(options);
@@ -80,13 +80,13 @@ int main(int argc, char **argv) {
 
 	const int notifyOptions = 0; // never activate KNotify
 	if (args->isSet("w")) {
-		KMessageBox::sorry(0, msg, i18n("Warning"), notifyOptions);
+		KMessageBox::sorry(nullptr, msg, i18n("Warning"), notifyOptions);
 	} else if (args->isSet("i")) {
 		TQString id = msg;
 		id.replace(TQRegExp("[\\[\\]\\s=]"), "_");
-		KMessageBox::information(0, msg, i18n("Informational"), id, notifyOptions);
+		KMessageBox::information(nullptr, msg, i18n("Informational"), id, notifyOptions);
 	} else {
-		KMessageBox::error(0, msg, i18n("Error"), notifyOptions);
+		KMessageBox::error(nullptr, msg, i18n("Error"), notifyOptions);
 	}
 	
 	return 0;

@@ -45,7 +45,7 @@ const unsigned int TDEIOInputStream_impl::PACKET_COUNT = 10;
 
 TDEIOInputStream_impl::TDEIOInputStream_impl() : m_packetSize(2048)
 {
-	m_job = 0;
+	m_job = nullptr;
 	m_finished = false;
 	m_firstBuffer = false;
 	m_packetBuffer = 16;
@@ -57,7 +57,7 @@ TDEIOInputStream_impl::TDEIOInputStream_impl() : m_packetSize(2048)
 
 TDEIOInputStream_impl::~TDEIOInputStream_impl()
 {
-	if(m_job != 0)
+	if(m_job)
 	    m_job->kill();
 }
 
@@ -73,7 +73,7 @@ void TDEIOInputStream_impl::streamStart()
 
 	kdDebug( 400 ) << "(re)starting stream\n";
 
-	if(m_job != 0)
+	if(m_job)
 		m_job->kill();
 	m_job = TDEIO::get(m_url, false, false);
 
@@ -96,7 +96,7 @@ void TDEIOInputStream_impl::streamEnd()
 {
 	kdDebug( 400 ) << "streamEnd()\n";
 
-	if(m_job != 0)
+	if(m_job)
 	{
 		TQObject::disconnect(m_job, TQ_SIGNAL(data(TDEIO::Job *, const TQByteArray &)),
 	    				this, TQ_SLOT(slotData(TDEIO::Job *, const TQByteArray &)));
@@ -111,7 +111,7 @@ void TDEIOInputStream_impl::streamEnd()
 			outdata.endPull();
 
 		m_job->kill();
-		m_job = 0;
+		m_job = nullptr;
 	}	
 
 	m_streamStarted = false;
@@ -141,7 +141,7 @@ void TDEIOInputStream_impl::slotResult(TDEIO::Job *job)
 	// jobs delete themselves after emitting their result
 	m_finished = true;
 	m_streamStarted = false;
-	m_job = 0;
+	m_job = nullptr;
 
 	if(job->error()) {
 		// break out of the event loop in case of
@@ -184,7 +184,7 @@ long TDEIOInputStream_impl::seek(long)
 
 void TDEIOInputStream_impl::processQueue()
 {
-	if(m_job != 0)
+	if(m_job)
 	{
 		if(m_data.size() > (m_packetBuffer * m_packetSize * 2) && !m_job->isSuspended())
 		{

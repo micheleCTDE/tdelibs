@@ -23,8 +23,8 @@ class KDE_ARTS_EXPORT KVideoWidget : public TQWidget, virtual public KXMLGUIClie
 TQ_OBJECT
 
 public:
-    KVideoWidget( KXMLGUIClient *clientParent, TQWidget *parent = 0, const char *name = 0, WFlags f = 0 );
-    KVideoWidget( TQWidget *parent = 0, const char *name = 0, WFlags f = 0 );
+    KVideoWidget( KXMLGUIClient *clientParent, TQWidget *parent = nullptr, const char *name = nullptr, WFlags f = 0 );
+    KVideoWidget( TQWidget *parent = nullptr, const char *name = nullptr, WFlags f = 0 );
     virtual ~KVideoWidget();
 
     void embed( Arts::VideoPlayObject vpo );
