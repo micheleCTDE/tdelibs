@@ -87,7 +87,7 @@ inline void dcopTypeInit(long& l){l=0;}
 inline void dcopTypeInit(ulong& l){l=0;}
 inline void dcopTypeInit(float& f){f=0;}
 inline void dcopTypeInit(double& d){d=0;}
-inline void dcopTypeInit(const char* s ){s=0;}
+inline void dcopTypeInit(const char* s ){s=nullptr;}
 
 // generic template fallback for self-initializing classes
 template <class T> inline void dcopTypeInit(T&){}

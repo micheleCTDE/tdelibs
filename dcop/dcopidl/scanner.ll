@@ -67,7 +67,7 @@ static double ascii_to_longdouble (const char *s)
    * systems where scanf("%Lf") is known to be broken (Linux/Alpha)
    * have sizeof(double) == sizeof(long double).
    */
-  d = strtod (s, NULL);
+  d = strtod (s, nullptr);
 #endif
   return d;
 }

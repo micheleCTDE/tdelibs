@@ -52,7 +52,7 @@ int main(int argc, char** argv)
 {
 	if ( argc < 2 ) { tqWarning("Usage: driver <appid>"); return 1; }
 	const char* appname = strdup( argv[ 1 ] );
-	argv[ 1 ] = 0; // sue me
+	argv[ 1 ] = nullptr; // sue me
 	TDECmdLineArgs::init( argc, argv, argv[1], "TestAppDriver", "Tests the dcop familly of tools + libraries", "1.0" ); // FIXME
 	TDEApplication app (/*stylesEnabled=*/ false, /*GUIEnabled=*/ false);
 	app.dcopClient()->attach(  );

@@ -126,7 +126,7 @@ DCOPSignals::connectSignal( const TQCString &sender, const TQCString &senderObj,
          return false;
    }
 
-   DCOPConnection *senderConn = 0;
+   DCOPConnection *senderConn = nullptr;
    if (Volatile)
    {
       senderConn = the_server->findApp(sender);
@@ -181,7 +181,7 @@ DCOPSignals::disconnectSignal( const TQCString &sender, const TQCString &senderO
    if (!list)
       return false; // Not found...
 
-   DCOPSignalConnection *next = 0;
+   DCOPSignalConnection *next = nullptr;
    bool result = false;
 
    for(DCOPSignalConnection *current = list->first(); current; current = next)
@@ -234,7 +234,7 @@ DCOPSignals::removeConnections(DCOPConnection *conn, const TQCString &obj)
    if (!list)
       return; // Nothing to do...
 
-   DCOPSignalConnection *next = 0;
+   DCOPSignalConnection *next = nullptr;
 
    for(DCOPSignalConnection *current = list->first(); current; current = next)
    {

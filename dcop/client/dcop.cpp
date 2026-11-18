@@ -54,7 +54,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 typedef TQMap<TQString, TQString> UserList;
 
-static DCOPClient* dcop = 0;
+static DCOPClient* dcop = nullptr;
 
 static TQTextStream cin_ ( stdin,  IO_ReadOnly );
 static TQTextStream cout_( stdout, IO_WriteOnly );
@@ -418,7 +418,7 @@ TQStringList dcopSessionList( const TQString &user, const TQString &home )
     TQFileInfoListIterator it( *list );
     TQFileInfo *fi;
 
-    while ( ( fi = it.current() ) != 0 )
+    while (( fi = it.current() ) != nullptr)
     {
 	if( fi->isReadable() )
 	    result.append( fi->fileName() );
@@ -433,8 +433,8 @@ void sendUserTime( const char* app )
     static unsigned long time = 0;
     if( time == 0 )
     {
-        Display* dpy = XOpenDisplay( NULL );
-        if( dpy != NULL )
+        Display* dpy = XOpenDisplay( nullptr );
+        if( dpy )
         {
             Window w = XCreateSimpleWindow( dpy, DefaultRootWindow( dpy ), 0, 0, 1, 1, 0, 0, 0 );
             XSelectInput( dpy, w, PropertyChangeMask );
@@ -463,7 +463,7 @@ int runDCOP( QCStringList args, UserList users, Session session,
     TQCString objid;
     TQCString function;
     QCStringList params;
-    DCOPClient *client = 0L;
+    DCOPClient *client = nullptr;
     int retval = 0;
     if ( !args.isEmpty() && args[ 0 ].find( "DCOPRef(" ) == 0 )
     {
@@ -552,8 +552,7 @@ int runDCOP( QCStringList args, UserList users, Session session,
 	    presetDCOPServer = true;
 	}
 
-	if( users.count() > 1 || ( users.count() == 1 &&
-	    ( getenv( "DCOPSERVER" ) == 0 /*&& getenv( "DISPLAY" ) == 0*/ ) ) )
+	if (users.count() > 1 || (users.count() == 1 && !getenv("DCOPSERVER")))
 	{
 	    sessions = dcopSessionList( it.key(), it.data() );
 	    if( sessions.isEmpty() )
@@ -590,8 +589,8 @@ int runDCOP( QCStringList args, UserList users, Session session,
 	    }
 	}
 
-	if ((users.count() > 1) || ((users.count() == 1) &&
-		((getenv("ICEAUTHORITY") == 0) || (getenv("DISPLAY") == 0))))
+	if (users.count() > 1 || (users.count() == 1 &&
+	    (!getenv("ICEAUTHORITY") || !getenv("DISPLAY"))))
 	{
 		// Check for ICE authority file and if the file can be read by us
 		TQString iceFileBase = "ICEauthority";

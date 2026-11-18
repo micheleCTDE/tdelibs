@@ -86,7 +86,7 @@ extern TQMap<TQCString, DCOPObject *> * kde_dcopObjMap; // defined in dcopobject
  * Keep track of local clients
  *********************************************/
 typedef TQAsciiDict<DCOPClient> client_map_t;
-static client_map_t *DCOPClient_CliMap = 0;
+static client_map_t *DCOPClient_CliMap = nullptr;
 
 static
 client_map_t *cliMap()
@@ -132,11 +132,11 @@ public:
     enum ReplyStatus { Pending, Ok, Failed };
     ReplyStruct() {
         status = Pending;
-        replyType = 0;
-        replyData = 0;
+        replyType = nullptr;
+        replyData = nullptr;
         replyId = -1;
         transactionId = -1;
-        replyObject = 0;
+        replyObject = nullptr;
     }
     ReplyStatus status;
     TQCString* replyType;
@@ -229,7 +229,7 @@ TQCString DCOPClient::iceauthPath()
 	char	szPath[512];
 	char *	pszFilePart;
 	int		ret;
-	ret = SearchPathA(NULL,"iceauth.exe",NULL,sizeof(szPath)/sizeof(szPath[0]),szPath,&pszFilePart);
+	ret = SearchPathA(nullptr,"iceauth.exe",nullptr,sizeof(szPath)/sizeof(szPath[0]),szPath,&pszFilePart);
 	if(ret != 0)
 		return TQCString(szPath);
 
@@ -246,7 +246,7 @@ TQCString DCOPClient::iceauthPath()
         {
             return fPath;
         }
-        fPath = strtok(NULL, ":\b");
+        fPath = strtok(nullptr, ":\b");
     }
 
 #endif
@@ -326,7 +326,7 @@ TQCString DCOPClient::dcopServerFileOld(const TQCString &hostname)
 }
 
 
-const char* DCOPClientPrivate::serverAddr = 0;
+const char* DCOPClientPrivate::serverAddr = nullptr;
 
 static void DCOPProcessInternal( DCOPClientPrivate *d, int opcode, CARD32 key, const TQByteArray& dataReceived, bool canPost  );
 
@@ -351,9 +351,9 @@ static void DCOPProcessMessage(IceConn iceConn, IcePointer clientObject,
                         IceReplyWaitInfo *replyWait,
                         Bool *replyWaitRet)
 {
-    DCOPMsg *pMsg = 0;
+    DCOPMsg *pMsg = nullptr;
     DCOPClientPrivate *d = static_cast<DCOPClientPrivate *>(clientObject);
-    DCOPClient::ReplyStruct *replyStruct = replyWait ? static_cast<DCOPClient::ReplyStruct*>(replyWait->reply) : 0;
+    DCOPClient::ReplyStruct *replyStruct = replyWait ? static_cast<DCOPClient::ReplyStruct*>(replyWait->reply) : nullptr;
 
     IceReadMessageHeader(iceConn, sizeof(DCOPMsg), DCOPMsg, pMsg);
     CARD32 key = pMsg->key;
@@ -477,7 +477,7 @@ void DCOPProcessInternal( DCOPClientPrivate *d, int opcode, CARD32 key, const TQ
         return;
 
     IceConn iceConn = d->iceConn;
-    DCOPMsg *pMsg = 0;
+    DCOPMsg *pMsg = nullptr;
     DCOPClient *c = d->parent;
     TQDataStream ds( dataReceived, IO_ReadOnly );
 
@@ -594,7 +594,7 @@ static IcePoVersionRec DCOPClientVersions[] = {
 };
 
 
-static DCOPClient* dcop_main_client = 0;
+static DCOPClient* dcop_main_client = nullptr;
 
 DCOPClient* DCOPClient::mainClient()
 {
@@ -611,19 +611,19 @@ DCOPClient::DCOPClient()
 {
     d = new DCOPClientPrivate;
     d->parent = this;
-    d->iceConn = 0L;
+    d->iceConn = nullptr;
     d->key = 0;
     d->currentKey = 0;
     d->majorOpcode = 0;
-    d->appId = 0;
-    d->notifier = 0L;
+    d->appId = nullptr;
+    d->notifier = nullptr;
     d->non_blocking_call_lock = false;
     d->registered = false;
     d->foreign_server = true;
     d->accept_calls = true;
     d->accept_calls_override = false;
     d->qt_bridge_enabled = true;
-    d->transactionList = 0L;
+    d->transactionList = nullptr;
     d->transactionId = 0;
     TQObject::connect( &d->postMessageTimer, TQ_SIGNAL( timeout() ), this, TQ_SLOT( processPostedMessagesInternal() ) );
     TQObject::connect( &d->eventLoopTimer, TQ_SIGNAL( timeout() ), this, TQ_SLOT( eventLoopTimeout() ) );
@@ -665,7 +665,7 @@ DCOPClient::~DCOPClient()
     delete d;
 
     if ( mainClient() == this )
-        setMainClient( 0 );
+        setMainClient( nullptr );
 }
 
 void DCOPClient::setServerAddress(const TQCString &addr)
@@ -692,7 +692,7 @@ void DCOPClient::bindToApp()
         if ( d->notifier )
             delete d->notifier;
         d->notifier = new TQSocketNotifier(socket(),
-                                          TQSocketNotifier::Read, 0, 0);
+                                          TQSocketNotifier::Read, nullptr, nullptr);
         TQObject::connect(d->notifier, TQ_SIGNAL(activated(int)),
                 TQ_SLOT(processSocketData(int)));
     }
@@ -802,7 +802,7 @@ bool DCOPClient::attachInternal( bool registerAsAnonymous )
                                                       1, DCOPClientVersions,
                                                       DCOPAuthCount,
                                                       const_cast<char **>(DCOPAuthNames),
-                                                      DCOPClientAuthProcs, 0L)) < 0) {
+                                                      DCOPClientAuthProcs, nullptr)) < 0) {
         emit attachFailed(TQString::fromLatin1( "Communications could not be established." ));
         return false;
     }
@@ -851,12 +851,12 @@ bool DCOPClient::attachInternal( bool registerAsAnonymous )
 
     if ((d->iceConn = IceOpenConnection(const_cast<char*>(d->serverAddr),
                                         static_cast<IcePointer>(this), False, d->majorOpcode,
-                                        sizeof(errBuf), errBuf)) == 0L) {
+                                        sizeof(errBuf), errBuf)) == nullptr) {
         tqDebug("DCOPClient::attachInternal. Attach failed %s", errBuf);
-        d->iceConn = 0;
+        d->iceConn = nullptr;
         if (bClearServerAddr) {
            delete [] d->serverAddr;
-           d->serverAddr = 0;
+           d->serverAddr = nullptr;
         }
         emit attachFailed(TQString::fromLatin1( errBuf ));
         return false;
@@ -866,8 +866,8 @@ bool DCOPClient::attachInternal( bool registerAsAnonymous )
     IceSetShutdownNegotiation(d->iceConn, False);
 
     int setupstat;
-    char* vendor = 0;
-    char* release = 0;
+    char* vendor = nullptr;
+    char* release = nullptr;
     setupstat = IceProtocolSetup(d->iceConn, d->majorOpcode,
                                  static_cast<IcePointer>(d),
                                  False, /* must authenticate */
@@ -879,17 +879,17 @@ bool DCOPClient::attachInternal( bool registerAsAnonymous )
     if (setupstat == IceProtocolSetupFailure ||
         setupstat == IceProtocolSetupIOError) {
         IceCloseConnection(d->iceConn);
-        d->iceConn = 0;
+        d->iceConn = nullptr;
         if (bClearServerAddr) {
             delete [] d->serverAddr;
-            d->serverAddr = 0;
+            d->serverAddr = nullptr;
         }
         emit attachFailed(TQString::fromLatin1( errBuf ));
         return false;
     } else if (setupstat == IceProtocolAlreadyActive) {
         if (bClearServerAddr) {
             delete [] d->serverAddr;
-            d->serverAddr = 0;
+            d->serverAddr = nullptr;
         }
         /* should not happen because 3rd arg to IceOpenConnection was 0. */
         emit attachFailed(TQString::fromLatin1( "internal error in IceOpenConnection" ));
@@ -900,7 +900,7 @@ bool DCOPClient::attachInternal( bool registerAsAnonymous )
     if (IceConnectionStatus(d->iceConn) != IceConnectAccepted) {
         if (bClearServerAddr) {
             delete [] d->serverAddr;
-            d->serverAddr = 0;
+            d->serverAddr = nullptr;
         }
         emit attachFailed(TQString::fromLatin1( "DCOP server did not accept the connection." ));
         return false;
@@ -933,14 +933,14 @@ bool DCOPClient::detach()
         if (status != IceClosedNow)
             return false;
         else
-            d->iceConn = 0L;
+            d->iceConn = nullptr;
     }
 
     if (d->registered)
         unregisterLocalClient(d->appId);
 
     delete d->notifier;
-    d->notifier = 0L;
+    d->notifier = nullptr;
     d->registered = false;
     d->foreign_server = true;
     return true;
@@ -1098,7 +1098,7 @@ bool DCOPClient::send(const TQCString &remApp, const TQCString &remObjId,
         TQ_INT32 saveTransactionId = d->transactionId;
         TQCString saveSenderId = d->senderId;
 
-        d->senderId = 0; // Local call
+        d->senderId = nullptr; // Local call
         TQCString replyType;
         TQByteArray replyData;
         (void) localClient->receive(  remApp, remObjId, remFun, data, replyType, replyData );
@@ -1167,8 +1167,8 @@ bool DCOPClient::findObject(const TQCString &remApp, const TQCString &remObj,
     if (app.isEmpty())
         app = "*";
 
-    foundApp = 0;
-    foundObj = 0;
+    foundApp = nullptr;
+    foundObj = nullptr;
 
     if (app[app.length()-1] == '*')
     {
@@ -1209,7 +1209,7 @@ bool DCOPClient::findObject(const TQCString &remApp, const TQCString &remObj,
             TQ_INT32 saveTransactionId = d->transactionId;
             TQCString saveSenderId = d->senderId;
 
-            d->senderId = 0; // Local call
+            d->senderId = nullptr; // Local call
             result = localClient->find(  remApp, remObj, remFun, data, replyType, replyData );
 
             TQ_INT32 id = localClient->transactionId();
@@ -1394,7 +1394,7 @@ namespace
 {
 struct O
 {
-    O(): o(0) {}
+    O(): o(nullptr) {}
     O ( const TQCString& str, TQObject* obj ):s(str), o(obj){}
     TQCString s;
     TQObject* o;
@@ -1432,9 +1432,9 @@ static TQObject* findQtObject( TQCString id )
 {
     TQRegExp expr( id );
     TQValueList<O> l;
-    fillQtObjectsEx( l, 0, "qt" );
+    fillQtObjectsEx( l, nullptr, "qt" );
     // Prefer an exact match, but fall-back on the first that contains the substring
-    TQObject* firstContains = 0L;
+    TQObject* firstContains = nullptr;
     for ( TQValueList<O>::ConstIterator it = l.begin(); it != l.end(); ++it ) {
         if ( (*it).s == id ) // exact match
             return (*it).o;
@@ -1449,7 +1449,7 @@ static QCStringList  findQtObjects( TQCString id )
 {
     TQRegExp expr( id );
     TQValueList<O> l;
-    fillQtObjectsEx( l, 0, "qt" );
+    fillQtObjectsEx( l, nullptr, "qt" );
     QCStringList result;
     for ( TQValueList<O>::ConstIterator it = l.begin(); it != l.end(); ++it ) {
         if ( (*it).s.contains( expr ) )
@@ -1484,7 +1484,7 @@ static bool receiveQtObject( const TQCString &objId, const TQCString &fun, const
             replyType = "QCStringList";
             TQDataStream reply( replyData, IO_WriteOnly );
             QCStringList l;
-            fillQtObjects( l, 0, "qt" );
+            fillQtObjects( l, nullptr, "qt" );
             reply << l;
             return true;
         } else if ( fun == "find(TQCString)" ) {
@@ -1663,7 +1663,7 @@ bool DCOPClient::receive(const TQCString &/*app*/, const TQCString &objId,
         TQPtrList<DCOPObject> matchList =
             DCOPObject::match(objId.left(objId.length()-1));
         for (DCOPObject *objPtr = matchList.first();
-             objPtr != 0L; objPtr = matchList.next()) {
+             objPtr != nullptr; objPtr = matchList.next()) {
             objPtr->setCallingDcopClient(this);
             if (!objPtr->process(fun, data, replyType, replyData))
                 return false;
@@ -1751,9 +1751,9 @@ bool DCOPClient::find(const TQCString &app, const TQCString &objId,
         TQPtrList<DCOPObject> matchList =
             DCOPObject::match(objId.left(objId.length()-1));
         for (DCOPObject *objPtr = matchList.first();
-             objPtr != 0L; objPtr = matchList.next())
+             objPtr != nullptr; objPtr = matchList.next())
         {
-            replyType = 0;
+            replyType = nullptr;
             replyData = TQByteArray();
             if (fun.isEmpty())
                 return findSuccess(app, objPtr->objId(), replyType, replyData);
@@ -1797,7 +1797,7 @@ bool DCOPClient::call(const TQCString &remApp, const TQCString &remObjId,
         TQ_INT32 saveTransactionId = d->transactionId;
         TQCString saveSenderId = d->senderId;
 
-        d->senderId = 0; // Local call
+        d->senderId = nullptr; // Local call
         bool b = localClient->receive(  remApp, remObjId, remFun, data, replyType, replyData );
 
         TQ_INT32 id = localClient->transactionId();
@@ -1928,13 +1928,13 @@ bool DCOPClient::callInternal(const TQCString &remApp, const TQCString &remObjId
     int time_left = -1;
     if( timeout >= 0 )
     {
-        gettimeofday( &time_start, NULL );
+        gettimeofday( &time_start, nullptr );
         time_left = timeout;
     }
     for(;;) {
         bool checkMessages = true;
         if ( useEventLoop
-             ? d->notifier != NULL  // useEventLoop needs a socket notifier and a tqApp
+             ? d->notifier != nullptr  // useEventLoop needs a socket notifier and a tqApp
              : timeout >= 0 ) {     // !useEventLoop doesn't block only for timeout >= 0
             const int guiTimeout = 100;
             checkMessages = false;
@@ -1948,7 +1948,7 @@ bool DCOPClient::callInternal(const TQCString &remApp, const TQCString &remObjId
             FD_SET( socket(), &fds );
             tv.tv_sec = msecs / 1000;
             tv.tv_usec = (msecs % 1000) * 1000;
-            if ( select( socket() + 1, &fds, 0, 0, &tv ) <= 0 ) {
+            if ( select( socket() + 1, &fds, nullptr, nullptr, &tv ) <= 0 ) {
                 if( useEventLoop && (timeout < 0 || time_left > guiTimeout)) {
                     // nothing was available, we got a timeout. Reactivate
                     // the GUI in blocked state.
@@ -2004,7 +2004,7 @@ bool DCOPClient::callInternal(const TQCString &remApp, const TQCString &remObjId
         if( timeout < 0 )
             continue;
         timeval time_now;
-        gettimeofday( &time_now, NULL );
+        gettimeofday( &time_now, nullptr );
         time_left = timeout -
                         ((time_now.tv_sec - time_start.tv_sec) * 1000) -
                         ((time_now.tv_usec - time_start.tv_usec) / 1000);
@@ -2047,7 +2047,7 @@ void DCOPClient::processSocketData(int fd)
     timeout.tv_usec = 0;
     FD_ZERO(&fds);
     FD_SET(fd, &fds);
-    int result = select(fd+1, &fds, 0, 0, &timeout);
+    int result = select(fd+1, &fds, nullptr, nullptr, &timeout);
     if (result == 0)
         return;
 
@@ -2060,12 +2060,12 @@ void DCOPClient::processSocketData(int fd)
     if (!d->iceConn) {
         if( d->notifier )
             d->notifier->deleteLater();
-        d->notifier = 0;
+        d->notifier = nullptr;
         tqWarning("received an error processing data from the DCOP server!");
         return;
     }
 
-    IceProcessMessagesStatus s =  IceProcessMessages(d->iceConn, 0, 0);
+    IceProcessMessagesStatus s =  IceProcessMessages(d->iceConn, nullptr, nullptr);
 
     if (s == IceProcessMessagesIOError) {
         detach();
@@ -2103,7 +2103,7 @@ DCOPClientTransaction *
 DCOPClient::beginTransaction()
 {
     if (d->opcode == DCOPSend)
-        return 0;
+        return nullptr;
     if (!d->transactionList)
         d->transactionList = new TQPtrList<DCOPClientTransaction>;
 
@@ -2300,7 +2300,7 @@ DCOPClient::emergencyClose()
         if (cl->d->iceConn) {
             IceProtocolShutdown(cl->d->iceConn, cl->d->majorOpcode);
             IceCloseConnection(cl->d->iceConn);
-            cl->d->iceConn = 0L;
+            cl->d->iceConn = nullptr;
         }
     }
 }

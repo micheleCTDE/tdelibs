@@ -34,7 +34,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include "marshall.cpp"
 
-static DCOPClient* dcop = 0;
+static DCOPClient* dcop = nullptr;
 static bool bAppIdOnly = 0;
 static bool bLaunchApp = 0;
 
@@ -229,7 +229,7 @@ int main( int argc, char** argv )
     TQCString app;
     TQCString objid;
     TQCString function;
-    char **args = 0;
+    char **args = nullptr;
     if ((argc > argi) && (strncmp(argv[argi], "DCOPRef(", 8)) == 0)
     {
        char *delim = strchr(argv[argi], ',');

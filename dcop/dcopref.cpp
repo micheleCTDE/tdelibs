@@ -103,7 +103,7 @@ bool DCOPRef::sendInternal( const TQCString& fun, const TQCString& args, const T
 }
 
 DCOPRef::DCOPRef()
-    :d(0)
+    :d(nullptr)
 {
 }
 
@@ -117,18 +117,18 @@ DCOPRef::DCOPRef( const DCOPRef& ref )
 
 DCOPRef::DCOPRef( DCOPObject *o )
     : m_app( DCOPClient::mainClient() ? DCOPClient::mainClient()->appId() : TQCString() ),
-    m_obj( o->objId() ), m_type( o->interfaces().last() ), d(0)
+    m_obj( o->objId() ), m_type( o->interfaces().last() ), d(nullptr)
 
 {
 }
 
 DCOPRef::DCOPRef( const TQCString& _app, const TQCString& obj )
-    : m_app( _app ), m_obj( obj ), d(0)
+    : m_app( _app ), m_obj( obj ), d(nullptr)
 {
 }
 
 DCOPRef::DCOPRef( const TQCString& _app, const TQCString& _obj, const TQCString& _type )
-    : m_app( _app ), m_obj( _obj ), m_type( _type ), d(0)
+    : m_app( _app ), m_obj( _obj ), m_type( _type ), d(nullptr)
 {
 }
 
@@ -181,7 +181,7 @@ void DCOPRef::setRef( const TQCString& _app, const TQCString& _obj )
 {
     m_app = _app;
     m_obj = _obj;
-    m_type = 0;
+    m_type = nullptr;
 }
 
 void DCOPRef::setRef( const TQCString& _app, const TQCString& _obj, const TQCString& _type )
@@ -193,9 +193,9 @@ void DCOPRef::setRef( const TQCString& _app, const TQCString& _obj, const TQCStr
 
 void DCOPRef::clear()
 {
-    m_app = 0;
-    m_obj = 0;
-    m_type = 0;
+    m_app = nullptr;
+    m_obj = nullptr;
+    m_type = nullptr;
 }
 
 TQDataStream& operator<<( TQDataStream& str, const DCOPRef& ref )

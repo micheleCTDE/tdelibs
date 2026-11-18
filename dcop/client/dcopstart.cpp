@@ -28,11 +28,11 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include <tqstringlist.h>
 
-static DCOPClient* dcop = 0;
+static DCOPClient* dcop = nullptr;
 
 void startApp(const char *_app, int argc, const char **args)
 {
-    const char *function = 0;
+    const char *function = nullptr;
     TQString app = TQString::fromLatin1(_app);
     if (app.endsWith(".desktop"))
        function = "start_service_by_desktop_path(TQString,TQStringList)";

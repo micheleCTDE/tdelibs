@@ -715,7 +715,7 @@ function_header
 	: type Identifier T_LEFT_PARANTHESIS params T_RIGHT_PARANTHESIS const_qualifier
 	  {
 	     if (dcop_area || dcop_signal_area) {
-		TQString* tmp = 0;
+		TQString* tmp = nullptr;
                 tmp = new TQString(
                         "    <%4>\n"
                         "        %2\n"
