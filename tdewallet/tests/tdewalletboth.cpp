@@ -28,7 +28,7 @@ void openWallet()
 
 	wallet = TDEWallet::Wallet::openWallet( TDEWallet::Wallet::NetworkWallet(), 0, TDEWallet::Wallet::Synchronous );
 
-	_out << "Got sync wallet: " << (wallet != 0) << endl;
+	_out << "Got sync wallet: " << (wallet != nullptr) << endl;
 	_out << "About to start 30 second event loop" << endl;
 
 	TQTimer::singleShot( 30000, tqApp, TQ_SLOT( quit() ) );

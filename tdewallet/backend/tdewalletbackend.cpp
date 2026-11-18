@@ -663,7 +663,7 @@ TQStringList Backend::entryList() const {
 
 
 Entry *Backend::readEntry(const TQString& key) {
-Entry *rc = 0L;
+Entry *rc = nullptr;
 
 	if (_open && hasEntry(key)) {
 		rc = _entries[_folder][key];

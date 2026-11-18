@@ -24,10 +24,10 @@
 
 
 CipherBlockChain::CipherBlockChain(BlockCipher *cipher) : _cipher(cipher) {
-	_next = 0L;
-	_register = 0L;
+	_next = nullptr;
+	_register = nullptr;
 	_len = -1;
-	_reader = _writer = 0L;
+	_reader = _writer = 0;
 	if (cipher) {
 		_blksz = cipher->blockSize();
 	}
@@ -36,9 +36,9 @@ CipherBlockChain::CipherBlockChain(BlockCipher *cipher) : _cipher(cipher) {
 
 CipherBlockChain::~CipherBlockChain() {
 	delete[] (char *)_register;
-	_register = 0L;
+	_register = nullptr;
 	delete[] (char *)_next;
-	_next = 0L;
+	_next = nullptr;
 }
 
 
