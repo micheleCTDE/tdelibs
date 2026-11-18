@@ -29,17 +29,17 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 class DCOPStubPrivate
 {
 public:
-    DCOPStubPrivate():dcopClient(0){}
+    DCOPStubPrivate():dcopClient(nullptr){}
     DCOPClient* dcopClient;
 };
 
 DCOPStub::DCOPStub( const TQCString& app, const TQCString& obj )
-    : m_app( app ), m_obj( obj ), m_status( CallSucceeded ),d(0)
+    : m_app( app ), m_obj( obj ), m_status( CallSucceeded ),d(nullptr)
 {
 }
 
 DCOPStub::DCOPStub( DCOPClient* client, const TQCString& app, const TQCString& obj )
-    : m_app( app ), m_obj( obj ), m_status( CallSucceeded ),d(0)
+    : m_app( app ), m_obj( obj ), m_status( CallSucceeded ),d(nullptr)
 {
     if ( client ) {
 	d = new DCOPStubPrivate;
@@ -48,7 +48,7 @@ DCOPStub::DCOPStub( DCOPClient* client, const TQCString& app, const TQCString& o
 }
 
 DCOPStub::DCOPStub( const DCOPRef& ref )
-    : m_app( ref.app() ), m_obj( ref.obj() ), m_status( CallSucceeded ),d(0)
+    : m_app( ref.app() ), m_obj( ref.obj() ), m_status( CallSucceeded ),d(nullptr)
 {
 }
 

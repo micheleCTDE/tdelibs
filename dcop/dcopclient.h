@@ -548,7 +548,7 @@ class DCOP_EXPORT DCOPClient : public TQObject
    *           and false if an error occurred
    * @return the list of object ids
    */
-  QCStringList remoteObjects( const TQCString& remApp, bool *ok = 0 );
+  QCStringList remoteObjects( const TQCString& remApp, bool *ok = nullptr );
 
   /**
    * Retrieves the list of interfaces of the remote object @p remObj
@@ -559,7 +559,7 @@ class DCOP_EXPORT DCOPClient : public TQObject
    *           and false if an error occurred
    * @return the list of interfaces
   */
-  QCStringList remoteInterfaces( const TQCString& remApp, const TQCString& remObj , bool *ok = 0 );
+  QCStringList remoteInterfaces( const TQCString& remApp, const TQCString& remObj , bool *ok = nullptr );
 
   /**
    * Retrieves the list of functions of the remote object @p remObj
@@ -570,7 +570,7 @@ class DCOP_EXPORT DCOPClient : public TQObject
    *           and false if an error occurred
    * @return the list of function ids
   */
-  QCStringList remoteFunctions( const TQCString& remApp, const TQCString& remObj , bool *ok = 0 );
+  QCStringList remoteFunctions( const TQCString& remApp, const TQCString& remObj , bool *ok = nullptr );
 
   /**
    * @internal

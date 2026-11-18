@@ -78,8 +78,8 @@ static char *getDisplay()
       display = "NODISPLAY";
    }
    result = (char*)malloc(strlen(display)+1);
-   if (result == NULL)
-      return NULL;
+   if (!result)
+      return nullptr;
    strcpy(result, display);
    screen = strrchr(result, '.');
    colon = strrchr(result, ':');
@@ -117,10 +117,10 @@ static void killDCOPWin(pid_t pid)
 {
 	char	sz[256];
 	sprintf(sz,"dcopserver%i",pid);
-	HANDLE hEvent = CreateEventA(NULL,TRUE,FALSE,(LPCSTR)sz);
+	HANDLE hEvent = CreateEventA(nullptr,TRUE,FALSE,(LPCSTR)sz);
 	DWORD dwError = GetLastError();
 	printf("Signal event %s %p, %i\n",sz,hEvent,dwError);
-	if(hEvent != NULL)
+	if(hEvent)
 	{
 		SetEvent(hEvent);
 		CloseHandle(hEvent);

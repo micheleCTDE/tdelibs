@@ -111,7 +111,7 @@ public:
     *   All connections for which "conn" is the receiver.
     *   All volatile connections for which "conn" is the sender.
     */
-   void removeConnections(DCOPConnection *conn, const TQCString &obj=0);
+   void removeConnections(DCOPConnection *conn, const TQCString &obj=nullptr);
 
 
    /*

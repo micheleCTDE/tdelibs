@@ -215,7 +215,7 @@ void generateSkel( const TQString& idl, const TQString& filename, TQDomElement d
 	str << "::process(const TQCString &fun, const TQByteArray &data, TQCString& replyType, TQByteArray &replyData)" << endl;
 	str << "{" << endl;
 	if ( useHashing ) {
-	    str << "    static TQAsciiDict<int>* fdict = 0;" << endl;
+	    str << "    static TQAsciiDict<int>* fdict = nullptr;" << endl;
     
 	    str << "    if ( !fdict ) {" << endl;
 	    str << "\tfdict = new TQAsciiDict<int>( " << className << "_fhash, true, false );" << endl;

@@ -87,7 +87,7 @@ static TQCString findDcopserverShutdown()
 	char szPath[512];
 	char *pszFilePart;
 	int ret;
-	ret = SearchPathA(NULL,"dcopserver_shutdown","exe",sizeof(szPath)/sizeof(szPath[0]),szPath,&pszFilePart);
+	ret = SearchPathA(nullptr,"dcopserver_shutdown","exe",sizeof(szPath)/sizeof(szPath[0]),szPath,&pszFilePart);
 	if(ret != 0)
 		return TQCString(szPath);
 #else
@@ -99,7 +99,7 @@ static TQCString findDcopserverShutdown()
       file += "/dcopserver_shutdown";
       if (access(file.data(), X_OK) == 0)
          return file;
-      dir = strtok(NULL, ":");
+      dir = strtok(nullptr, ":");
    }
    TQCString file = DCOP_PATH;
    file += "/dcopserver_shutdown";
@@ -401,7 +401,7 @@ class DCOPListener : public TQSocketNotifier
 public:
     DCOPListener( IceListenObj obj )
 	: TQSocketNotifier( IceGetListenConnectionNumber( obj ),
-			   TQSocketNotifier::Read, 0, 0)
+			   TQSocketNotifier::Read, nullptr, nullptr)
 {
     listenObj = obj;
 }
@@ -411,14 +411,14 @@ public:
 
 DCOPConnection::DCOPConnection( IceConn conn )
 	: TQSocketNotifier( IceConnectionNumber( conn ),
-			   TQSocketNotifier::Read, 0, 0 )
+			   TQSocketNotifier::Read, nullptr, nullptr )
 {
     iceConn = conn;
     notifyRegister = 0;
-    _signalConnectionList = 0;
+    _signalConnectionList = nullptr;
     daemon = false;
     outputBlocked = false;
-    outputBufferNotifier = 0;
+    outputBufferNotifier = nullptr;
     outputBufferStart = 0;
 }
 
@@ -553,7 +553,7 @@ static char *unique_filename (const char *path, const char *prefix, int *pFd)
     snprintf (tempFile, PATH_MAX, "%s/%sXXXXXX", path, prefix);
 #endif
     ptr = static_cast<char *>(malloc(strlen(tempFile) + 1));
-    if (ptr != NULL)
+    if (ptr)
 	{
 		int fd = mkstemps(tempFile, 0);
 		if(fd >= 0)
@@ -564,7 +564,7 @@ static char *unique_filename (const char *path, const char *prefix, int *pFd)
 		else
 		{
 			free(ptr);
-			ptr = NULL;
+			ptr = nullptr;
 		}
 	}
     return ptr;
@@ -576,7 +576,7 @@ Status
 SetAuthentication (int count, IceListenObj *_listenObjs,
 		   IceAuthDataEntry **_authDataEntries)
 {
-    FILE        *addfp = NULL;
+    FILE        *addfp = nullptr;
     const char  *path;
     int         original_umask;
     int         i;
@@ -600,13 +600,13 @@ SetAuthentication (int count, IceListenObj *_listenObjs,
     if (!path)
 	path = "/tmp";
 #endif
-    if ((addAuthFile = unique_filename (path, "dcop", &fd)) == NULL)
+    if (!(addAuthFile = unique_filename (path, "dcop", &fd)))
 	goto bad;
 
     if (!(addfp = fdopen(fd, "wb")))
 	goto bad;
 
-    if ((*_authDataEntries = static_cast<IceAuthDataEntry *>(malloc (count * 2 * sizeof (IceAuthDataEntry)))) == NULL)
+    if (!(*_authDataEntries = static_cast<IceAuthDataEntry *>(malloc (count * 2 * sizeof (IceAuthDataEntry)))))
 	goto bad;
 
     for (i = 0; i < numTransports * 2; i += 2) {
@@ -719,7 +719,7 @@ void DCOPServer::processMessage( IceConn iceConn, int opcode,
     case DCOPSend:
     case DCOPReplyDelayed:
 	{
-	    DCOPMsg *pMsg = 0;
+	    DCOPMsg *pMsg = nullptr;
 	    IceReadMessageHeader(iceConn, sizeof(DCOPMsg), DCOPMsg, pMsg);
 	    CARD32 key = pMsg->key;
 	    TQByteArray ba( length );
@@ -797,7 +797,7 @@ if (opcode == DCOPSend)
     case DCOPCall:
     case DCOPFind:
 	{
-	    DCOPMsg *pMsg = 0;
+	    DCOPMsg *pMsg = nullptr;
 	    IceReadMessageHeader(iceConn, sizeof(DCOPMsg), DCOPMsg, pMsg);
 	    CARD32 key = pMsg->key;
 	    TQByteArray ba( length );
@@ -879,7 +879,7 @@ if (opcode == DCOPCall)
     case DCOPReplyFailed:
     case DCOPReplyWait:
 	{
-	    DCOPMsg *pMsg = 0;
+	    DCOPMsg *pMsg = nullptr;
 	    IceReadMessageHeader(iceConn, sizeof(DCOPMsg), DCOPMsg, pMsg);
 	    CARD32 key = pMsg->key;
 	    TQByteArray ba( length );
@@ -925,7 +925,7 @@ static const IcePaVersionRec DCOPServerVersions[] = {
 };
 
 static const IcePoVersionRec DUMMYVersions[] = {
-    { DCOPVersionMajor, DCOPVersionMinor, 0 }
+    { DCOPVersionMajor, DCOPVersionMinor, nullptr }
 };
 
 static Status DCOPServerProtocolSetupProc ( IceConn /*iceConn*/,
@@ -943,7 +943,7 @@ static Status DCOPServerProtocolSetupProc ( IceConn /*iceConn*/,
     if (release)
 	free (release);
 
-    *clientDataRet = 0;
+    *clientDataRet = nullptr;
 
     return (majorVersion == DCOPVersionMajor && minorVersion == DCOPVersionMinor);
 }
@@ -968,7 +968,7 @@ extern "C"
 }
 
 DCOPServer::DCOPServer(bool _suicide)
-    : TQObject(0,0), currentClientNumber(0), appIds(263), clients(263)
+    : TQObject(nullptr,nullptr), currentClientNumber(0), appIds(263), clients(263)
 {
     serverKey = 42;
 
@@ -983,7 +983,7 @@ DCOPServer::DCOPServer(bool _suicide)
 				    const_cast<char *>("DUMMY"),
 				    1, const_cast<IcePoVersionRec *>(DUMMYVersions),
 				    DCOPAuthCount, const_cast<char **>(DCOPAuthNames),
-				    DCOPClientAuthProcs, 0);
+				    DCOPClientAuthProcs, nullptr);
     if (_kde_IceLastMajorOpcode < 1 )
 	tqWarning("[dcopserver] DCOPServer Error: incorrect major opcode!");
 
@@ -996,11 +996,11 @@ DCOPServer::DCOPServer(bool _suicide)
 						     DCOPServerAuthProcs,
 						     HostBasedAuthProc,
 						     DCOPServerProtocolSetupProc,
-						     NULL,	/* IceProtocolActivateProc - we don't care about
+						     nullptr,	/* IceProtocolActivateProc - we don't care about
 								   when the Protocol Reply is sent, because the
 								   session manager can not immediately send a
 								   message - it must wait for RegisterClient. */
-						     NULL	/* IceIOErrorProc */
+						     nullptr	/* IceIOErrorProc */
 						     )) < 0)
 	{
 	    tqWarning("[dcopserver] Could not register DCOP protocol with ICE");
@@ -1024,7 +1024,7 @@ DCOPServer::DCOPServer(bool _suicide)
 		exit(1);
 	    }
 	    char *idlist = IceComposeNetworkIdList(numTransports, listenObjs);
-	    if (idlist != 0) {
+	    if (idlist) {
 	        fprintf(f, "%s", idlist);
 		free(idlist);
 	    }
@@ -1069,9 +1069,9 @@ DCOPServer::DCOPServer(bool _suicide)
 #ifdef Q_OS_WIN
 	char szEventName[256];
 	sprintf(szEventName,"dcopserver%i",GetCurrentProcessId());
-	m_evTerminate = CreateEventA(NULL,TRUE,FALSE,(LPCSTR)szEventName);
+	m_evTerminate = CreateEventA(nullptr,TRUE,FALSE,(LPCSTR)szEventName);
 	ResetEvent(m_evTerminate);
-	m_hTerminateThread = CreateThread(NULL,0,TerminatorThread,this,0,&m_dwTerminateThreadId);
+	m_hTerminateThread = CreateThread(nullptr,0,TerminatorThread,this,0,&m_dwTerminateThreadId);
 	if(m_hTerminateThread)
 		CloseHandle(m_hTerminateThread);
 #endif
@@ -1108,7 +1108,7 @@ DCOPServer::~DCOPServer()
 DCOPConnection* DCOPServer::findApp( const TQCString& appId )
 {
     if ( appId.isNull() )
-	return 0;
+	return nullptr;
     DCOPConnection* conn = appIds.find( appId );
     return conn;
 }
@@ -1141,7 +1141,7 @@ void DCOPServer::ioError( IceConn iceConn  )
 void DCOPServer::processData( int /*socket*/ )
 {
     IceConn iceConn = static_cast<const DCOPConnection*>(sender())->iceConn;
-    IceProcessMessagesStatus status = IceProcessMessages( iceConn, 0, 0 );
+    IceProcessMessagesStatus status = IceProcessMessages( iceConn, nullptr, nullptr );
     if ( status == IceProcessMessagesIOError ) {
         deadConnections.removeRef(iceConn);
         if (deadConnections.isEmpty())
@@ -1167,7 +1167,7 @@ void DCOPServer::newClient( int /*socket*/ )
 
     IceConnectStatus cstatus;
     while ((cstatus = IceConnectionStatus (iceConn))==IceConnectPending) {
-	(void) IceProcessMessages( iceConn, 0, 0 );
+	(void) IceProcessMessages( iceConn, nullptr, nullptr );
     }
 
     if (cstatus != IceConnectAccepted) {
@@ -1292,7 +1292,7 @@ void DCOPServer::slotTerminate()
     fprintf( stderr, "[dcopserver] slotTerminate() -> sending terminateTDE signal." );
 #endif
     TQByteArray data;
-    dcopSignals->emitSignal(0L /* dcopserver */, "terminateTDE()", data, false);
+    dcopSignals->emitSignal(nullptr /* dcopserver */, "terminateTDE()", data, false);
     disconnect( m_timer, TQ_SIGNAL(timeout()), this, TQ_SLOT(slotTerminate()) );
     connect( m_timer, TQ_SIGNAL(timeout()), this, TQ_SLOT(slotSuicide()) );
     system(findDcopserverShutdown()+" --nokill");
@@ -1319,7 +1319,7 @@ void DCOPServer::slotShutdown()
     {
        shutdown = true;
        TQByteArray data;
-       dcopSignals->emitSignal(0L /* dcopserver */, "terminateTDE()", data, false);
+       dcopSignals->emitSignal(nullptr /* dcopserver */, "terminateTDE()", data, false);
        m_timer->start( 10000 ); // if within 10 seconds nothing happens, we'll terminate
        disconnect( m_timer, TQ_SIGNAL(timeout()), this, TQ_SLOT(slotTerminate()) );
        connect( m_timer, TQ_SIGNAL(timeout()), this, TQ_SLOT(slotExit()) );
@@ -1440,7 +1440,7 @@ bool DCOPServer::receive(const TQCString &/*app*/, const TQCString &obj,
 #endif
 
 		conn->appId = app2;
-		if ( appIds.find( app2 ) != 0 ) {
+		if ( appIds.find( app2 ) ) {
 		    // we already have this application, unify
 		    int n = 1;
 		    TQCString tmp;
@@ -1449,7 +1449,7 @@ bool DCOPServer::receive(const TQCString &/*app*/, const TQCString &obj,
 			tmp.setNum( n );
 			tmp.prepend("-");
 			tmp.prepend( app2 );
-		    } while ( appIds.find( tmp ) != 0 );
+		    } while ( appIds.find( tmp ) );
 		    conn->appId = tmp;
 		}
 		appIds.insert( conn->appId, conn );
@@ -1486,7 +1486,7 @@ bool DCOPServer::receive(const TQCString &/*app*/, const TQCString &obj,
 	if (!args.atEnd()) {
 	    TQCString s = readQCString(args);
 	    TQDataStream reply( replyData, IO_WriteOnly );
-	    int b = ( findApp( s ) != 0 );
+	    int b = ( findApp( s ) != nullptr );
 	    replyType = "bool";
 	    reply << b;
 	    return true;
@@ -1561,7 +1561,7 @@ void DCOPServer::broadcastApplicationRegistration( DCOPConnection* conn, const T
     ds <<TQCString("DCOPServer") <<  TQCString("") << TQCString("")
        << type << data;
     int datalen = ba.size();
-    DCOPMsg *pMsg = 0;
+    DCOPMsg *pMsg = nullptr;
     while ( it.current() ) {
         DCOPConnection* c = it.current();
         ++it;
@@ -1586,7 +1586,7 @@ DCOPServer::sendMessage(DCOPConnection *conn, const TQCString &sApp,
    TQDataStream ds( ba, IO_WriteOnly );
    ds << sApp << rApp << rObj << rFun << data;
    int datalen = ba.size();
-   DCOPMsg *pMsg = 0;
+   DCOPMsg *pMsg = nullptr;
 
    IceGetHeader( conn->iceConn, majorOpcode, DCOPSend,
                  sizeof(DCOPMsg), DCOPMsg, pMsg );
@@ -1778,7 +1778,7 @@ extern "C" DCOP_EXPORT int kdemain( int argc, char* argv[] )
 #ifdef Q_OS_WIN
 	SetConsoleCtrlHandler(DCOPServer::dcopServerConsoleProc,TRUE);
 #else
-	TQSocketNotifier DEATH(pipeOfDeath[0], TQSocketNotifier::Read, 0, 0);
+	TQSocketNotifier DEATH(pipeOfDeath[0], TQSocketNotifier::Read, nullptr, nullptr);
 		server->connect(&DEATH, TQ_SIGNAL(activated(int)), TQ_SLOT(slotShutdown()));
 #endif
 

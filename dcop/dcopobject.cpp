@@ -25,7 +25,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <dcopobject.h>
 #include <dcopclient.h>
 
-TQMap<TQCString, DCOPObject *> *kde_dcopObjMap = 0;
+TQMap<TQCString, DCOPObject *> *kde_dcopObjMap = nullptr;
 
 static inline TQMap<TQCString, DCOPObject *> *objMap()
 {
@@ -38,7 +38,7 @@ class DCOPObject::DCOPObjectPrivate
 {
 public:
     DCOPObjectPrivate()
-        { m_signalConnections = 0; m_dcopClient = 0; }
+        { m_signalConnections = 0; m_dcopClient = nullptr; }
 
     unsigned int m_signalConnections;
     DCOPClient *m_dcopClient;
@@ -55,7 +55,7 @@ DCOPObject::DCOPObject(TQObject *obj)
 {
     d = new DCOPObjectPrivate;
     TQObject *currentObj = obj;
-    while (currentObj != 0L) {
+    while (currentObj) {
         ident.prepend( currentObj->name() );
         ident.prepend("/");
         currentObj = currentObj->parent();
@@ -129,7 +129,7 @@ DCOPObject *DCOPObject::find(const TQCString &_objId)
   if (it != objMap()->end())
     return *it;
   else
-    return 0L;
+    return nullptr;
 }
 
 TQPtrList<DCOPObject> DCOPObject::match(const TQCString &partialId)
@@ -145,13 +145,13 @@ TQPtrList<DCOPObject> DCOPObject::match(const TQCString &partialId)
 
 TQCString DCOPObject::objectName( TQObject* obj )
 {
-    if ( obj == 0 )
+    if ( !obj )
 	return TQCString();
 
     TQCString identity;
 
     TQObject *currentObj = obj;
-    while (currentObj != 0 )
+    while (currentObj )
     {
 	identity.prepend( currentObj->name() );
 	identity.prepend("/");
@@ -245,7 +245,7 @@ bool DCOPObject::disconnectDCOPSignal( const TQCString &sender, const TQCString 
 }
 
 
-TQPtrList<DCOPObjectProxy>* DCOPObjectProxy::proxies = 0;
+TQPtrList<DCOPObjectProxy>* DCOPObjectProxy::proxies = nullptr;
 
 DCOPObjectProxy::DCOPObjectProxy()
 {

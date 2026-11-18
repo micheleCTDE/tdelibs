@@ -28,12 +28,12 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include <assert.h>
 
-DCOPClientTransaction *countDownAction = 0;
+DCOPClientTransaction *countDownAction = nullptr;
 int countDownCount = 0;
 
-DCOPClientTransaction *countDownAction2 = 0;
+DCOPClientTransaction *countDownAction2 = nullptr;
 int countDownCount2 = 0;
-DCOPClient *client = 0;
+DCOPClient *client = nullptr;
 
 bool MyDCOPObject::process(const TQCString &fun, const TQByteArray &data,
 			   TQCString& replyType, TQByteArray &replyData)
@@ -80,7 +80,7 @@ tqDebug("countDown() countDownAction = %p", countDownAction);
        return true;
     }
 
-    if (countDownAction == 0)
+    if (!countDownAction)
     {
        countDownCount = 10;       
        countDownAction = client->beginTransaction();
@@ -109,7 +109,7 @@ void MyDCOPObject::slotTimeout()
      TQDataStream reply( replyData, IO_WriteOnly );
      reply << TQString("Hello World");
      client->endTransaction(countDownAction, replyType, replyData);
-     countDownAction = 0;
+     countDownAction = nullptr;
   }
   else
   {
@@ -128,7 +128,7 @@ void MyDCOPObject::slotTimeout2()
      TQDataStream reply( replyData, IO_WriteOnly );
      reply << TQString("Hello World");
      client->endTransaction(countDownAction2, replyType, replyData);
-     countDownAction2 = 0;
+     countDownAction2 = nullptr;
   }
   else
   {
