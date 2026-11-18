@@ -55,7 +55,7 @@ TQStyle *LightStylePlugin::create(const TQString &s)
 	return new LightStyleV2;
     if (s.lower() == "light, 3rd revision")
 	return new LightStyleV3;
-    return 0;
+    return nullptr;
 }
 
 TDE_EXPORT_PLUGIN( LightStylePlugin )

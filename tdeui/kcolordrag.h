@@ -40,11 +40,11 @@ public:
     /**
      * Constructs a color drag with a white color.
      */
-    KColorDrag( TQWidget *dragsource = 0, const char *name = 0 );
+    KColorDrag( TQWidget *dragsource = nullptr, const char *name = nullptr );
     /**
      * Constructs a color drag with the color @p col.
      */
-    KColorDrag( const TQColor &col, TQWidget *dragsource = 0, const char *name = 0 );
+    KColorDrag( const TQColor &col, TQWidget *dragsource = nullptr, const char *name = nullptr );
     virtual ~KColorDrag() {}
 
     virtual const char *format(int i) const;

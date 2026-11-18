@@ -7,7 +7,7 @@
 int main(int argc, char** argv)
 {
   TDEApplication app(argc, argv, "klineedittest");
-  KLineEditDlg dialog( "_text", "_value", 0L );
+  KLineEditDlg dialog( "_text", "_value", nullptr );
   if(dialog.exec())
     {
       tqDebug("Accepted.");

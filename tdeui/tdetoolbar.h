@@ -60,7 +60,7 @@ class TDEUI_EXPORT TDEToolBarSeparator : public TQFrame
     TQ_OBJECT
     
 public:
-    TDEToolBarSeparator( Orientation, bool l, TQToolBar *parent, const char* name=0 );
+    TDEToolBarSeparator( Orientation, bool l, TQToolBar *parent, const char* name=nullptr );
 
     TQSize sizeHint() const;
     Orientation orientation() const { return orient; }
@@ -141,7 +141,7 @@ public:
    * @param honorStyle  If true, then global settings for IconSize and IconText will be honored
    * @param readConfig  whether to apply the configuration (global and application-specific)
    */
-    TDEToolBar( TQWidget *parent, const char *name = 0, bool honorStyle = false, bool readConfig = true );
+    TDEToolBar( TQWidget *parent, const char *name = nullptr, bool honorStyle = false, bool readConfig = true );
 
   /**
    * Constructor for non-XML-GUI applications.
@@ -159,7 +159,7 @@ public:
    * @param readConfig  whether to apply the configuration (global and application-specific)
    */
     TDEToolBar( TQMainWindow *parentWindow, TQMainWindow::ToolBarDock dock /*= TQMainWindow::Top*/, bool newLine = false,
-              const char *name = 0, bool honorStyle = false, bool readConfig = true );
+              const char *name = nullptr, bool honorStyle = false, bool readConfig = true );
 
   /**
    * Constructor for non-XML-GUI applications.
@@ -177,7 +177,7 @@ public:
    * @param readConfig  whether to apply the configuration (global and application-specific)
    */
     TDEToolBar( TQMainWindow *parentWindow, TQWidget *dock, bool newLine = false,
-              const char *name = 0, bool honorStyle = false, bool readConfig = true );
+              const char *name = nullptr, bool honorStyle = false, bool readConfig = true );
 
   /**
    * Destructor

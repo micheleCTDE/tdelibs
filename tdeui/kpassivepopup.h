@@ -84,24 +84,24 @@ public:
     /**
      * Creates a popup for the specified widget.
      */
-    KPassivePopup( TQWidget *parent=0, const char *name=0, WFlags f=0 );
+    KPassivePopup( TQWidget *parent=nullptr, const char *name=nullptr, WFlags f=0 );
 
     /**
      * Creates a popup for the specified window.
      */
-    KPassivePopup( WId parent, const char *name=0, WFlags f=0 );
+    KPassivePopup( WId parent, const char *name=nullptr, WFlags f=0 );
 
     /**
      * Creates a popup for the specified widget.
      * @since 3.5
      */
-    KPassivePopup( int popupStyle, TQWidget *parent=0, const char *name=0, WFlags f=0 );
+    KPassivePopup( int popupStyle, TQWidget *parent=nullptr, const char *name=nullptr, WFlags f=0 );
 
     /**
      * Creates a popup for the specified window.
      * @since 3.5
      */
-    KPassivePopup( int popupStyle, WId parent, const char *name=0, WFlags f=0 );
+    KPassivePopup( int popupStyle, WId parent, const char *name=nullptr, WFlags f=0 );
 
     /**
      * Cleans up.
@@ -144,7 +144,7 @@ public:
      * @see setView( const TQString&, const TQString&, const TQPixmap& )
      */
     TQVBox * standardView( const TQString& caption, const TQString& text,
-                          const TQPixmap& icon, TQWidget *parent = 0L );
+                          const TQPixmap& icon, TQWidget *parent = nullptr );
 
     /**
      * Returns the main view.
@@ -186,7 +186,7 @@ public:
      * Note that the returned object is destroyed when it is hidden.
      * @see setAutoDelete
      */
-    static KPassivePopup *message( const TQString &text, TQWidget *parent, const char *name=0 );
+    static KPassivePopup *message( const TQString &text, TQWidget *parent, const char *name=nullptr );
 
     /**
      * Convenience method that displays popup with the specified caption and message
@@ -195,7 +195,7 @@ public:
      * @see setAutoDelete
      */
     static KPassivePopup *message( const TQString &caption, const TQString &text,
-				   TQWidget *parent, const char *name=0 );
+				   TQWidget *parent, const char *name=nullptr );
 
     /**
      * Convenience method that displays popup with the specified icon, caption and
@@ -205,7 +205,7 @@ public:
      */
     static KPassivePopup *message( const TQString &caption, const TQString &text,
 				   const TQPixmap &icon,
-				   TQWidget *parent, const char *name=0, int timeout = -1 );
+				   TQWidget *parent, const char *name=nullptr, int timeout = -1 );
 
     /**
      * Convenience method that displays popup with the specified icon, caption and
@@ -215,7 +215,7 @@ public:
      */
     static KPassivePopup *message( const TQString &caption, const TQString &text,
 				   const TQPixmap &icon,
-				   WId parent, const char *name=0, int timeout = -1 );
+				   WId parent, const char *name=nullptr, int timeout = -1 );
 
     /**
      * Convenience method that displays popup with the specified popup-style and message beside the
@@ -224,7 +224,7 @@ public:
      * @see setAutoDelete
      */
     static KPassivePopup *message( int popupStyle, const TQString &text, TQWidget *parent,
-				   const char *name=0 );
+				   const char *name=nullptr );
 
     /**
      * Convenience method that displays popup with the specified popup-style, caption and message
@@ -233,7 +233,7 @@ public:
      * @see setAutoDelete
      */
     static KPassivePopup *message( int popupStyle, const TQString &caption, const TQString &text,
-				   TQWidget *parent, const char *name=0 );
+				   TQWidget *parent, const char *name=nullptr );
 
     /**
      * Convenience method that displays popup with the specified popup-style, icon, caption and
@@ -243,7 +243,7 @@ public:
      */
     static KPassivePopup *message( int popupStyle, const TQString &caption, const TQString &text,
 				   const TQPixmap &icon,
-				   TQWidget *parent, const char *name=0, int timeout = -1 );
+				   TQWidget *parent, const char *name=nullptr, int timeout = -1 );
 
     /**
      * Convenience method that displays popup with the specified popup-style, icon, caption and
@@ -253,7 +253,7 @@ public:
      */
     static KPassivePopup *message( int popupStyle, const TQString &caption, const TQString &text,
 				   const TQPixmap &icon,
-				   WId parent, const char *name=0, int timeout = -1 );
+				   WId parent, const char *name=nullptr, int timeout = -1 );
 
 
 public slots:

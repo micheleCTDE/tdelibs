@@ -35,7 +35,7 @@
 
 using namespace Keramik;
 
-PixmapLoader* PixmapLoader::s_instance = 0;
+PixmapLoader* PixmapLoader::s_instance = nullptr;
 
 PixmapLoader::PixmapLoader():  m_pixmapCache(327680, 2017)
 
@@ -59,7 +59,7 @@ TQImage* PixmapLoader::getDisabled(int name, const TQColor& color, const TQColor
 {
 	KeramikEmbedImage* edata = KeramikGetDbImage(name);
 	if (!edata)
-		return 0;
+		return nullptr;
 
 	//Like getColored, but desaturate a bit, and lower gamma..
 
@@ -152,7 +152,7 @@ TQImage* PixmapLoader::getColored(int name, const TQColor& color, const TQColor&
 {
 	KeramikEmbedImage* edata = KeramikGetDbImage(name);
 	if (!edata)
-		return 0;
+		return nullptr;
 
 	//Create a real image...
 	TQImage* img = new TQImage(edata->width, edata->height, 32);
@@ -269,8 +269,8 @@ TQPixmap PixmapLoader::scale( int name, int width, int height, const TQColor& co
 	}
 
 
-	TQImage* img = 0;
-	TQPixmap* result = 0;
+	TQImage* img = nullptr;
+	TQPixmap* result = nullptr;
 
 	if (disabled)
 		img = getDisabled(name, color, bg, blend);

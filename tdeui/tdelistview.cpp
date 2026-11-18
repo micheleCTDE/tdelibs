@@ -42,7 +42,7 @@
 class TDEListView::Tooltip : public TQToolTip
 {
 public:
-  Tooltip (TDEListView* parent, TQToolTipGroup* group = 0L);
+  Tooltip (TDEListView* parent, TQToolTipGroup* group = nullptr);
   virtual ~Tooltip () {}
 
 protected:
@@ -70,10 +70,10 @@ class TDEListView::TDEListViewPrivate
 {
 public:
   TDEListViewPrivate (TDEListView* listview)
-    : pCurrentItem (0),
+    : pCurrentItem (nullptr),
       autoSelectDelay(0),
       useSmallExecuteArea(false),
-      dragOverItem(0),
+      dragOverItem(nullptr),
       dragDelay(TDEGlobalSettings::dndEventDelay()),
       editor(new TDEListViewLineEdit(listview)),
       cursorInExecuteArea(false),
@@ -101,12 +101,12 @@ public:
       contextMenuKey (TDEGlobalSettings::contextMenuKey()),
       showContextMenusOnPress (TDEGlobalSettings::showContextMenusOnPress()),
       mDropVisualizerWidth (4),
-      paintAbove (0),
-      paintCurrent (0),
-      paintBelow (0),
+      paintAbove (nullptr),
+      paintCurrent (nullptr),
+      paintBelow (nullptr),
       painting (false),
       shadeSortColumn(TDEGlobalSettings::shadeSortColumn()),
-      initialFileManagerItem(0)
+      initialFileManagerItem(nullptr)
   {
       renameable.append(0);
       connect(editor, TQ_SIGNAL(done(TQListViewItem*,int)), listview, TQ_SLOT(doneEditing(TQListViewItem*,int)));
@@ -185,7 +185,7 @@ public:
 
 
 TDEListViewLineEdit::TDEListViewLineEdit(TDEListView *parent)
-    : KLineEdit(parent->viewport()), item(0), col(0), p(parent), m_renSett()
+    : KLineEdit(parent->viewport()), item(nullptr), col(0), p(parent), m_renSett()
 {
   setFrame( false );
   hide();
@@ -266,7 +266,7 @@ static TQListViewItem *prevItem (TQListViewItem *pi)
 	if (pa && pa->parent() == pi->parent())
 		return pa;
 
-	return 0;
+	return nullptr;
 }
 
 static TQListViewItem *lastQChild (TQListViewItem *pi)
@@ -402,7 +402,7 @@ void TDEListViewLineEdit::terminate(bool commit)
         int c=col;
         TQListViewItem *i=item;
         col=0;
-        item=0;
+        item=nullptr;
         p->setFocus();// will call focusOutEvent, that's why we set item=0 before
         hide();
         if (commit)
@@ -436,7 +436,7 @@ void TDEListViewLineEdit::paintEvent( TQPaintEvent *e )
 // a dangling pointer to "item".
 void TDEListViewLineEdit::slotSelectionChanged()
 {
-    item = 0;
+    item = nullptr;
     col = 0;
     hide();
 }
@@ -448,7 +448,7 @@ void TDEListViewLineEdit::slotItemRemoved(TQListViewItem *i)
     if (currentItem() != i)
         return;
 
-    item = 0;
+    item = nullptr;
     col = 0;
     hide();
 }
@@ -515,7 +515,7 @@ bool TDEListView::isExecuteArea( const TQPoint& point )
 
 bool TDEListView::isExecuteArea( int x )
 {
-  return isExecuteArea( x, 0 );
+  return isExecuteArea( x, nullptr );
 }
 
 bool TDEListView::isExecuteArea( int x, TQListViewItem* item )
@@ -574,7 +574,7 @@ void TDEListView::slotOnViewport()
     viewport()->unsetCursor();
 
   d->autoSelect.stop();
-  d->pCurrentItem = 0L;
+  d->pCurrentItem = nullptr;
 }
 
 void TDEListView::slotSettingsChanged(int category)
@@ -607,14 +607,14 @@ void TDEListView::slotSettingsChanged(int category)
 
     if (d->showContextMenusOnPress)
     {
-      disconnect (0L, 0L, this, TQ_SLOT (emitContextMenu (TQListViewItem*, const TQPoint&, int)));
+      disconnect (nullptr, nullptr, this, TQ_SLOT (emitContextMenu (TQListViewItem*, const TQPoint&, int)));
 
       connect(this, TQ_SIGNAL (rightButtonPressed (TQListViewItem*, const TQPoint&, int)),
               this, TQ_SLOT (emitContextMenu (TQListViewItem*, const TQPoint&, int)));
     }
     else
     {
-      disconnect (0L, 0L, this, TQ_SLOT (emitContextMenu (TQListViewItem*, const TQPoint&, int)));
+      disconnect (nullptr, nullptr, this, TQ_SLOT (emitContextMenu (TQListViewItem*, const TQPoint&, int)));
 
       connect(this, TQ_SIGNAL (rightButtonClicked (TQListViewItem*, const TQPoint&, int)),
               this, TQ_SLOT (emitContextMenu (TQListViewItem*, const TQPoint&, int)));
@@ -876,7 +876,7 @@ void TDEListView::contentsMouseMoveEvent( TQMouseEvent *e )
        newPos.y() < d->startDragPos.y()-d->dragDelay))
     //(d->startDragPos - e->pos()).manhattanLength() > TQApplication::startDragDistance())
     {
-      TQListView::contentsMouseReleaseEvent( 0 );
+      TQListView::contentsMouseReleaseEvent( nullptr );
       startDrag();
       d->startDragPos = TQPoint();
       d->validDrag = false;
@@ -978,7 +978,7 @@ void TDEListView::movableDropEvent (TQListViewItem* parent, TQListViewItem* afte
   TQPtrList<TQListViewItem> items, afterFirsts, afterNows;
   TQListViewItem *current=currentItem();
   bool hasMoved=false;
-  for (TQListViewItem *i = firstChild(), *iNext=0; i; i = iNext)
+  for (TQListViewItem *i = firstChild(), *iNext=nullptr; i != nullptr; i = iNext)
   {
     iNext=i->itemBelow();
     if (!i->isSelected())
@@ -1032,7 +1032,7 @@ void TDEListView::contentsDragMoveEvent(TQDragMoveEvent *event)
 
     findDrop(event->pos(), d->parentItemDrop, d->afterItemDrop);
     TQPoint vp = contentsToViewport( event->pos() );
-    TQListViewItem *item = isExecuteArea( vp ) ? itemAt( vp ) : 0L;
+    TQListViewItem *item = isExecuteArea( vp ) ? itemAt( vp ) : nullptr;
 
     if ( item != d->dragOverItem )
     {
@@ -1044,7 +1044,7 @@ void TDEListView::contentsDragMoveEvent(TQDragMoveEvent *event)
     }
     if (dropVisualizer())
     {
-      TQRect tmpRect = drawDropVisualizer(0, d->parentItemDrop, d->afterItemDrop);
+      TQRect tmpRect = drawDropVisualizer(nullptr, d->parentItemDrop, d->afterItemDrop);
       if (tmpRect != d->mOldDropVisualizer)
       {
         cleanDropVisualizer();
@@ -1054,7 +1054,7 @@ void TDEListView::contentsDragMoveEvent(TQDragMoveEvent *event)
     }
     if (dropHighlighter())
     {
-      TQRect tmpRect = drawItemHighlighter(0, itemAt( vp ));
+      TQRect tmpRect = drawItemHighlighter(nullptr, itemAt( vp ));
       if (tmpRect != d->mOldDropHighlighter)
       {
         cleanItemHighlighter();
@@ -1121,7 +1121,7 @@ void TDEListView::findDrop(const TQPoint &pos, TQListViewItem *&parent, TQListVi
 		if (above->firstChild() && above->isOpen())
 		{
 			parent = above;
-			after = 0;
+			after = nullptr;
 			return;
 		}
 
@@ -1134,7 +1134,7 @@ void TDEListView::findDrop(const TQPoint &pos, TQListViewItem *&parent, TQListVi
               (above->isOpen() && above->childCount() > 0) )
           {
               parent = above;
-              after = 0L;
+              after = nullptr;
               return;
           }
       }
@@ -1161,7 +1161,7 @@ void TDEListView::findDrop(const TQPoint &pos, TQListViewItem *&parent, TQListVi
   }
   // set as sibling
   after = above;
-  parent = after ? after->parent() : 0L ;
+  parent = after ? after->parent() : nullptr ;
 }
 
 TQListViewItem* TDEListView::lastChild () const
@@ -1203,7 +1203,7 @@ void TDEListView::startDrag()
 TQDragObject *TDEListView::dragObject()
 {
   if (!currentItem())
-        return 0;
+        return nullptr;
 
 
   return new TQStoredDrag("application/x-qlistviewitem", viewport());
@@ -1355,7 +1355,7 @@ TQRect TDEListView::drawDropVisualizer(TQPainter *p, TQListViewItem *parent,
         int level = 0;
         if (after)
         {
-            TQListViewItem* it = 0L;
+            TQListViewItem* it = nullptr;
             if (after->isOpen())
             {
                 // Look for the last child (recursively)
@@ -1574,7 +1574,7 @@ void TDEListView::fileManagerKeyPressEvent (TQKeyEvent* e)
 			if ((e_state==ShiftButton) && (!d->wasShiftEvent) && (!d->selectedBySimpleMove)) {
 				selectAll(false);
 				d->selectionRegion = 0;
-				d->initialFileManagerItem = NULL;
+				d->initialFileManagerItem = nullptr;
 			}
 			d->selectionDirection=0;
 			d->wasShiftEvent = (e_state == ShiftButton);
@@ -1588,10 +1588,10 @@ void TDEListView::fileManagerKeyPressEvent (TQKeyEvent* e)
 	}
 	
 	TQListViewItem* repaintItem1 = item;
-	TQListViewItem* repaintItem2 = 0L;
-	TQListViewItem* visItem = 0L;
+	TQListViewItem* repaintItem2 = nullptr;
+	TQListViewItem* visItem = nullptr;
 	
-	TQListViewItem* nextItem = 0L;
+	TQListViewItem* nextItem = nullptr;
 	int items = 0;
 
 	bool shiftOrCtrl((e_state==ControlButton) || (e_state==ShiftButton));
@@ -2089,7 +2089,7 @@ int TDEListView::itemIndex( const TQListViewItem *item ) const
 TQListViewItem* TDEListView::itemAtIndex(int index)
 {
    if (index<0)
-      return 0;
+      return nullptr;
 
    int j(0);
    for (TQListViewItemIterator it=firstChild(); it.current(); ++it)
@@ -2098,7 +2098,7 @@ TQListViewItem* TDEListView::itemAtIndex(int index)
          return it.current();
       ++j;
    };
-   return 0;
+   return nullptr;
 }
 
 
@@ -2133,9 +2133,9 @@ int TDEListView::dropVisualizerWidth () const
 
 void TDEListView::viewportPaintEvent(TQPaintEvent *e)
 {
-  d->paintAbove = 0;
-  d->paintCurrent = 0;
-  d->paintBelow = 0;
+  d->paintAbove = nullptr;
+  d->paintCurrent = nullptr;
+  d->paintBelow = nullptr;
   d->painting = true;
 
   TQListView::viewportPaintEvent(e);
@@ -2282,12 +2282,12 @@ void TDEListView::restoreLayout(TDEConfig *config, const TQString &group)
 
 void TDEListView::setSorting(int column, bool ascending)
 {
-  TQListViewItem *selected = 0;
+  TQListViewItem *selected = nullptr;
 
   if (selectionMode() == TQListView::Single) {
     selected = selectedItem();
     if (selected && !selected->isVisible())
-      selected = 0;
+      selected = nullptr;
   }
   else if (selectionMode() != TQListView::NoSelection) {
     TQListViewItem *item = firstChild();

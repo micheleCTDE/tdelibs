@@ -129,7 +129,7 @@ KButtonBox::addButton(
 {
   TQPushButton * pb = addButton(text, noexpand);
 
-  if ((0 != receiver) && (0 != slot))
+  if (receiver && slot)
     TQObject::connect(pb, TQ_SIGNAL(clicked()), receiver, slot);
 
   return pb;
@@ -145,7 +145,7 @@ KButtonBox::addButton(
 {
   TQPushButton * pb = addButton(guiitem, noexpand);
 
-  if ((0 != receiver) && (0 != slot))
+  if (receiver && slot)
     TQObject::connect(pb, TQ_SIGNAL(clicked()), receiver, slot);
 
   return pb;
@@ -153,7 +153,7 @@ KButtonBox::addButton(
 
 void KButtonBox::addStretch(int scale) {
   if(scale > 0) {
-    Item* const item = new Item(0);
+    Item* const item = new Item(nullptr);
     item->noexpand  = false;
     item->stretch = scale;
     data->buttons.append(item);
@@ -167,7 +167,7 @@ void KButtonBox::layout() {
   TQPtrListIterator<KButtonBox::Item> itr(data->buttons);
   Item* item;
 
-  while ( (item = itr.current()) != 0 ) {
+  while ((item = itr.current()) != nullptr) {
     TQPushButton* const b = item->button;
     if(b) {
       if(item->noexpand)
@@ -191,7 +191,7 @@ void KButtonBox::placeButtons() {
       TQPtrListIterator<KButtonBox::Item> itr(data->buttons);
       Item *item;
 
-      while ( (item = itr.current()) != 0 ) {
+      while ((item = itr.current()) != nullptr) {
         TQPushButton* const b = item->button;
         if(b) {
           fs -= b->width();
@@ -213,7 +213,7 @@ void KButtonBox::placeButtons() {
       TQPtrListIterator<KButtonBox::Item> itr(data->buttons);
       Item *item;
 
-      while ( (item = itr.current()) != 0 ) {
+      while ((item = itr.current()) != nullptr) {
         TQPushButton* const b = item->button;
         if(b) {
           b->move(x_pos, (height() - b->height()) / 2);
@@ -235,7 +235,7 @@ void KButtonBox::placeButtons() {
       TQPtrListIterator<KButtonBox::Item> itr(data->buttons);
       Item *item;
 
-      while ( (item = itr.current()) != 0 ) {
+      while ((item = itr.current()) != nullptr) {
         TQPushButton* const b = item->button;
         if(b)
           fs -= b->height() + data->autoborder;
@@ -253,7 +253,7 @@ void KButtonBox::placeButtons() {
       TQPtrListIterator<KButtonBox::Item> itr(data->buttons);
       Item *item;
 
-      while ( (item = itr.current()) != 0 ) {
+      while ((item = itr.current()) != nullptr) {
         TQPushButton* const b = item->button;
         if(b) {
           b->move((width() - b->width()) / 2, y_pos);
@@ -280,7 +280,7 @@ TQSize KButtonBox::bestButtonSize() const {
   TQPtrListIterator<KButtonBox::Item> itr(data->buttons);
   Item *item;
 
-  while ( (item = itr.current()) != 0 ) {
+  while ((item = itr.current()) != nullptr) {
     TQPushButton* const b = item->button;
 
     if(b && !item->noexpand) {
@@ -313,7 +313,7 @@ TQSize KButtonBox::sizeHint() const {
     TQPtrListIterator<KButtonBox::Item> itr(data->buttons);
     Item *item;
 
-    while ( (item = itr.current()) != 0 ) {
+    while ((item = itr.current()) != nullptr) {
       TQPushButton* const b = item->button;
 
       if(b) {

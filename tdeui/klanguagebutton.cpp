@@ -62,11 +62,11 @@ static TQPopupMenu * checkInsertIndex( TQPopupMenu *popup,
 {
   int pos = tags->findIndex( submenu );
 
-  TQPopupMenu *pi = 0;
+  TQPopupMenu *pi = nullptr;
   if ( pos != -1 )
   {
     TQMenuItem *p = popup->findItem( pos );
-    pi = p ? p->popup() : 0;
+    pi = p ? p->popup() : nullptr;
   }
   if ( !pi )
     pi = popup;
@@ -106,8 +106,8 @@ void KLanguageButton::init(const char * name)
 {
   m_current = 0;
   m_ids = new TQStringList;
-  m_popup = 0;
-  m_oldPopup = 0;
+  m_popup = nullptr;
+  m_oldPopup = nullptr;
   d = new KLanguageButtonPrivate;
 
   d->staticText = false;

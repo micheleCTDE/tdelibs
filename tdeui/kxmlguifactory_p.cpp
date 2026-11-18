@@ -95,7 +95,7 @@ ContainerNode *ContainerNode::findContainerNode( TQWidget *container )
         if ( it.current()->container == container )
             return it.current();
 
-    return 0L;
+    return nullptr;
 }
 
 /*
@@ -117,7 +117,7 @@ ContainerNode *ContainerNode::findContainer( const TQString &_name, bool tag )
             return res;
     }
 
-    return 0;
+    return nullptr;
 }
 
 /*
@@ -129,7 +129,7 @@ ContainerNode *ContainerNode::findContainer( const TQString &name, const TQStrin
                                              const TQPtrList<TQWidget> *excludeList,
                                              KXMLGUIClient * /*currClient*/ )
 {
-    ContainerNode *res = 0L;
+    ContainerNode *res = nullptr;
     ContainerNodeListIt nIt( children );
 
     if ( !name.isEmpty() )
@@ -324,7 +324,7 @@ bool ContainerNode::destruct( TQDomElement element, BuildState &state )
     if ( clients.count() == 0 && children.count() == 0 && container &&
          client == state.guiClient )
     {
-        TQWidget *parentContainer = 0L;
+        TQWidget *parentContainer = nullptr;
 
         if ( parent && parent->container )
             parentContainer = parent->container;
@@ -333,13 +333,13 @@ bool ContainerNode::destruct( TQDomElement element, BuildState &state )
 
         builder->removeContainer( container, parentContainer, element, containerId );
 
-        client = 0L;
+        client = nullptr;
 
         return true;
     }
 
     if ( client == state.guiClient )
-        client = 0L;
+        client = nullptr;
 
     return false;
 
@@ -465,7 +465,7 @@ void ContainerNode::reset()
         childIt.current()->reset();
 
     if ( client )
-        client->setFactory( 0L );
+        client->setFactory( nullptr );
 }
 
 int ContainerNode::calcMergingIndex( const TQString &mergingName,
@@ -518,7 +518,7 @@ int BuildHelper::calcMergingIndex( const TQDomElement &element, MergingIndexList
 }
 
 BuildHelper::BuildHelper( BuildState &state, ContainerNode *node )
-    : containerClient( 0 ), ignoreDefaultMergingIndex( false ), m_state( state ),
+    : containerClient( nullptr ), ignoreDefaultMergingIndex( false ), m_state( state ),
       parentNode( node )
 {
     static const TQString &defaultMergingName = TDEGlobal::staticTQString( "<default>" );
@@ -792,7 +792,7 @@ TQWidget *BuildHelper::createContainer( TQWidget *parent, int index,
                                        const TQDomElement &element, int &id,
                                        KXMLGUIBuilder **builder )
 {
-    TQWidget *res = 0L;
+    TQWidget *res = nullptr;
 
     if ( m_state.clientBuilder )
     {
@@ -826,8 +826,8 @@ void BuildState::reset()
     clientName = TQString();
     actionListName = TQString();
     actionList.clear();
-    guiClient = 0;
-    clientBuilder = 0;
+    guiClient = nullptr;
+    clientBuilder = nullptr;
 
     currentDefaultMergingIt = currentClientMergingIt = MergingIndexList::Iterator();
 }

@@ -117,7 +117,7 @@ KPanelAppMenu *KPanelAppMenu::insertMenu(const TQPixmap &icon, const TQString &t
     stream << icon << text << id;
     client->call("kicker", realObjId, "insertMenu(TQPixmap,TQString,int)", sendData, replyType, replyData );
     if ( replyType != "TQCString")
-      return 0;
+      return nullptr;
     TQDataStream ret(replyData, IO_ReadOnly);
     TQCString subid;
     ret >> subid;

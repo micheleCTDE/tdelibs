@@ -9,7 +9,7 @@ int main(int argc, char** argv)
 {
   TDEApplication app(argc, argv, "JanusWidgetTest");
   // -----
-  KJanusWidget* janus = new KJanusWidget( 0, 0, KJanusWidget::IconList );
+  KJanusWidget* janus = new KJanusWidget( nullptr, nullptr, KJanusWidget::IconList );
 
   TQVBox* page1 = janus->addVBoxPage( TQString( "Page1" ) ); // use i18n in real apps
   TQCheckBox* cb1 = new TQCheckBox( "a", page1 );

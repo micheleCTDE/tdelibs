@@ -66,7 +66,7 @@ void TDEAboutApplication::buildDialog( const TDEAboutData *aboutData )
     TQString appPageText =
       i18n("No information available.\n"
      "The supplied TDEAboutData object does not exist.");
-    TQLabel *appPageLabel = new TQLabel( "\n\n\n\n"+appPageText+"\n\n\n\n", 0 );
+    TQLabel *appPageLabel = new TQLabel( "\n\n\n\n"+appPageText+"\n\n\n\n", nullptr );
     appPage->addWidget( appPageLabel );
     return;
   }
@@ -87,7 +87,7 @@ void TDEAboutApplication::buildDialog( const TDEAboutData *aboutData )
 
   TDEAboutContainer *appPage = addContainerPage( i18n("&About"));
 
-  TQLabel *appPageLabel = new TQLabel( appPageText, 0 );
+  TQLabel *appPageLabel = new TQLabel( appPageText, nullptr );
   appPage->addWidget( appPageLabel );
 
   if (!aboutData->homepage().isEmpty())

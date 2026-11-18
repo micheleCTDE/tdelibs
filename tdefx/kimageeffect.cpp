@@ -92,10 +92,10 @@ static inline unsigned int intensityValue(unsigned int color)
 template<typename T>
 static inline void liberateMemory(T **memory)
 {
-    assert(memory != NULL);
-    if(*memory == NULL) return;
+    assert(memory);
+    if(!*memory) return;
     free((char*)*memory);
-    *memory=NULL;
+    *memory=nullptr;
 }
 
 struct double_packet
@@ -958,7 +958,7 @@ TQImage& KImageEffect::modulate(TQImage &image, TQImage &modImage, bool reverse,
     if (modImage.depth()<8) modImage = modImage.convertDepth(8);
 
     unsigned int *colorTable2 = (modImage.depth()==8) ?
-				 modImage.colorTable():0;
+				 modImage.colorTable():nullptr;
     unsigned int *data1, *data2;
     unsigned char *data2b;
     unsigned int color1, color2;
@@ -1788,7 +1788,7 @@ TQImage& KImageEffect::blend(TQImage &image1, TQImage &image2,
     if (blendImage.depth()<8) blendImage = blendImage.convertDepth(8);
 
     unsigned int *colorTable3 = (blendImage.depth()==8) ?
-				 blendImage.colorTable():0;
+				 blendImage.colorTable():nullptr;
 
     unsigned int *data1 =  (unsigned int *)image1.bits();
     unsigned int *data2 =  (unsigned int *)image2.bits();
@@ -2261,7 +2261,7 @@ TQImage& KImageEffect::contrast(TQImage &img, int c)
 TQImage& KImageEffect::dither(TQImage &img, const TQColor *palette, int size)
 {
     if (img.width() == 0 || img.height() == 0 ||
-        palette == 0 || img.depth() <= 8)
+        !palette || img.depth() <= 8)
       return img;
 
     TQImage dImage( img.width(), img.height(), 8, size );
@@ -2347,7 +2347,7 @@ TQImage& KImageEffect::dither(TQImage &img, const TQColor *palette, int size)
 
 int KImageEffect::nearestColor( int r, int g, int b, const TQColor *palette, int size )
 {
-    if (palette == 0)
+    if (!palette)
       return 0;
 
     int dr = palette[0].red() - r;
@@ -2832,7 +2832,7 @@ void KImageEffect::hull(const int x_offset, const int y_offset,
 
     unsigned int *p, *q, *r, *s;
     unsigned int v;
-    if(f == NULL || g == NULL)
+    if(!f || !g)
         return;
     p=f+(columns+2);
     q=g+(columns+2);
@@ -3617,7 +3617,7 @@ TQImage KImageEffect::oilPaintConvolve(TQImage &src, double radius)
     int width;
     int x, y, mx, my, sx, sy;
     int mcx, mcy;
-    unsigned int *s=0, *q;
+    unsigned int *s=nullptr, *q;
 
     if(src.depth() < 32)
         src.convertDepth(32);
@@ -4234,7 +4234,7 @@ int KImageEffect::getBlurKernel(int width, double sigma, double **kernel)
     if(width == 0)
         width = 3;
     *kernel=(double *)malloc(width*sizeof(double));
-    if(*kernel == (double *)NULL)
+    if(!*kernel)
         return(0);
     memset(*kernel, 0, width*sizeof(double));
     bias = KernelRank*width/2;
@@ -4273,23 +4273,23 @@ TQImage KImageEffect::blur(TQImage &src, double radius, double sigma)
     if(src.depth() < 32)
         src = src.convertDepth(32);
 
-    kernel=(double *) NULL;
+    kernel=(double *) nullptr;
     if(radius > 0)
         width=getBlurKernel((int) (2*ceil(radius)+1),sigma,&kernel);
     else{
         double *last_kernel;
-        last_kernel=(double *) NULL;
+        last_kernel=(double *) nullptr;
         width=getBlurKernel(3,sigma,&kernel);
 
         while ((long) (MaxRGB*kernel[0]) > 0){
-            if(last_kernel != (double *)NULL){
+            if(last_kernel){
                 liberateMemory(&last_kernel);
             }
             last_kernel=kernel;
-            kernel = (double *)NULL;
+            kernel = nullptr;
             width = getBlurKernel(width+2, sigma, &kernel);
         }
-        if(last_kernel != (double *) NULL){
+        if(last_kernel){
             liberateMemory(&kernel);
             width-=2;
             kernel = last_kernel;

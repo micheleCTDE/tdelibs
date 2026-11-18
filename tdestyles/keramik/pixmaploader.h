@@ -57,7 +57,7 @@ namespace Keramik
 		static void release()
 		{
 			delete s_instance;
-			s_instance = 0;
+			s_instance = nullptr;
 		}
 
 	private:
@@ -75,7 +75,7 @@ namespace Keramik
 			TQPixmap* m_pixmap;
 
 			KeramikCacheEntry(int id, const TQColor& color, const TQColor& bg, bool disabled,
-											bool blended, int width, int height, TQPixmap* pixmap = 0 ):
+											bool blended, int width, int height, TQPixmap* pixmap = nullptr ):
 				m_id(id), m_width(width), m_height(height), m_colorCode(color.rgb()),m_bgCode(bg.rgb()),
 				m_disabled(disabled),  m_blended(blended), m_pixmap(pixmap)
 			{}

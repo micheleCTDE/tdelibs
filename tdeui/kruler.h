@@ -110,7 +110,7 @@ public:
   /**
    * Constructs a horizontal ruler.
    */
-  KRuler(TQWidget *parent=0, const char *name=0);
+  KRuler(TQWidget *parent=nullptr, const char *name=nullptr);
   /**
    * Constructs a ruler with orientation @p orient.
    *
@@ -124,7 +124,7 @@ public:
    * @param f          Will be handed over to TQFrame.
    *
    **/
-  KRuler(Orientation orient, TQWidget *parent=0, const char *name=0,
+  KRuler(Orientation orient, TQWidget *parent=nullptr, const char *name=nullptr,
 	 WFlags f=0);
 
   /**
@@ -142,8 +142,8 @@ public:
    * @param f           Will be handed over to TQFrame.
    *
    */
-  KRuler(Orientation orient, int widgetWidth, TQWidget *parent=0,
-	 const char *name=0, WFlags f=0);
+  KRuler(Orientation orient, int widgetWidth, TQWidget *parent=nullptr,
+	 const char *name=nullptr, WFlags f=0);
 
   /**
    * Destructor.

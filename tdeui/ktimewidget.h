@@ -43,14 +43,14 @@ public:
   /**
    * Constructs a time selection widget.
    */
-  KTimeWidget(TQWidget * parent = 0, const char * name = 0);
+  KTimeWidget(TQWidget * parent = nullptr, const char * name = nullptr);
 
   /**
    * Constructs a time selection widget with the initial time set to
    * @p time.
    */
   KTimeWidget(const TQTime & time,
-              TQWidget * parent = 0, const char * name = 0 );
+              TQWidget * parent = nullptr, const char * name = nullptr );
 
   /**
    * Destructs the time selection widget.

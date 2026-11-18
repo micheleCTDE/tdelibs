@@ -74,7 +74,7 @@ public:
        * it will be checked if you press the Add-button. It is not
        * possible to enter items twice into the listbox.
        */
-      KEditListBox(TQWidget *parent = 0, const char *name = 0,
+      KEditListBox(TQWidget *parent = nullptr, const char *name = nullptr,
 		   bool checkAtEntering=false, int buttons = All );
       /**
        * Create an editable listbox.
@@ -82,8 +82,8 @@ public:
        * The same as the other constructor, additionally it takes
        * @p title, which will be the title of the frame around the listbox.
        */
-      KEditListBox(const TQString& title, TQWidget *parent = 0,
-		   const char *name = 0, bool checkAtEntering=false,
+      KEditListBox(const TQString& title, TQWidget *parent = nullptr,
+		   const char *name = nullptr, bool checkAtEntering=false,
 		   int buttons = All );
 
       /**
@@ -100,7 +100,7 @@ public:
        */
       KEditListBox( const TQString& title,
                     const CustomEditor &customEditor,
-                    TQWidget *parent = 0, const char *name = 0,
+                    TQWidget *parent = nullptr, const char *name = nullptr,
                     bool checkAtEntering = false, int buttons = All );
 
       virtual ~KEditListBox();
@@ -268,7 +268,7 @@ public:
 
       //this is called in both ctors, to avoid code duplication
       void init( bool checkAtEntering, int buttons,
-                 TQWidget *representationWidget = 0L );
+                 TQWidget *representationWidget = nullptr );
 
    protected:
       virtual void virtual_hook( int id, void* data );
@@ -287,8 +287,8 @@ public:
     {
     public:
         TDEUI_EXPORT CustomEditor()
-            : m_representationWidget( 0L ),
-              m_lineEdit( 0L ) {}
+            : m_representationWidget( nullptr ),
+              m_lineEdit( nullptr ) {}
         TDEUI_EXPORT CustomEditor( TQWidget *repWidget, KLineEdit *edit )
             : m_representationWidget( repWidget ),
               m_lineEdit( edit ) {}

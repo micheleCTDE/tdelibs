@@ -35,7 +35,7 @@ class TDEUI_EXPORT TDEPassivePopupStackContainer : public TQWidget
 	TQ_OBJECT
 
 public:
-	TDEPassivePopupStackContainer(TQWidget *parent=0, const char *name=0);
+	TDEPassivePopupStackContainer(TQWidget *parent=nullptr, const char *name=nullptr);
 	~TDEPassivePopupStackContainer();
 
 	KPassivePopup* displayMessage(TQString title, TQString message, TQString icon, int x, int y, TQString id=TQString::null);

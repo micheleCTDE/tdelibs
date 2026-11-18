@@ -25,7 +25,7 @@ class TDEToolBarLabelAction::TDEToolBarLabelActionPrivate
 {
 public:
   TDEToolBarLabelActionPrivate()
-    : m_label(0)
+    : m_label(nullptr)
   {
   }
   TQLabel* m_label;
@@ -38,7 +38,7 @@ TDEToolBarLabelAction::TDEToolBarLabelAction(const TQString &text,
 					 const char *slot,
 					 TDEActionCollection *parent,
 					 const char *name)
-  : KWidgetAction(new TQLabel(text, 0, "tde toolbar widget"), text, cut,
+  : KWidgetAction(new TQLabel(text, nullptr, "tde toolbar widget"), text, cut,
 		  receiver, slot, parent, name), 
     d(new TDEToolBarLabelActionPrivate)
 {
@@ -52,7 +52,7 @@ TDEToolBarLabelAction::TDEToolBarLabelAction(TQWidget* buddy,
 					 const char *slot,
  					 TDEActionCollection *parent, 
 					 const char *name)
-  : KWidgetAction(new TQLabel(buddy, text, 0, "tde toolbar widget"), text, 
+  : KWidgetAction(new TQLabel(buddy, text, nullptr, "tde toolbar widget"), text,
 		  cut, receiver, slot, parent, name),
     d(new TDEToolBarLabelActionPrivate)
 {
@@ -75,7 +75,7 @@ TDEToolBarLabelAction::TDEToolBarLabelAction(TQLabel* label,
 TDEToolBarLabelAction::~TDEToolBarLabelAction()
 {
   delete d;
-  d = 0;
+  d = nullptr;
 }
 
 void TDEToolBarLabelAction::init()

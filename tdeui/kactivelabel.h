@@ -45,7 +45,7 @@ public:
      * "openLink(const TQString &)" slot. You will need to disconnect
      * this if you want to process linkClicked() yourself.
      */
-    KActiveLabel(TQWidget * parent, const char * name = 0);
+    KActiveLabel(TQWidget * parent, const char * name = nullptr);
 
     /**
      * Constructor.
@@ -54,7 +54,7 @@ public:
      * "openLink(const TQString &)" slot. You will need to disconnect
      * this if you want to process linkClicked() yourself.
      */
-    KActiveLabel(const TQString & text, TQWidget * parent, const char * name = 0);
+    KActiveLabel(const TQString & text, TQWidget * parent, const char * name = nullptr);
 
     TQSize minimumSizeHint() const;
     TQSize sizeHint() const;

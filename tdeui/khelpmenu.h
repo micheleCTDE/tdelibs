@@ -156,7 +156,7 @@ class TDEUI_EXPORT KHelpMenu : public TQObject
      *        added to the dialog.
      *
      */
-    KHelpMenu( TQWidget *parent=0, const TQString &aboutAppText=TQString::null,
+    KHelpMenu( TQWidget *parent=nullptr, const TQString &aboutAppText=TQString::null,
 	       bool showWhatsThis=true );
 
     /**
@@ -176,7 +176,7 @@ class TDEUI_EXPORT KHelpMenu : public TQObject
      *
      */
     KHelpMenu( TQWidget *parent, const TDEAboutData *aboutData,
-	       bool showWhatsThis=true, TDEActionCollection *actions = 0 );
+	       bool showWhatsThis=true, TDEActionCollection *actions = nullptr );
 
     /**
      * Destructor

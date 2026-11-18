@@ -93,7 +93,7 @@ void TDEPassivePopupStackContainer::popupClicked(TQPoint point) {
 		emit(popupClicked(popup, point, mPopupIDMap[popup]));
 	}
 	else {
-		emit(popupClicked(NULL, point, TQString::null));
+		emit(popupClicked(nullptr, point, TQString::null));
 	}
 }
 

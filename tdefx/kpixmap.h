@@ -192,7 +192,7 @@ public:
 	 *         could not be loaded.
 	 **/
 	bool load( const TQString& fileName,
-		const char *format = 0,
+		const char *format = nullptr,
 		ColorMode mode = WebColor );
 
 	/**

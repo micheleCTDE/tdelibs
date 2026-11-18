@@ -78,7 +78,7 @@ TDECompletionBox::TDECompletionBox( TQWidget *parent, const char *name )
 
 TDECompletionBox::~TDECompletionBox()
 {
-    d->m_parent = 0L;
+    d->m_parent = nullptr;
     delete d;
 }
 

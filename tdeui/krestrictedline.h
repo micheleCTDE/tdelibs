@@ -55,7 +55,7 @@ public:
    *  @param name     pointer to the name of this widget
    *  @param valid    pointer to set of valid characters
    */
-  KRestrictedLine( TQWidget *parent=0, const char *name=0,
+  KRestrictedLine( TQWidget *parent=nullptr, const char *name=nullptr,
 		   const TQString& valid = TQString::null);
 
   /**

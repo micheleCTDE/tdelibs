@@ -86,7 +86,7 @@ public:
    * Use setURL() and setText() or TQListView::setPixmap()
    * to set the resp. properties.
    */
-  KURLLabel (TQWidget* parent = 0L, const char* name = 0L);
+  KURLLabel (TQWidget* parent = nullptr, const char* name = nullptr);
 
   /**
    * Convenience constructor.
@@ -101,7 +101,7 @@ public:
    * them further down
    */
   KURLLabel (const TQString& url, const TQString& text = TQString::null,
-              TQWidget* parent = 0L, const char* name = 0L);
+              TQWidget* parent = nullptr, const char* name = nullptr);
 
   /**
    * Destructs the label.
@@ -261,7 +261,7 @@ public slots:
    * @param on whether a custom cursor should be displayed.
    * @param cursor is the custom cursor. @p 0L indicates the default "hand cursor".
    */
-  void setUseCursor (bool on, TQCursor* cursor = 0L);
+  void setUseCursor (bool on, TQCursor* cursor = nullptr);
 
   /**
    * Turns on or off the "glow" feature.

@@ -8,7 +8,7 @@ class TestWidget : public TQLabel
 {
     TQ_OBJECT
 public:
-    TestWidget(TQWidget *parent=0, const char *name=0);
+    TestWidget(TQWidget *parent=nullptr, const char *name=nullptr);
     ~TestWidget(){delete testMenu;}
 public slots:
     void slotMenuCalled(int id);

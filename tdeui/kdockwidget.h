@@ -112,7 +112,7 @@ public:
    * @param parent the parent widget (usually a dockwidget)
    * @param name   the object instance name
    */
-  KDockWidgetAbstractHeader( KDockWidget* parent, const char* name = 0L );
+  KDockWidgetAbstractHeader( KDockWidget* parent, const char* name = nullptr );
 
   /**
    * Destructs this.
@@ -164,7 +164,7 @@ public:
    * @param name   the object instance name
    */
   KDockWidgetAbstractHeaderDrag( KDockWidgetAbstractHeader* parent,
-                                 KDockWidget* dock, const char* name = 0L );
+                                 KDockWidget* dock, const char* name = nullptr );
 
   /**
    * Destructs this.
@@ -210,7 +210,7 @@ public:
    * @param name   the object instance name
    */
   KDockWidgetHeaderDrag( KDockWidgetAbstractHeader* parent, KDockWidget* dock,
-                         const char* name = 0L );
+                         const char* name = nullptr );
 
   /**
    * Destructs this.
@@ -250,7 +250,7 @@ public:
    * @param parent the parent widget (usually a dockwidget)
    * @param name   the object instance name
    */
-  KDockWidgetHeader( KDockWidget* parent, const char* name = 0L );
+  KDockWidgetHeader( KDockWidget* parent, const char* name = nullptr );
 
   /**
    * Destructs this.
@@ -372,7 +372,7 @@ public:
   /**
    * Constructs this. It just calls the method of the base class.
    */
-  KDockTabGroup( TQWidget *parent = 0, const char *name = 0 )
+  KDockTabGroup( TQWidget *parent = nullptr, const char *name = nullptr )
   :TQTabWidget( parent, name ){}
 
   /**
@@ -451,7 +451,7 @@ public:
    * @param f TQt::WidgetFlags widget flags
    */
   KDockWidget( KDockManager* dockManager, const char* name,
-               const TQPixmap &pixmap, TQWidget* parent = 0L, const TQString& strCaption = TQString::null,
+               const TQPixmap &pixmap, TQWidget* parent = nullptr, const TQString& strCaption = TQString::null,
                const TQString& strTabPageLabel = TQString::fromLatin1( " " ), WFlags f = 0);
 
   /**
@@ -937,7 +937,7 @@ public:
    * @param mainWindow the main window controlled by this
    * @param name the internal QOject name
    */
-  KDockManager( TQWidget* mainWindow, const char* name = 0L );
+  KDockManager( TQWidget* mainWindow, const char* name = nullptr );
 
   /**
    * Destructs a dockmanager.
@@ -956,7 +956,7 @@ public:
    * @param c the KDE configuration saver
    * @param group the name of the section in TDEConfig
    */
-  void writeConfig( TDEConfig* c = 0L, TQString group = TQString::null );
+  void writeConfig( TDEConfig* c = nullptr, TQString group = TQString::null );
 
   /**
    * Like writeConfig but reads the whole stuff in.
@@ -974,7 +974,7 @@ public:
    * @param c the KDE configuration saver
    * @param group the name of the section in TDEConfig
    */
-  void readConfig ( TDEConfig* c = 0L, TQString group = TQString::null );
+  void readConfig ( TDEConfig* c = nullptr, TQString group = TQString::null );
 #endif
 
   /// @since 3.1
@@ -1333,9 +1333,9 @@ public:
    * @param f TQt::WidgetFlags widget flags
    */
 #ifdef qdoc
-  KDockMainWindow( TQWidget* parent = 0L, const char *name = 0L, WFlags f = WType_TopLevel | WDestructiveClose );
+  KDockMainWindow( TQWidget* parent = nullptr, const char *name = nullptr, WFlags f = WType_TopLevel | WDestructiveClose );
 #else
-  KDockMainWindow( TQWidget* parent = 0L, const char *name = 0L, WFlags f = (WFlags)(WType_TopLevel | WDestructiveClose) );
+  KDockMainWindow( TQWidget* parent = nullptr, const char *name = nullptr, WFlags f = (WFlags)(WType_TopLevel | WDestructiveClose) );
 #endif
 
   /**
@@ -1376,7 +1376,7 @@ public:
    * @param strTabPageLabel title of the tab page (visible when in tab page mode), if it is "", only the icon will be shown; if it is 0L, the label is set to strCaption
    * @return    a pointer to the new created dockwidget
    */
-  KDockWidget* createDockWidget( const TQString& name, const TQPixmap &pixmap, TQWidget* parent = 0L,
+  KDockWidget* createDockWidget( const TQString& name, const TQPixmap &pixmap, TQWidget* parent = nullptr,
     const TQString& strCaption = TQString::null, const TQString& strTabPageLabel = TQString::fromLatin1( " " ) );
 
   /**
@@ -1395,7 +1395,7 @@ public:
    * @param c     KDE class for saving configurations
    * @param group name of section to write to
    */
-  void writeDockConfig( TDEConfig* c = 0L, TQString group = TQString::null );
+  void writeDockConfig( TDEConfig* c = nullptr, TQString group = TQString::null );
 
   /**
    * It reads the current dock state from the given section of TDEConfig.
@@ -1403,7 +1403,7 @@ public:
    * @param c     KDE class for saving configurations
    * @param group name of section to read from
    */
-  void readDockConfig ( TDEConfig* c = 0L, TQString group = TQString::null );
+  void readDockConfig ( TDEConfig* c = nullptr, TQString group = TQString::null );
 #endif
 
   /**
@@ -1492,7 +1492,7 @@ friend class KDockManager;
 public:
 
 
-  KDockArea( TQWidget* parent = 0L, const char *name = 0L);
+  KDockArea( TQWidget* parent = nullptr, const char *name = nullptr);
 
   virtual ~KDockArea();
 
@@ -1502,15 +1502,15 @@ public:
   void setMainDockWidget( KDockWidget* );
   KDockWidget* getMainDockWidget(){ return mainDockWidget; }
 
-  KDockWidget* createDockWidget( const TQString& name, const TQPixmap &pixmap, TQWidget* parent = 0L,
+  KDockWidget* createDockWidget( const TQString& name, const TQPixmap &pixmap, TQWidget* parent = nullptr,
     const TQString& strCaption = TQString::null, const TQString& strTabPageLabel = TQString::fromLatin1( " " ) );
 
   void writeDockConfig(TQDomElement &base);
   void readDockConfig(TQDomElement &base);
 
 #ifndef NO_KDE2
-  void writeDockConfig( TDEConfig* c = 0L, TQString group = TQString::null );
-  void readDockConfig ( TDEConfig* c = 0L, TQString group = TQString::null );
+  void writeDockConfig( TDEConfig* c = nullptr, TQString group = TQString::null );
+  void readDockConfig ( TDEConfig* c = nullptr, TQString group = TQString::null );
 #endif
 
 

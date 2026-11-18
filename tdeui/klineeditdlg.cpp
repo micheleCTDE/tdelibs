@@ -36,14 +36,14 @@
 
 KLineEditDlg::KLineEditDlg( const TQString&_text, const TQString& _value,
 			    TQWidget *parent )
-  : KDialogBase( Plain, TQString::null, Ok|Cancel|User1, Ok, parent, 0L, true,
+  : KDialogBase( Plain, TQString::null, Ok|Cancel|User1, Ok, parent, nullptr, true,
 		 true, KStdGuiItem::clear() )
 {
   TQVBoxLayout *topLayout = new TQVBoxLayout( plainPage(), 0, spacingHint() );
   TQLabel *label = new TQLabel(_text, plainPage() );
   topLayout->addWidget( label, 1 );
 
-  edit = new KLineEdit( plainPage(), 0L );
+  edit = new KLineEdit( plainPage(), nullptr );
   edit->setMinimumWidth(edit->sizeHint().width() * 3);
   label->setBuddy(edit);  // please "scheck" style
   //  connect( edit, TQ_SIGNAL(returnPressed()), TQ_SLOT(accept()) );

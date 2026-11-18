@@ -89,7 +89,7 @@ public:
     /**
      */
     KCMShellMultiDialog( int dialogFace, const TQString& caption,
-            TQWidget *parent=0, const char *name=0, bool modal=false);
+            TQWidget *parent=nullptr, const char *name=nullptr, bool modal=false);
 
 k_dcop:
 

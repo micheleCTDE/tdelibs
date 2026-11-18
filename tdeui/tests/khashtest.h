@@ -15,7 +15,7 @@ class KHashWidget : public TQWidget
     TQ_OBJECT
 
 public:
-    KHashWidget(TQWidget *parent=0, const char *name=0)
+    KHashWidget(TQWidget *parent=nullptr, const char *name=nullptr)
         : TQWidget(parent, name){;}
 protected:
     void paintEvent(TQPaintEvent *ev);

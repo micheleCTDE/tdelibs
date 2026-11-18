@@ -50,7 +50,7 @@ KDCOPActionProxy::KDCOPActionProxy( TDEActionCollection *actionCollection, DCOPO
 
 KDCOPActionProxy::KDCOPActionProxy( DCOPObject *parent )
 {
-  init( 0, parent );
+  init( nullptr, parent );
 }
 
 void KDCOPActionProxy::init( TDEActionCollection *collection, DCOPObject *parent )
@@ -78,7 +78,7 @@ TQValueList<TDEAction *>KDCOPActionProxy::actions() const
 TDEAction *KDCOPActionProxy::action( const char *name ) const
 {
   if ( !d->m_actionCollection )
-    return 0;
+    return nullptr;
 
   return d->m_actionCollection->action( name );
 }

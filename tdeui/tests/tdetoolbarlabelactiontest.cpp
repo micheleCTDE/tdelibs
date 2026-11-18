@@ -48,15 +48,15 @@ public:
 
     // first constructor
     TDEToolBarLabelAction* label1 = new TDEToolBarLabelAction("&Label 1", 0,
-							  0, 0,
+							  nullptr, nullptr,
 							  actionCollection(),
 							  "label1");
     // second constructor
     KLineEdit* lineEdit = new KLineEdit(this);
-    new KWidgetAction(lineEdit, "Line Edit", 0, this, 0,
+    new KWidgetAction(lineEdit, "Line Edit", 0, this, nullptr,
 		      actionCollection(), "lineEdit");
     TDEToolBarLabelAction* label2 = 
-      new TDEToolBarLabelAction(lineEdit, "L&abel 2", 0, 0, 0,
+      new TDEToolBarLabelAction(lineEdit, "L&abel 2", 0, nullptr, nullptr,
 			      actionCollection(),
 			      "label2");
 
@@ -69,7 +69,7 @@ public:
       ("&Really long, long, long and boring text goes here", this, 
         "tde toolbar widget");
 
-    TDEToolBarLabelAction* label3 = new TDEToolBarLabelAction(customLabel, 0, 0, 0,
+    TDEToolBarLabelAction* label3 = new TDEToolBarLabelAction(customLabel, 0, nullptr, nullptr,
  							  actionCollection(),
 							  "label3");
   

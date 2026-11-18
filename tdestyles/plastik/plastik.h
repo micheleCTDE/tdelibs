@@ -74,7 +74,7 @@ public:
                              const TQColorGroup &cg,
                              SFlags flags = Style_Default,
                              const TQStyleOption& = TQStyleOption::Default,
-                             const TQWidget* widget = 0 ) const;
+                             const TQWidget* widget = nullptr ) const;
 
     void drawPrimitive(PrimitiveElement pe,
                        TQPainter *p,
@@ -93,9 +93,9 @@ public:
                      const TQColorGroup &cg,
                      SFlags flags = Style_Default,
                      const TQStyleOption& = TQStyleOption::Default,
-                     const TQWidget *widget = 0 ) const;
+                     const TQWidget *widget = nullptr ) const;
 
-    void drawControlMask( ControlElement, TQPainter *, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, const TQRect &, const TQStyleOption &, const TQWidget * = 0) const;
+    void drawControlMask( ControlElement, TQPainter *, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, const TQRect &, const TQStyleOption &, const TQWidget * = nullptr) const;
 
     void drawComplexControl(ComplexControl control,
                             TQPainter *p,
@@ -107,10 +107,10 @@ public:
                             SCFlags controls = SC_All,
                             SCFlags active = SC_None,
                             const TQStyleOption& = TQStyleOption::Default,
-                            const TQWidget *widget = 0 ) const;
+                            const TQWidget *widget = nullptr ) const;
 
     int pixelMetric(PixelMetric m, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags,
-                    const TQWidget *widget = 0 ) const;
+                    const TQWidget *widget = nullptr ) const;
 
     TQRect subRect(SubRect r, const TQStyleControlElementData &ceData, const ControlElementFlags elementFlags,
                   const TQWidget *widget ) const;
@@ -120,7 +120,7 @@ public:
                                  ControlElementFlags elementFlags,
                                  SubControl subcontrol,
                                  const TQStyleOption &opt = TQStyleOption::Default,
-                                 const TQWidget *widget = 0 ) const;
+                                 const TQWidget *widget = nullptr ) const;
 
     void drawComplexControlMask(TQStyle::ComplexControl c,
                                 TQPainter *p,
@@ -128,18 +128,18 @@ public:
                                 const ControlElementFlags elementFlags,
                                 const TQRect &r,
                                 const TQStyleOption &o=TQStyleOption::Default,
-                                const TQWidget *w = 0) const;
+                                const TQWidget *w = nullptr) const;
 
     TQSize sizeFromContents(TQStyle::ContentsType t,
                            const TQStyleControlElementData &ceData,
                            ControlElementFlags elementFlags,
                            const TQSize &s,
                            const TQStyleOption &o,
-                           const TQWidget *w = 0) const;
+                           const TQWidget *w = nullptr) const;
 
     int styleHint(StyleHint, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags,
                   const TQStyleOption & = TQStyleOption::Default,
-                  TQStyleHintReturn * = 0, const TQWidget * = 0 ) const;
+                  TQStyleHintReturn * = nullptr, const TQWidget * = nullptr ) const;
 
 protected:
     enum TabPosition
@@ -324,7 +324,7 @@ private:
         TQPixmap* pixmap;
 
         CacheEntry(CacheEntryType t, int w, int h, TQRgb c1, TQRgb c2 = 0,
-                   bool hor = false, TQPixmap* p = 0 ):
+                   bool hor = false, TQPixmap* p = nullptr ):
             type(t), width(w), height(h), c1Rgb(c1), c2Rgb(c2), horizontal(hor), pixmap(p)
         {}
 

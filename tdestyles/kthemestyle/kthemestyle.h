@@ -79,7 +79,7 @@ public:
     KThemeStyle( const TQString& configDir, const TQString &configFile = TQString::null );
     ~KThemeStyle();
 
-    virtual int pixelMetric ( PixelMetric metric, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, const TQWidget * widget = 0 ) const;
+    virtual int pixelMetric ( PixelMetric metric, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, const TQWidget * widget = nullptr ) const;
 
     virtual void drawPrimitive ( PrimitiveElement pe, TQPainter * p, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, const TQRect & r, const TQColorGroup & cg,
                                  SFlags flags = Style_Default,
@@ -93,7 +93,7 @@ public:
                               const TQColorGroup &cg,
                               SFlags how = Style_Default,
                               const TQStyleOption& = TQStyleOption::Default,
-                              const TQWidget *widget = 0 ) const;
+                              const TQWidget *widget = nullptr ) const;
 
     virtual void drawControlMask( ControlElement element,
                                   TQPainter *p,
@@ -101,7 +101,7 @@ public:
                                   ControlElementFlags elementFlags,
                                   const TQRect &r,
                                   const TQStyleOption& = TQStyleOption::Default,
-                                  const TQWidget *widget = 0 ) const;
+                                  const TQWidget *widget = nullptr ) const;
 
 
     virtual void drawComplexControl( ComplexControl control,
@@ -114,7 +114,7 @@ public:
                                      SCFlags controls = SC_All,
                                      SCFlags active = SC_None,
                                      const TQStyleOption& = TQStyleOption::Default,
-                                     const TQWidget* widget = 0 ) const;
+                                     const TQWidget* widget = nullptr ) const;
 
     virtual void drawTDEStylePrimitive( TDEStylePrimitive kpe,
                                       TQPainter* p,
@@ -124,22 +124,22 @@ public:
                                       const TQColorGroup &cg,
                                       SFlags flags = Style_Default,
                                       const TQStyleOption& = TQStyleOption::Default,
-                                      const TQWidget* widget = 0 ) const;
+                                      const TQWidget* widget = nullptr ) const;
 
 
     virtual int styleHint( StyleHint sh,
                            const TQStyleControlElementData &ceData,
                            ControlElementFlags elementFlags,
                            const TQStyleOption& = TQStyleOption::Default,
-                           TQStyleHintReturn* returnData = 0,
-                           const TQWidget *widget = 0 ) const;
+                           TQStyleHintReturn* returnData = nullptr,
+                           const TQWidget *widget = nullptr ) const;
 
     virtual TQSize sizeFromContents( ContentsType contents,
                                     const TQStyleControlElementData &ceData,
                                     ControlElementFlags elementFlags,
                                     const TQSize &contentsSize,
                                     const TQStyleOption& = TQStyleOption::Default,
-                                    const TQWidget *widget = 0 ) const;
+                                    const TQWidget *widget = nullptr ) const;
 
     virtual TQRect subRect(SubRect, const TQStyleControlElementData &ceData, const ControlElementFlags elementFlags, const TQWidget *) const;
 

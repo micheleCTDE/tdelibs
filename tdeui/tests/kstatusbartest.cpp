@@ -16,7 +16,7 @@
 #include "kstatusbartest.h"
 
 testWindow::testWindow (TQWidget *, const char *name)
-    : TDEMainWindow (0, name)
+    : TDEMainWindow (nullptr, name)
  {
     // Setup Menus
     menuBar = new KMenuBar (this);
@@ -77,7 +77,7 @@ void testWindow::slotClick(int id)
       break;
 
     case 2:
-      TQMessageBox::information(0, "Go to line", "Enter line number:", "where?");
+      TQMessageBox::information(nullptr, "Go to line", "Enter line number:", "where?");
       statusbar->changeItem("16543", 2);
       break;
    }

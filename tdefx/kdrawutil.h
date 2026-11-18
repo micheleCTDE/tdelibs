@@ -46,7 +46,7 @@
  *                Pass @a null to prevent the button from being filled.
  */
 TDEFX_EXPORT void kDrawNextButton(TQPainter *p, const TQRect &r, const TQColorGroup &g,
-                     bool sunken=false, const TQBrush *fill=0);
+                     bool sunken=false, const TQBrush *fill=nullptr);
 
 /**
  * @relates TDEStyle
@@ -54,7 +54,7 @@ TDEFX_EXPORT void kDrawNextButton(TQPainter *p, const TQRect &r, const TQColorGr
  */
 TDEFX_EXPORT void kDrawNextButton(TQPainter *p, int x, int y, int w, int h,
                      const TQColorGroup &g, bool sunken=false, 
-                     const TQBrush *fill=0);
+                     const TQBrush *fill=nullptr);
 
 /**
  * @relates TDEStyle
@@ -70,7 +70,7 @@ TDEFX_EXPORT void kDrawNextButton(TQPainter *p, int x, int y, int w, int h,
  *                Pass @a null to prevent the button from being filled.
  */
 TDEFX_EXPORT void kDrawBeButton(TQPainter *p, TQRect &r, const TQColorGroup &g,
-                   bool sunken=false, const TQBrush *fill=0);
+                   bool sunken=false, const TQBrush *fill=nullptr);
 
 /**
  * @relates TDEStyle
@@ -79,7 +79,7 @@ TDEFX_EXPORT void kDrawBeButton(TQPainter *p, TQRect &r, const TQColorGroup &g,
  */
 TDEFX_EXPORT void kDrawBeButton(TQPainter *p, int x, int y, int w, int h,
                    const TQColorGroup &g, bool sunken=false, 
-                   const TQBrush *fill=0);
+                   const TQBrush *fill=nullptr);
 
 /**
  * @relates TDEStyle
@@ -162,9 +162,9 @@ TDEFX_EXPORT void kDrawRoundMask(TQPainter *p, int x, int y, int w, int h, bool 
  * @see QColorGroup
  */
 TDEFX_EXPORT void kColorBitmaps(TQPainter *p, const TQColorGroup &g, int x, int y,
-                   TQBitmap *lightColor=0, TQBitmap *midColor=0,
-                   TQBitmap *midlightColor=0, TQBitmap *darkColor=0,
-                   TQBitmap *blackColor=0, TQBitmap *whiteColor=0);
+                   TQBitmap *lightColor=nullptr, TQBitmap *midColor=nullptr,
+                   TQBitmap *midlightColor=nullptr, TQBitmap *darkColor=nullptr,
+                   TQBitmap *blackColor=nullptr, TQBitmap *whiteColor=nullptr);
 
 /**
  * @relates TDEStyle
@@ -172,9 +172,9 @@ TDEFX_EXPORT void kColorBitmaps(TQPainter *p, const TQColorGroup &g, int x, int 
  * @overload
  */
  TDEFX_EXPORT void kColorBitmaps(TQPainter *p, const TQColorGroup &g, int x, int y, int w,
-                   int h, bool isXBitmaps=true, const uchar *lightColor = 0,
-                   const uchar *midColor=0, const uchar *midlightColor=0,
-                   const uchar *darkColor=0, const uchar *blackColor=0,
-                   const uchar *whiteColor=0);
+                   int h, bool isXBitmaps=true, const uchar *lightColor = nullptr,
+                   const uchar *midColor=nullptr, const uchar *midlightColor=nullptr,
+                   const uchar *darkColor=nullptr, const uchar *blackColor=nullptr,
+                   const uchar *whiteColor=nullptr);
 
 #endif

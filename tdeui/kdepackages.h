@@ -1297,4 +1297,4 @@ const char * const packages[] = {
 "unknown",
 "www.kde.org",
 "yakuake",
-0 };
+nullptr };

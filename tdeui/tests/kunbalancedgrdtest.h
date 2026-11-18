@@ -16,7 +16,7 @@
 class KGradientWidget : public TQWidget
 {
 public:
-    KGradientWidget(TQWidget *parent=0, const char *name=0);
+    KGradientWidget(TQWidget *parent=nullptr, const char *name=nullptr);
 
     void setBalance(int a, int b) { xbalance = a; ybalance = b; }
 protected:
@@ -32,7 +32,7 @@ class myTopWidget: public TQWidget
 {
   TQ_OBJECT
 public:
-  myTopWidget(TQWidget *parent=0, const char *name=0);
+  myTopWidget(TQWidget *parent=nullptr, const char *name=nullptr);
   
 private:
   TQLabel *bLabel;

@@ -52,7 +52,7 @@ public:
     static void release()
     {
         delete instance;
-        instance = 0;
+        instance = nullptr;
     }
 
     /**

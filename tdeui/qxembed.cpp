@@ -159,9 +159,9 @@ namespace
 }
 
 // L0201: See L0200, L0740
-static QXEmbedAppFilter* filter = 0;
+static QXEmbedAppFilter* filter = nullptr;
 // L0202: See L0610, L0730
-static TQPtrDict<TQGuardedPtr<TQWidget> > *focusMap = 0;
+static TQPtrDict<TQGuardedPtr<TQWidget> > *focusMap = nullptr;
 // L0203: See L0660, L1400, L1450
 static XKeyEvent last_key_event;
 
@@ -185,7 +185,7 @@ public:
 //        See qapplication_x11.cpp
 typedef int (*QX11EventFilter) (XEvent*);
 extern QX11EventFilter tqt_set_x11_event_filter (QX11EventFilter filter);
-static QX11EventFilter oldFilter = 0;
+static QX11EventFilter oldFilter = nullptr;
 
 
 // L0500: Helper to send XEmbed messages.
@@ -375,7 +375,7 @@ bool QXEmbedAppFilter::eventFilter( TQObject *o, TQEvent * e)
                 //        Now check whether we have been looping around.
                 TQFocusData *fd = ((QPublicWidget*)w)->focusData();
                 WId window = ((QPublicWidget*)w->topLevelWidget())->topData()->parentWinId;
-                TQWidget *cw = 0;
+                TQWidget *cw = nullptr;
                 TQWidget *fw = fd->home();
                 if (tabForward && window) {
                     while (cw != w && cw != fw && cw != w->topLevelWidget()) 
@@ -467,7 +467,7 @@ static int qxembed_x11_event_filter( XEvent* e)
                 // L0680: Embedding application gives us the focus.
                 {
                     // L0681: Search saved focus widget.
-                    TQWidget* focusCurrent = 0;
+                    TQWidget* focusCurrent = nullptr;
                     TQGuardedPtr<TQWidget>* fw = focusMap->find( w->topLevelWidget() );
                     if ( fw ) {
                         focusCurrent = *fw;
@@ -960,7 +960,7 @@ static bool wstate_withdrawn( WId winid )
 //        Get the X11 id of the parent window.
 static int get_parent(WId winid, Window *out_parent)
 {
-    Window root, *children=0;
+    Window root, *children=nullptr;
     unsigned int nchildren;
     int st = XQueryTree(tqt_xdisplay(), winid, &root, out_parent, &children, &nchildren);
     if (st && children) 

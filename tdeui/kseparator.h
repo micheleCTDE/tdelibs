@@ -41,7 +41,7 @@ class TDEUI_EXPORT KSeparator : public TQFrame
    * @param name name of the new object.
    * @param f extra TQWidget flags.
    **/
-  KSeparator(TQWidget* parent=0, const char* name=0, WFlags f=0);
+  KSeparator(TQWidget* parent=nullptr, const char* name=nullptr, WFlags f=0);
 
   /**
    * Constructor.
@@ -51,7 +51,7 @@ class TDEUI_EXPORT KSeparator : public TQFrame
    * @param name name of the new object.
    * @param f extra TQWidget flags.
    **/
-  KSeparator(int orientation, TQWidget* parent=0, const char* name=0, 
+  KSeparator(int orientation, TQWidget* parent=nullptr, const char* name=nullptr,
 	     WFlags f=0);
   
   /**

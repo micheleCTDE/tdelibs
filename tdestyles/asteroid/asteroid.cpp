@@ -72,7 +72,7 @@ public:
 		if (key == "asteroid") {
 			return new AsteroidStyle;
 		}
-		return 0;
+		return nullptr;
 	}
 };
 
@@ -937,7 +937,7 @@ void AsteroidStyle::drawPrimitive(PrimitiveElement pe,
 		case PE_MenuItemIndicatorCheck: {
 			int x, y, w, h;
 			r.rect( &x, &y, &w, &h );
-			int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, o, NULL, NULL);
+			int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, o, nullptr, nullptr);
 
 			bool active = sf & Style_Active;
 			bool disabled = !(sf & Style_Enabled);
@@ -1056,7 +1056,7 @@ void AsteroidStyle::drawControl(ControlElement ce,
 			p->drawLine( x2, r2.top() + 2, x2, r2.bottom() -
 				(selected ? (lastTab ? 0:1) :2));
 		} else if ( ceData.tabBarData.shape == TQTabBar::RoundedBelow ) {
-			bool rightAligned = styleHint( SH_TabBar_Alignment, ceData, elementFlags, TQStyleOption::Default, 0, w ) == TQt::AlignRight;
+			bool rightAligned = styleHint( SH_TabBar_Alignment, ceData, elementFlags, TQStyleOption::Default, nullptr, w ) == TQt::AlignRight;
 			bool firstTab = ceData.tabBarData.identIndexMap[t->identifier()] == 0;
 			if ( selected ) {
 			p->fillRect( TQRect( r2.left()+1, r2.top(), r2.width()-3, 1),
@@ -1121,7 +1121,8 @@ void AsteroidStyle::drawControl(ControlElement ce,
 				pixelMetric( TQStyle::PM_DefaultFrameWidth, ceData, elementFlags, w ) );
 	
 		int alignment = TQt::AlignCenter | TQt::ShowPrefix;
-		if ((!styleHint(SH_UnderlineAccelerator, ceData, elementFlags, TQStyleOption::Default, 0, w)) || ((styleHint(SH_HideUnderlineAcceleratorWhenAltUp, ceData, elementFlags, TQStyleOption::Default, 0, w)) && (!acceleratorsShown())))
+		if (!styleHint(SH_UnderlineAccelerator, ceData, elementFlags, TQStyleOption::Default, nullptr, w) ||
+		    (styleHint(SH_HideUnderlineAcceleratorWhenAltUp, ceData, elementFlags, TQStyleOption::Default, nullptr, w) && !acceleratorsShown()))
 			alignment |= TQt::NoAccel;
 		tr.setWidth(tr.width()+4);	// Compensate for text appearing too far to the left
 //		TQRect tr_offset = TQRect(tr.x()+ETCH_X_OFFSET, tr.y()+ETCH_Y_OFFSET, tr.width(), tr.height());
@@ -1137,7 +1138,7 @@ void AsteroidStyle::drawControl(ControlElement ce,
 			etchedcg.setColor( TQColorGroup::HighlightedText, cg.light() );
 			etchedcg.setColor( TQColorGroup::BrightText, cg.light() );
 			etchedcg.setColor( TQColorGroup::ButtonText, cg.light() );
-			drawItem( p, tr_offset, alignment, etchedcg, enabled, 0, t->text() );
+			drawItem( p, tr_offset, alignment, etchedcg, enabled, nullptr, t->text() );
 			p->setPen( cg.dark() );
 			etchedcg.setColor( TQColorGroup::Text, cg.dark() );
 			etchedcg.setColor( TQColorGroup::Mid, cg.dark() );
@@ -1146,11 +1147,11 @@ void AsteroidStyle::drawControl(ControlElement ce,
 			etchedcg.setColor( TQColorGroup::HighlightedText, cg.dark() );
 			etchedcg.setColor( TQColorGroup::BrightText, cg.dark() );
 			etchedcg.setColor( TQColorGroup::ButtonText, cg.dark() );
-			drawItem( p, tr, alignment, etchedcg, enabled, 0, t->text() );
+			drawItem( p, tr, alignment, etchedcg, enabled, nullptr, t->text() );
 			p->setPen(savePen);
 		}
 		else {
-			drawItem( p, tr, alignment, cg, enabled, 0, t->text() );
+			drawItem( p, tr, alignment, cg, enabled, nullptr, t->text() );
 		}
 	
 		if ( (sf & Style_HasFocus) && !t->text().isEmpty() )
@@ -1168,7 +1169,8 @@ void AsteroidStyle::drawControl(ControlElement ce,
 		bool etchtext = styleHint( SH_EtchDisabledText, ceData, elementFlags );
 	
 		int alignment = TQApplication::reverseLayout() ? TQt::AlignRight : TQt::AlignLeft;
-		if ((!styleHint(SH_UnderlineAccelerator, ceData, elementFlags, TQStyleOption::Default, 0, w)) || ((styleHint(SH_HideUnderlineAcceleratorWhenAltUp, ceData, elementFlags, TQStyleOption::Default, 0, w)) && (!acceleratorsShown())))
+		if (!styleHint(SH_UnderlineAccelerator, ceData, elementFlags, TQStyleOption::Default, nullptr, w) ||
+		    (styleHint(SH_HideUnderlineAcceleratorWhenAltUp, ceData, elementFlags, TQStyleOption::Default, nullptr, w) && !acceleratorsShown()))
 			alignment |= TQt::NoAccel;
 
 		//TQRect r_offset = TQRect(r.x()+ETCH_X_OFFSET, r.y()+ETCH_Y_OFFSET, r.width(), r.height());
@@ -1217,7 +1219,8 @@ void AsteroidStyle::drawControl(ControlElement ce,
 		bool etchtext = styleHint( SH_EtchDisabledText, ceData, elementFlags );
 
 		int alignment = TQApplication::reverseLayout() ? TQt::AlignRight : TQt::AlignLeft;
-		if ((!styleHint(SH_UnderlineAccelerator, ceData, elementFlags, TQStyleOption::Default, 0, w)) || ((styleHint(SH_HideUnderlineAcceleratorWhenAltUp, ceData, elementFlags, TQStyleOption::Default, 0, w)) && (!acceleratorsShown())))
+		if (!styleHint(SH_UnderlineAccelerator, ceData, elementFlags, TQStyleOption::Default, nullptr, w) ||
+		    (styleHint(SH_HideUnderlineAcceleratorWhenAltUp, ceData, elementFlags, TQStyleOption::Default, nullptr, w) && !acceleratorsShown()))
 			alignment |= TQt::NoAccel;
 
 //		TQRect r_offset = TQRect(r.x()+ETCH_X_OFFSET, r.y()+ETCH_Y_OFFSET, r.width(), r.height());
@@ -1869,7 +1872,7 @@ void AsteroidStyle::drawComplexControl(ComplexControl cc,
 				}
 				p->setPen( cg.text() );
 		
-				static TQBitmap *verticalLine = 0, *horizontalLine = 0;
+				static TQBitmap *verticalLine = nullptr, *horizontalLine = nullptr;
 				static TQCleanupHandler<TQBitmap> qlv_cleanup_bitmap;
 				if ( !verticalLine ) {
 				// make 128*1 and 1*128 bitmaps that can be used for

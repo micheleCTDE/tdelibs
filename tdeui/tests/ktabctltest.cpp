@@ -94,7 +94,7 @@ int main( int argc, char ** argv )
 
     a->setFont(default_font);
 
-    TopLevel *toplevel = new TopLevel(0, "_ktabctl_test");
+    TopLevel *toplevel = new TopLevel(nullptr, "_ktabctl_test");
 
     toplevel->show();
     a->setMainWidget(toplevel);

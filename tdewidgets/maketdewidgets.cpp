@@ -39,7 +39,7 @@ static const char classDef[] = "#ifndef EMBED_IMAGES\n"
                                 "		return result;\n"
                                 "	}\n"
                                 "	\n"
-                                "	virtual TQWidget *create(const TQString &key, TQWidget *parent = 0, const char *name = 0);\n"
+                                "	virtual TQWidget *create(const TQString &key, TQWidget *parent = nullptr, const char *name = nullptr);\n"
                                 "	\n"
                                 "	virtual TQIconSet iconSet(const TQString &key) const\n"
                                 "	{\n"
@@ -109,11 +109,11 @@ static const char endCreate[] = "	return 0;\n"
 
 static TDECmdLineOptions options[] =
     {
-        { "+file", I18N_NOOP( "Input file" ), 0 },
-        { "o <file>", I18N_NOOP( "Output file" ), 0 },
+        { "+file", I18N_NOOP( "Input file" ), nullptr },
+        { "o <file>", I18N_NOOP( "Output file" ), nullptr },
         { "n <plugin name>", I18N_NOOP( "Name of the plugin class to generate" ), "WidgetsPlugin" },
         { "g <group>", I18N_NOOP( "Default widget group name to display in designer" ), "Custom" },
-        { "p <pixmap dir>", I18N_NOOP( "Embed pixmaps from a source directory" ), 0 },
+        { "p <pixmap dir>", I18N_NOOP( "Embed pixmaps from a source directory" ), nullptr },
         TDECmdLineLastOption
     };
 
@@ -126,8 +126,8 @@ static TQString buildPixmap( const TQString &name, TDEConfig &input, const TQStr
 int main( int argc, char **argv ) {
     new TDEInstance( "maketdewidgets" );
 
-    TDEAboutData about( "maketdewidgets", I18N_NOOP( "maketdewidgets" ), version, description, TDEAboutData::License_GPL, "(C) 2004-2005 ian reinhart geiser", 0, 0, "geiseri@kde.org" );
-    about.addAuthor( "ian reinhart geiser", 0, "geiseri@kde.org" );
+    TDEAboutData about( "maketdewidgets", I18N_NOOP( "maketdewidgets" ), version, description, TDEAboutData::License_GPL, "(C) 2004-2005 ian reinhart geiser", nullptr, nullptr, "geiseri@kde.org" );
+    about.addAuthor( "ian reinhart geiser", nullptr, "geiseri@kde.org" );
     TDECmdLineArgs::init( argc, argv, &about );
     TDECmdLineArgs::addCmdLineOptions( options );
     TDECmdLineArgs *args = TDECmdLineArgs::parsedArgs();

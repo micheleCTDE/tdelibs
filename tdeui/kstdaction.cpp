@@ -42,9 +42,9 @@ TQStringList stdNames()
 
 TDEAction* create( StdAction id, const char *name, const TQObject *recvr, const char *slot, TDEActionCollection* parent )
 {
-	TDEAction* pAction = 0;
+	TDEAction* pAction = nullptr;
 	const KStdActionInfo* pInfo = infoPtr( id );
-	kdDebug(125) << "KStdAction::create( " << id << "=" << (pInfo ? pInfo->psName : (const char*)0) << ", " << parent << ", " << name << " )" << endl; // ellis
+	kdDebug(125) << "KStdAction::create( " << id << "=" << (pInfo ? pInfo->psName : nullptr) << ", " << parent << ", " << name << " )" << endl; // ellis
 	if( pInfo ) {
 		TQString sLabel, iconName = pInfo->psIconName;
 		switch( id ) {
@@ -91,7 +91,7 @@ TDEAction* create( StdAction id, const char *name, const TQObject *recvr, const 
 		 case OpenRecent:
 			pAction = new TDERecentFilesAction( sLabel, pInfo->psIconName, cut,
 					recvr, slot,
-					parent, (name) ? name : pInfo->psName );
+					parent, name ? name : pInfo->psName );
 			break;
 		 case ShowMenubar:
 		 case ShowToolbar:
@@ -100,7 +100,7 @@ TDEAction* create( StdAction id, const char *name, const TQObject *recvr, const 
 			TDEToggleAction *ret;
 			ret = new TDEToggleAction( sLabel, pInfo->psIconName, cut,
 					recvr, slot,
-					parent, (name) ? name : pInfo->psName );
+					parent, name ? name : pInfo->psName );
 			ret->setChecked( true );
 			pAction = ret;
 			break;
@@ -109,7 +109,7 @@ TDEAction* create( StdAction id, const char *name, const TQObject *recvr, const 
 		 {
 			TDEToggleFullScreenAction *ret;
 			ret = new TDEToggleFullScreenAction( cut, recvr, slot,
-					parent, NULL, (name) ? name : pInfo->psName );
+					parent, nullptr, name ? name : pInfo->psName );
 			ret->setChecked( false );
 			pAction = ret;
 			break;
@@ -119,14 +119,14 @@ TDEAction* create( StdAction id, const char *name, const TQObject *recvr, const 
             TDEPasteTextAction *ret;
             ret = new TDEPasteTextAction(sLabel, iconName, cut,
 					recvr, slot,
-					parent, (name) ? name : pInfo->psName );
+					parent, name ? name : pInfo->psName );
             pAction = ret;
             break;
          }
 		 default:
 			pAction = new TDEAction( sLabel, iconName, cut,
 					recvr, slot,
-					parent, (name) ? name : pInfo->psName );
+					parent, name ? name : pInfo->psName );
 			break;
 		}
 	}
@@ -136,7 +136,7 @@ TDEAction* create( StdAction id, const char *name, const TQObject *recvr, const 
 const char* name( StdAction id )
 {
 	const KStdActionInfo* pInfo = infoPtr( id );
-	return (pInfo) ? pInfo->psName : 0;
+	return pInfo ? pInfo->psName : nullptr;
 }
 
 TDEAction *openNew( const TQObject *recvr, const char *slot, TDEActionCollection* parent, const char *name )
@@ -239,7 +239,7 @@ TDEToggleAction *showMenubar( const TQObject *recvr, const char *slot, TDEAction
                             parent, _name ? _name : name(ShowMenubar));
     ret->setWhatsThis( i18n( "Show Menubar<p>"
                              "Shows the menubar again after it has been hidden" ) );
-    KGuiItem guiItem( i18n("Hide &Menubar"), 0 /*same icon*/, TQString::null,
+    KGuiItem guiItem( i18n("Hide &Menubar"), nullptr /*same icon*/, TQString::null,
                       i18n( "Hide Menubar<p>"
                             "Hide the menubar. You can usually get it back using the right mouse button inside the window itself." ) );
     ret->setCheckedState( guiItem );

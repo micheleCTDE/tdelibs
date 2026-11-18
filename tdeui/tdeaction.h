@@ -302,37 +302,37 @@ public:
 	/**
 	 * @obsolete
 	 */
-	TDEAction( const TQString& text, const TDEShortcut& cut = TDEShortcut(), TQObject* parent = 0, const char* name = 0 );
+	TDEAction( const TQString& text, const TDEShortcut& cut = TDEShortcut(), TQObject* parent = nullptr, const char* name = nullptr );
 	/**
 	 * @obsolete
 	 */
 	TDEAction( const TQString& text, const TDEShortcut& cut,
-		const TQObject* receiver, const char* slot, TQObject* parent, const char* name = 0 );
+		const TQObject* receiver, const char* slot, TQObject* parent, const char* name = nullptr );
 	/**
 	 * @obsolete
 	 */
 	TDEAction( const TQString& text, const TQIconSet& pix, const TDEShortcut& cut = TDEShortcut(),
-		TQObject* parent = 0, const char* name = 0 );
+		TQObject* parent = nullptr, const char* name = nullptr );
 	/**
 	 * @obsolete
 	 */
 	TDEAction( const TQString& text, const TQString& pix, const TDEShortcut& cut = TDEShortcut(),
-		TQObject* parent = 0, const char* name = 0 );
+		TQObject* parent = nullptr, const char* name = nullptr );
 	/**
 	 * @obsolete
 	 */
 	TDEAction( const TQString& text, const TQIconSet& pix, const TDEShortcut& cut,
-		const TQObject* receiver, const char* slot, TQObject* parent, const char* name = 0 );
+		const TQObject* receiver, const char* slot, TQObject* parent, const char* name = nullptr );
 	/**
 	 * @obsolete
 	 */
 	TDEAction( const TQString& text, const TQString& pix, const TDEShortcut& cut,
 		const TQObject* receiver, const char* slot, TQObject* parent,
-		const char* name = 0 );
+		const char* name = nullptr );
 	/**
 	 * @obsolete
 	 */
-	TDEAction( TQObject* parent = 0, const char* name = 0 );
+	TDEAction( TQObject* parent = nullptr, const char* name = nullptr );
 
     /**
      * Standard destructor

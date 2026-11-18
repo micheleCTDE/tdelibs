@@ -59,7 +59,7 @@ public:
      * Construct a KPanelMenu object. This is the normal constructor to use when
      * building extrernal menu entries.
      */
-    KPanelMenu(TQWidget *parent=0, const char *name=0);
+    KPanelMenu(TQWidget *parent=nullptr, const char *name=nullptr);
     /**
      * Constructor used internally by Kicker. You don't really want to use it.
      * @param startDir a directory to associate with this menu
@@ -67,7 +67,7 @@ public:
      * @param name name of the object
      * @see path(), setPath()
      */
-    KPanelMenu(const TQString &startDir, TQWidget *parent=0, const char *name=0);
+    KPanelMenu(const TQString &startDir, TQWidget *parent=nullptr, const char *name=nullptr);
     /**
      * Destructor.
      */

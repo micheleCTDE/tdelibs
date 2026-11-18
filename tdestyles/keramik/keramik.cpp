@@ -89,7 +89,7 @@ public:
 	TQStyle* create( const TQString& key )
 	{
 		if ( key == "keramik" ) return new KeramikStyle();
-		return 0;
+		return nullptr;
 	}
 };
 
@@ -278,7 +278,7 @@ TQPixmap KeramikStyle::stylePixmap(StylePixmap stylepixmap,
 KeramikStyle::KeramikStyle()
 	:TDEStyle( AllowMenuTransparency | FilledFrameWorkaround, ThreeButtonScrollBar ),
 		maskMode(false), formMode(false),
-		toolbarBlendWidget(0), titleBarMode(None), flatMode(false), customScrollMode(false), kickerMode(false)
+		toolbarBlendWidget(nullptr), titleBarMode(None), flatMode(false), customScrollMode(false), kickerMode(false)
 {
 	forceSmallMode = false;
 
@@ -487,7 +487,7 @@ static void renderToolbarWidgetBackground(TQPainter* painter, const TQStyleContr
 
 	// Find the top-level toolbar of this widget, since it may be nested in other
 	// widgets that are on the toolbar.
-	TQWidget *parent = (widget)?widget->parentWidget():NULL;
+	TQWidget *parent = widget ? widget->parentWidget() : nullptr;
 	int x_offset = ceData.rect.x(), y_offset = ceData.rect.y();
 	while (parent && parent->parent() && !qstrcmp( parent->name(), kdeToolbarWidget ) )
 	{
@@ -1105,7 +1105,7 @@ void KeramikStyle::drawPrimitive( PrimitiveElement pe,
 		case PE_DockWindowSeparator:
 		{
 			TQWidget*  paintWidget = dynamic_cast<TQWidget*>(p->device());
-			TQToolBar* parent      = 0;
+			TQToolBar* parent      = nullptr;
 			if (paintWidget)
 				parent = ::tqt_cast<TQToolBar*>(paintWidget->parentWidget());
 
@@ -1137,7 +1137,7 @@ void KeramikStyle::drawPrimitive( PrimitiveElement pe,
 			{
 				int x, y, w, h;
 				r.rect( &x, &y, &w, &h );
-				int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, NULL, NULL);
+				int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, nullptr, nullptr);
 				TQRect cr = visualRect( TQRect( x + 2, y + 2, checkcol - 1, h - 4 ), r );
 				qDrawShadePanel( p, cr.x(), cr.y(), cr.width(), cr.height(), cg, true, 1, &cg.brush(TQColorGroup::Midlight) );
 			}
@@ -1146,7 +1146,7 @@ void KeramikStyle::drawPrimitive( PrimitiveElement pe,
 			{
 				int x, y, w, h;
 				r.rect( &x, &y, &w, &h );
-				int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, NULL, NULL);
+				int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, nullptr, nullptr);
 				TQRect cr = visualRect( TQRect( x + 2, y + 2, checkcol - 1, h - 4 ), r );
 				qDrawShadePanel( p, cr.x(), cr.y(), cr.width(), cr.height(), cg, true, 1, &cg.brush(TQColorGroup::Midlight) );
 			}
@@ -1155,7 +1155,7 @@ void KeramikStyle::drawPrimitive( PrimitiveElement pe,
 			{
 				int x, y, w, h;
 				r.rect( &x, &y, &w, &h );
-				int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, NULL, NULL);
+				int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, opt, nullptr, nullptr);
 				TQRect cr = visualRect( TQRect( x + 2, y + 2, checkcol - 1, h - 4 ), r );
 
 				SFlags cflags = Style_Default;
@@ -1281,7 +1281,7 @@ void KeramikStyle::drawTDEStylePrimitive( TDEStylePrimitive kpe,
 			int x2 = r.x() + r.width()-1;
 			int y2 = r.y() + r.height()-1;
 			
-			TQToolBar* parent = 0;
+			TQToolBar* parent = nullptr;
 			
 			if (widget && widget->parent() && widget->parent()->inherits("TQToolBar"))
 				parent = static_cast<TQToolBar*>(widget->parent());
@@ -1418,7 +1418,7 @@ void KeramikStyle::drawControl( ControlElement element,
 					toolbarBlendWidget = widget;
 
 				drawPrimitive( PE_ButtonCommand, p, ceData, elementFlags, r, cg, flags );
-				toolbarBlendWidget = 0;
+				toolbarBlendWidget = nullptr;
 			}
 
 			formMode = false;
@@ -1508,7 +1508,7 @@ void KeramikStyle::drawControl( ControlElement element,
 
 			// Make the label indicate if the button is a default button or not
 			drawItem( p, TQRect(x, y, w, h), AlignCenter | ShowPrefix, ceData.colorGroup,
-						(elementFlags & CEF_IsEnabled),  (ceData.fgPixmap.isNull())?NULL:&ceData.fgPixmap, ceData.text, -1,
+						(elementFlags & CEF_IsEnabled),  (ceData.fgPixmap.isNull())?nullptr:&ceData.fgPixmap, ceData.text, -1,
 						&ceData.colorGroup.buttonText() );
 
 			if ( flags & Style_HasFocus )
@@ -2021,7 +2021,7 @@ void KeramikStyle::drawComplexControl( ComplexControl control,
 			if (isFormWidget(ceData, elementFlags, cb))
 				formMode = true;
 
-			TQPixmap * buf = 0;
+			TQPixmap * buf = nullptr;
 			TQPainter* p2 = p;
 
 			TQRect br = r;
@@ -2067,7 +2067,7 @@ void KeramikStyle::drawComplexControl( ComplexControl control,
 
 				drawPrimitive( PE_ButtonCommand, p2, ceData, elementFlags, br, cg, flags );
 
-				toolbarBlendWidget = 0;
+				toolbarBlendWidget = nullptr;
 			}
 
 			// don't draw the focus rect etc. on the mask
@@ -2919,7 +2919,7 @@ bool KeramikStyle::objectEventHandler( const TQStyleControlElementData &ceData, 
 		{
 			// Draw a gradient background for custom widgets in the toolbar
 			// that have specified a "tde toolbar widget" name.
-			renderToolbarWidgetBackground(0, ceData, elementFlags, static_cast<TQWidget*>(object));
+			renderToolbarWidgetBackground(nullptr, ceData, elementFlags, static_cast<TQWidget*>(object));
 	
 			return false;	// Now draw the contents
 		}

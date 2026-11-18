@@ -47,8 +47,8 @@ static const int POPUP_FLAGS = TQt::WStyle_Customize | TQt::WDestructiveClose | 
                              | TQt::WStyle_StaysOnTop | TQt::WStyle_Tool | TQt::WStyle_NoBorder;
 
 KPassivePopup::KPassivePopup( TQWidget *parent, const char *name, WFlags f )
-    : TQFrame( 0, name, (WFlags)(f ? (int)f : POPUP_FLAGS) ),
-      window( parent ? parent->winId() : 0L ), msgView( 0 ), topLayout( 0 ),
+    : TQFrame( nullptr, name, (WFlags)(f ? (int)f : POPUP_FLAGS) ),
+      window( parent ? parent->winId() : 0L ), msgView( nullptr ), topLayout( nullptr ),
       hideDelay( DEFAULT_POPUP_TIME ), hideTimer( new TQTimer( this, "hide_timer" ) ),
       m_autoDelete( false )
 {
@@ -56,8 +56,8 @@ KPassivePopup::KPassivePopup( TQWidget *parent, const char *name, WFlags f )
 }
 
 KPassivePopup::KPassivePopup( WId win, const char *name, WFlags f )
-    : TQFrame( 0, name, (WFlags)(f ? (int)f : POPUP_FLAGS) ),
-      window( win ), msgView( 0 ), topLayout( 0 ),
+    : TQFrame( nullptr, name, (WFlags)(f ? (int)f : POPUP_FLAGS) ),
+      window( win ), msgView( nullptr ), topLayout( nullptr ),
       hideDelay( DEFAULT_POPUP_TIME ), hideTimer( new TQTimer( this, "hide_timer" ) ),
       m_autoDelete( false )
 {
@@ -65,8 +65,8 @@ KPassivePopup::KPassivePopup( WId win, const char *name, WFlags f )
 }
 
 KPassivePopup::KPassivePopup( int popupStyle, TQWidget *parent, const char *name, WFlags f )
-    : TQFrame( 0, name, (WFlags)(f ? (int)f : POPUP_FLAGS) ),
-      window( parent ? parent->winId() : 0L ), msgView( 0 ), topLayout( 0 ),
+    : TQFrame( nullptr, name, (WFlags)(f ? (int)f : POPUP_FLAGS) ),
+      window( parent ? parent->winId() : 0L ), msgView( nullptr ), topLayout( nullptr ),
       hideDelay( DEFAULT_POPUP_TIME ), hideTimer( new TQTimer( this, "hide_timer" ) ),
       m_autoDelete( false )
 {
@@ -74,8 +74,8 @@ KPassivePopup::KPassivePopup( int popupStyle, TQWidget *parent, const char *name
 }
 
 KPassivePopup::KPassivePopup( int popupStyle, WId win, const char *name, WFlags f )
-    : TQFrame( 0, name, (WFlags)(f ? (int)f : POPUP_FLAGS) ),
-      window( win ), msgView( 0 ), topLayout( 0 ),
+    : TQFrame( nullptr, name, (WFlags)(f ? (int)f : POPUP_FLAGS) ),
+      window( win ), msgView( nullptr ), topLayout( nullptr ),
       hideDelay( DEFAULT_POPUP_TIME ), hideTimer( new TQTimer( this, "hide_timer" ) ),
       m_autoDelete( false )
 {
@@ -159,7 +159,7 @@ TQVBox * KPassivePopup::standardView(const TQString& caption,
 	TQVBox *vb = new TQVBox( parent ? parent : this );
 	vb->setSpacing( KDialog::spacingHint() );
 	
-	TQHBox *hb=0;
+	TQHBox *hb=nullptr;
 	if ( !icon.isNull() ) {
 		hb = new TQHBox( vb );
 		hb->setMargin( 0 );

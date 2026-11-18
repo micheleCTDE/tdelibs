@@ -33,16 +33,16 @@ class SFileDialog : public TQDialog
 
 public:
 	SFileDialog( TQString initially = TQString::null,
-                                  const TQStringList& filter = "All Files ( * )", const char* name = 0 );
+                                  const TQStringList& filter = "All Files ( * )", const char* name = nullptr );
 	~SFileDialog();
 
   static TQString getOpenFileName( TQString initially = TQString::null,
                                   const TQStringList& filter = "All Files ( * )",
-                                  const TQString caption = TQString::null, const char* name = 0 );
+                                  const TQString caption = TQString::null, const char* name = nullptr );
 
   static TQStringList getOpenFileNames( TQString initially = TQString::null,
                                   const TQStringList& filter = "All Files ( * )",
-                                  const TQString caption = TQString::null, const char* name = 0 );
+                                  const TQString caption = TQString::null, const char* name = nullptr );
 
 
 protected:
@@ -89,7 +89,7 @@ private:
 class DirectoryView : public TQListView
 {TQ_OBJECT
 public:
-  DirectoryView( TQWidget *parent = 0, const char *name = 0 );
+  DirectoryView( TQWidget *parent = nullptr, const char *name = nullptr );
   virtual void setOpen ( TQListViewItem *, bool );
 
   TQString selectedDir();

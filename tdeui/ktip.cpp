@@ -165,7 +165,7 @@ TQString KTipDatabase::tip() const
     return mTips[mCurrent];
 }
 
-KTipDialog *KTipDialog::mInstance = 0;
+KTipDialog *KTipDialog::mInstance = nullptr;
 
 
 KTipDialog::KTipDialog(KTipDatabase *db, TQWidget *parent, const char *name)
@@ -213,7 +213,7 @@ KTipDialog::KTipDialog(KTipDatabase *db, TQWidget *parent, const char *name)
 
    if (isTipDialog)
     {
-	TQHBoxLayout *pl = new TQHBoxLayout(vbox, 0, 0);
+	TQHBoxLayout *pl = new TQHBoxLayout(vbox, 0, nullptr);
 
 	TQLabel *bulb = new TQLabel(this);
 	bulb->setPixmap(locate("data", "tdeui/pics/ktip-bulb.png"));
@@ -317,7 +317,7 @@ KTipDialog::KTipDialog(KTipDatabase *db, TQWidget *parent, const char *name)
 KTipDialog::~KTipDialog()
 {
     if( mInstance==this )
-        mInstance = 0L;
+        mInstance = nullptr;
 }
 
 void KTipDialog::showTip(const TQString &tipFile, bool force)

@@ -136,7 +136,7 @@ public:
      * @param parent The parent object.
      * @param name The name of the object.
      */
-    KThemeCache( int maxSize, TQObject *parent = 0, const char *name = 0 );
+    KThemeCache( int maxSize, TQObject *parent = nullptr, const char *name = nullptr );
     /**
      * Inserts a new pixmap into the cache.
      *
@@ -508,7 +508,7 @@ protected:
     /**
     These are included for fuuture extension purposes..
     */
-    virtual int pixelMetric ( PixelMetric metric, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, const TQWidget * widget = 0 ) const
+    virtual int pixelMetric ( PixelMetric metric, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, const TQWidget * widget = nullptr ) const
     {
         return TDEStyle::pixelMetric( metric, ceData, elementFlags, widget );
     }
@@ -530,7 +530,7 @@ protected:
                               const TQColorGroup &cg,
                               SFlags how = Style_Default,
                               const TQStyleOption& opt = TQStyleOption::Default,
-                              const TQWidget *widget = 0 ) const
+                              const TQWidget *widget = nullptr ) const
     {
         TDEStyle::drawControl( element, p, ceData, elementFlags,
                              r, cg, how, opt, widget );
@@ -542,7 +542,7 @@ protected:
                                   ControlElementFlags elementFlags,
                                   const TQRect &r,
                                   const TQStyleOption& opt = TQStyleOption::Default,
-                                  const TQWidget *widget = 0 ) const
+                                  const TQWidget *widget = nullptr ) const
     {
         TDEStyle::drawControlMask( element, p, ceData, elementFlags, r, opt, widget );
     }
@@ -558,7 +558,7 @@ protected:
                                      SCFlags controls = SC_All,
                                      SCFlags active = SC_None,
                                      const TQStyleOption& opt = TQStyleOption::Default,
-                                     const TQWidget* widget = 0 ) const
+                                     const TQWidget* widget = nullptr ) const
     {
         TDEStyle::drawComplexControl( control, p, ceData, elementFlags, r, cg, flags, controls, active, opt, widget );
     }
@@ -572,7 +572,7 @@ protected:
                                       const TQColorGroup &cg,
                                       SFlags flags = Style_Default,
                                       const TQStyleOption& opt = TQStyleOption::Default,
-                                      const TQWidget* widget = 0 ) const
+                                      const TQWidget* widget = nullptr ) const
     {
         TDEStyle::drawTDEStylePrimitive( kpe,
                                      p, ceData, elementFlags, r,
@@ -582,8 +582,8 @@ protected:
 
     virtual int styleHint( StyleHint sh, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags,
                            const TQStyleOption& opt = TQStyleOption::Default,
-                           TQStyleHintReturn* returnData = 0,
-                           const TQWidget *widget = 0 ) const
+                           TQStyleHintReturn* returnData = nullptr,
+                           const TQWidget *widget = nullptr ) const
     {
         return TDEStyle::styleHint( sh,
                                   ceData,
@@ -598,7 +598,7 @@ protected:
                                     ControlElementFlags elementFlags,
                                     const TQSize &contentsSize,
                                     const TQStyleOption& opt = TQStyleOption::Default,
-                                    const TQWidget *widget = 0 ) const
+                                    const TQWidget *widget = nullptr ) const
     {
         return TDEStyle::sizeFromContents( contents,
                                          ceData, elementFlags, contentsSize, opt, widget );
@@ -695,12 +695,12 @@ private:
 
 inline bool KThemeBase::isPixmap( WidgetType widget ) const
 {
-    return ( pixmaps[ widget ] != NULL || gradients[ widget ] != GrNone );
+    return pixmaps[ widget ] || gradients[ widget ] != GrNone;
 }
 
 inline bool KThemeBase::isColor( WidgetType widget ) const
 {
-    return ( colors[ widget ] != NULL );
+    return colors[ widget ];
 }
 
 inline bool KThemeBase::is3DFocus() const

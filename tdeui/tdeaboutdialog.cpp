@@ -71,7 +71,7 @@ TDEAboutContributor::TDEAboutContributor( TQWidget *_parent, const char *wname,
 			              const TQString &_url, const TQString &_work,
 			              bool showHeader, bool showFrame,
 				      bool showBold )
-  : TQFrame( _parent, wname ), mShowHeader(showHeader), mShowBold(showBold), d(0)
+  : TQFrame( _parent, wname ), mShowHeader(showHeader), mShowBold(showBold), d(nullptr)
 {
   if( showFrame )
   {
@@ -296,8 +296,8 @@ void TDEAboutContributor::emailClickedSlot( const TQString &e )
 TDEAboutContainerBase::TDEAboutContainerBase( int layoutType, TQWidget *_parent,
 					  char *_name )
   : TQWidget( _parent, _name ),
-    mImageLabel(0), mTitleLabel(0), mIconLabel(0),mVersionLabel(0),
-    mAuthorLabel(0), mImageFrame(0),mPageTab(0),mPlainSpace(0),d(0)
+    mImageLabel(nullptr), mTitleLabel(nullptr), mIconLabel(nullptr),mVersionLabel(nullptr),
+    mAuthorLabel(nullptr), mImageFrame(nullptr),mPageTab(nullptr),mPlainSpace(nullptr),d(nullptr)
 {
   mTopLayout = new TQVBoxLayout( this, 0, KDialog::spacingHint() );
   if( !mTopLayout ) { return; }
@@ -462,7 +462,7 @@ TQFrame *TDEAboutContainerBase::addTextPage( const TQString &title,
 					  bool richText, int numLines )
 {
   TQFrame* const page = addEmptyPage( title );
-  if( !page ) { return 0; }
+  if( !page ) { return nullptr; }
   if( numLines <= 0 ) { numLines = 10; }
 
   TQVBoxLayout* const vbox = new TQVBoxLayout( page, KDialog::spacingHint() );
@@ -496,7 +496,7 @@ TQFrame *TDEAboutContainerBase::addLicensePage( const TQString &title,
 					  const TQString &text, int numLines)
 {
   TQFrame* const page = addEmptyPage( title );
-  if( !page ) { return 0; }
+  if( !page ) { return nullptr; }
   if( numLines <= 0 ) { numLines = 10; }
 
   TQVBoxLayout* const vbox = new TQVBoxLayout( page, KDialog::spacingHint() );
@@ -519,7 +519,7 @@ TDEAboutContainer *TDEAboutContainerBase::addContainerPage( const TQString &titl
   if( !mPageTab )
   {
     kdDebug(291) << "addPage: " << "Invalid layout" << endl;
-    return 0;
+    return nullptr;
   }
 
   TDEAboutContainer* const container = new TDEAboutContainer( mPageTab, "container",
@@ -544,7 +544,7 @@ TDEAboutContainer *TDEAboutContainerBase::addScrolledContainerPage(
   if( !mPageTab )
   {
     kdDebug(291) << "addPage: " << "Invalid layout" << endl;
-    return 0;
+    return nullptr;
   }
 
   TQFrame* const page = addEmptyPage( title );
@@ -573,7 +573,7 @@ TQFrame *TDEAboutContainerBase::addEmptyPage( const TQString &title )
   if( !mPageTab )
   {
     kdDebug(291) << "addPage: " << "Invalid layout" << endl;
-    return 0;
+    return nullptr;
   }
 
   TQFrame* const page = new TQFrame( mPageTab, title.latin1() );
@@ -742,7 +742,7 @@ void TDEAboutContainerBase::slotMailClick( const TQString &_name,
 TDEAboutContainer::TDEAboutContainer( TQWidget *_parent, const char *_name,
 				  int _margin, int _spacing,
 				  int childAlignment, int innerAlignment )
-  : TQFrame( _parent, _name ), d(0)
+  : TQFrame( _parent, _name ), d(nullptr)
 {
   mAlignment = innerAlignment;
 
@@ -942,7 +942,7 @@ class TDEAboutContributor : public QFrame
   // ----------------------------------------------------------------------------
 public:
   /** The Qt constructor. */
-  TDEAboutContributor(TQWidget* parent=0, const char* name=0);
+  TDEAboutContributor(TQWidget* parent=nullptr, const char* name=nullptr);
   /** Set the name (a literal string). */
   void setName(const TQString&);
   /** Get the name. */
@@ -1004,7 +1004,7 @@ TDEAboutContributor::TDEAboutContributor(TQWidget* parent, const char* n)
     url(new KURLLabel(this))
 {
   // ############################################################
-  if(name==0 || email==0)
+  if(!name || !email)
     { // this will nearly never happen (out of memory in about box?)
       kdDebug() << "TDEAboutContributor::TDEAboutContributor: Out of memory." << endl;
       tqApp->quit();
@@ -1313,7 +1313,7 @@ TDEAboutWidget::TDEAboutWidget(TQWidget *_parent, const char *_name)
     author(new TDEAboutContributor(this)),
     maintainer(new TDEAboutContributor(this)),
     showMaintainer(false),
-    d(0)
+    d(nullptr)
 {
   // #################################################################
   if( !version || !cont || !logo || !author || !maintainer )
@@ -1505,7 +1505,7 @@ TDEAboutWidget::resizeEvent(TQResizeEvent*)
 
 TDEAboutDialog::TDEAboutDialog(TQWidget *_parent, const char *_name, bool modal)
   : KDialogBase(_parent, _name, modal, TQString::null, Ok, Ok ),
-    about(new TDEAboutWidget(this)), mContainerBase(0), d(0)
+    about(new TDEAboutWidget(this)), mContainerBase(nullptr), d(nullptr)
 {
   // #################################################################
   if(!about)
@@ -1530,7 +1530,7 @@ TDEAboutDialog::TDEAboutDialog( int layoutType, const TQString &_caption,
 			    const TQString &user2, const TQString &user3 )
   :KDialogBase( _parent, _name, modal, TQString::null, buttonMask, defaultButton,
 		separator, user1, user2, user3 ),
-   about(0), d(0)
+   about(nullptr), d(nullptr)
 {
   setPlainCaption( i18n("About %1").arg(_caption) );
 
@@ -1642,14 +1642,14 @@ void TDEAboutDialog::mouseTrackSlot( int /*mode*/, const TQMouseEvent * /*e*/ )
 TQFrame *TDEAboutDialog::addTextPage( const TQString &title, const TQString &text,
 				   bool richText, int numLines )
 {
-  if( !mContainerBase ) { return 0; }
+  if( !mContainerBase ) { return nullptr; }
   return mContainerBase->addTextPage( title, text, richText, numLines );
 }
 
 TQFrame *TDEAboutDialog::addLicensePage( const TQString &title, const TQString &text,
 				   int numLines )
 {
-  if( !mContainerBase ) { return 0; }
+  if( !mContainerBase ) { return nullptr; }
   return mContainerBase->addLicensePage( title, text, numLines );
 }
 
@@ -1657,7 +1657,7 @@ TQFrame *TDEAboutDialog::addLicensePage( const TQString &title, const TQString &
 TDEAboutContainer *TDEAboutDialog::addContainerPage( const TQString &title,
 				  int childAlignment, int innerAlignment )
 {
-  if( !mContainerBase ) { return 0; }
+  if( !mContainerBase ) { return nullptr; }
   return mContainerBase->addContainerPage( title, childAlignment,
 					    innerAlignment);
 }
@@ -1666,7 +1666,7 @@ TDEAboutContainer *TDEAboutDialog::addContainerPage( const TQString &title,
 TDEAboutContainer *TDEAboutDialog::addScrolledContainerPage( const TQString &title,
 				  int childAlignment, int innerAlignment )
 {
-  if( !mContainerBase ) { return 0; }
+  if( !mContainerBase ) { return nullptr; }
   return mContainerBase->addScrolledContainerPage( title, childAlignment,
 						    innerAlignment);
 }
@@ -1675,7 +1675,7 @@ TDEAboutContainer *TDEAboutDialog::addScrolledContainerPage( const TQString &tit
 
 TQFrame *TDEAboutDialog::addPage( const TQString &title )
 {
-  if( !mContainerBase ) { return 0; }
+  if( !mContainerBase ) { return nullptr; }
   return mContainerBase->addEmptyPage( title );
 }
 
@@ -1683,7 +1683,7 @@ TQFrame *TDEAboutDialog::addPage( const TQString &title )
 TDEAboutContainer *TDEAboutDialog::addContainer( int childAlignment,
 					     int innerAlignment )
 {
-  if( !mContainerBase ) { return 0; }
+  if( !mContainerBase ) { return nullptr; }
   return mContainerBase->addContainer( childAlignment, innerAlignment );
 }
 

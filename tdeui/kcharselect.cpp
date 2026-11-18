@@ -58,12 +58,12 @@ public:
     TQScrollBar *scrollBar = nullptr;
 };
 
-TQFontDatabase * KCharSelect::fontDataBase = 0;
+TQFontDatabase * KCharSelect::fontDataBase = nullptr;
 
 void KCharSelect::cleanupFontDatabase()
 {
     delete fontDataBase;
-    fontDataBase = 0;
+    fontDataBase = nullptr;
 }
 
 /******************************************************************/

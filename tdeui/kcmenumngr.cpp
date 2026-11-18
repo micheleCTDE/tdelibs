@@ -30,7 +30,7 @@
 
 template class TQPtrDict<TQPopupMenu>;
 
-KContextMenuManager* KContextMenuManager::manager = 0;
+KContextMenuManager* KContextMenuManager::manager = nullptr;
 
 KContextMenuManager::KContextMenuManager( TQObject* parent, const char* name )
     : TQObject( parent, name)
@@ -66,7 +66,7 @@ void KContextMenuManager::insert( TQWidget* widget, TQPopupMenu* popup )
 
 bool KContextMenuManager::eventFilter( TQObject *o, TQEvent * e)
 {
-    TQPopupMenu* popup = 0;
+    TQPopupMenu* popup = nullptr;
     TQPoint pos;
     switch ( e->type() ) {
     case TQEvent::MouseButtonPress:

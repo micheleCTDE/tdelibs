@@ -54,38 +54,38 @@ public:
 
     void drawControl(ControlElement, TQPainter *, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, const TQRect &,
 		     const TQColorGroup &, SFlags = Style_Default,
-		     const TQStyleOption & = TQStyleOption::Default, const TQWidget * = 0 ) const;
+		     const TQStyleOption & = TQStyleOption::Default, const TQWidget * = nullptr ) const;
     void drawControlMask(ControlElement, TQPainter *, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, const TQRect &,
-			 const TQStyleOption & = TQStyleOption::Default, const TQWidget * = 0) const;
+			 const TQStyleOption & = TQStyleOption::Default, const TQWidget * = nullptr) const;
 
     TQRect subRect(SubRect, const TQStyleControlElementData &ceData, const ControlElementFlags elementFlags, const TQWidget *) const;
 
     void drawComplexControl(ComplexControl, TQPainter *, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, const TQRect &,
 			    const TQColorGroup &, SFlags = Style_Default,
 			    SCFlags = SC_All, SCFlags = SC_None,
-			    const TQStyleOption & = TQStyleOption::Default, const TQWidget * = 0 ) const;
+			    const TQStyleOption & = TQStyleOption::Default, const TQWidget * = nullptr ) const;
 
     TQRect querySubControlMetrics(ComplexControl, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, SubControl,
-				 const TQStyleOption & = TQStyleOption::Default, const TQWidget * = 0 ) const;
+				 const TQStyleOption & = TQStyleOption::Default, const TQWidget * = nullptr ) const;
 
     SubControl querySubControl(ComplexControl, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, const TQPoint &,
-			       const TQStyleOption &data = TQStyleOption::Default, const TQWidget * = 0 ) const;
+			       const TQStyleOption &data = TQStyleOption::Default, const TQWidget * = nullptr ) const;
 
-    int pixelMetric(PixelMetric, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, const TQWidget * = 0 ) const;
+    int pixelMetric(PixelMetric, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, const TQWidget * = nullptr ) const;
 
     TQSize sizeFromContents(ContentsType, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, const TQSize &,
-			   const TQStyleOption & = TQStyleOption::Default, const TQWidget * = 0 ) const;
+			   const TQStyleOption & = TQStyleOption::Default, const TQWidget * = nullptr ) const;
 
     int styleHint(StyleHint, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags,
 		  const TQStyleOption & = TQStyleOption::Default,
-		  TQStyleHintReturn * = 0,
-		  const TQWidget * = 0 ) const;
+		  TQStyleHintReturn * = nullptr,
+		  const TQWidget * = nullptr ) const;
 
     TQPixmap stylePixmap( StylePixmap stylepixmap,
 			 const TQStyleControlElementData &ceData,
 			 ControlElementFlags elementFlags,
 			 const TQStyleOption& = TQStyleOption::Default,
-			 const TQWidget* widget = 0 ) const;
+			 const TQWidget* widget = nullptr ) const;
 };
 
 

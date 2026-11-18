@@ -41,10 +41,10 @@
 #include "webstyle.h"
 
 static const int  _indicatorSize = 13;
-static TQButton *  _highlightedButton = 0;
+static TQButton *  _highlightedButton = nullptr;
 static const int  _scrollBarExtent = 14;
 
-static TQFrame *   _currentFrame = 0;
+static TQFrame *   _currentFrame = nullptr;
 static int        _savedFrameLineWidth;
 static int        _savedFrameMidLineWidth;
 static ulong      _savedFrameStyle;
@@ -307,7 +307,7 @@ WebStyle::eventFilter(TQObject * o, TQEvent * e)
   }
   else if (e->type() == TQEvent::Leave)
   {
-    _highlightedButton = 0;
+    _highlightedButton = nullptr;
     pb->repaint(false);
   }
 
@@ -334,7 +334,7 @@ WebStyle::drawButton
   else
     p->setPen(contrastingForeground(g.mid(), g.button()));
 
-  p->setBrush(0 == fill ? NoBrush : *fill);
+  p->setBrush(fill ? *fill : NoBrush);
 
   drawFunkyRect(p, x, y, w, h, true);
 
@@ -828,7 +828,7 @@ WebStyle::drawComboButton
   p->save();
 
   p->setPen(NoPen);
-  p->setBrush(0 == fill ? g.brush(TQColorGroup::Background) : *fill);
+  p->setBrush(fill ? *fill : g.brush(TQColorGroup::Background));
   p->drawRect(x, y, w, h);
 
   if (enabled)
@@ -1108,7 +1108,7 @@ WebStyle::drawTDEToolBarButton
   {
     case Icon:
 
-      if (0 != pixmap)
+      if (pixmap)
         p->drawPixmap
           (
            x + (w - pixmap->width()) / 2,
@@ -1121,7 +1121,7 @@ WebStyle::drawTDEToolBarButton
 
     if (!btext.isNull())
       {
-        if (0 != font)
+        if (font)
           p->setFont(*font);
 
         p->setPen(textColour);
@@ -1141,7 +1141,7 @@ WebStyle::drawTDEToolBarButton
 
     case IconTextRight:
 
-      if (0 != pixmap)
+      if (pixmap)
         p->drawPixmap
           (
            x + 2,
@@ -1151,12 +1151,12 @@ WebStyle::drawTDEToolBarButton
 
       if (!btext.isNull())
       {
-        if (0 != font)
+        if (font)
           p->setFont(*font);
 
         p->setPen(textColour);
 
-        if (0 != pixmap)
+        if (pixmap)
         {
           int textLeft = pixmap->width() + 4;
 
@@ -1187,7 +1187,7 @@ WebStyle::drawTDEToolBarButton
 
     case IconTextBottom:
 
-      if (0 != pixmap)
+      if (pixmap)
         p->drawPixmap
           (
            x + (w - pixmap->width()) / 2,
@@ -1197,12 +1197,12 @@ WebStyle::drawTDEToolBarButton
 
       if (!btext.isNull())
       {
-        if (0 != font)
+        if (font)
           p->setFont(*font);
 
         p->setPen(textColour);
 
-        if (0 != pixmap)
+        if (pixmap)
         {
           int textTop = y + pixmap->height() + 4;
 
@@ -1325,7 +1325,7 @@ WebStyle::drawKProgressBlock
 {
   p->save();
 
-  p->setBrush(0 == fill ? NoBrush : *fill);
+  p->setBrush(fill ? *fill : NoBrush);
 
   p->fillRect(x, y, w, h, g.highlight());
 
@@ -1344,8 +1344,8 @@ WebStyle::drawFocusRect
 {
   p->save();
 
-  if (0 != pen)
-  p->setPen(0 == pen ? g.foreground() : *pen);
+  if (pen)
+    p->setPen(*pen);
   p->setBrush(NoBrush);
 
   if (atBorder)
@@ -1378,7 +1378,7 @@ WebStyle::drawPanel
 
   p->setPen(g.dark());
 
-  p->setBrush(0 == fill ? NoBrush : *fill);
+  p->setBrush(fill ? *fill : NoBrush);
 
   p->drawRect(x, y, w, h);
 
@@ -1402,7 +1402,7 @@ WebStyle::drawPopupPanel
 
   p->setPen(g.dark());
 
-  p->setBrush(0 == fill ? NoBrush : *fill);
+  p->setBrush(fill ? *fill : NoBrush);
 
   p->drawRect(x, y, w, h);
 
@@ -1514,7 +1514,7 @@ WebStyle::drawKickerHandle
 
   p->setPen(g.mid());
 
-  p->setBrush(0 == fill ? NoBrush : *fill);
+  p->setBrush(fill ? *fill : NoBrush);
 
   p->drawRect(x, y, w, h);
   
@@ -1537,7 +1537,7 @@ WebStyle::drawKickerAppletHandle
 
   p->setPen(g.mid());
 
-  p->setBrush(0 == fill ? NoBrush : *fill);
+  p->setBrush(fill ? *fill : NoBrush);
 
   p->drawRect(x, y, w, h);
   
@@ -1578,7 +1578,7 @@ WebStyle::drawKickerTaskButton
 
   p->drawRect(x, y, w, h);
 
-  if (text.isEmpty() && 0 == icon)
+  if (text.isEmpty() && !icon)
   {
     p->restore();
     return;
@@ -1590,7 +1590,7 @@ WebStyle::drawKickerTaskButton
 
   TQRect br(buttonRect(x, y, w, h));
 
-  if ((0 != icon) && !icon->isNull())
+  if (icon && !icon->isNull())
   {
     int dx = (pxWidth - icon->width())  / 2;
     int dy = (h - icon->height())       / 2;
@@ -1666,12 +1666,12 @@ WebStyle::popupMenuItemHeight(bool, TQMenuItem * i, const TQFontMetrics & fm)
 
   int h = 0;
 
-  if (0 != i->pixmap())
+  if (i->pixmap())
   {
     h = i->pixmap()->height();
   }
 
-  if (0 != i->iconSet())
+  if (i->iconSet())
   {
     h = TQMAX
       (

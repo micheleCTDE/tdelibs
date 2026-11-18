@@ -89,7 +89,7 @@ class TDEUI_EXPORT TDEActionSelector : public TQWidget {
   TQ_PROPERTY( bool showUpDownButtons READ showUpDownButtons WRITE setShowUpDownButtons )
 
 public:
-  TDEActionSelector( TQWidget *parent=0, const char *name=0 );
+  TDEActionSelector( TQWidget *parent=nullptr, const char *name=nullptr );
   ~TDEActionSelector();
 
   /**

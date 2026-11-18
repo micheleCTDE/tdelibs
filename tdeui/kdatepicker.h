@@ -59,9 +59,9 @@ public:
   /** The usual constructor.  The given date will be displayed
    * initially.
    **/
-  KDatePicker(TQWidget *parent=0,
+  KDatePicker(TQWidget *parent=nullptr,
 	      TQDate=TQDate::currentDate(),
-	      const char *name=0);
+	      const char *name=nullptr);
 
   /** The usual constructor.  The given date will be displayed
    * initially.

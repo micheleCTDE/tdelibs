@@ -47,7 +47,7 @@
 class KComboBox::KComboBoxPrivate
 {
 public:
-    KComboBoxPrivate() : klineEdit(0L)
+    KComboBoxPrivate() : klineEdit(nullptr)
     {
     }
     ~KComboBoxPrivate()
@@ -230,7 +230,7 @@ TDECompletionBox * KComboBox::completionBox( bool create )
 {
     if ( d->klineEdit )
         return d->klineEdit->completionBox( create );
-    return 0;
+    return nullptr;
 }
 
 // TQWidget::create() turns off mouse-Tracking which would break auto-hiding
@@ -337,7 +337,7 @@ void KComboBox::lineEditDeleted()
 
     // is it our delegate, that is destroyed?
     if ( base == delegate() )
-        setDelegate( 0L );
+        setDelegate( nullptr );
 }
 
 
@@ -383,7 +383,7 @@ void KHistoryCombo::init( bool useCompletion )
     setInsertionPolicy( NoInsertion );
     myIterateIndex = -1;
     myRotated = false;
-    myPixProvider = 0L;
+    myPixProvider = nullptr;
 
     // obey HISTCONTROL setting
     TQCString histControl = getenv("HISTCONTROL");
@@ -729,7 +729,7 @@ void KHistoryComboEditor::virtual_hook( int id, void* data )
 KHistoryComboEditor::KHistoryComboEditor( const TQStringList& entries, TQWidget *parent )
 : KDialogBase( parent, "khistorycomboeditor", true, i18n( "History Editor" ),
     KDialogBase::Close | KDialogBase::User1, KDialogBase::User1, true,
-    KGuiItem( i18n( "&Delete Entry" ), "edit-delete") ), d(0)
+    KGuiItem( i18n( "&Delete Entry" ), "edit-delete") ), d(nullptr)
 {
     TQVBox* box = new TQVBox( this );
     box->setSpacing( KDialog::spacingHint() );

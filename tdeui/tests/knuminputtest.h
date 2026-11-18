@@ -11,7 +11,7 @@ class TopLevel : public TQWidget
     TQ_OBJECT
 public:
 
-    TopLevel( TQWidget *parent=0, const char *name=0 );
+    TopLevel( TQWidget *parent=nullptr, const char *name=nullptr );
 protected:
     KIntNumInput* i1, *i2, *i3, *i4, *i5, *i6, *i7;
     KDoubleNumInput* d1, *d2, *d3, *d4, *d5, *d6, *d7;

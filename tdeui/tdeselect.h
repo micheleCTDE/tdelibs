@@ -51,7 +51,7 @@ public:
    * Constructs a two-dimensional selector widget which
    * has a value range of [0..100] in both directions.
    */
-  KXYSelector( TQWidget *parent=0, const char *name=0 );
+  KXYSelector( TQWidget *parent=nullptr, const char *name=nullptr );
   /**
    * Destructs the widget.
    */
@@ -167,12 +167,12 @@ public:
   /**
    * Constructs a horizontal one-dimensional selection widget.
    */
-  TDESelector( TQWidget *parent=0, const char *name=0 );
+  TDESelector( TQWidget *parent=nullptr, const char *name=nullptr );
   /**
    * Constructs a one-dimensional selection widget with
    * a given orientation.
    */
-  TDESelector( Orientation o, TQWidget *parent = 0L, const char *name = 0L );
+  TDESelector( Orientation o, TQWidget *parent = nullptr, const char *name = nullptr );
   /*
    * Destructs the widget.
    */
@@ -304,12 +304,12 @@ public:
    * Constructs a horizontal color selector which
    * contains a gradient between white and black.
    */
-  KGradientSelector( TQWidget *parent=0, const char *name=0 );
+  KGradientSelector( TQWidget *parent=nullptr, const char *name=nullptr );
   /**
    * Constructs a colors selector with orientation o which
    * contains a gradient between white and black.
    */
-  KGradientSelector( Orientation o, TQWidget *parent=0, const char *name=0 );
+  KGradientSelector( Orientation o, TQWidget *parent=nullptr, const char *name=nullptr );
   /**
    * Destructs the widget.
    */

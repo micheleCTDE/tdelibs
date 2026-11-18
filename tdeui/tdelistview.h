@@ -147,7 +147,7 @@ public:
    * The parameters @p parent and @p name are handled by
    * TQListView, as usual.
    */
-  TDEListView (TQWidget *parent = 0, const char *name = 0);
+  TDEListView (TQWidget *parent = nullptr, const char *name = nullptr);
 
   /**
    * Destructor.

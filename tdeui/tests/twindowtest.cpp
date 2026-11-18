@@ -244,7 +244,7 @@ setAutoSaveSettings();
     completions->insertItem("/vmlinuz :-)");
 
     connect (completions, TQ_SIGNAL(activated(int)), this, TQ_SLOT(slotCompletionsMenu(int)));
-    pr = 0;
+    pr = nullptr;
 }
 /***********************************/
 /*  Now slots for toolbar actions  */
@@ -268,7 +268,7 @@ void testWindow::slotNew()
 }
 void testWindow::slotOpen()
 {
-  if (pr == 0)
+  if (!pr)
     pr = new TQProgressBar (statusBar);
 //  statusBar->message(pr);
   timer = new TQTimer (pr);
@@ -285,7 +285,7 @@ void testWindow::slotGoGoGoo()
     timer->stop();
     statusBar->clear();
     delete pr;
-    pr = 0;
+    pr = nullptr;
   }
 }
 
@@ -509,7 +509,7 @@ int main( int argc, char *argv[] )
 
     myApp->setMainWidget(test);
 
-    i = TQMessageBox::information(0, "Select", "Select type of mainwidget",
+    i = TQMessageBox::information(nullptr, "Select", "Select type of mainwidget",
                              "Fixed", "Y-fixed", "Resizable");
     if (i == 0)
         test->beFixed();

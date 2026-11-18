@@ -77,9 +77,9 @@ public:
     TQPtrList<TQDockWindow> hiddenDockWindows;
 };
 
-TQPtrList<TDEMainWindow>* TDEMainWindow::memberList = 0L;
+TQPtrList<TDEMainWindow>* TDEMainWindow::memberList = nullptr;
 static bool no_query_exit = false;
-static KMWSessionManaged* ksm = 0;
+static KMWSessionManaged* ksm = nullptr;
 static KStaticDeleter<KMWSessionManaged> ksmd;
 
 class KMWSessionManaged : public KSessionManaged
@@ -145,7 +145,7 @@ public:
             if (canceled)
                return false;
 
-            TDEMainWindow* last = 0;
+            TDEMainWindow* last = nullptr;
             for (it.toFirst(); it.current() && !canceled; ++it){
                 TDEMainWindow *window = *it;
                 if ( !window->testWState( TQt::WState_ForceHide ) ) {
@@ -166,13 +166,13 @@ public:
 static bool being_first = true;
 
 TDEMainWindow::TDEMainWindow( TQWidget* parent, const char *name, WFlags f )
-    : TQMainWindow( parent, name, f ), KXMLGUIBuilder( this ), helpMenu2( 0 ), factory_( 0 )
+    : TQMainWindow( parent, name, f ), KXMLGUIBuilder( this ), helpMenu2( nullptr ), factory_( nullptr )
 {
     initTDEMainWindow(name, 0);
 }
 
 TDEMainWindow::TDEMainWindow( int cflags, TQWidget* parent, const char *name, WFlags f )
-    : TQMainWindow( parent, name, f ), KXMLGUIBuilder( this ), helpMenu2( 0 ), factory_( 0 )
+    : TQMainWindow( parent, name, f ), KXMLGUIBuilder( this ), helpMenu2( nullptr ), factory_( nullptr )
 {
     initTDEMainWindow(name, cflags);
 }
@@ -181,7 +181,7 @@ void TDEMainWindow::initTDEMainWindow(const char *name, int cflags)
 {
     KWhatsThisManager::init ();
     setDockMenuEnabled( false );
-    mHelpMenu = 0;
+    mHelpMenu = nullptr;
     tdeApp->setTopWidget( this );
     actionCollection()->setWidget( this );
     connect(tdeApp, TQ_SIGNAL(shutDown()), this, TQ_SLOT(shuttingDown()));
@@ -217,7 +217,7 @@ void TDEMainWindow::initTDEMainWindow(const char *name, int cflags)
         TQWidgetListIt it( *list );
         bool found = false;
         for( TQWidget* w = it.current();
-             w != NULL;
+             w != nullptr;
              ++it, w = it.current())
             if( w != this && w->name() == s )
                 {
@@ -240,9 +240,9 @@ void TDEMainWindow::initTDEMainWindow(const char *name, int cflags)
     d->autoSaveSettings = false;
     d->autoSaveWindowSize = true; // for compatibility
     d->tdeaccel = actionCollection()->tdeaccel();
-    d->toolBarHandler = 0;
-    d->settingsTimer = 0;
-    d->showStatusBarAction = NULL;
+    d->toolBarHandler = nullptr;
+    d->settingsTimer = nullptr;
+    d->showStatusBarAction = nullptr;
     d->shuttingDown = false;
     if ((d->care_about_geometry = being_first)) {
         being_first = false;
@@ -254,7 +254,7 @@ void TDEMainWindow::initTDEMainWindow(const char *name, int cflags)
 
     setCaption( tdeApp->caption() );
     if ( cflags & NoDCOPObject)
-        d->m_interface = 0;
+        d->m_interface = nullptr;
     else
         d->m_interface = new TDEMainWindowInterface(this);
 
@@ -273,7 +273,7 @@ void TDEMainWindow::initTDEMainWindow(const char *name, int cflags)
 TDEAction *TDEMainWindow::toolBarMenuAction()
 {
     if ( !d->toolBarHandler )
-	return 0;
+	return nullptr;
 
     return d->toolBarHandler->toolBarMenuAction();
 }
@@ -339,7 +339,7 @@ TDEPopupMenu* TDEMainWindow::helpMenu( const TQString &aboutAppText, bool showWh
             mHelpMenu = new KHelpMenu( this, aboutAppText, showWhatsThis );
 
         if ( !mHelpMenu )
-            return 0;
+            return nullptr;
         connect( mHelpMenu, TQ_SIGNAL( showAboutApplication() ),
                  this, TQ_SLOT( showAboutApplication() ) );
     }
@@ -755,7 +755,7 @@ void TDEMainWindow::saveMainWindowSettings(TDEConfig *config, const TQString &co
     }
 
     int n = 1; // Toolbar counter. toolbars are counted from 1,
-    TDEToolBar *toolbar = 0;
+    TDEToolBar *toolbar = nullptr;
     TQPtrListIterator<TDEToolBar> it( toolBarIterator() );
     while ( ( toolbar = it.current() ) ) {
         ++it;
@@ -793,7 +793,7 @@ void TDEMainWindow::setStandardToolBarMenuEnabled( bool enable )
             factory()->removeClient( d->toolBarHandler );
 
         delete d->toolBarHandler;
-        d->toolBarHandler = 0;
+        d->toolBarHandler = nullptr;
     }
 }
 
@@ -1128,10 +1128,10 @@ void TDEMainWindow::shuttingDown()
 
 KMenuBar *TDEMainWindow::internalMenuBar()
 {
-    TQObjectList *l = queryList( "KMenuBar", 0, false, false );
+    TQObjectList *l = queryList( "KMenuBar", nullptr, false, false );
     if ( !l || !l->first() ) {
         delete l;
-        return 0;
+        return nullptr;
     }
 
     KMenuBar *m = (KMenuBar*)l->first();
@@ -1141,10 +1141,10 @@ KMenuBar *TDEMainWindow::internalMenuBar()
 
 KStatusBar *TDEMainWindow::internalStatusBar()
 {
-    TQObjectList *l = queryList( "KStatusBar", 0, false, false );
+    TQObjectList *l = queryList( "KStatusBar", nullptr, false, false );
     if ( !l || !l->first() ) {
         delete l;
-        return 0;
+        return nullptr;
     }
 
     KStatusBar *s = (KStatusBar*)l->first();

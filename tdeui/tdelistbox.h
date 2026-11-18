@@ -42,7 +42,7 @@ class TDEUI_EXPORT TDEListBox : public TQListBox
     TQ_OBJECT
 
 public:
-  TDEListBox( TQWidget *parent = 0, const char *name = 0, WFlags f = 0 );
+  TDEListBox( TQWidget *parent = nullptr, const char *name = nullptr, WFlags f = 0 );
 
 signals:
 

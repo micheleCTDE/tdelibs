@@ -35,7 +35,7 @@
 class KDialogPreview : public KDialog
 {
 public:
-	KDialogPreview(TQWidget * parent = 0 , const char * name = 0/*, bool modal = false, WFlags f = 0*/);
+	KDialogPreview(TQWidget * parent = nullptr , const char * name = nullptr/*, bool modal = false, WFlags f = 0*/);
 };
 
 #endif

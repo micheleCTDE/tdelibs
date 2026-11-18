@@ -52,7 +52,7 @@ class TDEUI_EXPORT KTextBrowser : public TQTextBrowser
      * @param name Widget name.
      * @param notifyClick @p true causes signals to be emitted.
      */
-    KTextBrowser( TQWidget *parent=0, const char *name=0,
+    KTextBrowser( TQWidget *parent=nullptr, const char *name=nullptr,
 		  bool notifyClick=false );
 
     /**

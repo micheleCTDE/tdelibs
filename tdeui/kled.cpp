@@ -57,8 +57,8 @@ KLed::KLed(TQWidget *parent, const char *name)
   d = new KLed::KLedPrivate;
   d->dark_factor = 300;
   d->offcolor = col.dark(300);
-  d->off_map = 0;
-  d->on_map = 0;
+  d->off_map = nullptr;
+  d->on_map = nullptr;
 
   setColor(col);
 }
@@ -73,8 +73,8 @@ KLed::KLed(const TQColor& col, TQWidget *parent, const char *name)
   d = new KLed::KLedPrivate;
   d->dark_factor = 300;
   d->offcolor = col.dark(300);
-  d->off_map = 0;
-  d->on_map = 0;
+  d->off_map = nullptr;
+  d->on_map = nullptr;
 
   setColor(col);
   //setShape(Circular);
@@ -90,8 +90,8 @@ KLed::KLed(const TQColor& col, KLed::State state,
   d = new KLed::KLedPrivate;
   d->dark_factor = 300;
   d->offcolor = col.dark(300);
-  d->off_map = 0;
-  d->on_map = 0;
+  d->off_map = nullptr;
+  d->on_map = nullptr;
 
   //setShape(shape);
   setColor(col);
@@ -209,7 +209,7 @@ KLed::paintFlat() // paint a ROUND FLAT led lamp
 
 
     int scale = 3;
-    TQPixmap *tmpMap = 0;
+    TQPixmap *tmpMap = nullptr;
 
     width *= scale;
 
@@ -267,7 +267,7 @@ KLed::paintRound() // paint a ROUND RAISED led lamp
     int width = ensureRoundLed();
 
     int scale = 3;
-    TQPixmap *tmpMap = 0;
+    TQPixmap *tmpMap = nullptr;
 
     width *= scale;
 
@@ -363,7 +363,7 @@ KLed::paintSunken() // paint a ROUND SUNKEN led lamp
     int	width = ensureRoundLed();
 
     int scale = 3;
-    TQPixmap *tmpMap = 0;
+    TQPixmap *tmpMap = nullptr;
 
     width *= scale;
 
@@ -578,8 +578,8 @@ void
 KLed::setColor(const TQColor& col)
 {
   if(led_color!=col) {
-    if(d->on_map)  { delete d->on_map; d->on_map = 0; }
-    if(d->off_map) { delete d->off_map; d->off_map = 0; }
+    if(d->on_map)  { delete d->on_map; d->on_map = nullptr; }
+    if(d->off_map) { delete d->off_map; d->off_map = nullptr; }
     led_color = col;
     d->offcolor = col.dark(d->dark_factor);
     update();
@@ -590,8 +590,8 @@ void
 KLed::setOffColor(const TQColor& col)
 {
   if(led_off_color!=col) {
-    if(d->on_map)  { delete d->on_map; d->on_map = 0; }
-    if(d->off_map) { delete d->off_map; d->off_map = 0; }
+    if(d->on_map)  { delete d->on_map; d->on_map = nullptr; }
+    if(d->off_map) { delete d->off_map; d->off_map = nullptr; }
     d->offcolor = col;
     update();
   }

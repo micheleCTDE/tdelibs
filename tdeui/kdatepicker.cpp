@@ -52,7 +52,7 @@
 class KDatePicker::KDatePickerPrivate
 {
 public:
-    KDatePickerPrivate() : closeButton(0L), selectWeek(0L), todayButton(0), navigationLayout(0) {}
+    KDatePickerPrivate() : closeButton(nullptr), selectWeek(nullptr), todayButton(nullptr), navigationLayout(nullptr) {}
 
     void fillWeeksCombo(const TQDate &date);
 
@@ -518,7 +518,7 @@ KDatePicker::setFontSize(int s)
 void
 KDatePicker::setCloseButton( bool enable )
 {
-    if ( enable == (d->closeButton != 0L) )
+    if ( enable == (d->closeButton != nullptr) )
         return;
 
     if ( enable ) {
@@ -533,7 +533,7 @@ KDatePicker::setCloseButton( bool enable )
     }
     else {
         delete d->closeButton;
-        d->closeButton = 0L;
+        d->closeButton = nullptr;
     }
 
     updateGeometry();

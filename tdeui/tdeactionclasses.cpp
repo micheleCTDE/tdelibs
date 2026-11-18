@@ -63,7 +63,7 @@ public:
   TDEToggleActionPrivate()
   {
     m_checked = false;
-    m_checkedGuiItem = 0;
+    m_checkedGuiItem = nullptr;
   }
 
   bool m_checked;
@@ -342,7 +342,7 @@ public:
   {
     m_edit = false;
     m_menuAccelsEnabled = true;
-    m_menu = 0;
+    m_menu = nullptr;
     m_current = -1;
     m_comboWidth = -1;
     m_maxComboViewCount = -1;
@@ -434,7 +434,7 @@ TDESelectAction::~TDESelectAction()
 {
   assert(d);
   delete d->m_menu;
-  delete d; d = 0;
+  delete d; d = nullptr;
 }
 
 void TDESelectAction::setCurrentItem( int id )
@@ -488,7 +488,7 @@ TQPopupMenu* TDESelectAction::popupMenu() const
 	kdDebug(129) << "TDEAction::popupMenu()" << endl; // remove -- ellis
   if ( !d->m_menu )
   {
-    d->m_menu = new TDEPopupMenu(0L, "TDESelectAction::popupMenu()");
+    d->m_menu = new TDEPopupMenu(nullptr, "TDESelectAction::popupMenu()");
     setupMenu();
     if ( d->m_current >= 0 )
       d->m_menu->setItemChecked( d->m_current, true );
@@ -907,7 +907,7 @@ TDEListAction::TDEListAction( TQObject* parent, const char* name )
 
 TDEListAction::~TDEListAction()
 {
-  delete d; d = 0;
+  delete d; d = nullptr;
 }
 
 void TDEListAction::setCurrentItem( int index )
@@ -936,7 +936,7 @@ public:
   TDERecentFilesActionPrivate()
   {
     m_maxItems = 0;
-    m_popup = 0;
+    m_popup = nullptr;
   }
   uint m_maxItems;
   TDEPopupMenu *m_popup;
@@ -1063,7 +1063,7 @@ void TDERecentFilesAction::init()
 TDERecentFilesAction::~TDERecentFilesAction()
 {
   delete d->m_popup;
-  delete d; d = 0;
+  delete d; d = nullptr;
 }
 
 uint TDERecentFilesAction::maxItems() const
@@ -1458,7 +1458,7 @@ TDEFontAction::TDEFontAction( TQObject* parent, const char* name )
 TDEFontAction::~TDEFontAction()
 {
     delete d;
-    d = 0;
+    d = nullptr;
 }
 
 /*
@@ -1504,15 +1504,15 @@ void TDEFontAction::setFont( const TQString &family )
 
     // nothing matched yet, try a fontconfig reverse lookup and
     // check again to solve an alias
-    FcPattern *pattern = NULL;
-    FcConfig *config = NULL;
+    FcPattern *pattern = nullptr;
+    FcConfig *config = nullptr;
     FcResult result;
     TQString realFamily;
     TQRegExp regExp("[-:]");
     pattern = FcNameParse( (unsigned char*) family.ascii() );
     FcDefaultSubstitute(pattern);
     FcConfigSubstitute (config, pattern, FcMatchPattern);
-    pattern = FcFontMatch(NULL, pattern, &result);
+    pattern = FcFontMatch(nullptr, pattern, &result);
     realFamily = (char*)FcNameUnparse(pattern);
     realFamily.remove(realFamily.find(regExp), realFamily.length());
 
@@ -1618,7 +1618,7 @@ TDEFontSizeAction::TDEFontSizeAction( TQObject* parent, const char* name )
 TDEFontSizeAction::~TDEFontSizeAction()
 {
     delete d;
-    d = 0;
+    d = nullptr;
 }
 
 void TDEFontSizeAction::init()
@@ -1702,13 +1702,13 @@ class TDEActionMenu::TDEActionMenuPrivate
 public:
   TDEActionMenuPrivate()
   {
-    m_popup = new TDEPopupMenu(0L,"TDEActionMenu::TDEActionMenuPrivate");
+    m_popup = new TDEPopupMenu(nullptr,"TDEActionMenu::TDEActionMenuPrivate");
     m_delayed = true;
     m_stickyMenu = true;
   }
   ~TDEActionMenuPrivate()
   {
-    delete m_popup; m_popup = 0;
+    delete m_popup; m_popup = nullptr;
   }
   TDEPopupMenu *m_popup;
   bool m_delayed;
@@ -1750,7 +1750,7 @@ TDEActionMenu::~TDEActionMenu()
 {
     unplugAll();
     kdDebug(129) << "TDEActionMenu::~TDEActionMenu()" << endl; // ellis
-    delete d; d = 0;
+    delete d; d = nullptr;
 }
 
 void TDEActionMenu::popup( const TQPoint& global )
@@ -1886,7 +1886,7 @@ TDEToolBarPopupAction::TDEToolBarPopupAction( const TQString& text,
                                           TQObject* parent, const char* name )
   : TDEAction( text, icon, cut, parent, name )
 {
-  m_popup = 0;
+  m_popup = nullptr;
   m_delayed = true;
   m_stickyMenu = true;
 }
@@ -1899,7 +1899,7 @@ TDEToolBarPopupAction::TDEToolBarPopupAction( const TQString& text,
                                           const char* name )
   : TDEAction( text, icon, cut, receiver, slot, parent, name )
 {
-  m_popup = 0;
+  m_popup = nullptr;
   m_delayed = true;
   m_stickyMenu = true;
 }
@@ -1911,7 +1911,7 @@ TDEToolBarPopupAction::TDEToolBarPopupAction( const KGuiItem& item,
                                           const char* name )
   : TDEAction( item, cut, receiver, slot, parent, name )
 {
-  m_popup = 0;
+  m_popup = nullptr;
   m_delayed = true;
   m_stickyMenu = true;
 }
@@ -2001,7 +2001,7 @@ TDEToggleToolBarAction::TDEToggleToolBarAction( const char* toolBarName,
          const TQString& text, TDEActionCollection* parent, const char* name )
   : TDEToggleAction( text, TDEShortcut(), parent, name )
   , m_toolBarName( toolBarName )
-  , m_toolBar( 0L )
+  , m_toolBar( nullptr )
 {
 }
 
@@ -2068,7 +2068,7 @@ TDEToggleFullScreenAction::TDEToggleFullScreenAction( const TDEShortcut &cut,
                              TQObject* parent, TQWidget* window,
                              const char* name )
   : TDEToggleAction( TQString::null, cut, receiver, slot, parent, name ),
-    window( NULL )
+    window( nullptr )
 {
   setWindow( window );
 }
@@ -2188,7 +2188,7 @@ void KWidgetAction::unplug( TQWidget *w )
   if ( toolBar == w )
   {
       disconnect( toolBar, TQ_SIGNAL( toolbarDestroyed() ), this, TQ_SLOT( slotToolbarDestroyed() ) );
-      m_widget->reparent( 0L, TQPoint(), false /*showIt*/ );
+      m_widget->reparent( nullptr, TQPoint(), false /*showIt*/ );
   }
   TDEAction::unplug( w );
 }
@@ -2201,7 +2201,7 @@ void KWidgetAction::slotToolbarDestroyed()
     return;
 
   // Don't let a toolbar being destroyed, delete my widget.
-  m_widget->reparent( 0L, TQPoint(), false /*showIt*/ );
+  m_widget->reparent( nullptr, TQPoint(), false /*showIt*/ );
 }
 
 ////////

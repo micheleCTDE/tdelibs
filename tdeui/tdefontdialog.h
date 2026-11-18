@@ -105,11 +105,11 @@ public:
    *        *sizeIsRelativeState, user choice may be retrieved by
    *        calling sizeIsRelative().
    */
-  TDEFontChooser(TQWidget *parent = 0L, const char *name = 0L,
+  TDEFontChooser(TQWidget *parent = nullptr, const char *name = nullptr,
 	       bool onlyFixed = false,
 	       const TQStringList &fontList = TQStringList(),
 	       bool makeFrame = true, int visibleListSize=8,
-               bool diff = false, TQButton::ToggleState *sizeIsRelativeState = 0L );
+               bool diff = false, TQButton::ToggleState *sizeIsRelativeState = nullptr );
 
   /**
    * Destructs the font chooser.
@@ -372,11 +372,11 @@ public:
    *        calling sizeIsRelative().
    *
    */
-  TDEFontDialog( TQWidget *parent = 0L, const char *name = 0,
+  TDEFontDialog( TQWidget *parent = nullptr, const char *name = nullptr,
 	       bool onlyFixed = false, bool modal = false,
 	       const TQStringList &fontlist = TQStringList(),
 	       bool makeFrame = true, bool diff = false,
-               TQButton::ToggleState *sizeIsRelativeState = 0L );
+               TQButton::ToggleState *sizeIsRelativeState = nullptr );
 
   /**
    * Sets the currently selected font in the dialog.
@@ -429,8 +429,8 @@ public:
    * @return TQDialog::result().
    */
   static int getFont( TQFont &theFont, bool onlyFixed = false,
-		      TQWidget *parent = 0L, bool makeFrame = true,
-                      TQButton::ToggleState *sizeIsRelativeState = 0L );
+		      TQWidget *parent = nullptr, bool makeFrame = true,
+                      TQButton::ToggleState *sizeIsRelativeState = nullptr );
 
   /**
    * Creates a modal font difference dialog, lets the user choose a selection
@@ -465,8 +465,8 @@ public:
    * @returns TQDialog::result().
    */
   static int getFontDiff( TQFont &theFont, int &diffFlags, bool onlyFixed = false,
-		      TQWidget *parent = 0L, bool makeFrame = true,
-                      TQButton::ToggleState *sizeIsRelativeState = 0L );
+		      TQWidget *parent = nullptr, bool makeFrame = true,
+                      TQButton::ToggleState *sizeIsRelativeState = nullptr );
 
   /**
    * When you are not only interested in the font selected, but also
@@ -488,9 +488,9 @@ public:
    * @return The result of the dialog.
    */
   static int getFontAndText( TQFont &theFont, TQString &theString,
-			     bool onlyFixed = false, TQWidget *parent = 0L,
+			     bool onlyFixed = false, TQWidget *parent = nullptr,
 			     bool makeFrame = true,
-                             TQButton::ToggleState *sizeIsRelativeState = 0L );
+                             TQButton::ToggleState *sizeIsRelativeState = nullptr );
 
 signals:
   /**

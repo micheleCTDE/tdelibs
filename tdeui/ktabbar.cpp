@@ -35,7 +35,7 @@
 
 KTabBar::KTabBar( TQWidget *parent, const char *name )
     : TQTabBar( parent, name ), mReorderStartTab( -1 ), mReorderPreviousTab( -1 ),
-      mHoverCloseButtonTab( 0 ), mDragSwitchTab( 0 ), mHoverCloseButton( 0 ),
+      mHoverCloseButtonTab( nullptr ), mDragSwitchTab( nullptr ), mHoverCloseButton( nullptr ),
       mHoverCloseButtonEnabled( false ), mHoverCloseButtonDelayed( true ),
       mTabReorderingEnabled( false ), mTabCloseActivatePrevious( false )
 {
@@ -120,7 +120,7 @@ void KTabBar::mouseMoveEvent( TQMouseEvent *e )
         TQTab *tab = selectTab( e->pos() );
         if ( mDragSwitchTab && tab != mDragSwitchTab ) {
           mActivateDragSwitchTabTimer->stop();
-          mDragSwitchTab = 0;
+          mDragSwitchTab = nullptr;
         }
 
         int delay = TDEGlobalSettings::dndEventDelay();
@@ -187,7 +187,7 @@ void KTabBar::mouseMoveEvent( TQMouseEvent *e )
                         return;
                     mEnableCloseButtonTimer->stop();
                     mHoverCloseButton->deleteLater();
-                    mHoverCloseButton = 0;
+                    mHoverCloseButton = nullptr;
                 }
 
                 mHoverCloseButton = new TQPushButton( this );
@@ -208,7 +208,7 @@ void KTabBar::mouseMoveEvent( TQMouseEvent *e )
         if ( mHoverCloseButton ) {
             mEnableCloseButtonTimer->stop();
             mHoverCloseButton->deleteLater();
-            mHoverCloseButton = 0;
+            mHoverCloseButton = nullptr;
         }
     }
 
@@ -225,7 +225,7 @@ void KTabBar::activateDragSwitchTab()
     TQTab *tab = selectTab( mapFromGlobal( TQCursor::pos() ) );
     if ( tab && mDragSwitchTab == tab )
     setCurrentTab( mDragSwitchTab );
-    mDragSwitchTab = 0;
+    mDragSwitchTab = nullptr;
 }
 
 void KTabBar::mouseReleaseEvent( TQMouseEvent *e )
@@ -272,7 +272,7 @@ void KTabBar::dropEvent( TQDropEvent *e )
     TQTab *tab = selectTab( e->pos() );
     if( tab ) {
         mActivateDragSwitchTabTimer->stop();
-        mDragSwitchTab = 0;
+        mDragSwitchTab = nullptr;
         emit( receivedDropEvent( indexOf( tab->identifier() ) , e ) );
         return;
     }
@@ -428,10 +428,10 @@ void KTabBar::onLayoutChange()
 {
     mEnableCloseButtonTimer->stop();
     delete mHoverCloseButton;
-    mHoverCloseButton = 0;
-    mHoverCloseButtonTab = 0;
+    mHoverCloseButton = nullptr;
+    mHoverCloseButtonTab = nullptr;
     mActivateDragSwitchTabTimer->stop();
-    mDragSwitchTab = 0;
+    mDragSwitchTab = nullptr;
 }
 
 #include "ktabbar.moc"

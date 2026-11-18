@@ -105,7 +105,7 @@ void KIntValidator::fixup ( TQString &str ) const
   if (! _min && ! _max)
     return;
 
-  val = str.toInt(0, _base);
+  val = str.toInt(nullptr, _base);
 
   if (val < _min) val = _min;
   if (val > _max) val = _max;
@@ -298,14 +298,14 @@ public:
 };
 
 KDoubleValidator::KDoubleValidator( TQObject * parent, const char * name )
-  : TQDoubleValidator( parent, name ), d( 0 )
+  : TQDoubleValidator( parent, name ), d( nullptr )
 {
   d = new Private();
 }
 
 KDoubleValidator::KDoubleValidator( double bottom, double top, int decimals,
 				    TQObject * parent, const char * name )
-  : TQDoubleValidator( bottom, top, decimals, parent, name ), d( 0 )
+  : TQDoubleValidator( bottom, top, decimals, parent, name ), d( nullptr )
 {
   d = new Private();
 }

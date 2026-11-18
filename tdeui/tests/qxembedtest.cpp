@@ -25,7 +25,7 @@ main(int argc, char**argv)
 
   TQApplication a(argc,argv);
 
-  TQWidget *main = new TQVBox(NULL,"main",TQt::WDestructiveClose);
+  TQWidget *main = new TQVBox(nullptr,"main",TQt::WDestructiveClose);
   TQWidget *top = new TQHBox(main);
   TQPushButton *quit = new TQPushButton("Quit", top);
   TQObject::connect( quit, TQ_SIGNAL(clicked()), main, TQ_SLOT(close()) );
@@ -36,7 +36,7 @@ main(int argc, char**argv)
   a.setMainWidget(main);  
   main->show();
   
-  WId wid = strtol(argv[1], NULL, 0);
+  WId wid = strtol(argv[1], nullptr, 0);
   if (! wid)
     wid = windowWithName(argv[1]);
   if (! wid)

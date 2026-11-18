@@ -10,7 +10,7 @@
 #include "ktabwidgettest.h"
 
 Test::Test( TQWidget* parent, const char *name )
-  :TQVBox( parent, name ), mChange(0), mLeftWidget(0), mRightWidget(0),
+  :TQVBox( parent, name ), mChange(0), mLeftWidget(nullptr), mRightWidget(nullptr),
   mLeftPopup( false ), mRightPopup( false ), mTabbarContextPopup( false ), mContextPopup( false )
 
 {
@@ -167,7 +167,7 @@ void Test::toggleLeftPopup(bool state)
     mLeftWidget->setPopup(mLeftPopup);
   }
   else
-    mLeftWidget->setPopup(0);
+    mLeftWidget->setPopup(nullptr);
 }
 
 void Test::leftPopupActivated(int item)
@@ -217,7 +217,7 @@ void Test::toggleRightPopup(bool state)
     mRightWidget->setPopup(mRightPopup);
   }
   else
-    mRightWidget->setPopup(0);
+    mRightWidget->setPopup(nullptr);
 }
 
 void Test::rightPopupActivated(int item)
@@ -287,7 +287,7 @@ void Test::contextMenuActivated(int item)
     case 4: mWidget->showPage( mContextWidget );
   }
   delete mContextPopup;
-  mContextPopup = 0;
+  mContextPopup = nullptr;
 }
 
 void Test::tabbarContextMenu(const TQPoint &p)
@@ -315,7 +315,7 @@ void Test::tabbarContextMenuActivated(int item)
     case 2: mTabsBottom->toggle();
   }
   delete mTabbarContextPopup;
-  mTabbarContextPopup = 0;
+  mTabbarContextPopup = nullptr;
 }
 
 void Test::mouseDoubleClick(TQWidget *w)

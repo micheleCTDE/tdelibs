@@ -142,7 +142,7 @@ public:
    */
   KEditToolbar(TDEActionCollection *collection,
                const TQString& xmlfile = TQString::null, bool global = true,
-			   TQWidget* parent = 0, const char* name = 0);
+			   TQWidget* parent = nullptr, const char* name = nullptr);
 
   //KDE 4.0: merge the two constructors
   /* Constructor for apps that do not use components, which has an extra argument
@@ -158,7 +158,7 @@ public:
    */
   KEditToolbar(const TQString& defaultToolbar, TDEActionCollection *collection,
                const TQString& xmlfile = TQString::null, bool global = true,
-               TQWidget* parent = 0, const char* name = 0);
+               TQWidget* parent = nullptr, const char* name = nullptr);
   /**
    * Constructor for KParts based apps.
    *
@@ -182,7 +182,7 @@ public:
    * This works, but only _if_ setting conserveMemory to false when calling
    * TDEMainWindow::createGUI()! If not, use the other KEditToolbar constructor.
    */
-  KEditToolbar(KXMLGUIFactory* factory, TQWidget* parent = 0, const char* name = 0);
+  KEditToolbar(KXMLGUIFactory* factory, TQWidget* parent = nullptr, const char* name = nullptr);
 
   //KDE 4.0: merge the two constructors
   /** Constructor for KParts based apps, which has an extra argument
@@ -195,7 +195,7 @@ public:
    * @since 3.2
    */
   KEditToolbar(const TQString& defaultToolbar, KXMLGUIFactory* factory,
-               TQWidget* parent = 0, const char* name = 0);
+               TQWidget* parent = nullptr, const char* name = nullptr);
 
   /// destructor
   ~KEditToolbar();
@@ -301,7 +301,7 @@ public:
    */
   KEditToolbarWidget(TDEActionCollection *collection,
                      const TQString& xmlfile = TQString::null,
-                     bool global = true, TQWidget *parent = 0L);
+                     bool global = true, TQWidget *parent = nullptr);
 
    //KDE 4.0: merge the two constructors
    /* Same as above, with an extra agrument specifying the toolbar to be shown.
@@ -318,7 +318,7 @@ public:
                      TDEActionCollection *collection,
                      const TQString& file = TQString::null,
                      bool global = true,
-                     TQWidget *parent = 0L);
+                     TQWidget *parent = nullptr);
 
   /**
    * Constructor for KParts based apps.
@@ -340,7 +340,7 @@ public:
    * @param factory Your application's factory object
    * @param parent This widget's parent
    */
-  KEditToolbarWidget(KXMLGUIFactory* factory, TQWidget *parent = 0L);
+  KEditToolbarWidget(KXMLGUIFactory* factory, TQWidget *parent = nullptr);
 
    //KDE 4.0: merge the two constructors
    /* Same as above, with an extra agrument specifying the toolbar to be shown.
@@ -353,7 +353,7 @@ public:
    */
   KEditToolbarWidget(const TQString& defaultToolbar,
                      KXMLGUIFactory* factory,
-                     TQWidget *parent = 0L);
+                     TQWidget *parent = nullptr);
 
   /**
    * Destructor.  Note that any changes done in this widget will

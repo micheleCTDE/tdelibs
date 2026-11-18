@@ -46,7 +46,7 @@ public:
     /**
      * Constructs a password input widget using the user's global "echo mode" setting.
      */
-    KPasswordEdit(TQWidget *parent=0, const char *name=0);
+    KPasswordEdit(TQWidget *parent=nullptr, const char *name=nullptr);
     // KDE4: either of the two must go! add default values for parameters
 
     /**
@@ -185,7 +185,7 @@ public:
      * @since 3.0
      */
     KPasswordDialog(Types type, bool enableKeep, int extraBttn,
-                    TQWidget *parent=0, const char *name=0);
+                    TQWidget *parent=nullptr, const char *name=nullptr);
 
     /**
      * @deprecated Variant of the previous constructor without the
@@ -212,7 +212,7 @@ public:
      * @since 3.3
      */
     KPasswordDialog(Types type, bool enableKeep, int extraBttn, const TQString& iconName,
-                    TQWidget *parent = 0, const char *name = 0);
+                    TQWidget *parent = nullptr, const char *name = nullptr);
 
     /**
      * Destructs the password dialog.
@@ -345,7 +345,7 @@ public:
      * is shown and the result is stored in *keep.
      * @return Result code: Accepted or Rejected.
      */
-    static int getPassword(TQString &password, TQString prompt, int *keep=0L);
+    static int getPassword(TQString &password, TQString prompt, int *keep=nullptr);
 
     /**
      * Pops up the dialog, asks the user for a password and returns it. The

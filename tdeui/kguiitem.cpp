@@ -93,7 +93,7 @@ KGuiItem::KGuiItem( const TQString &text,    const TQIconSet &iconSet,
 }
 
 KGuiItem::KGuiItem( const KGuiItem &rhs )
-    : d( 0 )
+    : d( nullptr )
 {
     ( *this ) = rhs;
 }

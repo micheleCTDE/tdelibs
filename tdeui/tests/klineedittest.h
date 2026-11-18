@@ -14,7 +14,7 @@ class KLineEditTest : public TQWidget
     TQ_OBJECT
 
 public:
-   KLineEditTest( TQWidget *parent=0, const char *name=0 );
+   KLineEditTest( TQWidget *parent=nullptr, const char *name=nullptr );
    ~KLineEditTest();
    KLineEdit* lineEdit() const { return m_lineedit; }
 

@@ -33,7 +33,7 @@ class TDE_DEPRECATED KDockWindow : public KSystemTray
 {
     TQ_OBJECT
 public:
-    KDockWindow( TQWidget* parent = 0, const char* name  = 0 )
+    KDockWindow( TQWidget* parent = nullptr, const char* name  = nullptr )
 	: KSystemTray( parent, name ) {}
     ~KDockWindow() {}
 };

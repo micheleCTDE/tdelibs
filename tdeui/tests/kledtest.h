@@ -37,7 +37,7 @@ protected:
 
 public:
 
-  KLedTest(TQWidget* parent=0);
+  KLedTest(TQWidget* parent=nullptr);
   ~KLedTest();
 
   bool kled_round;

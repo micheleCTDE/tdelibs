@@ -15,7 +15,7 @@
 class ExampleWidget : public QLabel
 {
 public:
-    ExampleWidget( TQWidget *parent = 0, const char *name = 0 );
+    ExampleWidget( TQWidget *parent = nullptr, const char *name = nullptr );
 };
 
 ExampleWidget::ExampleWidget( TQWidget *parent, const char *name )
@@ -43,7 +43,7 @@ ExampleWidget::ExampleWidget( TQWidget *parent, const char *name )
 class Foo: public QDialog
 {
  public:
-   Foo() : TQDialog(0, "foo", true) { resize(200,200); new TQLabel("Hello World", this); show(); }
+   Foo() : TQDialog(nullptr, "foo", true) { resize(200,200); new TQLabel("Hello World", this); show(); }
 };
 
 void showResult(int test, int i)
@@ -80,27 +80,27 @@ case 1:
                 "You are about to <Print>.\n"
 		"Are you sure?",
                 "Print", TQString::fromLatin1("&Print"), "dontask", false);
-  i = KMessageBox::warningContinueCancel(0, 
+  i = KMessageBox::warningContinueCancel(nullptr,
                 "You are about to <Print>.\n"
 		"Are you sure?",
                 "Print", TQString::fromLatin1("&Print"), "dontask", KMessageBox::AllowLink);
-  i = KMessageBox::questionYesNo(0, "<p>Do you have a printer? thisisaverylongdkldhklghklghklashgkllasghkdlsghkldfghklsabla bla bbla bla. It also has <a href=http://www.kde.org>this URL</a>.</p>",
+  i = KMessageBox::questionYesNo(nullptr, "<p>Do you have a printer? thisisaverylongdkldhklghklghklashgkllasghkdlsghkldfghklsabla bla bbla bla. It also has <a href=http://www.kde.org>this URL</a>.</p>",
   	TQString("Bla"), TQString("Yes"), TQString("No"), "bla", KMessageBox::AllowLink);
   break;
 
 case 2:
-  i = KMessageBox::questionYesNo(0, "Do you have a printer?",
+  i = KMessageBox::questionYesNo(nullptr, "Do you have a printer?",
 				 TQString("Printer setup"), TQString::null);
   break;
 
 case 3:
-  i = KMessageBox::questionYesNo(0,
+  i = KMessageBox::questionYesNo(nullptr,
                 "Does your printer support color or only black and white?",
                 "Printer setup", TQString::fromLatin1("&Color"), TQString::fromLatin1("&Black & White"));
   break;
 
 case 4:
-  i = KMessageBox::warningYesNo(0, 
+  i = KMessageBox::warningYesNo(nullptr,
                                "KDVI could not locate the program 'dvipdfm' on your computer. That program is "
 			       "absolutely needed by the export function. You can, however, convert "
 			       "the DVI-file to PDF using the print function of KDVI, but that will often "
@@ -114,39 +114,39 @@ case 4:
 
 
 case 5:
-  i = KMessageBox::warningYesNo(0, "Your printer has been added.\n"
+  i = KMessageBox::warningYesNo(nullptr, "Your printer has been added.\n"
 		"Do you want to update your configuration?",
                 "Printer Setup");
   break;
 
 case 6:
-  i = KMessageBox::warningContinueCancel(0, 
+  i = KMessageBox::warningContinueCancel(nullptr,
                 "You are about to print.\n"
 		"Are you sure?",
                 "Print", TQString::fromLatin1("&Print"));
   break;
 case 7:
-  i = KMessageBox::warningContinueCancel(0, 
+  i = KMessageBox::warningContinueCancel(nullptr,
                 "You are about to <Print>.\n"
 		"Are you sure?",
                 "Print", TQString::fromLatin1("&Print"), "dontask", false);
   break;
 
 case 8:
-  i = KMessageBox::warningYesNoCancel(0,
+  i = KMessageBox::warningYesNoCancel(nullptr,
                 "Your document contains unsaved changes.\n"
                 "Do you want to save your changes?\n");
   break;
 
 case 9:
-  i = KMessageBox::warningYesNoCancel(0,
+  i = KMessageBox::warningYesNoCancel(nullptr,
                 "Your document contains unsaved changes.\n"
                 "Do you want to save your changes?\n",
                 TQString::fromLatin1("Close"));
   break;
 
 case 10:
-  i = KMessageBox::warningYesNoCancel(0,
+  i = KMessageBox::warningYesNoCancel(nullptr,
                 "Your document contains unsaved changes.\n"
                 "Do you want to save or discard your changes?\n",
                 "Close", TQString::fromLatin1("&Save"), TQString::fromLatin1("&Discard") );
@@ -154,39 +154,39 @@ case 10:
 
 case 11:
   i = KMessageBox::Ok;
-  KMessageBox::error(0, "Oops, Your harddisk is unreadable.");
+  KMessageBox::error(nullptr, "Oops, Your harddisk is unreadable.");
   break;
 
 case 12:
   i = KMessageBox::Ok;
-  KMessageBox::error(0, "Oops, Your harddisk is unreadable." , "Uh ooh");
+  KMessageBox::error(nullptr, "Oops, Your harddisk is unreadable." , "Uh ooh");
   break;
 
 case 13:
   i = KMessageBox::Ok;
-  KMessageBox::sorry(0, "Sorry, Your harddisk appears to be empty.");
+  KMessageBox::sorry(nullptr, "Sorry, Your harddisk appears to be empty.");
   break;
 
 case 14:
   i = KMessageBox::Ok;
-  KMessageBox::sorry(0, "Sorry, Your harddisk appears to be empty.", "Oops");
+  KMessageBox::sorry(nullptr, "Sorry, Your harddisk appears to be empty.", "Oops");
   break;
 
 case 15:
   i = KMessageBox::Ok;
-  KMessageBox::information(0, "You can enable the menubar again "
+  KMessageBox::information(nullptr, "You can enable the menubar again "
             "with the right mouse button menu.");
   break;
 
 case 16:
   i = KMessageBox::Ok;
-  KMessageBox::information(0, "You can enable the menubar again "
+  KMessageBox::information(nullptr, "You can enable the menubar again "
             "with the right mouse button menu.", "Menubar Info");
   break;
 
 case 17:
   i = KMessageBox::Ok;
-  KMessageBox::information(0, "You can enable the menubar again\nwith the right mouse button menu.", TQString::null, "Enable_Menubar");
+  KMessageBox::information(nullptr, "You can enable the menubar again\nwith the right mouse button menu.", TQString::null, "Enable_Menubar");
   break;
 
 case 18:
@@ -196,7 +196,7 @@ case 18:
 
 case 19:
   i = KMessageBox::Ok;
-  KMessageBox::information(0, "Return of the annoying popup message.", TQString::null, "Enable_Menubar");
+  KMessageBox::information(nullptr, "Return of the annoying popup message.", TQString::null, "Enable_Menubar");
   break;
 case 20:
   {
@@ -204,7 +204,7 @@ case 20:
   strlist << "/dev/hda" << "/etc/inittab" << "/usr/somefile" << "/some/really/"
    "long/file/name/which/is/in/a/really/deep/directory/in/a/really/large/"
    "hard/disk/of/your/system" << "/and/another/one" ;
-  i = KMessageBox::questionYesNoList(0, "Do you want to delete the following files ?",strlist);
+  i = KMessageBox::questionYesNoList(nullptr, "Do you want to delete the following files ?",strlist);
   }
   break;
 case 21:
@@ -213,23 +213,23 @@ case 21:
   printf("Filling StringList...\n");  
   for (int j=1;j<=6000;j++) strlist.append(TQString("/tmp/tmp.%1").arg(j));
   printf("Completed...\n");  
-  i = KMessageBox::questionYesNoList(0, "Do you want to delete the following files ?",strlist);
+  i = KMessageBox::questionYesNoList(nullptr, "Do you want to delete the following files ?",strlist);
   }
   break;
 
 case 22:
   i = KMessageBox::Ok;
-  KMessageBox::informationList(0, "The following words have been found:",list);
+  KMessageBox::informationList(nullptr, "The following words have been found:",list);
   break;
 
 case 23:
   i = KMessageBox::Ok;
-  KMessageBox::informationList(0, "The following words have been found:", list, "Search Words");
+  KMessageBox::informationList(nullptr, "The following words have been found:", list, "Search Words");
   break;
 
 case 24:
   i = KMessageBox::Ok;
-  KMessageBox::informationList(0, "The follwoing words have been found:", list, TQString::null, "Search_Words");
+  KMessageBox::informationList(nullptr, "The follwoing words have been found:", list, TQString::null, "Search_Words");
   break;
 
 default:

@@ -35,10 +35,10 @@
 
 KTimezoneWidget::KTimezoneWidget(TQWidget *parent, const char *name, KTimezones *db) :
     TDEListView(parent, name),
-    d(0)
+    d(nullptr)
 {
     // If the user did not provide a timezone database, we'll use the system default.
-    bool userDb = (db != 0);
+    bool userDb = db;
     if (!userDb)
         db = new KTimezones();
 

@@ -8,7 +8,7 @@ class DockTest : public KDockArea
 {
   TQ_OBJECT
 public:
-  DockTest( TQWidget* parent=0 );
+  DockTest( TQWidget* parent=nullptr );
 
 private:
   KDockWidget* m_blueDock;

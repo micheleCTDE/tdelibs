@@ -79,7 +79,7 @@ class HighColorStyle : public TDEStyle
 					const TQColorGroup &cg,
 					SFlags flags = Style_Default,
 					const TQStyleOption& = TQStyleOption::Default,
-					const TQWidget* widget = 0 ) const;
+					const TQWidget* widget = nullptr ) const;
 		
 		void drawPrimitive( PrimitiveElement pe,
 					TQPainter* p,
@@ -98,7 +98,7 @@ class HighColorStyle : public TDEStyle
 					const TQColorGroup &cg,
 					SFlags flags = Style_Default,
 					const TQStyleOption& = TQStyleOption::Default,
-					const TQWidget *widget = 0 ) const;
+					const TQWidget *widget = nullptr ) const;
 
 		void drawControlMask( ControlElement element,
 					TQPainter *p,
@@ -106,7 +106,7 @@ class HighColorStyle : public TDEStyle
 					ControlElementFlags elementFlags,
 					const TQRect &r,
 					const TQStyleOption& = TQStyleOption::Default,
-					const TQWidget *widget = 0 ) const;
+					const TQWidget *widget = nullptr ) const;
 		
 		void drawComplexControl( ComplexControl control,
 					TQPainter *p,
@@ -118,7 +118,7 @@ class HighColorStyle : public TDEStyle
 					SCFlags controls = SC_All,
 					SCFlags active = SC_None,
 					const TQStyleOption& = TQStyleOption::Default,
-					const TQWidget *widget = 0 ) const;
+					const TQWidget *widget = nullptr ) const;
 
 		void drawComplexControlMask( ComplexControl control,
 					TQPainter *p,
@@ -126,7 +126,7 @@ class HighColorStyle : public TDEStyle
 					const ControlElementFlags elementFlags,
 					const TQRect &r,
 					const TQStyleOption& = TQStyleOption::Default,
-					const TQWidget *widget = 0 ) const;
+					const TQWidget *widget = nullptr ) const;
 
 		void drawItem( TQPainter *p,
 		                const TQRect &r,
@@ -136,10 +136,10 @@ class HighColorStyle : public TDEStyle
 		                const TQPixmap *pixmap,
 		                const TQString &text,
 		                int len = -1,
-		                const TQColor *penColor = 0 ) const;
+		                const TQColor *penColor = nullptr ) const;
 
 		int pixelMetric( PixelMetric m, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, 
-					const TQWidget *widget = 0 ) const;
+					const TQWidget *widget = nullptr ) const;
 
 		TQSize sizeFromContents( ContentsType contents,
 					const TQStyleControlElementData &ceData,
@@ -156,11 +156,11 @@ class HighColorStyle : public TDEStyle
 					const TQStyleControlElementData &ceData,
 					ControlElementFlags elementFlags,
 					const TQStyleOption& = TQStyleOption::Default,
-					const TQWidget *widget = 0 ) const;
+					const TQWidget *widget = nullptr ) const;
 
 		int styleHint(StyleHint, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags,
 				const TQStyleOption & = TQStyleOption::Default,
-				TQStyleHintReturn * = 0, const TQWidget * = 0 ) const;
+				TQStyleHintReturn * = nullptr, const TQWidget * = nullptr ) const;
 
 		virtual bool objectEventHandler( const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, void* source, TQEvent *e );
 

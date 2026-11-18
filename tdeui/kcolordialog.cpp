@@ -90,7 +90,7 @@ const ColorPaletteNameType colorPaletteName[]=
     { "Rainbow.colors",I18N_NOOP2( "palette name", "Rainbow Colors" ) },
     { "Royal.colors",  I18N_NOOP2( "palette name", "Royal Colors" ) },
     { "Web.colors",    I18N_NOOP2( "palette name", "Web Colors" ) },
-    { 0, 0 } // end of data
+    { nullptr, nullptr } // end of data
 };
 
 const int recentColorIndex = 0;
@@ -179,7 +179,7 @@ KColor::hsv(int *_h, int *_s, int *_v) const
 }
 
 
-static TQColor *standardPalette = 0;
+static TQColor *standardPalette = nullptr;
 static KStaticDeleter<TQColor> spd;
 
 static void createStandardPalette()
@@ -559,7 +559,7 @@ public:
 };
 
 KPaletteTable::KPaletteTable( TQWidget *parent, int minWidth, int cols)
-    : TQWidget( parent ), cells(0), mPalette(0), mMinWidth(minWidth), mCols(cols)
+    : TQWidget( parent ), cells(nullptr), mPalette(nullptr), mMinWidth(minWidth), mCols(cols)
 {
   d = new KPaletteTablePrivate;
   
@@ -629,7 +629,7 @@ static const char * const *namedColorFilePath( void )
 #ifdef X11_RGBFILE
     X11_RGBFILE,
 #endif
-    0
+    nullptr
   };
   return path;
 }
@@ -809,8 +809,8 @@ KPaletteTable::setPalette( const TQString &_paletteName )
       mNamedColorList->show();
       readNamedColor();
 
-      delete cells; cells = 0;
-      delete mPalette; mPalette = 0;
+      delete cells; cells = nullptr;
+      delete mPalette; mPalette = nullptr;
     }
     else
     {
@@ -875,7 +875,7 @@ KPaletteTable::addToCustomColors( const TQColor &color)
   mPalette->addColor( color );
   mPalette->save();
   delete mPalette;
-  mPalette = 0;
+  mPalette = nullptr;
   setPalette(i18n( "palette name", colorPaletteName[ customColorIndex ].m_displayName ));
 }
 
@@ -890,7 +890,7 @@ KPaletteTable::addToRecentColors( const TQColor &color)
   if ( mPalette && mPalette->name() == colorPaletteName[ recentColorIndex ].m_fileName )
   {
      delete mPalette;
-     mPalette = 0;
+     mPalette = nullptr;
      recentIsSelected = true;
   }
   KPalette *recentPal = new KPalette( colorPaletteName[ recentColorIndex ].m_fileName );
@@ -945,9 +945,9 @@ KColorDialog::KColorDialog( TQWidget *parent, const char *name, bool modal )
   d->bRecursion = true;
   d->bColorPicking = false;
 #ifdef TQ_WS_X11
-  d->oldfilter = 0;
+  d->oldfilter = nullptr;
 #endif
-  d->cbDefaultColor = 0L;
+  d->cbDefaultColor = nullptr;
   connect( this, TQ_SIGNAL(okClicked(void)),this,TQ_SLOT(slotWriteSettings(void)));
   connect( this, TQ_SIGNAL(closeClicked(void)),this,TQ_SLOT(slotWriteSettings(void)));
 
@@ -1484,7 +1484,7 @@ void KColorDialog::showColor( const KColor &color, const TQString &name )
 }
 
 
-static TQWidget *kde_color_dlg_widget = 0;
+static TQWidget *kde_color_dlg_widget = nullptr;
 
 #ifdef TQ_WS_X11
 static int kde_color_dlg_handler(XEvent *event)
@@ -1519,7 +1519,7 @@ KColorDialog::mouseReleaseEvent( TQMouseEvent *e )
      d->bColorPicking = false;
 #ifdef TQ_WS_X11
      tqt_set_x11_event_filter(d->oldfilter);
-     d->oldfilter = 0;
+     d->oldfilter = nullptr;
 #endif
      releaseMouse();
      releaseKeyboard();
@@ -1548,7 +1548,7 @@ KColorDialog::keyPressEvent( TQKeyEvent *e )
         d->bColorPicking = false;
 #ifdef TQ_WS_X11
         tqt_set_x11_event_filter(d->oldfilter);
-        d->oldfilter = 0;
+        d->oldfilter = nullptr;
 #endif
         releaseMouse();
         releaseKeyboard();

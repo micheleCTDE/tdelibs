@@ -57,13 +57,13 @@ public:
      * transparent.
      * @param name The internal name of the pixmap
      */
-    KRootPixmap( TQWidget *target, const char *name=0 );
+    KRootPixmap( TQWidget *target, const char *name=nullptr );
 
     /**
      * Constructs a KRootPixmap where the parent TQObject and target TQWidget are
      * different.
      */
-    KRootPixmap( TQWidget *target, TQObject *parent, const char *name=0 );
+    KRootPixmap( TQWidget *target, TQObject *parent, const char *name=nullptr );
 
     /**
      * Destructs the object.

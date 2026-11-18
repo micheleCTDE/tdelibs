@@ -60,14 +60,14 @@ public:
     
     // toolbar stuffs
     virtual void drawKBarHandle(TQPainter *p, int x, int y, int w, int h,
-                                const TQColorGroup &g, TDEToolBarPos type, TQBrush *fill = 0);
+                                const TQColorGroup &g, TDEToolBarPos type, TQBrush *fill = nullptr);
     virtual void drawKickerHandle(TQPainter *p, int x, int y, int w, int h,
-                                  const TQColorGroup &g, TQBrush *fill = 0);
+                                  const TQColorGroup &g, TQBrush *fill = nullptr);
     virtual void drawKickerAppletHandle(TQPainter *p, int x, int y, int w, int h,
-                                        const TQColorGroup &g, TQBrush *fill = 0);
+                                        const TQColorGroup &g, TQBrush *fill = nullptr);
     virtual void drawKickerTaskButton(TQPainter *p, int x, int y, int w, int h,
                                       const TQColorGroup &g, const TQString &title, bool active,
-                                      TQPixmap *icon = 0, TQBrush *fill = 0);
+                                      TQPixmap *icon = nullptr, TQBrush *fill = nullptr);
 
     // arrows
     virtual void drawArrow(TQPainter *, ArrowType, bool, int, int, int, int,

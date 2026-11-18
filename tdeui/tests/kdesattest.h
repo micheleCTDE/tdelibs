@@ -15,7 +15,7 @@ class KDesatWidget : public TQWidget
 {
 TQ_OBJECT
 public:
-    KDesatWidget(TQWidget *parent=0, const char *name=0);
+    KDesatWidget(TQWidget *parent=nullptr, const char *name=nullptr);
 
 public slots:
     void change(double);

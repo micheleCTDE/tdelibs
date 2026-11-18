@@ -63,7 +63,7 @@ public:
   /**
    * Constructs a hue/saturation selection widget.
    */
-  KHSSelector( TQWidget *parent=0, const char *name=0 );
+  KHSSelector( TQWidget *parent=nullptr, const char *name=nullptr );
 
 protected:
   /**
@@ -107,11 +107,11 @@ public:
   /**
    * Constructs a widget for color selection.
    */
-  KValueSelector( TQWidget *parent=0, const char *name=0 );
+  KValueSelector( TQWidget *parent=nullptr, const char *name=nullptr );
   /**
    * Constructs a widget for color selection with a given orientation
    */
-  KValueSelector( Orientation o, TQWidget *parent = 0, const char *name = 0 );
+  KValueSelector( Orientation o, TQWidget *parent = nullptr, const char *name = nullptr );
 
   int hue() const
         { return _hue; }
@@ -382,7 +382,7 @@ class TDEUI_EXPORT KColorDialog : public KDialogBase
     /**
      * Constructs a color selection dialog.
      */
-    KColorDialog( TQWidget *parent = 0L, const char *name = 0L,
+    KColorDialog( TQWidget *parent = nullptr, const char *name = nullptr,
 		  bool modal = false );
     /**
      * Destroys the color selection dialog.
@@ -402,7 +402,7 @@ class TDEUI_EXPORT KColorDialog : public KDialogBase
      *
      * @returns TQDialog::result().
      */
-    static int getColor( TQColor &theColor, TQWidget *parent=0L );
+    static int getColor( TQColor &theColor, TQWidget *parent=nullptr );
 
     /**
      * Creates a modal color dialog, lets the user choose a
@@ -416,7 +416,7 @@ class TDEUI_EXPORT KColorDialog : public KDialogBase
      *
      * @returns TQDialog::result().
      */
-    static int getColor( TQColor &theColor, const TQColor& defaultColor, TQWidget *parent=0L );
+    static int getColor( TQColor &theColor, const TQColor& defaultColor, TQWidget *parent=nullptr );
 
     /**
      * Gets the color from the pixel at point p on the screen.

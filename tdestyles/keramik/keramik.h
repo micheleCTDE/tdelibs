@@ -48,7 +48,7 @@ public:
 	virtual ~KeramikStyle();
 
 	void renderMenuBlendPixmap( KPixmap& pix, const TQColorGroup &cg, const TQPopupMenu* ) const;
-	TQPixmap stylePixmap(StylePixmap stylepixmap, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, const TQStyleOption& opt, const TQWidget* widget = 0) const;
+	TQPixmap stylePixmap(StylePixmap stylepixmap, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, const TQStyleOption& opt, const TQWidget* widget = nullptr) const;
 
 	void polish( const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, void * );
 	void unPolish( const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, void * );
@@ -63,7 +63,7 @@ public:
 	                          const TQColorGroup& cg,
 	                          SFlags flags = Style_Default,
 	                          const TQStyleOption& = TQStyleOption::Default,
-	                          const TQWidget* widget = 0 ) const;
+	                          const TQWidget* widget = nullptr ) const;
 
 	void drawPrimitive( PrimitiveElement pe,
 	                    TQPainter* p,
@@ -82,7 +82,7 @@ public:
 	                  const TQColorGroup& cg,
 	                  SFlags flags = Style_Default,
 	                  const TQStyleOption& opt = TQStyleOption::Default,
-	                  const TQWidget* widget = 0 ) const;
+	                  const TQWidget* widget = nullptr ) const;
 
 	void drawControlMask( ControlElement element,
 	                      TQPainter* p,
@@ -90,7 +90,7 @@ public:
 	                      ControlElementFlags elementFlags,
 	                      const TQRect& r,
 	                      const TQStyleOption& opt = TQStyleOption::Default,
-	                      const TQWidget* widget = 0 ) const;
+	                      const TQWidget* widget = nullptr ) const;
 
 	void drawComplexControl( ComplexControl control,
 	                         TQPainter* p,
@@ -102,7 +102,7 @@ public:
 	                         SCFlags controls = SC_All,
 	                         SCFlags active = SC_None,
 	                         const TQStyleOption& = TQStyleOption::Default,
-	                         const TQWidget* widget = 0 ) const;
+	                         const TQWidget* widget = nullptr ) const;
 
 	void drawComplexControlMask( ComplexControl control,
 	                             TQPainter* p,
@@ -110,30 +110,30 @@ public:
 	                             const ControlElementFlags elementFlags,
 	                             const TQRect& r,
 	                             const TQStyleOption& = TQStyleOption::Default,
-	                             const TQWidget* widget = 0 ) const;
+	                             const TQWidget* widget = nullptr ) const;
 
-	int pixelMetric( PixelMetric m, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, const TQWidget* widget = 0 ) const;
+	int pixelMetric( PixelMetric m, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags, const TQWidget* widget = nullptr ) const;
 
 	TQSize sizeFromContents( ContentsType contents,
 	                        const TQStyleControlElementData &ceData,
 	                        ControlElementFlags elementFlags,
 	                        const TQSize& contentSize,
 	                        const TQStyleOption& opt,
-	                        const TQWidget* widget = 0 ) const;
+	                        const TQWidget* widget = nullptr ) const;
 
 	SubControl querySubControl( ComplexControl control,
 	                            const TQStyleControlElementData &ceData,
 	                            ControlElementFlags elementFlags,
 	                            const TQPoint& point,
 						        const TQStyleOption& opt = TQStyleOption::Default,
-	                            const TQWidget* widget = 0 ) const;
+	                            const TQWidget* widget = nullptr ) const;
 
 	TQRect querySubControlMetrics( ComplexControl control,
 	                              const TQStyleControlElementData &ceData,
 	                              ControlElementFlags elementFlags,
 	                              SubControl subcontrol,
 	                              const TQStyleOption& opt = TQStyleOption::Default,
-	                              const TQWidget* widget = 0 ) const;
+	                              const TQWidget* widget = nullptr ) const;
 
 	int styleHint(StyleHint, const TQStyleControlElementData &ceData, ControlElementFlags elementFlags,
 			const TQStyleOption & = TQStyleOption::Default,

@@ -35,8 +35,8 @@ class ToolBarHandler : public TQObject,
 {
     TQ_OBJECT
 public:
-    ToolBarHandler( TDEMainWindow *mainWindow, const char *name = 0 );
-    ToolBarHandler( TDEMainWindow *mainWindow, TQObject *parent, const char *name = 0 );
+    ToolBarHandler( TDEMainWindow *mainWindow, const char *name = nullptr );
+    ToolBarHandler( TDEMainWindow *mainWindow, TQObject *parent, const char *name = nullptr );
     virtual ~ToolBarHandler();
 
     TDEAction *toolBarMenuAction();

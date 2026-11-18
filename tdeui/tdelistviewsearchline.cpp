@@ -37,7 +37,7 @@ class TDEListViewSearchLine::TDEListViewSearchLinePrivate
 {
 public:
     TDEListViewSearchLinePrivate() :
-        listView(0),
+        listView(nullptr),
         caseSensitive(false),
         activeSearch(false),
         keepParentsVisible(true),
@@ -82,7 +82,7 @@ TDEListViewSearchLine::TDEListViewSearchLine(TQWidget *parent, const char *name)
 {
     d = new TDEListViewSearchLinePrivate;
 
-    d->listView = 0;
+    d->listView = nullptr;
 
     connect(this, TQ_SIGNAL(textChanged(const TQString &)),
             this, TQ_SLOT(queueSearch(const TQString &)));
@@ -129,7 +129,7 @@ void TDEListViewSearchLine::updateSearch(const TQString &s)
     // If there's a selected item that is visible, make sure that it's visible
     // when the search changes too (assuming that it still matches).
 
-    TQListViewItem *currentItem = 0;
+    TQListViewItem *currentItem = nullptr;
 
     switch(d->listView->selectionMode())
     {
@@ -307,7 +307,7 @@ void TDEListViewSearchLine::itemAdded(TQListViewItem *item) const
 
 void TDEListViewSearchLine::listViewDeleted()
 {
-    d->listView = 0;
+    d->listView = nullptr;
     setEnabled(false);
 }
 
@@ -371,7 +371,7 @@ bool TDEListViewSearchLine::checkItemParentsVisible(TQListViewItem *item, TQList
     for(; item; item = item->nextSibling())
     {
         //What we pass to our children as highestHiddenParent:
-        TQListViewItem * hhp = highestHiddenParent ? highestHiddenParent : item->isVisible() ? 0L : item;
+        TQListViewItem * hhp = highestHiddenParent ? highestHiddenParent : item->isVisible() ? nullptr : item;
         bool childMatch = false;
         if(item->firstChild() && checkItemParentsVisible(item->firstChild(), hhp))
             childMatch = true;
@@ -386,7 +386,7 @@ bool TDEListViewSearchLine::checkItemParentsVisible(TQListViewItem *item, TQList
                 // before us that should not be shown.
                 for(TQListViewItem *hide = first; hide != item; hide = hide->nextSibling())
                     hide->setVisible(false);
-                highestHiddenParent = 0;
+                highestHiddenParent = nullptr;
                 // If we matched, than none of our children matched, yet the setVisible() call on our
                 // ancestor unhid them, undo the damage:
                 if(!childMatch)
@@ -409,7 +409,7 @@ bool TDEListViewSearchLine::checkItemParentsVisible(TQListViewItem *item, TQList
 class TDEListViewSearchLineWidget::TDEListViewSearchLineWidgetPrivate
 {
 public:
-    TDEListViewSearchLineWidgetPrivate() : listView(0), searchLine(0), clearButton(0) {}
+    TDEListViewSearchLineWidgetPrivate() : listView(nullptr), searchLine(nullptr), clearButton(nullptr) {}
     TDEListView *listView;
     TDEListViewSearchLine *searchLine;
     TQToolButton *clearButton;

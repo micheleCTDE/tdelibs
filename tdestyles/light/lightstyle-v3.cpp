@@ -130,7 +130,7 @@ static void drawLightBevel( TQPainter *p,
  			    int linewidth,
 			    bool etch = false,       // light sunken bevel around border
 			    bool border = true,      // rectangle around bevel
-			    const TQBrush *fill = 0 ) // contents fill
+			    const TQBrush *fill = nullptr ) // contents fill
 {
     TQRect br = rect;
     bool bevel = ( flags & ( TQStyle::Style_Down | TQStyle::Style_On |
@@ -222,7 +222,7 @@ void LightStyleV3::drawPrimitive( PrimitiveElement pe,
 				const TQStyleOption &data ) const
 {
     TQRect br = r;
-    const TQBrush *fill = 0;
+    const TQBrush *fill = nullptr;
 
     switch (pe) {
     case PE_HeaderSectionMenu:
@@ -751,7 +751,7 @@ void LightStyleV3::drawPrimitive( PrimitiveElement pe,
     case PE_MenuItemIndicatorFrame:
     case PE_MenuItemIndicatorIconFrame:
 	{
-	    int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, data, NULL, NULL);
+	    int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, data, nullptr, nullptr);
 	    TQRect cr(r.left(), r.top(), checkcol, r.height());
 	    bool reverse = TQApplication::reverseLayout();
 	    if ( reverse ) {
@@ -762,7 +762,7 @@ void LightStyleV3::drawPrimitive( PrimitiveElement pe,
 	break;
     case PE_MenuItemIndicatorCheck:
 	{
-	    int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, data, NULL, NULL);
+	    int checkcol = styleHint(SH_MenuIndicatorColumnWidth, ceData, elementFlags, data, nullptr, nullptr);
 	    TQRect cr(r.left(), r.top(), checkcol, r.height());
 	    bool reverse = TQApplication::reverseLayout();
 	    if ( reverse ) {
@@ -1158,7 +1158,7 @@ TQRect LightStyleV3::subRect(SubRect subrect, const TQStyleControlElementData &c
 		const TQCheckBox* cb = static_cast<const TQCheckBox*>(widget);
 
 		//Only checkbox, no label
-		if (cb->text().isEmpty() && (cb->pixmap() == 0) )
+		if (cb->text().isEmpty() && !cb->pixmap())
 		{
 			TQRect bounding = cb->rect();
 			TQRect checkbox(bounding.x(), bounding.y() + (bounding.height() - 13)/2,
@@ -1810,7 +1810,7 @@ TQSize LightStyleV3::sizeFromContents( ContentsType contents,
 		    h = TQMAX(h, mi->pixmap()->height());
 		else if (! mi->text().isNull())
 		    h = TQMAX(h, TQFontMetrics(ceData.font).height() + 2);
-		if (mi->iconSet() != 0)
+		if (mi->iconSet())
 		    h = TQMAX(h, mi->iconSet()->pixmap(TQIconSet::Small,
 						      TQIconSet::Normal).height());
 		h += 2;

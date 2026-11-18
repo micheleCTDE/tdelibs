@@ -69,10 +69,10 @@ class KDictSpellingHighlighter::KDictSpellingHighlighterPrivate
 {
 public:
     KDictSpellingHighlighterPrivate() :
-        mDict( 0 ),
-	spell( 0 ),
-        mSpellConfig( 0 ),
-        rehighlightRequest( 0 ),
+        mDict( nullptr ),
+	spell( nullptr ),
+        mSpellConfig( nullptr ),
+        rehighlightRequest( nullptr ),
 	wordCount( 0 ),
 	errorCount( 0 ),
 	autoReady( false ),
@@ -111,7 +111,7 @@ private:
 
 };
 
-TQDict<int>* KDictSpellingHighlighter::KDictSpellingHighlighterPrivate::statDict = 0;
+TQDict<int>* KDictSpellingHighlighter::KDictSpellingHighlighterPrivate::statDict = nullptr;
 
 
 KSyntaxHighlighter::KSyntaxHighlighter( TQTextEdit *textEdit,
@@ -265,7 +265,7 @@ void KSpellingHighlighter::flushCurrentWord()
     d->currentWord = "";
 }
 
-TQObject *KDictSpellingHighlighter::KDictSpellingHighlighterPrivate::sDictionaryMonitor = 0;
+TQObject *KDictSpellingHighlighter::KDictSpellingHighlighterPrivate::sDictionaryMonitor = nullptr;
 
 KDictSpellingHighlighter::KDictSpellingHighlighter( TQTextEdit *textEdit,
 						    bool spellCheckingActive ,
@@ -326,9 +326,9 @@ KDictSpellingHighlighter::KDictSpellingHighlighter( TQTextEdit *textEdit,
 KDictSpellingHighlighter::~KDictSpellingHighlighter()
 {
     delete d->spell;
-    d->spell = 0;
+    d->spell = nullptr;
     delete d->mDict;
-    d->mDict = 0;
+    d->mDict = nullptr;
     delete d;
 }
 
@@ -525,7 +525,7 @@ void KDictSpellingHighlighter::slotDictionaryChanged()
     d->errorCount = 0;
     d->autoDict.clear();
 
-    d->spell = new KSpell( 0, i18n( "Incremental Spellcheck" ), this,
+    d->spell = new KSpell( nullptr, i18n( "Incremental Spellcheck" ), this,
 		TQ_SLOT( slotSpellReady( KSpell * ) ), d->mSpellConfig );
 }
 

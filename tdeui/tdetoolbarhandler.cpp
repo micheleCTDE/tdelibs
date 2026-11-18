@@ -195,7 +195,7 @@ void ToolBarHandler::clientAdded( KXMLGUIClient *client )
 
 void ToolBarHandler::init( TDEMainWindow *mainWindow )
 {
-    d = 0;
+    d = nullptr;
     m_mainWindow = mainWindow;
 
     connect( m_mainWindow->guiFactory(), TQ_SIGNAL( clientAdded( KXMLGUIClient * ) ),

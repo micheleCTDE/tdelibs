@@ -83,13 +83,13 @@ class TDEUI_EXPORT TDEActionCollection : public TQObject
   TQ_OBJECT
 
 public:
-  TDEActionCollection( TQWidget *parent, const char *name = 0, TDEInstance *instance = 0 );
+  TDEActionCollection( TQWidget *parent, const char *name = nullptr, TDEInstance *instance = nullptr );
   /**
    * Use this constructor if you want the collection's actions to restrict
    * their accelerator keys to @p watch rather than the @p parent.  If
    * you don't require shortcuts, you can pass a null to the @p watch parameter.
    */
-  TDEActionCollection( TQWidget *watch, TQObject* parent, const char *name = 0, TDEInstance *instance = 0 );
+  TDEActionCollection( TQWidget *watch, TQObject* parent, const char *name = nullptr, TDEInstance *instance = nullptr );
 #ifndef KDE_NO_COMPAT
   TDEActionCollection( const TDEActionCollection &copy );
 #endif
@@ -173,7 +173,7 @@ public:
    * @return A pointer to the first TDEAction in the collection which matches the parameters or
    * null if nothing matches.
    */
-  virtual TDEAction* action( const char* name, const char* classname = 0 ) const;
+  virtual TDEAction* action( const char* name, const char* classname = nullptr ) const;
 
   /** Returns a list of all the groups of all the TDEActions in this action collection.
    * @see TDEAction::group()
@@ -191,11 +191,11 @@ public:
   /**
    * Used for reading shortcut configuration from a non-XML rc file.
    */
-  bool readShortcutSettings( const TQString& sConfigGroup = TQString::null, TDEConfigBase* pConfig = 0 );
+  bool readShortcutSettings( const TQString& sConfigGroup = TQString::null, TDEConfigBase* pConfig = nullptr );
   /**
    * Used for writing shortcut configuration to a non-XML rc file.
    */
-  bool writeShortcutSettings( const TQString& sConfigGroup = TQString::null, TDEConfigBase* pConfig = 0 ) const;
+  bool writeShortcutSettings( const TQString& sConfigGroup = TQString::null, TDEConfigBase* pConfig = nullptr ) const;
 
   void setInstance( TDEInstance *instance );
   /** The instance with which this class is associated. */
@@ -335,7 +335,7 @@ private:
 
 #ifndef KDE_NO_COMPAT
 public:
-  TDEActionCollection( TQObject *parent, const char *name = 0, TDEInstance *instance = 0 );
+  TDEActionCollection( TQObject *parent, const char *name = nullptr, TDEInstance *instance = nullptr );
 #endif
 
 public:

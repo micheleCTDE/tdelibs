@@ -96,7 +96,7 @@ TDEFontChooser::TDEFontChooser(TQWidget *parent, const char *name,
                            TQButton::ToggleState *sizeIsRelativeState )
   : TQWidget(parent, name), usingFixed(onlyFixed)
 {
-  charsetsCombo = 0;
+  charsetsCombo = nullptr;
 
   TQString mainWhatsThisText =
     i18n( "Here you can choose the font to be used." );
@@ -139,9 +139,9 @@ TDEFontChooser::TDEFontChooser(TQWidget *parent, const char *name,
       i18n("Enable this checkbox to change the font family settings.");
     TQWhatsThis::add( familyCheckbox, familyCBWhatsThisText );
     TQToolTip::add(   familyCheckbox, familyCBToolTipText );
-    familyLabel = 0;
+    familyLabel = nullptr;
   } else {
-    familyCheckbox = 0;
+    familyCheckbox = nullptr;
     familyLabel = new TQLabel( i18n("Font:"), page, "familyLabel" );
     familyLayout->addWidget(familyLabel, 1, TQt::AlignLeft);
   }
@@ -158,9 +158,9 @@ TDEFontChooser::TDEFontChooser(TQWidget *parent, const char *name,
       i18n("Enable this checkbox to change the font style settings.");
     TQWhatsThis::add( styleCheckbox, styleCBWhatsThisText );
     TQToolTip::add(   styleCheckbox, styleCBToolTipText );
-    styleLabel = 0;
+    styleLabel = nullptr;
   } else {
-    styleCheckbox = 0;
+    styleCheckbox = nullptr;
     styleLabel = new TQLabel( i18n("Font style:"), page, "styleLabel");
     styleLayout->addWidget(styleLabel, 1, TQt::AlignLeft);
   }
@@ -178,9 +178,9 @@ TDEFontChooser::TDEFontChooser(TQWidget *parent, const char *name,
       i18n("Enable this checkbox to change the font size settings.");
     TQWhatsThis::add( sizeCheckbox, sizeCBWhatsThisText );
     TQToolTip::add(   sizeCheckbox, sizeCBToolTipText );
-    sizeLabel = 0;
+    sizeLabel = nullptr;
   } else {
-    sizeCheckbox = 0;
+    sizeCheckbox = nullptr;
     sizeLabel = new TQLabel( i18n("Size:"), page, "sizeLabel");
     sizeLayout->addWidget(sizeLabel, 1, TQt::AlignLeft);
   }
@@ -263,7 +263,7 @@ TDEFontChooser::TDEFontChooser(TQWidget *parent, const char *name,
     TQToolTip::add(   sizeIsRelativeCheckBox, sizeIsRelativeCBToolTipText );
   }
   else {
-    sizeIsRelativeCheckBox = 0L;
+    sizeIsRelativeCheckBox = nullptr;
     TQGridLayout *sizeLayout2 = new TQGridLayout( 2,1, KDialog::spacingHint()/2, "sizeLayout2" );
     gridLayout->addLayout(sizeLayout2, row, 2);
     sizeLayout2->addWidget( sizeOfFont, 0, 0);

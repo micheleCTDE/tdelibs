@@ -8,7 +8,7 @@ class KDualColorWidget : public TQWidget
 {
     TQ_OBJECT
 public:
-    KDualColorWidget(TQWidget *parent=0, const char *name=0);
+    KDualColorWidget(TQWidget *parent=nullptr, const char *name=nullptr);
 protected slots:
     void slotFgChanged(const TQColor &c);
     void slotBgChanged(const TQColor &c);

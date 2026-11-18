@@ -53,7 +53,7 @@ class TDEUI_EXPORT KSwitchLanguageDialog : public KDialogBase
             *        made visible using TQWidget::show(). Otherwise it will be
             *        modal and must be made visible using TQWidget::exec()
             */
-        KSwitchLanguageDialog( TQWidget *parent=0, const char *name=0, bool modal=true );
+        KSwitchLanguageDialog( TQWidget *parent=nullptr, const char *name=nullptr, bool modal=true );
         
         virtual ~KSwitchLanguageDialog();
     

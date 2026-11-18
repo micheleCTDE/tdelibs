@@ -46,7 +46,7 @@ class KSystemTrayPrivate
 public:
     KSystemTrayPrivate()
     {
-        actionCollection = 0;
+        actionCollection = nullptr;
     }
 
     ~KSystemTrayPrivate()

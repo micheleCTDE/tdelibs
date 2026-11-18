@@ -47,11 +47,11 @@ class TDEUI_EXPORT KIntValidator : public TQValidator {
     /**
       Constuctor.  Also sets the base value.
     */
-    KIntValidator ( TQWidget * parent, int base = 10, const char * name = 0 );
+    KIntValidator ( TQWidget * parent, int base = 10, const char * name = nullptr );
     /**
      * Constructor.  Also sets the minimum, maximum, and numeric base values.
      */
-    KIntValidator ( int bottom, int top, TQWidget * parent, int base = 10, const char * name = 0 );
+    KIntValidator ( int bottom, int top, TQWidget * parent, int base = 10, const char * name = nullptr );
     /**
      * Destructs the validator.
      */
@@ -112,15 +112,15 @@ class TDEUI_EXPORT KFloatValidator : public TQValidator {
     /**
      * Constructor.
      */
-    KFloatValidator ( TQWidget * parent, const char * name = 0 );
+    KFloatValidator ( TQWidget * parent, const char * name = nullptr );
     /**
      * Constructor.  Also sets the minimum and maximum values.
      */
-    KFloatValidator ( double bottom, double top, TQWidget * parent, const char * name = 0 );
+    KFloatValidator ( double bottom, double top, TQWidget * parent, const char * name = nullptr );
     /**
      * Constructor.  Sets the validator to be locale aware if @p localeAware is true.
      */
-    KFloatValidator ( double bottom, double top, bool localeAware, TQWidget * parent, const char * name = 0 );
+    KFloatValidator ( double bottom, double top, bool localeAware, TQWidget * parent, const char * name = nullptr );
     /**
      * Destructs the validator.
      */
@@ -185,12 +185,12 @@ public:
   /** Constuct a locale-aware KDoubleValidator with default range
       (whatever TQDoubleValidator uses for that) and parent @p
       parent */
-  KDoubleValidator( TQObject * parent, const char * name=0 );
+  KDoubleValidator( TQObject * parent, const char * name=nullptr );
   /** Constuct a locale-aware KDoubleValidator for range [@p bottom,@p
       top] and a precision of @p decimals decimals after the decimal
       point.  */
   KDoubleValidator( double bottom, double top, int decimals,
-		    TQObject * parent, const char * name=0 );
+		    TQObject * parent, const char * name=nullptr );
   /** Destructs the validator.
    */
   virtual ~KDoubleValidator();

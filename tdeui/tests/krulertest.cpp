@@ -51,7 +51,7 @@ MouseWidget::resizeEvent( TQResizeEvent *r )
 
 
 KRulerTest::KRulerTest( const char *name )
-  : TDEMainWindow(0, name)
+  : TDEMainWindow(nullptr, name)
 {
   mainframe = new TQFrame(this);
 

@@ -89,7 +89,7 @@ void KWindowInfo::permanent( const TQString &text, const TQPixmap &pix )
 	TQObjectListIt it( *l );
 	TQObject *obj;
 
-	while ( (obj = it.current()) != 0 ) {
+	while ((obj = it.current()) != nullptr) {
 	    ++it;
 	    delete obj;
 	}

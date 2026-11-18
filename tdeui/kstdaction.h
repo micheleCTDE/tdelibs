@@ -172,7 +172,7 @@ namespace KStdAction
 	inline TDEAction* create( StdAction id,
 		const TQObject *recvr, const char *slot,
 		TDEActionCollection* parent )
-		{ return KStdAction::create( id, 0, recvr, slot, parent ); }
+		{ return KStdAction::create( id, nullptr, recvr, slot, parent ); }
 
 	/**
 	* @obsolete. Creates an action corresponding to the
@@ -180,7 +180,7 @@ namespace KStdAction
 	*/
 	inline TDEAction *action(StdAction act_enum,
 		const TQObject *recvr, const char *slot,
-		TDEActionCollection *parent, const char *name = 0L )
+		TDEActionCollection *parent, const char *name = nullptr )
 		{ return KStdAction::create( act_enum, name, recvr, slot, parent ); }
 
 	/**
@@ -201,12 +201,12 @@ namespace KStdAction
 	/**
 	 * Create a new document or window.
 	 */
-	TDEUI_EXPORT TDEAction *openNew(const TQObject *recvr, const char *slot, TDEActionCollection* parent, const char *name = 0 );
+	TDEUI_EXPORT TDEAction *openNew(const TQObject *recvr, const char *slot, TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	 * Open an existing file.
 	 */
-	TDEUI_EXPORT TDEAction *open(const TQObject *recvr, const char *slot, TDEActionCollection* parent, const char *name = 0 );
+	TDEUI_EXPORT TDEAction *open(const TQObject *recvr, const char *slot, TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	 * Open a recently used document. The signature of the slot being called
@@ -217,87 +217,87 @@ namespace KStdAction
 	 * @param parent parent widget
 	 * @param name name of widget
 	 */
-	TDEUI_EXPORT TDERecentFilesAction *openRecent(const TQObject *recvr, const char *slot, TDEActionCollection* parent, const char *name = 0 );
+	TDEUI_EXPORT TDERecentFilesAction *openRecent(const TQObject *recvr, const char *slot, TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	 * Save the current document.
 	 */
 	TDEUI_EXPORT TDEAction *save(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Save the current document under a different name.
 	*/
 	TDEUI_EXPORT TDEAction *saveAs(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Revert the current document to the last saved version
 	* (essentially will undo all changes).
 	*/
 	TDEUI_EXPORT TDEAction *revert(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Close the current document.
 	*/
 	TDEUI_EXPORT TDEAction *close(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Print the current document.
 	*/
 	TDEUI_EXPORT TDEAction *print(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Show a print preview of the current document.
 	*/
 	TDEUI_EXPORT TDEAction *printPreview(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Mail this document.
 	*/
 	TDEUI_EXPORT TDEAction *mail(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Quit the program.
 	*/
 	TDEUI_EXPORT TDEAction *quit(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Undo the last operation.
 	*/
 	TDEUI_EXPORT TDEAction *undo(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Redo the last operation.
 	*/
 	TDEUI_EXPORT TDEAction *redo(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Cut selected area and store it in the clipboard.
 	*/
 	TDEUI_EXPORT TDEAction *cut(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Copy the selected area into the clipboard.
 	*/
 	TDEUI_EXPORT TDEAction *copy(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Paste the contents of clipboard at the current mouse or cursor
 	* position.
 	*/
 	TDEUI_EXPORT TDEAction *paste(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Paste the contents of clipboard at the current mouse or cursor
@@ -306,190 +306,190 @@ namespace KStdAction
 	* @since 3.2
 	*/
 	TDEUI_EXPORT TDEAction *pasteText(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Clear the content of the focus widget
 	* @since 3.2
 	*/
 	TDEUI_EXPORT TDEAction *clear(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Select all elements in the current document.
 	*/
 	TDEUI_EXPORT TDEAction *selectAll(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Deselect any selected elements in the current document.
 	*/
 	TDEUI_EXPORT TDEAction *deselect(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Initiate a 'find' request in the current document.
 	*/
 	TDEUI_EXPORT TDEAction *find(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Find the next instance of a stored 'find'.
 	*/
 	TDEUI_EXPORT TDEAction *findNext(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Find a previous instance of a stored 'find'.
 	*/
 	TDEUI_EXPORT TDEAction *findPrev(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Find and replace matches.
 	*/
 	TDEUI_EXPORT TDEAction *replace(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* View the document at its actual size.
 	*/
 	TDEUI_EXPORT TDEAction *actualSize(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Fit the document view to the size of the current window.
 	*/
 	TDEUI_EXPORT TDEAction *fitToPage(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Fit the document view to the width of the current window.
 	*/
 	TDEUI_EXPORT TDEAction *fitToWidth(const TQObject *recvr, const char *slot,
-		TDEActionCollection* parent, const char *name = 0 );
+		TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Fit the document view to the height of the current window.
 	*/
 	TDEUI_EXPORT TDEAction *fitToHeight(const TQObject *recvr, const char *slot,
-					TDEActionCollection* parent, const char *name = 0 );
+					TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Zoom in.
 	*/
 	TDEUI_EXPORT TDEAction *zoomIn(const TQObject *recvr, const char *slot,
-				TDEActionCollection* parent, const char *name = 0 );
+				TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Zoom out.
 	*/
 	TDEUI_EXPORT TDEAction *zoomOut(const TQObject *recvr, const char *slot,
-				TDEActionCollection* parent, const char *name = 0 );
+				TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Popup a zoom dialog.
 	*/
 	TDEUI_EXPORT TDEAction *zoom(const TQObject *recvr, const char *slot,
-				TDEActionCollection* parent, const char *name = 0 );
+				TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Redisplay or redraw the document.
 	*/
 	TDEUI_EXPORT TDEAction *redisplay(const TQObject *recvr, const char *slot,
-				TDEActionCollection* parent, const char *name = 0 );
+				TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Move up (web style menu).
 	*/
 	TDEUI_EXPORT TDEAction *up(const TQObject *recvr, const char *slot,
-			TDEActionCollection* parent, const char *name = 0 );
+			TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Move back (web style menu).
 	*/
 	TDEUI_EXPORT TDEAction *back(const TQObject *recvr, const char *slot,
-				TDEActionCollection* parent, const char *name = 0 );
+				TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Move forward (web style menu).
 	*/
 	TDEUI_EXPORT TDEAction *forward(const TQObject *recvr, const char *slot,
-				TDEActionCollection* parent, const char *name = 0 );
+				TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Go to the "Home" position or document.
 	*/
 	TDEUI_EXPORT TDEAction *home(const TQObject *recvr, const char *slot,
-				TDEActionCollection* parent, const char *name = 0 );
+				TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Scroll up one page.
 	*/
 	TDEUI_EXPORT TDEAction *prior(const TQObject *recvr, const char *slot,
-				TDEActionCollection* parent, const char *name = 0 );
+				TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Scroll down one page.
 	*/
 	TDEUI_EXPORT TDEAction *next(const TQObject *recvr, const char *slot,
-				TDEActionCollection* parent, const char *name = 0 );
+				TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Go to somewhere in general.
 	*/
 	TDEUI_EXPORT TDEAction *goTo(const TQObject *recvr, const char *slot,
-				TDEActionCollection* parent, const char *name = 0 );
+				TDEActionCollection* parent, const char *name = nullptr );
 
 
 	/**
 	* Go to a specific page (dialog).
 	*/
 	TDEUI_EXPORT TDEAction *gotoPage(const TQObject *recvr, const char *slot,
-				TDEActionCollection* parent, const char *name = 0 );
+				TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Go to a specific line (dialog).
 	*/
 	TDEUI_EXPORT TDEAction *gotoLine(const TQObject *recvr, const char *slot,
-				TDEActionCollection* parent, const char *name = 0 );
+				TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Jump to the first page.
 	*/
 	TDEUI_EXPORT TDEAction *firstPage(const TQObject *recvr, const char *slot,
-				TDEActionCollection* parent, const char *name = 0 );
+				TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Jump to the last page.
 	*/
 	TDEUI_EXPORT TDEAction *lastPage(const TQObject *recvr, const char *slot,
-				TDEActionCollection* parent, const char *name = 0 );
+				TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Add the current page to the bookmarks tree.
 	*/
 	TDEUI_EXPORT TDEAction *addBookmark(const TQObject *recvr, const char *slot,
-					TDEActionCollection* parent, const char *name = 0 );
+					TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Edit the application bookmarks.
 	*/
 	TDEUI_EXPORT TDEAction *editBookmarks(const TQObject *recvr, const char *slot,
-					TDEActionCollection* parent, const char *name = 0 );
+					TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Pop up the spell checker.
 	*/
 	TDEUI_EXPORT TDEAction *spelling(const TQObject *recvr, const char *slot,
-					TDEActionCollection* parent, const char *name = 0 );
+					TDEActionCollection* parent, const char *name = nullptr );
 
 
 	/**
 	* Show/Hide the menubar.
 	*/
 	TDEUI_EXPORT TDEToggleAction *showMenubar(const TQObject *recvr, const char *slot,
-					TDEActionCollection* parent, const char *name = 0 );
+					TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* @obsolete. toolbar actions are created automatically now in the
@@ -499,7 +499,7 @@ namespace KStdAction
 	* @since 3.1
 	*/
 	TDEUI_EXPORT TDEToggleAction *showToolbar(const TQObject *recvr, const char *slot,
-					TDEActionCollection* parent, const char *name = 0 ) TDE_DEPRECATED;
+					TDEActionCollection* parent, const char *name = nullptr ) TDE_DEPRECATED;
 	/**
 	* @obsolete. toolbar actions are created automatically now in the
 	* Settings menu. Don't use this anymore.
@@ -507,26 +507,26 @@ namespace KStdAction
 	* Show/Hide the primary toolbar.
 	*/
 	TDEUI_EXPORT TDEToggleToolBarAction *showToolbar(const char* toolBarName,
-					TDEActionCollection* parent, const char *name = 0 ) TDE_DEPRECATED;
+					TDEActionCollection* parent, const char *name = nullptr ) TDE_DEPRECATED;
 
 	/**
 	* Show/Hide the statusbar.
 	*/
 	TDEUI_EXPORT TDEToggleAction *showStatusbar(const TQObject *recvr, const char *slot,
-					TDEActionCollection* parent, const char *name = 0 );
+					TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Switch to/from full screen mode
 	* @since 3.2
 	*/
 	TDEUI_EXPORT TDEToggleFullScreenAction *fullScreen(const TQObject *recvr, const char *slot,
-					TDEActionCollection* parent, TQWidget* window, const char *name = 0 );
+					TDEActionCollection* parent, TQWidget* window, const char *name = nullptr );
 
 	/**
 	* Display the save options dialog.
 	*/
 	TDEUI_EXPORT TDEAction *saveOptions(const TQObject *recvr, const char *slot,
-					TDEActionCollection* parent, const char *name = 0 );
+					TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Display the configure key bindings dialog.
@@ -535,13 +535,13 @@ namespace KStdAction
 	*  KStdAction::keyBindings(guiFactory(), TQ_SLOT(configureShortcuts()), actionCollection());
         */
 	TDEUI_EXPORT TDEAction *keyBindings(const TQObject *recvr, const char *slot,
-					TDEActionCollection* parent, const char *name = 0 );
+					TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Display the preferences/options dialog.
 	*/
 	TDEUI_EXPORT TDEAction *preferences(const TQObject *recvr, const char *slot,
-					TDEActionCollection* parent, const char *name = 0 );
+					TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* The Customize Toolbar dialog.
@@ -549,7 +549,7 @@ namespace KStdAction
 	TDEUI_EXPORT TDEAction *configureToolbars(const TQObject *recvr,
 					const char *slot,
 					TDEActionCollection* parent,
-					const char *name = 0 );
+					const char *name = nullptr );
 
 	/**
 	* The Configure Notifications dialog.
@@ -558,57 +558,57 @@ namespace KStdAction
 	TDEUI_EXPORT TDEAction *configureNotifications(const TQObject *recvr,
 					const char *slot,
 					TDEActionCollection *parent,
-					const char *name = 0);
+					const char *name = nullptr);
 
 	/**
 	* Display the help.
 	*/
 	TDEUI_EXPORT TDEAction *help(const TQObject *recvr, const char *slot,
-				TDEActionCollection* parent, const char *name = 0 );
+				TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Display the help contents.
 	*/
 	TDEUI_EXPORT TDEAction *helpContents(const TQObject *recvr, const char *slot,
-					TDEActionCollection* parent, const char *name = 0 );
+					TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Trigger the What's This cursor.
 	*/
 	TDEUI_EXPORT TDEAction *whatsThis(const TQObject *recvr, const char *slot,
-				TDEActionCollection* parent, const char *name = 0 );
+				TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Display "Tip of the Day"
 	* @since 3.1
 	*/
 	TDEUI_EXPORT TDEAction *tipOfDay(const TQObject *recvr, const char *slot,
-				TDEActionCollection* parent, const char *name = 0 );
+				TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Open up the Report Bug dialog.
 	*/
 	TDEUI_EXPORT TDEAction *reportBug(const TQObject *recvr, const char *slot,
-				TDEActionCollection* parent, const char *name = 0 );
+				TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Display the application's About box.
 	*/
 	TDEUI_EXPORT TDEAction *aboutApp(const TQObject *recvr, const char *slot,
-				TDEActionCollection* parent, const char *name = 0 );
+				TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Display the About KDE dialog.
 	*/
 	TDEUI_EXPORT TDEAction *aboutKDE(const TQObject *recvr, const char *slot,
-				TDEActionCollection* parent, const char *name = 0 );
+				TDEActionCollection* parent, const char *name = nullptr );
 
 	/**
 	* Display "Switch application language" dialog.
 	* @since 3.5.8
 	*/
 	TDEUI_EXPORT TDEAction *switchApplicationLanguage(const TQObject *recvr, const char *slot,
-				TDEActionCollection* parent, const char *name = 0 );
+				TDEActionCollection* parent, const char *name = nullptr );
 }
 
 #endif // KSTDACTION_H

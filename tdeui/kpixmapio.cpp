@@ -97,8 +97,8 @@ KPixmapIO::KPixmapIO()
     if (!m_bShm)
     {
 	kdDebug(290) << k_lineinfo << "MIT-SHM not available!\n";
-        d->ximage = 0;
-	d->shminfo = 0;
+        d->ximage = nullptr;
+	d->shminfo = nullptr;
 	d->shmsize = 0;
 	return;
     }
@@ -106,7 +106,7 @@ KPixmapIO::KPixmapIO()
     // Sort out bit format. Create a temporary XImage for this.
     d->shminfo = new XShmSegmentInfo;
     d->ximage = XShmCreateImage(tqt_xdisplay(), (Visual *) TQPaintDevice::x11AppVisual(),
-	    TQPaintDevice::x11AppDepth(), ZPixmap, 0L, d->shminfo, 10, 10);
+	    TQPaintDevice::x11AppDepth(), ZPixmap, nullptr, d->shminfo, 10, 10);
     d->bpp = d->ximage->bits_per_pixel;
     d->first_try = true;
     int bpp = d->bpp;
@@ -115,7 +115,7 @@ KPixmapIO::KPixmapIO()
     int red_shift = lowest_bit(d->ximage->red_mask);
     int green_shift = lowest_bit(d->ximage->green_mask);
     int blue_shift = lowest_bit(d->ximage->blue_mask);
-    XDestroyImage(d->ximage); d->ximage = 0L;
+    XDestroyImage(d->ximage); d->ximage = nullptr;
     d->shmsize = 0;
 
     // Offer discrete possibilities for the bitformat. Each will have its
@@ -165,7 +165,7 @@ KPixmapIO::KPixmapIO()
     }
 #else
     d->shmsize = 0;
-    d->ximage = 0;
+    d->ximage = nullptr;
 #endif
 }
 
@@ -342,7 +342,7 @@ void KPixmapIO::destroyXImage()
     if (d->ximage)
     {
 	XDestroyImage(d->ximage);
-	d->ximage = 0L;
+	d->ximage = nullptr;
     }
 }
 
@@ -351,7 +351,7 @@ bool KPixmapIO::createXImage(int w, int h)
 {
     destroyXImage();
     d->ximage = XShmCreateImage(tqt_xdisplay(), (Visual *) TQPaintDevice::x11AppVisual(),
-	    TQPaintDevice::x11AppDepth(), ZPixmap, 0L, d->shminfo, w, h);
+	    TQPaintDevice::x11AppDepth(), ZPixmap, nullptr, d->shminfo, w, h);
     return d->ximage != None;
 }
 
@@ -369,7 +369,7 @@ void KPixmapIO::destroyShmSegment()
 
 static bool use_xshm = true;
 static unsigned long kpixmapio_serial;
-static int (*old_errhandler)(Display *dpy, XErrorEvent *ev) = 0;
+static int (*old_errhandler)(Display *dpy, XErrorEvent *ev) = nullptr;
 
 static int kpixmapio_errorhandler(Display *dpy, XErrorEvent *ev)
 {

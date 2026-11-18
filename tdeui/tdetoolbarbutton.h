@@ -60,7 +60,7 @@ public:
    * @param _instance the instance to use for this button
    */
   TDEToolBarButton(const TQString& icon, int id, TQWidget *parent,
-                 const char *name=0L, const TQString &txt=TQString::null,
+                 const char *name=nullptr, const TQString &txt=TQString::null,
                  TDEInstance *_instance = TDEGlobal::instance());
 
   /**
@@ -75,7 +75,7 @@ public:
    * @param txt    This button's text (in a tooltip or otherwise)
    */
   TDEToolBarButton(const TQPixmap& pixmap, int id, TQWidget *parent,
-                 const char *name=0L, const TQString &txt=TQString::null);
+                 const char *name=nullptr, const TQString &txt=TQString::null);
 
   /**
    * Construct a separator button
@@ -83,7 +83,7 @@ public:
    * @param parent This button's parent
    * @param name   This button's internal name
    */
-  TDEToolBarButton(TQWidget *parent=0L, const char *name=0L);
+  TDEToolBarButton(TQWidget *parent=nullptr, const char *name=nullptr);
 
   /**
    * Standard destructor

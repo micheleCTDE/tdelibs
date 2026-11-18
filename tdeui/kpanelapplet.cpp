@@ -32,7 +32,7 @@ class KPanelApplet::KPanelAppletPrivate
 {
 public:
   KPanelAppletPrivate()
-    : customMenu(0),
+    : customMenu(nullptr),
       hasFocus(false)
       {}
 
@@ -48,7 +48,7 @@ KPanelApplet::KPanelApplet(const TQString& configFile, Type type,
   , _type(type)
   , _position( pBottom )
   , _alignment( LeftTop )
-  , _config(0)
+  , _config(nullptr)
   , _actions(actions)
   , d(new KPanelApplet::KPanelAppletPrivate())
 {
