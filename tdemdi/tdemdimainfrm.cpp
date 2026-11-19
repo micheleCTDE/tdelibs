@@ -1201,15 +1201,19 @@ bool KMdiMainFrm::eventFilter( TQObject * /*obj*/, TQEvent *e )
 				const TDEShortcut cut( a->shortcut() );
 				const KKeySequence& seq = cut.seq( 0 );
 				const KKey& key = seq.key( 0 );
-				int modFlags = key.modFlags();
-				int state = ( ( TQKeyEvent * ) e ) ->state();
-				KKey key2( ( TQKeyEvent * ) e );
+				const int modFlags = key.modFlags();
+				TQKeyEvent *keyEvent = static_cast<TQKeyEvent *>( e );
+				const int state = keyEvent->state();
+				const int keyCode = keyEvent->key();
+				const bool modifierReleased =
+				    keyCode == TQt::Key_Shift || keyCode == TQt::Key_Control ||
+				    keyCode == TQt::Key_Alt   || keyCode == TQt::Key_Meta;
 
 				/** these are quite some assumptions:
 				 *   The key combination uses exactly one modifier key
 				 *   The WIN button in KDE is the meta button in Qt
 				 **/
-				if ( state != ( ( TQKeyEvent * ) e ) ->stateAfter() &&
+				if ( modifierReleased &&
 				        ( ( modFlags & KKey::CTRL ) > 0 ) == ( ( state & TQt::ControlButton ) > 0 ) &&
 				        ( ( modFlags & KKey::ALT ) > 0 ) == ( ( state & TQt::AltButton ) > 0 ) &&
 				        ( ( modFlags & KKey::WIN ) > 0 ) == ( ( state & TQt::MetaButton ) > 0 ) )
