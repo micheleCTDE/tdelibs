@@ -7,17 +7,22 @@ AM_CPPFLAGS = -DYYDEBUG
 
 bin_PROGRAMS = dcopidl
 
-dcopidl_SOURCES = main.cpp yacc.cpp scanner.cpp
-noinst_HEADERS = yacc.cpp.h
+dcopidl_SOURCES = main.cpp
+nodist_dcopidl_SOURCES = yacc.cpp scanner.cpp
 
 dcopidl_LDADD = $(LIB_TQT)
 dcopidl_LDFLAGS = $(KDE_RPATH) $(AM_LDFLAGS)
 
-####### Build rules
+BUILT_SOURCES = yacc.cpp scanner.cpp
+CLEANFILES = scanner.cpp yacc.cpp yacc.cpp.h yacc.cpp.output
 
-parser:
-	cd $(srcdir) && flex -B -8 -oscanner.cpp scanner.ll  ;\
-	bison -t -d -v -o yacc.cpp yacc.yy && mv yacc.hh yacc.cpp.h
+scanner.cpp: $(srcdir)/scanner.ll yacc.cpp
+	flex -B -8 -o$@ $<
+
+yacc.cpp: $(srcdir)/yacc.yy
+	bison -t -d -v --defines=yacc.cpp.h -o $@ $<
+
+####### Build rules
 
 check-local: 
 	$(srcdir)/run_test.sh $(srcdir)
