@@ -278,6 +278,9 @@ protected slots:
     inline TQColor getColor(const TQColorGroup &cg, const ColorType t, const bool enabled = true)const;
     inline TQColor getColor(const TQColorGroup &cg, const ColorType t, const WidgetState s)const;
 private:
+#ifdef PLASTIK_CACHE_TEST
+    friend class PlastikCacheTestAccess;
+#endif
 // Disable copy constructor and = operator
     PlastikStyle( const PlastikStyle & );
     PlastikStyle& operator=( const PlastikStyle & );
@@ -346,7 +349,7 @@ private:
             bool match = (type == other.type) &&
                         (width   == other.width) &&
                         (height == other.height) &&
-                        (c1Rgb == other.c1Rgb) &&
+                        (c2Rgb == other.c2Rgb) &&
                         (c1Rgb == other.c1Rgb) &&
                         (horizontal == other.horizontal);
 //             if(!match) {

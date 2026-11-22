@@ -46,3 +46,5 @@ tde_add_kpart( ${target} AUTOMOC
   LINK tdefx-shared
   DESTINATION ${PLUGIN_INSTALL_DIR}/plugins/styles
 )
+
+add_subdirectory( tests )

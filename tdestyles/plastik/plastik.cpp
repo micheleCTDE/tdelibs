@@ -693,7 +693,7 @@ void PlastikStyle::renderPixel(TQPainter *p,
         toAdd->pixmap = result;
         bool insertOk = pixmapCache->insert( key, toAdd, result->depth()/8);
         if(!insertOk)
-            delete result;
+            delete toAdd;
     } else
     // don't use an alpha buffer: calculate the resulting color from the alpha value, the fg- and the bg-color.
     {
@@ -879,7 +879,7 @@ void PlastikStyle::renderGradient(TQPainter *painter,
     bool insertOk = pixmapCache->insert( key, toAdd, result->width()*result->height()*result->depth()/8 );
 
     if(!insertOk)
-        delete result;
+        delete toAdd;
 }
 
 void PlastikStyle::renderPanel(TQPainter *p,
