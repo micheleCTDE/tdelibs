@@ -84,6 +84,7 @@ class TDEListViewRenameSettings
 class TDEUI_EXPORT TDEListView : public TQListView
 {
   friend class TDEListViewItem;
+  friend class TDEListViewCollapsedSelectionGuard;
 
   TQ_OBJECT
   
@@ -745,8 +746,10 @@ public slots:
   bool tabOrderedRenaming() const;
 
   /**
-   * Override TQListView selectAll() so that filtered
-   * items are not selected
+   * Select or deselect all items in a multiple-selection list. Selecting all
+   * selects only items displayed through expanded ancestors. Items excluded
+   * by filtering are deselected, while selections in collapsed branches are
+   * preserved until the branch is expanded or all items are deselected.
    *
    * @since 14.0
    */
@@ -1100,6 +1103,10 @@ protected:
   int depthToPixels( int depth );
 
 private:
+  void beginCollapsedSelectionGuard();
+  void endCollapsedSelectionGuard();
+  bool rejectsCollapsedItemSelection(const TQListViewItem *item) const;
+
   class Tooltip;
 protected:
   virtual void virtual_hook( int id, void* data );
@@ -1155,6 +1162,8 @@ public:
     TQString = TQString::null, TQString = TQString::null);
 
   virtual ~TDEListViewItem();
+
+  virtual void setSelected( bool selected );
 
   virtual void insertItem(TQListViewItem *item);
   virtual void takeItem(TQListViewItem *item);

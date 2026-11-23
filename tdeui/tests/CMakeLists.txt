@@ -47,3 +47,7 @@ set( check_PROGS
 foreach( PROG ${test_PROGS} )
   tde_add_check_executable( ${PROG} AUTOMOC LINK tdeui-shared )
 endforeach( PROG ${test_PROGS} )
+
+tde_add_check_executable( tdelistviewselectiontest AUTOMOC LINK tdeui-shared )
+target_include_directories( tdelistviewselectiontest PRIVATE ${CMAKE_BINARY_DIR}/tdecore )
+add_test( NAME tdelistviewselectiontest COMMAND tdelistviewselectiontest )

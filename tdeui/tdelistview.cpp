@@ -39,6 +39,78 @@
 #include "tdelistview.h"
 #include "tdelistviewlineedit.h"
 
+static bool isHiddenByCollapsedAncestor( const TQListViewItem *item )
+{
+    if ( !item->isVisible() )
+        return false;
+    bool collapsed = false;
+    for ( const TQListViewItem *parent = item->parent(); parent; parent = parent->parent() ) {
+        if ( !parent->isVisible() )
+            return false;
+        if ( !parent->isOpen() )
+            collapsed = true;
+    }
+    return collapsed;
+}
+
+static bool isVisibleInTree( const TQListViewItem *item )
+{
+    if ( !item->isVisible() )
+        return false;
+    for ( const TQListViewItem *parent = item->parent(); parent; parent = parent->parent() ) {
+        if ( !parent->isVisible() || !parent->isOpen() )
+            return false;
+    }
+    return true;
+}
+
+static TQListViewItem *nextVisibleItem( TQListViewItem *item )
+{
+    if ( !item )
+        return nullptr;
+    TQListViewItemIterator it( item );
+    while ( it.current() ) {
+        ++it;
+        if ( it.current() && isVisibleInTree( it.current() ) )
+            return it.current();
+    }
+    return nullptr;
+}
+
+static TQListViewItem *previousVisibleItem( TQListViewItem *item )
+{
+    if ( !item )
+        return nullptr;
+    TQListViewItemIterator it( item );
+    while ( it.current() ) {
+        --it;
+        if ( it.current() && isVisibleInTree( it.current() ) )
+            return it.current();
+    }
+    return nullptr;
+}
+
+class TDEListViewCollapsedSelectionGuard
+{
+public:
+    explicit TDEListViewCollapsedSelectionGuard( TDEListView *view, bool active )
+        : m_view( view ), m_active( active )
+    {
+        if ( m_active )
+            m_view->beginCollapsedSelectionGuard();
+    }
+
+    ~TDEListViewCollapsedSelectionGuard()
+    {
+        if ( m_active )
+            m_view->endCollapsedSelectionGuard();
+    }
+
+private:
+    TDEListView *m_view;
+    bool m_active;
+};
+
 class TDEListView::Tooltip : public TQToolTip
 {
 public:
@@ -96,6 +168,7 @@ public:
       sortColumn(0),
       selectionDirection(0),
       selectionRegion(0),
+      collapsedSelectionGuardDepth(0),
       tooltipColumn (0),
       selectionMode (Single),
       contextMenuKey (TDEGlobalSettings::contextMenuKey()),
@@ -160,6 +233,7 @@ public:
   //+1 means downwards (y increases, -1 means upwards, 0 means not selected), aleXXX
   int selectionDirection;
   int selectionRegion;
+  int collapsedSelectionGuardDepth;
   int tooltipColumn;
 
   SelectionModeExt selectionMode;
@@ -503,6 +577,23 @@ TDEListView::~TDEListView()
   delete d;
 }
 
+void TDEListView::beginCollapsedSelectionGuard()
+{
+  ++d->collapsedSelectionGuardDepth;
+}
+
+void TDEListView::endCollapsedSelectionGuard()
+{
+  if ( d->collapsedSelectionGuardDepth > 0 )
+    --d->collapsedSelectionGuardDepth;
+}
+
+bool TDEListView::rejectsCollapsedItemSelection( const TQListViewItem *item ) const
+{
+  return d->collapsedSelectionGuardDepth > 0 && item &&
+         item->listView() == this && isHiddenByCollapsedAncestor( item );
+}
+
 bool TDEListView::isExecuteArea( const TQPoint& point )
 {
   TQListViewItem* item = itemAt( point );
@@ -798,13 +889,17 @@ bool TDEListView::event( TQEvent *e )
 
 void TDEListView::contentsMousePressEvent( TQMouseEvent *e )
 {
+  // FileManager is represented by TQListView::Extended; use the effective
+  // mode so all native range-selection paths receive the collapsed-item guard.
+  const bool protectRange = ( selectionMode() == TQListView::Extended )
+                            && ( e->state() & ShiftButton );
+  TDEListViewCollapsedSelectionGuard guard( this, protectRange );
+
   if( (selectionModeExt() == Extended) && (e->state() & ShiftButton) && !(e->state() & ControlButton) )
   {
     bool block = signalsBlocked();
     blockSignals( true );
-
     clearSelection();
-
     blockSignals( block );
   }
   else if ((selectionModeExt()==FileManager) && (d->selectedBySimpleMove))
@@ -1521,7 +1616,17 @@ void TDEListView::keyPressEvent (TQKeyEvent* e)
           return;
         }
 
-  if (d->selectionMode != FileManager)
+  const bool multipleSelection =
+      (selectionMode() == TQListView::Multi) || (selectionMode() == TQListView::Extended);
+  const bool selectionNavigation = (e->state() & (ShiftButton | ControlButton));
+  if ( multipleSelection && selectionNavigation ) {
+      TDEListViewCollapsedSelectionGuard guard( this, true );
+      if (d->selectionMode != FileManager)
+          TQListView::keyPressEvent (e);
+      else
+          fileManagerKeyPressEvent (e);
+  }
+  else if (d->selectionMode != FileManager)
         TQListView::keyPressEvent (e);
   else
         fileManagerKeyPressEvent (e);
@@ -1642,7 +1747,7 @@ void TDEListView::fileManagerKeyPressEvent (TQKeyEvent* e)
 				item->setSelected(!item->isSelected());
 			}
 			
-			nextItem=item->itemBelow();
+			nextItem=nextVisibleItem( item );
 			
 			if (nextItem) {
 				repaintItem2=nextItem;
@@ -1654,7 +1759,7 @@ void TDEListView::fileManagerKeyPressEvent (TQKeyEvent* e)
 			break;
 
 		case Key_Down:
-			nextItem=item->itemBelow();
+			nextItem=nextVisibleItem( item );
 			if (shiftOrCtrl) {
 				d->selectionDirection=1;
 				d->selectedBySimpleMove=false;
@@ -1706,7 +1811,7 @@ void TDEListView::fileManagerKeyPressEvent (TQKeyEvent* e)
 			break;
 	
 		case Key_Up:
-			nextItem=item->itemAbove();
+			nextItem=previousVisibleItem( item );
 			if (shiftOrCtrl) {
 				d->selectionDirection=-1;
 				d->selectedBySimpleMove=false;
@@ -1793,7 +1898,7 @@ void TDEListView::fileManagerKeyPressEvent (TQKeyEvent* e)
 						}
 					}
 				}
-				if (!nextItem->itemBelow()) {
+				if (!nextVisibleItem( nextItem )) {
 					if (d->selectedBySimpleMove) {
 						nextItem->setSelected(true);
 					}
@@ -1801,7 +1906,7 @@ void TDEListView::fileManagerKeyPressEvent (TQKeyEvent* e)
 					visItem=nextItem;
 					setCurrentItem(nextItem);
 				}
-				nextItem=nextItem->itemBelow();
+				nextItem=nextVisibleItem( nextItem );
 			}
 			emitSelectionChanged=true;
 			break;
@@ -1842,7 +1947,7 @@ void TDEListView::fileManagerKeyPressEvent (TQKeyEvent* e)
 						}
 					}
 				}
-				if (!nextItem->itemAbove()) {
+				if (!previousVisibleItem( nextItem )) {
 					if (d->selectedBySimpleMove) {
 						nextItem->setSelected(true);
 					}
@@ -1850,7 +1955,7 @@ void TDEListView::fileManagerKeyPressEvent (TQKeyEvent* e)
 					visItem=nextItem;
 					setCurrentItem(nextItem);
 				}
-				nextItem=nextItem->itemAbove();
+				nextItem=previousVisibleItem( nextItem );
 			}
 			emitSelectionChanged=true;
 			break;
@@ -1898,7 +2003,7 @@ void TDEListView::fileManagerKeyPressEvent (TQKeyEvent* e)
 					}
 				}
 				// last item
-				if ((i==items-1) || (!nextItem->itemBelow())) {
+				if ((i==items-1) || (!nextVisibleItem( nextItem ))) {
 					if (d->selectedBySimpleMove) {
 						nextItem->setSelected(true);
 					}
@@ -1910,7 +2015,7 @@ void TDEListView::fileManagerKeyPressEvent (TQKeyEvent* e)
 					}
 					return;
 				}
-				nextItem=nextItem->itemBelow();
+				nextItem=nextVisibleItem( nextItem );
 			}
 			break;
 
@@ -1957,7 +2062,7 @@ void TDEListView::fileManagerKeyPressEvent (TQKeyEvent* e)
 					}
 				}
 				// last item
-				if ((i==items-1) || (!nextItem->itemAbove())) {
+				if ((i==items-1) || (!previousVisibleItem( nextItem ))) {
 					if (d->selectedBySimpleMove) {
 						nextItem->setSelected(true);
 					}
@@ -1969,7 +2074,7 @@ void TDEListView::fileManagerKeyPressEvent (TQKeyEvent* e)
 					}
 					return;
 				}
-				nextItem=nextItem->itemAbove();
+				nextItem=previousVisibleItem( nextItem );
 			}
 			break;
 	
@@ -2417,6 +2522,17 @@ TDEListViewItem::~TDEListViewItem()
     emit static_cast<TDEListView *>(listView())->itemRemoved(this);
 }
 
+void TDEListViewItem::setSelected( bool selected )
+{
+  TQListView *view = listView();
+  if ( selected && view && view->inherits( "TDEListView" ) ) {
+    TDEListView *tdeView = static_cast<TDEListView *>( view );
+    if ( tdeView->rejectsCollapsedItemSelection( this ) )
+      return;
+  }
+  TQListViewItem::setSelected( selected );
+}
+
 void TDEListViewItem::init()
 {
   m_odd = m_known = false;
@@ -2585,8 +2701,19 @@ void TDEListView::selectAll( bool select )
 	while ( it.current() ) {
 	    TQListViewItem *i = it.current();
 	    if ( select ) {
-		i->setSelected( i->isVisible() );
 		anything = true;
+		// Filtering hides an item from the selection set, as before.  A
+		// collapsed ancestor only hides it from the view: preserve a
+		// selection the user made before collapsing that branch.
+		if ( !isVisibleInTree( i ) ) {
+		    if ( !isHiddenByCollapsedAncestor( i ) && i->isSelected() ) {
+			i->setSelected( false );
+			anything = true;
+		    }
+		}
+		else {
+		    i->setSelected( true );
+		}
 	    }
 	    else {
 		if ( i->isSelected() != select ) {
