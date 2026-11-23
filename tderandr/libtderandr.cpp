@@ -75,6 +75,126 @@ TQString exec(const char * cmd) {
 	return result;
 }
 
+static bool resolveRequestedRefreshRate(const SingleScreenData *screendata, bool *hasRefreshRate, int *refreshRateHz) {
+	*hasRefreshRate = false;
+	*refreshRateHz = 0;
+
+	if (screendata->current_refresh_rate_index == -1) {
+		return true;
+	}
+	if (screendata->current_refresh_rate_index < -1
+			|| screendata->refresh_rates.isEmpty()
+			|| screendata->current_refresh_rate_index >= screendata->refresh_rates.count()) {
+		return false;
+	}
+
+	TQString refreshRate = *screendata->refresh_rates.at(screendata->current_refresh_rate_index);
+	if (refreshRate == i18n("Default")) {
+		return true;
+	}
+	if (refreshRate.isNull() || refreshRate.isEmpty()) {
+		return false;
+	}
+
+	int separator = refreshRate.find(' ');
+	TQString numericRate = (separator >= 0) ? refreshRate.left(separator) : refreshRate;
+	bool validRate = false;
+	int parsedRate = numericRate.toInt(&validRate);
+	if (!validRate || parsedRate <= 0) {
+		return false;
+	}
+
+	*hasRefreshRate = true;
+	*refreshRateHz = parsedRate;
+	return true;
+}
+
+static double modeRefreshRate(const XRRModeInfo *mode) {
+	double refreshRate = (double)mode->dotClock / ((double)mode->hTotal * mode->vTotal);
+	if (mode->modeFlags & RR_Interlace) refreshRate *= 2.0;
+	if (mode->modeFlags & RR_DoubleScan) refreshRate /= 2.0;
+	return refreshRate;
+}
+
+static int modeRefreshRateHz(const XRRModeInfo *mode, bool hasLegacyConfig) {
+	// RandRScreen::refreshRates() has two legacy paths: XRRRates() when a
+	// screen configuration is available, and integer truncation of mode rates
+	// otherwise. Keep validation aligned with the path used for this output.
+	double refreshRate = modeRefreshRate(mode);
+	return hasLegacyConfig ? (int)(refreshRate + 0.5) : (int)refreshRate;
+}
+
+static bool outputSupportsModeRefreshRate(const ScreenInfo *screenInfo, int outputIndex,
+		const SingleScreenData *screendata, int requestedRateHz, TQString *selectedModeName) {
+	if (!screenInfo || !screenInfo->res || outputIndex < 0 || outputIndex >= screenInfo->n_output
+			|| !screenInfo->outputs[outputIndex] || !screenInfo->outputs[outputIndex]->info
+			|| screendata->current_resolution_index < 0
+			|| screendata->current_resolution_index >= screendata->resolutions.count()) {
+		return false;
+	}
+
+	const XRROutputInfo *output = screenInfo->outputs[outputIndex]->info;
+	Display *display = tqt_xdisplay();
+	bool hasLegacyConfig = false;
+	if (outputIndex < ScreenCount(display)) {
+		XRRScreenConfiguration *config = XRRGetScreenInfo(display, RootWindow(display, outputIndex));
+		if (config) {
+			hasLegacyConfig = true;
+			XRRFreeScreenConfigInfo(config);
+		}
+	}
+
+	// A rate label is valid only if an actual mode on this output and at the
+	// selected resolution maps to it using the same integer conversion as the
+	// legacy RandRScreen rate list. This avoids using its screen-index API here,
+	// where the caller's index represents an output.
+	const XRRModeInfo *bestMode = nullptr;
+	double bestDifference = 0.0;
+	bool ambiguousBestMode = false;
+	for (int i = 0; i < output->nmode; ++i) {
+		for (int j = 0; j < screenInfo->res->nmode; ++j) {
+			const XRRModeInfo *mode = &screenInfo->res->modes[j];
+			if (mode->id != output->modes[i]
+					|| mode->width != screendata->current_x_pixel_count
+					|| mode->height != screendata->current_y_pixel_count
+					|| mode->hTotal == 0 || mode->vTotal == 0) {
+				continue;
+			}
+
+			if (modeRefreshRateHz(mode, hasLegacyConfig) != requestedRateHz || !mode->name || !mode->name[0]) {
+				continue;
+			}
+
+			// Select a specific mode from the integer-Hz choice, rather than
+			// letting `xrandr --mode WxH --refresh N` silently retain a different
+			// same-size mode. If two different modes are equally close to the
+			// requested integer, the UI cannot distinguish them, so refuse the
+			// ambiguous request instead of choosing by server enumeration order.
+			double difference = fabs(modeRefreshRate(mode) - requestedRateHz);
+			if (!bestMode || difference < bestDifference - 0.000001) {
+				bestMode = mode;
+				bestDifference = difference;
+				ambiguousBestMode = false;
+			}
+			else if (mode->id != bestMode->id && fabs(difference - bestDifference) < 0.000001) {
+				ambiguousBestMode = true;
+			}
+		}
+	}
+
+	if (!bestMode || ambiguousBestMode) {
+		return false;
+	}
+	*selectedModeName = TQString::fromLatin1(bestMode->name);
+	return true;
+}
+
+static TQString quoteShellArgument(const TQString &argument) {
+	TQString escaped = argument;
+	escaped.replace("'", "'\\''");
+	return TQString("'") + escaped + "'";
+}
+
 TQString capitalizeString(TQString in) {
 	return in.left(1).upper() + in.right(in.length()-1);
 }
@@ -539,7 +659,10 @@ TQPoint KRandrSimpleAPI::applyDisplayConfiguration(TQString profilename, TQStrin
 		TQPtrList<SingleScreenData> screenInfoArray;
 		screenInfoArray = loadDisplayConfiguration(profilename, kde_confdir);
 		if (screenInfoArray.count() > 0) {
-			applyDisplayConfiguration(screenInfoArray, false, kde_confdir);
+			if (!applyDisplayConfiguration(screenInfoArray, false, kde_confdir)) {
+				destroyScreenInformationObject(screenInfoArray);
+				return ret;
+			}
 		}
 		destroyScreenInformationObject(screenInfoArray);
 		screenInfoArray = readCurrentDisplayConfiguration();
@@ -652,21 +775,95 @@ bool KRandrSimpleAPI::applyDisplayConfiguration(TQPtrList<SingleScreenData> scre
 
 	if (isValid()) {
 #ifdef USE_XRANDR_PROGRAM
+		// Validate every requested refresh rate before constructing or running a
+		// multi-output command.  A malformed profile must not partially apply.
+		for (i = 0; i < screenInfoArray.count(); i++) {
+			screendata = screenInfoArray.at(i);
+			if (screendata && (screendata->is_primary || screendata->is_extended)) {
+				bool hasRefreshRate = false;
+				int refreshRateHz = 0;
+				if (!resolveRequestedRefreshRate(screendata, &hasRefreshRate, &refreshRateHz)) {
+					TQString error = i18n("The refresh rate selected for %1 is invalid or unavailable. No display changes were applied.")
+						.arg(screendata->screenFriendlyName);
+					if (test) {
+						KMessageBox::sorry(nullptr, error, i18n("Invalid refresh rate"));
+					}
+					else {
+						kdWarning() << error << endl;
+					}
+					if (test) {
+						destroyScreenInformationObject(oldconfig);
+					}
+					return false;
+				}
+			}
+		}
+		randr_display = tqt_xdisplay();
+		randr_screen_info = read_screen_info(randr_display);
+		if (!randr_screen_info) {
+			TQString error = i18n("Unable to read the current RandR outputs. No display changes were applied.");
+			if (test) {
+				KMessageBox::sorry(nullptr, error, i18n("Display configuration error"));
+				destroyScreenInformationObject(oldconfig);
+			}
+			else {
+				kdWarning() << error << endl;
+			}
+			return false;
+		}
+		TQStringList selectedModeNames;
+		for (i = 0; i < screenInfoArray.count(); i++) {
+			selectedModeNames.append(TQString());
+		}
+		for (i = 0; i < screenInfoArray.count(); i++) {
+			screendata = screenInfoArray.at(i);
+			if (!screendata || (!screendata->is_primary && !screendata->is_extended)) {
+				continue;
+			}
+			bool hasRefreshRate = false;
+			int refreshRateHz = 0;
+			resolveRequestedRefreshRate(screendata, &hasRefreshRate, &refreshRateHz);
+			if (hasRefreshRate) {
+				TQString selectedModeName;
+				if (!outputSupportsModeRefreshRate(randr_screen_info, i, screendata, refreshRateHz, &selectedModeName)) {
+					TQString error = i18n("The refresh rate selected for %1 is unavailable or ambiguous for the selected resolution. No display changes were applied.")
+						.arg(screendata->screenFriendlyName);
+					freeScreenInfoStructure(randr_screen_info);
+					if (test) {
+						KMessageBox::sorry(nullptr, error, i18n("Invalid refresh rate"));
+						destroyScreenInformationObject(oldconfig);
+					}
+					else {
+						kdWarning() << error << endl;
+					}
+					return false;
+				}
+				selectedModeNames[i] = selectedModeName;
+			}
+		}
+
 		// Assemble the command string for xrandr
 		TQString command;
 		command = "xrandr";
 
-		randr_display = tqt_xdisplay();
-		randr_screen_info = read_screen_info(randr_display);
 		for (i = 0; i < screenInfoArray.count(); i++) {
 			screendata = screenInfoArray.at(i);
 			if (screendata) {
+				if (i >= randr_screen_info->n_output || !randr_screen_info->outputs[i]) {
+					freeScreenInfoStructure(randr_screen_info);
+					if (test) destroyScreenInformationObject(oldconfig);
+					return false;
+				}
 				output_info = randr_screen_info->outputs[i]->info;
 				command.append(" --output ").append(output_info->name);
 				if (screendata->is_primary || screendata->is_extended) {
-					command.append(TQString(" --mode %1x%2").arg(screendata->current_x_pixel_count).arg(screendata->current_y_pixel_count));
+					if (!selectedModeNames[i].isEmpty()) {
+						command.append(" --mode ").append(quoteShellArgument(selectedModeNames[i]));
+					}
+					else {
+						command.append(TQString(" --mode %1x%2").arg(screendata->current_x_pixel_count).arg(screendata->current_y_pixel_count));
+					}
 					command.append(TQString(" --pos %1x%2").arg(screendata->absolute_x_position).arg(screendata->absolute_y_position));
-					command.append(TQString(" --refresh %1").arg(atoi((*screendata->refresh_rates.at(screendata->current_refresh_rate_index)).ascii())));
 					command.append(TQString(" --gamma %1:%2:%3").arg(screendata->gamma_red).arg(screendata->gamma_green).arg(screendata->gamma_blue));
 					if (screendata->current_rotation_index == ROTATION_0_DEGREES_INDEX) command.append(" --rotate ").append("normal");
 					if (screendata->current_rotation_index == ROTATION_90_DEGREES_INDEX) command.append(" --rotate ").append("left");
@@ -709,6 +906,11 @@ bool KRandrSimpleAPI::applyDisplayConfiguration(TQPtrList<SingleScreenData> scre
 				KMessageBox::sorry(nullptr, xrandr_command_output, i18n("XRandR encountered a problem"));
 				return accepted;
 			}
+		}
+		else if (xrandr_command_output != "") {
+			kdWarning() << i18n("XRandR could not apply the requested display configuration: %1")
+				.arg(xrandr_command_output) << endl;
+			return false;
 		}
 #else
 		randr_display = tqt_xdisplay();

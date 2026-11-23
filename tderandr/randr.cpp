@@ -503,8 +503,15 @@ TDE_EXPORT TQStringList RandRScreen::refreshRates(int size) const
 		ScreenInfo *screeninfo = internal_read_screen_info(tqt_xdisplay());
 		int numSizes = screeninfo->res->nmode;
 		for (int i = 0; i < numSizes; i++) {
-			int refresh_rate = ((screeninfo->res->modes[i].dotClock*1.0)/((screeninfo->res->modes[i].hTotal)*(screeninfo->res->modes[i].vTotal)*1.0));
-			TQString newRate = refreshRateDirectDescription(refresh_rate);
+			const XRRModeInfo *mode = &screeninfo->res->modes[i];
+			if (mode->hTotal == 0 || mode->vTotal == 0) {
+				continue;
+			}
+			double refresh_rate = ((double)mode->dotClock)/((double)mode->hTotal*mode->vTotal);
+			if (mode->modeFlags & RR_Interlace) refresh_rate *= 2.0;
+			if (mode->modeFlags & RR_DoubleScan) refresh_rate /= 2.0;
+			int displayed_refresh_rate = (int)refresh_rate;
+			TQString newRate = refreshRateDirectDescription(displayed_refresh_rate);
 			if (!ret.contains(newRate)) {
 				ret.append(newRate);
 			}
