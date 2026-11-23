@@ -850,38 +850,6 @@ void KRandrSimpleAPI::ensureMonitorDataConsistency(TQPtrList<SingleScreenData> s
 		}
 	}
 
-	bool has_primary_monitor = false;
-	for (i=0;i<numberOfScreens;i++) {
-		screendata = screenInfoArray.at(i);
-		if (screendata->is_primary) {
-			has_primary_monitor = true;
-		}
-	}
-	if (!has_primary_monitor) {
-		for (i=0;i<numberOfScreens;i++) {
-			screendata = screenInfoArray.at(i);
-			if (!has_primary_monitor) {
-				if (screendata->screen_connected && screendata->is_extended) {
-					screendata->is_primary = true;
-					screendata->is_extended = true;
-					has_primary_monitor = true;
-				}
-			}
-		}
-	}
-	if (!has_primary_monitor) {
-		for (i=0;i<numberOfScreens;i++) {
-			screendata = screenInfoArray.at(i);
-			if (!has_primary_monitor) {
-				if (screendata->screen_connected) {
-					screendata->is_primary = true;
-					screendata->is_extended = true;
-					has_primary_monitor = true;
-				}
-			}
-		}
-	}
-
 	bool found_first_primary_monitor = false;
 	for (i=0;i<numberOfScreens;i++) {
 		screendata = screenInfoArray.at(i);
@@ -1341,14 +1309,10 @@ TQPtrList<SingleScreenData> KRandrSimpleAPI::readCurrentDisplayConfiguration() {
 					screendata->current_rotation_index = ROTATION_0_DEGREES_INDEX;
 				}
 
-				// Determine if this display is primary and/or extended
+				// Determine whether RandR reports this output as primary.
 				RROutput primaryoutput = XRRGetOutputPrimary(tqt_xdisplay(), DefaultRootWindow(tqt_xdisplay()));
-				if (primaryoutput == randr_screen_info->outputs[i]->id) {
-					screendata->is_primary = false;
-				}
-				else {
-					screendata->is_primary = true;
-				}
+				screendata->is_primary = (primaryoutput != None)
+					&& (primaryoutput == randr_screen_info->outputs[i]->id);
 				screendata->is_extended = screen_active;
 				if (!screendata->is_extended) {
 					screendata->is_primary = false;
@@ -1472,22 +1436,6 @@ TQPtrList<SingleScreenData> KRandrSimpleAPI::readCurrentDisplayConfiguration() {
 		screendata->current_y_pixel_count = 480;
 
 		numberOfScreens++;
-	}
-
-	bool primary_set = false;
-	for ( screendata=screenInfoArray.first(); screendata; screendata=screenInfoArray.next() ) {
-		if (screendata->is_primary) {
-			primary_set = true;
-			break;
-		}
-	}
-	// If there is no primary monitor set, xrandr is probably not functioning correctly!
-	Q_ASSERT(primary_set);
-	if (!primary_set) {
-		// [FIXME]
-		// Set this on the real primary monitor only!
-		screendata = screenInfoArray.at(0);
-		screendata->is_primary = true;
 	}
 
 	return screenInfoArray;
