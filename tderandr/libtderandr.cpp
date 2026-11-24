@@ -36,6 +36,8 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <cmath>
+#include <string.h>
+#include <vector>
 
 #include "libtderandr.h"
 
@@ -193,6 +195,415 @@ static TQString quoteShellArgument(const TQString &argument) {
 	TQString escaped = argument;
 	escaped.replace("'", "'\\''");
 	return TQString("'") + escaped + "'";
+}
+
+struct RollbackGammaRamp {
+	bool available;
+	RRCrtc crtc;
+	int size;
+	std::vector<unsigned short> red;
+	std::vector<unsigned short> green;
+	std::vector<unsigned short> blue;
+	RollbackGammaRamp() : available(false), crtc(None), size(0) {}
+};
+
+struct RollbackSnapshot {
+	TQStringList outputNames;
+	TQStringList modeNames;
+	std::vector<Rotation> rotations;
+	std::vector<Connection> connections;
+	std::vector<RollbackGammaRamp> gammaRamps;
+	RROutput primary;
+	int screenWidth;
+	int screenHeight;
+	bool dpmsAvailable;
+	bool dpmsEnabled;
+	CARD16 dpmsPowerLevel;
+	CARD16 dpmsStandby;
+	CARD16 dpmsSuspend;
+	CARD16 dpmsOff;
+	RollbackSnapshot() : primary(None), screenWidth(0), screenHeight(0), dpmsAvailable(false),
+		dpmsEnabled(false), dpmsPowerLevel(DPMSModeOn), dpmsStandby(0), dpmsSuspend(0), dpmsOff(0) {}
+};
+
+static bool readCurrentRandRScreenSize(Display *display, int *width, int *height) {
+	XRRScreenConfiguration *config = XRRGetScreenInfo(display, DefaultRootWindow(display));
+	if (!config) return false;
+	Rotation rotation = 0;
+	const SizeID currentSize = XRRConfigCurrentConfiguration(config, &rotation);
+	int sizeCount = 0;
+	XRRScreenSize *sizes = XRRConfigSizes(config, &sizeCount);
+	const bool valid = sizes && currentSize >= 0 && currentSize < sizeCount;
+	if (valid) {
+		*width = sizes[currentSize].width;
+		*height = sizes[currentSize].height;
+	}
+	XRRFreeScreenConfigInfo(config);
+	return valid;
+}
+
+static bool outputNameAtRateIsUnique(const ScreenInfo *screenInfo, int outputIndex,
+		SingleScreenData *screendata, const XRRModeInfo *currentMode, int *refreshRateIndex) {
+	if (!screenInfo || !currentMode || !currentMode->name || !currentMode->name[0]
+			|| outputIndex < 0 || outputIndex >= screenInfo->n_output
+			|| currentMode->hTotal == 0 || currentMode->vTotal == 0) {
+		return false;
+	}
+
+	Display *display = tqt_xdisplay();
+	bool hasLegacyConfig = false;
+	if (outputIndex < ScreenCount(display)) {
+		XRRScreenConfiguration *config = XRRGetScreenInfo(display, RootWindow(display, outputIndex));
+		if (config) {
+			hasLegacyConfig = true;
+			XRRFreeScreenConfigInfo(config);
+		}
+	}
+	const int currentRateHz = modeRefreshRateHz(currentMode, hasLegacyConfig);
+	int matchingIndex = -1;
+	int matchingCount = 0;
+	for (int i = 0; i < (int)screendata->refresh_rates.count(); ++i) {
+		SingleScreenData requestedRate = *screendata;
+		requestedRate.current_refresh_rate_index = i;
+		bool hasRefreshRate = false;
+		int requestedRateHz = 0;
+		if (!resolveRequestedRefreshRate(&requestedRate, &hasRefreshRate, &requestedRateHz)
+				|| !hasRefreshRate || requestedRateHz != currentRateHz) {
+			continue;
+		}
+		TQString selectedModeName;
+		if (outputSupportsModeRefreshRate(screenInfo, outputIndex, screendata, requestedRateHz, &selectedModeName)
+				&& selectedModeName == TQString::fromLatin1(currentMode->name)) {
+			matchingIndex = i;
+			matchingCount++;
+		}
+	}
+	if (matchingCount != 1) {
+		return false;
+	}
+	*refreshRateIndex = matchingIndex;
+	return true;
+}
+
+static bool captureRollbackSnapshot(KRandrSimpleAPI *api, TQPtrList<SingleScreenData> *oldconfig,
+		RollbackSnapshot *snapshot, TQString *error) {
+	Display *display = tqt_xdisplay();
+	ScreenInfo *screenInfo = api->read_screen_info(display);
+	if (!screenInfo || !screenInfo->res || screenInfo->n_output != (int)oldconfig->count()
+			|| !readCurrentRandRScreenSize(display, &snapshot->screenWidth, &snapshot->screenHeight)) {
+		if (screenInfo) api->freeScreenInfoStructure(screenInfo);
+		*error = i18n("The current RandR output state cannot be captured safely. Test Settings was not started.");
+		return false;
+	}
+
+	snapshot->primary = XRRGetOutputPrimary(display, DefaultRootWindow(display));
+	if (DPMSCapable(display)) {
+		BOOL enabled = False;
+		if (!DPMSGetTimeouts(display, &snapshot->dpmsStandby, &snapshot->dpmsSuspend, &snapshot->dpmsOff)
+				|| !DPMSInfo(display, &snapshot->dpmsPowerLevel, &enabled)) {
+			api->freeScreenInfoStructure(screenInfo);
+			*error = i18n("The DPMS state cannot be captured safely. Test Settings was not started.");
+			return false;
+		}
+		snapshot->dpmsAvailable = true;
+		snapshot->dpmsEnabled = enabled;
+	}
+	snapshot->outputNames.clear();
+	snapshot->modeNames.clear();
+	snapshot->rotations.clear();
+	snapshot->connections.clear();
+	snapshot->gammaRamps.clear();
+	snapshot->gammaRamps.resize(screenInfo->n_output);
+
+	for (int i = 0; i < screenInfo->n_output; ++i) {
+		OutputInfo *output = screenInfo->outputs[i];
+		SingleScreenData *data = oldconfig->at(i);
+		if (!output || !output->info || !data || !output->info->name) {
+			api->freeScreenInfoStructure(screenInfo);
+			*error = i18n("The current RandR output state cannot be captured safely. Test Settings was not started.");
+			return false;
+		}
+		const TQString outputName = TQString::fromLatin1(output->info->name);
+		snapshot->outputNames.append(outputName);
+		snapshot->modeNames.append(TQString());
+		snapshot->connections.push_back(output->info->connection);
+		snapshot->rotations.push_back(output->cur_crtc ? output->cur_crtc->cur_rotation : 0);
+
+		data->is_primary = (output->id == snapshot->primary);
+		data->is_extended = (output->cur_crtc != nullptr);
+		if (output->cur_crtc && !output->cur_crtc->info) {
+			api->freeScreenInfoStructure(screenInfo);
+			*error = i18n("The active CRTC for %1 cannot be captured safely. Test Settings was not started.").arg(outputName);
+			return false;
+		}
+		data->absolute_x_position = output->cur_crtc ? output->cur_crtc->info->x : 0;
+		data->absolute_y_position = output->cur_crtc ? output->cur_crtc->info->y : 0;
+		if (!output->cur_crtc) {
+			data->current_refresh_rate_index = -1;
+			continue;
+		}
+		const unsigned int orientation = output->cur_crtc->cur_rotation;
+		data->current_orientation_mask = orientation;
+		data->has_x_flip = (orientation & RandRScreen::ReflectX) != 0;
+		data->has_y_flip = (orientation & RandRScreen::ReflectY) != 0;
+		switch (orientation & RandRScreen::RotateMask) {
+			case RandRScreen::Rotate0: data->current_rotation_index = ROTATION_0_DEGREES_INDEX; break;
+			case RandRScreen::Rotate90: data->current_rotation_index = ROTATION_90_DEGREES_INDEX; break;
+			case RandRScreen::Rotate180: data->current_rotation_index = ROTATION_180_DEGREES_INDEX; break;
+			case RandRScreen::Rotate270: data->current_rotation_index = ROTATION_270_DEGREES_INDEX; break;
+			default:
+				api->freeScreenInfoStructure(screenInfo);
+				*error = i18n("The active rotation for %1 cannot be represented safely. Test Settings was not started.").arg(outputName);
+				return false;
+		}
+
+		// The command-based restore path cannot reliably recreate CRTC clone groups.
+		// Refuse before changing the display rather than silently un-cloning outputs.
+		for (int j = 0; j < i; ++j) {
+			if (screenInfo->outputs[j] && screenInfo->outputs[j]->cur_crtc
+					&& screenInfo->outputs[j]->cur_crtc->id == output->cur_crtc->id) {
+				api->freeScreenInfoStructure(screenInfo);
+				*error = i18n("Test Settings cannot safely restore cloned outputs. No display changes were applied.");
+				return false;
+			}
+		}
+
+		XRRModeInfo *currentMode = nullptr;
+		for (int j = 0; j < screenInfo->res->nmode; ++j) {
+			if (screenInfo->res->modes[j].id == output->cur_crtc->cur_mode_id) {
+				currentMode = &screenInfo->res->modes[j];
+				break;
+			}
+		}
+		if (!currentMode || !currentMode->name || !currentMode->name[0]) {
+			api->freeScreenInfoStructure(screenInfo);
+			*error = i18n("The active mode for %1 cannot be captured safely. Test Settings was not started.").arg(outputName);
+			return false;
+		}
+		bool currentModeSupported = false;
+		for (int j = 0; j < output->info->nmode; ++j) {
+			if (output->info->modes[j] == currentMode->id) currentModeSupported = true;
+		}
+		if (!currentModeSupported) {
+			api->freeScreenInfoStructure(screenInfo);
+			*error = i18n("The active mode for %1 is not listed by its output. Test Settings was not started.").arg(outputName);
+			return false;
+		}
+		int sameNameModeCount = 0;
+		for (int j = 0; j < output->info->nmode; ++j) {
+			for (int k = 0; k < screenInfo->res->nmode; ++k) {
+				const XRRModeInfo *mode = &screenInfo->res->modes[k];
+				if (mode->id == output->info->modes[j] && mode->name
+						&& strcmp(mode->name, currentMode->name) == 0) {
+					sameNameModeCount++;
+				}
+			}
+		}
+		if (sameNameModeCount != 1) {
+			api->freeScreenInfoStructure(screenInfo);
+			*error = i18n("The active mode name for %1 is ambiguous. Test Settings was not started.").arg(outputName);
+			return false;
+		}
+
+		data->current_x_pixel_count = currentMode->width;
+		data->current_y_pixel_count = currentMode->height;
+		data->current_resolution_index = data->resolutions.findIndex(i18n("%1 x %2").arg(currentMode->width).arg(currentMode->height));
+		if (data->current_resolution_index < 0) {
+			api->freeScreenInfoStructure(screenInfo);
+			*error = i18n("The active resolution for %1 cannot be represented safely. Test Settings was not started.").arg(outputName);
+			return false;
+		}
+		int rateIndex = -1;
+		if (!outputNameAtRateIsUnique(screenInfo, i, data, currentMode, &rateIndex)) {
+			api->freeScreenInfoStructure(screenInfo);
+			*error = i18n("The active mode and refresh rate for %1 cannot be represented uniquely. Test Settings was not started.").arg(outputName);
+			return false;
+		}
+		data->current_refresh_rate_index = rateIndex;
+		snapshot->modeNames[i] = TQString::fromLatin1(currentMode->name);
+
+		RollbackGammaRamp &ramp = snapshot->gammaRamps[i];
+		ramp.crtc = output->cur_crtc->id;
+		ramp.size = XRRGetCrtcGammaSize(display, ramp.crtc);
+		if (ramp.size < 0) {
+			api->freeScreenInfoStructure(screenInfo);
+			*error = i18n("The gamma state for %1 cannot be captured safely. Test Settings was not started.").arg(outputName);
+			return false;
+		}
+		if (ramp.size > 0) {
+			XRRCrtcGamma *gamma = XRRGetCrtcGamma(display, ramp.crtc);
+			if (!gamma) {
+				api->freeScreenInfoStructure(screenInfo);
+				*error = i18n("The gamma state for %1 cannot be captured safely. Test Settings was not started.").arg(outputName);
+				return false;
+			}
+			ramp.red.assign(gamma->red, gamma->red + ramp.size);
+			ramp.green.assign(gamma->green, gamma->green + ramp.size);
+			ramp.blue.assign(gamma->blue, gamma->blue + ramp.size);
+			XRRFreeGamma(gamma);
+			ramp.available = true;
+		}
+	}
+	if (snapshot->dpmsAvailable) {
+		for (int i = 0; i < oldconfig->count(); ++i) {
+			SingleScreenData *data = oldconfig->at(i);
+			data->has_dpms = true;
+			data->enable_dpms = snapshot->dpmsEnabled;
+			data->dpms_standby_delay = snapshot->dpmsStandby;
+			data->dpms_suspend_delay = snapshot->dpmsSuspend;
+			data->dpms_off_delay = snapshot->dpmsOff;
+		}
+	}
+	api->freeScreenInfoStructure(screenInfo);
+	return true;
+}
+
+static bool restoreAndVerifyRollback(KRandrSimpleAPI *api, TQPtrList<SingleScreenData> oldconfig,
+		const RollbackSnapshot &snapshot, TQString kde_confdir) {
+	Display *display = tqt_xdisplay();
+	ScreenInfo *current = api->read_screen_info(display);
+	if (!current || current->n_output != (int)snapshot.outputNames.count()) {
+		if (current) api->freeScreenInfoStructure(current);
+		return false;
+	}
+	for (int i = 0; i < current->n_output; ++i) {
+		if (!current->outputs[i] || !current->outputs[i]->info
+				|| TQString::fromLatin1(current->outputs[i]->info->name) != snapshot.outputNames[i]
+				|| current->outputs[i]->info->connection != snapshot.connections[i]) {
+			api->freeScreenInfoStructure(current);
+			return false;
+		}
+	}
+	api->freeScreenInfoStructure(current);
+
+	if (!api->applyDisplayConfiguration(oldconfig, false, kde_confdir)) {
+		return false;
+	}
+	XRRSetOutputPrimary(display, DefaultRootWindow(display), snapshot.primary);
+	if (snapshot.dpmsAvailable) {
+		if (!DPMSSetTimeouts(display, snapshot.dpmsStandby, snapshot.dpmsSuspend, snapshot.dpmsOff)
+				|| !(snapshot.dpmsEnabled ? DPMSEnable(display) : DPMSDisable(display))
+				|| !DPMSForceLevel(display, snapshot.dpmsPowerLevel)) {
+			return false;
+		}
+	}
+	XSync(display, False);
+
+	ScreenInfo *restored = api->read_screen_info(display);
+	if (!restored || restored->n_output != (int)snapshot.outputNames.count()) {
+		if (restored) api->freeScreenInfoStructure(restored);
+		return false;
+	}
+	int restoredWidth = 0;
+	int restoredHeight = 0;
+	bool matches = readCurrentRandRScreenSize(display, &restoredWidth, &restoredHeight)
+			&& restoredWidth == snapshot.screenWidth && restoredHeight == snapshot.screenHeight
+			&& XRRGetOutputPrimary(display, DefaultRootWindow(display)) == snapshot.primary;
+	for (int i = 0; matches && i < restored->n_output; ++i) {
+		OutputInfo *output = restored->outputs[i];
+		if (!output || !output->info || TQString::fromLatin1(output->info->name) != snapshot.outputNames[i]) {
+			matches = false;
+			break;
+		}
+		if (snapshot.modeNames[i].isEmpty()) {
+			matches = (output->cur_crtc == nullptr) && output->info->connection == snapshot.connections[i];
+			continue;
+		}
+		if (output->info->connection != snapshot.connections[i] || !output->cur_crtc
+				|| output->cur_crtc->info->x != oldconfig.at(i)->absolute_x_position
+				|| output->cur_crtc->info->y != oldconfig.at(i)->absolute_y_position) {
+			matches = false;
+			break;
+		}
+		XRRModeInfo *mode = nullptr;
+		for (int j = 0; j < restored->res->nmode; ++j) {
+			if (restored->res->modes[j].id == output->cur_crtc->cur_mode_id) {
+				mode = &restored->res->modes[j];
+				break;
+			}
+		}
+		if (!mode || TQString::fromLatin1(mode->name) != snapshot.modeNames[i]
+				|| output->cur_crtc->cur_rotation != snapshot.rotations[i]) {
+			matches = false;
+		}
+	}
+	api->freeScreenInfoStructure(restored);
+	if (!matches) return false;
+
+	// applyDisplayConfiguration recreates gamma from rounded UI values. Restore the
+	// captured LUTs byte-for-byte so a test does not leave a subtly changed ramp.
+	ScreenInfo *gammaInfo = api->read_screen_info(display);
+	if (!gammaInfo || gammaInfo->n_output != (int)snapshot.gammaRamps.size()) {
+		if (gammaInfo) api->freeScreenInfoStructure(gammaInfo);
+		return false;
+	}
+	for (int i = 0; i < gammaInfo->n_output; ++i) {
+		const RollbackGammaRamp &ramp = snapshot.gammaRamps[i];
+		if (!ramp.available) continue;
+		OutputInfo *output = gammaInfo->outputs[i];
+		if (!output || !output->cur_crtc || XRRGetCrtcGammaSize(display, output->cur_crtc->id) != ramp.size) {
+			api->freeScreenInfoStructure(gammaInfo);
+			return false;
+		}
+		XRRCrtcGamma *gamma = XRRAllocGamma(ramp.size);
+		if (!gamma) {
+			api->freeScreenInfoStructure(gammaInfo);
+			return false;
+		}
+		memcpy(gamma->red, &ramp.red[0], ramp.size * sizeof(unsigned short));
+		memcpy(gamma->green, &ramp.green[0], ramp.size * sizeof(unsigned short));
+		memcpy(gamma->blue, &ramp.blue[0], ramp.size * sizeof(unsigned short));
+		XRRSetCrtcGamma(display, output->cur_crtc->id, gamma);
+		XRRFreeGamma(gamma);
+	}
+	api->freeScreenInfoStructure(gammaInfo);
+	XSync(display, False);
+
+	// Verify the restored hardware gamma values rather than trusting the XRandR
+	// request's return path.
+	ScreenInfo *verified = api->read_screen_info(display);
+	if (!verified || verified->n_output != (int)snapshot.gammaRamps.size()) {
+		if (verified) api->freeScreenInfoStructure(verified);
+		return false;
+	}
+	for (int i = 0; i < verified->n_output; ++i) {
+		const RollbackGammaRamp &ramp = snapshot.gammaRamps[i];
+		if (!ramp.available) continue;
+		OutputInfo *output = verified->outputs[i];
+		if (!output || !output->cur_crtc || XRRGetCrtcGammaSize(display, output->cur_crtc->id) != ramp.size) {
+			api->freeScreenInfoStructure(verified);
+			return false;
+		}
+		XRRCrtcGamma *gamma = XRRGetCrtcGamma(display, output->cur_crtc->id);
+		if (!gamma) {
+			api->freeScreenInfoStructure(verified);
+			return false;
+		}
+		const bool gammaMatches = memcmp(gamma->red, &ramp.red[0], ramp.size * sizeof(unsigned short)) == 0
+				&& memcmp(gamma->green, &ramp.green[0], ramp.size * sizeof(unsigned short)) == 0
+				&& memcmp(gamma->blue, &ramp.blue[0], ramp.size * sizeof(unsigned short)) == 0;
+		XRRFreeGamma(gamma);
+		if (!gammaMatches) {
+			api->freeScreenInfoStructure(verified);
+			return false;
+		}
+	}
+	api->freeScreenInfoStructure(verified);
+	if (snapshot.dpmsAvailable) {
+		CARD16 powerLevel = 0;
+		CARD16 standby = 0;
+		CARD16 suspend = 0;
+		CARD16 off = 0;
+		BOOL enabled = False;
+		if (!DPMSGetTimeouts(display, &standby, &suspend, &off)
+				|| !DPMSInfo(display, &powerLevel, &enabled)
+				|| standby != snapshot.dpmsStandby || suspend != snapshot.dpmsSuspend
+				|| off != snapshot.dpmsOff || enabled != snapshot.dpmsEnabled
+				|| powerLevel != snapshot.dpmsPowerLevel) {
+			return false;
+		}
+	}
+	return true;
 }
 
 TQString capitalizeString(TQString in) {
@@ -769,11 +1180,22 @@ bool KRandrSimpleAPI::applyDisplayConfiguration(TQPtrList<SingleScreenData> scre
 	SingleScreenData *screendata;
 
 	TQPtrList<SingleScreenData> oldconfig;
+	RollbackSnapshot rollbackSnapshot;
+	bool rollbackSnapshotCaptured = false;
 	if (test) {
 		oldconfig = readCurrentDisplayConfiguration();
 	}
 
 	if (isValid()) {
+		if (test) {
+			TQString captureError;
+			if (!captureRollbackSnapshot(this, &oldconfig, &rollbackSnapshot, &captureError)) {
+				KMessageBox::sorry(nullptr, captureError, i18n("Cannot safely test display settings"));
+				destroyScreenInformationObject(oldconfig);
+				return false;
+			}
+			rollbackSnapshotCaptured = true;
+		}
 #ifdef USE_XRANDR_PROGRAM
 		// Validate every requested refresh rate before constructing or running a
 		// multi-output command.  A malformed profile must not partially apply.
@@ -889,21 +1311,35 @@ bool KRandrSimpleAPI::applyDisplayConfiguration(TQPtrList<SingleScreenData> scre
 
 		TQString xrandr_command_output = exec(command.ascii());
 		xrandr_command_output = xrandr_command_output.stripWhiteSpace();
+		// Gamma may be unsupported on an output. The same fallback is required
+		// for rollback and normal application, not only for the preview path.
+		if (xrandr_command_output == "xrandr: Gamma size is 0.") {
+			command = command.replace(TQRegExp("--gamma [0-9\\.]*:[0-9\\.]*:[0-9\\.]*"), "");
+			xrandr_command_output = exec(command.ascii());
+			xrandr_command_output = xrandr_command_output.stripWhiteSpace();
+		}
 		if (test) {
-			// In case gamma settings is not supported, try again without '--gamma' parameter
-			if (xrandr_command_output == "xrandr: Gamma size is 0.") {
-				command = command.replace(TQRegExp("--gamma [0-9\\.]*:[0-9\\.]*:[0-9\\.]*"), "");
-				xrandr_command_output = exec(command.ascii());
-				xrandr_command_output = xrandr_command_output.stripWhiteSpace();
-			}
 			
-			if(xrandr_command_output.startsWith("xrandr: Failed to get size of gamma for output")) {
-				KMessageBox::sorry(nullptr, xrandr_command_output, i18n("Setting gamma failed."));
-			} else if (xrandr_command_output != "") {
-				applyDisplayConfiguration(oldconfig, false, kde_confdir);
+			if (xrandr_command_output != "") {
+				bool restored = false;
+				if (rollbackSnapshotCaptured) {
+					restored = restoreAndVerifyRollback(this, oldconfig, rollbackSnapshot, kde_confdir);
+				}
+				else {
+					restored = applyDisplayConfiguration(oldconfig, false, kde_confdir);
+				}
 				accepted = false;
 				destroyScreenInformationObject(oldconfig);
-				KMessageBox::sorry(nullptr, xrandr_command_output, i18n("XRandR encountered a problem"));
+				if (restored) {
+					KMessageBox::sorry(nullptr,
+						i18n("The requested display configuration could not be applied. The previous configuration was restored.\n\n%1")
+							.arg(xrandr_command_output), i18n("XRandR encountered a problem"));
+				}
+				else {
+					KMessageBox::sorry(nullptr,
+						i18n("%1\n\nThe previous display configuration could not be restored. Check the active display state before continuing.")
+							.arg(xrandr_command_output), i18n("Display restoration failed"));
+				}
 				return accepted;
 			}
 		}
@@ -1009,8 +1445,19 @@ bool KRandrSimpleAPI::applyDisplayConfiguration(TQPtrList<SingleScreenData> scre
 	if (test) {
 		int ret = showTestConfigurationDialog();
 		if (!ret) {
-			applyDisplayConfiguration(oldconfig, false, kde_confdir);
+			bool restored = false;
+			if (rollbackSnapshotCaptured) {
+				restored = restoreAndVerifyRollback(this, oldconfig, rollbackSnapshot, kde_confdir);
+			}
+			else {
+				restored = applyDisplayConfiguration(oldconfig, false, kde_confdir);
+			}
 			accepted = false;
+			if (!restored) {
+				KMessageBox::sorry(nullptr,
+					i18n("The previous display configuration could not be restored. Check the active display state before continuing."),
+					i18n("Display restoration failed"));
+			}
 		}
 		destroyScreenInformationObject(oldconfig);
 	}
