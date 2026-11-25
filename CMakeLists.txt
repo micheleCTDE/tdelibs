@@ -921,7 +921,7 @@ if( WITH_WEBP )
   pkg_search_module( WEBP libwebp )
   if( NOT WEBP_FOUND )
     tde_message_fatal( "webp support was requested, but not found on your system" )
-  endif( WEBP_FOUND )
+  endif( NOT WEBP_FOUND )
 endif( WITH_WEBP )
 
 
