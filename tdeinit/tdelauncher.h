@@ -114,7 +114,7 @@ public:
 
    ~TDELauncher();
 
-   void close();
+   void close(bool closeDisplay = true);
 #ifndef Q_OS_WIN
    TQCString encodedPoolSocketName() const;
 #endif

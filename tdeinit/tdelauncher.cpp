@@ -236,7 +236,7 @@ TQCString TDELauncher::encodedPoolSocketName() const
 }
 #endif
 
-void TDELauncher::close()
+void TDELauncher::close(bool closeDisplay)
 {
    if (!mPoolSocketName.isEmpty())
    {
@@ -245,7 +245,7 @@ void TDELauncher::close()
    }
 #if defined TQ_WS_X11 && ! defined K_WS_QTONLY
 //#ifdef TQ_WS_X11
-   if( mCached_dpy )
+   if( closeDisplay && mCached_dpy )
        XCloseDisplay( mCached_dpy );
 #endif
 }
@@ -253,7 +253,7 @@ void TDELauncher::close()
 void
 TDELauncher::destruct(int exit_code)
 {
-   if (tdeApp) ((TDELauncher*)tdeApp)->close();
+   if (tdeApp) ((TDELauncher*)tdeApp)->close(false);
    // We don't delete tdeApp here, that's intentional.
    ::exit(exit_code);
 }
