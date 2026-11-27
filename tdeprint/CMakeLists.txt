@@ -20,6 +20,9 @@ add_subdirectory( ext )
 add_subdirectory( filters )
 add_subdirectory( pics )
 add_subdirectory( tools )
+if( CUPS_FOUND )
+  add_subdirectory( tests )
+endif( CUPS_FOUND )
 
 include_directories(
   ${TQT_INCLUDE_DIRS}

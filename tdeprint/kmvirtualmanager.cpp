@@ -336,6 +336,11 @@ void KMVirtualManager::saveFile(const TQString& filename)
 			TQMap<TQString,TQString>	opts = it.current()->defaultOptions();
 			for (TQMap<TQString,TQString>::ConstIterator oit=opts.begin(); oit!=opts.end(); ++oit)
 			{
+				// An empty filter list means that no filters are selected. Do not
+				// serialize it as a bare CUPS option, which cupsParseOptions()
+				// interprets as the boolean value "true".
+				if (oit.key() == "_kde-filters" && oit.data().isEmpty())
+					continue;
 				t << ' ' << oit.key();
 				if (!oit.data().isEmpty())
 					t << '=' << oit.data();
