@@ -115,6 +115,9 @@ public:
    ~TDELauncher();
 
    void close();
+#ifndef Q_OS_WIN
+   TQCString encodedPoolSocketName() const;
+#endif
    static void destruct(int exit_code); // exit!
 
    // DCOP
@@ -167,6 +170,9 @@ public slots:
    void slotAutoStart();
    void slotDequeue();
    void slotKDEInitData(int);
+#ifndef Q_OS_WIN
+   void slotTerminationSignal();
+#endif
    void slotAppRegistered(const TQCString &appId);
    void slotSlaveStatus(IdleSlave *);
    void acceptSlave( TDESocket *);

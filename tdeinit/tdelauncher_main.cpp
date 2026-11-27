@@ -29,12 +29,137 @@
 #include "kdebug.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <errno.h>
 #include <signal.h>
+#ifndef Q_OS_WIN
+#include <new>
+#include <sys/un.h>
+#include <string.h>
+#endif
 #include <tqcstring.h>
 #include <tdelocale.h>
 
 #include "tdelauncher_cmds.h"
 
+#ifndef Q_OS_WIN
+static int signal_pipe[2] = { -1, -1 };
+static TQSocketNotifier *signalNotifier = 0;
+static struct sigaction previous_hup_action;
+static struct sigaction previous_term_action;
+static char emergency_socket_path[sizeof(((struct sockaddr_un *)0)->sun_path)];
+
+static void termination_signal_handler(int sig_num)
+{
+   int saved_errno = errno;
+   const unsigned char event = (unsigned char)sig_num;
+   ssize_t result;
+   do {
+      result = write(signal_pipe[1], &event, sizeof(event));
+   } while (result == -1 && errno == EINTR);
+
+   errno = saved_errno;
+}
+
+static void fatal_signal_handler(int)
+{
+   // Initialization can fail before a safe event-loop notifier exists.
+   // unlink() is async-signal-safe; preserve the normal cleanup of the
+   // launcher's private socket without entering TQt or Xlib.
+   if (emergency_socket_path[0])
+      unlink(emergency_socket_path);
+   _exit(255);
+}
+
+static bool createSignalPipe()
+{
+   if (pipe(signal_pipe) == -1)
+      return false;
+
+   for (int i = 0; i < 2; ++i) {
+      int flags = fcntl(signal_pipe[i], F_GETFL);
+      int descriptorFlags = fcntl(signal_pipe[i], F_GETFD);
+      if (flags == -1 || descriptorFlags == -1
+          || fcntl(signal_pipe[i], F_SETFL, flags | O_NONBLOCK) == -1
+          || fcntl(signal_pipe[i], F_SETFD, descriptorFlags | FD_CLOEXEC) == -1) {
+         close(signal_pipe[0]);
+         close(signal_pipe[1]);
+         signal_pipe[0] = signal_pipe[1] = -1;
+         return false;
+      }
+   }
+   return true;
+}
+
+static bool installTerminationHandlers()
+{
+   if (sigaction(SIGHUP, 0, &previous_hup_action) == -1
+       || sigaction(SIGTERM, 0, &previous_term_action) == -1)
+      return false;
+
+   struct sigaction action = { 0 };
+   sigemptyset(&action.sa_mask);
+   sigaddset(&action.sa_mask, SIGHUP);
+   sigaddset(&action.sa_mask, SIGTERM);
+   action.sa_flags = SA_RESTART;
+   action.sa_handler = termination_signal_handler;
+
+   if (sigaction(SIGHUP, &action, 0) == -1)
+      return false;
+   if (sigaction(SIGTERM, &action, 0) == -1) {
+      // Keep the pipe open even if restoring this disposition fails: a
+      // handler already installed on SIGHUP must never write to a closed FD.
+      sigaction(SIGHUP, &previous_hup_action, 0);
+      return false;
+   }
+   return true;
+}
+
+static bool installImmediateExitHandlers()
+{
+   struct sigaction old_hup_action;
+   struct sigaction old_term_action;
+   if (sigaction(SIGHUP, 0, &old_hup_action) == -1
+       || sigaction(SIGTERM, 0, &old_term_action) == -1)
+      return false;
+
+   struct sigaction action = { 0 };
+   sigemptyset(&action.sa_mask);
+   sigaddset(&action.sa_mask, SIGHUP);
+   sigaddset(&action.sa_mask, SIGTERM);
+   action.sa_handler = fatal_signal_handler;
+   if (sigaction(SIGHUP, &action, 0) == -1)
+      return false;
+   if (sigaction(SIGTERM, &action, 0) == -1) {
+      // A failed rollback is still safe: both the fallback handler and any
+      // remaining self-pipe handler use only async-signal-safe operations.
+      sigaction(SIGHUP, &old_hup_action, 0);
+      return false;
+   }
+   return true;
+}
+
+void TDELauncher::slotTerminationSignal()
+{
+   char events[64];
+   ssize_t bytesRead;
+   int receivedSignal = 0;
+   do {
+      bytesRead = read(signal_pipe[0], events, sizeof(events));
+      if (bytesRead > 0 && !receivedSignal)
+         receivedSignal = (unsigned char)events[0];
+   } while (bytesRead > 0 || (bytesRead == -1 && errno == EINTR));
+
+   struct sigaction action = { 0 };
+   sigemptyset(&action.sa_mask);
+   sigaddset(&action.sa_mask, SIGHUP);
+   sigaddset(&action.sa_mask, SIGTERM);
+   action.sa_handler = SIG_IGN;
+   sigaction(SIGHUP, &action, 0);
+   sigaction(SIGTERM, &action, 0);
+   fprintf(stderr, "[tdelauncher] Exiting on signal %d\n", receivedSignal);
+   destruct(255);
+}
+#else
 static void sig_handler(int sig_num)
 {
    // No recursion
@@ -43,6 +168,7 @@ static void sig_handler(int sig_num)
    fprintf(stderr, "[tdelauncher] Exiting on signal %d\n", sig_num);
    TDELauncher::destruct(255);
 }
+#endif
 
 static TDECmdLineOptions options[] =
 {
@@ -105,12 +231,45 @@ extern "C" TDE_EXPORT int kdemain( int argc, char**argv )
    launcher->dcopClient()->setDefaultObject( name );
    launcher->dcopClient()->setDaemonMode( true );
 
+#ifdef Q_OS_WIN
    TDECrash::setEmergencySaveFunction(sig_handler);
-   signal( SIGHUP, sig_handler);
+#else
+   TQCString encodedPoolSocketName = launcher->encodedPoolSocketName();
+   if (!encodedPoolSocketName.isEmpty()
+       && encodedPoolSocketName.length() < (int)sizeof(emergency_socket_path))
+      memcpy(emergency_socket_path, encodedPoolSocketName.data(), encodedPoolSocketName.length() + 1);
+   TDECrash::setEmergencySaveFunction(fatal_signal_handler);
+#endif
    signal( SIGPIPE, SIG_IGN);
+
+#ifdef Q_OS_WIN
+   signal( SIGHUP, sig_handler);
    signal( SIGTERM, sig_handler);
+#else
+   if (createSignalPipe()) {
+      signalNotifier = new (std::nothrow) TQSocketNotifier(signal_pipe[0], TQSocketNotifier::Read, launcher);
+      if (!signalNotifier || !TQObject::connect(signalNotifier, TQ_SIGNAL(activated(int)), launcher, TQ_SLOT(slotTerminationSignal()))) {
+         delete signalNotifier;
+         signalNotifier = 0;
+         close(signal_pipe[0]);
+         close(signal_pipe[1]);
+         signal_pipe[0] = signal_pipe[1] = -1;
+      }
+   }
+   if (signal_pipe[0] != -1 && !installTerminationHandlers()) {
+      fprintf(stderr, "[tdelauncher] Cannot install signal notification handlers; using immediate exit.\n");
+      installImmediateExitHandlers();
+   }
+   else if (signal_pipe[0] == -1) {
+      fprintf(stderr, "[tdelauncher] Cannot initialize signal notification; using immediate exit.\n");
+      installImmediateExitHandlers();
+   }
+#endif
 
    launcher->exec();
+   // On POSIX, kdemain() is called in a dedicated tdeinit child, which exits
+   // immediately after this function returns. Keep the pipe open until then:
+   // changing a handler disposition does not wait for an in-flight handler.
    return 0;
 }
 

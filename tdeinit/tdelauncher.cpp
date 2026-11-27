@@ -229,6 +229,13 @@ TDELauncher::~TDELauncher()
    close();
 }
 
+#ifndef Q_OS_WIN
+TQCString TDELauncher::encodedPoolSocketName() const
+{
+   return TQFile::encodeName(mPoolSocketName);
+}
+#endif
+
 void TDELauncher::close()
 {
    if (!mPoolSocketName.isEmpty())
