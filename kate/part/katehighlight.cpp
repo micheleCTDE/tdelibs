@@ -31,6 +31,7 @@
 #include "katefactory.h"
 #include "kateschema.h"
 #include "kateconfig.h"
+#include "katethemecolors.h"
 
 #include <tdeconfig.h>
 #include <tdeglobal.h>
@@ -3192,80 +3193,105 @@ void KateHlManager::getDefaults(uint schema, KateAttributeList &list)
 {
   list.setAutoDelete(true);
 
+  // The printing schema is drawn on white paper. It keeps the classic fixed
+  // colours. All other schemas derive their colours from the colour scheme:
+  // the text colour of the theme, the background of the schema, the
+  // selection text colour of the theme. The hue of each style is kept, only
+  // the contrast to the background is adapted (see katethemecolors.h).
+  const bool print =
+    ( schema == KateFactory::self()->schemaManager()->number( KateSchemaManager::printingSchema() ) );
+
+  TQColor base( TDEGlobalSettings::baseColor() );
+  if ( print )
+    base = TQt::white;
+  else
+    base = KateFactory::self()->schemaManager()->schema( schema )->readColorEntry( "Color Background", &base );
+
+  const TQColor text = print ? TQColor( TQt::black ) : TDEGlobalSettings::textColor();
+  const TQColor sel  = print ? TQColor( TQt::white ) : TDEGlobalSettings::highlightedTextColor();
+
+#define KATE_HL_COLOR(c)     ( print ? TQColor(c) : kateAdapt( TQColor(c), base ) )
+#define KATE_HL_SELCOLOR(c)  ( print ? TQColor(c) : sel )
+
   KateAttribute* normal = new KateAttribute();
-  normal->setTextColor(TQt::black);
-  normal->setSelectedTextColor(TQt::white);
+  normal->setTextColor(text);
+  normal->setSelectedTextColor(sel);
   list.append(normal);
 
   KateAttribute* keyword = new KateAttribute();
-  keyword->setTextColor(TQt::black);
-  keyword->setSelectedTextColor(TQt::white);
+  keyword->setTextColor(text);
+  keyword->setSelectedTextColor(sel);
   keyword->setBold(true);
   list.append(keyword);
 
   KateAttribute* dataType = new KateAttribute();
-  dataType->setTextColor(TQt::darkRed);
-  dataType->setSelectedTextColor(TQt::white);
+  dataType->setTextColor(KATE_HL_COLOR(TQt::darkRed));
+  dataType->setSelectedTextColor(KATE_HL_SELCOLOR(TQt::white));
   list.append(dataType);
 
   KateAttribute* decimal = new KateAttribute();
-  decimal->setTextColor(TQt::blue);
-  decimal->setSelectedTextColor(TQt::cyan);
+  decimal->setTextColor(KATE_HL_COLOR(TQt::blue));
+  decimal->setSelectedTextColor(KATE_HL_SELCOLOR(TQt::cyan));
   list.append(decimal);
 
   KateAttribute* basen = new KateAttribute();
-  basen->setTextColor(TQt::darkCyan);
-  basen->setSelectedTextColor(TQt::cyan);
+  basen->setTextColor(KATE_HL_COLOR(TQt::darkCyan));
+  basen->setSelectedTextColor(KATE_HL_SELCOLOR(TQt::cyan));
   list.append(basen);
 
   KateAttribute* floatAttribute = new KateAttribute();
-  floatAttribute->setTextColor(TQt::darkMagenta);
-  floatAttribute->setSelectedTextColor(TQt::cyan);
+  floatAttribute->setTextColor(KATE_HL_COLOR(TQt::darkMagenta));
+  floatAttribute->setSelectedTextColor(KATE_HL_SELCOLOR(TQt::cyan));
   list.append(floatAttribute);
 
   KateAttribute* charAttribute = new KateAttribute();
-  charAttribute->setTextColor(TQt::magenta);
-  charAttribute->setSelectedTextColor(TQt::magenta);
+  charAttribute->setTextColor(KATE_HL_COLOR(TQt::magenta));
+  charAttribute->setSelectedTextColor(KATE_HL_SELCOLOR(TQt::magenta));
   list.append(charAttribute);
 
   KateAttribute* string = new KateAttribute();
-  string->setTextColor(TQColor("#D00"));
-  string->setSelectedTextColor(TQt::red);
+  string->setTextColor(KATE_HL_COLOR(TQColor("#D00")));
+  string->setSelectedTextColor(KATE_HL_SELCOLOR(TQt::red));
   list.append(string);
 
+  // comments: a faded text colour
   KateAttribute* comment = new KateAttribute();
-  comment->setTextColor(TQt::darkGray);
-  comment->setSelectedTextColor(TQt::gray);
+  comment->setTextColor(print ? TQColor(TQt::darkGray) : kateBlend(text, base, 55));
+  comment->setSelectedTextColor(print ? TQColor(TQt::gray) : sel);
   comment->setItalic(true);
   list.append(comment);
 
   KateAttribute* others = new KateAttribute();
-  others->setTextColor(TQt::darkGreen);
-  others->setSelectedTextColor(TQt::green);
+  others->setTextColor(KATE_HL_COLOR(TQt::darkGreen));
+  others->setSelectedTextColor(KATE_HL_SELCOLOR(TQt::green));
   list.append(others);
 
+  // alert: text colour on a reddish version of the background
+  const TQColor alertBg = print ? TQColor("#FCC") : kateBlend(TQColor(TQt::red), base, 25);
   KateAttribute* alert = new KateAttribute();
-  alert->setTextColor(TQt::black);
-  alert->setSelectedTextColor( TQColor("#FCC") );
+  alert->setTextColor(text);
+  alert->setSelectedTextColor(alertBg);
   alert->setBold(true);
-  alert->setBGColor( TQColor("#FCC") );
+  alert->setBGColor(alertBg);
   list.append(alert);
 
   KateAttribute* functionAttribute = new KateAttribute();
-  functionAttribute->setTextColor(TQt::darkBlue);
-  functionAttribute->setSelectedTextColor(TQt::white);
+  functionAttribute->setTextColor(KATE_HL_COLOR(TQt::darkBlue));
+  functionAttribute->setSelectedTextColor(KATE_HL_SELCOLOR(TQt::white));
   list.append(functionAttribute);
 
+  // region marker: background colour on a neutral version of the text colour
+  const TQColor regionBg = print ? TQColor(TQt::gray) : kateBlend(text, base, 50);
   KateAttribute* regionmarker = new KateAttribute();
-  regionmarker->setTextColor(TQt::white);
-  regionmarker->setBGColor(TQt::gray);
-  regionmarker->setSelectedTextColor(TQt::gray);
+  regionmarker->setTextColor(print ? TQColor(TQt::white) : base);
+  regionmarker->setBGColor(regionBg);
+  regionmarker->setSelectedTextColor(regionBg);
   list.append(regionmarker);
 
   KateAttribute* error = new KateAttribute();
-  error->setTextColor(TQt::red);
+  error->setTextColor(KATE_HL_COLOR(TQt::red));
   error->setUnderline(true);
-  error->setSelectedTextColor(TQt::red);
+  error->setSelectedTextColor(KATE_HL_COLOR(TQt::red));
   list.append(error);
 
   TDEConfig *config = KateHlManager::self()->self()->getTDEConfig();
@@ -3317,6 +3343,9 @@ void KateHlManager::getDefaults(uint schema, KateAttributeList &list)
       }
     }
   }
+
+#undef KATE_HL_COLOR
+#undef KATE_HL_SELCOLOR
 }
 
 void KateHlManager::setDefaults(uint schema, KateAttributeList &list)

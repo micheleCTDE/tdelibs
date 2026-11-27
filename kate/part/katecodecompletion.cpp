@@ -394,8 +394,8 @@ void KateCodeCompletion::showComment()
 KateArgHint::KateArgHint( KateView* parent, const char* name )
     : TQFrame( parent, name, (WFlags)WType_Popup )
 {
-    setBackgroundColor( black );
-    setPaletteForegroundColor( TQt::black );
+    setBackgroundColor( colorGroup().foreground() );
+    setPaletteForegroundColor( TQToolTip::palette().active().foreground() );
 
     labelDict.setAutoDelete( true );
     layout = new TQVBoxLayout( this, 1, 2 );
@@ -488,7 +488,7 @@ void KateArgHint::addFunction( int id, const TQString& prot )
 {
     m_functionMap[ id ] = prot;
     TQLabel* label = new TQLabel( prot.stripWhiteSpace().simplifyWhiteSpace(), this );
-    label->setBackgroundColor( TQColor(255, 255, 238) );
+    label->setBackgroundColor( TQToolTip::palette().active().background() );
     label->show();
     labelDict.insert( id, label );
 

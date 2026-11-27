@@ -30,6 +30,7 @@
 #include <tdeapplication.h>
 #include <tdeconfig.h>
 #include <tdeglobalsettings.h>
+#include "katethemecolors.h"
 #include <kcharsets.h>
 #include <tdelocale.h>
 #include <kfinddialog.h>
@@ -1130,14 +1131,17 @@ void KateRendererConfig::setSchemaInternal( int schema )
   TQColor tmp0 (TDEGlobalSettings::baseColor());
   TQColor tmp1 (TDEGlobalSettings::highlightColor());
   TQColor tmp2 (TDEGlobalSettings::alternateBackgroundColor());
-  TQColor tmp3 ( "#FFFF99" );
-  TQColor tmp4 (tmp2.dark());
-  TQColor tmp5 ( TDEGlobalSettings::textColor() );
-  TQColor tmp6 ( "#EAE9E8" );
-  TQColor tmp7 ( "#000000" );
 
   m_backgroundColor = config->readColorEntry("Color Background", &tmp0);
   m_backgroundColorSet = true;
+
+  // the other defaults are derived from the background of this schema
+  TQColor tmp3 ( kateDefaultBracketColor(m_backgroundColor) );
+  TQColor tmp4 (tmp2.dark());
+  TQColor tmp5 ( TDEGlobalSettings::textColor() );
+  TQColor tmp6 ( kateDefaultIconBarColor(m_backgroundColor) );
+  TQColor tmp7 ( kateDefaultLineNumberColor(m_backgroundColor) );
+
   m_selectionColor = config->readColorEntry("Color Selection", &tmp1);
   m_selectionColorSet = true;
   m_highlightedLineColor  = config->readColorEntry("Color Highlighted Line", &tmp2);
@@ -1153,15 +1157,10 @@ void KateRendererConfig::setSchemaInternal( int schema )
   m_lineNumberColor = config->readColorEntry("Color Line Number", &tmp7);
   m_lineNumberColorSet = true;
 
-    // same std colors like in KateDocument::markColor
+    // same std colors like in KateDocument::markColor, adapted to the background
   TQColor mark[7];
-  mark[0] = TQt::blue;
-  mark[1] = TQt::red;
-  mark[2] = TQt::yellow;
-  mark[3] = TQt::magenta;
-  mark[4] = TQt::gray;
-  mark[5] = TQt::green;
-  mark[6] = TQt::red;
+  for (int i = 0; i < 7; i++)
+    mark[i] = kateDefaultMarkColor(i, m_backgroundColor);
 
   for (int i = 1; i <= KTextEditor::MarkInterface::reservedMarkersCount(); i++) {
     TQColor col = config->readColorEntry(TQString("Color MarkType%1").arg(i), &mark[i - 1]);

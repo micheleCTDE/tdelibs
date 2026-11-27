@@ -22,6 +22,7 @@
 #include "kateschema.moc"
 
 #include "kateconfig.h"
+#include "katethemecolors.h"
 #include "katedocument.h"
 #include "katefactory.h"
 #include "kateview.h"
@@ -422,27 +423,24 @@ void KateSchemaConfigColorTab::schemaChanged ( int newSchema )
     TQColor tmp0 (TDEGlobalSettings::baseColor());
     TQColor tmp1 (TDEGlobalSettings::highlightColor());
     TQColor tmp2 (TDEGlobalSettings::alternateBackgroundColor());
-    TQColor tmp3 ( "#FFFF99" );
-    TQColor tmp4 (tmp2.dark());
-    TQColor tmp5 ( TDEGlobalSettings::textColor() );
-    TQColor tmp6 ( "#EAE9E8" );
-    TQColor tmp7 ( "#000000" );
-
-    // same std colors like in KateDocument::markColor
-    TQValueVector <TQColor> mark(KTextEditor::MarkInterface::reservedMarkersCount());
-    Q_ASSERT(mark.size() > 6);
-    mark[0] = TQt::blue;
-    mark[1] = TQt::red;
-    mark[2] = TQt::yellow;
-    mark[3] = TQt::magenta;
-    mark[4] = TQt::gray;
-    mark[5] = TQt::green;
-    mark[6] = TQt::red;
-
     SchemaColors c;
     TDEConfig *config = KateFactory::self()->schemaManager()->schema(newSchema);
 
     c.back= config->readColorEntry("Color Background", &tmp0);
+
+    // the other defaults are derived from the background of this schema
+    TQColor tmp3 ( kateDefaultBracketColor(c.back) );
+    TQColor tmp4 (tmp2.dark());
+    TQColor tmp5 ( TDEGlobalSettings::textColor() );
+    TQColor tmp6 ( kateDefaultIconBarColor(c.back) );
+    TQColor tmp7 ( kateDefaultLineNumberColor(c.back) );
+
+    // same std colors like in KateDocument::markColor, adapted to the background
+    TQValueVector <TQColor> mark(KTextEditor::MarkInterface::reservedMarkersCount());
+    Q_ASSERT(mark.size() > 6);
+    for (int i = 0; i < 7; i++)
+      mark[i] = kateDefaultMarkColor(i, c.back);
+
     c.selected = config->readColorEntry("Color Selection", &tmp1);
     c.current = config->readColorEntry("Color Highlighted Line", &tmp2);
     c.bracket = config->readColorEntry("Color Highlighted Bracket", &tmp3);

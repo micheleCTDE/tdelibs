@@ -31,6 +31,8 @@
 #include "kateconfig.h"
 #include "katehighlight.h"
 
+#include <tdeglobalsettings.h>
+
 #include <tdelocale.h>
 #include <kstdaction.h>
 #include <tdemessagebox.h>
@@ -729,8 +731,8 @@ bool KateSearch::doSearch( const TQString& text )
   if (arbitraryHLExample)  {
     KateArbitraryHighlightRange* hl = new KateArbitraryHighlightRange(new KateSuperCursor(m_doc, true, s.cursor), new KateSuperCursor(m_doc, true, s.cursor.line(), s.cursor.col() + s.matchedLength), this);
     hl->setBold();
-    hl->setTextColor(TQt::white);
-    hl->setBGColor(TQt::black);
+    hl->setTextColor(TDEGlobalSettings::highlightedTextColor());
+    hl->setBGColor(TDEGlobalSettings::highlightColor());
     // destroy the highlight upon change
     connect(hl, TQ_SIGNAL(contentsChanged()), hl, TQ_SIGNAL(eliminated()));
     m_arbitraryHLList->append(hl);
