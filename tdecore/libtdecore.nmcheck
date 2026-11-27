@@ -19,6 +19,7 @@ kdFatal
 kdBacktrace
 kndBacktrace
 kdClearDebugConfig
+kDebugMutex
 flush
 perror
 endl

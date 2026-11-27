@@ -185,6 +185,18 @@ public:
     static void setActiveInstance(TDEInstance *d);
     static TDEInstance *activeInstance() { return _activeInstance; }
 
+    /**
+     * Returns whether the calling thread is the application's main thread
+     * (the thread that created the application/TDEInstance).
+     *
+     * Useful to keep GUI-only work (e.g. creating TQMessageBoxes) on the
+     * main thread when code also runs in worker threads. Before any
+     * TDEInstance exists, it returns true (the process is then assumed to
+     * be single-threaded).
+     * @since 14.2
+     */
+    static bool isMainThread();
+
     static  TDEInstance           *_activeInstance;
 };
 

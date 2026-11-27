@@ -44,6 +44,7 @@
 #include <tqpen.h>
 #include <tqbrush.h>
 #include <tqsize.h>
+#include <tqmutex.h>
 
 #include <kurl.h>
 
@@ -201,8 +202,28 @@ static KStaticDeleter<kDebugPrivate> pcd;
 static KStaticDeleter<KDebugDCOPIface> dcopsd;
 static KDebugDCOPIface* kDebugDCOPIface = nullptr;
 
+// Mutex protecting all the shared state kDebugBackend() touches: the
+// lazy-initialized kDebugPrivate (incl. its KStaticDeleter / TDEGlobal
+// registrations), the kdebugrc TDEConfig, the aAreaName/oldarea caches and
+// the KDebugCache, plus the output itself. Declared as a true global
+// (constructed before main()) so the lock itself has no lazy-init race.
+// It is recursive because kDebugBackend() can be re-entered on the same
+// thread: the message-box case's i18n() triggers TDELocale initialization
+// on first use, which logs via kdDebug(173) (tdelocale.cpp). Exactly one
+// lock site per call path is kept (here, and in kdClearDebugConfig());
+// getDescrFromNum() is called only from below the lock and must not
+// acquire it again.
+static TQMutex s_kDebugMutex(true);
+
+TQMutex *kDebugMutex()
+{
+  return &s_kDebugMutex;
+}
+
 static void kDebugBackend( unsigned short nLevel, unsigned int nArea, const char *data)
 {
+  TQMutexLocker locker( &s_kDebugMutex );
+
   if ( !kDebug_data )
   {
       pcd.setObject(kDebug_data, new kDebugPrivate());
@@ -289,8 +310,11 @@ static void kDebugBackend( unsigned short nLevel, unsigned int nArea, const char
   }
 
   // If the application doesn't have a TQApplication object it can't use
-  // a messagebox, as well as in case of GUI is disabled.
-  if ( nOutput == 1 && ( !tdeApp || !tdeApp->guiEnabled()) ) {
+  // a messagebox, as well as in case of GUI is disabled. A message box may
+  // also not be created outside of the main thread (TQt GUI objects must
+  // live on the main thread), so worker threads fall back to shell output.
+  if ( nOutput == 1 && ( !tdeApp || !tdeApp->guiEnabled()
+                         || !TDEGlobal::isMainThread() ) ) {
     nOutput = 2;
   } else if ( nOutput == 4 && nLevel != KDEBUG_FATAL ) {
       return;
@@ -345,7 +369,21 @@ static void kDebugBackend( unsigned short nLevel, unsigned int nArea, const char
       // TQMessageBox instead
       if ( !kDebug_data->aAreaName.isEmpty() )
           aCaption += TQString("(%1)").arg( TQString(kDebug_data->aAreaName) );
-      TQMessageBox::warning( nullptr, aCaption, data, i18n("&OK") );
+      // aCaption is private to this call by now: it was built with +=/arg
+      // under the lock, which detached it from the shared aAreaName data,
+      // and data is owned by the calling stream. Both are therefore safe
+      // to use after releasing the lock.
+      // The modal dialog runs a nested event loop on the main thread.
+      // Showing it while holding the mutex would (a) block every other
+      // thread's kdDebug() until the user closes the dialog, and (b)
+      // deadlock if that event loop waits on a worker thread that is
+      // itself inside kdDebug() waiting for the mutex.
+      TQString okText = i18n("&OK");
+      s_kDebugMutex.unlock();
+      TQMessageBox::warning( nullptr, aCaption, data, okText );
+      // Re-acquire before the AbortFatal check below, which reads
+      // kDebug_data->config.
+      s_kDebugMutex.lock();
       break;
   }
   case 2: // Shell
@@ -862,6 +900,10 @@ void kdBacktraceFD(int fd) {
 }
 void kdClearDebugConfig()
 {
+    // Separate entry point into the same shared state as kDebugBackend()
+    // (it may be called from a DCOP callback while a worker thread is
+    // inside kDebugBackend()); must be mutually exclusive with it.
+    TQMutexLocker locker( &s_kDebugMutex );
     if (kDebug_data) {
         delete kDebug_data->config;
         kDebug_data->config = nullptr;

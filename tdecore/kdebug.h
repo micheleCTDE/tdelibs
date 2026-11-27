@@ -39,6 +39,7 @@ class TQColor;
 class TQPen;
 class TQBrush;
 class TQVariant;
+class TQMutex;
 template <class T>
 class TQValueList;
 
@@ -624,34 +625,100 @@ TDECORE_EXPORT void kdBacktraceFD(int fd=2);
 inline kndbgstream kndDebug(int area = 0) { Q_UNUSED(area); return kndbgstream(); }
 inline kndbgstream kndDebug(bool , int  = 0) { return kndbgstream(); }
 /**
- * \relates TDEGlobal
  * Returns a warning stream. You can use it to print warning
  * information.
+ *
+ * Warning output is controlled by the WarnOutput key in kdebugrc (per
+ * area, falling back to the Default group); the shipped default is 2
+ * (shell), so warnings are printed to stderr unless reconfigured.
+ *
+ * Unlike kdDebug(), kdWarning() is not stubbed out in NDEBUG builds —
+ * it calls the real backend in every build.
+ *
+ * Terminate the statement with endl (or the flush manipulator); the char
+ * literal << '\n' is not treated as a line terminator, does not flush
+ * and will trip the stream's destructor assert.
+ * @param cond when false, returns a silent no-op stream
  * @param area an id to identify the output, 0 for default
  */
 TDECORE_EXPORT kdbgstream kdWarning(int area = 0);
 TDECORE_EXPORT kdbgstream kdWarning(bool cond, int area = 0);
 /**
- * \relates TDEGlobal
  * Returns an error stream. You can use it to print error
  * information.
+ *
+ * Error output is controlled by the ErrorOutput key in kdebugrc (per
+ * area, falling back to the Default group); the shipped default is 2
+ * (shell), so errors are printed to stderr unless reconfigured.
+ *
+ * Unlike kdDebug(), kdError() is not stubbed out in NDEBUG builds —
+ * it calls the real backend in every build.
+ *
+ * Terminate the statement with endl (or the flush manipulator); the char
+ * literal << '\n' is not treated as a line terminator, does not flush
+ * and will trip the stream's destructor assert.
+ * @param cond when false, returns a silent no-op stream
  * @param area an id to identify the output, 0 for default
  */
 TDECORE_EXPORT kdbgstream kdError(int area = 0);
 TDECORE_EXPORT kdbgstream kdError(bool cond, int area = 0);
 /**
- * \relates TDEGlobal
  * Returns a fatal error stream. You can use it to print fatal error
  * information.
+ *
+ * Fatal output is controlled by the FatalOutput key in kdebugrc; the
+ * shipped default is 1 (message box). After printing, the process
+ * aborts unless AbortFatal=0 is set. Fatal is the only level that cannot
+ * be silenced: Output=4 suppresses the output but not the abort. The
+ * message box is shown on the main thread only; off the main thread the
+ * output falls back to the shell (and the abort still happens).
+ *
+ * Unlike kdDebug(), kdFatal() is not stubbed out in NDEBUG builds.
+ *
+ * Terminate the statement with endl (or the flush manipulator); the char
+ * literal << '\n' is not treated as a line terminator, does not flush
+ * and will trip the stream's destructor assert.
+ * @param cond when false, returns a silent no-op stream
  * @param area an id to identify the output, 0 for default
  */
 TDECORE_EXPORT kdbgstream kdFatal(int area = 0);
 TDECORE_EXPORT kdbgstream kdFatal(bool cond, int area = 0);
 
 /**
- * \relates TDEGlobal
+ * Returns the mutex protecting the shared state of the kdDebug backend.
+ *
+ * The backend (kDebugBackend(), which kdbgstream::flush() runs, and
+ * kdClearDebugConfig()) locks this mutex internally, so concurrent
+ * kdDebug() calls from multiple threads (e.g. IO slave or resource worker
+ * threads) are memory-safe without any action by the caller.
+ *
+ * Hold the mutex only if a whole statement must be printed atomically,
+ * i.e. without output from other threads interleaving with it, e.g.:
+ * \code
+ * #include <tqmutex.h>
+ * TQMutexLocker locker( kDebugMutex() );
+ * kdDebug( area ) << "message" << endl;
+ * \endcode
+ * The mutex is recursive, so re-entrant kdDebug output on the same thread
+ * (e.g. the first i18n() call inside a debug statement triggering TDELocale
+ * initialization, which logs via kdDebug(173)) cannot self-deadlock.
+ *
+ * Note: the backend releases this mutex while a modal message-box dialog
+ * (Output=1) is open, so other threads' kdDebug() is not blocked by it.
+ * If *you* hold the mutex around a statement (as above), your lock still
+ * covers the dialog, and other threads' kdDebug() waits until it is
+ * closed.
+ * @return the backend mutex, never null
+ * @since 14.2
+ */
+TDECORE_EXPORT TQMutex *kDebugMutex();
+
+/**
  * Deletes the kdebugrc cache and therefore forces KDebug to reread the
- * config file
+ * config file.
+ *
+ * Safe to call from any thread, including DCOP callbacks: it takes the
+ * same backend mutex as kDebugBackend() (see kDebugMutex()).
  */
 TDECORE_EXPORT void kdClearDebugConfig();
 

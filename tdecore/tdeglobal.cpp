@@ -43,6 +43,7 @@
 #include "kstaticdeleter.h"
 
 #include <tqfont.h>
+#include <tqthread.h>
 
 #ifndef NDEBUG
 #define MYASSERT(x) if (!x) \
@@ -131,11 +132,25 @@ KCharsets *TDEGlobal::charsets()
     return _charsets;
 }
 
+// Handle of the main thread, captured once the first TDEInstance is made
+// active. That happens in the TDEInstance constructor called from main()
+// on the main thread, before any worker thread can exist.
+static TQt::HANDLE s_mainThreadHandle = 0;
+
 void TDEGlobal::setActiveInstance(TDEInstance *i)
 {
+    if (i && s_mainThreadHandle == 0)
+        s_mainThreadHandle = TQThread::currentThread();
     _activeInstance = i;
     if (i && _locale)
 	_locale->setActiveCatalogue(TQString::fromUtf8(i->instanceName()));
+}
+
+bool TDEGlobal::isMainThread()
+{
+    if (s_mainThreadHandle == 0)
+        return true; // no TDEInstance yet: single-threaded assumption
+    return TQThread::currentThread() == s_mainThreadHandle;
 }
 
 /**

@@ -66,6 +66,18 @@ foreach( _check ${MANUAL_CHECKS_TUI})
   tde_add_check_executable( ${_check} AUTOMOC LINK tdeconfigtest-shared )
 endforeach()
 
+# Thread-safety hammer test for the kdDebug backend (see FIX_KDDEBUG.md):
+# hammers kDebugBackend() from several worker threads and the main thread.
+# Manual check, not part of the ctest batch: run it from a terminal inside
+# a running TDE session (see FIX_KDDEBUG.md §C):
+#   make kdebugthreadstest
+#   MALLOC_CHECK_=3 ./kdebugthreadstest 60 4
+# Links tdecore-shared directly (unlike the tdeunittest-module tests above,
+# which use tdeconfigtest-shared as a transitive bundle): this test is a
+# plain executable using only TDEApplication + the kdDebug backend.
+tde_add_check_executable( kdebugthreadstest AUTOMOC SOURCES kdebugthreadstest.cpp
+  LINK tdecore-shared )
+
 tde_add_check_executable( kidlservertest AUTOMOC SOURCES KIDLTest.cpp KIDLTest.skel
   LINK tdeconfigtest-shared )
 tde_add_check_executable( kidlclienttest AUTOMOC SOURCES KIDLTestClient.cpp
