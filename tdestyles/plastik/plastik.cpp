@@ -2381,6 +2381,37 @@ void PlastikStyle::drawControl(ControlElement element,
             break;
         }
 
+        case CE_TabBarLabel: {
+            // Inactive tabs are painted with the button surface (often light even in
+            // dark schemes). Default CE_TabBarLabel uses foreground(), which is light
+            // on dark schemes -> white text on light tabs. Use buttonText() for
+            // non-selected tabs so the label stays readable (typically black/dark).
+            if (opt.isDefault())
+                break;
+
+            TQTab *t = opt.tab();
+            TQRect tr = r;
+            if (elementFlags & CEF_IsActive)
+                tr.setBottom(tr.bottom() -
+                             pixelMetric(PM_DefaultFrameWidth, ceData, elementFlags, widget));
+
+            int alignment = AlignCenter | ShowPrefix;
+            if ((!styleHint(SH_UnderlineAccelerator, ceData, elementFlags, TQStyleOption::Default, nullptr, widget)) ||
+                ((styleHint(SH_HideUnderlineAcceleratorWhenAltUp, ceData, elementFlags, TQStyleOption::Default, nullptr, widget)) &&
+                 (!acceleratorsShown())))
+                alignment |= NoAccel;
+
+            const bool selected = flags & Style_Selected;
+            const TQColor textColor = selected ? cg.foreground() : cg.buttonText();
+
+            drawItem(p, tr, alignment, cg,
+                     flags & Style_Enabled, nullptr, t->text(), -1, &textColor);
+
+            if ((flags & Style_HasFocus) && !t->text().isEmpty())
+                drawPrimitive(PE_FocusRect, p, ceData, elementFlags, r, cg);
+            break;
+        }
+
         case CE_PushButton: {
             TQPushButton *button = (TQPushButton *)widget;
 
