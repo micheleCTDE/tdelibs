@@ -123,7 +123,7 @@ TDEStartupInfo::TDEStartupInfo( bool clean_on_cantdetect_P, TQObject* parent_P, 
 
 void TDEStartupInfo::init( int flags_P )
     {
-    // d == NULL means "disabled"
+    // d == nullptr means "disabled"
     if( !tdeApp)
         return;
     if( !tdeApp->getDisplay())

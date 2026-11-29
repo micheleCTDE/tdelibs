@@ -261,7 +261,7 @@ void KMFactory::unload()
 	UNLOAD_OBJECT(m_uimanager);
 	UNLOAD_OBJECT(m_implementation);
 	// factory will be automatically unloaded by KLibLoader as all object have been deleted.
-	// But to have loadFactory() to work, we need to set m_factory to NULL.
+	// But to have loadFactory() to work, we need to set m_factory to nullptr.
 	m_factory = nullptr;
 }
 

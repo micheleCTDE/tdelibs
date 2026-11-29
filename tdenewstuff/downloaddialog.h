@@ -62,7 +62,7 @@ class TDE_EXPORT DownloadDialog : public KDialogBase
     /**
       Constructor.
 
-      @param engine a pre-built engine object, or NULL if the download
+      @param engine a pre-built engine object, or nullptr if the download
                     dialog should create an engine on its own
       @param parent the parent window
       @param caption the dialog caption
@@ -152,7 +152,7 @@ class TDE_EXPORT DownloadDialog : public KDialogBase
     /**
       Constructor.
 
-      @param engine a pre-built engine object, or NULL if the download
+      @param engine a pre-built engine object, or nullptr if the download
                     dialog should create an engine on its own
       @param parent the parent window
     */

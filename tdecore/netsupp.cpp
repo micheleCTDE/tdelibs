@@ -251,7 +251,7 @@ int kde_getaddrinfo(const char *name, const char *service,
        goto out;		// can't be Unix if no service was requested
 
      // Unix sockets must be localhost
-     // That is, either name is NULL or, if it's not, it must be empty,
+     // That is, either name is nullptr or, if it is not, it must be empty,
      // "*" or "localhost"
      if (name && !(name[0] == '\0' || (name[0] == '*' && name[1] == '\0') ||
 		strcmp("localhost", name) == 0))
@@ -302,14 +302,14 @@ int kde_getaddrinfo(const char *name, const char *service,
     goto out;			// can't be Unix if no service was requested
 
   // Unix sockets must be localhost
-  // That is, either name is NULL or, if it's not, it must be empty,
+  // That is, either name is nullptr or, if it is not, it must be empty,
   // "*" or "localhost"
   if (name && !(name[0] == '\0' || (name[0] == '*' && name[1] == '\0') ||
 			strcmp("localhost", name) == 0))
     goto out;			// isn't localhost
 
   // Unix sockets can only be returned if the user asked for a PF_UNSPEC
-  // or PF_UNIX socket type or gave us a NULL hint
+  // or PF_UNIX socket type or gave us a nullptr hint
   if (hint && hint->ai_family != PF_UNSPEC && hint->ai_family != PF_UNIX)
     goto out;			// user doesn't want Unix
 
@@ -797,10 +797,10 @@ int getaddrinfo(const char *name, const char *serv,
       hint->ai_socktype != SOCK_DGRAM)
     return EAI_SOCKTYPE;
 
-  // Treat hostname of "*" as NULL, which means localhost
+  // Treat hostname of "*" as nullptr, which means localhost
   if (name && ((*name == '*' && name[1] == '\0') || *name == '\0'))
     name = nullptr;
-  // Treat service of "*" as NULL, which I guess means no port (0)
+  // Treat service of "*" as nullptr, which I guess means no port (0)
   if (serv && ((*serv == '*' && serv[1] == '\0') || *serv == '\0'))
     serv = nullptr;
 
@@ -813,7 +813,7 @@ int getaddrinfo(const char *name, const char *serv,
 
   // First, check for a Unix socket
   // family must be either AF_UNIX or AF_UNSPEC
-  // either of name or serv must be set, the other must be NULL or empty
+  // either name or serv must be set; the other must be nullptr or empty
   if (hint->ai_family == AF_UNIX || hint->ai_family == AF_UNSPEC)
     {
       if (name && serv)

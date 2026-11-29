@@ -774,7 +774,7 @@ bool KXmlCommandManager::checkCommand(const TQString& xmlId, int inputCheck, int
 	KXmlCommand	*xmlCmd = command(xmlId);
 	TQString	errmsg;
 	bool	needDestroy(false);
-	//kdDebug(500) << "checking command: " << xmlId << " (" << (xmlCmd != NULL) << ")" << endl;
+	//kdDebug(500) << "checking command: " << xmlId << " (" << (xmlCmd != nullptr) << ")" << endl;
 	if (!xmlCmd)
 	{
 		xmlCmd = loadCommand(xmlId, true);

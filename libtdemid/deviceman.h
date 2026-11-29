@@ -516,7 +516,7 @@ class KMID_EXPORT DeviceManager
 
     /**
      * Returns the name of the @p i-th device . In case the DeviceManager wasn't
-     * yet initialized ( see checkInit() ), the return value is NULL, and
+     * yet initialized ( see checkInit() ), the return value is nullptr, and
      * in case the parameter has a value out of the valid range ( 0 to
      * midiPorts() + synthDevices() ) it returns an empty string.
      */

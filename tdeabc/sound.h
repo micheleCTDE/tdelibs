@@ -40,9 +40,9 @@ namespace TDEABC {
  *      KAudioPlayer::play( tmp.name() );
  *    } else if(!sound.url().isEmpty()) {
  *      TQString tmpFile;
- *      if(!TDEIO::NetAccess::download(KURL(themeURL.url()), tmpFile, NULL))
+ *      if(!TDEIO::NetAccess::download(KURL(themeURL.url()), tmpFile, nullptr))
  *      {
- *        KMessageBox::error(0L,
+ *        KMessageBox::error(nullptr,
  *                           TDEIO::NetAccess::lastErrorString(),
  *                           i18n("Failed to download sound file"),
  *                           KMessageBox::Notify

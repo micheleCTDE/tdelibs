@@ -4124,7 +4124,7 @@ bool TDEHTMLView::moveCaretTo(NodeImpl *node, long offset, bool clearSel)
   CaretBoxIterator cbit;
   CaretBoxLine *cbl = findCaretBoxLine(node, offset, &cblDeleter, base, r_ofs, cbit);
   if(!cbl) {
-      kdWarning() << "TDEHTMLView::moveCaretTo - findCaretBoxLine() returns NULL" << endl;
+      kdWarning() << "TDEHTMLView::moveCaretTo - findCaretBoxLine() returns nullptr" << endl;
       return false;
   }
 

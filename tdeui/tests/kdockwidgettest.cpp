@@ -174,7 +174,7 @@ void DockApplication::initMenuBar()
   file_menu->insertSeparator();
   file_menu->insertItem(p, "Set Green Widget as MainDockWidget", this, TQ_SLOT(greenMain()) );
   file_menu->insertItem(p, "Set Blue Widget as MainDockWidget", this, TQ_SLOT(blueMain()) );
-  file_menu->insertItem(p, "Set NULL as MainDockWidget", this, TQ_SLOT(nullMain()) );
+  file_menu->insertItem(p, "Set nullptr as MainDockWidget", this, TQ_SLOT(nullMain()) );
 
   KMenuBar* menu_bar = menuBar();
   menu_bar->insertItem( "&Test", file_menu );
@@ -228,7 +228,7 @@ void DockApplication::updateButton()
   if ( getMainDockWidget() )
     m_bname->setText(TQString("MainDockWidget is %1").arg(getMainDockWidget()->name()));
   else
-    m_bname->setText("MainDockWidget is NULL");
+    m_bname->setText("MainDockWidget is nullptr");
 }
 
 void DockApplication::gSetPix1() {

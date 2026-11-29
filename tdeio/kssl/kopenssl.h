@@ -561,7 +561,7 @@ public:
 
 
    /*
-    *   ASN1_d2i_fp - read an X509 from a DER encoded file (buf can be NULL)
+    *   ASN1_d2i_fp - read an X509 from a DER encoded file (buf can be nullptr)
     */
    X509 *X509_d2i_fp(FILE *out, X509** buf);
 

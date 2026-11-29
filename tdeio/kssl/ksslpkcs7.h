@@ -76,14 +76,14 @@ public:
 	/**
 	 *  Create a KSSLPKCS7 object from a Base64 in a TQString.
 	 *  @param base64 the base64 representation of the certificate
-	 *  @return a PKCS#7 object, or NULL on failure
+	 *  @return a PKCS#7 object, or nullptr on failure
 	 */
 	static KSSLPKCS7* fromString(TQString base64);
 
 	/**
 	 *  Create a KSSLPKCS7 object by reading a PKCS#7 file.
 	 *  @param filename the filename to read the certificate from
-	 *  @return a PKCS#7 object, or NULL on failure
+	 *  @return a PKCS#7 object, or nullptr on failure
 	 */
 	static KSSLPKCS7* loadCertFile(TQString filename);
 
@@ -102,7 +102,7 @@ public:
 
 	/**
 	 *  Get the bottom level X.509 certificate.
-	 *  @return the certificate, or NULL on failure
+	 *  @return the certificate, or nullptr on failure
 	 *  @see KSSLCertificate
 	 */
 	KSSLCertificate *getCertificate();

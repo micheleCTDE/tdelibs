@@ -396,7 +396,7 @@ void TDEBufferedSocket::slotWriteActivity()
 
       if (d->output->isEmpty())
 	// deactivate the notifier until we have something to send
-	// writeNotifier can't return NULL here
+	// writeNotifier can't return nullptr here
 	socketDevice()->writeNotifier()->setEnabled(false);
 
       mutex()->unlock();

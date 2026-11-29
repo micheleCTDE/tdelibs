@@ -654,7 +654,7 @@ protected:
    */
   ErrorCode updateMirrorMap();
   /**
-   * Get the entry section of the file. Maybe a NULL pointer if no file is
+   * Get the entry section of the file. May be a nullptr if no file is
    * opened.
    */
   Section* entrySection();

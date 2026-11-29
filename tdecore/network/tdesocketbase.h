@@ -540,7 +540,7 @@ public:
    * If msecs is -1, this call will block indefinetely until more data
    * is indeed available; if it's 0, this function returns immediately.
    *
-   * If @p timeout is not NULL, this function will set it to indicate
+   * If @p timeout is not nullptr, this function will set it to indicate
    * if a timeout occurred.
    *
    * @returns the number of bytes available
@@ -735,7 +735,7 @@ public:
    *
    * If this function cannot accept a new connection (either
    * because it is not listening for one or because the operation
-   * would block), it will return NULL.
+   * would block), it will return nullptr.
    *
    * Also note that descended classes will override this function
    * to return specialised socket classes.

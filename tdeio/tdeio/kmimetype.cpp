@@ -634,7 +634,7 @@ TQString KFolderType::icon( const KURL& _url, bool _is_local ) const
         // Note that readdir isn't guaranteed to return "." and ".." first (#79826)
         ep=readdir( dp ); if ( ep ) entries.append( ep->d_name );
         ep=readdir( dp ); if ( ep ) entries.append( ep->d_name );
-        if ((ep=readdir( dp )) == nullptr) // third file is NULL entry -> empty directory
+        if (!(ep=readdir( dp ))) // third readdir() call returned nullptr -> empty directory
           isempty = true;
         else {
           entries.append( ep->d_name );

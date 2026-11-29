@@ -75,7 +75,7 @@ public:
    * @param display Will be passed to Qt as the X display. The display
    * must be valid and already opened.
    * @param visual Pointer to the X11 visual that should be used by the
-   * application. If NULL, the default visual will be used instead.
+   * application. If nullptr, the default visual will be used instead.
    * @param colormap The colormap that should be used by the application.
    * If 0, the default colormap will be used instead.
    * @param allowStyles Set to false to disable the loading on plugin based

@@ -64,7 +64,7 @@ Therefore,
 	e.g. for memory allocations.
 
 3. If you only have either a reader or the writer for a particular
-format, don't use NULL in QImageIO::defineIOHandler. Instead, write
+format, don't use nullptr in QImageIO::defineIOHandler. Instead, write
 a stub function for the unimplemented handler which displays a message
 on standard output. This prevents kimgio-using programs dumping core
 when attempting to call the unimplemented handler.

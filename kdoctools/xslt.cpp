@@ -98,15 +98,15 @@ TQString transform( const TQString &pat, const TQString& tss,
 /*
 xmlParserInputPtr meinExternalEntityLoader(const char *URL, const char *ID,
 					   xmlParserCtxtPtr ctxt) {
-    xmlParserInputPtr ret = NULL;
+    xmlParserInputPtr ret = nullptr;
 
     // fprintf(stderr, "loading %s %s %s\n", URL, ID, ctxt->directory);
 
-    if (URL == NULL) {
-        if ((ctxt->sax != NULL) && (ctxt->sax->warning != NULL))
+    if (!URL) {
+        if (ctxt->sax && ctxt->sax->warning)
             ctxt->sax->warning(ctxt,
                     "failed to load external entity \"%s\"\n", ID);
-        return(NULL);
+        return nullptr;
     }
     if (!qstrcmp(ID, "-//OASIS//DTD DocBook XML V4.1.2//EN"))
         URL = "docbook/xml-dtd-4.1.2/docbookx.dtd";
@@ -120,8 +120,8 @@ xmlParserInputPtr meinExternalEntityLoader(const char *URL, const char *ID,
         file = locate("dtd", URL);
 
     ret = xmlNewInputFromFile(ctxt, file.latin1());
-    if (ret == NULL) {
-        if ((ctxt->sax != NULL) && (ctxt->sax->warning != NULL))
+    if (!ret) {
+        if (ctxt->sax && ctxt->sax->warning)
             ctxt->sax->warning(ctxt,
 
                 "failed to load external entity \"%s\"\n", URL);

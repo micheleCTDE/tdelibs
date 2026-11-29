@@ -359,7 +359,7 @@
  *
  * Many of the methods permit you to specify a desired "talker".  This
  * may be a simple language code, such as "en" for English, "es" for Spanish, etc.
- * Code as NULL to use the default configured talker.
+ * Pass TQString::null as the talker code to select the default configured talker.
  *
  * Within KTTSMGR, the user has the ability to configure more than one talker for each language,
  * with different voices, genders, volumes, and talking speeds.
@@ -526,7 +526,7 @@
  * If you are an application author, the above discussion might seem overly
  * complicated.  It isn't really all that complicated.  Here are rules of thumb:
  *
- *   - It is legitimate to give a NULL (0) talker code, in which case, the user's default
+ *   - It is legitimate to give TQString::null as the talker code, in which case, the user's default
  *     talker will be used.
  *   - If you know the language code, give that in the talker code, otherwise
  *     leave it out.
@@ -680,7 +680,7 @@ class KSpeech : virtual public DCOPObject {
         /**
         * Determine whether the currently-configured speech plugin supports a speech markup language.
         * @param talker         Code for the talker to do the speaking.  Example "en".
-        *                       If NULL, defaults to the user's default talker.
+        *                       If @p talker is null, the user's default talker is used.
         * @param markupType     The kttsd code for the desired speech markup language.
         * @return               True if the plugin currently configured for the indicated
         *                       talker supports the indicated speech markup language.
@@ -691,7 +691,7 @@ class KSpeech : virtual public DCOPObject {
         /**
         * Determine whether the currently-configured speech plugin supports markers in speech markup.
         * @param talker         Code for the talker to do the speaking.  Example "en".
-        *                       If NULL, defaults to the user's default talker.
+        *                       If @p talker is null, the user's default talker is used.
         * @return               True if the plugin currently configured for the indicated
         *                       talker supports markers.
         */
@@ -703,7 +703,7 @@ class KSpeech : virtual public DCOPObject {
         * by any other applications.
         * @param msg            The message to be spoken.
         * @param talker         Code for the talker to do the speaking.  Example "en".
-        *                       If NULL, defaults to the user's default talker.
+        *                       If @p talker is null, the user's default talker is used.
         *                       If no plugin has been configured for the specified Talker code,
         *                       defaults to the closest matching talker.
         *
@@ -719,7 +719,7 @@ class KSpeech : virtual public DCOPObject {
         * "WARNING. CPU is overheating."
         * @param warning        The warning to be spoken.
         * @param talker         Code for the talker to do the speaking.  Example "en".
-        *                       If NULL, defaults to the user's default talker.
+        *                       If @p talker is null, the user's default talker is used.
         *                       If no plugin has been configured for the specified Talker code,
         *                       defaults to the closest matching talker.
         */
@@ -732,7 +732,7 @@ class KSpeech : virtual public DCOPObject {
         * normal text messages to stop speaking, such as "You have mail.".
         * @param message        The message to be spoken.
         * @param talker         Code for the talker to do the speaking.  Example "en".
-        *                       If NULL, defaults to the user's default talker.
+        *                       If @p talker is null, the user's default talker is used.
         *                       If no talker has been configured for the specified talker code,
         *                       defaults to the closest matching talker.
         */
@@ -770,7 +770,7 @@ class KSpeech : virtual public DCOPObject {
         * Queue a text job.  Does not start speaking the text.
         * @param text           The message to be spoken.
         * @param talker         Code for the talker to do the speaking.  Example "en".
-        *                       If NULL, defaults to the user's default plugin.
+        *                       If @p talker is null, the user's default plugin is used.
         *                       If no plugin has been configured for the specified Talker code,
         *                       defaults to the closest matching talker.
         * @return               Job number.
@@ -797,7 +797,7 @@ class KSpeech : virtual public DCOPObject {
         * combines setText and startText into a single call.
         * @param text           The message to be spoken.
         * @param talker         Code for the talker to do the speaking.  Example "en".
-        *                       If NULL, defaults to the user's default plugin.
+        *                       If @p talker is null, the user's default plugin is used.
         *                       If no plugin has been configured for the specified Talker code,
         *                       defaults to the closest matching talker.
         * @return               Job number.
@@ -843,11 +843,11 @@ class KSpeech : virtual public DCOPObject {
         * Queue a text job from the contents of a file.  Does not start speaking the text.
         * @param filename       Full path to the file to be spoken.  May be a URL.
         * @param talker         Code for the talker to do the speaking.  Example "en".
-        *                       If NULL, defaults to the user's default talker.
+        *                       If @p talker is null, the user's default talker is used.
         *                       If no plugin has been configured for the specified Talker code,
         *                       defaults to the closest matching talker.
         * @param encoding       Name of the encoding to use when reading the file.  If
-        *                       NULL or Empty, uses default stream encoding.
+        *                       @p encoding is null or empty, the default stream encoding is used.
         * @return               Job number.  0 if an error occurs.
         *
         * Plain text is parsed into individual sentences using the current sentence delimiter.
@@ -1094,7 +1094,7 @@ class KSpeech : virtual public DCOPObject {
         *                       If zero, applies to the last job queued by the application,
         *                       but if no such job, applies to the current job (if any).
         * @param talker         New code for the talker to do the speaking.  Example "en".
-        *                       If NULL, defaults to the user's default talker.
+        *                       If @p talker is null, the user's default talker is used.
         *                       If no plugin has been configured for the specified Talker code,
         *                       defaults to the closest matching talker.
         */

@@ -150,8 +150,8 @@ public:
 	bool setSettings(KSSLSettings *settings);
 
 	/**
-	 *  One is built by the constructor, so this will only return a NULL
-	 *  pointer if you set one with setSettings().
+	 *  One is built by the constructor, so this will only return nullptr
+	 *  if you set one with setSettings().
 	 *
 	 *  @return the current settings instance
 	 */

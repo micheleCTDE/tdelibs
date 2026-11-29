@@ -324,7 +324,7 @@ void Ftp::ftpCloseDataConnection()
 
 /**
  * This closes a control connection opened by ftpOpenControlConnection() and reinits the
- * related states.  This method gets called from the constructor with m_control = NULL.
+ * related states.  This method gets called from the constructor with m_control = nullptr.
  */
 void Ftp::ftpCloseControlConnection()
 {

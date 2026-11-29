@@ -54,7 +54,7 @@ class TDECORE_EXPORT TDESelectionOwner
          *
          * @param selection atom representing the manager selection
          * @param screen X screen, or -1 for default
-         * @param parent parent object, or NULL if there is none
+         * @param parent parent object, or nullptr if there is none
          */
         TDESelectionOwner( Atom selection, int screen = -1, TQObject* parent = nullptr );
         /**
@@ -64,7 +64,7 @@ class TDECORE_EXPORT TDESelectionOwner
          *
          * @param selection name of the manager selection
          * @param screen X screen, or -1 for default
-         * @param parent parent object, or NULL if there is none
+         * @param parent parent object, or nullptr if there is none
          */
         TDESelectionOwner( const char* selection, int screen = -1, TQObject* parent = nullptr );
         /**
@@ -177,7 +177,7 @@ class TDECORE_EXPORT TDESelectionWatcher
          *
          * @param selection atom representing the manager selection
          * @param screen X screen, or -1 for default
-         * @param parent parent object, or NULL if there is none
+         * @param parent parent object, or nullptr if there is none
          */
         TDESelectionWatcher( Atom selection, int screen = -1, TQObject* parent = nullptr );
         /**
@@ -187,7 +187,7 @@ class TDECORE_EXPORT TDESelectionWatcher
          *
          * @param selection name of the manager selection
          * @param screen X screen, or -1 for default
-         * @param parent parent object, or NULL if there is none
+         * @param parent parent object, or nullptr if there is none
          */
         TDESelectionWatcher( const char* selection, int screen = -1, TQObject* parent = nullptr );
 	virtual ~TDESelectionWatcher();

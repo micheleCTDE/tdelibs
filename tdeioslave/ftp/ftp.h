@@ -549,7 +549,7 @@ private: // data members
   char m_cDataMode;
 
   /**
-   * true if logged on (m_control should also be non-NULL)
+   * true if logged on (m_control should also be non-null)
    */
   bool m_bLoggedOn;
 

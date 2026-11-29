@@ -50,7 +50,7 @@ MidiOut::MidiOut(int d)
   device= d;
   volumepercentage=100;
   map=new MidiMapper(nullptr);
-  if (!map) { printfdebug("ERROR : midiOut : Map is NULL\n"); return; };
+  if (!map) { printfdebug("ERROR : midiOut : Map is nullptr\n"); return; };
   _ok=1;
 }
 

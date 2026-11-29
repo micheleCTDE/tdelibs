@@ -3221,7 +3221,7 @@ bool TDENetworkConnectionManager_BackendNM::saveConnection(TDENetworkConnection*
 	bool command_failed = false;
 
 	if (!connection) {
-		PRINT_ERROR(TQString("connection cannot be NULL!"));
+		PRINT_ERROR(TQString("connection cannot be nullptr!"));
 		return false;
 	}
 

@@ -250,7 +250,7 @@ public:
   /**
    * Sets the timeout for accepting. When you call @ref accept,
    * it will wait at most @p msecs milliseconds or return with an error
-   * (returning a NULL object).
+   * (returning nullptr).
    *
    * @param msecs		the time in milliseconds to wait, 0 to wait forever
    */
@@ -351,7 +351,7 @@ public:
    * Accepts one incoming connection and return the associated, open
    * socket.
    *
-   * If this function cannot accept a new connection, it will return NULL.
+   * If this function cannot accept a new connection, it will return nullptr.
    * The specific object class returned by this function may vary according
    * to the implementation: derived classes may return specialised objects
    * descended from KStreamSocket.

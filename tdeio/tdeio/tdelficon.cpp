@@ -33,7 +33,7 @@ iconentry *get_nexticon(iconlist *icons, iconentry *last_entry)
 	/* The icon list is needed both for the data buffer and for a call-specific iconentry instance */ 
 	if(!icons)
 		return nullptr;
-	/* If this is the first call (last_entry == NULL) then return the first entry */
+	/* If this is the first call (last_entry == nullptr) then return the first entry */
 	if(!last_entry)
 		icons->entry.offset = sizeof(uint32_t)+sizeof(UUID);
 	else

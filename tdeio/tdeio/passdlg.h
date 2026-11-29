@@ -45,8 +45,8 @@ public:
      * @param user          username, if known initially.
      * @param enableKeep    if true, shows checkbox that makes password persistent until KDE is shutdown.
      * @param modal         if true, the dialog will be modal (default:true).
-     * @param parent        the parent widget (default:NULL).
-     * @param name          the dialog name (default:NULL).
+     * @param parent        the parent widget (default: nullptr).
+     * @param name          the dialog name (default: nullptr).
      */
     PasswordDialog( const TQString& prompt, const TQString& user,
                     bool enableKeep = false, bool modal=true,

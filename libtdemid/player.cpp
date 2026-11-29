@@ -202,14 +202,14 @@ void MidiPlayer::generateBeats(void)
     nextev=ev->next;
   }
 
-  /* ev==NULL doesn't indicate the end of the song, so continue generating beats */
+  /* ev==nullptr doesn't indicate the end of the song, so continue generating beats */
 
   if (ev)
   {
     if (ev->type==0)
     {
       ev=spev;
-      /* Looking if ev->next is NULL is not needed because
+      /* Looking if ev->next is nullptr is not needed because
 	 we are sure that a ev->type == 0 exists, we just have
 	 to assure that the first spev is not the only one */
       if (ev->next)
@@ -377,7 +377,7 @@ void MidiPlayer::parseSpecialEvents(void)
 #endif
                       pspev->next=new SpecialEvent;
 #ifdef PLAYERDEBUG
-                      if (!pspev->next) printf("pspev->next=NULL\n");
+                      if (!pspev->next) printf("pspev->next=nullptr\n");
 #endif
                       pspev=pspev->next;
 #ifdef REMOVEDUPSTRINGS

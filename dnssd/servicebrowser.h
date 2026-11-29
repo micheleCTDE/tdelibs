@@ -81,7 +81,7 @@ public:
 	Can also be DNSSD::ServicesBrowser::AllServices to specify "metaquery" for all service types
 	present on network
 	@param domains DomainBrowser object used to specify domains to browse. You do not have to connect
-	its domainAdded() signal - it will be done automatically. You can left this parameter as NULL
+	its domainAdded() signal - it will be done automatically. You can leave this parameter as nullptr
 	for default domains.
 	@param flags One or more values from #Flags
 
@@ -93,7 +93,7 @@ public:
 	/**
 	The same as above, but allows only one service type
 	@param type Type of services to browse for
-	@param domains  DomainBrowser object used to specify domains to browse. You do not have to connect its domainAdded() signal - it will be done automatically. You can left this parameter as NULL for default domains.
+	@param domains  DomainBrowser object used to specify domains to browse. You do not have to connect its domainAdded() signal - it will be done automatically. You can leave this parameter as nullptr for default domains.
 	@param autoResolve auto resolve, if set
 	@deprecated use previous constructor instead
 	 */
@@ -130,7 +130,7 @@ public:
 
 	/**
 	Return DomainBrowser containing domains being browsed. Valid object will returned
-	even if 'domains' parameters in constructor was set to NULL or single domain
+	even if the 'domains' parameter in the constructor was set to nullptr or the single-domain
 	constructor was used.
 	 */
 	const DomainBrowser* browsedDomains() const;

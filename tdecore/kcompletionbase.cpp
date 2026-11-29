@@ -85,7 +85,7 @@ void TDECompletionBase::setCompletionObject( TDECompletion* compObj, bool hsig )
     m_pCompObj = compObj;
 
     // We emit rotation and completion signals
-    // if completion object is not NULL.
+    // if completion object is not nullptr.
     setup( false, hsig, !m_pCompObj.isNull() );
 }
 

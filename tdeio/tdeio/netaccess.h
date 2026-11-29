@@ -105,7 +105,7 @@ public:
      *               you are finished reading it using removeTempFile.
      * @param window main window associated with this job. This is used to
      *               automatically cache and discard authentication information
-     *               as needed. If NULL, authentication information will be
+     *               as needed. If @p window is nullptr, authentication information will be
      *               cached only for a short duration after which the user will
      *               again be prompted for passwords as needed.
      * @return true if successful, false for failure.  Use lastErrorString() to
@@ -146,7 +146,7 @@ public:
      * @param target URL containing the final location of the file.
      * @param window main window associated with this job. This is used to
      *               automatically cache and discard authentication information
-     *               as needed. If NULL, authentication information will be cached
+     *               as needed. If @p window is nullptr, authentication information will be cached
      *               only for a short duration after which the user will again be
      *               prompted for passwords as needed.
      *
@@ -172,7 +172,7 @@ public:
      * @param target URL containing the final location of the file.
      * @param window main window associated with this job. This is used to
      *               automatically cache and discard authentication information
-     *               as needed. If NULL, authentication information will be cached
+     *               as needed. If @p window is nullptr, authentication information will be cached
      *               only for a short duration after which the user will again be
      *               prompted for passwords as needed.
      *
@@ -216,7 +216,7 @@ public:
      *               file.
      * @param window main window associated with this job. This is used to
      *               automatically cache and discard authentication information
-     *               as needed. If NULL, authentication information will be cached
+     *               as needed. If @p window is nullptr, authentication information will be cached
      *               only for a short duration after which the user will again be
      *               prompted for passwords as needed.
      * @return true if successful, false for failure
@@ -253,7 +253,7 @@ public:
      * @param url the URL we are testing
      * @param window main window associated with this job. This is used to
      *               automatically cache and discard authentication information
-     *               as needed. If NULL, authentication information will be
+     *               as needed. If @p window is nullptr, authentication information will be
      *               cached only for a short duration after which the user will
      *               again be prompted for passwords as needed.
      * @return the local URL for the given URL
@@ -270,7 +270,7 @@ public:
      * IMPORTANT: see documentation for TDEIO::stat for more details about this.
      * @param window main window associated with this job. This is used to
      *               automatically cache and discard authentication information
-     *               as needed. If NULL, authentication information will be
+     *               as needed. If @p window is nullptr, authentication information will be
      *               cached only for a short duration after which the user will
      *               again be prompted for passwords as needed.
      * @return true if the URL exists and we can do the operation specified by
@@ -306,7 +306,7 @@ public:
      * of atoms to get hold of name, type, size, etc., or use KFileItem.
      * @param window main window associated with this job. This is used to
      *               automatically cache and discard authentication information
-     *               as needed. If NULL, authentication information will be
+     *               as needed. If @p window is nullptr, authentication information will be
      *               cached only for a short duration after which the user will
      *               again be prompted for passwords as needed.
      * @return true if successful, false for failure
@@ -327,7 +327,7 @@ public:
      * @param url The URL we are testing.
      * @param window main window associated with this job. This is used to
      *               automatically cache and discard authentication information
-     *               as needed. If NULL, authentication information will be
+     *               as needed. If @p window is nullptr, authentication information will be
      *               cached only for a short duration after which the user will
      *               again be prompted for passwords as needed.
      * @return a local URL corresponding to the same ressource than the
@@ -345,7 +345,7 @@ public:
      * @param url The file or directory to delete.
      * @param window main window associated with this job. This is used to
      *               automatically cache and discard authentication information
-     *               as needed. If NULL, authentication information will be
+     *               as needed. If @p window is nullptr, authentication information will be
      *               cached only for a short duration after which the user will
      *               again be prompted for passwords as needed.
      * @return true on success, false on failure.
@@ -353,7 +353,7 @@ public:
     static bool del( const KURL & url, TQWidget* window );
 
     /**
-     * @deprecated. Use the function above instead. Passing NULL as the
+     * @deprecated. Use the function above instead. Passing nullptr as the
      *             additional argument will give the same behaviour, but
      *             you should try to identify a suitable parent widget
      *             if at all possible.
@@ -369,7 +369,7 @@ public:
      * @param url The directory to create.
      * @param window main window associated with this job. This is used to
      *               automatically cache and discard authentication information
-     *               as needed. If NULL, authentication information will be
+     *               as needed. If @p window is nullptr, authentication information will be
      *               cached only for a short duration after which the user will
      *               again be prompted for passwords as needed.
      * @param permissions directory permissions.
@@ -378,7 +378,7 @@ public:
     static bool mkdir( const KURL & url, TQWidget* window, int permissions = -1 );
 
     /**
-     * @deprecated. Use the function above instead. Passing NULL as the
+     * @deprecated. Use the function above instead. Passing nullptr as the
      *             additional argument will give the same behaviour, but
      *             you should try to identify a suitable parent widget
      *             if at all possible.
@@ -398,7 +398,7 @@ public:
      * @param command The command to be executed.
      * @param window main window associated with this job. This is used to
      *               automatically cache and discard authentication information
-     *               as needed. If NULL, authentication information will be
+     *               as needed. If @p window is nullptr, authentication information will be
      *               cached only for a short duration after which the user will
      *               again be prompted for passwords as needed.
      * @return The resulting output of the @p command that is executed.
@@ -424,7 +424,7 @@ public:
      *            finishes running, job is deleted and you can't access it anymore!
      * @param window main window associated with this job. This is used to
      *               automatically cache and discard authentication information
-     *               as needed. If NULL, authentication information will be
+     *               as needed. If @p window is nullptr, authentication information will be
      *               cached only for a short duration after which the user will
      *               again be prompted for passwords as needed.
      * @param data if passed and relevant to this job then it will contain the data
@@ -459,7 +459,7 @@ public:
      * @param url The URL whose mimetype we are interested in.
      * @param window main window associated with this job. This is used to
      *               automatically cache and discard authentication information
-     *               as needed. If NULL, authentication information will be
+     *               as needed. If @p window is nullptr, authentication information will be
      *               cached only for a short duration after which the user will
      *               again be prompted for passwords as needed.
      * @return The mimetype name.
@@ -467,7 +467,7 @@ public:
     static TQString mimetype( const KURL & url, TQWidget* window );
 
     /**
-     * @deprecated. Use the function above instead. Passing NULL as the
+     * @deprecated. Use the function above instead. Passing nullptr as the
      *             additional argument will give the same behaviour, but
      *             you should try to identify a suitable parent widget
      *             if at all possible.
