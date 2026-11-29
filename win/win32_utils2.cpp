@@ -46,7 +46,7 @@ TQString getWin32RegistryValue(HKEY key, const TQString &subKey, const TQString 
 	TCHAR *lszValue;
 	DWORD dwType = REG_SZ;
 	DWORD dwSize;
-	if (ERROR_SUCCESS != RegOpenKeyEx(key, subKey.ucs2(), NULL, KEY_READ, &hKey))
+	if (ERROR_SUCCESS != RegOpenKeyEx(key, subKey.ucs2(), 0, KEY_READ, &hKey))
 	{
 		FAILURE;
 	}
