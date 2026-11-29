@@ -104,7 +104,7 @@ class KSpeechSink : virtual public DCOPObject {
 
         /**
          * This signal is emitted whenever a new text job is added to the queue.
-         * @param appId          The DCOP senderId of the application that created the job.  NULL if kttsd.
+         * @param appId          The DCOP senderId of the application that created the job. If kttsd sends the signal, @p appId is a null TQCString.
          * @param jobNum         Job number of the text job.
          */
         virtual ASYNC textSet(const TQCString& appId, uint jobNum) { Q_UNUSED(appId); Q_UNUSED(jobNum); };
@@ -120,7 +120,7 @@ class KSpeechSink : virtual public DCOPObject {
 
         /**
          * This signal is emitted whenever speaking of a text job begins.
-         * @param appId          The DCOP senderId of the application that created the job.  NULL if kttsd.
+         * @param appId          The DCOP senderId of the application that created the job. If kttsd sends the signal, @p appId is a null TQCString.
          * @param jobNum         Job number of the text job.
          */
         virtual ASYNC textStarted(const TQCString& appId, uint jobNum) { Q_UNUSED(appId); Q_UNUSED(jobNum); };
@@ -130,32 +130,32 @@ class KSpeechSink : virtual public DCOPObject {
          * job reaches the Finished state. (Only one job in the text queue may be
          * in state Finished at one time.)  If startText or resumeText is
          * called before the job is deleted, it will remain in the queue for speaking.
-         * @param appId          The DCOP senderId of the application that created the job.  NULL if kttsd.
+         * @param appId          The DCOP senderId of the application that created the job. If kttsd sends the signal, @p appId is a null TQCString.
          * @param jobNum         Job number of the text job.
          */
         virtual ASYNC textFinished(const TQCString& appId, uint jobNum) { Q_UNUSED(appId); Q_UNUSED(jobNum); };
         /**
          * This signal is emitted whenever a speaking text job stops speaking.
-         * @param appId          The DCOP senderId of the application that created the job.  NULL if kttsd.
+         * @param appId          The DCOP senderId of the application that created the job. If kttsd sends the signal, @p appId is a null TQCString.
          * @param jobNum         Job number of the text job.
          */
         virtual ASYNC textStopped(const TQCString& appId, uint jobNum) { Q_UNUSED(appId); Q_UNUSED(jobNum); };
         /**
          * This signal is emitted whenever a speaking text job is paused.
-         * @param appId          The DCOP senderId of the application that created the job.  NULL if kttsd.
+         * @param appId          The DCOP senderId of the application that created the job. If kttsd sends the signal, @p appId is a null TQCString.
          * @param jobNum         Job number of the text job.
          */
         virtual ASYNC textPaused(const TQCString& appId, uint jobNum) { Q_UNUSED(appId); Q_UNUSED(jobNum); };
         /**
          * This signal is emitted when a text job, that was previously paused, resumes speaking.
-         * @param appId          The DCOP senderId of the application that created the job.  NULL if kttsd.
+         * @param appId          The DCOP senderId of the application that created the job. If kttsd sends the signal, @p appId is a null TQCString.
          * @param jobNum         Job number of the text job.
          */
         virtual ASYNC textResumed(const TQCString& appId, uint jobNum) { Q_UNUSED(appId); Q_UNUSED(jobNum); };
         /**
          * This signal is emitted whenever a text job is deleted from the queue.
          * The job is no longer in the queue when this signal is emitted.
-         * @param appId          The DCOP senderId of the application that created the job.  NULL if kttsd.
+         * @param appId          The DCOP senderId of the application that created the job. If kttsd sends the signal, @p appId is a null TQCString.
          * @param jobNum         Job number of the text job.
          */
         virtual ASYNC textRemoved(const TQCString& appId, uint jobNum) { Q_UNUSED(appId); Q_UNUSED(jobNum); };

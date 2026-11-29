@@ -164,7 +164,7 @@ public:
      * KURIFilterData::ERROR.  Otherwise, it returns
      * a TQString::null.
      *
-     * @return the error message or a NULL when there is none.
+     * @return the error message or TQString::null when there is none.
      */
     TQString errorMsg() const { return m_strErrMsg; }
 
@@ -248,8 +248,8 @@ public:
      * Returns the name of the icon that matches
      * the current filtered URL.
      *
-     * NOTE that this function will return a NULL
-     * string by default and when no associated icon
+     * NOTE that this function will return a null TQString
+     * by default and when no associated icon
      * is found.
      *
      * @return the name of the icon associated with the resource,

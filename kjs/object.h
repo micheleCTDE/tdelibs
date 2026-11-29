@@ -423,7 +423,7 @@ namespace KJS {
     /**
      * Checks whether this object inherits from the class with the specified
      * classInfo() pointer. This requires that both this class and the other
-     * class return a non-NULL pointer for their classInfo() methods (otherwise
+     * class return a non-null pointer for their classInfo() methods (otherwise
      * it will return false).
      *
      * For example, for two ObjectImp pointers obj1 and obj2, you can check

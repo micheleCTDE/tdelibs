@@ -81,7 +81,7 @@ static int findOption(const char *strs[], int n, const TQString& txt)
 
 //*************************************************************************************************
 
-// default values in case of NULL driver
+// default values in case of a null driver
 static const char*	default_size[] = {
 	"A4", I18N_NOOP("ISO A4"),
 	"Letter", I18N_NOOP("US Letter"),

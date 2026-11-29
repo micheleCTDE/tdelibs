@@ -315,7 +315,7 @@ void TDEListViewLineEdit::selectNextCell (TQListViewItem *pitem, int column, boo
 
 				/*	Some listviews may override rename() to
 				 *	prevent certain items from being renamed,
-				 *	if this is done, [m_]item will be NULL
+				 *	if this is done, [m_]item will be nullptr
 				 *	after the rename() call... try again.
 				 */
 				if (!item)

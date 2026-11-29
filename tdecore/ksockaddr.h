@@ -422,7 +422,7 @@ public:
   /**
    * Returns the socket address.
    *
-   * This will be NULL if this is a non-convertible v6.
+   * This will be nullptr if this is a non-convertible v6.
    * This function will return an IPv4 socket if this IPv6
    * socket is a v4-mapped address. That is, if it's really
    * an IPv4 address, but in v6 disguise.
@@ -507,7 +507,7 @@ public:
 
   /**
    * Returns the socket address.
-   * This will be NULL if this is a non-convertible v6.
+   * This will be nullptr if this is a non-convertible v6.
    * @return the sockaddr_in structure, can be 0 if v6.
    * @see addressV4()
    */

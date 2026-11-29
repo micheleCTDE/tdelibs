@@ -179,13 +179,13 @@ TDECrash::defaultCrashHandler (int sig)
           if (TDEApplication::loadedByKdeinit)
             argv[i++] = "--tdeinit";
 
-          // only add apppath if it's not NULL
+          // only add apppath if it's not nullptr
           if (appPath) {
             argv[i++] = "--apppath";
             argv[i++] = appPath;
           }
 
-          // signal number -- will never be NULL
+          // signal number -- will never be 0
           char sigtxt[ 10 ];
           sprintf( sigtxt, "%d", sig );
           argv[i++] = "--signal";
@@ -223,7 +223,7 @@ TDECrash::defaultCrashHandler (int sig)
           if ( safer )
             argv[i++] = "--safer";
 
-          // NULL terminated list
+          // nullptr-terminated list
           argv[i] = nullptr;
 
           startDrKonqi( argv, i );

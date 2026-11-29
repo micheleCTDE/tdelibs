@@ -86,7 +86,7 @@ namespace KShell {
      *
      * @param cmd the command to split
      * @param flags operation flags, see Options
-     * @param err if not NULL, a status code will be stored at the pointer
+     * @param err if not nullptr, a status code will be stored at the pointer
      *  target, see Errors
      * @return a list of unquoted words or an empty list if an error occurred
      */

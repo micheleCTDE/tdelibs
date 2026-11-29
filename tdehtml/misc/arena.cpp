@@ -131,7 +131,7 @@ void InitArenaPool(ArenaPool *pool, const char* /*name*/,
  ** If no arena in arena_freelist is suitable, then try to
  ** allocate a new arena from the heap.
  **
- ** Returns: pointer to allocated space or NULL
+ ** Returns: pointer to allocated space or nullptr
  **
  */
 void* ArenaAllocate(ArenaPool *pool, unsigned int nb)

@@ -95,14 +95,14 @@ public:
 	/**
 	 *  Create an X.509 certificate from a base64 encoded string.
 	 *  @param cert the certificate in base64 form
-	 *  @return the X.509 certificate, or NULL
+	 *  @return the X.509 certificate, or nullptr
 	 */
 	static KSSLCertificate *fromString(TQCString cert);
 
 	/**
 	 *  Create an X.509 CRL certificate from a base64 encoded string.
 	 *  @param cert the certificate in base64 form
-	 *  @return the X.509 CRL certificate, or NULL
+	 *  @return the X.509 CRL certificate, or nullptr
 	 */
 	static KSSLCertificate *crlFromString(TQCString cert);
 
@@ -110,7 +110,7 @@ public:
 	 *  Create an X.509 certificate from the internal representation.
 	 *  This one duplicates the X509 object for itself.
 	 *  @param x5 the OpenSSL representation of the certificate
-	 *  @return the X.509 certificate, or NULL
+	 *  @return the X.509 certificate, or nullptr
 	 *  @internal
 	 */
 	static KSSLCertificate *fromX509(X509 *x5);

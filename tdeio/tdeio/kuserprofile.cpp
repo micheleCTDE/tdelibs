@@ -100,7 +100,7 @@ void KServiceTypeProfile::clear()
 {
     // HACK tdesycoca may open the dummy db, in such case the first call to tdesycoca
     // in initStatic() leads to closing the dummy db and clear() being called
-    // in the middle of it, making s_lstProfiles be NULL
+    // in the middle of it, making s_lstProfiles be nullptr
     if( !s_lstProfiles || s_lstProfiles->count() == 0 )
         return;
     profileDeleter.destructObject();

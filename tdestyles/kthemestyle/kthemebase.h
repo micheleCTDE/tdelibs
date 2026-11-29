@@ -160,8 +160,7 @@ public:
      * @param border True if the pixmap has a border.
      * @param mask True if the pixmap has a mask.
      *
-     * @return True if a pixmap matching the width, height, and widget ID of
-     * the pixmap exists, NULL otherwise.
+     * @return The matching pixmap, or nullptr if it does not exist.
      */
     KThemePixmap* pixmap( int w, int h, int widgetID, bool border = false,
                           bool mask = false );
@@ -171,8 +170,7 @@ public:
      * @param w The pixmap width to search for.
      * @param widgetID The widget ID to search for.
      *
-     * @return True if a pixmap matching the width and widget ID of
-     * the pixmap exists, NULL otherwise.
+     * @return The matching pixmap, or nullptr if it does not exist.
      */
     KThemePixmap* horizontalPixmap( int w, int widgetID );
     /**
@@ -181,8 +179,7 @@ public:
      * @param h The pixmap height to search for.
      * @param widgetID The widget ID to search for.
      *
-     * @return True if a pixmap matching the height and widget ID of
-     * the pixmap exists, NULL otherwise.
+     * @return The matching pixmap, or nullptr if it does not exist.
      */
     KThemePixmap* verticalPixmap( int h, int widgetID );
 protected slots:
@@ -339,7 +336,7 @@ public:
     /**
      * Returns the border pixmap if enabled for the specified widget. This
      * will contain the originial pixmap, plus the edges separated in
-     * KThemePixmap::border() if valid. If invalid it will return NULL.
+     * KThemePixmap::border() if valid. If invalid it will return nullptr.
      */
     KThemePixmap* borderPixmap( WidgetType widget ) const;
     /**
@@ -415,13 +412,13 @@ public:
     /**
      * Returns the current uncached pixmap for the given widget. This will
      * usually be either the last scaled or gradient pixmap if those have
-     * been specified in the config file, the original pixmap if not, or NULL
+     * been specified in the config file, the original pixmap if not, or nullptr
      * if no pixmap has been specified.
      */
     KThemePixmap* uncached( WidgetType widget ) const;
     /**
      * Returns the pixmap for the given widget at the specified width and
-     * height. This will return NULL if no pixmap or gradient is specified.
+     * height. This will return nullptr if no pixmap or gradient is specified.
      * It may also return a different sized pixmap if the scaling
      * is set to Tiled. When using this method, you should call it using
      * the needed width and height then use TQPainter::drawTiledPixmap to
@@ -431,7 +428,7 @@ public:
      * @param w Requested width.
      * @param h Requested height.
      * @param widget Widget type.
-     * @return The pixmap or NULL if one is not specified.
+     * @return The pixmap or nullptr if one is not specified.
      */
     virtual KThemePixmap *scalePixmap( int w, int h, WidgetType widget ) const;
 protected:
@@ -452,18 +449,18 @@ protected:
     TQPalette overridePalette( const TQPalette& pal );
 
     /**
-     * Returns a TQImage for the given widget if the widget is scaled, NULL
+     * Returns a TQImage for the given widget if the widget is scaled, nullptr
      * otherwise. QImages of the original pixmap are stored for scaled
      * widgets in order to facilitate fast and accurate smooth-scaling. This
      * also saves us a conversion from a pixmap to an image then back again.
      */
     TQImage* image( WidgetType widget ) const;
     /**
-     * Returns the gradient high color if one is specified, NULL otherwise.
+     * Returns the gradient high color if one is specified, nullptr otherwise.
      */
     TQColor* gradientHigh( WidgetType widget ) const;
     /**
-     * Returns the gradient low color if one is specified, NULL otherwise.
+     * Returns the gradient low color if one is specified, nullptr otherwise.
      */
     TQColor* gradientLow( WidgetType widget ) const;
     /**
@@ -626,7 +623,7 @@ private:
     TQString configDirName;
 
     /**
-     * The theme pixmaps. Many of these may be NULL if no pixmap is specified.
+     * The theme pixmaps. Many of these may be nullptr if no pixmap is specified.
      * There may also be duplicate pixmap pointers if more than one widget
      * uses the same tiled pixmap. If a pixmap is tiled, it is kept here and
      * this acts as a cache. Otherwise this will hold whatever the last scaled

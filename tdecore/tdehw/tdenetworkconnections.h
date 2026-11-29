@@ -1265,7 +1265,7 @@ class TDECORE_EXPORT TDENetworkConnectionManager : public TQObject
 
 		/**
 		* @return a pointer to a TDENetworkConnection object with the specified @param uuid,
-		* or a NULL pointer if no such connection exists.
+		* or nullptr if no such connection exists.
 		*
 		* Note that the returned object is internally managed and must not be deleted!
 		*/
@@ -1273,7 +1273,7 @@ class TDECORE_EXPORT TDENetworkConnectionManager : public TQObject
 
 		/**
 		* @return a pointer to a TDENetworkDevice object with the specified @param uuid,
-		* or a NULL pointer if no such device exists.
+		* or nullptr if no such device exists.
 		*
 		* Note that the returned object is internally managed and must not be deleted!
 		*/
@@ -1281,7 +1281,7 @@ class TDECORE_EXPORT TDENetworkConnectionManager : public TQObject
 
 		/**
 		* @return a pointer to a TDENetworkWiFiAPInfo object with the specified @param bssid,
-		* or a NULL pointer if no such access point exists.
+		* or nullptr if no such access point exists.
 		*
 		* Note that the returned object is internally managed and must not be deleted!
 		*/
@@ -1572,7 +1572,7 @@ class TDECORE_EXPORT TDEGlobalNetworkManager : public TQObject
 
 		/**
 		* @return a pointer to a TDENetworkConnection object with the specified @param uuid,
-		* or a NULL pointer if no such connection exists.
+		* or nullptr if no such connection exists.
 		*
 		* Note that the returned object is internally managed and must not be deleted!
 		*/
@@ -1580,7 +1580,7 @@ class TDECORE_EXPORT TDEGlobalNetworkManager : public TQObject
 
 		/**
 		* @return a pointer to a TDENetworkDevice object with the specified @param uuid,
-		* or a NULL pointer if no such device exists.
+		* or nullptr if no such device exists.
 		*
 		* Note that the returned object is internally managed and must not be deleted!
 		*/
@@ -1588,7 +1588,7 @@ class TDECORE_EXPORT TDEGlobalNetworkManager : public TQObject
 
 		/**
 		* @return a pointer to a TDENetworkWiFiAPInfo object with the specified @param bssid,
-		* or a NULL pointer if no such access point exists.
+		* or nullptr if no such access point exists.
 		*
 		* Note that the returned object is internally managed and must not be deleted!
 		*/

@@ -57,7 +57,7 @@ int main() {
         return -1;
     }
   } else {
-    printf("Error - hash() returned NULL!\n");
+    printf("Error - hash() returned nullptr!\n");
     return -1;
   }
 

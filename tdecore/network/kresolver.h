@@ -594,7 +594,7 @@ public:
    * by both. If you set:
    * @li the number and the name: both values will be stored internally; you
    *		may set the name to an empty value, if wanted
-   * @li the number only (name = NULL): the name will be searched in the 
+   * @li the number only (name = nullptr): the name will be searched in the
    *		protocols database
    * @li the name only (number = 0): the number will be searched in the
    *		database

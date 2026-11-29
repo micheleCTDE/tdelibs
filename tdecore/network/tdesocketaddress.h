@@ -466,7 +466,7 @@ public:
    * Returns the socket address structure, to be passed down to
    * low level functions.
    *
-   * Note that this function returns NULL for invalid or empty sockets,
+   * Note that this function returns nullptr for invalid or empty sockets,
    * so you may use to to test for validity.
    */
   const sockaddr* address() const;
@@ -475,10 +475,10 @@ public:
    * Returns the socket address structure, to be passed down to
    * low level functions.
    *
-   * Note that this function returns NULL for invalid or empty sockets,
+   * Note that this function returns nullptr for invalid or empty sockets,
    * so you may use to to test for validity.
    *
-   * The returned value, if not NULL, is an internal buffer which is guaranteed
+   * The returned value, if not nullptr, is an internal buffer which is guaranteed
    * to be at least @ref length() bytes long.
    */
   sockaddr* address();

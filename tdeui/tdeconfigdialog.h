@@ -180,7 +180,7 @@ public:
    * See if a dialog with the name 'name' already exists.
    * @see showDialog()
    * @param name - Dialog name to look for.
-   * @return Pointer to widget or NULL if it does not exist.
+   * @return Pointer to widget or nullptr if it does not exist.
    */
   static TDEConfigDialog* exists( const char* name );
 

@@ -53,7 +53,7 @@ class TDECORE_EXPORT KXMessages
 	/**
 	 * Creates an instance which will receive X messages.
 	 *
-	 * @param accept_broadcast if non-NULL, all broadcast messages with 
+	 * @param accept_broadcast if non-null, all broadcast messages with
 	 *                         this message type will be received.
 	 * @param parent the parent of this widget
          * @param obsolete always set to false (needed for backwards compatibility

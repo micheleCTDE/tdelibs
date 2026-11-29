@@ -270,7 +270,7 @@ public:
    * The notifier is created only when requested. Whether
    * it is enabled or not depends on the implementation.
    *
-   * This function might return NULL.
+   * This function might return nullptr.
    */
   TQSocketNotifier* readNotifier() const;
 
@@ -278,7 +278,7 @@ public:
    * Returns a socket notifier for output on this socket.
    * The is created only when requested.
    *
-   * This function might return NULL.
+   * This function might return nullptr.
    */
   TQSocketNotifier* writeNotifier() const;
 
@@ -286,14 +286,14 @@ public:
    * Returns a socket notifier for exceptional events on this socket.
    * The is created only when requested.
    *
-   * This function might return NULL.
+   * This function might return nullptr.
    */
   TQSocketNotifier* exceptionNotifier() const;
 
   /**
    * Executes a poll in the socket, via select(2) or poll(2).
    * The events polled are returned in the parameters pointers.
-   * Set any of them to NULL to disable polling of that event.
+   * Set any of them to nullptr to disable polling of that event.
    *
    * On exit, @p input, @p output and @p exception will contain
    * true if an event of that kind is waiting on the socket or false

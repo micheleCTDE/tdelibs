@@ -268,12 +268,12 @@ void VoiceManager::dispStat(void)
 #ifdef VOICEMANDEBUG
   printf("Stats\n");
   voice *ptr=FirstVoice;
-  while (ptr!=NULL)
+  while (ptr)
   {
     printf("Voice %d is %s\n",ptr->id,(ptr->used==0)?("off"):("on"));
     ptr=ptr->next;
   }
-  if (LastnotusedVoice!=NULL) printf("LnuV = %d\n",LastnotusedVoice->id);
+  if (LastnotusedVoice) printf("LnuV = %d\n",LastnotusedVoice->id);
 #endif
 }
 */

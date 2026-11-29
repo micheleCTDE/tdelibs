@@ -311,7 +311,7 @@ public:
      * corresponding KTimezone).
      *
      * @return local timezone. If necessary, we will use a series of heuristics
-     *         which end by returning UTC. We will never return NULL.
+     *         which end by returning UTC. We will never return nullptr.
      */
     const KTimezone *local();
 
@@ -319,7 +319,7 @@ public:
      * Returns the given timezone.
      *
      * @param name Name of timezone. Empty is equivalent to UTC.
-     * @return named timezone, NULL on error.
+     * @return named timezone, nullptr on error.
      */
     const KTimezone *zone(const TQString &name);
 

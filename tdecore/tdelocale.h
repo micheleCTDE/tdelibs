@@ -778,7 +778,7 @@ public:
    */
   int encodingMib() const;
   /**
-   * Returns the user's preferred encoding. Should never be NULL.
+   * Returns the user's preferred encoding. Should never be nullptr.
    *
    * @return The codec for the preferred encoding
    *

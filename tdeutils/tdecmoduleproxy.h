@@ -220,8 +220,8 @@ public:
 	/**
 	 * Access to the actual module. However, if the module is
 	 * running in root mode, see rootMode(), this function returns
-	 * a NULL pointer, since the module is in another process. It may also
-	 * return NULL if anything goes wrong.
+	 * nullptr, since the module is in another process. It may also
+	 * return nullptr if anything goes wrong.
 	 *
 	 * @return the encapsulated module.
 	 */

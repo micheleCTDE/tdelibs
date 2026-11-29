@@ -363,7 +363,7 @@ public:
    * Removes an action from the collection.
    * Since the TDEAction destructor removes the action from the collection, you generally
    * don't have to call this.
-   * @return NULL if not found else returns action.
+   * @return nullptr if not found else returns action.
    * @param action the TDEAction to remove.
    */
   TDEAction* take( TDEAction* action );

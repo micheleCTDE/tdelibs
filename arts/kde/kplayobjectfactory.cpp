@@ -142,7 +142,7 @@ KDE::PlayObject *KDE::PlayObjectFactory::createPlayObject(const KURL& _url, cons
 	// tdeio_media please die
 	KURL url = TDEIO::NetAccess::mostLocalURL(_url, nullptr);
 	
-	// return a NULL playobject if the server is NULL
+	// Return an empty PlayObject when the server is unavailable or the URL is empty.
 	if ( d->server.isNull() || url.isEmpty() )
 		return new KDE::PlayObject();
 
@@ -171,7 +171,7 @@ KDE::PlayObject *KDE::PlayObjectFactory::createPlayObject(const KURL& _url, cons
 	{
 		delete d->playObj;
 		d->playObj = nullptr;
-		return new KDE::PlayObject(); // return a NULL playobject
+		return new KDE::PlayObject(); // return an empty PlayObject
 	}
 
 	if( d->amanPlay )

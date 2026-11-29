@@ -465,7 +465,7 @@ void DeviceManager::closeDev(void)
        if (device[i]) device[i]->closeDev();
   /*
      DEBUGPRINTF("Closing devices : ");
-     if (device!=NULL) for (int i=0;i<n_total;i++)
+     if (device) for (int i=0;i<n_total;i++)
      {
        device[i]->initDev();
        DEBUGPRINTF("%s ",device[i]->deviceName());

@@ -45,7 +45,7 @@ static CompilerTestSet testCases =
 static CompilerTestSet willFailCases =
 {
 	// where is that TQDir comming from?
-	//"test9.cpp", NULL
+	//"test9.cpp", nullptr
 	nullptr
 };
 

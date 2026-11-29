@@ -92,7 +92,7 @@ static TDECmdLineOptions options[] =
 
 int main(int argc, char **argv) {
 
-    // xsltSetGenericDebugFunc(stderr, NULL);
+    // xsltSetGenericDebugFunc(stderr, nullptr);
 
     TDEAboutData aboutData( "meinproc", I18N_NOOP("XML-Translator" ),
 	"$Revision$",

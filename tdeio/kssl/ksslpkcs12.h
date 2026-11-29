@@ -78,7 +78,7 @@ public:
 	 *  Create a KSSLPKCS12 object from a Base64 in a TQString.
 	 *  @param base64 the base64 encoded certificate
 	 *  @param password a password for the certificate if encrypted
-	 *  @return the PKCS#12 object, or NULL on failure.
+	 *  @return the PKCS#12 object, or nullptr on failure.
 	 */
 	static KSSLPKCS12* fromString(TQString base64, TQString password = "");
 
@@ -86,7 +86,7 @@ public:
 	 *  Create a KSSLPKCS12 object by reading a PKCS#12 file.
 	 *  @param filename the filename of the certificate
 	 *  @param password a password for the certificate if encrypted
-	 *  @return the PKCS#12 object, or NULL on failure.
+	 *  @return the PKCS#12 object, or nullptr on failure.
 	 */
 	static KSSLPKCS12* loadCertFile(TQString filename, TQString password = "");
 
@@ -120,7 +120,7 @@ public:
 
 	/**
 	 *  Get the X.509 certificate.
-	 *  @return the X.509 certificate for the PKCS#12 object, or NULL
+	 *  @return the X.509 certificate for the PKCS#12 object, or nullptr
 	 */
 	KSSLCertificate *getCertificate();
 

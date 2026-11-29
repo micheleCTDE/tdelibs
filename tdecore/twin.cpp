@@ -315,7 +315,7 @@ void KWin::setMainWindow( TQWidget* subwindow, WId mainwindow )
             && kapp->mainWidget() )
         {
             kdWarning() << "KWin::setMainWindow(): There either mustn't be kapp->mainWidget(),"
-                " or the dialog must have a non-NULL parent, otherwise Qt will reset the change. Bummer." << endl;
+                " or the dialog must have a parent that is not nullptr, otherwise Qt will reset the change. Bummer." << endl;
         }
         XSetTransientForHint( tqt_xdisplay(), subwindow->winId(), mainwindow );
     }

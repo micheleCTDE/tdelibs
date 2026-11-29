@@ -330,7 +330,7 @@ public:
     /**
      * Create a GUI given a local XML file.
      *
-     * If @p xmlfile is NULL,
+     * If @p xmlfile is a null string,
      * then it will try to construct a local XML filename like
      * appnameui.rc where 'appname' is your app's name.  If that file
      * does not exist, then the XML UI code will only use the global

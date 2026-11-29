@@ -156,7 +156,7 @@ class TDEWalletD : public KDEDModule {
 	private:
 		int internalOpen(const TQCString& appid, const TQString& wallet, bool isPath = false, WId w = 0, bool modal = false);
 		bool isAuthorizedApp(const TQCString& appid, const TQString& wallet, WId w);
-		// This also validates the handle.  May return NULL.
+		// This also validates the handle.  May return nullptr.
 		TDEWallet::Backend* getWallet(const TQCString& appid, int handle);
 		// Generate a new unique handle.
 		int generateHandle();

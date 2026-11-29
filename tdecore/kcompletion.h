@@ -786,7 +786,7 @@ public:
      *
      * Invoking this function with @p enable set to @p false will
      * cause the completion & rotation signals not to be emitted.
-     * However, unlike setting the completion object to @p NULL
+     * However, unlike setting the completion object to @p nullptr
      * using setCompletionObject, disabling the emition of
      * the signals through this method does not affect the current
      * completion object.
@@ -944,11 +944,11 @@ public:
      *
      * This method is only different from completionObject()
      * in that it does not create a new TDECompletion object even if
-     * the internal pointer is @p NULL. Use this method to get the
+     * the internal pointer is @p nullptr. Use this method to get the
      * pointer to a completion object when inheriting so that you
      * won't inadvertently create it!!
      *
-     * @return the completion object or NULL if one does not exist.
+     * @return the completion object or nullptr if one does not exist.
      */
     TDECompletion* compObj() const { return m_delegate ? m_delegate->compObj() : (TDECompletion*) m_pCompObj; }
 

@@ -124,7 +124,7 @@ class KMID_EXPORT KMidSimpleAPI
 
     /**
      * Returns the name of the i-th device . In case libtdemid wasn't yet
-     * initialized ( see kMidInit() ), the return value is NULL, and in
+     * initialized ( see kMidInit() ), the return value is nullptr, and in
      * case the parameter has a value out of the valid range 
      * ( see kMidDevices() ) it returns an empty string.
      *
@@ -135,7 +135,7 @@ class KMID_EXPORT KMidSimpleAPI
 
     /**
      * Returns the type of the i-th device . In case libtdemid wasn't yet
-     * initialized ( see kMidInit() ), the return value is NULL, and in
+     * initialized ( see kMidInit() ), the return value is nullptr, and in
      * case the parameter has a value out of the valid range 
      * ( see kMidDevices() ) it returns an empty string.
      *

@@ -1680,7 +1680,7 @@ void KateModOnHdPrompt::slotPDone( TDEProcess *p )
   {
     // dominik: there were only whitespace changes, so that the diff returned by
     // diff(1) has 0 bytes. So slotPRead() is never called, as there is
-    // no data, so that m_tmpfile was never created and thus is NULL.
+    // no data, so that m_tmpfile was never created and thus is nullptr.
     // NOTE: would be nice, if we could produce a fake-diff, so that kompare
     //       tells us "The files are identical". Right now, we get an ugly
     //       "Could not parse diff output".

@@ -2067,8 +2067,8 @@ TQPtrList<KAddressInfo> KExtendedSocket::lookup(const TQString& host, const TQSt
 
   /* find out the socket length, in advance
    * we use a sockaddr allocated on the heap just not to pass down
-   * a NULL pointer to the first call. Some systems are reported to
-   * set len to 0 if we pass NULL as the sockaddr */
+   * a nullptr to the first call. Some systems are reported to
+   * set len to 0 if we pass nullptr as the sockaddr */
   if (KSocks::self()->getsockname(fd, sa, &len) == -1)
     return nullptr;		// error!
 
@@ -2115,8 +2115,8 @@ TQPtrList<KAddressInfo> KExtendedSocket::lookup(const TQString& host, const TQSt
 
   /* find out the socket length, in advance
    * we use a sockaddr allocated on the heap just not to pass down
-   * a NULL pointer to the first call. Some systems are reported to
-   * set len to 0 if we pass NULL as the sockaddr */
+   * a nullptr to the first call. Some systems are reported to
+   * set len to 0 if we pass nullptr as the sockaddr */
   if (KSocks::self()->getpeername(fd, sa, &len) == -1)
     return nullptr;		// error!
 
