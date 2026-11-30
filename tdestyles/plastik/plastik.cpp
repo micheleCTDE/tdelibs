@@ -2530,7 +2530,9 @@ void PlastikStyle::drawControl(ControlElement element,
                 }
             }
 
-            p->setPen(cg.foreground() );
+            // Active items sit on the button surface (often light even in dark schemes);
+            // use buttonText() there. Inactive items stay on background → foreground().
+            p->setPen( (active && focused) ? cg.buttonText() : cg.foreground() );
             p->drawText(r, text_flags, mi->text());
             break;
         }
