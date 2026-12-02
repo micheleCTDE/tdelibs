@@ -61,8 +61,11 @@
 #include <tqpopupmenu.h>
 #include <tqdrawutil.h>
 #include <tqapplication.h>
+#include <tqpalette.h>
 #include <tqvariant.h>
 #include <tqradiobutton.h>
+#include <tqlabel.h>
+#include <tqgroupbox.h>
 #include <tqfontmetrics.h>
 #include <tqpen.h>
 #include <tqregion.h>
@@ -75,12 +78,44 @@
 #include "misc.h"
 
 // Indicator size tracks the associated widget font (see pixelMetric).
+
+// Raise disabled text on dark backgrounds so labels stay readable.
+static void plastikFixDisabledPalette(TQWidget *widget)
+{
+    if (!widget)
+        return;
+    TQPalette pal = widget->palette();
+    const TQColor bg = pal.active().background();
+    if (tqGray(bg.rgb()) >= 128)
+        return;
+    const TQColor disabledText(180, 180, 180);
+    const TQColor disabledBtnText(140, 140, 140);
+    pal.setColor(TQPalette::Disabled, TQColorGroup::Foreground, disabledText);
+    pal.setColor(TQPalette::Disabled, TQColorGroup::Text, disabledText);
+    pal.setColor(TQPalette::Disabled, TQColorGroup::ButtonText, disabledBtnText);
+    widget->setPalette(pal);
+}
+
 static int plastikIndicatorSize(const TQStyleControlElementData &ceData)
 {
     int sz = TQFontMetrics(ceData.font).height();
     if (sz < 13)
         sz = 13;
     return sz;
+}
+
+// Text colour that stays readable on the given surface (handles dark schemes
+// where buttonText is light but we still paint light combo surfaces).
+static TQColor plastikContrastText(const TQColor &surface, const TQColorGroup &/*cg*/,
+                                  bool enabled)
+{
+    const bool lightSurface = tqGray(surface.rgb()) > 127;
+    if (lightSurface) {
+        // dark text on light surface; muted when disabled but still visible
+        return enabled ? TQColor(30, 30, 30) : TQColor(95, 95, 95);
+    }
+    // light text on dark surface
+    return enabled ? TQColor(230, 230, 230) : TQColor(160, 160, 160);
 }
 
 // popupmenu item constants...
@@ -191,6 +226,18 @@ void PlastikStyle::applicationPolish(const TQStyleControlElementData &ceData, Co
 		kickerMode = true;
 	else if (!qstrcmp(app->argv()[0], "korn"))
 		kornMode = true;
+
+	// Disabled labels often use near-black text; on dark backgrounds they vanish.
+	TQPalette pal = app->palette();
+	const TQColor bg = pal.active().background();
+	if (tqGray(bg.rgb()) < 128) {
+		const TQColor disabledText(180, 180, 180);
+		const TQColor disabledBtnText(140, 140, 140);
+		pal.setColor(TQPalette::Disabled, TQColorGroup::Foreground, disabledText);
+		pal.setColor(TQPalette::Disabled, TQColorGroup::Text, disabledText);
+		pal.setColor(TQPalette::Disabled, TQColorGroup::ButtonText, disabledBtnText);
+		app->setPalette(pal, true);
+	}
     }
 }
 
@@ -202,6 +249,17 @@ void PlastikStyle::polish(const TQStyleControlElementData &ceData, ControlElemen
 	if( !strcmp(widget->name(), "__tdehtml") ) { // is it a tdehtml widget...?
 		tdehtmlWidgets[widget] = true;
 		connect(widget, TQ_SIGNAL(destroyed(TQObject*)), this, TQ_SLOT(tdehtmlWidgetDestroyed(TQObject*)));
+	}
+
+	// Ensure disabled labels/text remain visible on dark colour schemes.
+	// (No polish(TQPalette&) override — avoids a header dependency.)
+	if (::tqt_cast<TQLabel*>(widget) ||
+	    ::tqt_cast<TQCheckBox*>(widget) ||
+	    ::tqt_cast<TQRadioButton*>(widget) ||
+	    ::tqt_cast<TQSlider*>(widget) ||
+	    ::tqt_cast<TQGroupBox*>(widget) ||
+	    ::tqt_cast<TQComboBox*>(widget)) {
+		plastikFixDisabledPalette(widget);
 	}
 	
 	// use tqt_cast where possible to check if the widget inheits one of the classes. might improve
@@ -272,6 +330,10 @@ void PlastikStyle::unPolish(const TQStyleControlElementData &ceData, ControlElem
 
     TDEStyle::unPolish(ceData, elementFlags, ptr);
 }
+
+
+
+
 
 void PlastikStyle::tdehtmlWidgetDestroyed(TQObject* obj)
 {
@@ -1175,146 +1237,92 @@ void PlastikStyle::drawTDEStylePrimitive(TDEStylePrimitive kpe,
     switch( kpe ) {
         case KPE_SliderGroove: {
             bool horizontal = ceData.orientation == TQt::Horizontal;
-            // background().dark() is nearly black on dark schemes; pick a color
-            // that contrasts with the background so the groove stays visible.
-            // (TQColor has no value(); use tqGray on the RGB.)
-            const int factor = enabled ? 150 : 130;
+            // Dark schemes: background().dark() is invisible (black on black).
+            // Fill the channel and edge it with a colour that contrasts the bg.
             const TQColor bg = cg.background();
-            const TQColor grooveColor = (tqGray(bg.rgb()) > 127)
-                ? bg.dark(factor)
-                : bg.light(factor);
+            const bool lightBg = tqGray(bg.rgb()) > 127;
+            const int fillFactor = enabled ? (lightBg ? 115 : 135) : (lightBg ? 110 : 125);
+            const int edgeFactor = enabled ? (lightBg ? 150 : 170) : (lightBg ? 130 : 150);
+            const TQColor grooveFill = lightBg ? bg.dark(fillFactor) : bg.light(fillFactor);
+            const TQColor grooveEdge = lightBg ? bg.dark(edgeFactor) : bg.light(edgeFactor);
 
             if (horizontal) {
-                int center = r.y()+r.height()/2;
-                renderContour(p, TQRect(r.left(), center-2, r.width(), 4),
-                              cg.background(), grooveColor,
-                              Draw_Left|Draw_Right|Draw_Top|Draw_Bottom);
+                int center = r.y() + r.height() / 2;
+                TQRect gr(r.left(), center - 2, r.width(), 4);
+                p->fillRect(gr, grooveFill);
+                p->setPen(grooveEdge);
+                p->drawRect(gr.x(), gr.y(), gr.width() - 1, gr.height() - 1);
             } else {
-                int center = r.x()+r.width()/2;
-                renderContour(p, TQRect(center-2, r.top(), 4, r.height()),
-                              cg.background(), grooveColor,
-                              Draw_Left|Draw_Right|Draw_Top|Draw_Bottom);
+                int center = r.x() + r.width() / 2;
+                TQRect gr(center - 2, r.top(), 4, r.height());
+                p->fillRect(gr, grooveFill);
+                p->setPen(grooveEdge);
+                p->drawRect(gr.x(), gr.y(), gr.width() - 1, gr.height() - 1);
             }
             break;
         }
 
         case KPE_SliderHandle: {
-                bool horizontal = ceData.orientation == TQt::Horizontal;
+            // Handle geometry comes from PM_SliderLength / thickness (font-scaled).
+            // Draw a scalable body + pointer instead of fixed 11px bitmaps.
+            bool horizontal = ceData.orientation == TQt::Horizontal;
 
-                const bool pressed = (flags&Style_Active);
-                const WidgetState s = enabled?(pressed?IsPressed:IsEnabled):IsDisabled;
-                const TQColor contour = getColor(cg,DragButtonContour,s),
-                             surface = getColor(cg,DragButtonSurface,s);
+            const bool pressed = (flags & Style_Active);
+            const WidgetState s = enabled ? (pressed ? IsPressed : IsEnabled) : IsDisabled;
+            const TQColor contour = getColor(cg, DragButtonContour, s);
+            const TQColor surface = getColor(cg, DragButtonSurface, s);
 
-                int xcenter = (r.left()+r.right()) / 2;
-                int ycenter = (r.top()+r.bottom()) / 2;
+            if (horizontal) {
+                const int bodyH = TQMAX(6, (r.height() * 2) / 3);
+                TQRect body(r.x(), r.y(), r.width(), bodyH);
+                renderContour(p, body, cg.background(), contour,
+                              Draw_Left | Draw_Right | Draw_Top |
+                              Round_UpperLeft | Round_UpperRight);
+                uint surfaceFlags = Draw_Left | Draw_Right | Draw_Top |
+                                    Round_UpperLeft | Round_UpperRight | Is_Horizontal;
+                if (!enabled)
+                    surfaceFlags |= Is_Disabled;
+                renderSurface(p,
+                              TQRect(body.x() + 1, body.y() + 1,
+                                    body.width() - 2, body.height() - 2),
+                              cg.background(), surface, getColor(cg, MouseOverHighlight),
+                              _contrast + 3, surfaceFlags);
 
-                if (horizontal) {
-                    renderContour(p, TQRect(xcenter-5, ycenter-6, 11, 10),
-                                cg.background(), contour,
-                                Draw_Left|Draw_Right|Draw_Top|Round_UpperLeft|Round_UpperRight);
+                // pointer tip
+                TQPointArray tip(3);
+                tip.setPoint(0, r.left() + 1, body.bottom());
+                tip.setPoint(1, r.center().x(), r.bottom());
+                tip.setPoint(2, r.right() - 1, body.bottom());
+                p->setPen(contour);
+                p->setBrush(surface);
+                p->drawPolygon(tip);
+            } else {
+                const int bodyW = TQMAX(6, (r.width() * 2) / 3);
+                TQRect body(r.x(), r.y(), bodyW, r.height());
+                renderContour(p, body, cg.background(), contour,
+                              Draw_Left | Draw_Top | Draw_Bottom |
+                              Round_UpperLeft | Round_BottomLeft);
+                uint surfaceFlags = Draw_Left | Draw_Top | Draw_Bottom |
+                                    Round_UpperLeft | Round_BottomLeft;
+                if (!enabled)
+                    surfaceFlags |= Is_Disabled;
+                renderSurface(p,
+                              TQRect(body.x() + 1, body.y() + 1,
+                                    body.width() - 2, body.height() - 2),
+                              cg.background(), surface, getColor(cg, MouseOverHighlight),
+                              _contrast + 3, surfaceFlags);
 
-                    // manual contour: vertex
-                    p->setPen(alphaBlendColors(cg.background(), contour, 50) );
-                    p->drawPoint(xcenter-5+1, ycenter+4);
-                    p->drawPoint(xcenter+5-1, ycenter+4);
-                    p->drawPoint(xcenter-5+2, ycenter+5);
-                    p->drawPoint(xcenter+5-2, ycenter+5);
-                    p->drawPoint(xcenter-5+3, ycenter+6);
-                    p->drawPoint(xcenter+5-3, ycenter+6);
-                    p->drawPoint(xcenter-5+4, ycenter+7);
-                    p->drawPoint(xcenter+5-4, ycenter+7);
-                    // anti-aliasing of the contour... sort of. :)
-                    p->setPen(alphaBlendColors(cg.background(), contour, 80) );
-                    p->drawPoint(xcenter, ycenter+8);
-                    p->setPen(alphaBlendColors(cg.background(), contour, 150) );
-                    p->drawPoint(xcenter-5, ycenter+4);
-                    p->drawPoint(xcenter+5, ycenter+4);
-                    p->drawPoint(xcenter-5+1, ycenter+5);
-                    p->drawPoint(xcenter+5-1, ycenter+5);
-                    p->drawPoint(xcenter-5+2, ycenter+6);
-                    p->drawPoint(xcenter+5-2, ycenter+6);
-                    p->drawPoint(xcenter-5+3, ycenter+7);
-                    p->drawPoint(xcenter+5-3, ycenter+7);
-                    p->setPen(alphaBlendColors(cg.background(), contour, 190) );
-                    p->drawPoint(xcenter-5+4, ycenter+8);
-                    p->drawPoint(xcenter+5-4, ycenter+8);
-
-
-                    TQRegion mask(xcenter-4, ycenter-5, 9, 13);
-                    mask -= TQRegion(xcenter-4, ycenter+4, 1, 4);
-                    mask -= TQRegion(xcenter-3, ycenter+5, 1, 3);
-                    mask -= TQRegion(xcenter-2, ycenter+6, 1, 2);
-                    mask -= TQRegion(xcenter-1, ycenter+7, 1, 1);
-                    mask -= TQRegion(xcenter+1, ycenter+7, 1, 1);
-                    mask -= TQRegion(xcenter+2, ycenter+6, 1, 2);
-                    mask -= TQRegion(xcenter+3, ycenter+5, 1, 3);
-                    mask -= TQRegion(xcenter+4, ycenter+4, 1, 4);
-                    p->setClipRegion(mask);
-                    uint surfaceFlags = Draw_Left|Draw_Right|Draw_Top|Round_UpperLeft|Round_UpperRight|Is_Horizontal;
-                    if(!enabled)
-                        surfaceFlags |= Is_Disabled;
-                    renderSurface(p, TQRect(xcenter-4, ycenter-5, 9, 13),
-                                cg.background(), surface, getColor(cg,MouseOverHighlight),
-                                _contrast+3, surfaceFlags);
-                    renderDot(p, TQPoint(xcenter-3, ycenter-3), surface, false, true );
-                    renderDot(p, TQPoint(xcenter+2,   ycenter-3), surface, false, true );
-                    p->setClipping(false);
-                } else {
-                    renderContour(p, TQRect(xcenter-6, ycenter-5, 10, 11),
-                                cg.background(), contour,
-                                Draw_Left|Draw_Top|Draw_Bottom|Round_UpperLeft|Round_BottomLeft);
-
-                    // manual contour: vertex
-                    p->setPen(alphaBlendColors(cg.background(), contour, 50) );
-                    p->drawPoint(xcenter+4, ycenter-5+1);
-                    p->drawPoint(xcenter+4, ycenter+5-1);
-                    p->drawPoint(xcenter+5, ycenter-5+2);
-                    p->drawPoint(xcenter+5, ycenter+5-2);
-                    p->drawPoint(xcenter+6, ycenter-5+3);
-                    p->drawPoint(xcenter+6, ycenter+5-3);
-                    p->drawPoint(xcenter+7, ycenter-5+4);
-                    p->drawPoint(xcenter+7, ycenter+5-4);
-                    // anti-aliasing. ...sort of :)
-                    p->setPen(alphaBlendColors(cg.background(), contour, 80) );
-                    p->drawPoint(xcenter+8, ycenter);
-                    p->setPen(alphaBlendColors(cg.background(), contour, 150) );
-                    p->drawPoint(xcenter+4, ycenter-5);
-                    p->drawPoint(xcenter+4, ycenter+5);
-                    p->drawPoint(xcenter+5, ycenter-5+1);
-                    p->drawPoint(xcenter+5, ycenter+5-1);
-                    p->drawPoint(xcenter+6, ycenter-5+2);
-                    p->drawPoint(xcenter+6, ycenter+5-2);
-                    p->drawPoint(xcenter+7, ycenter-5+3);
-                    p->drawPoint(xcenter+7, ycenter+5-3);
-                    p->setPen(alphaBlendColors(cg.background(), contour, 190) );
-                    p->drawPoint(xcenter+8, ycenter-5+4);
-                    p->drawPoint(xcenter+8, ycenter+5-4);
-
-                    TQRegion mask(xcenter-5, ycenter-4, 13, 9);
-                    mask -= TQRegion(xcenter+4, ycenter-4, 4, 1);
-                    mask -= TQRegion(xcenter+5, ycenter-3, 3, 1);
-                    mask -= TQRegion(xcenter+6, ycenter-2, 2, 1);
-                    mask -= TQRegion(xcenter+7, ycenter-1, 1, 1);
-                    mask -= TQRegion(xcenter+7, ycenter+1, 1, 1);
-                    mask -= TQRegion(xcenter+6, ycenter+2, 2, 1);
-                    mask -= TQRegion(xcenter+5, ycenter+3, 3, 1);
-                    mask -= TQRegion(xcenter+4, ycenter+4, 4, 1);
-                    p->setClipRegion(mask);
-                    uint surfaceFlags = Draw_Left|Draw_Top|Draw_Bottom|Round_UpperLeft|Round_BottomLeft|
-                                    Round_UpperRight|Is_Horizontal;
-                    if(!enabled)
-                        surfaceFlags |= Is_Disabled;
-                    renderSurface(p, TQRect(xcenter-5, ycenter-4, 13, 9),
-                                cg.background(), surface, getColor(cg,MouseOverHighlight),
-                                _contrast+3, surfaceFlags);
-                    renderDot(p, TQPoint(xcenter-3, ycenter-3), surface, false, true );
-                    renderDot(p, TQPoint(xcenter-3,   ycenter+2), surface, false, true );
-                    p->setClipping(false);
-                }
-
-                break;
+                TQPointArray tip(3);
+                tip.setPoint(0, body.right(), r.top() + 1);
+                tip.setPoint(1, r.right(), r.center().y());
+                tip.setPoint(2, body.right(), r.bottom() - 1);
+                p->setPen(contour);
+                p->setBrush(surface);
+                p->drawPolygon(tip);
             }
+
+            break;
+        }
 
         case KPE_ListViewExpander: {
             int radius = (r.width() - 4) / 2;
@@ -2271,6 +2279,37 @@ void PlastikStyle::drawControl(ControlElement element,
 
     // TABS
     // ----
+        case CE_CheckBoxLabel:
+        case CE_RadioButtonLabel: {
+            // Disabled checkbox/radio labels use the disabled colour group; many
+            // dark schemes leave that nearly black → invisible. Force contrast.
+            int alignment = TQApplication::reverseLayout() ? int(TQt::AlignRight)
+                                                          : int(TQt::AlignLeft);
+            alignment |= int(TQt::AlignVCenter) | int(TQt::ShowPrefix);
+
+            const bool enabled = flags & Style_Enabled;
+            TQColor textColor;
+            if (enabled) {
+                textColor = cg.foreground();
+            } else {
+                // readable mid-gray on dark, muted dark on light
+                textColor = plastikContrastText(cg.background(), cg, false);
+            }
+
+            drawItem(p, r, alignment, cg, enabled,
+                     (ceData.fgPixmap.isNull() ? nullptr : &ceData.fgPixmap),
+                     ceData.text, -1, &textColor);
+
+            if (flags & Style_HasFocus) {
+                const SubRect sr = (element == CE_CheckBoxLabel)
+                    ? SR_CheckBoxFocusRect : SR_RadioButtonFocusRect;
+                TQRect fr = visualRect(subRect(sr, ceData, elementFlags, widget),
+                                      ceData, elementFlags);
+                drawPrimitive(PE_FocusRect, p, ceData, elementFlags, fr, cg, flags);
+            }
+            break;
+        }
+
         case CE_TabBarTab: {
             bool cornerWidget = false;
             if (!ceData.tabBarData.cornerWidgets[TQStyleControlElementTabBarData::CWL_TopLeft].widgetObjectTypes.isEmpty()) {
@@ -2319,27 +2358,24 @@ void PlastikStyle::drawControl(ControlElement element,
         }
 
         case CE_TabBarLabel: {
-            // Inactive tabs are painted with the button surface (often light even in
-            // dark schemes). Default CE_TabBarLabel uses foreground(), which is light
-            // on dark schemes -> white text on light tabs. Use buttonText() for
-            // non-selected tabs so the label stays readable (typically black/dark).
+            // Inactive tabs use the button surface (often light). Default label
+            // painting uses foreground() (light in dark schemes) → unreadable.
             if (opt.isDefault())
                 break;
 
             TQTab *t = opt.tab();
             TQRect tr = r;
-            if (elementFlags & CEF_IsActive)
+            if (flags & Style_Selected)
                 tr.setBottom(tr.bottom() -
                              pixelMetric(PM_DefaultFrameWidth, ceData, elementFlags, widget));
 
-            int alignment = AlignCenter | ShowPrefix;
-            if ((!styleHint(SH_UnderlineAccelerator, ceData, elementFlags, TQStyleOption::Default, nullptr, widget)) ||
-                ((styleHint(SH_HideUnderlineAcceleratorWhenAltUp, ceData, elementFlags, TQStyleOption::Default, nullptr, widget)) &&
-                 (!acceleratorsShown())))
-                alignment |= NoAccel;
-
+            // int avoids AlignmentFlags|TextFlags deprecated-enum warning
+            const int alignment = int(TQt::AlignCenter) | int(TQt::ShowPrefix);
             const bool selected = flags & Style_Selected;
-            const TQColor textColor = selected ? cg.foreground() : cg.buttonText();
+            // Contrast against the surface the tab was painted with
+            const TQColor textColor = selected
+                ? cg.foreground()
+                : plastikContrastText(cg.button(), cg, flags & Style_Enabled);
 
             drawItem(p, tr, alignment, cg,
                      flags & Style_Enabled, nullptr, t->text(), -1, &textColor);
@@ -2917,10 +2953,11 @@ void PlastikStyle::drawComplexControl(ComplexControl control,
             p->setPen(cg.foreground());
             drawPrimitive(PE_SpinWidgetDown, p, ceData, elementFlags, RbuttonSurface, cg, Style_Default|Style_Enabled|Style_Raised);
 
-            // TQComboBox draws the text using cg.text(), we can override this
-            // from here
-            p->setPen( cg.buttonText() );
-            p->setBackgroundColor( cg.button() );
+            // TQComboBox draws the text using cg.text(); override for contrast.
+            // Dark schemes often have light buttonText while we keep a light
+            // surface when disabled → force a readable colour on the surface.
+            p->setPen( plastikContrastText(buttonColor, cg, enabled) );
+            p->setBackgroundColor( buttonColor );
             break;
         }
 
@@ -3296,8 +3333,11 @@ int PlastikStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &ce
 
     // SLIDER
     // ------
-        case PM_SliderLength:
-            return 11;
+        case PM_SliderLength: {
+            // Scale with label font, then shrink to 60% width of that size.
+            const int full = plastikIndicatorSize(ceData);
+            return TQMAX(7, (full * 3) / 5);
+        }
 
     // MENU INDICATOR
     // --------------
