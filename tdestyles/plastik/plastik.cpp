@@ -63,6 +63,8 @@
 #include <tqapplication.h>
 #include <tqvariant.h>
 #include <tqradiobutton.h>
+#include <tqfontmetrics.h>
+#include <tqpen.h>
 #include <tqregion.h>
 #include <tqslider.h>
 #include <tqsettings.h>
@@ -72,57 +74,14 @@
 #include "plastik.moc"
 #include "misc.h"
 
-// some bitmaps for the radio button so it's easier to handle the circle stuff...
-// 13x13
-static const unsigned char radiobutton_mask_bits[] = {
-   0xf8, 0x03, 0xfc, 0x07, 0xfe, 0x0f, 0xff, 0x1f, 0xff, 0x1f, 0xff, 0x1f,
-   0xff, 0x1f, 0xff, 0x1f, 0xff, 0x1f, 0xff, 0x1f, 0xfe, 0x0f, 0xfc, 0x07,
-   0xf8, 0x03};
-static const unsigned char radiobutton_contour_bits[] = {
-   0xf0, 0x01, 0x0c, 0x06, 0x02, 0x08, 0x02, 0x08, 0x01, 0x10, 0x01, 0x10,
-   0x01, 0x10, 0x01, 0x10, 0x01, 0x10, 0x02, 0x08, 0x02, 0x08, 0x0c, 0x06,
-   0xf0, 0x01};
-static const unsigned char radiobutton_aa_inside_bits[] = {
-   0x00, 0x00, 0x10, 0x01, 0x04, 0x04, 0x00, 0x00, 0x02, 0x08, 0x00, 0x00,
-   0x00, 0x00, 0x00, 0x00, 0x02, 0x08, 0x00, 0x00, 0x04, 0x04, 0x10, 0x01,
-   0x00, 0x00};
-static const unsigned char radiobutton_aa_outside_bits[] = {
-   0x08, 0x02, 0x00, 0x00, 0x00, 0x00, 0x01, 0x10, 0x00, 0x00, 0x00, 0x00,
-   0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x10, 0x00, 0x00, 0x00, 0x00,
-   0x08, 0x02};
-static const unsigned char radiobutton_highlight1_bits[] = {
-   0x00, 0x00, 0xf0, 0x01, 0x1c, 0x07, 0x04, 0x04, 0x06, 0x0c, 0x02, 0x08,
-   0x02, 0x08, 0x02, 0x08, 0x06, 0x0c, 0x04, 0x04, 0x1c, 0x07, 0xf0, 0x01,
-   0x00, 0x00};
-static const unsigned char radiobutton_highlight2_bits[] = {
-   0x00, 0x00, 0x00, 0x00, 0xe0, 0x00, 0x18, 0x03, 0x08, 0x02, 0x04, 0x04,
-   0x04, 0x04, 0x04, 0x04, 0x08, 0x02, 0x18, 0x03, 0xe0, 0x00, 0x00, 0x00,
-   0x00, 0x00};
-// check mark
-const uint CHECKMARKSIZE = 9; // 9x9
-static const unsigned char checkmark_aa_bits[] = {
-   0x45, 0x01, 0x28, 0x00, 0x11, 0x01, 0x82, 0x00, 0x44, 0x00, 0x82, 0x00,
-   0x11, 0x01, 0x28, 0x00, 0x45, 0x01};
-static const unsigned char checkmark_dark_bits[] = {
-   0x82, 0x00, 0x45, 0x01, 0xaa, 0x00, 0x54, 0x00, 0x28, 0x00, 0x74, 0x00,
-   0xea, 0x00, 0xc5, 0x01, 0x82, 0x00};
-static const unsigned char checkmark_light_bits[] = {
-   0x00, 0xfe, 0x82, 0xfe, 0x44, 0xfe, 0x28, 0xfe, 0x10, 0xfe, 0x08, 0xfe,
-   0x04, 0xfe, 0x02, 0xfe, 0x00, 0xfe};
-static const unsigned char checkmark_tristate_bits[] = {
-   0x00, 0x00, 0xff, 0x01, 0x00, 0x00, 0xff, 0x01, 0x00, 0x00, 0xff, 0x01,
-   0x00, 0x00, 0xff, 0x01, 0x00, 0x00};
-// radio mark
-const uint RADIOMARKSIZE = 9; // 9x9
-static const unsigned char radiomark_aa_bits[] = {
-   0x00, 0x00, 0x44, 0x00, 0x82, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-   0x82, 0x00, 0x44, 0x00, 0x00, 0x00};
-static const unsigned char radiomark_dark_bits[] = {
-   0x00, 0x00, 0x38, 0x00, 0x44, 0x00, 0xf2, 0x00, 0xfa, 0x00, 0xfa, 0x00,
-   0x7c, 0x00, 0x38, 0x00, 0x00, 0x00};
-static const unsigned char radiomark_light_bits[] = {
-   0x00, 0x00, 0x00, 0x00, 0x38, 0x00, 0x0c, 0x00, 0x04, 0x00, 0x04, 0x00,
-   0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+// Indicator size tracks the associated widget font (see pixelMetric).
+static int plastikIndicatorSize(const TQStyleControlElementData &ceData)
+{
+    int sz = TQFontMetrics(ceData.font).height();
+    if (sz < 13)
+        sz = 13;
+    return sz;
+}
 
 // popupmenu item constants...
 static const int itemHMargin = 6;
@@ -1216,16 +1175,24 @@ void PlastikStyle::drawTDEStylePrimitive(TDEStylePrimitive kpe,
     switch( kpe ) {
         case KPE_SliderGroove: {
             bool horizontal = ceData.orientation == TQt::Horizontal;
+            // background().dark() is nearly black on dark schemes; pick a color
+            // that contrasts with the background so the groove stays visible.
+            // (TQColor has no value(); use tqGray on the RGB.)
+            const int factor = enabled ? 150 : 130;
+            const TQColor bg = cg.background();
+            const TQColor grooveColor = (tqGray(bg.rgb()) > 127)
+                ? bg.dark(factor)
+                : bg.light(factor);
 
             if (horizontal) {
                 int center = r.y()+r.height()/2;
                 renderContour(p, TQRect(r.left(), center-2, r.width(), 4),
-                              cg.background(), cg.background().dark(enabled?150:130),
+                              cg.background(), grooveColor,
                               Draw_Left|Draw_Right|Draw_Top|Draw_Bottom);
             } else {
                 int center = r.x()+r.width()/2;
                 renderContour(p, TQRect(center-2, r.top(), 4, r.height()),
-                              cg.background(), cg.background().dark(enabled?150:130),
+                              cg.background(), grooveColor,
                               Draw_Left|Draw_Right|Draw_Top|Draw_Bottom);
             }
             break;
@@ -1739,75 +1706,42 @@ void PlastikStyle::drawPrimitive(PrimitiveElement pe,
     // RADIOBUTTONS
     // ------------
         case PE_ExclusiveIndicator: {
+            // Vector radio: size comes from PM_* (font height of the label).
             const TQColor contourColor = getColor(cg, ButtonContour, enabled);
-            TQColor contentColor = enabled?cg.base():cg.background();
+            TQColor contentColor = enabled ? cg.base() : cg.background();
+            if (enabled && mouseOver)
+                contentColor = alphaBlendColors(contentColor, getColor(cg, MouseOverHighlight), 240);
 
-            TQBitmap bmp;
-            bmp = TQBitmap(13, 13, radiobutton_mask_bits, true);
-            // first the surface...
-            uint surfaceFlags = Draw_Left|Draw_Right|Draw_Top|Draw_Bottom|Is_Horizontal;
-            if(!enabled) {
-                surfaceFlags |= Is_Disabled;
-            } else if (mouseOver) {
-                contentColor = alphaBlendColors(contentColor, getColor(cg,MouseOverHighlight), 240);
-            }
-            p->setClipRegion(bmp);
-            renderSurface(p, r,
-                    cg.background(), contentColor, getColor(cg,MouseOverHighlight), enabled?_contrast+3:(_contrast/2), surfaceFlags);
-            p->setClipping(false);
+            const int side = TQMIN(r.width(), r.height());
+            const int ox = r.x() + (r.width() - side) / 2;
+            const int oy = r.y() + (r.height() - side) / 2;
+            const TQRect outer(ox, oy, side, side);
 
-            // ...then contour, anti-alias, mouseOver...
-            // contour
-            bmp = TQBitmap(13, 13, radiobutton_contour_bits, true);
-            bmp.setMask(bmp);
-            p->setPen(alphaBlendColors(cg.background(), contourColor, 50) );
-            p->drawPixmap(x, y, bmp);
-            // anti-alias outside
-            bmp = TQBitmap(13, 13, radiobutton_aa_outside_bits, true);
-            bmp.setMask(bmp);
-            p->setPen(alphaBlendColors(cg.background(), contourColor, 150) );
-            p->drawPixmap(x, y, bmp);
-            // highlighting...
-            if(mouseOver) {
-                bmp = TQBitmap(13, 13, radiobutton_highlight1_bits, true);
-                bmp.setMask(bmp);
-                p->setPen(alphaBlendColors(contentColor, getColor(cg,MouseOverHighlight), 80) );
-                p->drawPixmap(x, y, bmp);
-                bmp = TQBitmap(13, 13, radiobutton_highlight2_bits, true);
-                bmp.setMask(bmp);
-                p->setPen(alphaBlendColors(contentColor, getColor(cg,MouseOverHighlight), 150) );
-                p->drawPixmap(x, y, bmp);
-            }
-            // anti-alias inside, "above" the higlighting!
-            bmp = TQBitmap(13, 13, radiobutton_aa_inside_bits, true);
-            bmp.setMask(bmp);
-            if(mouseOver) {
-                p->setPen(alphaBlendColors(getColor(cg,MouseOverHighlight), contourColor, 180) );
-            } else {
-                p->setPen(alphaBlendColors(contentColor, contourColor, 180) );
-            }
-            p->drawPixmap(x, y, bmp);
+            // filled disc (surface)
+            p->setPen(TQt::NoPen);
+            p->setBrush(contentColor);
+            p->drawEllipse(outer);
 
+            // outer contour
+            p->setBrush(TQt::NoBrush);
+            p->setPen(TQPen(contourColor, TQMAX(1, side / 13)));
+            p->drawEllipse(outer.x() + 1, outer.y() + 1, outer.width() - 2, outer.height() - 2);
 
-            TQColor checkmarkColor = enabled?getColor(cg,CheckMark):cg.background();
-            if(flags & Style_Down) {
-                checkmarkColor = alphaBlendColors(contentColor, checkmarkColor, 150);
+            if (mouseOver && enabled) {
+                p->setPen(TQPen(getColor(cg, MouseOverHighlight), 1));
+                p->drawEllipse(outer.x() + 2, outer.y() + 2, outer.width() - 4, outer.height() - 4);
             }
 
-            // draw the radio mark
+            // inner mark
             if (flags & Style_On || flags & Style_Down) {
-                bmp = TQBitmap(CHECKMARKSIZE, CHECKMARKSIZE, radiomark_dark_bits, true);
-                bmp.setMask(bmp);
-                p->setPen(alphaBlendColors(contentColor, checkmarkColor.dark(150), 50) );
-                p->drawPixmap(x+2, y+2, bmp);
-                bmp = TQBitmap(CHECKMARKSIZE, CHECKMARKSIZE, radiomark_light_bits, true);
-                bmp.setMask(bmp);
-                p->setPen(alphaBlendColors(contentColor, checkmarkColor.dark(125), 50) );
-                p->drawPixmap(x+2, y+2, bmp);
-                bmp = TQBitmap(CHECKMARKSIZE, CHECKMARKSIZE, radiomark_aa_bits, true);
-                bmp.setMask(bmp);
-                p->setPen(alphaBlendColors(contentColor, checkmarkColor.dark(150), 150) );
-                p->drawPixmap(x+2, y+2, bmp);
+                TQColor markColor = enabled ? getColor(cg, CheckMark) : cg.background();
+                if (flags & Style_Down)
+                    markColor = alphaBlendColors(contentColor, markColor, 150);
+                const int inset = TQMAX(2, side * 3 / 10);
+                TQRect inner(ox + inset, oy + inset, side - 2 * inset, side - 2 * inset);
+                p->setPen(TQt::NoPen);
+                p->setBrush(markColor);
+                p->drawEllipse(inner);
             }
 
             break;
@@ -1815,13 +1749,12 @@ void PlastikStyle::drawPrimitive(PrimitiveElement pe,
 
         case PE_ExclusiveIndicatorMask: {
             p->fillRect(r, color0);
-
-            TQBitmap bmp;
-            bmp = TQBitmap(13, 13, radiobutton_mask_bits, true);
-            bmp.setMask(bmp);
-            p->setPen(color1);
-            p->drawPixmap(x, y, bmp);
-
+            const int side = TQMIN(r.width(), r.height());
+            const int ox = r.x() + (r.width() - side) / 2;
+            const int oy = r.y() + (r.height() - side) / 2;
+            p->setPen(TQt::NoPen);
+            p->setBrush(color1);
+            p->drawEllipse(ox, oy, side, side);
             break;
         }
 
@@ -2035,34 +1968,38 @@ void PlastikStyle::drawPrimitive(PrimitiveElement pe,
         }
 
         case PE_CheckMark: {
-            const TQColor contentColor = enabled?cg.base():cg.background();
-            TQColor checkmarkColor = enabled?getColor(cg,CheckMark):cg.background();
-            if(flags & Style_Down) {
+            // Vector check / tristate scaled to the indicator rect (font-sized).
+            const TQColor contentColor = enabled ? cg.base() : cg.background();
+            TQColor checkmarkColor = enabled ? getColor(cg, CheckMark) : cg.background();
+            if (flags & Style_Down)
                 checkmarkColor = alphaBlendColors(contentColor, checkmarkColor, 150);
-            }
 
-            int x = r.center().x() - 4, y = r.center().y() - 4;
-            TQBitmap bmp;
-            if( flags & Style_On ) {
-                bmp = TQBitmap(CHECKMARKSIZE, CHECKMARKSIZE, checkmark_dark_bits, true);
-                bmp.setMask(bmp);
-                p->setPen(alphaBlendColors(contentColor, checkmarkColor.dark(150), 50) );
-                p->drawPixmap(x, y, bmp);
-                bmp = TQBitmap(CHECKMARKSIZE, CHECKMARKSIZE, checkmark_light_bits, true);
-                bmp.setMask(bmp);
-                p->setPen(alphaBlendColors(contentColor, checkmarkColor.dark(125), 50) );
-                p->drawPixmap(x, y, bmp);
-                bmp = TQBitmap(CHECKMARKSIZE, CHECKMARKSIZE, checkmark_aa_bits, true);
-                bmp.setMask(bmp);
-                p->setPen(alphaBlendColors(contentColor, checkmarkColor.dark(150), 150) );
-                p->drawPixmap(x, y, bmp);
-            } else if ( flags & Style_Off ) {
+            if (flags & Style_On) {
+                const int w = r.width();
+                const int h = r.height();
+                const int penW = TQMAX(2, (TQMIN(w, h) + 2) / 6);
+                TQPointArray a(3);
+                a.setPoint(0, r.x() + w * 2 / 11, r.y() + h / 2);
+                a.setPoint(1, r.x() + w * 4 / 11, r.y() + h * 3 / 4);
+                a.setPoint(2, r.x() + w * 9 / 11, r.y() + h / 4);
+                // soft shadow stroke then solid mark (Plastik depth)
+                p->setPen(TQPen(alphaBlendColors(contentColor, checkmarkColor.dark(150), 80), penW));
+                p->drawPolyline(a);
+                p->setPen(TQPen(checkmarkColor.dark(130), TQMAX(1, penW - 1)));
+                p->drawPolyline(a);
+            } else if (flags & Style_Off) {
                 // empty
-            } else { // tristate
-                bmp = TQBitmap(CHECKMARKSIZE, CHECKMARKSIZE, checkmark_tristate_bits, true);
-                bmp.setMask(bmp);
-                p->setPen(alphaBlendColors(contentColor, checkmarkColor.dark(150), 50) );
-                p->drawPixmap(x, y, bmp);
+            } else {
+                // tristate: three horizontal bars
+                const int m = TQMAX(2, r.width() / 5);
+                const int penW = TQMAX(1, r.height() / 9);
+                p->setPen(TQPen(checkmarkColor.dark(150), penW));
+                const int top = r.y() + m;
+                const int bot = r.bottom() - m;
+                const int mid = (top + bot) / 2;
+                p->drawLine(r.x() + m, top, r.right() - m, top);
+                p->drawLine(r.x() + m, mid, r.right() - m, mid);
+                p->drawLine(r.x() + m, bot, r.right() - m, bot);
             }
 
             break;
@@ -2843,9 +2780,13 @@ void PlastikStyle::drawComplexControl(ComplexControl control,
             editable = (elementFlags & CEF_IsEditable);
             hasFocus = (elementFlags & CEF_HasFocus);
 
-            const TQColor buttonColor = enabled?cg.button():cg.background();
-            const TQColor inputColor = enabled?(editable?cg.base():cg.button())
-                                              :cg.background();
+            // Disabled used to fall back to background() (dark in dark schemes)
+            // while text stayed buttonText() (dark) → unreadable. Keep the
+            // button/base surface so the label color matches the enabled state.
+            const TQColor buttonColor = enabled ? cg.button() : cg.button().dark(110);
+            const TQColor inputColor = enabled
+                ? (editable ? cg.base() : cg.button())
+                : (editable ? cg.base().dark(110) : cg.button().dark(110));
 
             uint contourFlags = 0;
             if( tdehtmlWidgets.contains(cb) )
@@ -3052,8 +2993,9 @@ void PlastikStyle::drawComplexControl(ComplexControl control,
             if (sw)
                 hasFocus = sw->hasFocus();
 
-            const TQColor buttonColor = enabled?cg.button():cg.background();
-            const TQColor inputColor = enabled?cg.base():cg.background();
+            // Same as ComboBox: keep light surfaces when disabled so text stays readable.
+            const TQColor buttonColor = enabled ? cg.button() : cg.button().dark(110);
+            const TQColor inputColor = enabled ? cg.base() : cg.base().dark(110);
 
             // contour
             const bool heightDividable = ((r.height()%2) == 0);
@@ -3365,10 +3307,11 @@ int PlastikStyle::pixelMetric(PixelMetric m, const TQStyleControlElementData &ce
     // CHECKBOXES / RADIO BUTTONS
     // --------------------------
         case PM_ExclusiveIndicatorWidth:    // Radiobutton size
-        case PM_ExclusiveIndicatorHeight:   // 13x13
+        case PM_ExclusiveIndicatorHeight:
         case PM_IndicatorWidth:             // Checkbox size
-        case PM_IndicatorHeight:            // 13x13
-            return 13;
+        case PM_IndicatorHeight:
+            // Match the associated label font (minimum original 13px).
+            return plastikIndicatorSize(ceData);
 
     // FRAMES
     // ------
