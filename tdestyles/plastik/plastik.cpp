@@ -1216,16 +1216,22 @@ void PlastikStyle::drawTDEStylePrimitive(TDEStylePrimitive kpe,
     switch( kpe ) {
         case KPE_SliderGroove: {
             bool horizontal = ceData.orientation == TQt::Horizontal;
+            // background().dark() is nearly black on dark schemes; pick a color
+            // that contrasts with the background so the groove stays visible.
+            const int factor = enabled ? 150 : 130;
+            const TQColor grooveColor = (cg.background().value() > 128)
+                ? cg.background().dark(factor)
+                : cg.background().light(factor);
 
             if (horizontal) {
                 int center = r.y()+r.height()/2;
                 renderContour(p, TQRect(r.left(), center-2, r.width(), 4),
-                              cg.background(), cg.background().dark(enabled?150:130),
+                              cg.background(), grooveColor,
                               Draw_Left|Draw_Right|Draw_Top|Draw_Bottom);
             } else {
                 int center = r.x()+r.width()/2;
                 renderContour(p, TQRect(center-2, r.top(), 4, r.height()),
-                              cg.background(), cg.background().dark(enabled?150:130),
+                              cg.background(), grooveColor,
                               Draw_Left|Draw_Right|Draw_Top|Draw_Bottom);
             }
             break;
@@ -2843,9 +2849,13 @@ void PlastikStyle::drawComplexControl(ComplexControl control,
             editable = (elementFlags & CEF_IsEditable);
             hasFocus = (elementFlags & CEF_HasFocus);
 
-            const TQColor buttonColor = enabled?cg.button():cg.background();
-            const TQColor inputColor = enabled?(editable?cg.base():cg.button())
-                                              :cg.background();
+            // Disabled used to fall back to background() (dark in dark schemes)
+            // while text stayed buttonText() (dark) → unreadable. Keep the
+            // button/base surface so the label color matches the enabled state.
+            const TQColor buttonColor = enabled ? cg.button() : cg.button().dark(110);
+            const TQColor inputColor = enabled
+                ? (editable ? cg.base() : cg.button())
+                : (editable ? cg.base().dark(110) : cg.button().dark(110));
 
             uint contourFlags = 0;
             if( tdehtmlWidgets.contains(cb) )
@@ -3052,8 +3062,9 @@ void PlastikStyle::drawComplexControl(ComplexControl control,
             if (sw)
                 hasFocus = sw->hasFocus();
 
-            const TQColor buttonColor = enabled?cg.button():cg.background();
-            const TQColor inputColor = enabled?cg.base():cg.background();
+            // Same as ComboBox: keep light surfaces when disabled so text stays readable.
+            const TQColor buttonColor = enabled ? cg.button() : cg.button().dark(110);
+            const TQColor inputColor = enabled ? cg.base() : cg.base().dark(110);
 
             // contour
             const bool heightDividable = ((r.height()%2) == 0);
